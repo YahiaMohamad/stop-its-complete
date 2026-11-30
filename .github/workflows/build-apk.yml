@@ -73,6 +73,18 @@ jobs:
           open(g,'w',encoding='utf-8').write(s)
           PY
 
+      - name: Allow screen rotation
+        run: |
+          python3 - <<'PY'
+          import re
+          p='android/app/src/main/AndroidManifest.xml'
+          s=open(p,encoding='utf-8').read()
+          s=re.sub(r'\s*android:screenOrientation="[^"]*"','',s)
+          s=s.replace('android:name=".MainActivity"','android:name=".MainActivity"\n            android:screenOrientation="fullUser"\n            android:resizeableActivity="true"',1)
+          open(p,'w',encoding='utf-8').write(s)
+          print([l for l in s.splitlines() if 'Orientation' in l or 'configChanges' in l])
+          PY
+
       - name: Sync
         run: npx cap sync android
 
