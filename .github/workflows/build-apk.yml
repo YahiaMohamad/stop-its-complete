@@ -1,0 +1,102 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check password
+        run: |
+          if [ ${#KS_PASS} -lt 6 ]; then
+            echo "::error::Add a secret named KEYSTORE_PASSWORD (6+ characters) in Settings > Secrets and variables > Actions, then run this workflow again."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Same signing key for every build, so updates install over the old app.
+      - name: Signing key (created once, then reused)
+        run: |
+          if [ ! -f signing/release.keystore ]; then
+            mkdir -p signing
+            keytool -genkeypair -keystore signing/release.keystore -alias stopic -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=Stop Its Complete, O=SIC, C=EG"
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add signing/release.keystore
+            git commit -m "Add app signing key [skip ci]"
+            git push
+          fi
+
+      - name: Install
+        run: npm install
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: App icon and splash
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#17111d' --iconBackgroundColorDark '#17111d' --splashBackgroundColor '#17111d' --splashBackgroundColorDark '#17111d'
+        continue-on-error: true
+
+      - name: App name and version
+        run: |
+          python3 - <<'PY'
+          import re, os
+          p='android/app/src/main/res/values/strings.xml'
+          s=open(p,encoding='utf-8').read()
+          for k in ['app_name','title_activity_main']:
+              s=re.sub(r'(<string name="%s">)[^<]*(</string>)'%k, r"\g<1>Stop! It\\'s Complete\g<2>", s)
+          open(p,'w',encoding='utf-8').write(s)
+          n=os.environ['GITHUB_RUN_NUMBER']
+          g='android/app/build.gradle'
+          s=open(g,encoding='utf-8').read()
+          s=re.sub(r'versionCode\s+\d+','versionCode '+n,s)
+          s=re.sub(r'versionName\s+"[^"]*"','versionName "1.0.'+n+'"',s)
+          open(g,'w',encoding='utf-8').write(s)
+          PY
+
+      - name: Sync
+        run: npx cap sync android
+
+      - name: Build release APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleRelease
+
+      - name: Sign APK
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          IN=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          "$BT/zipalign" -f -p 4 "$IN" aligned.apk
+          "$BT/apksigner" sign --ks signing/release.keystore --ks-key-alias stopic \
+            --ks-pass env:KS_PASS --key-pass env:KS_PASS --out stop-its-complete.apk aligned.apk
+          "$BT/apksigner" verify stop-its-complete.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stop-its-complete-apk
+          path: stop-its-complete.apk
+
+      - name: Publish download link
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Stop! It's Complete 1.0.${{ github.run_number }}
+          files: stop-its-complete.apk
+          make_latest: true

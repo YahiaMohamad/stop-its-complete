@@ -1,0 +1,9 @@
+{
+  "appId": "com.stopitscomplete.game",
+  "appName": "Stop Its Complete",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#17111d",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}
