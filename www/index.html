@@ -146,6 +146,27 @@ body.playing main{padding-bottom:calc(55vh + var(--kb,0px))}
 .ach{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ach:last-child{border:0}
 .achic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--soft);flex:none;filter:grayscale(1);opacity:.6}.achic.on{filter:none;opacity:1;background:var(--yel)}
 h3.sec{margin:18px 0 10px}
+.helpbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:14px;border-top:2px dashed var(--line)}
+.rul summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none;min-height:36px}.rul summary::-webkit-details-marker{display:none}.rul summary::after{content:'▾';margin-inline-start:auto;color:var(--mute)}.rul[open] summary::after{content:'▴'}
+.rul ul{margin:10px 0;padding-inline-start:20px}.rul li{margin-bottom:6px}
+.mock{background:var(--soft);border-radius:16px;padding:14px;border:2px dashed var(--line)}.mock .field input{pointer-events:none}.tryin{margin-top:6px}.tryout{margin-top:6px;min-height:20px}
+.dots{display:flex;gap:5px;justify-content:center;margin-bottom:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red);width:22px;border-radius:99px}
+.tutc{text-align:center}.tutc .mock{text-align:start}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:4px}.msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.5}
+.msg.bot{background:var(--card);border:2px solid var(--line);align-self:flex-start;border-start-start-radius:4px}.msg.me{background:var(--yel);color:#17111d;align-self:flex-end;border-start-end-radius:4px}
+.frm{display:inline-grid;place-items:center;border-radius:50%;padding:3px;flex:none;background-size:200% 200%}.frm .av{margin:0}.frm:has(.av.l){padding:5px}
+.fr-silver{background:linear-gradient(135deg,#fafafa,#9e9e9e,#e0e0e0,#8a8a8a)}
+.fr-bronze{background:linear-gradient(135deg,#f0b27a,#8d5524,#d4884a,#6e3b17)}
+.fr-gold{background:linear-gradient(135deg,#fff3b0,#d4a017,#ffe36b,#a67c00);box-shadow:0 0 10px #ffc23377}
+.fr-diamond{background:linear-gradient(135deg,#ffffff,#7fdbff,#e0f7ff,#4fc3f7,#ffffff);box-shadow:0 0 12px #7fdbffaa;animation:shim 3s linear infinite}
+.fr-emerald{background:linear-gradient(135deg,#b9f6ca,#0f9d58,#50c878,#0b6b3a);box-shadow:0 0 10px #50c87888}
+.fr-ruby{background:linear-gradient(135deg,#ff8a9a,#c2185b,#ff4d6d,#8e0e3a);box-shadow:0 0 12px #e0115f88}
+.fr-platinum{background:linear-gradient(135deg,#ffffff,#b8c4d6,#e5e4e2,#9aa7bd,#ffffff);box-shadow:0 0 14px #ffffffcc;animation:shim 4s linear infinite}
+.fr-meteor{background:radial-gradient(circle at 30% 30%,#ffb74d 0 8%,transparent 9%),radial-gradient(circle at 70% 75%,#ff7043 0 7%,transparent 8%),linear-gradient(135deg,#3a2a20,#6d4c41,#ff7a1a,#2b1d14);box-shadow:0 0 14px #ff7a1a99;animation:shim 5s linear infinite}
+.fr-stardust{background:conic-gradient(from 0deg,#7c4dff,#ff4fd8,#40c4ff,#b388ff,#7c4dff);box-shadow:0 0 16px #b388ffcc;animation:hue 6s linear infinite}
+.fr-stopium{background:conic-gradient(from 0deg,#e0392b,#ffc233,#c6ff3d,#40c4ff,#e0392b);box-shadow:0 0 0 2px #fff,0 0 20px #ffc233;animation:hue 3s linear infinite,pulse2 1.6s ease-in-out infinite alternate}
+@keyframes shim{to{background-position:200% 200%}}@keyframes hue{to{filter:hue-rotate(360deg)}}@keyframes pulse2{to{box-shadow:0 0 0 2px #fff,0 0 34px #ff5ecf}}
+.frow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.frow:last-child{border:0}.frow:not(.ok){opacity:.7}.frow .av{width:52px;height:52px;font-size:28px}
 .cdw{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:8px 12px;text-align:start}
 .cdw .cdr{width:74px;height:74px;flex:none}.cdw.big{flex-direction:column;text-align:center;background:none;padding:0}.cdw.big .cdr{width:min(56vw,200px);height:auto}
 .cdr .trk{fill:none;stroke:var(--line);stroke-width:10}.cdr .arc{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .9s linear}.cdr .tick{stroke:var(--mute);stroke-width:1.5;opacity:.5}
@@ -349,7 +370,7 @@ let P=load();
 function save(){try{localStorage.setItem(SK,JSON.stringify(P))}catch(e){}}
 function lvl(xp){let i=0;while(i<LV.length-1&&xp>=LV[i+1][0])i++;const nx=LV[i+1]?LV[i+1][0]:null;return{n:i+1,t:LV[i][1],pct:nx?Math.round((xp-LV[i][0])/(nx-LV[i][0])*100):100,nx}}
 const avIn=a=>/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:esc(a);
-const avHTML=(p,c='')=>`<span class="av ${c} ${!p.photo&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${p.photo?`<img alt="" src="${esc(p.photo)}">`:avIn(p.avatar)}</span>`;
+const avHTML=(p,c='')=>{const h=`<span class="av ${c} ${!p.photo&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${p.photo?`<img alt="" src="${esc(p.photo)}">`:avIn(p.avatar)}</span>`;return p===P&&typeof curFrame==='function'?frWrap(h,curFrame()):h};
 function drawMe(){const L=lvl(P.xp);$('#me').innerHTML=P.name?`<span class="coin">${P.coins}</span><span class="small">م${L.n}</span>${avHTML(P,'s')}`:''}
 const shortId=()=>P.id.replace('SC-','');
 const bump=(k,n=1)=>{P.st=P.st||{};P.st[k]=(P.st[k]||0)+n};
@@ -489,7 +510,8 @@ function home(){
    <button class="tile" data-act="daily"><span>★</span><b>التحدي اليومي</b><small>${dd!=null?cdInline():'✅ متاح دلوقتي'}</small></button>
    <button class="tile" data-act="avatars"><span>🛍</span><b>المتجر</b><small>أفاتارات وكروت قوة</small></button>
   </div>
-  <div class="grid2" style="margin-top:14px"><button class="btn g" data-act="achs">🏅 الإنجازات</button><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="settings">⚙️ الإعدادات</button><button class="btn g" data-act="cats" data-arg="home">الخانات</button><button class="btn g" data-act="board">الترتيب</button><button class="btn g" data-act="profile">حسابي</button><button class="btn g" data-act="rules">القواعد</button></div>`,'home');
+  <div class="grid2" style="margin-top:14px"><button class="btn g" data-act="achs">🏅 الإنجازات</button><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="settings">⚙️ الإعدادات</button><button class="btn g" data-act="cats" data-arg="home">الخانات</button><button class="btn g" data-act="board">الترتيب</button><button class="btn g" data-act="profile">حسابي</button><button class="btn g" data-act="rules">📜 القواعد</button><button class="btn g" data-act="frames">🖼 الإطارات</button><button class="btn g" data-act="notebook">📒 دفتر كلماتي</button></div>
+  <div class="helpbar"><button class="btn y" data-act="tutlist">🎬 الشرح خطوة بخطوة</button><button class="btn b" data-act="help">💬 اسأل المساعد</button></div>`,'home');
 }
 function onboard(){
   show(`<div class="card center"><h2>أهلاً بيك!</h2><p class="mute">اختار اسمك وحيوانك وابدأ.</p>
@@ -705,6 +727,7 @@ function final(){
   if(!G.done){G.done=true;
     let correct=0,wrong=0,uniq=0,perfect=false;const perCat={};
     G.res.forEach(r=>{let all=true;G.cats.forEach(c=>{const v=r[G.meI][c]||{pts:0};perCat[c]=(perCat[c]||0)+v.pts;if(v.s==='ok'){correct++;if(!v.shared)uniq++}else{wrong++;all=false}});if(all)perfect=true});
+    markPlayed();
     if(G.mode==='train'){bump('trainGames');P.history.unshift({d:today(),m:'train',o:'solo',s:me.t,vs:'تدريب',L:G.letters.map(showL).join(' ')});P.history=P.history.slice(0,40);save();G.sum={xp:0,coins:0,correct,wrong,perCat,outcome:'solo',up:false};G.newAch=checkAch()}else{
     const before=lvl(P.xp),xp=me.t+correct*2+({win:60,draw:30,solo:20,loss:10}[outcome])+(G.mode==='daily'?40:0)+(G.mode==='online'?25:0);
     const coins=Math.round(me.t/10)+(outcome==='win'?15:3);
@@ -1001,16 +1024,6 @@ function achs(){
   show(`<div class="row sp" style="margin-bottom:6px"><h2>الإنجازات</h2><span class="badge k">${done}/${ACHS.length}</span></div><p class="small mute" style="margin-top:0">كل إنجاز بيديك عملات و XP.</p>
   ${groups.map(g=>{const list=ACHS.filter(a=>a.grp===g),v=stat(list[0].st);return`<div class="card"><h3 style="margin-bottom:8px">${list[0].ic} ${g}</h3>${list.map(a=>{const ok=P.ach.includes(a.id),pc=Math.min(100,Math.round(v/a.n*100));return`<div class="ach ${ok?'on':''}"><span class="achic ${ok?'on':''}">${ok?a.ic:'🔒'}</span><div style="flex:1"><b>${esc(a.name)}</b><div class="small mute">${esc(a.desc)}</div>${ok?'':`<div class="bar" style="height:7px;margin-top:4px"><i style="width:${pc}%"></i></div><div class="small mute">${Math.min(v,a.n)}/${a.n}</div>`}</div><span class="coin">${ok?'✓':'+'+a.c}</span></div>`}).join('')}</div>`}).join('')}`,'achs');
 }
-function rules(){
-  show(`<div class="card"><h2 style="margin-bottom:10px">القواعد</h2>
-  <p>اللعبة بتختار حرف عشوائي، واكتب في كل خانة كلمة تبدأ بيه قبل ما الوقت يخلص. الحرف مبيتكررش في نفس المباراة.</p>
-  <p><b>النقط:</b> صح وفريدة 10، صح ومكررة مع لاعب تاني 5، غلط أو فاضية 0.</p>
-  <p><b>التصحيح الذكي:</b> بيعدّي فرق الهمزات والتاء المربوطة والهاء والألف المقصورة و«ال»، والأخطاء الإملائية البسيطة (قاهره ← القاهرة)، لكن مبيقبلش أي كلمة لمجرد إنها قريبة.</p>
-  <p><b>خانة البلد:</b> لو مفيش دولة بالحرف، اكتب مدينة أو محافظة معروفة (حرف ق: قنا أو قسنطينة) وهتتقبل.</p>
-  <p><b>الاعتراض:</b> لو اللعبة رفضت إجابتك اعترض. ضد الكمبيوتر بيصوّتوا، ومع أصحابك إنتوا اللي بتقرروا، والإجابة المقبولة بتتحفظ.</p>
-  <p><b>Stop! It's Complete:</b> لما تملا كل الخانات اضغط الزرار وتقفل الجولة على الكل. الكمبيوتر وأصحابك أونلاين يقدروا يعملوها كمان!</p>
-  <p style="margin:0"><b>صامتة:</b> اللعبة من غير أي موسيقى أو أصوات، التنبيهات بصرية بس.</p></div>`,'rules');
-}
 
 /* ====== الألوان ====== */
 const PALS=[['auto','كلاسيك (زي الموبايل)',['#fff3df','#e0392b','#17111d']],['light','كلاسيك فاتح',['#fff3df','#e0392b','#ffc233']],['mint','نعناعي مريح',['#eaf6f0','#2f8f6b','#183a30']],['lav','لافندر هادي',['#f2eff9','#7a5cc4','#2a2140']],['sand','رملي للقراءة',['#f3ead6','#b5652b','#3a2e1d']],['sky','سماوي',['#e9f2fb','#2a6fdb','#132a43']],['dark','مظلم',['#17111d','#e0392b','#f6ecdf']],['navy','ليلي أزرق',['#0e1626','#4d8dff','#e6eefb']],['black','أسود كامل (يوفّر البطارية)',['#000','#e0392b','#f2f2f2']]];
@@ -1023,7 +1036,7 @@ function themes(){
 
 /* ====== قائمة سريعة ====== */
 function menu(){const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card"><div class="row" style="margin-bottom:12px">${avHTML(P,'l')}<div style="flex:1"><h3>${esc(P.name)}</h3><span class="small mute">${P.coins} عملة · مستوى ${lvl(P.xp).n}</span></div></div>
-  <div class="grid2"><button class="btn y" data-m="avatars">🦊 غيّر الأفاتار</button><button class="btn k" data-m="photo">📷 صورتك</button><button class="btn g" data-m="themes">🎨 الألوان</button><button class="btn g" data-m="friends">👥 أصدقائي</button><button class="btn g" data-m="achs">🏅 الإنجازات</button><button class="btn g" data-m="profile">👤 حسابي</button><button class="btn g" data-m="notebook">📒 دفتر كلماتي</button><button class="btn g" data-m="settings">⚙️ الإعدادات</button></div>
+  <div class="grid2"><button class="btn y" data-m="avatars">🦊 غيّر الأفاتار</button><button class="btn k" data-m="photo">📷 صورتك</button><button class="btn g" data-m="themes">🎨 الألوان</button><button class="btn g" data-m="friends">👥 أصدقائي</button><button class="btn g" data-m="achs">🏅 الإنجازات</button><button class="btn g" data-m="profile">👤 حسابي</button><button class="btn g" data-m="notebook">📒 دفتر كلماتي</button><button class="btn g" data-m="frames">🖼 الإطارات</button><button class="btn g" data-m="help">💬 المساعدة</button><button class="btn g" data-m="settings">⚙️ الإعدادات</button></div>
   <input type="file" id="upm" accept="image/*" hidden><button class="btn g w" style="margin-top:12px" data-m="x">إغلاق</button></div>`;document.body.appendChild(d);
   d.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(e.target===d){d.remove();return}if(!b)return;const m=b.dataset.m;
     if(m==='photo'){d.querySelector('#upm').click();return}d.remove();if(m!=='x')A[m]()});
@@ -1103,7 +1116,7 @@ function rNext(){
     if(r.ok){RS.good+=r.dbl?2:1;RS.log.push('✅ '+esc(r.a))}else{RS.bad++;RS.log.push((r.timeout?'⏰ الوقت خلص':'❌ '+esc(r.a||''))+sugTxt(r))}
     if(RS.good>=NEED)return rEnd(true);if(RS.bad>=LIVES)return rEnd(false);FX=setTimeout(rNext,350)}});
 }
-function rEnd(win){
+function rEnd(win){markPlayed();
   if(win){bump('rescues');addCoins(50);P.xp+=80}else{addCoins(5);P.xp+=10}save();const got=checkAch();
   show(`<div class="card center"><h2 style="color:${win?'var(--ok)':'var(--bad)'}">${win?'أنقذته! 🎉':'ملحقتوش 😢'}</h2><div class="scene">${sceneSVG(win?0:LIVES,win?'saved':'lost')}</div>
   <p>${win?'+50 عملة و80 XP':'+5 عملة. جرب تاني، المرة الجاية هتلحقه!'}</p><p class="small mute">${RS.log.map(x=>`<span class="badge off">${x}</span>`).join(' ')}</p>
@@ -1127,7 +1140,7 @@ function chNext(note){
       if(nl&&!HARD.includes(nl)||nl&&pickQ(nl)){CH.L=nl}else{CH.L=goodLetter(10);msg='آخر حرف صعب، كمّل بـ«'+showL(CH.L)+'»'}FX=setTimeout(()=>chNext(msg),300)}
     else{CH.lives--;if(CH.lives<=0)return chEnd();FX=setTimeout(()=>chNext((r.timeout?'⏰ الوقت خلص':'❌ «'+esc(r.a||'')+'» مش صح')+sugTxt(r)+' · جرب خانة تانية'),300)}}});
 }
-function chEnd(){bump('chainGames');maxSt('chainBest',CH.chain);const c=Math.round(CH.score/10);addCoins(c);P.xp+=CH.score;save();const got=checkAch();
+function chEnd(){markPlayed();bump('chainGames');maxSt('chainBest',CH.chain);const c=Math.round(CH.score/10);addCoins(c);P.xp+=CH.score;save();const got=checkAch();
   show(`<div class="card center"><h2>خلصت السلسلة</h2><div class="big">🔗 ${CH.chain}</div><p class="mute">أطول سلسلة ليك: ${P.st.chainBest}</p>
   ${CH.words.length?`<div class="trail" style="justify-content:center">${CH.words.map(w=>`<span>${esc(w)}</span>`).join('<i>←</i>')}</div>`:''}
   <p>${CH.score} نقطة · +${c} عملة</p>${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
@@ -1149,7 +1162,7 @@ function ltNext(){
     if(r.ok){const m=r.ms<4000?3:r.ms<8000?2:1,p=10*m*(r.dbl?2:1);LT.score+=p;LT.ok++;LT.last=`✅ +${p}${m>1?' ×'+m:''}`}else LT.last=(r.skip?'⏭ عدّيتها':'❌ '+esc(r.a))+sugTxt(r);
     ltNext()}});
 }
-function ltEnd(){stopTimers();QQ=null;maxSt('lightBest',LT.score);const c=Math.round(LT.score/10);addCoins(c);P.xp+=LT.score;save();const got=checkAch();
+function ltEnd(){stopTimers();QQ=null;markPlayed();maxSt('lightBest',LT.score);const c=Math.round(LT.score/10);addCoins(c);P.xp+=LT.score;save();const got=checkAch();
   show(`<div class="card center"><h2>⚡ خلص الوقت!</h2><div class="big">${LT.score}</div><p class="mute">${LT.ok} إجابة صح بحرف «${showL(LT.L)}» · أعلى نتيجة: ${P.st.lightBest}</p><p>+${c} عملة</p>
   ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
   <div class="grid2"><button class="btn y" data-act="ltgo">تاني!</button><button class="btn g" data-act="home">الرئيسية</button></div></div>`,'ltend');}
@@ -1257,7 +1270,7 @@ function milLife(k){if(!ML||!ML.life[k]||!QQ)return;ML.life[k]=0;const q=ML.q;
   if(k==='aud'){const right=rnd(ws.slice(0,30)),wrong=shuffle(dictCats().filter(c=>c!==q.c)).flatMap(c=>wordsFor(c,q.L)).filter(w=>!ws.includes(w)).slice(0,2);
     if(wrong.length<2)wrong.push(...shuffle(D[catOf(q.c).d].split('،').filter(w=>!starts(w,q.L))).slice(0,2-wrong.length));
     b.innerHTML+=`<p class="small mute" style="margin:10px 0 6px">الجمهور بيقول واحدة من دول:</p><div class="chips">${shuffle([right,...wrong]).map(w=>`<button class="chip" data-act="mpick" data-arg="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}}
-function milEnd(won,r){P.mil[today()].won=won;if(won){addCoins(1000);bump('milWins');ML.won+=1000}save();const got=checkAch();
+function milEnd(won,r){markPlayed();P.mil[today()].won=won;if(won){addCoins(1000);bump('milWins');ML.won+=1000}save();const got=checkAch();
   show(`<div class="card center"><h2 style="color:${won?'var(--ok)':'var(--bad)'}">${won?'🏆 كسبت المليون!':'خسرت 😢'}</h2><div class="big">${ML.won} 🪙</div>
   <p>${won?'جاوبت الـ15 سؤال! خدت كمان 1000 عملة جايزة كبيرة.':`وقفت عند السؤال ${ML.i+1}.${r&&r.sug?` كان ممكن تكتب: <b>${esc(r.sug)}</b>`:''}`}</p>${cdRing('لحد المحاولة الجديدة')}
   ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}<button class="btn g w" data-act="home">الرئيسية</button></div>`,'milend');}
@@ -1274,7 +1287,7 @@ function settings(){
   show(`<h2 style="margin-bottom:12px">⚙️ الإعدادات</h2>
   <div class="card"><div class="row sp"><div style="flex:1"><h3>🧸 وضع الصغيرين</h3><p class="small mute" style="margin:4px 0 0">خانات أسهل، خط أكبر، وقت أطول بنص المدة، من غير الحروف الصعبة ومن غير «أنقذه!».</p></div><button class="tgl ${P.kids?'on':''}" data-act="kids" aria-pressed="${!!P.kids}"><i></i></button></div></div>
   <div class="card"><div class="row sp"><div style="flex:1"><h3>🔤 الحروف الصعبة</h3><p class="small mute" style="margin:4px 0 0">ث ذ ض ظ في الجولات العشوائية.</p></div><button class="tgl ${P.set.hard?'on':''}" data-act="hardtg" aria-pressed="${!!P.set.hard}"><i></i></button></div></div>
-  <div class="grid2"><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="avatars">🦊 الأفاتار</button><button class="btn g" data-act="profile">👤 حسابي</button><button class="btn g" data-act="rules">📜 القواعد</button></div>
+  <div class="grid2"><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="avatars">🦊 الأفاتار</button><button class="btn g" data-act="profile">👤 حسابي</button><button class="btn g" data-act="rules">📜 القواعد</button><button class="btn g" data-act="tutlist">🎬 الشرح</button><button class="btn g" data-act="help">💬 المساعدة</button></div>
   <p class="small mute center" style="margin-top:16px">اللعبة من غير أي أصوات أو موسيقى.</p>`,'settings');}
 
 /* ====== الحيوانات النادرة (رسومات خاصة) ====== */
@@ -1334,6 +1347,137 @@ function tHint(c){if(!G||G.mode!=='train')return;const i=G.cats.indexOf(c),L=Lof
   const x=pick[Math.floor(Math.random()**1.5*Math.min(pick.length,40))];nbAdd(x,c,L);G.hint[c]=(G.hint[c]||0)+1;bump('trainHints');
   setTimeout(()=>{try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},50);box.innerHTML=`<span class="sug">💡 إجابة نموذجية: <b>${esc(x)}</b></span> <button type="button" class="lnk" data-act="tuse" data-arg="${i}|${esc(x)}">اكتبها</button> <button type="button" class="lnk" data-act="thint" data-arg="${esc(c)}">غيرها</button>`}
 
+/* ====== الإطارات حسب أيام اللعب ====== */
+const FRAMES=[[1,'فضي','silver',50],[30,'برونزي','bronze',150],[50,'ذهبي','gold',250],[70,'ألماسي','diamond',400],[100,'زمردي','emerald',600],[140,'ياقوتي','ruby',800],[180,'بلاتيني','platinum',1000],[240,'نيزكي','meteor',1500],[300,'غبار النجوم','stardust',2000],[365,'ستوبيوم الأسطوري','stopium',3000]];
+function daysInit(){if(!P.days){P.days=[...new Set((P.history||[]).map(h=>h.d))];save()}}
+const daysPlayed=()=>(P.days||[]).length;
+const frameIdx=()=>{const d=daysPlayed();let i=-1;FRAMES.forEach((f,j)=>{if(d>=f[0])i=j});return i};
+const curFrame=()=>{const top=frameIdx();if(top<0)return -1;return P.frame!=null&&P.frame<=top?P.frame:top};
+function markPlayed(){daysInit();const t=today();if(P.days.includes(t))return;P.days.push(t);P.frameGot=P.frameGot||[];
+  FRAMES.forEach((f,i)=>{if(daysPlayed()>=f[0]&&!P.frameGot.includes(i)){P.frameGot.push(i);addCoins(f[3]);P.xp+=f[3];P.frame=i;setTimeout(()=>toast(`🖼 إطار جديد: ${f[1]}! +${f[3]} عملة و${f[3]} XP`),600)}});save()}
+const frWrap=(html,i)=>i>=0?`<span class="frm fr-${FRAMES[i][2]}">${html}</span>`:html;
+function frames(){daysInit();const d=daysPlayed(),top=frameIdx(),cur=curFrame();
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>🖼 إطارات الحساب</h2><span class="badge k">${d} يوم</span></div>
+  <div class="card center">${avHTML(P,'l')}<p style="margin:10px 0 0">بقالك <b>${d}</b> يوم بتلعب.${top<FRAMES.length-1?` فاضلك <b>${FRAMES[top+1][0]-d}</b> يوم على إطار «${FRAMES[top+1][1]}».`:' وصلت لأعلى إطار! 👑'}</p>
+  <p class="small mute" style="margin:4px 0 0">أي يوم تخلّص فيه أي جيم بيتحسب، والأيام مش لازم تكون ورا بعض.</p></div>
+  <div class="card">${FRAMES.map(([n,name,id,c],i)=>{const ok=d>=n;return`<div class="frow ${ok?'ok':''}">${frWrap(`<span class="av">${ok?(P.photo?`<img alt="" src="${esc(P.photo)}">`:avIn(P.avatar)):'🔒'}</span>`,i)}<div style="flex:1"><b>${name}</b><div class="small mute">${ok?'مفتوح ✓':`بعد ${n} يوم · فاضل ${n-d} يوم`}</div>${ok?'':`<div class="bar" style="height:6px;margin-top:4px"><i style="width:${Math.min(100,d/n*100)}%"></i></div>`}</div><div class="center"><span class="coin">${c}</span>${ok?`<button class="lnk" data-act="setframe" data-arg="${i}">${cur===i?'✓ مستخدم':'استخدمه'}</button>`:''}</div></div>`}).join('')}</div>`,'frames');}
+
+/* ====== شرح الأوضاع والقواعد ====== */
+const tryBox=(cat,L)=>`<div class="mock"><div class="small mute">جرّب: اكتب <b>${esc(catOf(cat).name)}</b> بحرف «${showL(L)}»</div><input type="text" class="tryin" data-cat="${cat}" data-l="${L}" placeholder="اكتب هنا…"><div class="tryout small"></div></div>`;
+const mk={sign:L=>`<div class="mock center"><div class="sign pop" style="width:110px;font-size:76px;border-width:4px">${showL(L)}</div></div>`,
+  field:(n,v)=>`<div class="mock"><div class="field" style="margin:0"><label>${n}</label><input type="text" value="${esc(v)}" readonly></div></div>`,
+  badges:()=>`<div class="mock row" style="justify-content:center"><span class="st ok">✓ 10 فريدة</span><span class="st ok">✓ 5 مكررة</span><span class="st no">✕ 0 غلط</span><span class="st em">✕ فاضية</span></div>`,
+  btn:(t,c='k')=>`<div class="mock center"><span class="btn ${c}" style="pointer-events:none">${t}</span></div>`,
+  big:(t)=>`<div class="mock center" style="font-size:54px;line-height:1.2">${t}</div>`,
+  scene:d=>`<div class="mock"><div class="scene"><svg viewBox="0 0 300 180" class="scn">${SCN[4].f(d)}</svg></div></div>`};
+const MODES=[
+ {id:'basics',ic:'📖',n:'أساسيات اللعبة',rules:['اللعبة بتختار حرف، وإنت تكتب في كل خانة كلمة تبدأ بالحرف ده قبل ما الوقت يخلص.','صح وفريدة (محدش كتبها غيرك) = 10 نقط. صح ومكررة مع لاعب تاني = 5. غلط أو فاضية = 0.','التصحيح بيعدّي فرق الهمزات والتاء المربوطة والهاء والألف المقصورة و«ال»، وكمان الغلطات الإملائية حتى الشديدة زي «ملوخيا» و«برتؤان».','لو الكلمة مش في القاموس، اللعبة بتدوّر عليها في ويكيبيديا وويكي بيانات وويكاموس (محتاج نت).','في خانة البلد ممكن تكتب مدينة أو محافظة لو مفيش دولة بالحرف.','الخانات اللي عليها نقطة (·) خانات حرة: أي كلمة بالحرف بتتقبل.','لو غلطت أو سبت خانة فاضية بيظهرلك «💡 كان ممكن» وبتتحفظ الكلمة في دفتر كلماتك.','زرار Stop! It\'s Complete بيشتغل لما تملا كل الخانات ويقفل الجولة.'],
+  steps:[['الحرف','العجلة بتلف وتقف على حرف الجولة. لو الحرف معروف من الأول (زي الرحلة) بيظهر على طول.',()=>mk.sign('س')],['اكتب في الخانات','كل خانة اكتب فيها كلمة بالحرف. الشريط اللي فوق بيوريك إنت بتكتب فين حتى لو الكيبورد غطّى الخانة.',()=>mk.field('حيوان','سنجاب')],['جرّب بنفسك','اكتب أي كلمة وشوف اللعبة هتحكم عليها إزاي.',()=>tryBox('animal','س')],['النقط','الإجابة الفريدة أغلى. فكّر في كلمات محدش هيكتبها.',mk.badges],['Stop!','لما تخلّص كل الخانات اضغط الزرار وتقفل الجولة على الكل.',()=>mk.btn("Stop! It's Complete")]]},
+ {id:'solo',ic:'⏱',n:'مع نفسك ضد الوقت',rules:['بتلعب لوحدك والوقت بيعدّ تنازلي.','تقدر تخلّي العجلة تختار الحرف أو تختاره بنفسك من «الحرف ← أختاره بنفسي».','الخانات: تختارها بنفسك أو اللعبة تختار عشوائي بعدد من 3 لـ15.','الوقت من 20 ثانية لـ5 دقايق، أو «تلقائي» (10 ثواني لكل خانة)، واللعبة بتقترح وقت مناسب لعدد الخانات.','كروت القوة شغالة هنا.','أحسن نتيجة ليك بتتسجل.'],
+  steps:[['الإعدادات','اختار الخانات والوقت وعدد الجولات. الوقت المقترح عليه ★.',()=>mk.btn('⏱ الوقت المقترح لـ7 خانات: 1 د','g')],['الحرف','عجلة عشوائية أو تختاره بنفسك من شبكة الحروف.',()=>mk.sign('م')],['جرّب','اكتب أكلة بحرف م.',()=>tryBox('food','م')],['النتيجة','بعد كل جولة تشوف تصحيح كل خانة، وفي الآخر مجموعك وXP وعملات.',mk.badges]]},
+ {id:'bots',ic:'🤖',n:'ضد الكمبيوتر',rules:['تلعب ضد 1 أو 2 أو 3 أو 5 منافسين من الكمبيوتر.','5 مستويات: مبتدئ، سهل، متوسط، صعب، أسطوري. الأسطوري بيعرف تقريبًا كل حاجة بس أحيانًا بيغلط زي البني آدم.','بتشوف كل منافس حل كام خانة من الإجمالي وإنت بتلعب.','الكمبيوتر ممكن يضغط Stop! ويقفل الجولة عليك.','لو اترفضت إجابتك تقدر تعترض والكمبيوتر بيصوّت.'],
+  steps:[['اختار المستوى','من مبتدئ لأسطوري، وكل ما المستوى يعلى الكمبيوتر بيعرف كلمات أكتر.',()=>mk.big('🤖')],['تابع المنافسين','فوق هتلاقي كل منافس وجنبه «3/7» يعني حل 3 خانات من 7.',()=>`<div class="mock"><span class="opp"><span class="av s">🐧</span>يوسف 🤖 <b>3/7</b></span></div>`],['الاعتراض','لو اللعبة رفضت كلمة صح اضغط «اعتراض» والكمبيوتر يصوّت.',()=>mk.btn('اعتراض','b')]]},
+ {id:'local',ic:'👥',n:'أصحاب على نفس الموبايل',rules:['من 2 لـ8 لاعبين، كل واحد يكتب اسمه.','كل لاعب بيلعب دوره لوحده، والحرف بيظهر بس بعد ما يضغط «جاهز» عشان الباقيين ميشوفوش.','في التصحيح تقدروا تضغطوا «قبول» أو «رفض» على أي إجابة لو اتفقتوا.','مفيش عداد خصم هنا عشان الأدوار ورا بعض.'],
+  steps:[['اكتبوا أساميكم','في الإعدادات ضيف كل لاعب باسمه.',()=>mk.field('اللاعب 2','منى')],['سلّم الموبايل','شاشة «دور فلان» بتظهر، ومحدش يبص لحد ما صاحب الدور يضغط جاهز.',()=>mk.btn('جاهز','y')],['قرروا مع بعض','في التصحيح تقدروا تقبلوا أو ترفضوا أي إجابة.',()=>mk.btn('قبول / رفض','g')]]},
+ {id:'teams',ic:'⚔',n:'فرق 2 ضد 2',rules:['4 لاعبين: فريق أحمر وفريق أزرق.','خانات كل جولة بتتقسم بين لاعبين الفريق، وكل لاعب بيشوف نصيبه بس في دوره.','نقط الفريق بتتجمع، والفريق الأعلى يكسب.'],
+  steps:[['الفرق','اكتبوا أسامي الأربعة: اتنين أحمر واتنين أزرق.',()=>mk.big('🔴🔴 ⚔ 🔵🔵')],['قسّموا الشغل','كل لاعب بيجاوب نص الخانات بس في دوره.',()=>mk.field('أكلة','محشي')],['المجموع','في الآخر بيظهر مجموع كل فريق.',()=>mk.big('🔴 70 : 55 🔵')]]},
+ {id:'online',ic:'🌐',n:'أونلاين',rules:['واحد يعمل غرفة ويبعت كودها، والباقي يدخلوا من «ادخل غرفة صاحبك».','لحد 8 لاعبين. المضيف بيختار الخانات والوقت والجولات.','الموبايلات بتكلم بعض مباشرة ببرنامج مجاني (PeerJS)، ومحتاج نت.','بتشوف كل لاعب حل كام خانة، وأي حد يضغط Stop! الجولة بتقفل على الكل.','المضيف يقدر يقبل أو يرفض الإجابات في التصحيح.'],
+  steps:[['اعمل غرفة','أونلاين ← إنشاء غرفة، وهيطلعلك كود.',()=>`<div class="mock center"><div class="code">7K2QX9</div></div>`],['ابعت الكود','زرار واتساب بيبعت الكود لصحابك على طول.',()=>mk.btn('ابعته واتساب')],['ابدأوا','لما الكل يدخل المضيف يضغط ابدأ.',()=>mk.btn('ابدأ المباراة','y')]]},
+ {id:'friends',ic:'🤝',n:'الأصدقاء والتحديات',rules:['كودك بيبدأ بـ SC- وتلاقيه في «أصدقائي والتحديات».','ضيف صاحبك باسمه وكوده.','«تحدي مباشر»: بتوصله دعوة فورًا لو فاتح اللعبة.','«تحدي بكود»: تلعب دلوقتي وتبعتله كود، يلعب نفس الحروف والخانات وقت ما يفضى ويبعتلك كود رد.'],
+  steps:[['كودك','ابعت كودك لصاحبك عشان يضيفك.',()=>`<div class="mock center"><div class="code" style="font-size:24px">SC-7K2QX9</div></div>`],['اتحداه','العب وخد كود تبعته على واتساب.',()=>mk.btn('اعمل تحدي بكود')],['الرد','صاحبك يبعتلك كود الرد، الصقه وتشوف مين كسب.',()=>mk.big('⚔')]]},
+ {id:'mix',ic:'🎲',n:'الجيم العشوائي',rules:['خانات عشوائية وكل خانة بحرف مختلف ظاهر جنبها.','الخانات والحروف بتتغير كل جولة.','تلعب لوحدك أو ضد 1 لـ3 من الكمبيوتر.'],
+  steps:[['كل خانة بحرف','بص على الحرف الأصفر جنب اسم الخانة.',()=>`<div class="mock"><div class="field" style="margin:0"><label><span class="lb2">ك</span> حيوان</label><input type="text" value="كلب" readonly></div></div>`],['جرّب','اكتب فاكهة بحرف ت.',()=>tryBox('fruit','ت')]]},
+ {id:'train',ic:'🎓',n:'وضع التدريب',rules:['جيم عادي من غير وقت.','جنب كل خانة زرار 💡 بيوريك إجابة نموذجية، وتقدر تكتبها أو تطلب غيرها.','مش بيزوّد XP ولا عملات، بس ليه 5 إنجازات.','كل كلمة بتشوفها بتتحفظ في دفتر كلماتك.'],
+  steps:[['من غير وقت','خد راحتك، العداد مكتوب ∞.',()=>mk.big('∞')],['💡 الإجابة النموذجية','اضغط اللمبة جنب أي خانة.',()=>`<div class="mock"><span class="sug">💡 إجابة نموذجية: <b>سنجاب</b></span></div>`]]},
+ {id:'journey',ic:'🗺',n:'رحلة الخريطة',rules:['47 مدينة في 6 مناطق عربية، والصعوبة بتزيد.','كل مرحلة بحرف وخانات ثابتة.','⭐ 40% من النقط · ⭐⭐ 60% · ⭐⭐⭐ 80%. لازم نجمة على الأقل عشان تفتح اللي بعدها.','آخر مدينة في كل منطقة فيها زعيم (الكمبيوتر الأسطوري) لازم تكسبه في جولتين.','النجوم الجديدة بتديك عملات.'],
+  steps:[['الخريطة','المدن ورا بعض، والمقفولة عليها 🔒.',()=>`<div class="mock"><span class="node cur"><span class="dot2">1</span><span><b>القاهرة</b><br><span class="small">⭐⭐☆</span></span></span></div>`],['الزعيم','👑 آخر كل منطقة، لازم تكسبه.',()=>mk.big('👑')]]},
+ {id:'rescue',ic:'🆘',n:'أنقذه!',rules:['شخص في خطر و14 نوع خطر مختلف بيتغيروا كل مرة.','كل سؤال خانة وحرف و15 ثانية.','6 إجابات صح = أنقذته (+50 عملة). 5 غلطات = ملحقتوش.','كل غلطة الخطر بيقرب خطوة على الرسمة.','مقفول في وضع الصغيرين.'],
+  steps:[['الخطر','كل غلطة الخطر بيقرب.',()=>mk.scene(1)],['قرّب أكتر','لو غلطت 5 مرات بتخسر.',()=>mk.scene(4)],['جرّب','اكتب حيوان بحرف ق.',()=>tryBox('animal','ق')]]},
+ {id:'chain',ic:'🔗',n:'سلسلة الكلمات',rules:['كل إجابة لازم تبدأ بآخر حرف من الإجابة اللي قبلها.','الخانة بتتغير كل مرة و15 ثانية لكل كلمة.','3 أرواح، وكل ما السلسلة تطول النقط بتزيد.','لو آخر حرف صعب اللعبة بتختارلك حرف تاني.'],
+  steps:[['السلسلة','سمك ← كرسي ← يوسف ← فراولة…',()=>`<div class="mock"><div class="trail"><span>سمك</span><i>←</i><span>كرسي</span><i>←</i><span>يوسف</span></div></div>`],['الأرواح','عندك 3، كل غلطة بتاخد روح.',()=>mk.big('❤️❤️🖤')]]},
+ {id:'lightning',ic:'⚡',n:'سرعة البرق',rules:['دقيقة واحدة وحرف واحد والخانات بتنزل ورا بعض.','أقل من 4 ثواني = ×3، أقل من 8 = ×2، غير كده ×1.','تقدر تعدّي أي خانة من غير عقاب.'],
+  steps:[['بسرعة!','كل ما تجاوب أسرع النقط بتتضاعف.',()=>mk.big('⚡ ×3')],['عدّي','مش عارف؟ اضغط اللي بعده.',()=>mk.btn('⏭ اللي بعده','g')]]},
+ {id:'mil',ic:'💰',n:'مين هيكسب المليون؟',rules:['15 سؤال، مرة واحدة في اليوم.','الأسئلة ساعات سهلة وساعات صعبة، والأخير أصعب حاجة.','كل إجابة صح بتاخد جايزتها على طول (من 10 لـ1500 عملة) والأخير عليه 1000 زيادة.','أول غلطة بتخرّجك، بس الجوايز اللي خدتها بتفضل معاك.','3 وسائل مساعدة كل واحدة مرة: 🔄 بدّل السؤال، 💡 تلميح، 👥 اسأل الجمهور.','بعد ما تلعب بتظهر ساعة اليوم بالعد التنازلي.'],
+  steps:[['السلم','15 درجة والجايزة بتكبر.',()=>`<div class="mock"><div class="ladder"><span class="top"><b>15</b>1500 🪙</span><span><b>14</b>500 🪙</span><span><b>13</b>400 🪙</span></div></div>`],['المساعدة','3 وسائل، كل واحدة مرة.',()=>mk.btn('🔄 بدّل · 💡 تلميح · 👥 الجمهور','b')]]},
+ {id:'daily',ic:'★',n:'التحدي اليومي وسؤال اليوم',rules:['التحدي اليومي: حرف واحد و6 خانات و60 ثانية، نفس التحدي للكل، مرة في اليوم.','سؤال اليوم: خانة وحرف، إجابة واحدة، والصح بيديك 40 عملة و60 XP.','الاتنين بيتفتحوا الساعة 12 بالليل بتوقيت موبايلك، والعداد بيوريك فاضل قد إيه.'],
+  steps:[['ساعة اليوم','بعد ما تلعب بتظهر دايرة الـ24 ساعة والعد التنازلي.',()=>`<div class="mock center"><b style="font-family:Bungee;font-size:28px">⏳ 05:12:33</b></div>`]]},
+ {id:'rewards',ic:'🎁',n:'الهدايا والموسم والإطارات',rules:['الهدية اليومية بتكبر كل يوم لحد يوم 30، ولو فوّت يوم بتكمّل من مكانك. وهدية رجوع لو غبت أسبوع.','موسم الشهر: 12 تحدي بسيط، وآخره أفاتار أسطوري حصري للشهر.','حيوان نادر مجاني كل شهر من 30 حيوان مخفيين.','إطارات الحساب: 10 إطارات بتتفتح بعدد الأيام اللي لعبت فيها، من الفضي لستوبيوم الأسطوري، وكل إطار بيديك عملات وXP أكتر.'],
+  steps:[['الإطارات','كل ما تلعب أيام أكتر الإطار بيتطور.',()=>`<div class="mock row" style="justify-content:center">${[0,2,3,9].map(i=>frWrap(`<span class="av">${avIn(P.avatar)}</span>`,i)).join('')}</div>`],['الهدية','اضغط استلم كل يوم.',()=>mk.btn('🎁 استلم: 60 عملة','y')]]},
+ {id:'shop',ic:'🛍',n:'المتجر والكروت والدفتر',rules:['أفاتارات مجانية كتير، ومميزة بالعملات أو بالمستوى.','كروت القوة: تجميد الوقت، وقت إضافي، تبديل الحرف، كشف إجابة، دبل النقط.','دفتر كلماتي: كل إجابة نموذجية بتتحفظ، وتراجعها بكروت تقلبها.'],
+  steps:[['كروت القوة','بتظهر تحت العداد وإنت بتلعب.',()=>`<div class="mock">${Object.values(CARDS).slice(0,3).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`]]}
+];
+function rules(){
+  show(`<h2 style="margin-bottom:6px">📜 القواعد</h2><p class="small mute" style="margin-top:0">اضغط على أي وضع تشوف قواعده بالتفصيل.</p>
+  ${MODES.map(m=>`<details class="card rul"><summary><span style="font-size:22px">${m.ic}</span> <b>${m.n}</b></summary><ul>${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><button class="btn g sm" data-act="tut" data-arg="${m.id}">🎬 شرح تفاعلي</button></details>`).join('')}
+  <div class="grid2"><button class="btn y" data-act="tutlist">🎬 الشرح</button><button class="btn b" data-act="help">💬 المساعدة</button></div>`,'rules');}
+let TUT=null;
+function tutList(){show(`<h2 style="margin-bottom:6px">🎬 الشرح خطوة بخطوة</h2><p class="small mute" style="margin-top:0">اختار الوضع اللي عايز تتعلمه.</p><div class="tiles">${MODES.map(m=>`<button class="tile" data-act="tut" data-arg="${m.id}"><span>${m.ic}</span><b>${m.n}</b><small>${m.steps.length} خطوات</small></button>`).join('')}</div>`,'tutlist')}
+function tut(id,i=0){const m=MODES.find(x=>x.id===id);if(!m)return tutList();TUT={id,i};const st=m.steps[i];
+  show(`<div class="row sp" style="margin-bottom:8px"><h2>${m.ic} ${m.n}</h2><button class="btn g sm" data-act="tutlist">كل الشروحات</button></div>
+  <div class="card tutc"><div class="dots">${m.steps.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><span class="small mute">خطوة ${i+1} من ${m.steps.length}</span><h3 style="margin:4px 0 10px">${st[0]}</h3>${st[2]()}<p style="margin:12px 0 0">${st[1]}</p></div>
+  <div class="grid2"><button class="btn g" data-act="tutnav" data-arg="-1" ${i?'':'disabled'}>→ السابق</button>${i<m.steps.length-1?`<button class="btn y" data-act="tutnav" data-arg="1">التالي ←</button>`:`<button class="btn k" data-act="tutgo" data-arg="${id}">جرّبه دلوقتي!</button>`}</div>
+  <details class="card rul" style="margin-top:14px"><summary><b>📜 القواعد كاملة</b></summary><ul>${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`,'tut');
+  document.querySelectorAll('.tryin').forEach(inp=>inp.addEventListener('input',()=>{const o=inp.parentElement.querySelector('.tryout');if(!inp.value.trim()){o.innerHTML='';return}const v=validate(inp.dataset.cat,inp.value,inp.dataset.l);
+    o.innerHTML=v.s==='ok'?`<span class="st ok">✓ صح</span> ${v.note?esc(v.note):''}`:`<span class="st no">✕</span> ${esc(v.why||'')}`}));}
+const TUTGO={basics:()=>setup('solo'),solo:()=>setup('solo'),bots:()=>setup('bots'),local:()=>setup('local'),teams:()=>setup('teams'),online:online,friends:friends,mix:()=>setup('mix'),train:()=>setup('train'),journey:journey,rescue:rescue,chain:chain,lightning:lightning,mil:mil,daily:home,rewards:frames,shop:avatars};
+
+/* ====== المساعدة الذكية ====== */
+const KB=[
+ [['مظلم','دارك','ليلي','اسود','غامق','غامقه','الوان','الألوان','لون','ثيم','نمط','شكل'],'تقدر تغيّر ألوان اللعبة من 🎨 الألوان: فيه 9 أنماط منهم مظلم وليلي أزرق وأسود كامل.',['🎨 افتح الألوان','themes']],
+ [['صغيرين','اطفال','طفل','عيال','صغار'],'وضع الصغيرين في ⚙️ الإعدادات: خانات أسهل وخط أكبر ووقت أطول ومن غير حروف صعبة.',['⚙️ الإعدادات','settings']],
+ [['اسم','اسمي','تغيير الاسم','يوزر'],'غيّر اسمك من 👤 حسابي. بعد التغيير مش هتقدر تغيّره تاني قبل 14 يوم، وأسمائك القديمة بتتسجل.',['👤 حسابي','profile']],
+ [['صوره','صورتي','افتار','افاتار','حيوان','شكلي'],'غيّر الأفاتار أو حط صورتك من القائمة اللي بتفتح لما تضغط على صورتك فوق، أو من 🛍 المتجر.',['🦊 الأفاتارات','avatars']],
+ [['اطار','برواز','فضي','ذهبي','الماس','زمرد','ايام'],'الإطارات بتتفتح بعدد الأيام اللي لعبت فيها: فضي من أول يوم، برونزي 30، ذهبي 50، ألماسي 70… لحد ستوبيوم الأسطوري 365 يوم.',['🖼 الإطارات','frames']],
+ [['نقط','نقاط','تتحسب','فريده','مكرره','سكور'],'الإجابة الصح الفريدة بـ10، والمكررة مع لاعب تاني بـ5، والغلط أو الفاضية بصفر.',null],
+ [['اعتراض','رفض','مقبول','قاموس','غلط','صح'],'لو اللعبة رفضت كلمة صح اضغط «اعتراض». وكمان اللعبة بتدوّر على أي كلمة مش في القاموس في ويكيبيديا وويكي بيانات وويكاموس لو عندك نت.',null],
+ [['املاء','املائي','غلطه','همزه','تاء'],'اللعبة بتفهم الغلطات الإملائية حتى الشديدة زي «ملوخيا» و«مكارونه»، وبتعدّي الهمزات والتاء المربوطة و«ال».',null],
+ [['اونلاين','غرفه','كود الغرفه','نت','انترنت','بعيد'],'من 🌐 أونلاين اعمل غرفة وابعت كودها، أو ادخل غرفة صاحبك بكوده. محتاج نت.',['🌐 أونلاين','online']],
+ [['صاحب','صحاب','اصدقاء','اضيف','تحدي','كود'],'من 🤝 أصدقائي والتحديات: ضيف صاحبك بكوده (SC-…)، واتحداه مباشر أو بكود يلعبه وقت ما يفضى.',['🤝 الأصدقاء','friends']],
+ [['نفس الموبايل','جهاز واحد','دور','لمه'],'«أصحاب على نفس الموبايل»: كل واحد يكتب اسمه ويلعب دوره والحرف مخفي عن الباقيين.',['👥 العب','setup:local']],
+ [['فرق','فريق','2 ضد 2','اتنين ضد اتنين'],'«فرق 2 ضد 2»: 4 لاعبين على موبايل واحد، وكل فريق بيقسم الخانات بين لاعبينه.',['⚔ الفرق','setup:teams']],
+ [['كمبيوتر','بوت','مستوى','اسطوري','صعب'],'ضد الكمبيوتر فيه 5 مستويات من مبتدئ لأسطوري، والأسطوري ساعات بيغلط زي البني آدم.',['🤖 العب','setup:bots']],
+ [['وقت','ثانيه','دقيقه','تايمر','عداد'],'الوقت من 20 ثانية لـ5 دقايق أو «تلقائي». واللعبة بتقترح وقت مناسب لعدد الخانات عليه ★. ولو عايز من غير وقت خالص جرّب وضع التدريب.',null],
+ [['حرف','الحرف','عجله','اختار الحرف'],'العجلة بتختار الحرف. في «مع نفسك ضد الوقت» تقدر تختاره بنفسك من «الحرف ← أختاره بنفسي». والحروف الصعبة (ث ذ ض ظ) بتشغّلها من الإعدادات.',null],
+ [['خانات','خانه','فئات','اضيف خانه'],'من «الخانات» تختار اللي يعجبك، أو مجموعات جاهزة، أو تضيف خانة من ابتكارك وتحفظ مجموعاتك.',['الخانات','cats']],
+ [['تدريب','تمرين','اتعلم'],'وضع التدريب من غير وقت، وجنب كل خانة 💡 بيوريك إجابة نموذجية، ومش بيزوّد XP ولا عملات.',['🎓 التدريب','setup:train']],
+ [['دفتر','كلماتي','كلمات اتعلمتها'],'دفتر كلماتي بيحفظ كل إجابة نموذجية شفتها، وتراجعها بكروت تقلبها.',['📒 الدفتر','notebook']],
+ [['مليون','المليون','مساعده','الجمهور'],'«مين هيكسب المليون؟»: 15 سؤال مرة في اليوم، وأول غلطة تخرّجك، و3 وسائل مساعدة: بدّل وتلميح والجمهور.',['💰 المليون','mil']],
+ [['انقذه','انقاذ','مشنقه','خطر'],'«أنقذه!»: جاوب 6 صح قبل ما تغلط 5 مرات، وفيه 14 نوع خطر.',['🆘 أنقذه','rescue']],
+ [['سلسله','اخر حرف'],'سلسلة الكلمات: كل كلمة تبدأ بآخر حرف من اللي قبلها، وعندك 3 أرواح.',['🔗 السلسلة','chain']],
+ [['برق','سرعه','سريع'],'سرعة البرق: دقيقة وحرف واحد، وكل ما تجاوب أسرع النقط بتتضاعف لحد ×3.',['⚡ البرق','lightning']],
+ [['رحله','خريطه','مدن','نجوم','زعيم'],'رحلة الخريطة: 47 مدينة، اكسب نجمة على الأقل عشان تفتح اللي بعدها، وآخر كل منطقة زعيم.',['🗺 الرحلة','journey']],
+ [['عشوائي','حروف مختلفه','ميكس'],'الجيم العشوائي: كل خانة بحرف مختلف والخانات بتتغير كل جولة.',['🎲 العشوائي','setup:mix']],
+ [['هديه','هدايا','يوميه','استلم'],'الهدية اليومية بتكبر لحد يوم 30، ولو فوّت يوم بتكمّل من مكانك، وفيه هدية رجوع لو غبت أسبوع.',['🏠 الرئيسية','home']],
+ [['موسم','شهر','شهري'],'موسم الشهر: 12 تحدي بسيط وآخره أفاتار أسطوري حصري للشهر ده بس.',['🏆 الموسم','season']],
+ [['نادر','كوكا','لوريس','نادره'],'كل شهر حيوان نادر مجاني من 30 حيوان مخفيين، استلمه من المتجر.',['🦦 المتجر','avatars']],
+ [['كروت','كارت','قوه','تجميد'],'كروت القوة من 🛍 المتجر: تجميد الوقت، وقت إضافي، تبديل الحرف، كشف إجابة، دبل النقط.',['🛍 المتجر','avatars']],
+ [['عملات','فلوس','عمله','كوينز'],'العملات بتكسبها من المباريات والإنجازات والهدايا والتحديات، وبتشتري بيها أفاتارات وكروت.',null],
+ [['مستوى','xp','خبره','لقب','القاب'],'كل مباراة بتديك XP، والمستويات 8 من «مبتدئ» لـ«ملك الحروف».',['👤 حسابي','profile']],
+ [['انجاز','انجازات'],'فيه أكتر من 100 إنجاز، وكل واحد بيديك عملات وXP.',['🏅 الإنجازات','achs']],
+ [['تحدي يومي','سؤال اليوم','بكره','24','ساعه','يتفتح'],'التحدي اليومي وسؤال اليوم والمليون بيتفتحوا الساعة 12 بالليل بتوقيت موبايلك، والعداد بيوريك فاضل قد إيه.',null],
+ [['صوت','موسيقى','اغاني'],'اللعبة من غير أي أصوات أو موسيقى خالص.',null],
+ [['كيبورد','لوحه المفاتيح','مش شايف'],'لو الكيبورد غطّى الخانة، بص على الشريط اللي فوق: بيوريك اسم الخانة واللي بتكتبه، وفيه ▲▼ تنقل بيهم.',null],
+ [['امسح','مسح','ابدأ من الاول','ريسيت'],'تقدر تمسح الحساب من آخر صفحة 👤 حسابي. خلي بالك كل التقدم هيتمسح.',['👤 حسابي','profile']],
+ [['شرح','توتوريال','ازاي العب','مش فاهم'],'افتح 🎬 الشرح واختار أي وضع تشوف شرحه خطوة بخطوة.',['🎬 الشرح','tutlist']]];
+const STOP=new Set(['ازاي','اعمل','عايز','عاوز','ممكن','فين','ايه','هل','في','من','على','ده','دي','انا','اللعبه','لعبه','كيف','ماذا','اريد','عن','يا','لو','مع','و']);
+const toks=q=>norm(q).replace(/[؟?!.,،]/g,' ').split(' ').map(w=>w.startsWith('ال')&&w.length>3?w.slice(2):w).filter(w=>w&&!STOP.has(w));
+function helpAnswer(q){const nq=norm(q),tq=toks(q);
+  const on=/(شغل|فعل|افتح|حط|اعمل)/.test(nq),off=/(اقفل|الغي|طفي|شيل|وقف|بطل)/.test(nq);
+  if((on||off)&&/(مظلم|دارك|ليلي|اسود|غامق)/.test(nq)){P.pal=off?'auto':'dark';save();applyPal();return{a:off?'رجّعت الألوان للكلاسيك ✓':'شغّلت الوضع المظلم ✓ تقدر تختار نمط تاني من الألوان.',act:['🎨 الألوان','themes']}}
+  if((on||off)&&/(صغيرين|اطفال)/.test(nq)){P.kids=!off;save();applyKids();return{a:P.kids?'شغّلت وضع الصغيرين ✓':'قفلت وضع الصغيرين ✓',act:['⚙️ الإعدادات','settings']}}
+  if((on||off)&&/(صعبه|ثذضظ)/.test(nq)){P.set.hard=!off;save();return{a:P.set.hard?'شغّلت الحروف الصعبة ✓':'قفلت الحروف الصعبة ✓',act:null}}
+  const sc=KB.map(([ks,a,act])=>{let s=0;for(const k of ks){let nk=norm(k);if(!nk.includes(' ')&&nk.startsWith('ال')&&nk.length>3)nk=nk.slice(2);if(nk.includes(' ')){if(nq.includes(nk))s+=3;continue}for(const t of tq){if(t===nk)s+=3;else if(t.length>=3&&(t.startsWith(nk)||nk.startsWith(t)))s+=2;else if(t.length>=4&&lev(t,nk)<=1)s+=1.5}}return{s,a,act}}).sort((x,y)=>y.s-x.s);
+  if(sc[0].s<1.5)return{a:'مش متأكد فهمت قصدك 🤔 جرّب تسأل بطريقة تانية، أو اختار من الأسئلة دي.',act:['🎬 الشرح','tutlist'],more:true};
+  return{a:sc[0].a,act:sc[0].act,also:sc.slice(1,3).filter(x=>x.s>=2&&x.s>=sc[0].s*.6).map(x=>x.a)}}
+let HLOG=[];
+function help(){show(`<h2 style="margin-bottom:6px">💬 المساعدة</h2><p class="small mute" style="margin-top:0">اسأل عن أي حاجة في اللعبة: قاعدة، إعداد، أو إزاي تعمل حاجة. وتقدر تقوله «شغّل الوضع المظلم» مثلًا.</p>
+  <div class="chat" id="chat">${HLOG.length?HLOG.map(m=>m.html).join(''):`<div class="msg bot">أهلًا ${esc(P.name)} 👋 أنا مساعد اللعبة. اسألني بأي طريقة.</div>`}</div>
+  <div class="chips" style="margin:10px 0">${['إزاي النقط بتتحسب؟','شغّل الوضع المظلم','إزاي ألعب مع صاحبي أونلاين؟','إيه هي الإطارات؟','وضع الصغيرين فين؟'].map(x=>`<button class="chip" data-act="hask" data-arg="${x}">${x}</button>`).join('')}</div>
+  <form id="hf" class="row" style="flex-wrap:nowrap"><input type="text" id="hq" placeholder="اكتب سؤالك…" style="flex:1" autocomplete="off"><button class="btn y">إرسال</button></form>`,'help');
+  $('#hf').addEventListener('submit',e=>{e.preventDefault();const q=$('#hq').value.trim();if(q)hAsk(q)});const c=$('#chat');c.scrollTop=c.scrollHeight}
+function hAsk(q){const r=helpAnswer(q);const actBtn=r.act?`<button class="btn k sm" data-act="hgo" data-arg="${r.act[1]}" style="margin-top:6px">${r.act[0]}</button>`:'';
+  HLOG.push({html:`<div class="msg me">${esc(q)}</div>`});HLOG.push({html:`<div class="msg bot">${esc(r.a)}${(r.also||[]).map(x=>`<div class="small mute" style="margin-top:6px">وكمان: ${esc(x)}</div>`).join('')}${actBtn?'<br>'+actBtn:''}</div>`});HLOG=HLOG.slice(-30);help();setTimeout(()=>{const i=$('#hq');if(i)i.focus()},50)}
+
 /* ====== الأحداث ====== */
 const A={
   home,profile,board,rules,daily,final,friends,online,reviewall:reviewAll,next:nextAct,
@@ -1381,6 +1525,8 @@ const A={
     const W=14*864e5,left=P.nameAt?W-(Date.now()-P.nameAt):0;if(left>0)return toast('تقدر تغيّر اسمك تاني بعد '+Math.ceil(left/864e5)+' يوم');
     ask('تغيّر اسمك لـ«'+n+'»؟','مش هتقدر تغيّره تاني قبل 14 يوم، واسمك القديم هيتسجل في سجل أسمائك.',()=>{P.oldNames=P.oldNames||[];P.oldNames.unshift({n:P.name,d:today()});P.name=n;P.nameAt=Date.now();if(P.locals[0]!==undefined)P.locals[0]=n;save();profile();toast('الاسم اتغير ✓')},'غيّر')},
   pickav:a=>{P.avatar=a;P.photo='';save();keep(SCR==='avatars'?avatars:profile)},
+  frames,help,rules,tutlist:()=>tutList(),tut:id=>tut(id,0),tutnav:d=>tut(TUT.id,TUT.i+(+d)),tutgo:id=>(TUTGO[id]||home)(),
+  setframe:i=>{P.frame=+i;save();keep(frames)},hask:q=>hAsk(q),hgo:x=>x.includes(':')?setup(x.split(':')[1]):(A[x]||home)(),
   notebook,settings,season,mil,raregift:()=>rareGift(),
   thint:c=>tHint(c),tuse:a=>{const [i,w]=a.split('|');const el=$('#c'+i);if(el){el.value=w;el.dispatchEvent(new Event('input',{bubbles:true}))}},
   nbcards:()=>nbCards(),nbflip:()=>{const f=$('#fl');if(f&&NBF)f.innerHTML=`<span class="small mute">${esc(catOf(NBF.c).name)} بحرف «${showL(NBF.L)}»</span><b style="font-size:34px;margin-top:8px">${esc(NBF.w)}</b>`},
@@ -1415,7 +1561,7 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
  if(window.visualViewport){const vv=visualViewport;const f=()=>setKb(innerHeight-vv.height-vv.offsetTop);vv.addEventListener('resize',f);vv.addEventListener('scroll',f)}}
 
 /* ====== البداية ====== */
-applyPal();applyKids();giftInit();seasonInit();
+applyPal();applyKids();giftInit();seasonInit();daysInit();
 const sp=$('#splash');const hideSplash=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)};
 sp.addEventListener('click',hideSplash);setTimeout(hideSplash,matchMedia('(prefers-reduced-motion:reduce)').matches?300:2100);
 home();
