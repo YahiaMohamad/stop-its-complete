@@ -146,6 +146,12 @@ body.playing main{padding-bottom:calc(55vh + var(--kb,0px))}
 .ach{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ach:last-child{border:0}
 .achic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--soft);flex:none;filter:grayscale(1);opacity:.6}.achic.on{filter:none;opacity:1;background:var(--yel)}
 h3.sec{margin:18px 0 10px}
+.cdw{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:8px 12px;text-align:start}
+.cdw .cdr{width:74px;height:74px;flex:none}.cdw.big{flex-direction:column;text-align:center;background:none;padding:0}.cdw.big .cdr{width:min(56vw,200px);height:auto}
+.cdr .trk{fill:none;stroke:var(--line);stroke-width:10}.cdr .arc{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .9s linear}.cdr .tick{stroke:var(--mute);stroke-width:1.5;opacity:.5}
+.cdr .orbbg{fill:var(--card);stroke:var(--ink);stroke-width:2}.cdt{display:flex;flex-direction:column;line-height:1.25}.cdt b{font-family:Bungee,Lalezar,monospace;font-size:24px;letter-spacing:1px;direction:ltr;text-align:start}
+.cdw.big .cdt b{font-size:clamp(30px,9vw,44px);text-align:center}.cdt small{color:var(--mute);font-size:12px}
+.cdw.soon .cdt b{color:var(--ok);animation:bl 1s infinite alternate}.cdin b{font-family:Bungee,monospace;direction:ltr;display:inline-block;font-size:12px}
 .hide{display:none}.field .th{grid-column:1/-1}.field .th:empty{display:none}
 .hintb{width:48px;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--yel);font-size:22px;flex:none;cursor:pointer}
 .av svg{width:100%;height:100%;display:block}
@@ -311,7 +317,24 @@ const IDX={};for(const k in D){const m=new Map();D[k].split('،').forEach(w=>m.s
 const catOf=id=>CATS.find(c=>c.id===id)||P.customCats.find(c=>c.id===id)||(typeof NET!=='undefined'&&NET.tmpCats.find(c=>c.id===id))||{id,name:String(id),group:G6};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* ====== ساعة اليوم: العد التنازلي لحد ما التحديات اليومية تتفتح ====== */
+const msLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n};
+const hms=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return[h,m,x].map(v=>String(v).padStart(2,'0')).join(':')};
+function cdRing(label,big){const R=50,C=2*Math.PI*R;return`<div class="cdw ${big?'big':''}"><svg viewBox="0 0 120 120" class="cdr" aria-hidden="true">
+  <defs><linearGradient id="cdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset="1" stop-color="#e0392b"/></linearGradient></defs>
+  <circle cx="60" cy="60" r="${R}" class="trk"/>${Array.from({length:24},(_,i)=>`<line x1="60" y1="${i%6?8:5}" x2="60" y2="13" transform="rotate(${i*15} 60 60)" class="tick"/>`).join('')}
+  <circle cx="60" cy="60" r="${R}" class="arc" stroke="url(#cdg)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" transform="rotate(-90 60 60)"/>
+  <g class="orb"><circle r="9" class="orbbg"/><text text-anchor="middle" dominant-baseline="central" font-size="12" class="orbi">☀️</text></g></svg>
+  <div class="cdt"><span class="small">⏳ بيتفتح كمان</span><b data-cd>${hms(msLeft())}</b><small>${label}</small></div></div>`}
+const cdInline=()=>`<span class="cdin">⏳ <b data-cd>${hms(msLeft())}</b></span>`;
+function cdTick(){const left=msLeft(),frac=1-left/864e5,now=new Date(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-cd]').forEach(e=>e.textContent=hms(left));
+  document.querySelectorAll('.cdw').forEach(w=>{const a=w.querySelector('.arc'),o=w.querySelector('.orb'),i=w.querySelector('.orbi');if(!a)return;const C=2*Math.PI*50;
+    a.style.strokeDashoffset=(C*(1-frac)).toFixed(1);const ang=(frac*360-90)*Math.PI/180;o.setAttribute('transform',`translate(${(60+50*Math.cos(ang)).toFixed(1)} ${(60+50*Math.sin(ang)).toFixed(1)})`);
+    i.textContent=h>=6&&h<18?'☀️':'🌙';w.classList.toggle('soon',left<36e5)});
+  if(left<1200&&!cdTick.fired){cdTick.fired=true;setTimeout(()=>{cdTick.fired=false;toast('🔓 يوم جديد! التحديات اليومية اتفتحت');if(['home','mil','dailyLocked'].includes(SCR))home()},1500)}}
+setInterval(cdTick,1000);
 const str=(v,n)=>String(v??'').slice(0,n);
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('تم النسخ')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('تم النسخ')}catch(_){toast('انسخ يدويًا')}a.remove()}}
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
@@ -433,7 +456,7 @@ function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HAR
 let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
-function show(html,name=''){stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');SCR=name;app().innerHTML=html;drawMe();window.scrollTo(0,0)}
+function show(html,name=''){setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');SCR=name;app().innerHTML=html;drawMe();window.scrollTo(0,0)}
 
 function home(){
   if(!P.name)return onboard();
@@ -455,7 +478,7 @@ function home(){
   <h3 class="sec">أوضاع مميزة</h3>
   <div class="tiles">
    <button class="tile" data-act="setup" data-arg="train"><span>🎓</span><b>وضع التدريب</b><small>من غير وقت ومع إجابات نموذجية</small></button>
-   <button class="tile" data-act="mil"><span>💰</span><b>مين هيكسب المليون؟</b><small>${(P.mil||{})[today()]?'ارجع بكرة':'محاولة النهارده متاحة'}</small></button>
+   <button class="tile" data-act="mil"><span>💰</span><b>مين هيكسب المليون؟</b><small>${(P.mil||{})[today()]?cdInline():'✅ محاولة النهارده متاحة'}</small></button>
    <button class="tile" data-act="season"><span>🏆</span><b>موسم الشهر</b><small>${(()=>{try{seasonInit();return sPts()+'/100 · '+seasonAv()[0]}catch(e){return''}})()}</small></button>
    <button class="tile" data-act="notebook"><span>📒</span><b>دفتر كلماتي</b><small>${(P.nb||[]).length} كلمة</small></button>
    <button class="tile" data-act="setup" data-arg="mix"><span>🎲</span><b>الجيم العشوائي</b><small>كل خانة بحرف مختلف</small></button>
@@ -463,7 +486,7 @@ function home(){
    ${P.kids?'':`<button class="tile" data-act="rescue"><span>🆘</span><b>أنقذه!</b><small>${SCN.length} نوع خطر</small></button>`}
    <button class="tile" data-act="chain"><span>🔗</span><b>سلسلة الكلمات</b><small>أطول سلسلة ${(P.st||{}).chainBest||0}</small></button>
    <button class="tile" data-act="lightning"><span>⚡</span><b>سرعة البرق</b><small>أعلى نتيجة ${(P.st||{}).lightBest||0}</small></button>
-   <button class="tile" data-act="daily"><span>★</span><b>التحدي اليومي</b><small>${dd!=null?'لعبته: '+dd:'محاولة واحدة'}</small></button>
+   <button class="tile" data-act="daily"><span>★</span><b>التحدي اليومي</b><small>${dd!=null?cdInline():'✅ متاح دلوقتي'}</small></button>
    <button class="tile" data-act="avatars"><span>🛍</span><b>المتجر</b><small>أفاتارات وكروت قوة</small></button>
   </div>
   <div class="grid2" style="margin-top:14px"><button class="btn g" data-act="achs">🏅 الإنجازات</button><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="settings">⚙️ الإعدادات</button><button class="btn g" data-act="cats" data-arg="home">الخانات</button><button class="btn g" data-act="board">الترتيب</button><button class="btn g" data-act="profile">حسابي</button><button class="btn g" data-act="rules">القواعد</button></div>`,'home');
@@ -742,7 +765,7 @@ const qWord=c=>{const n=catOf(c).name;return n.startsWith('شيء')||n.startsWit
 function qotdCard(){const q=qotdToday(),a=(P.qotd||{})[today()];
   return`<div class="card qotd"><div class="row sp"><h3>❓ سؤال اليوم</h3><span class="coin">+40</span></div>
   <p style="margin:6px 0 10px;font-size:18px">اذكر <b>${esc(catOf(q.c).name)}</b> يبدأ بحرف <b class="disp" style="color:var(--red);font-size:26px">«${showL(q.L)}»</b></p>
-  ${a?`<p style="margin:0">${a.ok?'✅':'❌'} إجابتك: <b>${esc(a.a)}</b> · ${a.ok?'صح! خدت الجايزة':'مش صح، جرب بكرة'}</p>`:`<div class="row" style="flex-wrap:nowrap"><input type="text" id="qa" maxlength="30" placeholder="إجابتك…" style="flex:1"><button class="btn y" data-act="qotd">جاوب</button></div><p class="small mute" style="margin:6px 0 0">محاولة واحدة في اليوم، وسؤال جديد كل يوم.</p>`}</div>`}
+  ${a?`<p style="margin:0 0 8px">${a.ok?'✅':'❌'} إجابتك: <b>${esc(a.a)}</b> · ${a.ok?'صح! خدت الجايزة':'مش صح'}</p>${cdRing('لحد سؤال بكرة')}`:`<div class="row" style="flex-wrap:nowrap"><input type="text" id="qa" maxlength="30" placeholder="إجابتك…" style="flex:1"><button class="btn y" data-act="qotd">جاوب</button></div><p class="small mute" style="margin:6px 0 0">محاولة واحدة في اليوم، وسؤال جديد كل يوم.</p>`}</div>`}
 async function answerQotd(){
   const q=qotdToday(),a=($('#qa')||{}).value||'';if(!a.trim())return toast('اكتب إجابتك');
   if((P.qotd||{})[today()])return;
@@ -755,7 +778,7 @@ async function answerQotd(){
 
 /* ====== التحدي اليومي ====== */
 function daily(){
-  if(P.daily[today()]!=null)return toast('لعبت تحدي النهارده. ارجع بكرة!');
+  if(P.daily[today()]!=null){show(`<div class="card center"><h2>★ التحدي اليومي</h2><p class="mute" style="margin:4px 0 12px">لعبته النهارده وجبت <b>${P.daily[today()]}</b> نقطة.</p>${cdRing('لحد التحدي الجديد',1)}<button class="btn g w" style="margin-top:14px" data-act="home">الرئيسية</button></div>`,'dailyLocked');return cdTick()}
   const r=mulberry(+today().replace(/-/g,'')),pool=CATS.filter(c=>c.d).map(c=>c.id),cs=[];
   while(cs.length<6){const c=pool[Math.floor(r()*pool.length)];if(!cs.includes(c))cs.push(c)}
   const easy=LETTERS.filter(l=>!HARD.includes(l)),L=easy[Math.floor(r()*easy.length)];
@@ -1177,7 +1200,7 @@ function giftCard(){if(!P.gift)giftInit();const g=P.gift,can=g.last!==today(),ne
   return`${rg?`<div class="card gift row" style="flex-wrap:nowrap"><span style="font-size:34px">🦦</span><div style="flex:1"><b>حيوان نادر جديد مستنيك!</b><div class="small mute">هدية الشهر، محدش يعرف هو إيه</div></div><button class="btn k sm" data-act="raregift">افتحه</button></div>`:''}${P.backGift?`<div class="card gift"><h3>👋 وحشتنا! هدية الرجوع</h3><p style="margin:6px 0">غبت ${P.backGift} يوم، خد هدية ترحيب: <b>200 عملة + 2 كروت قوة</b></p><button class="btn k w" data-act="backgift">استلم هدية الرجوع</button></div>`:''}
   <div class="card gift"><div class="row sp"><h3>🎁 هدية اليوم</h3><span class="small mute">يوم ${cur} من 30</span></div>
   <div class="gdays">${Array.from({length:30},(_,i)=>`<i class="${i<g.day%30||(g.day%30===0&&g.day>0&&!can)?'on':''} ${i+1===next&&can?'now':''} ${(i+1)%5===0?'big':''}">${(i+1)%5===0?'🎁':''}</i>`).join('')}</div>
-  ${can?`<button class="btn y w" style="margin-top:10px" data-act="gift">استلم: ${gf.coins} عملة${gf.card?` + ${gf.card} كارت قوة`:''}</button>`:`<p class="small mute" style="margin:8px 0 0">استلمت هدية النهارده ✓ ارجع بكرة لهدية يوم ${next}${next===30?' (الهدية الكبيرة!)':''}. لو فوّت يوم بتكمّل من مكانك.</p>`}</div>`}
+  ${can?`<button class="btn y w" style="margin-top:10px" data-act="gift">استلم: ${gf.coins} عملة${gf.card?` + ${gf.card} كارت قوة`:''}</button>`:`<div style="margin-top:10px">${cdRing('لحد هدية يوم '+next+(next===30?' 🎁 الكبيرة':''))}</div><p class="small mute" style="margin:6px 0 0">استلمت هدية النهارده ✓ ولو فوّت يوم بتكمّل من مكانك.</p>`}</div>`}
 function giveCards(n){const ks=Object.keys(CARDS);P.cards=P.cards||{};const got=[];for(let i=0;i<n;i++){const k=rnd(ks);P.cards[k]=(P.cards[k]||0)+1;got.push(CARDS[k][0])}return got}
 function claimGift(){giftInit();const g=P.gift;if(g.last===today())return;const d=(g.day%30)+1,gf=giftOf(d);g.day=d;g.last=today();addCoins(gf.coins);const c=gf.card?giveCards(gf.card):[];bump('gifts');save();checkAch();
   toast(`🎁 يوم ${d}: +${gf.coins} عملة${c.length?' و'+c.join(' '):''}`);home()}
@@ -1213,11 +1236,12 @@ function milQ(i,lvl){const tries=40;for(let t=0;t<tries;t++){
   return{c,L,lvl}}return{c:'animal',L:'ا',lvl}}
 function milLevel(i){if(i===14)return'final';let b=i<5?0:i<10?1:2;const r=Math.random();if(r<.2)b=Math.max(0,b-1);else if(r>.8)b=Math.min(2,b+1);return['easy','mid','hard'][b]}
 function mil(){P.mil=P.mil||{};const t=P.mil[today()];
+  if(t){show(`<div class="card center"><h2>💰 مين هيكسب المليون؟</h2><p class="mute" style="margin:4px 0 12px">لعبتها النهارده: وصلت للسؤال ${t.q}${t.won?' وكسبت المليون! 🏆':''}</p>${cdRing('لحد المحاولة الجديدة',1)}<button class="btn g w" style="margin-top:14px" data-act="home">الرئيسية</button></div>`,'mil');return}
   show(`<div class="card center"><h2>💰 مين هيكسب المليون؟</h2><p>15 سؤال، كل سؤال خانة وحرف. الأسئلة ساعات سهلة وساعات صعبة، والسؤال الأخير أصعب حاجة.</p>
   <p class="small">كل إجابة صح بتاخد جايزتها على طول. <b>لو غلطت بتخسر وتخرج.</b> وبتلعبها مرة واحدة في اليوم.</p>
   <div class="ladder">${MPRIZE.map((p,i)=>`<span class="${i===14?'top':''}"><b>${i+1}</b>${p} 🪙</span>`).reverse().join('')}</div>
   <p class="small">وسائل مساعدة خاصة بالتحدي، كل واحدة مرة: 🔄 بدّل السؤال · 💡 تلميح · 👥 اسأل الجمهور</p>
-  ${t?`<p class="mute">لعبتها النهارده: وصلت للسؤال ${t.q}${t.won?' وكسبت المليون! 🏆':''}. ارجع بكرة.</p><button class="btn g w" data-act="home">الرئيسية</button>`:`<button class="btn y w" data-act="milgo">ابدأ</button>`}</div>`,'mil');}
+  ${t?`<p class="mute">لعبتها النهارده: وصلت للسؤال ${t.q}${t.won?' وكسبت المليون! 🏆':''}.</p>${cdRing('لحد المحاولة الجديدة',1)}<button class="btn g w" style="margin-top:14px" data-act="home">الرئيسية</button>`:`<button class="btn y w" data-act="milgo">ابدأ</button>`}</div>`,'mil');}
 function milStart(){P.mil=P.mil||{};if(P.mil[today()])return;ML={i:0,won:0,life:{swap:1,hint:1,aud:1}};P.mil[today()]={q:1,won:false};bump('milGames');save();milNext()}
 function milNext(q){const i=ML.i,lvl=q?q.lvl:milLevel(i);q=q||milQ(i,lvl);ML.q=q;const LV={easy:['سهل','ok'],mid:['متوسط','mid'],hard:['صعب','bad'],final:['السؤال الأخير 🔥','bad']}[lvl];
   const top=`<div class="card" style="padding:10px"><div class="row sp"><b>السؤال ${i+1} من 15</b><span class="lvl ${LV[1]}">${LV[0]}</span><b>${MPRIZE[i]} 🪙</b></div><div class="small mute">كسبت لحد دلوقتي: ${ML.won} عملة</div></div>`;
@@ -1235,7 +1259,7 @@ function milLife(k){if(!ML||!ML.life[k]||!QQ)return;ML.life[k]=0;const q=ML.q;
     b.innerHTML+=`<p class="small mute" style="margin:10px 0 6px">الجمهور بيقول واحدة من دول:</p><div class="chips">${shuffle([right,...wrong]).map(w=>`<button class="chip" data-act="mpick" data-arg="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}}
 function milEnd(won,r){P.mil[today()].won=won;if(won){addCoins(1000);bump('milWins');ML.won+=1000}save();const got=checkAch();
   show(`<div class="card center"><h2 style="color:${won?'var(--ok)':'var(--bad)'}">${won?'🏆 كسبت المليون!':'خسرت 😢'}</h2><div class="big">${ML.won} 🪙</div>
-  <p>${won?'جاوبت الـ15 سؤال! خدت كمان 1000 عملة جايزة كبيرة.':`وقفت عند السؤال ${ML.i+1}.${r&&r.sug?` كان ممكن تكتب: <b>${esc(r.sug)}</b>`:''}`}</p><p class="small mute">ارجع بكرة لمحاولة جديدة.</p>
+  <p>${won?'جاوبت الـ15 سؤال! خدت كمان 1000 عملة جايزة كبيرة.':`وقفت عند السؤال ${ML.i+1}.${r&&r.sug?` كان ممكن تكتب: <b>${esc(r.sug)}</b>`:''}`}</p>${cdRing('لحد المحاولة الجديدة')}
   ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}<button class="btn g w" data-act="home">الرئيسية</button></div>`,'milend');}
 
 /* ====== فرق ٢ ضد ٢ ====== */
