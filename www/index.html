@@ -145,6 +145,30 @@ body.playing main{padding-bottom:calc(55vh + var(--kb,0px))}
 @keyframes glow{to{box-shadow:0 0 0 3px #fff3b0,0 0 30px #ffc233}}
 .ach{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ach:last-child{border:0}
 .achic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--soft);flex:none;filter:grayscale(1);opacity:.6}.achic.on{filter:none;opacity:1;background:var(--yel)}
+h3.sec{margin:18px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:20px;border:2px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--line);cursor:pointer;text-align:center}
+.tile span{font-size:34px;line-height:1.1}.tile b{font-size:17px}.tile small{color:var(--mute);font-size:13px}
+.pals{display:grid;gap:10px}.pal{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:start}
+.pal.on{border-color:var(--red)}.pal b{flex:1}.sw{display:flex;border-radius:12px;overflow:hidden;border:2px solid rgba(0,0,0,.15);flex:none}.sw i{width:22px;height:36px}
+.cards{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pcard{position:relative;display:flex;align-items:center;gap:4px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:4px 8px;min-height:40px;cursor:pointer}
+.pcard span{font-size:18px}.pcard small{font-size:12px;font-weight:700}.pcard i{position:absolute;top:-8px;inset-inline-end:-6px;background:var(--red);color:#fff;border-radius:99px;font-size:11px;font-style:normal;padding:0 6px;font-weight:800}
+.clock.frz{color:#4fc3f7}.clock.frz::after{content:'❄️';font-size:18px}
+.qq.warn .tbar i{background:var(--bad)}
+.scene{border-radius:16px;overflow:hidden;border:3px solid var(--ink)}.scn{display:block;width:100%;height:auto}.scn.lost{filter:grayscale(.85)}
+.trail{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px}.trail span{background:var(--soft);border-radius:8px;padding:0 8px;font-weight:700}.trail i{font-style:normal;color:var(--mute)}
+.path{display:grid;gap:10px}.node{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 14px 8px 8px;border-radius:99px;border:2px solid var(--line);background:var(--soft);cursor:pointer;text-align:start}
+.node .dot2{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-family:Lalezar;font-size:20px;flex:none}
+.node.boss .dot2{background:var(--yel);color:#17111d}.node.lock{opacity:.5;cursor:not-allowed}.node.lock .dot2{background:var(--mute)}
+.node.cur{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
+:root[data-pal=light]{color-scheme:light;--bg:#fff3df;--card:#fff;--ink:#23172b;--mute:#6d5f6f;--line:#ecdcc4;--soft:#fbe7c6}
+:root[data-pal=mint]{color-scheme:light;--bg:#eaf6f0;--card:#fff;--ink:#183a30;--mute:#5d7a70;--line:#cfe6da;--soft:#dcf0e5;--red:#2f8f6b;--redd:#1f6a4e}
+:root[data-pal=lav]{color-scheme:light;--bg:#f2eff9;--card:#fff;--ink:#2a2140;--mute:#6f6585;--line:#e0d9f0;--soft:#e9e3f6;--red:#7a5cc4;--redd:#5a3f9e}
+:root[data-pal=sand]{color-scheme:light;--bg:#f3ead6;--card:#fbf6ea;--ink:#3a2e1d;--mute:#7b6a51;--line:#e3d5b8;--soft:#ece0c5;--red:#b5652b;--redd:#8a4a1c}
+:root[data-pal=sky]{color-scheme:light;--bg:#e9f2fb;--card:#fff;--ink:#132a43;--mute:#5a6f86;--line:#d3e2f2;--soft:#dce9f7;--red:#2a6fdb;--redd:#1a4ea3}
+:root[data-pal=dark]{color-scheme:dark;--bg:#17111d;--card:#241b2d;--ink:#f6ecdf;--mute:#b9abb7;--line:#3b2f45;--soft:#2f2439}
+:root[data-pal=navy]{color-scheme:dark;--bg:#0e1626;--card:#16223a;--ink:#e6eefb;--mute:#9fb0c9;--line:#26365a;--soft:#1d2c4a;--red:#4d8dff;--redd:#2c5fc0}
+:root[data-pal=black]{color-scheme:dark;--bg:#000;--card:#0f0f12;--ink:#f2f2f2;--mute:#a0a0a8;--line:#24242a;--soft:#1a1a20}
 @media(max-width:600px){.field{grid-template-columns:minmax(0,1fr);gap:4px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -164,7 +188,7 @@ body.playing main{padding-bottom:calc(55vh + var(--kb,0px))}
 </div>
 <header class="top">
   <button class="logo" data-act="home" aria-label="الرئيسية"><svg viewBox="-80 -80 160 160" aria-hidden="true"><polygon points="32,-78 78,-32 78,32 32,78 -32,78 -78,32 -78,-32 -32,-78" fill="#fff"/><polygon points="27,-66 66,-27 66,27 27,66 -27,66 -66,27 -66,-27 -27,-66" fill="#e0392b"/><path d="M-30 2 l20 20 l40 -44" fill="none" stroke="#c6ff3d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><b>STOP! IT'S COMPLETE</b></button>
-  <button class="chip-me" data-act="profile" id="me" aria-label="حسابي"></button>
+  <button class="chip-me" data-act="menu" id="me" aria-label="القائمة: الأفاتار والألوان وحسابي"></button>
 </header>
 <main id="app"></main>
 <div id="toast" role="status"></div>
@@ -230,6 +254,11 @@ const ACHS=[];
  ['level','⭐','المستوى',[[3,'ذكي رسمي',50],[5,'خبير معتمد',150],[8,'ملك الحروف',500]],'وصل للمستوى {n}'],
  ['coinsEarned','🪙','عملات',[[500,'محوّش',50],[2000,'غني',200],[10000,'مليونير الحروف',800]],'اكسب {n} عملة'],
  ['avatarsBought','🛍','المتجر',[[1,'أول شروة',20],[5,'جامع الكائنات',150],[12,'حديقة حيوان',500]],'اشتري {n} أفاتار'],
+ ['rescues','🆘','أنقذه!',[[1,'المنقذ',30],[10,'بطل الإنقاذ',150],[50,'سوبرمان',500]],'أنقذ {n} شخص'],
+ ['chainBest','🔗','سلسلة الكلمات',[[5,'سلسلة',30],[15,'سلسلة طويلة',120],[30,'سلسلة لا تنتهي',400]],'اعمل سلسلة طولها {n}'],
+ ['lightBest','⚡','سرعة البرق',[[100,'سريع',40],[250,'برق',150],[500,'أسرع من البرق',400]],'اجمع {n} نقطة في سرعة البرق'],
+ ['jStars','🗺','رحلة الخريطة',[[10,'رحّال',60],[40,'مستكشف المدن',200],[100,'لفّيت العرب',500],[141,'كل النجوم',1000]],'اجمع {n} نجمة في الرحلة'],
+ ['cardsUsed','🃏','كروت القوة',[[1,'أول كارت',15],[25,'لاعب كروت',100],[100,'ساحر الكروت',300]],'استخدم {n} كارت قوة'],
  ['customCats','✏️','خاناتي',[[1,'مخترع خانات',15],[10,'مصمم اللعبة',80]],'اعمل {n} خانة من ابتكارك']
 ].forEach(([st,ic,grp,tiers,desc])=>tiers.forEach(([n,name,c])=>ACHS.push({id:st+'_'+n,st,ic,grp,n,name,c,desc:desc.replace('{n}',n)})));
 const BOTN=['سارة','كريم','مازن','نور','ليلى','يوسف','هنا','عمر','فرح','زياد','ملك','آدم','جنى','سليم'];
@@ -270,7 +299,7 @@ function drawMe(){const L=lvl(P.xp);$('#me').innerHTML=P.name?`<span class="coin
 const shortId=()=>P.id.replace('SC-','');
 const bump=(k,n=1)=>{P.st=P.st||{};P.st[k]=(P.st[k]||0)+n};
 const maxSt=(k,v)=>{P.st=P.st||{};P.st[k]=Math.max(P.st[k]||0,v)};
-function stat(k){const st=P.st||{};return{games:P.games,wins:P.wins,streak:P.best,correct:P.correct,soloBest:P.soloBest,level:lvl(P.xp).n,dailyCount:Object.keys(P.daily).length,qotdCount:Object.values(P.qotd||{}).filter(q=>q.ok).length,friends:P.fr.length,avatarsBought:P.bought.length,customCats:P.customCats.length,letterCount:(P.letters||[]).length}[k]??(st[k]||0)}
+function stat(k){const st=P.st||{};return{games:P.games,wins:P.wins,streak:P.best,correct:P.correct,soloBest:P.soloBest,level:lvl(P.xp).n,dailyCount:Object.keys(P.daily).length,qotdCount:Object.values(P.qotd||{}).filter(q=>q.ok).length,friends:P.fr.length,avatarsBought:P.bought.length,customCats:P.customCats.length,letterCount:(P.letters||[]).length,jStars:typeof jStars==='function'?jStars():0}[k]??(st[k]||0)}
 function addCoins(n){P.coins+=n;bump('coinsEarned',n)}
 function checkAch(){const got=[];for(const a of ACHS){if(P.ach.includes(a.id))continue;if(stat(a.st)>=a.n){P.ach.push(a.id);addCoins(a.c);P.xp+=a.c;got.push(a)}}
   if(got.length){save();let i=0;const nx=()=>{if(i<got.length){const a=got[i++];toast(`${a.ic} إنجاز: ${a.name}  +${a.c} عملة`);setTimeout(nx,2900)}};nx()}return got}
@@ -359,7 +388,7 @@ function pickLetters(n){const pool=LETTERS.filter(l=>P.set.hard||!HARD.includes(
 let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
-function show(html,name=''){stopTimers();if(name!=='play')document.body.classList.remove('playing');SCR=name;app().innerHTML=html;drawMe();window.scrollTo(0,0)}
+function show(html,name=''){stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');SCR=name;app().innerHTML=html;drawMe();window.scrollTo(0,0)}
 
 function home(){
   if(!P.name)return onboard();
@@ -368,15 +397,24 @@ function home(){
   <div class="card row sp"><div class="row">${avHTML(P)}<div><b>${esc(P.name)}</b><div class="small mute">${esc(L.t)} · مستوى ${L.n}</div></div></div>
    <div style="flex:1;min-width:130px"><div class="bar"><i style="width:${L.pct}%"></i></div><div class="small mute">${P.xp} XP${L.nx?' / '+L.nx:''}</div></div></div>
   ${qotdCard()}
+  <h3 class="sec">العب</h3>
   <div class="modes">
-   <button class="mode" data-act="setup" data-arg="solo"><span class="ic" style="background:#7b4bd6">⏱</span><span><b>مع نفسك ضد الوقت</b><span>اتدرّب وحطّم رقمك (${P.soloBest})</span></span></button>
-   <button class="mode" data-act="setup" data-arg="bots"><span class="ic" style="background:var(--red)">🤖</span><span><b>ضد الكمبيوتر</b><span>سهل أو متوسط أو صعب، لاعب واحد أو أكتر</span></span></button>
+   <button class="mode" data-act="setup" data-arg="solo"><span class="ic" style="background:#7b4bd6">⏱</span><span><b>مع نفسك ضد الوقت</b><span>اتدرّب وحطّم رقمك (${P.soloBest})، وتقدر تختار الحرف بنفسك</span></span></button>
+   <button class="mode" data-act="setup" data-arg="bots"><span class="ic" style="background:var(--red)">🤖</span><span><b>ضد الكمبيوتر</b><span>5 مستويات من المبتدئ للأسطوري</span></span></button>
    <button class="mode" data-act="setup" data-arg="local"><span class="ic" style="background:var(--blue)">👥</span><span><b>أصحاب على نفس الموبايل</b><span>كل واحد يكتب اسمه ويلعب دوره والحرف مخفي عن الباقيين</span></span></button>
-   <button class="mode" data-act="online"><span class="ic" style="background:#0f9d8a">🌐</span><span><b>أونلاين</b><span>اعمل غرفة بكود أو ادخل غرفة صاحبك، مجانًا بدون سيرفر</span></span></button>
-   <button class="mode" data-act="friends"><span class="ic" style="background:var(--lime);color:#17111d">⚔</span><span><b>أصدقائي والتحديات</b><span>ضيف أصحابك بالكود واتحداهم في أي وقت</span></span></button>
-   <button class="mode" data-act="daily"><span class="ic" style="background:var(--yel);color:#2c1a00">★</span><span><b>التحدي اليومي</b><span>${dd!=null?'لعبته النهارده: '+dd+' نقطة':'نفس الحرف والخانات للجميع، محاولة واحدة'}</span></span></button>
+   <button class="mode" data-act="online"><span class="ic" style="background:#0f9d8a">🌐</span><span><b>أونلاين</b><span>اعمل غرفة بكود أو ادخل غرفة صاحبك</span></span></button>
+   <button class="mode" data-act="friends"><span class="ic" style="background:var(--lime);color:#17111d">⚔</span><span><b>أصدقائي والتحديات</b><span>ضيف أصحابك بكودهم واتحداهم في أي وقت (${P.fr.length} أصدقاء)</span></span></button>
   </div>
-  <div class="grid2" style="margin-top:14px"><button class="btn g" data-act="achs">🏅 الإنجازات</button><button class="btn g" data-act="avatars">🛍 المتجر</button><button class="btn g" data-act="cats" data-arg="home">الخانات</button><button class="btn g" data-act="board">الترتيب</button><button class="btn g" data-act="profile">حسابي</button><button class="btn g" data-act="rules">القواعد</button></div>`,'home');
+  <h3 class="sec">أوضاع مميزة</h3>
+  <div class="tiles">
+   <button class="tile" data-act="journey"><span>🗺</span><b>رحلة الخريطة</b><small>⭐ ${jStars()} · ${STAGES.length} مدينة</small></button>
+   <button class="tile" data-act="rescue"><span>🆘</span><b>أنقذه!</b><small>${SCN.length} نوع خطر</small></button>
+   <button class="tile" data-act="chain"><span>🔗</span><b>سلسلة الكلمات</b><small>أطول سلسلة ${(P.st||{}).chainBest||0}</small></button>
+   <button class="tile" data-act="lightning"><span>⚡</span><b>سرعة البرق</b><small>أعلى نتيجة ${(P.st||{}).lightBest||0}</small></button>
+   <button class="tile" data-act="daily"><span>★</span><b>التحدي اليومي</b><small>${dd!=null?'لعبته: '+dd:'محاولة واحدة'}</small></button>
+   <button class="tile" data-act="avatars"><span>🛍</span><b>المتجر</b><small>أفاتارات وكروت قوة</small></button>
+  </div>
+  <div class="grid2" style="margin-top:14px"><button class="btn g" data-act="achs">🏅 الإنجازات</button><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="cats" data-arg="home">الخانات</button><button class="btn g" data-act="board">الترتيب</button><button class="btn g" data-act="profile">حسابي</button><button class="btn g" data-act="rules">القواعد</button></div>`,'home');
 }
 function onboard(){
   show(`<div class="card center"><h2>أهلاً بيك!</h2><p class="mute">اختار اسمك وحيوانك وابدأ.</p>
@@ -435,9 +473,10 @@ function newGame(mode,ex={}){
   const cs=ex.cats||resolveCats(),me={name:P.name,avatar:P.avatar,photo:P.photo,me:true};
   let players=[me];
   if(mode==='bots')players=players.concat(makeBots(P.set.opp,P.set.diff));
+  if(mode==='journey'&&ex.boss)players=players.concat(makeBots(1,'legend'));
   if(mode==='local')players=P.locals.map((n,i)=>i===0?{...me,name:n.trim()||P.name}:{name:n.trim()||'لاعب '+(i+1),avatar:AVS[(i+3)%AVS.length]}).filter((p,i)=>i===0||p.name);
   const rounds=ex.rounds||P.set.rounds;
-  G={lpick:mode==='solo'&&P.set.lmode==='pick',mode,diff:P.set.diff,players,cats:cs,time:ex.time||resolveTime(cs),rounds,letters:ex.letters||pickLetters(rounds),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,chal:ex.chal||null};
+  G={stage:ex.stage,lpick:mode==='solo'&&P.set.lmode==='pick',mode,diff:P.set.diff,players,cats:cs,time:ex.time||resolveTime(cs),rounds,letters:ex.letters||pickLetters(rounds),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,chal:ex.chal||null};
   nextRound();
 }
 function nextRound(){
@@ -469,10 +508,11 @@ function pickLetter(){
 }
 function play(){
   const L=G.letters[G.r],pi=G.mode==='local'?G.turn:G.meI,mine=G.ans[G.r][pi];G.playing=true;
-  if(G.mode==='bots')G.players.forEach((p,i)=>{if(p.bot){const a=botAnswers(G.cats,L,p.acc,p.err);G.ans[G.r][i]=a;p.cnt=Object.keys(a).length;p.fin=p.cnt===G.cats.length&&Math.random()<p.acc*.5?G.time*(.55+Math.random()*.35):null}});
-  const opp=G.mode==='bots'?G.players.filter(p=>p.bot):[];
+  if(G.mode==='bots'||G.mode==='journey')G.players.forEach((p,i)=>{if(p.bot){const a=botAnswers(G.cats,L,p.acc,p.err);G.ans[G.r][i]=a;p.cnt=Object.keys(a).length;p.fin=p.cnt===G.cats.length&&Math.random()<p.acc*.5?G.time*(.55+Math.random()*.35):null}});
+  const opp=['bots','journey'].includes(G.mode)?G.players.filter(p=>p.bot):[];
   show(`<div class="playhead" id="ph"><div class="ph"><div class="mini">${showL(L)}</div><div style="flex:1"><b>${G.mode==='local'?esc(G.players[pi].name)+' · ':''}الجولة ${G.r+1}/${G.rounds}</b><div class="small mute">كلمة تبدأ بحرف «${showL(L)}» في كل خانة</div></div><div class="clock" id="clk">${G.time}</div></div><div class="tbar"><i id="tb" style="width:100%"></i></div>
    <div class="focusbar" id="fb"><button type="button" class="fbn" id="fbp" aria-label="الخانة اللي قبلها">▲</button><div style="flex:1;min-width:0"><span class="small" id="fbc"></span><div class="fbv" id="fbv"></div></div><button type="button" class="fbn" id="fbn" aria-label="الخانة اللي بعدها">▼</button></div>
+   ${['solo','bots','journey'].includes(G.mode)?cardsBar():''}
    ${opp.length?`<div class="opps">${opp.map((p,i)=>`<span class="opp"><span class="av s">${p.avatar}</span>${esc(p.name)}<span class="bar"><i id="ob${i}" style="width:0"></i></span></span>`).join('')}</div>`:''}</div>
   <form id="f" autocomplete="off">${G.cats.map((c,i)=>`<div class="field"><label for="c${i}">${esc(catOf(c).name)}</label><input type="text" id="c${i}" data-cat="${esc(c)}" maxlength="30" enterkeyhint="next"></div>`).join('')}
   <button class="btn w k" id="stopb" type="submit" disabled>Stop! It's Complete</button><p class="small mute center">الزرار يشتغل لما تملا كل الخانات، ويقفل الجولة${G.players.length>1&&G.mode!=='local'?' على الكل':''}.</p></form>`,'play');
@@ -489,8 +529,12 @@ function play(){
   f.addEventListener('focusout',()=>setTimeout(fbUpd,50));f.addEventListener('input',fbUpd);
   const go=d=>{const el=cur();const i=el?+el.id.slice(1)+d:0;const n=$('#c'+Math.max(0,Math.min(G.cats.length-1,i)));if(n)n.focus()};
   ['fbp','fbn'].forEach((id,j)=>{const b=$('#'+id);b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>go(j?1:-1))});
-  const t0=Date.now(),T=G.time*1000;
-  TIMER=setInterval(()=>{const el=Date.now()-t0,left=Math.max(0,T-el),sec=Math.ceil(left/1000),clk=$('#clk');if(!clk)return;
+  let t0=Date.now(),T=G.time*1000,frz=0,lastT=Date.now();
+  CUR={time:()=>{T+=20000},freeze:()=>{frz=Date.now()+10000},double:()=>{G.dbl=G.dbl||{};G.dbl[G.r]=true},
+    swap:()=>{if(G.mode==='journey'){toast('مينفعش في الرحلة');return false}const used=G.letters;const pool=LETTERS.filter(l=>(P.set.hard||!HARD.includes(l))&&!used.includes(l));G.letters[G.r]=rnd(pool);G.ans[G.r][pi]={};setTimeout(()=>{stopTimers();play()},50)},
+    reveal:()=>{let el=cur();if(!el||el.value.trim())el=[...document.querySelectorAll('#f input')].find(x=>!x.value.trim()&&wordsFor(x.dataset.cat,L).length);if(!el){toast('مفيش خانة فاضية ينفع تتكشف');return false}
+      const used=Object.values(mine);const w=wordsFor(el.dataset.cat,L).filter(x=>!used.includes(x));el.value=rnd(w.slice(0,25));el.dispatchEvent(new Event('input',{bubbles:true}))}};
+  TIMER=setInterval(()=>{const nowT=Date.now();if(frz&&nowT<frz){t0+=nowT-lastT;$('#clk')&&$('#clk').classList.add('frz')}else $('#clk')&&$('#clk').classList.remove('frz');lastT=nowT;const el=Date.now()-t0,left=Math.max(0,T-el),sec=Math.ceil(left/1000),clk=$('#clk');if(!clk)return;
     clk.textContent=sec;$('#tb').style.width=(left/T*100)+'%';$('#ph').classList.toggle('warn',sec<=Math.max(5,Math.round(G.time*.15)));
     opp.forEach((p,i)=>{const b=$('#ob'+i);if(b)b.style.width=Math.min(p.cnt,Math.floor(el/T*1.3*p.cnt))/G.cats.length*100+'%';});
     const fin=opp.find(p=>p.fin&&el/1000>=p.fin);if(fin)return endTurn('remote',fin.name);
@@ -518,7 +562,7 @@ function score(r){
       if(o===true&&v.s!=='empty')v={...v,s:'ok',k:v.k||key(G.ans[r][i][c]),note:'قبلها اللاعبين',why:''};
       if(o===false&&v.s==='ok')v={...v,s:'no',why:'رفضها اللاعبين',note:''};
       res[i][c]=v;if(v.s==='ok')cnt[v.k]=(cnt[v.k]||0)+1});
-    G.players.forEach((p,i)=>{const v=res[i][c];v.pts=v.s==='ok'?(G.players.length>1&&cnt[v.k]>1?5:10):0;v.shared=v.s==='ok'&&cnt[v.k]>1})}
+    G.players.forEach((p,i)=>{const v=res[i][c];v.pts=v.s==='ok'?(G.players.length>1&&cnt[v.k]>1?5:10):0;if(G.dbl&&G.dbl[r]&&i===G.meI)v.pts*=2;v.shared=v.s==='ok'&&cnt[v.k]>1})}
   G.res[r]=res;return res;
 }
 const total=i=>G.res.reduce((s,r)=>s+(r?G.cats.reduce((a,c)=>a+((r[i]&&r[i][c]&&r[i][c].pts)||0),0):0),0);
@@ -568,6 +612,7 @@ function final(){
     P.letters=[...new Set((P.letters||[]).concat(G.letters))];
     if(G.mode==='online'){bump('onlineGames');if(outcome==='win')bump('onlineWins')}
     if(G.mode==='local')bump('localGames');
+    if(G.mode==='journey')jResult(me,outcome);
     if(G.mode==='bots'&&outcome==='win'){bump('botWins');if(['hard','legend'].includes(G.diff))bump('hardWins');if(G.diff==='legend')bump('legendWins')}
     if(G.chal&&outcome==='win')bump('chalWins');if(G.mode==='chal'&&!G.chal)bump('chalSent');P.games++;P.points+=me.t;P.correct+=correct;P.wrong+=wrong;
     if(outcome==='win'){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak)}else if(outcome==='loss'){P.losses++;P.streak=0}else if(outcome==='draw')P.draws++;
@@ -583,12 +628,15 @@ function final(){
   const S=G.sum,head={win:'كسبت! 🎉',loss:'خسرت المرة دي',draw:'تعادل!',solo:'خلصت المحاولة'}[S.outcome];
   const podium=multi?`<div class="podium">${[1,0,2].map(k=>pl[k]?`<div class="pod p${k+1}"><span class="av">${pl[k].i===G.meI&&!pl[k].photo?esc(P.avatar):esc(pl[k].avatar)}</span><div class="small"><b>${esc(pl[k].name)}</b></div><div class="blk">${pl[k].t}<div class="small" style="font-family:Cairo">المركز ${k+1}</div></div></div>`:'').join('')}</div>`:'';
   let extra='';
+  if(G.mode==='journey'){const s=STAGES[G.stage],nx=STAGES[G.stage+1];extra=`<div class="card center"><h3>${s.boss?'👑 ':''}${esc(s.city)}</h3><div class="big" style="font-size:44px">${'⭐'.repeat(G.jst.st)}${'☆'.repeat(3-G.jst.st)}</div>
+    <p>${G.jst.st?`عدّيت المرحلة!${G.jst.gain?' +'+G.jst.gain+' عملة':''}`:s.boss?'لازم تكسب الزعيم عشان تعدّي':'محتاج 40% من النقط على الأقل عشان تعدّي'}</p>
+    <div class="grid2">${G.jst.st&&nx?`<button class="btn y" data-act="jstage" data-arg="${nx.i}">المرحلة الجاية: ${esc(nx.city)}</button>`:`<button class="btn y" data-act="jplay" data-arg="${s.i}">حاول تاني</button>`}<button class="btn g" data-act="journey">🗺 الخريطة</button></div></div>`}
   if(G.mode==='chal'&&G.code){const msg=`تحدّاك ${P.name} في Stop! It's Complete وجاب ${me.t} نقطة! افتح اللعبة ← أصدقائي والتحديات ← الصق الكود:\n${G.code}`;
     extra=`<div class="card"><h3>ابعت التحدي لصاحبك</h3><p class="small mute">صاحبك يفتح «أصدقائي والتحديات» ويلصق الكود، هيلعب نفس الحروف والخانات، وبعدها يبعتلك كود الرد.</p><textarea readonly id="cbox">${esc(G.code)}</textarea><div class="grid2" style="margin-top:10px"><button class="btn g" data-act="copybox">نسخ الكود</button><a class="btn k" href="${esc(wa(msg))}" target="_blank" rel="noopener">واتساب</a></div></div>`}
   if(G.chal){const msg=`لعبت تحديك في Stop! It's Complete وجبت ${me.t} (إنت ${G.chal.s}). الصق كود الرد في اللعبة:\n${G.reply}`;
     extra=`<div class="card center"><h3>${esc(G.chal.n)}: ${G.chal.s} — إنت: ${me.t}</h3><p class="small mute">ابعت كود الرد عشان النتيجة تتسجل عنده كمان.</p><textarea readonly id="cbox">${esc(G.reply)}</textarea><div class="grid2" style="margin-top:10px"><button class="btn g" data-act="copybox">نسخ الرد</button><a class="btn k" href="${esc(wa(msg))}" target="_blank" rel="noopener">واتساب</a></div></div>`}
   const btns=G.mode==='online'?(NET.host?`<button class="btn y" data-act="lobbyback">جولة جديدة بنفس الناس</button><button class="btn g" data-act="leave">خروج</button>`:`<button class="btn g" data-act="leave">خروج من الغرفة</button>`)
-    :`${['daily','chal'].includes(G.mode)?'':`<button class="btn y" data-act="rematch">إعادة المباراة</button><button class="btn b" data-act="rematchnew">خانات جديدة</button>`}<button class="btn g" data-act="reviewall">مراجعة الإجابات</button><button class="btn g" data-act="home">الرئيسية</button>`;
+    :`${['daily','chal','journey'].includes(G.mode)?'':`<button class="btn y" data-act="rematch">إعادة المباراة</button><button class="btn b" data-act="rematchnew">خانات جديدة</button>`}<button class="btn g" data-act="reviewall">مراجعة الإجابات</button><button class="btn g" data-act="home">الرئيسية</button>`;
   show(`<div class="card center"><h2 style="color:${S.outcome==='loss'?'var(--bad)':'var(--red)'}">${head}</h2>${multi?`<p class="mute" style="margin:4px 0">المركز ${pl.indexOf(me)+1} من ${G.players.length}</p>`:''}${podium}
   ${!multi?`<div class="big">${me.t}</div><p class="mute">${G.mode==='solo'?'أحسن نتيجة ليك: '+P.soloBest:G.mode==='daily'?'نتيجة التحدي اليومي':''}</p>`:''}</div>${extra}
   ${multi&&pl.length>3?`<div class="card"><ol class="lb">${pl.slice(3).map((p,k)=>`<li><span class="n">${k+4}</span><span class="av s">${esc(p.avatar)}</span><b style="flex:1">${esc(p.name)}</b><b>${p.t}</b></li>`).join('')}</ol></div>`:''}
@@ -816,7 +864,9 @@ function profile(){
   show(`<div class="card"><div class="row">${avHTML(P,'l')}<div style="flex:1"><h2>${esc(P.name)}</h2><div class="mute">${esc(L.t)} · مستوى ${L.n}</div>
    <div class="row small" style="margin-top:4px">كود اللاعب: <b dir="ltr">${P.id}</b><button class="lnk" data-act="copypid">نسخ</button></div></div></div>
    <div class="bar" style="margin-top:12px"><i style="width:${L.pct}%"></i></div><div class="small mute">${P.xp} XP${L.nx?' · المستوى الجاي عند '+L.nx:' · أعلى مستوى'}</div>
-   <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input type="text" id="rn" value="${esc(P.name)}" maxlength="18" style="flex:1"><button class="btn g sm" data-act="rename">حفظ</button></div></div>
+   ${(()=>{const W=14*864e5,left=P.nameAt?W-(Date.now()-P.nameAt):0;return left>0?`<p class="small mute" style="margin:12px 0 0">🔒 تقدر تغيّر اسمك تاني بعد ${Math.ceil(left/864e5)} يوم</p>`:'<p class="small mute" style="margin:12px 0 0">تقدر تغيّر اسمك، وبعدها مش هتقدر تغيّره تاني قبل 14 يوم.</p>'})()}
+   ${(P.oldNames||[]).length?`<p class="small" style="margin:6px 0 0">أسمائك القديمة: ${P.oldNames.slice(0,10).map(o=>`<span class="badge off">${esc(o.n)} <span class="mute">${o.d}</span></span>`).join('')}</p>`:''}
+   <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="rn" value="${esc(P.name)}" maxlength="18" style="flex:1" ${P.nameAt&&Date.now()-P.nameAt<14*864e5?'disabled':''}><button class="btn g sm" data-act="rename">حفظ</button></div></div>
   <div class="stats" style="margin-bottom:14px"><div class="stat"><b>${P.games}</b><span>مباريات</span></div><div class="stat"><b class="w">${P.wins}</b><span>انتصارات</span></div><div class="stat"><b class="l">${P.losses}</b><span>هزائم</span></div><div class="stat"><b>${wr}%</b><span>نسبة الفوز</span></div><div class="stat"><b>${P.points}</b><span>مجموع النقاط</span></div><div class="stat"><b>${P.best}</b><span>أطول سلسلة</span></div></div>
   <div class="grid2" style="margin-bottom:14px"><button class="btn y" data-act="avatars">🛍 الأفاتارات والمتجر</button><button class="btn b" data-act="achs">🏅 الإنجازات (${P.ach.filter(id=>ACHS.some(a=>a.id===id)).length}/${ACHS.length})</button></div>
   <div class="card"><h3 style="margin-bottom:8px">صورتك الشخصية</h3><p class="small mute" style="margin-top:0">حط صورة من موبايلك بدل الأفاتار.</p><div class="row"><label class="btn k sm" for="up">📷 اختار صورة من الموبايل</label><input type="file" id="up" accept="image/*" hidden>${P.photo?`<button class="btn g sm" data-act="nophoto">ارجع للأفاتار</button>`:''}</div></div>
@@ -830,9 +880,11 @@ function loadPhoto(f,done){if(!f)return;const rd=new FileReader();rd.onload=()=>
 function rareOk(x){if(P.bought.includes(x.e))return true;if(x.price)return false;return(!x.lv||lvl(P.xp).n>=x.lv)&&(!x.ach||P.ach.includes(x.ach))}
 function avatars(){
   const L=lvl(P.xp).n;
-  show(`<div class="row sp" style="margin-bottom:10px"><h2>الأفاتارات</h2><span class="coin" style="font-size:16px">${P.coins} عملة</span></div>
+  show(`<div class="row sp" style="margin-bottom:10px"><h2>المتجر</h2><span class="coin" style="font-size:16px">${P.coins} عملة</span></div>
   <div class="card center">${avHTML(P,'l')}<p class="small mute" style="margin:6px 0 0">${P.photo?'صورتك الشخصية':'الأفاتار الحالي'}</p></div>
-  <div class="card"><h3 style="margin-bottom:6px">المتجر ✨</h3><p class="small mute" style="margin-top:0">كائنات نادرة بإطارات مميزة. بعضها بيتفتح بالمستوى أو بالإنجازات، والباقي بتشتريه بالعملات.</p>
+  <div class="card"><h3 style="margin-bottom:6px">🃏 كروت القوة</h3><p class="small mute" style="margin-top:0">استخدمها وإنت بتلعب لوحدك أو ضد الكمبيوتر أو في الرحلة أو الأوضاع المميزة.</p>
+   <div class="shop">${Object.entries(CARDS).map(([k,c])=>`<button class="item" data-act="buycard" data-arg="${k}"><span style="font-size:34px">${c[0]}</span><b>${c[1]}</b><span class="small mute">${c[2]}</span><span class="small">${c[3]} 🪙 · معاك ${(P.cards||{})[k]||0}</span></button>`).join('')}</div></div>
+  <div class="card"><h3 style="margin-bottom:6px">أفاتارات مميزة ✨</h3><p class="small mute" style="margin-top:0">كائنات نادرة بإطارات مميزة. بعضها بيتفتح بالمستوى أو بالإنجازات، والباقي بتشتريه بالعملات.</p>
    <div class="shop">${PREM.map(x=>{const own=rareOk(x),lock=x.lv&&L<x.lv;return`<button class="item ${own?'own':''}" data-act="rare" data-arg="${x.e}"><span class="av l t-${x.tier}">${x.e}</span><b>${esc(x.n)}</b><span class="tier ${x.tier}">${TIERN[x.tier]}</span><span class="small">${own?(P.avatar===x.e&&!P.photo?'✓ مستخدم':'اختياره'):x.price?(lock?'🔒 مستوى '+x.lv:x.price+' 🪙'):x.ach?'🔒 '+esc(achName(x.ach)||''):'🔒 مستوى '+x.lv}</span></button>`}).join('')}</div></div>
   ${AVG.map(([g,list])=>`<div class="card"><h3 style="margin-bottom:8px">${g} <span class="small mute">مجانًا</span></h3><div class="avs">${list.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}">${a}</button>`).join('')}</div></div>`).join('')}`,'avatars');
 }
@@ -851,6 +903,168 @@ function rules(){
   <p><b>Stop! It's Complete:</b> لما تملا كل الخانات اضغط الزرار وتقفل الجولة على الكل. الكمبيوتر وأصحابك أونلاين يقدروا يعملوها كمان!</p>
   <p style="margin:0"><b>صامتة:</b> اللعبة من غير أي موسيقى أو أصوات، التنبيهات بصرية بس.</p></div>`,'rules');
 }
+
+/* ====== الألوان ====== */
+const PALS=[['auto','كلاسيك (زي الموبايل)',['#fff3df','#e0392b','#17111d']],['light','كلاسيك فاتح',['#fff3df','#e0392b','#ffc233']],['mint','نعناعي مريح',['#eaf6f0','#2f8f6b','#183a30']],['lav','لافندر هادي',['#f2eff9','#7a5cc4','#2a2140']],['sand','رملي للقراءة',['#f3ead6','#b5652b','#3a2e1d']],['sky','سماوي',['#e9f2fb','#2a6fdb','#132a43']],['dark','مظلم',['#17111d','#e0392b','#f6ecdf']],['navy','ليلي أزرق',['#0e1626','#4d8dff','#e6eefb']],['black','أسود كامل (يوفّر البطارية)',['#000','#e0392b','#f2f2f2']]];
+function applyPal(){const p=P.pal||'auto',r=document.documentElement;if(p==='auto')r.removeAttribute('data-pal');else r.dataset.pal=p;
+  try{document.querySelector('meta[name=theme-color]').content=getComputedStyle(r).getPropertyValue('--red').trim()||'#e0392b'}catch(e){}}
+function themes(){
+  show(`<h2 style="margin-bottom:6px">ألوان اللعبة</h2><p class="small mute" style="margin-top:0">اختار النمط اللي مريح لعينك. بيتطبق على كل شاشات اللعبة.</p>
+  <div class="pals">${PALS.map(([id,n,c])=>`<button class="pal ${(P.pal||'auto')===id?'on':''}" data-act="setpal" data-arg="${id}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span><b>${n}</b>${(P.pal||'auto')===id?'<span class="badge k">✓ مستخدم</span>':''}</button>`).join('')}</div>`,'themes');
+}
+
+/* ====== قائمة سريعة ====== */
+function menu(){const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card"><div class="row" style="margin-bottom:12px">${avHTML(P,'l')}<div style="flex:1"><h3>${esc(P.name)}</h3><span class="small mute">${P.coins} عملة · مستوى ${lvl(P.xp).n}</span></div></div>
+  <div class="grid2"><button class="btn y" data-m="avatars">🦊 غيّر الأفاتار</button><button class="btn k" data-m="photo">📷 صورتك</button><button class="btn g" data-m="themes">🎨 الألوان</button><button class="btn g" data-m="friends">👥 أصدقائي</button><button class="btn g" data-m="achs">🏅 الإنجازات</button><button class="btn g" data-m="profile">👤 حسابي</button></div>
+  <input type="file" id="upm" accept="image/*" hidden><button class="btn g w" style="margin-top:12px" data-m="x">إغلاق</button></div>`;document.body.appendChild(d);
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(e.target===d){d.remove();return}if(!b)return;const m=b.dataset.m;
+    if(m==='photo'){d.querySelector('#upm').click();return}d.remove();if(m!=='x')A[m]()});
+  d.querySelector('#upm').addEventListener('change',e=>loadPhoto(e.target.files[0],()=>{d.remove();toast('صورتك اتحطت ✓');drawMe();if(SCR==='home')home()}));
+}
+
+/* ====== كروت القوة ====== */
+const CARDS={freeze:['❄️','تجميد الوقت','الوقت يقف 10 ثواني',40],time:['⏱','وقت إضافي','+20 ثانية',30],swap:['🔄','تبديل الحرف','حرف أو سؤال جديد',60],reveal:['💡','كشف إجابة','يكتبلك إجابة صح',50],double:['✖️2','دبل النقط','نقطك ×2',80]};
+let CUR=null;
+const cardsBar=()=>{const own=Object.keys(CARDS).filter(k=>(P.cards||{})[k]>0);
+  return`<div class="cards" id="cbar">${own.length?own.map(k=>`<button type="button" class="pcard" data-act="usecard" data-arg="${k}" title="${CARDS[k][2]}"><span>${CARDS[k][0]}</span><small>${CARDS[k][1]}</small><i>${P.cards[k]}</i></button>`).join(''):`<span class="small mute">مفيش كروت قوة. اشتريها من 🛍 المتجر</span>`}</div>`};
+function useCard(k){if(!CUR||!((P.cards||{})[k]>0))return;if(!CUR[k])return toast('الكارت ده مينفعش هنا');
+  if(CUR[k]()===false)return;P.cards[k]--;bump('cardsUsed');save();checkAch();const b=$('#cbar');if(b)b.outerHTML=cardsBar();toast(CARDS[k][0]+' '+CARDS[k][1])}
+function buyCard(k){const c=CARDS[k];if(P.coins<c[3])return toast('محتاج '+c[3]+' عملة');P.coins-=c[3];P.cards=P.cards||{};P.cards[k]=(P.cards[k]||0)+1;save();keep(avatars);toast('اشتريت '+c[1])}
+const dictCats=()=>CATS.filter(c=>c.d).map(c=>c.id);
+const wordsFor=(c,L)=>{const d=catOf(c).d;return d?D[d].split('،').filter(w=>starts(w,L)):[]};
+function pickQ(L,avoid){let cs=shuffle(dictCats()).filter(c=>c!==avoid&&wordsFor(c,L).length>=3);if(!cs.length)return null;return cs[0]}
+function goodLetter(min=12){const ok=LETTERS.filter(l=>!HARD.includes(l)&&dictCats().filter(c=>wordsFor(c,l).length>=2).length>=min);return rnd(ok.length?ok:LETTERS.filter(l=>!HARD.includes(l)))}
+
+/* ====== محرك السؤال السريع ====== */
+let QQ=null;
+function quickQ(o){
+  QQ=o;o.dl=o.deadline||Date.now()+o.time*1000;o.t0=Date.now();o.dbl=false;const T=o.dl-o.t0;
+  show(`${o.top||''}<div class="card qq"><div class="row" style="flex-wrap:nowrap"><span class="mini">${showL(o.L)}</span><div style="flex:1"><div class="small mute">اكتب كلمة بحرف «${showL(o.L)}»</div><b style="font-size:21px">${esc(catOf(o.cat).name)}</b></div><div class="clock" id="qclk"></div></div>
+  <div class="tbar"><i id="qtb" style="width:100%"></i></div>
+  <form id="qf" class="row" style="margin-top:12px;flex-wrap:nowrap" autocomplete="off"><input type="text" id="qi" maxlength="30" enterkeyhint="done" style="flex:1"><button class="btn y" type="submit">✓</button></form>
+  ${o.skip?`<button class="btn g sm w" style="margin-top:10px" data-act="qskip">⏭ اللي بعده</button>`:''}${o.cards===false?'':cardsBar()}</div>${o.bottom||''}`,'quick');
+  setTimeout(()=>{const i=$('#qi');if(i)i.focus()},60);
+  let last=Date.now();
+  TIMER=setInterval(()=>{const now=Date.now();if(o.frz&&now<o.frz){o.dl+=now-last;$('#qclk')&&$('#qclk').classList.add('frz')}else $('#qclk')&&$('#qclk').classList.remove('frz');last=now;
+    const left=Math.max(0,o.dl-now),c=$('#qclk');if(!c)return;c.textContent=Math.ceil(left/1000);$('#qtb').style.width=Math.min(100,left/Math.max(T,o.dl-o.t0)*100)+'%';
+    $('.qq').classList.toggle('warn',left<4000);if(left<=0){stopTimers();QQ=null;o.done({ok:false,timeout:true})}},120);
+  $('#qf').addEventListener('submit',async e=>{e.preventDefault();const a=$('#qi').value.trim();if(!a)return;stopTimers();const ms=Date.now()-o.t0;$('#qi').readOnly=true;
+    let v=validate(o.cat,a,o.L);const d=catOf(o.cat).d;
+    if(v.s==='no'&&v.obj&&d){const c=$('#qclk');if(c)c.textContent='🔎';const ok=await Promise.race([webCheck(d,a),new Promise(r=>setTimeout(()=>r(null),4500))]);if(ok){v=validate(o.cat,a,o.L);bump('webFinds')}}
+    if(QQ!==o)return;QQ=null;o.done({ok:v.s==='ok',v,a,ms,dbl:o.dbl})});
+  CUR={time:()=>{o.dl+=20000},freeze:()=>{o.frz=Date.now()+10000},double:()=>{o.dbl=true},
+    reveal:()=>{const w=wordsFor(o.cat,o.L);if(!w.length)return false;$('#qi').value=rnd(w.slice(0,30))},
+    swap:o.swap?()=>{stopTimers();QQ=null;o.swap()}:null};
+}
+
+/* ====== أنقذه! ====== */
+const man=(x,y,o={})=>`<g transform="translate(${x} ${y})" opacity="${o.op??1}"><circle cy="-34" r="9" fill="#ffd9b0" stroke="#17111d" stroke-width="2.5"/><path d="M0-25V2M0 2L-9 22M0 2L9 22${o.up?'M0-18L-13-34M0-18L13-34':'M0-18L-12-6M0-18L12-6'}" stroke="#17111d" stroke-width="3.5" stroke-linecap="round" fill="none"/>${o.face==='sad'?'<path d="M-4-29q4-3 8 0" stroke="#17111d" stroke-width="1.6" fill="none"/>':'<path d="M-4-31q4 3 8 0" stroke="#17111d" stroke-width="1.6" fill="none"/>'}<circle cx="-3" cy="-36" r="1.3"/><circle cx="3" cy="-36" r="1.3"/></g>`;
+const SKY='<rect width="300" height="180" fill="#bfe3ff"/>',GND=(y=150,c='#8bc34a')=>`<rect y="${y}" width="300" height="${180-y}" fill="${c}"/>`;
+const SCN=[
+ {id:'hang',n:'المشنقة',s:'سامي هيتعلّق! كل غلطة بتبني حتة من المشنقة.',f:(d,st)=>SKY+GND()+`${d>=1?'<rect x="60" y="146" width="90" height="8" fill="#6b4226"/>':''}${d>=2?'<rect x="76" y="40" width="8" height="110" fill="#6b4226"/>':''}${d>=3?'<rect x="76" y="40" width="80" height="8" fill="#6b4226"/>':''}${d>=4?'<line x1="150" y1="48" x2="150" y2="74" stroke="#a0782b" stroke-width="3"/>':''}${d>=5?'<circle cx="150" cy="82" r="8" fill="none" stroke="#a0782b" stroke-width="3"/>':''}`+man(150,140,{face:d>2?'sad':'',op:st==='lost'?.35:1})},
+ {id:'arrow',n:'السهم',s:'الصياد بيصوّب على نور! كل غلطة السهم بيقرب.',f:d=>SKY+GND()+man(40,140)+`<path d="M52 104q14 18 0 36" stroke="#6b4226" stroke-width="3" fill="none"/><g transform="translate(${60+d*34} 120)"><line x1="0" x2="30" stroke="#6b4226" stroke-width="3"/><path d="M30-5l9 5-9 5z" fill="#555"/><path d="M0-4l-6 4 6 4" fill="#e0392b"/></g>`+man(262,140,{face:d>2?'sad':''})+'<circle cx="262" cy="96" r="14" fill="none" stroke="#e0392b" stroke-width="2"/>'},
+ {id:'trap',n:'الفخ',s:'رجل كريم جوه فخ! كل غلطة الفخ بيقفل أكتر.',f:d=>SKY+GND()+man(150,138,{face:d>2?'sad':''})+`<g transform="translate(150 150)"><rect x="-38" y="-2" width="76" height="6" fill="#666"/><g transform="rotate(${-70+d*14} -36 0)"><path d="M-36 0h34l-4-8-4 8-4-8-4 8-4-8-4 8-4-8-4 8z" fill="#888" stroke="#333"/></g><g transform="rotate(${70-d*14} 36 0)"><path d="M36 0h-34l4-8 4 8 4-8 4 8 4-8 4 8 4-8 4 8z" fill="#888" stroke="#333"/></g></g>`},
+ {id:'rock',n:'الصخرة',s:'صخرة متعلقة فوق راس ليلى! كل غلطة الحبل بيدوب.',f:d=>SKY+GND()+`<line x1="150" y1="0" x2="150" y2="${8+d*12}" stroke="#a0782b" stroke-width="${3-d*.4}"/><ellipse cx="150" cy="${26+d*12}" rx="26" ry="20" fill="#8d8d8d" stroke="#555" stroke-width="3"/>`+man(150,140,{face:d>2?'sad':''})},
+ {id:'croc',n:'التماسيح',s:'عمر متعلق في حبل فوق بحيرة تماسيح! كل غلطة بينزل.',f:d=>SKY+`<rect y="140" width="300" height="40" fill="#2b7bb9"/><line x1="150" y1="0" x2="150" y2="${30+d*14}" stroke="#a0782b" stroke-width="3"/>`+man(150,80+d*14,{up:1,face:d>2?'sad':''})+`<g transform="translate(${100+d*6} 146)"><path d="M0 0q30-14 70 0l20-6-6 10 6 4-20-2q-40 10-70 0z" fill="#3f8f3f" stroke="#1f5f1f" stroke-width="2"/><circle cx="62" cy="-3" r="2.5" fill="#fff"/></g>`},
+ {id:'shark',n:'القرش',s:'هنا ماشية على لوح خشب فوق البحر والقرش مستني! كل غلطة تقرّب من الطرف.',f:d=>SKY+`<rect y="120" width="300" height="60" fill="#1f6fb2"/><rect x="0" y="80" width="70" height="100" fill="#8d6e63"/><rect x="70" y="92" width="170" height="7" fill="#a0782b"/>`+man(80+d*30,90,{face:d>2?'sad':''})+`<path d="M${240-d*6} 140l14-26 10 26z" fill="#607d8b"/>`},
+ {id:'lava',n:'البركان',s:'زياد فوق عمود والحمم بتعلى! كل غلطة الحمم بتطلع.',f:d=>'<rect width="300" height="180" fill="#3a1f1f"/>'+`<rect x="130" y="100" width="40" height="80" fill="#5d4037"/>`+man(150,98,{up:d>3,face:d>2?'sad':''})+`<rect y="${176-d*15}" width="300" height="${4+d*15}" fill="#ff6a00"/><path d="M0 ${176-d*15}q25-10 50 0t50 0 50 0 50 0 50 0 50 0" fill="#ffb300"/>`},
+ {id:'spikes',n:'سقف الأشواك',s:'السقف بالأشواك نازل على فرح! كل غلطة بينزل.',f:d=>'<rect width="300" height="180" fill="#cfc4b4"/>'+GND(150,'#8d6e63')+`<rect width="300" height="${6+d*14}" fill="#555"/><path d="${Array.from({length:15},(_,i)=>`M${i*20} ${6+d*14}l10 14 10-14`).join('')}" fill="#999" stroke="#333"/>`+man(150,140,{face:d>2?'sad':''})},
+ {id:'bomb',n:'القنبلة',s:'فتيل القنبلة ولع جنب يوسف! كل غلطة الفتيل بيقصر.',f:d=>SKY+GND()+man(90,140,{face:d>2?'sad':''})+`<circle cx="200" cy="130" r="22" fill="#222"/><path d="M214 112q${30-d*5}-20 ${60-d*11}-10" stroke="#a0782b" stroke-width="3" fill="none"/><circle cx="${274-d*11}" cy="102" r="${5+d}" fill="#ffb300"/><circle cx="${274-d*11}" cy="102" r="${2+d*.5}" fill="#fff"/>`},
+ {id:'sand',n:'الرمال المتحركة',s:'سلمى بتغرق في رمال متحركة! كل غلطة بتنزل أكتر.',f:d=>'<rect width="300" height="180" fill="#ffe0a3"/>'+`<clipPath id="cs"><rect width="300" height="130"/></clipPath><g clip-path="url(#cs)">${man(150,128+d*11,{up:1,face:d>2?'sad':''})}</g><rect y="128" width="300" height="52" fill="#d9a441"/><ellipse cx="150" cy="130" rx="${40+d*6}" ry="6" fill="#b8862e"/>`},
+ {id:'flood',n:'الفيضان',s:'آدم محبوس في حوض والمية بتعلى! كل غلطة تعلّي المية.',f:d=>SKY+GND()+`<rect x="95" y="40" width="110" height="112" fill="#e3f2fd" stroke="#455a64" stroke-width="4"/>`+man(150,146,{up:d>3,face:d>2?'sad':''})+`<rect x="97" y="${150-d*20}" width="106" height="${d*20}" fill="#2196f3" opacity=".6"/>`},
+ {id:'balloon',n:'البالونات',s:'ملك طايرة بالبالونات فوق وادي! كل غلطة بالونة بتفرقع.',f:d=>SKY+`<rect y="150" width="90" height="30" fill="#8bc34a"/><rect x="210" y="150" width="90" height="30" fill="#8bc34a"/>`+Array.from({length:5-d},(_,i)=>`<line x1="150" y1="${80+d*10}" x2="${120+i*15}" y2="${30+(i%2)*10+d*10}" stroke="#555"/><ellipse cx="${120+i*15}" cy="${22+(i%2)*10+d*10}" rx="10" ry="13" fill="${['#e0392b','#ffc233','#2a6fdb','#c6ff3d','#ff70c0'][i]}"/>`).join('')+man(150,122+d*10,{up:1,face:d>2?'sad':''})},
+ {id:'ice',n:'الجليد',s:'باسم على حتة جليد في المحيط! كل غلطة الجليد بيتشقق.',f:d=>'<rect width="300" height="180" fill="#d6ecff"/><rect y="132" width="300" height="48" fill="#1565c0"/>'+`<ellipse cx="150" cy="134" rx="${80-d*10}" ry="10" fill="#fff" stroke="#90caf9" stroke-width="2"/>${Array.from({length:d},(_,i)=>`<path d="M${120+i*14} 128l6 6-4 4 6 4" stroke="#1565c0" stroke-width="2" fill="none"/>`).join('')}`+man(150,126,{face:d>2?'sad':''})+'<path d="M240 150l10-20 10 20z" fill="#607d8b"/>'},
+ {id:'snake',n:'الثعابين',s:'نادر في حفرة والثعابين بتقرّب! كل غلطة ثعبان يقرب.',f:d=>'<rect width="300" height="180" fill="#c8a165"/>'+`<rect x="40" y="60" width="220" height="120" fill="#7a5a2f"/>`+man(150,170,{up:1,face:d>2?'sad':''})+Array.from({length:2},(_,i)=>`<path d="M${i?280-d*20:20+d*20} ${150+i*6}q10-10 20 0t20 0" stroke="#4caf50" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}
+];
+const NEED=6,LIVES=5;
+let RS=null;
+function rescue(){const last=P.lastScn;let sc=rnd(SCN.filter(x=>x.id!==last));P.lastScn=sc.id;save();
+  RS={sc,bad:0,good:0,log:[]};
+  show(`<div class="card center"><h2>🆘 أنقذه!</h2><div class="scene">${sceneSVG(0,'play')}</div><h3 style="margin-top:8px">${esc(sc.n)}</h3><p class="mute">${esc(sc.s)}</p>
+  <p>جاوب <b>${NEED} إجابات صح</b> قبل ما تغلط <b>${LIVES} مرات</b>. كل سؤال خانة وحرف جديد و15 ثانية.</p>
+  <button class="btn w y" data-act="rgo">يلا ننقذه!</button><p class="small mute" style="margin:8px 0 0">فيه ${SCN.length} نوع خطر مختلف، كل مرة واحد جديد.</p></div>`,'rescue');}
+const sceneSVG=(d,st)=>`<svg viewBox="0 0 300 180" class="scn ${st}">${RS.sc.f(st==='saved'?0:d,st)}${st==='saved'?'<text x="150" y="40" text-anchor="middle" font-size="30">🎉</text>':''}</svg>`;
+function rNext(){
+  const L=goodLetter(10),cat=pickQ(L);
+  const top=`<div class="card" style="padding:10px"><div class="scene">${sceneSVG(RS.bad,'play')}</div>
+   <div class="row sp" style="margin-top:6px"><span>إنقاذ: ${'🟢'.repeat(RS.good)}${'⚪'.repeat(NEED-RS.good)}</span><span>${'💔'.repeat(RS.bad)}${'❤️'.repeat(LIVES-RS.bad)}</span></div>
+   ${RS.log.length?`<div class="small mute" style="margin-top:4px">آخر إجابة: ${RS.log[RS.log.length-1]}</div>`:''}</div>`;
+  quickQ({L,cat,time:15,top,swap:()=>rNext(),done:r=>{
+    if(r.ok){RS.good+=r.dbl?2:1;RS.log.push('✅ '+esc(r.a))}else{RS.bad++;RS.log.push(r.timeout?'⏰ الوقت خلص':'❌ '+esc(r.a||''))}
+    if(RS.good>=NEED)return rEnd(true);if(RS.bad>=LIVES)return rEnd(false);FX=setTimeout(rNext,350)}});
+}
+function rEnd(win){
+  if(win){bump('rescues');addCoins(50);P.xp+=80}else{addCoins(5);P.xp+=10}save();const got=checkAch();
+  show(`<div class="card center"><h2 style="color:${win?'var(--ok)':'var(--bad)'}">${win?'أنقذته! 🎉':'ملحقتوش 😢'}</h2><div class="scene">${sceneSVG(win?0:LIVES,win?'saved':'lost')}</div>
+  <p>${win?'+50 عملة و80 XP':'+5 عملة. جرب تاني، المرة الجاية هتلحقه!'}</p><p class="small mute">${RS.log.map(x=>`<span class="badge off">${x}</span>`).join(' ')}</p>
+  ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
+  <div class="grid2"><button class="btn y" data-act="rescue">أنقذ حد تاني</button><button class="btn g" data-act="home">الرئيسية</button></div></div>`,'rend');
+}
+
+/* ====== سلسلة الكلمات ====== */
+let CH=null;
+function lastLetter(w){const n=norm(w).replace(/[^ء-ي]/g,'');for(let i=n.length-1;i>=0;i--){const c=n[i];if(LETTERS.includes(c))return c}return null}
+function chain(){CH={chain:0,score:0,lives:3,L:goodLetter(10),words:[],cat:null};
+  show(`<div class="card center"><h2>🔗 سلسلة الكلمات</h2><p>كل إجابة لازم تبدأ بآخر حرف من الإجابة اللي قبلها، والخانة بتتغير كل مرة.</p>
+  <p class="mute">مثال: <b>سمك</b> ← <b>كرسي</b> ← <b>يوسف</b> ← <b>فراولة</b>…</p><p>عندك ❤️❤️❤️ وكل كلمة ليها 15 ثانية. كل ما السلسلة تطول النقط بتزيد.</p>
+  <p class="small mute">أطول سلسلة ليك: ${(P.st||{}).chainBest||0}</p><button class="btn w y" data-act="chgo">ابدأ السلسلة</button></div>`,'chain');}
+function chNext(note){
+  let cat=pickQ(CH.L,CH.cat);if(!cat){CH.L=goodLetter(8);cat=pickQ(CH.L);note='الحرف صعب، اتغير لـ«'+showL(CH.L)+'»'}CH.cat=cat;
+  const top=`<div class="card" style="padding:10px"><div class="row sp"><b>🔗 ${CH.chain}</b><span>${'❤️'.repeat(CH.lives)}${'🖤'.repeat(3-CH.lives)}</span><b>${CH.score} نقطة</b></div>
+   ${CH.words.length?`<div class="trail">${CH.words.slice(-6).map(w=>`<span>${esc(w)}</span>`).join('<i>←</i>')}</div>`:''}${note?`<div class="small mute">${note}</div>`:''}</div>`;
+  quickQ({L:CH.L,cat,time:15,top,swap:()=>{CH.L=goodLetter(10);chNext('حرف جديد 🔄')},done:r=>{
+    if(r.ok){CH.chain++;CH.score+=(10+CH.chain*2)*(r.dbl?2:1);CH.words.push(r.a);const nl=lastLetter(r.a);let msg='';
+      if(nl&&!HARD.includes(nl)||nl&&pickQ(nl)){CH.L=nl}else{CH.L=goodLetter(10);msg='آخر حرف صعب، كمّل بـ«'+showL(CH.L)+'»'}FX=setTimeout(()=>chNext(msg),300)}
+    else{CH.lives--;if(CH.lives<=0)return chEnd();FX=setTimeout(()=>chNext(r.timeout?'⏰ الوقت خلص، جرب خانة تانية':'❌ «'+esc(r.a||'')+'» مش صح، جرب خانة تانية'),300)}}});
+}
+function chEnd(){maxSt('chainBest',CH.chain);const c=Math.round(CH.score/10);addCoins(c);P.xp+=CH.score;save();const got=checkAch();
+  show(`<div class="card center"><h2>خلصت السلسلة</h2><div class="big">🔗 ${CH.chain}</div><p class="mute">أطول سلسلة ليك: ${P.st.chainBest}</p>
+  ${CH.words.length?`<div class="trail" style="justify-content:center">${CH.words.map(w=>`<span>${esc(w)}</span>`).join('<i>←</i>')}</div>`:''}
+  <p>${CH.score} نقطة · +${c} عملة</p>${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
+  <div class="grid2"><button class="btn y" data-act="chain">سلسلة جديدة</button><button class="btn g" data-act="home">الرئيسية</button></div></div>`,'chend');}
+
+/* ====== سرعة البرق ====== */
+let LT=null;
+function lightning(){
+  show(`<div class="card center"><h2>⚡ سرعة البرق</h2><p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
+  <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>
+  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p><button class="btn w y" data-act="ltgo">ابدأ</button></div>`,'light');}
+function ltStart(){LT={L:goodLetter(14),end:Date.now()+60000,score:0,ok:0,n:0,cats:shuffle(dictCats()),i:0,last:''};ltNext()}
+function ltNext(){
+  if(Date.now()>=LT.end)return ltEnd();
+  let cat;for(let k=0;k<LT.cats.length;k++){const c=LT.cats[LT.i++%LT.cats.length];if(wordsFor(c,LT.L).length>=2){cat=c;break}}
+  const top=`<div class="card" style="padding:10px"><div class="row sp"><b>⚡ ${LT.score}</b><span>${LT.ok} صح</span>${LT.last?`<span class="small">${LT.last}</span>`:''}</div></div>`;
+  quickQ({L:LT.L,cat,deadline:LT.end,skip:true,top,swap:null,done:r=>{
+    if(r.timeout)return ltEnd();
+    if(r.ok){const m=r.ms<4000?3:r.ms<8000?2:1,p=10*m*(r.dbl?2:1);LT.score+=p;LT.ok++;LT.last=`✅ +${p}${m>1?' ×'+m:''}`}else LT.last=r.skip?'⏭ عدّيتها':'❌ '+esc(r.a);
+    ltNext()}});
+}
+function ltEnd(){stopTimers();QQ=null;maxSt('lightBest',LT.score);const c=Math.round(LT.score/10);addCoins(c);P.xp+=LT.score;save();const got=checkAch();
+  show(`<div class="card center"><h2>⚡ خلص الوقت!</h2><div class="big">${LT.score}</div><p class="mute">${LT.ok} إجابة صح بحرف «${showL(LT.L)}» · أعلى نتيجة: ${P.st.lightBest}</p><p>+${c} عملة</p>
+  ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
+  <div class="grid2"><button class="btn y" data-act="ltgo">تاني!</button><button class="btn g" data-act="home">الرئيسية</button></div></div>`,'ltend');}
+
+/* ====== رحلة الخريطة ====== */
+const REG=[['🏛','مصر',['القاهرة','الجيزة','الإسكندرية','بورسعيد','المنصورة','الفيوم','الأقصر','أسوان','سيوة','شرم الشيخ']],['🌲','الشام',['دمشق','حلب','بيروت','عمّان','القدس','غزة','البتراء','اللاذقية']],['🐪','الخليج والجزيرة',['الرياض','جدة','مكة','دبي','أبوظبي','الدوحة','الكويت','المنامة','مسقط','صنعاء']],['🌴','العراق',['بغداد','البصرة','الموصل','أربيل','النجف']],['🕌','المغرب العربي',['تونس','القيروان','الجزائر','وهران','مراكش','فاس','طنجة','طرابلس','نواكشوط']],['🌊','النيل والقرن الأفريقي',['الخرطوم','أم درمان','جيبوتي','مقديشو','جزر القمر']]];
+const STAGES=REG.flatMap(([ic,rn,cs],ri)=>cs.map((c,j)=>({city:c,ic,rn,ri,boss:j===cs.length-1}))).map((s,i)=>{const r=mulberry(4242+i*31),n=Math.min(3+Math.floor(i/5),10);
+  const dc=dictCats(),open=CATS.filter(c=>!c.d).map(c=>c.id),cats=[];while(cats.length<n){const pool=(i>12&&r()<.25)?open:dc,c=pool[Math.floor(r()*pool.length)];if(!cats.includes(c))cats.push(c)}
+  const lp=LETTERS.filter(l=>i>30||!HARD.includes(l));return{...s,i,cats,L:[lp[Math.floor(r()*lp.length)],lp[Math.floor(r()*lp.length)]],time:Math.max(30,n*10+(i<6?20:0)-(i>25?10:0)),rounds:s.boss?2:1}});
+const jStars=()=>Object.values(P.jr||{}).reduce((a,b)=>a+b,0);
+function journey(){P.jr=P.jr||{};const open=i=>i===0||(P.jr[i-1]||0)>=1;let cur=STAGES.findIndex((s,i)=>open(i)&&!(P.jr[i]));if(cur<0)cur=STAGES.length-1;
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>🗺 رحلة الخريطة</h2><span class="badge k">⭐ ${jStars()}/${STAGES.length*3}</span></div><p class="small mute" style="margin-top:0">لف المدن العربية مرحلة مرحلة. اكسب نجمة على الأقل عشان تفتح اللي بعدها، وآخر مدينة في كل منطقة فيها زعيم.</p>
+  ${REG.map(([ic,rn],ri)=>`<div class="card"><h3 style="margin-bottom:10px">${ic} ${rn}</h3><div class="path">${STAGES.filter(s=>s.ri===ri).map((s,k)=>{const st=P.jr[s.i]||0,op=open(s.i);
+    return`<button class="node ${op?'':'lock'} ${s.i===cur?'cur':''} ${s.boss?'boss':''}" style="margin-inline-start:${[0,22,44,22][k%4]}%" data-act="jstage" data-arg="${s.i}" ${op?'':'disabled'}><span class="dot2">${op?(s.boss?'👑':s.i+1):'🔒'}</span><span><b>${esc(s.city)}</b><br><span class="small">${op?(st?'⭐'.repeat(st)+'☆'.repeat(3-st):s.boss?'زعيم المنطقة':s.cats.length+' خانات'):'مقفولة'}</span></span></button>`}).join('')}</div></div>`).join('')}`,'journey');
+  setTimeout(()=>{const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})},50);
+}
+function jStage(i){const s=STAGES[+i];
+  show(`<div class="card center"><p class="mute" style="margin:0">${s.ic} ${esc(s.rn)} · مرحلة ${s.i+1}</p><h2 style="margin:6px 0">${s.boss?'👑 ':''}${esc(s.city)}</h2>
+  ${s.boss?`<p>زعيم المنطقة: <b>الكمبيوتر الأسطوري</b>. لازم تكسبه في جولتين عشان تعدّي.</p>`:`<p>جولة واحدة بحرف «<b>${showL(s.L[0])}</b>» و${s.cats.length} خانات في ${s.time} ثانية.</p><p class="small mute">⭐ 40% من النقط · ⭐⭐ 60% · ⭐⭐⭐ 80%</p>`}
+  <div class="chips" style="justify-content:center">${s.cats.map(c=>`<span class="badge off">${esc(catOf(c).name)}</span>`).join('')}</div>
+  <div class="grid2" style="margin-top:14px"><button class="btn y" data-act="jplay" data-arg="${s.i}">ابدأ</button><button class="btn g" data-act="journey">الخريطة</button></div></div>`,'jstage');}
+function jPlay(i){const s=STAGES[+i];newGame('journey',{cats:s.cats,time:s.time,rounds:s.rounds,letters:s.L.slice(0,s.rounds),stage:s.i,boss:s.boss})}
+function jResult(me,outcome){const s=STAGES[G.stage],max=G.cats.length*G.rounds*10,ratio=me.t/max;
+  let st=s.boss?(outcome==='win'?(ratio>=.6?3:2):0):ratio>=.8?3:ratio>=.6?2:ratio>=.4?1:0;
+  P.jr=P.jr||{};const old=P.jr[s.i]||0;if(st>old){P.jr[s.i]=st;addCoins((st-old)*15)}G.jst={st,old,gain:Math.max(0,st-old)*15};}
 
 /* ====== الأحداث ====== */
 const A={
@@ -893,9 +1107,15 @@ const A={
     P.fr.push({name:n,id:fid});save();checkAch();friends();toast('اتضاف '+n)},
   delfriend:i=>{P.fr.splice(+i,1);save();friends()},
   opencode:openCode,
-  rename:()=>{const n=$('#rn').value.trim();if(n.length<2)return;P.name=n;if(P.locals[0]!==undefined)P.locals[0]=n;save();profile();toast('الاسم اتغير')},
+  rename:()=>{const n=$('#rn').value.trim();if(n.length<2)return toast('الاسم لازم يكون حرفين على الأقل');if(n===P.name)return;
+    const W=14*864e5,left=P.nameAt?W-(Date.now()-P.nameAt):0;if(left>0)return toast('تقدر تغيّر اسمك تاني بعد '+Math.ceil(left/864e5)+' يوم');
+    ask('تغيّر اسمك لـ«'+n+'»؟','مش هتقدر تغيّره تاني قبل 14 يوم، واسمك القديم هيتسجل في سجل أسمائك.',()=>{P.oldNames=P.oldNames||[];P.oldNames.unshift({n:P.name,d:today()});P.name=n;P.nameAt=Date.now();if(P.locals[0]!==undefined)P.locals[0]=n;save();profile();toast('الاسم اتغير ✓')},'غيّر')},
   pickav:a=>{P.avatar=a;P.photo='';save();keep(SCR==='avatars'?avatars:profile)},
-  avatars,achs,
+  avatars,achs,themes,menu,journey,rescue,chain,lightning,
+  setpal:id=>{P.pal=id;save();applyPal();themes()},
+  usecard:k=>useCard(k),buycard:k=>buyCard(k),
+  rgo:()=>rNext(),chgo:()=>chNext(),ltgo:()=>ltStart(),qskip:()=>{if(QQ){const o=QQ;stopTimers();QQ=null;o.done({ok:false,skip:true})}},
+  jstage:i=>jStage(i),jplay:i=>jPlay(i),
   rare:e=>{const x=PREM.find(r=>r.e===e);if(rareOk(x)){P.avatar=e;P.photo='';save();return keep(avatars)}
     if(x.lv&&lvl(P.xp).n<x.lv)return toast('يتفتح في المستوى '+x.lv);
     if(x.price){if(P.coins<x.price)return toast('محتاج '+x.price+' عملة، معاك '+P.coins);ask('تشتري '+x.n+'؟',`هيتخصم ${x.price} عملة.`,()=>{P.coins-=x.price;P.bought.push(e);P.avatar=e;P.photo='';save();checkAch();keep(avatars);toast('اشتريت '+x.n+'!')},'اشتري')}
@@ -906,6 +1126,7 @@ const A={
 function syncLoc(){document.querySelectorAll('[data-loc]').forEach(i=>P.locals[+i.dataset.loc]=i.value)}
 function keep(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(!f)return;
+  if(QQ&&['home','profile','menu'].includes(b.dataset.act)){stopTimers();QQ=null}
   if(G&&G.playing&&['home','profile'].includes(b.dataset.act)){e.preventDefault();return ask('تسيب الجولة؟','إجاباتك في الجولة دي هتضيع.',()=>{G.playing=false;if(G.mode==='online')leave();else{G=null;f()}},'أيوه اخرج','كمّل')}
   if(G&&G.mode==='online'&&!G.done&&b.dataset.act==='home'&&SCR!=='final'){return ask('تخرج من الغرفة؟','هتخرج من المباراة الأونلاين.',leave,'اخرج','لا')}
   f(b.dataset.arg)});
@@ -917,6 +1138,7 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
  if(window.visualViewport){const vv=visualViewport;const f=()=>setKb(innerHeight-vv.height-vv.offsetTop);vv.addEventListener('resize',f);vv.addEventListener('scroll',f)}}
 
 /* ====== البداية ====== */
+applyPal();
 const sp=$('#splash');const hideSplash=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)};
 sp.addEventListener('click',hideSplash);setTimeout(hideSplash,matchMedia('(prefers-reduced-motion:reduce)').matches?300:2100);
 home();
