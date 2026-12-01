@@ -555,6 +555,34 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .gtb{flex:1;border:0;background:transparent;border-radius:11px;padding:8px 4px;font:inherit;font-size:13px;font-weight:800;color:var(--mute);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .gtb.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 @media (prefers-reduced-motion:reduce){.maur{animation:none}.mq,.mrw,.mring{animation:none}}
+
+/* مفتاح واقعي */
+.cgsvg .kk,.cgsvg .cgsh,.cgsvg .kh,.cgsvg .ksp{transform-box:view-box}
+.cgsvg .kk{opacity:0;transform-origin:55px 104.3px}
+.cgw.k1 .kk{animation:kk1 1.2s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes kk1{0%{opacity:0;transform:translate(34px,-22px) rotate(-28deg)}35%{opacity:1;transform:translate(15px,0) rotate(0)}62%{transform:translate(15px,0)}80%{transform:translate(-7px,0)}88%{transform:translate(-6px,0)}100%{opacity:1;transform:translate(-8px,0)}}
+.cgw.k1 .kh{animation:khg 1.4s .7s ease-out}@keyframes khg{30%{opacity:1}100%{opacity:0}}
+.cgw.k2 .kk{animation:kk2 .55s cubic-bezier(.5,0,.4,1) forwards}
+@keyframes kk2{0%{opacity:1;transform:translate(-8px,0) scaleY(1)}45%{transform:translate(-8px,0) scaleY(.12)}55%{transform:translate(-8px,0) scaleY(-.12)}100%{opacity:1;transform:translate(-8px,0) scaleY(-1)}}
+.cgw.k2 .ksp{animation:ksp2 .5s .45s ease-out}@keyframes ksp2{0%{opacity:1;r:1}50%{opacity:1;r:7}100%{opacity:0;r:11}}
+.cgw.k2 .cglock{animation:lshake .08s .5s 4 alternate}
+.cgsvg .cgsh{transform-origin:55px 98px;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.cgw.k3 .cgsh{transform:translateY(-6px)}
+.cgw.k3 .kk,.cgw.k4 .kk{opacity:1;transform:translate(-8px,0) scaleY(-1)}
+.cgw.k3 .cglock{animation:ldrop .75s .25s cubic-bezier(.5,0,.8,.6) forwards}
+/* الجايزة طالعة من الكيس */
+.pback{position:absolute;left:4px;right:4px;top:30px;bottom:0;border-radius:12px 12px 16px 16px;background:linear-gradient(#2a0f4f,#4a1d96);box-shadow:inset 0 10px 18px rgba(0,0,0,.55)}
+.pack.rare .pback{background:linear-gradient(#5a3a00,#a87600)}
+.pzin{position:absolute;left:16px;right:16px;top:44px;height:150px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff,#ffe9b8);border:3px solid #ffd54f;box-shadow:0 0 22px rgba(255,213,79,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(0);z-index:0}
+.pack.rare .pzin{background:radial-gradient(circle,#fff6c8,#f2c230)}
+.pzin i{font-style:normal;font-size:58px;line-height:1}.pzin i .av{width:78px;height:78px;border:0}
+.pzin b{position:absolute;inset:0;border-radius:11px;overflow:hidden;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0}
+.pbody,.ptop,.pcut{z-index:1}.pcut{z-index:3}
+.pack.rise .pzin{animation:pinup 1.1s cubic-bezier(.25,.9,.3,1.15) forwards}.pack.rise .pzin b{animation:pinsh 1s .7s ease-out}
+@keyframes pinup{0%{transform:translateY(0)}15%{transform:translateY(6px)}70%{transform:translateY(-170px) rotate(-3deg)}85%{transform:translateY(-160px) rotate(2deg)}100%{transform:translateY(-166px) rotate(0) scale(1.06)}}
+@keyframes pinsh{to{background-position:-120% 0}}
+.pack.gone .pzin{opacity:0;transition:opacity .35s}
+.pack.rise .plight{height:300px}
 </style>
 </head>
 <body>
@@ -2250,25 +2278,27 @@ function boxFX(o){const d=fxShell('bx'+(o.big?' big':'')+(o.small?' sm':''));con
     fxAt(250,()=>burst(st,25,{r:120}));fxAt(420,()=>{bx.classList.add('gone');pz.classList.add('in');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'))});fxAt(900+(o.items||[]).length*120,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
   fxAt(550,()=>bx.classList.add('s1'));fxAt(1300,()=>bx.classList.add('s2'));fxAt(2000,open);d.addEventListener('click',open)}
 function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.querySelector('.stg');
-  st.insertAdjacentHTML('beforeend',`<div class="pack ${o.rare?'rare':''}"><div class="pbody"><span class="plogo">?</span><i class="gsh"></i></div><div class="ptop"><i class="gsh"></i></div><div class="pcut"><b></b><span>✂️</span></div><div class="plight"></div></div>${pitsHTML(o.items)}`);
+  const it0=(o.items||[])[0]||{};st.insertAdjacentHTML('beforeend',`<div class="pack ${o.rare?'rare':''}"><div class="pback"></div><div class="pzin"><i>${it0.av?`<span class="av t-legend">${avIn(it0.av)}</span>`:(it0.ic||'🎁')}</i><b></b></div><div class="pbody"><span class="plogo">?</span><i class="gsh"></i></div><div class="ptop"><i class="gsh"></i></div><div class="pcut"><b></b><span>✂️</span></div><div class="plight"></div></div>${pitsHTML(o.items)}`);
   const pk=st.querySelector('.pack');let done=false;
-  const fin=()=>{pk.classList.add('cut','open','gone');d.classList.add('lit');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));burst(st,o.rare?70:40,{r:o.rare?220:160});fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))};
+  const fin=()=>{pk.classList.add('cut','open','rise','gone');d.classList.add('lit');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));burst(st,o.rare?70:40,{r:o.rare?220:160});fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))};
   const skip=()=>{if(done)return;done=true;fxClear();fin()};
-  fxAt(900,()=>pk.classList.add('shk'));fxAt(1300,()=>{pk.classList.remove('shk');pk.classList.add('cut')});fxAt(1950,()=>pk.classList.add('open'));fxAt(2150,()=>{d.classList.add('lit');burst(st,o.rare?60:34,{r:o.rare?200:150})});
-  fxAt(2350,()=>{if(done)return;done=true;pk.classList.add('gone');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))});
+  fxAt(900,()=>pk.classList.add('shk'));fxAt(1300,()=>{pk.classList.remove('shk');pk.classList.add('cut')});fxAt(1950,()=>pk.classList.add('open'));fxAt(2250,()=>pk.classList.add('rise'));fxAt(2900,()=>{d.classList.add('lit');burst(st,o.rare?60:34,{r:o.rare?200:150})});
+  fxAt(3500,()=>{if(done)return;done=true;pk.classList.add('gone');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))});
   d.addEventListener('click',skip)}
-function cageBox(i,ok,big){return`<div class="cgw ${ok?'free':''} ${big?'big':''}"><span class="av l t-${TIER['k:'+i]}">${avIn('k:'+i)}</span>${ok?'<span class="cok">✓</span>':cageSVG()}</div>`}
-function cageSVG(){const bars=Array.from({length:9},(_,k)=>{const x=10+k*11.25;return`<path d="M${x.toFixed(1)} 36V118" />`}).join(''),dome=Array.from({length:7},(_,k)=>{const x=16.5+k*12.8;return`<path d="M55 9Q${x.toFixed(1)} 14 ${x.toFixed(1)} 36" />`}).join('');
-  return`<svg class="cgsvg" viewBox="0 0 110 132" aria-hidden="true"><defs><linearGradient id="cgM" x1="0" x2="1"><stop offset="0" stop-color="#5d6b75"/><stop offset=".45" stop-color="#dfe6ea"/><stop offset="1" stop-color="#46525a"/></linearGradient><linearGradient id="cgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#e0a800"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs>
+function cageBox(i,ok,big){return`<div class="cgw ${ok?'free':''} ${big?'big':''}"><span class="av l t-${TIER['k:'+i]}">${avIn('k:'+i)}</span>${ok?'<span class="cok">✓</span>':cageSVG(big)}</div>`}
+function cageSVG(big){const bars=Array.from({length:9},(_,k)=>{const x=10+k*11.25;return`<path d="M${x.toFixed(1)} 36V118" />`}).join(''),dome=Array.from({length:7},(_,k)=>{const x=16.5+k*12.8;return`<path d="M55 9Q${x.toFixed(1)} 14 ${x.toFixed(1)} 36" />`}).join('');
+  return`<svg class="cgsvg" viewBox="0 0 110 132" aria-hidden="true"><defs><linearGradient id="cgM" x1="0" x2="1"><stop offset="0" stop-color="#5d6b75"/><stop offset=".45" stop-color="#dfe6ea"/><stop offset="1" stop-color="#46525a"/></linearGradient><linearGradient id="cgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#f0bf2e"/><stop offset=".75" stop-color="#c98a00"/><stop offset="1" stop-color="#7a4d00"/></linearGradient><linearGradient id="cgS" x1="0" x2="1"><stop offset="0" stop-color="#6f7b83"/><stop offset=".4" stop-color="#eef3f6"/><stop offset="1" stop-color="#59656d"/></linearGradient><linearGradient id="kgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#f2c230"/><stop offset="1" stop-color="#8f5f00"/></linearGradient><clipPath id="kcl"><rect x="55.6" y="80" width="60" height="50"/></clipPath><radialGradient id="khg"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#ffd54f" stop-opacity="0"/></radialGradient></defs>
    <g class="cgcage"><g fill="none" stroke-linecap="round"><g stroke="#4f5a61" stroke-width="3.8">${bars}</g><g stroke="#f1f5f7" stroke-width="1.2" opacity=".9" transform="translate(-.8 0)">${bars}</g></g><g class="cgbars" fill="none" stroke="url(#cgM)" stroke-width="3.4" stroke-linecap="round">${dome}</g><path d="M55 9Q8 12 6 36H104Q102 12 55 9Z" fill="none" stroke="url(#cgM)" stroke-width="2.2"/>
    <rect x="4" y="33" width="102" height="6" rx="3" fill="url(#cgM)" stroke="#2f383e" stroke-width=".8"/><rect x="4" y="74" width="102" height="4.5" rx="2" fill="url(#cgM)" stroke="#2f383e" stroke-width=".6"/><rect x="4" y="108" width="102" height="4.5" rx="2" fill="url(#cgM)" stroke="#2f383e" stroke-width=".6"/><circle cx="55" cy="6" r="4.5" fill="none" stroke="url(#cgM)" stroke-width="2.6"/>
    <rect x="1" y="116" width="108" height="12" rx="5" fill="#3a2a20"/><rect x="1" y="116" width="108" height="4" rx="2" fill="#6d4c41"/></g>
-   <g class="cglock"><path class="cgsh" d="M48 98v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#9aa5ad" stroke-width="3.2"/><rect x="44" y="97" width="22" height="17" rx="4" fill="url(#cgG)" stroke="#6b4600" stroke-width="1"/><circle cx="55" cy="104" r="2.4" fill="#3a2600"/><path d="M55 105v5" stroke="#3a2600" stroke-width="2"/></g></svg>`}
+   <g class="cglock"><g class="cgsh"><path d="M47.6 98.5v-6.5a7.4 7.4 0 0 1 14.8 0v6.5" fill="none" stroke="#3d464c" stroke-width="4.4"/><path d="M47.6 98.5v-6.5a7.4 7.4 0 0 1 14.8 0v6.5" fill="none" stroke="url(#cgS)" stroke-width="3"/><path d="M49.4 93a5.6 5.6 0 0 1 4-4.6" fill="none" stroke="#fff" stroke-width=".8" opacity=".8"/></g>
+   <rect x="43.5" y="97" width="23" height="18" rx="4.5" fill="url(#cgG)" stroke="#6b4600" stroke-width="1"/><rect x="45" y="98.4" width="20" height="2" rx="1" fill="#fff" opacity=".35"/><path d="M44.5 111.5h21" stroke="#6b4600" stroke-width=".6" opacity=".6"/>
+   <circle class="kh" cx="55" cy="104" r="6" fill="url(#khg)" opacity="0"/><circle cx="55" cy="103.4" r="2.3" fill="#2a1800"/><path d="M53.9 104.4l-.7 4.6h3.6l-.7-4.6z" fill="#2a1800"/>
+   ${big?`<g clip-path="url(#kcl)"><g class="kk"><path d="M46 103h31.5v2.6H46z" fill="url(#kgG)" stroke="#6b4600" stroke-width=".5"/><path d="M48 105.6v3.2h2.2v-1.6h1.8v2.4h2.4v-1.4h1.6v1.8h2v-4.4z" fill="url(#kgG)" stroke="#6b4600" stroke-width=".45"/><rect x="76.5" y="101.6" width="3" height="5.4" rx="1" fill="url(#kgG)" stroke="#6b4600" stroke-width=".5"/><circle cx="86.5" cy="104.3" r="7.2" fill="url(#kgG)" stroke="#6b4600" stroke-width=".7"/><circle cx="86.5" cy="104.3" r="2.6" fill="#1e0f30" stroke="#6b4600" stroke-width=".5"/><path d="M82.4 100.4a5 5 0 0 1 4.6-2.2" stroke="#fff" stroke-width="1.1" fill="none" opacity=".85"/><path d="M58 103.6h17" stroke="#fff" stroke-width=".5" opacity=".7"/></g></g><circle class="ksp" cx="55" cy="104" r="1" fill="#fff" opacity="0"/>`:''}</g></svg>`}
 function cageFX(i){const c=CAGE[i],d=fxShell('cg');const st=d.querySelector('.stg');
   st.insertAdjacentHTML('beforeend',`${cageBox(i,false,true)}`);const w=st.querySelector('.cgw');let done=false;
-  w.insertAdjacentHTML('beforeend',`<svg class="ckey2" viewBox="0 0 64 24" aria-hidden="true"><defs><linearGradient id="kgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#e0a800"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs><path d="M2 10h36v4H2z" fill="url(#kgd)" stroke="#6b4600" stroke-width=".6"/><path d="M5 14v6h4v-3h3v4h4v-7z" fill="url(#kgd)" stroke="#6b4600" stroke-width=".6"/><circle cx="49" cy="12" r="11" fill="url(#kgd)" stroke="#6b4600" stroke-width=".8"/><circle cx="49" cy="12" r="4.6" fill="#2a1240"/><circle cx="45" cy="7" r="2.4" fill="#fff" opacity=".7"/></svg><i class="kspark"></i>`);
   const fin=()=>{if(done)return;done=true;fxClear();w.classList.add('k1','k2','k3','k4');d.classList.add('lit');burst(st,60,{r:200});fxAt(500,()=>fxOut(d,'🔓 حررته!',`<h3 style="margin:2px 0 4px">${esc(c[0])}</h3><p class="small mute" style="margin:0">بقى الأفاتار بتاعك.</p>`,[['جامد!','y',cages]]))};
-  fxAt(80,()=>w.classList.add('k1'));fxAt(900,()=>w.classList.add('k2'));fxAt(1350,()=>w.classList.add('k3'));fxAt(1850,()=>{w.classList.add('k4');d.classList.add('lit');burst(st,60,{r:200});done=true;fxAt(650,()=>fxOut(d,'🔓 حررته!',`<h3 style="margin:2px 0 4px">${esc(c[0])}</h3><p class="small mute" style="margin:0">بقى الأفاتار بتاعك.</p>`,[['جامد!','y',cages]]))});
+  fxAt(80,()=>w.classList.add('k1'));fxAt(1350,()=>w.classList.add('k2'));fxAt(1950,()=>w.classList.add('k3'));fxAt(2500,()=>{w.classList.add('k4');d.classList.add('lit');burst(st,60,{r:200});done=true;fxAt(650,()=>fxOut(d,'🔓 حررته!',`<h3 style="margin:2px 0 4px">${esc(c[0])}</h3><p class="small mute" style="margin:0">بقى الأفاتار بتاعك.</p>`,[['جامد!','y',cages]]))});
   d.addEventListener('click',fin)}
 /* رسومات حيوانات الأقفاص */
 const CART=(()=>{
