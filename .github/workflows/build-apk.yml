@@ -81,8 +81,10 @@ jobs:
           s=open(p,encoding='utf-8').read()
           s=re.sub(r'\s*android:screenOrientation="[^"]*"','',s)
           s=s.replace('android:name=".MainActivity"','android:name=".MainActivity"\n            android:screenOrientation="fullUser"\n            android:resizeableActivity="true"',1)
+          if 'POST_NOTIFICATIONS' not in s:
+              s=s.replace('<application','<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application',1)
           open(p,'w',encoding='utf-8').write(s)
-          print([l for l in s.splitlines() if 'Orientation' in l or 'configChanges' in l])
+          print([l for l in s.splitlines() if 'Orientation' in l or 'configChanges' in l or 'POST_NOTIF' in l])
           PY
 
       - name: Sync

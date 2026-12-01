@@ -244,14 +244,45 @@ body.kids{font-size:18px}body.kids .field input,body.kids #qi{font-size:21px;min
 .node .dot2{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-family:Lalezar;font-size:20px;flex:none}
 .node.boss .dot2{background:var(--yel);color:#17111d}.node.lock{opacity:.5;cursor:not-allowed}.node.lock .dot2{background:var(--mute)}
 .node.cur{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
-:root[data-pal=light]{color-scheme:light;--bg:#fff3df;--card:#fff;--ink:#23172b;--mute:#6d5f6f;--line:#ecdcc4;--soft:#fbe7c6}
 :root[data-pal=mint]{color-scheme:light;--bg:#eaf6f0;--card:#fff;--ink:#183a30;--mute:#5d7a70;--line:#cfe6da;--soft:#dcf0e5;--red:#2f8f6b;--redd:#1f6a4e}
 :root[data-pal=lav]{color-scheme:light;--bg:#f2eff9;--card:#fff;--ink:#2a2140;--mute:#6f6585;--line:#e0d9f0;--soft:#e9e3f6;--red:#7a5cc4;--redd:#5a3f9e}
 :root[data-pal=sand]{color-scheme:light;--bg:#f3ead6;--card:#fbf6ea;--ink:#3a2e1d;--mute:#7b6a51;--line:#e3d5b8;--soft:#ece0c5;--red:#b5652b;--redd:#8a4a1c}
 :root[data-pal=sky]{color-scheme:light;--bg:#e9f2fb;--card:#fff;--ink:#132a43;--mute:#5a6f86;--line:#d3e2f2;--soft:#dce9f7;--red:#2a6fdb;--redd:#1a4ea3}
-:root[data-pal=dark]{color-scheme:dark;--bg:#17111d;--card:#241b2d;--ink:#f6ecdf;--mute:#b9abb7;--line:#3b2f45;--soft:#2f2439}
+:root[data-pal=dark]{color-scheme:dark;--bg:#17111d;--card:#241b2d;--ink:#f6ecdf;--mute:#b9abb7;--line:#3b2f45;--soft:#2f2439;--red:#d97706;--redd:#a35604}
 :root[data-pal=navy]{color-scheme:dark;--bg:#0e1626;--card:#16223a;--ink:#e6eefb;--mute:#9fb0c9;--line:#26365a;--soft:#1d2c4a;--red:#4d8dff;--redd:#2c5fc0}
-:root[data-pal=black]{color-scheme:dark;--bg:#000;--card:#0f0f12;--ink:#f2f2f2;--mute:#a0a0a8;--line:#24242a;--soft:#1a1a20}
+:root[data-pal=black]{color-scheme:dark;--bg:#000;--card:#0f0f12;--ink:#f2f2f2;--mute:#a0a0a8;--line:#24242a;--soft:#1a1a20;--red:#12a150;--redd:#0b7a3a}
+:root[data-pal=candy]{color-scheme:light;--bg:#ffe3ee;--card:#fff;--ink:#4a1330;--mute:#8d5c75;--line:#f6c5da;--soft:#ffd3e4;--red:#e91e8c;--redd:#a8105f;--yel:#ffb300}
+:root[data-pal=ocean]{color-scheme:light;--bg:#ddf4f6;--card:#fff;--ink:#0b3a42;--mute:#4f7c85;--line:#b8e3e8;--soft:#c9eef2;--red:#00838f;--redd:#005f69;--yel:#ffd54f}
+:root[data-pal=forest]{color-scheme:dark;--bg:#0d1f16;--card:#16301f;--ink:#e4f5e8;--mute:#9bbfa6;--line:#25503a;--soft:#1c3b2a;--red:#3d9a43;--redd:#2e7d32;--yel:#d4e157}
+:root[data-pal=sunset]{color-scheme:dark;--bg:#2a1210;--card:#3d1c17;--ink:#ffe8d6;--mute:#d2a58f;--line:#5e2f26;--soft:#4a241c;--red:#e8622b;--redd:#b0400f;--yel:#ffd166}
+:root[data-pal=royal]{color-scheme:dark;--bg:#1a1033;--card:#271a4a;--ink:#f3ecff;--mute:#b9a9dd;--line:#3d2c70;--soft:#2f2058;--red:#8e44e8;--redd:#6a2bc4;--yel:#ffd54f}
+.fc2{flex-wrap:wrap;position:relative;border-radius:18px;padding:12px;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--soft) 60%,var(--card)));border:1.5px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.fc2.on{border-color:#2ecc71;box-shadow:0 0 0 2px rgba(46,204,113,.18),0 2px 0 var(--line)}.fc2.busy{border-color:#ff9800}
+.fc2 .fmain{flex:1 1 0;min-width:0}.fc2 .fact{flex:1 1 100%;display:flex;gap:8px;justify-content:flex-end}.fc2 .fact .btn:first-child{flex:1}
+.favw{position:relative;display:inline-block;flex:none}
+.pdot{position:absolute;bottom:0;inset-inline-end:0;width:16px;height:16px;border-radius:50%;border:3px solid var(--card);background:#9e9e9e;box-sizing:border-box;z-index:3}
+.pdot.on{background:#2ecc71;animation:pls 1.8s infinite}.pdot.busy{background:#ff9800}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(46,204,113,.6)}70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.pst{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);width:fit-content;margin:2px 0}
+.pst i{width:8px;height:8px;border-radius:50%;background:#9e9e9e}.pst.on{color:#1b8a4b}.pst.on i{background:#2ecc71}.pst.busy{color:#c76a00}.pst.busy i{background:#ff9800}
+.factc{border-color:#7e57c2;background:linear-gradient(135deg,var(--card),color-mix(in srgb,#7e57c2 12%,var(--card)))}
+.factans{background:var(--soft);border-radius:12px;padding:10px 12px}
+.rights{position:relative;margin:6px auto;max-width:560px;color:#3b2a12;font-family:Amiri,'Scheherazade New','Traditional Arabic','Noto Naskh Arabic',serif;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.rights .rtex{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 8%,rgba(120,70,15,.35),transparent 45%),radial-gradient(ellipse at 92% 30%,rgba(120,70,15,.26),transparent 40%),radial-gradient(ellipse at 20% 96%,rgba(100,60,10,.35),transparent 45%),radial-gradient(ellipse at 86% 92%,rgba(90,50,10,.4),transparent 40%),linear-gradient(180deg,#f4e4b9,#ead39e 50%,#ddc287);box-shadow:inset 0 0 50px rgba(110,70,20,.55);clip-path:polygon(0 1%,4% 0,9% 1.2%,15% 0,22% 1%,30% .2%,38% 1.2%,47% 0,56% 1%,65% 0,74% 1.1%,83% 0,92% 1%,100% .3%,99.3% 8%,100% 17%,99.2% 27%,100% 38%,99.4% 49%,100% 60%,99.3% 71%,100% 82%,99.4% 92%,100% 99.5%,93% 99%,85% 100%,76% 99%,66% 100%,57% 99.2%,47% 100%,38% 99%,28% 100%,19% 99.3%,10% 100%,3% 99%,0 100%,.6% 90%,0 80%,.7% 69%,0 58%,.6% 47%,0 36%,.7% 25%,0 14%,.6% 6%)}
+.rights .rtex::after{content:"";position:absolute;inset:0;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .27 0 0 0 0 .1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.rights .rin{position:relative;padding:26px 20px 20px;margin:12px;border:3px double #7a5521;text-align:center}
+.rorn{color:#7a5521;letter-spacing:6px;font-size:18px;margin:4px 0}
+.rt1{font-family:Lalezar,Amiri,serif;font-size:36px;color:#5a3a10;text-shadow:1px 1px 0 rgba(255,240,200,.7)}
+.rsub{font-size:15px;color:#6b4a1e;margin-top:2px}
+.rdiv{display:flex;align-items:center;gap:8px;margin:12px 0;color:#7a5521}.rdiv i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#7a5521,transparent)}
+.rp{font-size:17px;line-height:1.9;text-align:justify;margin:0 0 10px}.rp.first::first-letter{font-size:1.9em;color:#8b1a1a}
+.rname{color:#8b1a1a;font-size:1.15em}
+.rart{text-align:start;margin:8px 0}.rart b{display:block;color:#7a4a12;font-size:16px}.rart p{margin:0;font-size:16px;line-height:1.8}
+.rfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.rsig small{display:block;color:#7a5521;font-size:13px}.rsig span{font-family:Lalezar,Amiri,serif;font-size:30px;color:#243a73;display:inline-block;transform:rotate(-4deg)}
+.rseal{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0584a,#8d1a12 70%);box-shadow:0 3px 7px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,220,190,.25);display:grid;place-items:center;transform:rotate(-8deg)}
+.rseal span{width:58px;height:58px;border:2px dashed rgba(255,230,200,.65);border-radius:50%;display:grid;place-items:center;color:#ffe9c9;font-family:Lalezar,serif;font-size:34px}
+.rdate{font-size:14px;color:#6b4a1e;margin-top:8px}
 @media(max-width:600px){.field{grid-template-columns:minmax(0,1fr);gap:4px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}}
 /* ===== التابلت والشاشة العريضة ===== */
 @media(min-width:900px){main{max-width:1100px}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -546,7 +577,7 @@ function home(){
   ${boxAvail()>0?`<div class="card gift row" style="flex-wrap:nowrap"><span style="font-size:36px">🎁</span><div style="flex:1"><b>صندوق فوز جاهز!</b><div class="small mute">كسبت ${P.wins} ماتش</div></div><button class="btn y sm" data-act="boxes">افتحه</button></div>`:''}
   ${mystCard()}
   ${giftCard()}
-  ${qotdCard()}
+  ${chalBanner()}${qotdCard()}${factCard()}
   <h3 class="sec">العب</h3>
   <div class="modes">
    <button class="mode" data-act="setup" data-arg="solo"><span class="ic" style="background:#7b4bd6">⏱</span><span><b>مع نفسك ضد الوقت</b><span>اتدرّب وحطّم رقمك (${P.soloBest})، وتقدر تختار الحرف بنفسك</span></span></button>
@@ -565,7 +596,7 @@ function home(){
    <button class="tile" data-act="boxes"><span>🎁</span><b>صناديق الفوز</b><small>${boxAvail()>0?'🔔 صندوق جاهز!':'فاضل '+(5-P.wins%5)+' فوز'}</small></button>
    <button class="tile" data-act="setup" data-arg="train"><span>🎓</span><b>وضع التدريب</b><small>من غير وقت ومع إجابات نموذجية</small></button>
    <button class="tile" data-act="mil"><span>💰</span><b>مين هيكسب المليون؟</b><small>${milPlays()>=2?cdInline():'✅ فاضل '+(2-milPlays())+' محاولة'}</small></button>
-   <button class="tile" data-act="season"><span>🏆</span><b>موسم الشهر</b><small>${(()=>{try{seasonInit();return sPts()+'/100 · '+seasonAv()[0]}catch(e){return''}})()}</small></button>
+   <button class="tile" data-act="season"><span>🏆</span><b>موسم الـ15 يوم</b><small>${(()=>{try{seasonInit();return sPts()+'/100 · '+seasonAv()[0]}catch(e){return''}})()}</small></button>
    <button class="tile" data-act="notebook"><span>📒</span><b>دفتر كلماتي</b><small>${(P.nb||[]).length} كلمة</small></button>
    <button class="tile" data-act="setup" data-arg="mix"><span>🎲</span><b>الجيم العشوائي</b><small>كل خانة بحرف مختلف</small></button>
    <button class="tile" data-act="journey"><span>🗺</span><b>رحلة الخريطة</b><small>⭐ ${jStars()} · ${STAGES.length} مدينة</small></button>
@@ -913,7 +944,7 @@ function ensurePeer(){
 function netUI(){const e=$('#netst');if(!e)return;const s=NET.status;
   e.innerHTML=s==='on'?`<span class="dot on"></span> متصل بخادم اللعب المجاني · كودك <b dir="ltr">${shortId()}</b>`:s==='wait'?`<span class="dot"></span> جاري الاتصال…`:s==='fail'?`<span class="dot fail"></span> تعذّر الاتصال (${esc(NET.err)}). اتأكد من الإنترنت. <button class="lnk" data-act="retry">حاول تاني</button>`:`<span class="dot"></span> غير متصل`}
 function onPeerErr(err){
-  if(err.type==='peer-unavailable'){if(NET.inviting){toast('صاحبك مش فاتح اللعبة دلوقتي. ابعتله تحدي بكود!');NET.inviting=null}else if(NET.joining){NET.joining=null;toast('مفيش غرفة بالكود ده أو المضيف قفل');online()}}
+  if(err.type==='peer-unavailable'){if(NET.inviting){toast('صاحبك مش متصل دلوقتي');queueNote(NET.invF);NET.invF=null;NET.inviting=null}else if(NET.joining){NET.joining=null;toast('مفيش غرفة بالكود ده أو المضيف قفل');online()}}
   else if(err.type==='unavailable-id'){toast('حسابك مفتوح على جهاز تاني')}
 }
 const netAll=m=>NET.conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}});
@@ -924,6 +955,8 @@ function onIncoming(conn){
     if(m.kind==='join'){if(NET.host&&NET.inLobby&&NET.lobby.length<7)hostBind(conn);else{conn.send({t:'deny',why:'الغرفة مقفولة أو اللعب بدأ'});setTimeout(()=>conn.close(),600)}}
     else if(String(m.kind||'').startsWith('clan_')){onClan(m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='freq'||m.kind==='facc'){onSocial(conn,m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
+    else if(m.kind==='ping'){try{conn.send({t:'pong',avatar:P.avatar,frame:curFrame(),busy:!!(G&&G.playing)})}catch(e){}setTimeout(()=>{try{conn.close()}catch(e){}},900)}
+    else if(m.kind==='chalnote'){onChalNote(m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='invite'){if(G&&G.playing){conn.send({t:'deny',why:P.name+' في مباراة دلوقتي'});return setTimeout(()=>conn.close(),600)}
       ask(`${str(m.name,18)} بيتحداك! ⚔`,'عايز تدخل غرفته وتلعبوا دلوقتي؟',()=>clientBind(conn),'يلا','مش دلوقتي',()=>{conn.send({t:'deny',why:P.name+' مش فاضي دلوقتي'});setTimeout(()=>conn.close(),600)})}
   });
@@ -1021,7 +1054,7 @@ async function invite(i){
   if(!NET.host||!NET.inLobby)await createRoom();
   const c=NET.peer.connect(PFX+f.id.replace('SC-','').toLowerCase(),{metadata:{kind:'invite',name:P.name},reliable:true});NET.inviting=c;
   c.on('open',()=>{hostBind(c);toast('الدعوة وصلت لـ'+f.name+'، مستنيين رده')});
-  setTimeout(()=>{if(NET.inviting===c){NET.inviting=null;if(!c.open)toast(f.name+' مش متاح دلوقتي. جرّب تحدي بكود')}},12000);
+  setTimeout(()=>{if(NET.inviting===c){NET.inviting=null;if(!c.open){toast(f.name+' مش متاح دلوقتي');queueNote(NET.invF);NET.invF=null}}},12000);
 }
 function leave(){
   if(NET.host){netAll({t:'deny',why:'المضيف قفل الغرفة'});setTimeout(()=>NET.conns.forEach(c=>{try{c.close()}catch(e){}}),300)}else if(NET.hostConn){try{NET.hostConn.close()}catch(e){}}
@@ -1082,8 +1115,8 @@ function achs(){
 }
 
 /* ====== الألوان ====== */
-const PALS=[['auto','كلاسيك (زي الموبايل)',['#fff3df','#e0392b','#17111d']],['light','كلاسيك فاتح',['#fff3df','#e0392b','#ffc233']],['mint','نعناعي مريح',['#eaf6f0','#2f8f6b','#183a30']],['lav','لافندر هادي',['#f2eff9','#7a5cc4','#2a2140']],['sand','رملي للقراءة',['#f3ead6','#b5652b','#3a2e1d']],['sky','سماوي',['#e9f2fb','#2a6fdb','#132a43']],['dark','مظلم',['#17111d','#e0392b','#f6ecdf']],['navy','ليلي أزرق',['#0e1626','#4d8dff','#e6eefb']],['black','أسود كامل (يوفّر البطارية)',['#000','#e0392b','#f2f2f2']]];
-function applyPal(){const p=P.pal||'auto',r=document.documentElement;if(p==='auto')r.removeAttribute('data-pal');else r.dataset.pal=p;
+const PALS=[['auto','كلاسيكي (بيتبع الموبايل)',['#fff3df','#e0392b','#17111d']],['mint','نعناعي مريح',['#eaf6f0','#2f8f6b','#183a30']],['lav','لافندر هادي',['#f2eff9','#7a5cc4','#2a2140']],['sand','رملي للقراءة',['#f3ead6','#b5652b','#3a2e1d']],['sky','سماوي',['#e9f2fb','#2a6fdb','#132a43']],['candy','وردي كاندي',['#ffe3ee','#e91e8c','#4a1330']],['ocean','محيط',['#ddf4f6','#00838f','#0b3a42']],['dark','عنبري ليلي',['#17111d','#d97706','#f6ecdf']],['navy','ليلي أزرق',['#0e1626','#4d8dff','#e6eefb']],['forest','غابة',['#0d1f16','#4caf50','#e4f5e8']],['sunset','غروب',['#2a1210','#ff7a45','#ffe8d6']],['royal','ملكي',['#1a1033','#9c4dff','#f3ecff']],['black','أسود كامل (يوفّر البطارية)',['#000','#12a150','#f2f2f2']]];
+function applyPal(){const p=P.pal||'auto',r=document.documentElement;if(p==='auto'||!PALS.some(x=>x[0]===p))r.removeAttribute('data-pal');else r.dataset.pal=p;
   try{document.querySelector('meta[name=theme-color]').content=getComputedStyle(r).getPropertyValue('--red').trim()||'#e0392b'}catch(e){}}
 function themes(){
   show(`<h2 style="margin-bottom:6px">ألوان اللعبة</h2><p class="small mute" style="margin-top:0">اختار النمط اللي مريح لعينك. بيتطبق على كل شاشات اللعبة.</p>
@@ -1092,7 +1125,7 @@ function themes(){
 
 /* ====== قائمة سريعة ====== */
 function menu(){const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card"><div class="row" style="margin-bottom:12px">${avHTML(P,'l')}<div style="flex:1"><h3>${esc(P.name)}</h3><span class="small mute">${P.coins} عملة · مستوى ${lvl(P.xp).n}</span></div></div>
-  <div class="grid2"><button class="btn y" data-m="avatars">🦊 غيّر الأفاتار</button><button class="btn k" data-m="photo">📷 صورتك</button><button class="btn g" data-m="themes">🎨 الألوان</button><button class="btn g" data-m="friends">👥 أصدقائي</button><button class="btn g" data-m="achs">🏅 الإنجازات</button><button class="btn g" data-m="profile">👤 حسابي</button><button class="btn g" data-m="notebook">📒 دفتر كلماتي</button><button class="btn g" data-m="frames">🖼 الإطارات</button><button class="btn g" data-m="help">💬 المساعدة</button><button class="btn g" data-m="feedback">📝 ابعت ملاحظة</button><button class="btn g" data-m="clan">🛡 العشيرة</button><button class="btn g" data-m="boxes">🎁 الصناديق</button><button class="btn g" data-m="cages">🔒 الأقفاص</button><button class="btn g" data-m="genie">🧞 جني الحروف</button><button class="btn g" data-m="settings">⚙️ الإعدادات</button></div>
+  <div class="grid2"><button class="btn y" data-m="avatars">🦊 غيّر الأفاتار</button><button class="btn k" data-m="photo">📷 صورتك</button><button class="btn g" data-m="themes">🎨 الألوان</button><button class="btn g" data-m="friends">👥 أصدقائي</button><button class="btn g" data-m="achs">🏅 الإنجازات</button><button class="btn g" data-m="profile">👤 حسابي</button><button class="btn g" data-m="notebook">📒 دفتر كلماتي</button><button class="btn g" data-m="frames">🖼 الإطارات</button><button class="btn g" data-m="help">💬 المساعدة</button><button class="btn g" data-m="feedback">📝 ابعت ملاحظة</button><button class="btn g" data-m="clan">🛡 العشيرة</button><button class="btn g" data-m="boxes">🎁 الصناديق</button><button class="btn g" data-m="rights">📜 حقوق الملكية</button><button class="btn g" data-m="cages">🔒 الأقفاص</button><button class="btn g" data-m="genie">🧞 جني الحروف</button><button class="btn g" data-m="settings">⚙️ الإعدادات</button></div>
   <input type="file" id="upm" accept="image/*" hidden><button class="btn g w" style="margin-top:12px" data-m="x">إغلاق</button></div>`;document.body.appendChild(d);
   d.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(e.target===d){d.remove();return}if(!b)return;const m=b.dataset.m;
     if(m==='photo'){d.querySelector('#upm').click();return}d.remove();if(m!=='x')A[m]()});
@@ -1290,7 +1323,7 @@ function giftInit(){P.gift=P.gift||{day:0,last:'',seen:''};const g=P.gift,t=toda
   if(g.seen&&dayN(t)-dayN(g.seen)>=7)P.backGift=dayN(t)-dayN(g.seen);g.seen=t;save()}
 function giftCard(){if(!P.gift)giftInit();const g=P.gift,can=g.last!==today(),next=(g.day%30)+1,cur=can?next:g.day,gf=giftOf(next);
   const rg=rareAvail()>(P.rareGot||[]).length;
-  return`${rg?`<div class="card gift row" style="flex-wrap:nowrap"><span style="font-size:34px">🦦</span><div style="flex:1"><b>حيوان نادر جديد مستنيك!</b><div class="small mute">هدية الشهر، محدش يعرف هو إيه</div></div><button class="btn k sm" data-act="raregift">افتحه</button></div>`:''}${P.backGift?`<div class="card gift"><h3>👋 وحشتنا! هدية الرجوع</h3><p style="margin:6px 0">غبت ${P.backGift} يوم، خد هدية ترحيب: <b>200 عملة + 2 كروت قوة</b></p><button class="btn k w" data-act="backgift">استلم هدية الرجوع</button></div>`:''}
+  return`${rg?`<div class="card gift row" style="flex-wrap:nowrap"><span style="font-size:34px">🦦</span><div style="flex:1"><b>حيوان نادر جديد مستنيك!</b><div class="small mute">هدية كل 15 يوم، محدش يعرف هو إيه</div></div><button class="btn k sm" data-act="raregift">افتحه</button></div>`:''}${P.backGift?`<div class="card gift"><h3>👋 وحشتنا! هدية الرجوع</h3><p style="margin:6px 0">غبت ${P.backGift} يوم، خد هدية ترحيب: <b>200 عملة + 2 كروت قوة</b></p><button class="btn k w" data-act="backgift">استلم هدية الرجوع</button></div>`:''}
   <div class="card gift"><div class="row sp"><h3>🎁 هدية اليوم</h3><span class="small mute">يوم ${cur} من 30</span></div>
   <div class="gdays">${Array.from({length:30},(_,i)=>`<i class="${i<g.day%30||(g.day%30===0&&g.day>0&&!can)?'on':''} ${i+1===next&&can?'now':''} ${(i+1)%5===0?'big':''}">${(i+1)%5===0?'🎁':''}</i>`).join('')}</div>
   ${can?`<button class="btn y w" style="margin-top:10px" data-act="gift">استلم: ${gf.coins} عملة${gf.card?` + ${gf.card} كارت قوة`:''}</button>`:`<div style="margin-top:10px">${cdRing('لحد هدية يوم '+next+(next===30?' 🎁 الكبيرة':''))}</div><p class="small mute" style="margin:6px 0 0">استلمت هدية النهارده ✓ ولو فوّت يوم بتكمّل من مكانك.</p>`}</div>`}
@@ -1304,17 +1337,18 @@ const SEASON_AV=[['🦝','راكون الشتاء'],['🐈‍⬛','القط ال
 SEASON_AV.forEach(a=>TIER[a[0]]='season');
 const SEASON_T=[['games',10,'العب 10 مباريات'],['wins',5,'اكسب 5 مباريات'],['correct',80,'جاوب 80 إجابة صح'],['qotdCount',5,'جاوب سؤال اليوم صح 5 مرات'],['rescues',3,'أنقذ 3 أشخاص'],['lightGames',3,'العب سرعة البرق 3 مرات'],['chainGames',3,'العب سلسلة الكلمات 3 مرات'],['jStars',6,'اكسب 6 نجوم في الرحلة'],['milGames',3,'العب مين هيكسب المليون 3 مرات'],['nbWords',15,'ضيف 15 كلمة لدفتر كلماتك'],['cardsUsed',3,'استخدم 3 كروت قوة'],['unique',20,'جاوب 20 إجابة فريدة']];
 const SEASON_R=[[30,0],[40,0],[50,1],[60,0],[70,1],[80,0],[100,1],[120,1],[150,2],[200,0]];
-const seasonId=()=>today().slice(0,7);
-const seasonAv=()=>SEASON_AV[(+seasonId().slice(5,7)-1)%12];
+const seasonId=()=>{const d=+today().slice(8,10);return today().slice(0,7)+(d<=15?'a':'b')};
+const seasonEnd=()=>{const id=seasonId(),y=+id.slice(0,4),m=+id.slice(5,7);return id.endsWith('a')?Date.UTC(y,m-1,16):Date.UTC(y,m,1)};
+const seasonAv=()=>SEASON_AV[((+seasonId().slice(5,7)-1)*2+(seasonId().endsWith('b')?1:0))%SEASON_AV.length];
 function seasonInit(){const id=seasonId();if(!P.season||P.season.id!==id){P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}}
 const sProg=([k,n])=>Math.min(n,Math.max(0,stat(k)-((P.season.base||{})[k]||0)));
 const sPts=()=>SEASON_T.filter(t=>sProg(t)>=t[1]).length*10;
-function season(){seasonInit();const pts=sPts(),av=seasonAv(),days=new Date(Date.UTC(+seasonId().slice(0,4),+seasonId().slice(5,7),1))-Date.now();
-  show(`<div class="row sp" style="margin-bottom:6px"><h2>🏆 موسم الشهر</h2><span class="badge k">${pts}/100</span></div><p class="small mute" style="margin-top:0">الموسم بيخلص بعد ${Math.max(1,Math.ceil(days/864e5))} يوم. كل تحدي بيديك 10 نقط موسم.</p>
-  <div class="card center season"><span class="av l t-season">${av[0]}</span><h3 style="margin-top:8px">${esc(av[1])}</h3><p class="small mute" style="margin:4px 0 0">أفاتار أسطوري حصري للشهر ده بس، مش في المتجر ومينفعش يتشتري. خده لما توصل 100 نقطة.</p></div>
+function season(){seasonInit();const pts=sPts(),av=seasonAv(),days=seasonEnd()-Date.now();
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>🏆 موسم الـ15 يوم</h2><span class="badge k">${pts}/100</span></div><p class="small mute" style="margin-top:0">الموسم بيخلص بعد ${Math.max(1,Math.ceil(days/864e5))} يوم. كل تحدي بيديك 10 نقط موسم.</p>
+  <div class="card center season"><span class="av l t-season">${av[0]}</span><h3 style="margin-top:8px">${esc(av[1])}</h3><p class="small mute" style="margin:4px 0 0">أفاتار أسطوري حصري للموسم ده بس، مش في المتجر ومينفعش يتشتري. خده لما توصل 100 نقطة.</p></div>
   <div class="card"><h3 style="margin-bottom:8px">الجوايز</h3><div class="track">${SEASON_R.map(([c,k],i)=>{const need=(i+1)*10,ok=pts>=need,got=P.season.got.includes(i);
     return`<button class="step ${ok?'ok':''} ${got?'got':''}" data-act="sclaim" data-arg="${i}" ${ok&&!got?'':'disabled'}><b>${need}</b><span>${i===9?av[0]:'🪙'}</span><small>${i===9?'الأفاتار + 200':c+(k?' + '+k+'🃏':'')}</small>${got?'<i>✓</i>':''}</button>`}).join('')}</div></div>
-  <div class="card"><h3 style="margin-bottom:8px">تحديات الشهر</h3>${SEASON_T.map(t=>{const v=sProg(t),ok=v>=t[1];return`<div class="ach ${ok?'on':''}"><span class="achic ${ok?'on':''}">${ok?'✅':'🎯'}</span><div style="flex:1"><b>${esc(t[2])}</b>${ok?'':`<div class="bar" style="height:7px;margin-top:4px"><i style="width:${v/t[1]*100}%"></i></div>`}<div class="small mute">${v}/${t[1]}</div></div><span class="coin">+10</span></div>`}).join('')}</div>`,'season');}
+  <div class="card"><h3 style="margin-bottom:8px">تحديات الموسم</h3>${SEASON_T.map(t=>{const v=sProg(t),ok=v>=t[1];return`<div class="ach ${ok?'on':''}"><span class="achic ${ok?'on':''}">${ok?'✅':'🎯'}</span><div style="flex:1"><b>${esc(t[2])}</b>${ok?'':`<div class="bar" style="height:7px;margin-top:4px"><i style="width:${v/t[1]*100}%"></i></div>`}<div class="small mute">${v}/${t[1]}</div></div><span class="coin">+10</span></div>`}).join('')}</div>`,'season');}
 function sClaim(i){i=+i;seasonInit();if(P.season.got.includes(i)||sPts()<(i+1)*10)return;const [c,k]=SEASON_R[i];P.season.got.push(i);addCoins(c);const cs=k?giveCards(k):[];
   if(i===9){const av=seasonAv();P.sav=P.sav||[];if(!P.sav.includes(av[0]))P.sav.push(av[0]);P.avatar=av[0];P.photo='';toast('🏆 خدت '+av[1]+'! بقى الأفاتار بتاعك')}else toast(`+${c} عملة${cs.length?' و'+cs.join(' '):''}`);save();checkAch();keep(season)}
 
@@ -1350,7 +1384,7 @@ function settings(){
   <div class="card"><div class="row sp"><div style="flex:1"><h3>🧸 وضع الصغيرين</h3><p class="small mute" style="margin:4px 0 0">خانات أسهل، خط أكبر، وقت أطول بنص المدة، من غير الحروف الصعبة ومن غير «أنقذه!».</p></div><button class="tgl ${P.kids?'on':''}" data-act="kids" aria-pressed="${!!P.kids}"><i></i></button></div></div>
   <div class="card"><div class="row sp"><div style="flex:1"><h3>🔤 الحروف الصعبة</h3><p class="small mute" style="margin:4px 0 0">ث ذ ض ظ في الجولات العشوائية.</p></div><button class="tgl ${P.set.hard?'on':''}" data-act="hardtg" aria-pressed="${!!P.set.hard}"><i></i></button></div></div>
   <div class="grid2"><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="avatars">🦊 الأفاتار</button><button class="btn g" data-act="profile">👤 حسابي</button><button class="btn g" data-act="rules">📜 القواعد</button><button class="btn g" data-act="tutlist">🎬 الشرح</button><button class="btn g" data-act="help">💬 المساعدة</button><button class="btn g" data-act="feedback">📝 شكوى أو اقتراح</button></div>
-  <p class="small mute center" style="margin-top:16px">اللعبة من غير أي أصوات أو موسيقى.</p>`,'settings');}
+  <button class="btn g w" style="margin-top:12px" data-act="rights">📜 حقوق الملكية</button><p class="small mute center" style="margin-top:16px">اللعبة من غير أي أصوات أو موسيقى.</p>`,'settings');}
 
 /* ====== الحيوانات النادرة (رسومات خاصة) ====== */
 const RARES=[
@@ -1392,14 +1426,14 @@ function rareSVG(i,arr=RARES){const [n,bg,h,ear,eye,sn,mk]=arr[i]||arr[0],dk='#2
   if(mk==='whisk'||sn==='muzzle')s+=`<path d="M36 68l-16-2M36 71l-15 4M64 68l16-2M64 71l15 4" stroke="${dk}" stroke-width="1" opacity=".5"/>`;
   return s}
 const RSTART=[2026,11];
-const rareAvail=()=>{const [y,m]=today().split('-').map(Number);return Math.max(1,Math.min(RARES.length,(y-RSTART[0])*12+(m-RSTART[1])+1))};
+const rareAvail=()=>{const [y,m,d]=today().split('-').map(Number);const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(RSTART[0],RSTART[1]-1,1))/864e5);return Math.max(1,Math.min(RARES.length,Math.floor(days/15)+1))};
 function rareCard(){const av=rareAvail(),got=P.rareGot||[],can=av>got.length;
-  return`<div class="card"><div class="row sp"><h3>🦦 الحيوانات النادرة</h3><span class="small mute">${got.length}/${RARES.length}</span></div><p class="small mute" style="margin:4px 0 8px">كل شهر حيوان نادر جديد هدية مجانًا، ومحدش يعرف الجاي إيه.</p>
+  return`<div class="card"><div class="row sp"><h3>🦦 الحيوانات النادرة</h3><span class="small mute">${got.length}/${RARES.length}</span></div><p class="small mute" style="margin:4px 0 8px">كل 15 يوم حيوان نادر جديد هدية مجانًا، ومحدش يعرف الجاي إيه.</p>
   <div class="rgrid">${RARES.map((r,i)=>{const own=got.includes(i);return own?`<button class="rt own ${!P.photo&&P.avatar==='r:'+i?'on':''}" data-act="pickav" data-arg="r:${i}"><span class="av"><svg viewBox="0 0 100 100">${rareSVG(i)}</svg></span><small>${esc(r[0])}</small></button>`
-    :`<div class="rt dark"><span class="av">❓</span><small>${i<av?'🎁 جاهز':'شهر '+(i+1)}</small></div>`}).join('')}</div>
-  ${can?`<button class="btn k w" style="margin-top:10px" data-act="raregift">🎁 استلم حيوان الشهر</button>`:''}</div>`}
+    :`<div class="rt dark"><span class="av">❓</span><small>${i<av?'🎁 جاهز':'هدية '+(i+1)}</small></div>`}).join('')}</div>
+  ${can?`<button class="btn k w" style="margin-top:10px" data-act="raregift">🎁 استلم الحيوان النادر</button>`:''}</div>`}
 function rareGift(){const av=rareAvail();P.rareGot=P.rareGot||[];if(P.rareGot.length>=av)return;const i=P.rareGot.length;P.rareGot.push(i);P.avatar='r:'+i;P.photo='';save();
-  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><h3>🎁 حيوان الشهر!</h3><span class="av l reveal"><svg viewBox="0 0 100 100">${rareSVG(i)}</svg></span><h2 style="margin:10px 0">${esc(RARES[i][0])}</h2><p class="small mute">بقى الأفاتار بتاعك. الشهر الجاي فيه حيوان نادر تاني.</p><button class="btn y w" id="ky">حلو!</button></div>`;
+  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><h3>🎁 حيوان نادر جديد!</h3><span class="av l reveal"><svg viewBox="0 0 100 100">${rareSVG(i)}</svg></span><h2 style="margin:10px 0">${esc(RARES[i][0])}</h2><p class="small mute">بقى الأفاتار بتاعك. بعد 15 يوم فيه حيوان نادر تاني.</p><button class="btn y w" id="ky">حلو!</button></div>`;
   document.body.appendChild(d);d.querySelector('#ky').onclick=()=>{d.remove();keep(avatars)}}
 
 /* ====== وضع التدريب ====== */
@@ -1410,7 +1444,7 @@ function tHint(c){if(!G||G.mode!=='train')return;const i=G.cats.indexOf(c),L=Lof
   setTimeout(()=>{try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},50);box.innerHTML=`<span class="sug">💡 إجابة نموذجية: <b>${esc(x)}</b></span> <button type="button" class="lnk" data-act="tuse" data-arg="${i}|${esc(x)}">اكتبها</button> <button type="button" class="lnk" data-act="thint" data-arg="${esc(c)}">غيرها</button>`}
 
 /* ====== الإطارات حسب أيام اللعب ====== */
-const FRAMES=[[1,'فضي','silver',50],[30,'برونزي','bronze',150],[50,'ذهبي','gold',250],[70,'ألماسي','diamond',400],[100,'زمردي','emerald',600],[140,'ياقوتي','ruby',800],[180,'بلاتيني','platinum',1000],[240,'نيزكي','meteor',1500],[300,'غبار النجوم','stardust',2000],[365,'ستوبيوم الأسطوري','stopium',3000]];
+const FRAMES=[[1,'فضي','silver',50],[24,'برونزي','bronze',150],[40,'ذهبي','gold',250],[56,'ألماسي','diamond',400],[80,'زمردي','emerald',600],[112,'ياقوتي','ruby',800],[144,'بلاتيني','platinum',1000],[192,'نيزكي','meteor',1500],[240,'غبار النجوم','stardust',2000],[292,'ستوبيوم الأسطوري','stopium',3000]];
 function daysInit(){if(!P.days){P.days=[...new Set((P.history||[]).map(h=>h.d))];save()}}
 const daysPlayed=()=>(P.days||[]).length;
 const frameIdx=()=>{const d=daysPlayed();let i=-1;FRAMES.forEach((f,j)=>{if(d>=f[0])i=j});return i};
@@ -1463,7 +1497,7 @@ const MODES=[
   steps:[['السلم','15 درجة والجايزة بتكبر.',()=>`<div class="mock"><div class="ladder"><span class="top"><b>15</b>1500 🪙</span><span><b>14</b>500 🪙</span><span><b>13</b>400 🪙</span></div></div>`],['المساعدة','3 وسائل، كل واحدة مرة.',()=>mk.btn('🔄 بدّل · 💡 تلميح · 👥 الجمهور','b')]]},
  {id:'daily',ic:'★',n:'التحدي اليومي وسؤال اليوم',rules:['التحدي اليومي: حرف واحد و6 خانات و60 ثانية، نفس التحدي للكل، مرة في اليوم.','سؤال اليوم: خانة وحرف، إجابة واحدة، والصح بيديك 40 عملة و60 XP.','الاتنين بيتفتحوا الساعة 12 بالليل بتوقيت موبايلك، والعداد بيوريك فاضل قد إيه.'],
   steps:[['ساعة اليوم','بعد ما تلعب بتظهر دايرة الـ24 ساعة والعد التنازلي.',()=>`<div class="mock center"><b style="font-family:Bungee;font-size:28px">⏳ 05:12:33</b></div>`]]},
- {id:'rewards',ic:'🎁',n:'الهدايا والموسم والإطارات',rules:['الهدية اليومية بتكبر كل يوم لحد يوم 30، ولو فوّت يوم بتكمّل من مكانك. وهدية رجوع لو غبت أسبوع.','موسم الشهر: 12 تحدي بسيط، وآخره أفاتار أسطوري حصري للشهر.','حيوان نادر مجاني كل شهر من 30 حيوان مخفيين.','إطارات الحساب: 10 إطارات بتتفتح بعدد الأيام اللي لعبت فيها، من الفضي لستوبيوم الأسطوري، وكل إطار بيديك عملات وXP أكتر.'],
+ {id:'rewards',ic:'🎁',n:'الهدايا والموسم والإطارات',rules:['الهدية اليومية بتكبر كل يوم لحد يوم 30، ولو فوّت يوم بتكمّل من مكانك. وهدية رجوع لو غبت أسبوع.','موسم كل 15 يوم: 12 تحدي بسيط، وآخره أفاتار أسطوري حصري للموسم.','حيوان نادر مجاني كل 15 يوم من 30 حيوان مخفيين.','إطارات الحساب: 10 إطارات بتتفتح بعدد الأيام اللي لعبت فيها، من الفضي لستوبيوم الأسطوري، وكل إطار بيديك عملات وXP أكتر.'],
   steps:[['الإطارات','كل ما تلعب أيام أكتر الإطار بيتطور.',()=>`<div class="mock row" style="justify-content:center">${[0,2,3,9].map(i=>frWrap(`<span class="av">${avIn(P.avatar)}</span>`,i)).join('')}</div>`],['الهدية','اضغط استلم كل يوم.',()=>mk.btn('🎁 استلم: 60 عملة','y')]]},
  {id:'shop',ic:'🛍',n:'المتجر والكروت والدفتر',rules:['أفاتارات مجانية كتير، ومميزة بالعملات أو بالمستوى.','كروت القوة: تجميد الوقت، وقت إضافي، تبديل الحرف، كشف إجابة، دبل النقط.','دفتر كلماتي: كل إجابة نموذجية بتتحفظ، وتراجعها بكروت تقلبها.'],
   steps:[['كروت القوة','بتظهر تحت العداد وإنت بتلعب.',()=>`<div class="mock">${Object.values(CARDS).slice(0,3).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`]]}
@@ -1511,7 +1545,7 @@ const KB=[
  [['عشوائي','حروف مختلفه','ميكس'],'الجيم العشوائي: كل خانة بحرف مختلف والخانات بتتغير كل جولة.',['🎲 العشوائي','setup:mix']],
  [['هديه','هدايا','يوميه','استلم'],'الهدية اليومية بتكبر لحد يوم 30، ولو فوّت يوم بتكمّل من مكانك، وفيه هدية رجوع لو غبت أسبوع.',['🏠 الرئيسية','home']],
  [['موسم','شهر','شهري'],'موسم الشهر: 12 تحدي بسيط وآخره أفاتار أسطوري حصري للشهر ده بس.',['🏆 الموسم','season']],
- [['نادر','كوكا','لوريس','نادره'],'كل شهر حيوان نادر مجاني من 30 حيوان مخفيين، استلمه من المتجر.',['🦦 المتجر','avatars']],
+ [['نادر','كوكا','لوريس','نادره'],'كل 15 يوم حيوان نادر مجاني من 30 حيوان مخفيين، استلمه من المتجر.',['🦦 المتجر','avatars']],
  [['كروت','كارت','قوه','تجميد'],'كروت القوة من 🛍 المتجر: تجميد الوقت، وقت إضافي، تبديل الحرف، كشف إجابة، دبل النقط.',['🛍 المتجر','avatars']],
  [['عملات','فلوس','عمله','كوينز'],'العملات بتكسبها من المباريات والإنجازات والهدايا والتحديات، وبتشتري بيها أفاتارات وكروت.',null],
  [['مستوى','xp','خبره','لقب','القاب'],'كل مباراة بتديك XP، والمستويات 8 من «مبتدئ» لـ«ملك الحروف».',['👤 حسابي','profile']],
@@ -1605,15 +1639,11 @@ function onSocial(conn,m){const id=String(m.id||''),name=str(m.name,18);if(!fidO
   if(m.kind==='facc'){addFriendAuto(name,id,m.avatar,'قبل طلب صداقتك ✓');if(SCR==='friends')friends()}}
 function acceptReq(id){const r=(P.freq||[]).find(x=>x.id===id);if(!r)return;addFriendAuto(r.name,r.id,r.av,'بقى صاحبك ✓');P.facq=P.facq||[];P.facq.push({id});save();friends();socialRetry()}
 let FTAB='list';
-function friendCard(f,i){const rec=P.ch.filter(c=>c.vs===f.name&&c.o!=='wait'),w=rec.filter(c=>c.o==='win').length,l=rec.filter(c=>c.o==='loss').length;
-  return`<div class="fcard"><span class="av l">${f.av?avIn(f.av):'🙂'}</span><div class="fmain"><b>${esc(f.name)}</b><span class="small mute" dir="ltr">${esc(f.id)}</span>
-  <span class="small">${h2hTxt(f.id)}</span></div>
-  <div class="fact"><button class="btn sm" data-act="invite" data-arg="${i}">⚔ مباشر</button><button class="btn b sm" data-act="setup" data-arg="chal">📨 بكود</button><button class="btn g sm" data-act="delfriend" data-arg="${i}" aria-label="حذف ${esc(f.name)}">🗑</button></div></div>`}
 function friends(){
   const share=`ضيفني في Stop! It's Complete 🛑✅ كودي: ${P.id}`,rq=(P.freq||[]),out=(P.fout||[]),rc=(P.recent||[]);
   const tabs=[['list','أصدقائي',P.fr.length],['req','الطلبات',rq.length],['recent','لعبت معاهم',rc.length],['add','إضافة',0],['chal','التحديات',0]];
   let body='';
-  if(FTAB==='list')body=P.fr.length?`<div class="fgrid">${P.fr.map(friendCard).join('')}</div><p class="small mute">«مباشر» بتوصله دعوة فورًا لو فاتح اللعبة. «بكود» يلعبه وقت ما يفضى.</p>`:`<div class="card center"><div style="font-size:48px">🤝</div><p>لسه مفيش أصدقاء.</p><button class="btn y" data-act="ftab" data-arg="add">ضيف صاحب</button></div>`;
+  if(FTAB==='list')body=P.fr.length?`<div class="fgrid">${P.fr.map(friendCard).join('')}</div><p class="small mute">اضغط «تحدي» واختار نوع اللعب، وصاحبك بتوصله دعوة فورًا لو متصل.</p>`:`<div class="card center"><div style="font-size:48px">🤝</div><p>لسه مفيش أصدقاء.</p><button class="btn y" data-act="ftab" data-arg="add">ضيف صاحب</button></div>`;
   if(FTAB==='req')body=`${rq.length?rq.map(r=>`<div class="fcard"><span class="av l">${r.av?avIn(r.av):'🙂'}</span><div class="fmain"><b>${esc(r.name)}</b><span class="small mute" dir="ltr">${esc(r.id)}</span><span class="small">عايز يبقى صاحبك</span></div><div class="fact"><button class="btn k sm" data-act="facc" data-arg="${esc(r.id)}">✓ قبول</button><button class="btn g sm" data-act="frej" data-arg="${esc(r.id)}">✕ رفض</button></div></div>`).join(''):'<div class="card center mute">مفيش طلبات جديدة</div>'}
    ${out.length?`<h3 class="sec">طلبات إنت بعتها</h3>${out.map(o=>`<div class="fcard sm"><div class="fmain"><b>${esc(o.name||o.id)}</b><span class="small mute">${o.sent?'وصل، مستني يوافق':'هيتبعت أول ما يفتح اللعبة'}</span></div><button class="btn g sm" data-act="fcancel" data-arg="${esc(o.id)}">إلغاء</button></div>`).join('')}`:''}`;
   if(FTAB==='recent')body=rc.length?rc.map(p=>{const fr=P.fr.some(f=>f.id===p.id),pend=out.some(o=>o.id===p.id);return`<div class="fcard"><span class="av l">${p.av?avIn(p.av):'🙂'}</span><div class="fmain"><b>${esc(p.name)}</b><span class="small mute">لعبتوا مع بعض ${esc(p.d)}</span><span class="small">${h2hTxt(p.id)}</span></div><div class="fact">${fr?'<span class="badge k">صاحبك ✓</span>':pend?'<span class="badge off">الطلب اتبعت</span>':`<button class="btn y sm" data-act="freqto" data-arg="${esc(p.id)}|${esc(p.name)}">➕ طلب صداقة</button>`}</div></div>`}).join(''):'<div class="card center mute">لما تلعب أونلاين مع حد هيظهر هنا</div>';
@@ -1625,7 +1655,7 @@ function friends(){
   show(`<div class="fhead"><div class="row" style="flex-wrap:nowrap">${avHTML(P,'l')}<div style="flex:1"><h2>أصدقائي</h2><div class="code" style="font-size:20px">${P.id}</div></div></div>
    <div class="row" style="margin-top:10px"><button class="btn g sm" data-act="copypid">📋 نسخ كودي</button><a class="btn k sm" href="${esc(wa(share))}" target="_blank" rel="noopener">واتساب</a><span class="small" id="netst"></span></div></div>
   <div class="ftabs">${tabs.map(([k,n,c])=>`<button class="ftab ${FTAB===k?'on':''}" data-act="ftab" data-arg="${k}">${n}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>${body}`,'friends');
-  netUI();ensurePeer().then(socialRetry).catch(()=>{});
+  netUI();ensurePeer().then(socialRetry).catch(()=>{});setTimeout(refreshPres,150);
 }
 
 /* ====== تنويع الحروف ====== */
@@ -1886,7 +1916,7 @@ const A={
   home,profile,board,rules,daily,final,friends,online,reviewall:reviewAll,next:nextAct,
   retry:()=>{NET.status='off';ensurePeer().catch(()=>{})},
   pickav0:a=>{P.avatar=a;document.querySelectorAll('.avs button').forEach(b=>b.classList.toggle('on',b.dataset.arg===a))},
-  create:()=>{const n=$('#nm').value.trim();if(n.length<2)return toast('اكتب اسم من حرفين على الأقل');P.name=n;if(!P.id)P.id='SC-'+Math.random().toString(36).slice(2,8).toUpperCase();save();home()},
+  create:()=>{const n=$('#nm').value.trim();if(n.length<2)return toast('اكتب اسم من حرفين على الأقل');P.name=n;if(!P.id)P.id='SC-'+Math.random().toString(36).slice(2,8).toUpperCase();const first=!P.welcomed;if(first){P.welcomed=1;addCoins(500)}save();home();if(first)welcomeGift()},
   setup:m=>setup(m),
   opp:n=>{P.set.opp=+n;save();keep(()=>setup(MODE))},diff:k=>{P.set.diff=k;save();keep(()=>setup(MODE))},
   time:t=>{P.set.time=t==='auto'?'auto':+t;save();keep(()=>setup(MODE))},rounds:r=>{P.set.rounds=+r;save();keep(()=>setup(MODE))},hard:()=>{P.set.hard=!P.set.hard;save();keep(()=>setup(MODE))},
@@ -1918,7 +1948,7 @@ const A={
   rematchnew:()=>{const g=G,n=g.cats.length;const save1=P.set.catMode,save2=P.set.rcount;P.set.catMode='random';P.set.rcount=n;const cs=resolveCats();P.set.catMode=save1;P.set.rcount=save2;newGame(g.mode,{cats:cs,time:P.set.time==='auto'?autoTime(n):g.time,rounds:g.rounds})},
   btab:k=>{BTAB=k;board()},
   copyid:()=>copy(shortId()),copypid:()=>copy(P.id),copybox:()=>copy($('#cbox').value),
-  join:()=>joinRoom($('#jc').value),hoststart:hostStart,leave:()=>leave(),invite:i=>invite(i),
+  join:()=>joinRoom($('#jc').value),hoststart:hostStart,leave:()=>leave(),invite:i=>{NET.invF={f:P.fr[+i],mode:P.set.omode||'classic'};invite(i)},rights:rights,fchal:i=>fchal(i),factno:()=>factAnswer(''),cnoteok:()=>{P.cnote=[];save();home()},
   lobbyback:()=>{NET.inLobby=true;G=null;SB=null;NET.lobby=NET.lobby.filter(p=>NET.conns.some(c=>c.peer===p.cid&&c.open));netAll({t:'lobbyBack'});netAll(lobbyMsg());lobby()},
   addfriend:()=>requestFriend($('#fi').value.trim(),$('#fn').value.trim()),
   delfriend:i=>{const f=P.fr[+i];if(!f)return;ask('تحذف '+f.name+'؟','هيتشال من قائمة أصدقائك. تقدر تضيفه تاني بعدين.',()=>{P.fr.splice(+i,1);save();friends();toast('اتحذف')},'احذف')},
@@ -1983,6 +2013,152 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
 applyPal();applyKids();giftInit();seasonInit();daysInit();
 const sp=$('#splash');const hideSplash=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)};
 sp.addEventListener('click',hideSplash);setTimeout(hideSplash,matchMedia('(prefers-reduced-motion:reduce)').matches?300:2100);
+/* ====== هدية الترحيب ====== */
+function welcomeGift(){const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div class="bigbox">🎁</div><h3>أهلًا بيك يا ${esc(P.name)}!</h3><p>هدية الترحيب بتاعتنا ليك:</p><p><span class="coin" style="font-size:22px">+500 عملة</span></p><p class="small mute">اشتري بيها أفاتارات وكروت قوة من المتجر، وبالتوفيق!</p><button class="btn y w" id="ky">يلا نلعب</button></div>`;document.body.appendChild(d);d.querySelector('#ky').onclick=()=>d.remove()}
+
+/* ====== حقوق الملكية (وثيقة قديمة) ====== */
+function rights(){
+  show(`<div class="rights"><div class="rtex"></div><div class="rin">
+   <div class="rorn">❦ ❖ ❦</div>
+   <h1 class="rt1">وثيقة حقوق الملكية</h1>
+   <div class="rsub">لعبة «Stop! It's Complete» — أتوبيس كومبليت</div>
+   <div class="rdiv"><i></i><b>✦</b><i></i></div>
+   <p class="rp first">يُشهَدُ بهذه الوثيقة أنّ لعبة <b>«Stop! It's Complete»</b> بما فيها من فكرةٍ وتصميمٍ وشخصياتٍ ورسوماتٍ ونصوصٍ وأنماطِ لعبٍ وقواعد، هي ملكٌ خالصٌ لصاحبها السيّد <b class="rname">عمّار محمّد</b>، وجميعُ حقوقها محفوظةٌ له © 2026.</p>
+   <div class="rart"><b>المادة الأولى</b><p>لا يجوز نسخُ اللعبة أو أيِّ جزءٍ منها، ولا إعادةُ نشرها أو بيعها أو تعديلها، إلا بإذنٍ مكتوبٍ من صاحبها.</p></div>
+   <div class="rart"><b>المادة الثانية</b><p>اللعبةُ للتسلية والترفيه، ولكلِّ لاعبٍ أن يلعبها لنفسه ومع أصدقائه كما يشاء.</p></div>
+   <div class="rart"><b>المادة الثالثة</b><p>أسماءُ اللاعبين وتقدّمُهم وإنجازاتُهم تُحفَظ على أجهزتهم، وهي حقٌّ لأصحابها.</p></div>
+   <div class="rart"><b>المادة الرابعة</b><p>تستعين اللعبة بمعلوماتٍ عامةٍ من مصادرَ مفتوحةٍ كويكيبيديا وويكي بيانات وويكاموس، ولأصحابها جزيلُ الشكر.</p></div>
+   <div class="rart"><b>المادة الخامسة</b><p>أيُّ ملاحظةٍ أو اقتراحٍ يُرسَل من داخل اللعبة بزرّ «ابعت ملاحظة»، وهو مرحَّبٌ به دائمًا.</p></div>
+   <div class="rdiv"><i></i><b>✦</b><i></i></div>
+   <div class="rfoot"><div class="rsig"><small>التوقيع</small><span>عمّار محمّد</span></div><div class="rseal"><span>ع</span></div></div>
+   <div class="rdate">حُرِّرت في شهر ديسمبر من عام 2026 م</div>
+   <div class="rorn">❦ ❖ ❦</div>
+  </div></div><button class="btn g w" style="margin-top:14px" data-act="home">رجوع</button>`,'rights');
+}
+
+/* ====== الأصدقاء: متصل / أفاتار / تحدي ====== */
+const FPRES={};
+const MODEN={classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة'};
+const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkm]:\d{1,2}$/.test(a));
+function ago(t){if(!t)return'';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return`من ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return`من ${h} ساعة`;const d=Math.round(h/24);return d===1?'امبارح':`من ${d} يوم`}
+function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst off"><i></i>آخر ظهور ${ago(f.seen)}</span>`:`<span class="pst unk"><i></i>بيتأكد…</span>`;
+  if(s.st==='on')return`<span class="pst on"><i></i>متصل الآن</span>`;if(s.st==='busy')return`<span class="pst busy"><i></i>في لعبة دلوقتي</span>`;
+  return`<span class="pst off"><i></i>${f.seen?'غير متصل · آخر ظهور '+ago(f.seen):'غير متصل'}</span>`}
+function friendCard(f,i){const rec=P.ch.filter(c=>c.vs===f.name&&c.o!=='wait'),w=rec.filter(c=>c.o==='win').length,l=rec.filter(c=>c.o==='loss').length;
+  const st=(FPRES[f.id]||{}).st||'unk',fa=f.av&&avOk(f.av)?f.av:'',fr=typeof f.fr==='number'&&f.fr>=0&&f.fr<FRAMES.length?f.fr:-1;
+  return`<div class="fcard fc2 ${st}" data-fid="${esc(f.id)}"><div class="favw" data-fav="${esc(f.id)}">${frWrap(`<span class="av l ${fa&&TIER[fa]?'t-'+TIER[fa]:''}">${fa?avIn(fa):'🙂'}</span>`,fr)}<i class="pdot ${st}"></i></div>
+  <div class="fmain"><b>${esc(f.name)}</b><span data-pres="${esc(f.id)}">${presTxt(f)}</span><span class="small mute" dir="ltr">${esc(f.id)}</span><span class="small">${h2hTxt(f.id)}</span></div>
+  <div class="fact"><button class="btn sm" data-act="fchal" data-arg="${i}">⚔ تحدي</button><button class="btn g sm" data-act="delfriend" data-arg="${i}" aria-label="حذف ${esc(f.name)}">🗑</button></div></div>`}
+function probeFriend(f){return new Promise(async res=>{try{await ensurePeer()}catch(e){return res(null)}
+  let done=false,c;const fin=(st,d)=>{if(done)return;done=true;try{c&&c.close()}catch(e){}res({st,d})};
+  try{c=NET.peer.connect(PFX+f.id.replace('SC-','').toLowerCase(),{metadata:{kind:'ping',name:P.name,id:P.id,avatar:P.avatar,frame:curFrame()},reliable:true})}catch(e){return res(null)}
+  c.on('data',d=>{if(d&&d.t==='pong')fin(d.busy?'busy':'on',d)});c.on('open',()=>setTimeout(()=>fin('on',null),3500));c.on('error',()=>fin('off'));setTimeout(()=>fin('off'),7000)})}
+let PRBUSY=false;
+async function refreshPres(){if(PRBUSY||SCR!=='friends'||FTAB!=='list')return;PRBUSY=true;
+  try{await Promise.all(P.fr.map(async f=>{const r=await probeFriend(f);if(!r)return;FPRES[f.id]={st:r.st,t:Date.now()};
+    if(r.st!=='off'){f.seen=Date.now();if(r.d){if(avOk(r.d.avatar))f.av=r.d.avatar;if(typeof r.d.frame==='number')f.fr=r.d.frame}}
+    if(SCR!=='friends'||FTAB!=='list')return;
+    const card=document.querySelector(`[data-fid="${f.id}"]`);if(!card)return;card.className='fcard fc2 '+r.st;
+    const p=card.querySelector('[data-pres]');if(p)p.innerHTML=presTxt(f);
+    const av=card.querySelector('[data-fav]');if(av){const fa=avOk(f.av)?f.av:'',fr=typeof f.fr==='number'&&f.fr>=0&&f.fr<FRAMES.length?f.fr:-1;av.innerHTML=frWrap(`<span class="av l ${fa&&TIER[fa]?'t-'+TIER[fa]:''}">${fa?avIn(fa):'🙂'}</span>`,fr)+`<i class="pdot ${r.st}"></i>`}}));save()}catch(e){}PRBUSY=false}
+setInterval(()=>{if(!document.hidden)refreshPres()},25000);
+function fchal(i){const f=P.fr[+i];if(!f)return;const st=(FPRES[f.id]||{}).st;
+  const d=document.createElement('div');d.className='cover';
+  d.innerHTML=`<div class="card"><h3>⚔ تحدّي ${esc(f.name)}</h3><div class="small" style="margin:4px 0 10px">${presTxt(f)}</div>
+  <p class="small mute" style="margin-top:0">اختار نوع اللعب. صاحبك هتوصله دعوة يدخل بيها غرفتك على طول.</p>
+  <div class="mlist">${Object.entries(MODEN).map(([k,n])=>`<button class="btn ${k==='classic'?'y':k==='uniq'?'':'k'} w" data-fm="${k}" style="margin-bottom:8px">${n}</button>`).join('')}</div>
+  <button class="btn g w" data-fm="code" style="margin-bottom:8px">📨 تحدي بكود (يلعبه وقت ما يفضى)</button><button class="btn g w" data-fm="x">إلغاء</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{if(e.target===d){d.remove();return}const b=e.target.closest('[data-fm]');if(!b)return;const m=b.dataset.fm;d.remove();if(m==='x')return;
+    if(m==='code'){setup('chal');return}
+    P.set.omode=m;save();NET.invF={f,mode:m};invite(i)});
+  netAskNotif()}
+function queueNote(o){if(!o||!o.f)return;P.squeue=P.squeue||[];if(P.squeue.some(q=>q.id===o.f.id&&q.meta&&q.meta.kind==='chalnote'))return;P.squeue.push({id:o.f.id,meta:{kind:'chalnote',mode:o.mode}});save();toast('📨 هنبلّغ '+o.f.name+' أول ما يتصل');socialRetry()}
+async function notify(t,b){try{const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!LN||!document.hidden)return;const p=await LN.checkPermissions();if(p.display!=='granted')return;await LN.schedule({notifications:[{id:Math.floor(Date.now()%2e9),title:t,body:b,schedule:{at:new Date(Date.now()+400)}}]})}catch(e){}}
+async function netAskNotif(){try{if(P.notifAsked)return;const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!LN)return;P.notifAsked=1;save();await LN.requestPermissions()}catch(e){}}
+function onChalNote(m){const id=String(m.id||''),name=str(m.name,18),mode=MODEN[m.mode]?m.mode:'classic';if(!fidOk(id))return;
+  P.cnote=(P.cnote||[]).filter(x=>x.id!==id);P.cnote.unshift({id,name,mode,t:Date.now()});P.cnote=P.cnote.slice(0,5);save();
+  toast(`⚔ ${name} تحداك في ${MODEN[mode]}`);notify('⚔ تحدٍّ جديد',`${name} تحداك في ${MODEN[mode].replace(/^\S+\s/,'')}`);if(SCR==='home')home()}
+function chalBanner(){const L=(P.cnote||[]).filter(x=>Date.now()-x.t<864e5);if(!L.length)return'';const c=L[0];
+  return`<div class="card gift row" style="flex-wrap:nowrap"><span style="font-size:30px">⚔</span><div style="flex:1"><b>${esc(c.name)} تحداك!</b><div class="small mute">${MODEN[c.mode]} · ادخل أصدقائي وابعتله دعوة تلعبوا</div></div><button class="btn k sm" data-act="cnoteok">تمام</button></div>`}
+
+/* ====== معلومة اليوم ====== */
+const FACTS=[
+['دولة','أصغر دولة في العالم مساحةً؟',['الفاتيكان'],'الفاتيكان مساحتها نحو 0.44 كم² فقط، أي أصغر من كثير من الحدائق العامة.'],
+['دولة','دولة عاصمتها «واغادوغو»؟',['بوركينا فاسو','بوركينافاسو'],'بوركينا فاسو في غرب أفريقيا، واسمها يعني «أرض الرجال الشرفاء».'],
+['دولة','دولة عاصمتها «نواكشوط»؟',['موريتانيا'],'موريتانيا تقع بين شمال أفريقيا وغربها، ومعظمها صحراء.'],
+['دولة','دولة عاصمتها «تيمفو»؟',['بوتان'],'بوتان تقيس «السعادة القومية الإجمالية» إلى جانب الاقتصاد.'],
+['دولة','دولة عاصمتها «أولان باتور»؟',['منغوليا'],'أولان باتور من أبرد عواصم العالم، وفيها نحو نصف سكان منغوليا.'],
+['دولة','أكبر دولة في أفريقيا مساحةً بعد انفصال جنوب السودان؟',['الجزائر'],'مساحة الجزائر نحو 2.38 مليون كم²، وهي أكبر دولة عربية أيضًا.'],
+['دولة','الدولة التي تضم أكبر عدد من الجزر في العالم؟',['السويد'],'في السويد مئات الآلاف من الجزر، معظمها صغيرة جدًا وغير مأهولة.'],
+['دولة','دولة تُلقَّب بـ «أرض الشمس المشرقة»؟',['اليابان'],'اسم «نيبون» اليابانية يعني أصل الشمس، ولذلك ارتبط اللقب بها.'],
+['دولة','الدولة التي استضافت أول كأس عالم لكرة القدم عام 1930؟',['أوروغواي','اوروجواي','الأوروغواي','الاوروجواي'],'فازت أوروغواي نفسها بالبطولة الأولى على أرضها.'],
+['مدينة','المدينة التي تُلقَّب بـ «مدينة الألف مئذنة»؟',['القاهرة'],'لُقّبت القاهرة بذلك لكثرة مساجدها ومآذنها عبر العصور الإسلامية.'],
+['مدينة','عاصمة أستراليا (وليست سيدني)؟',['كانبيرا'],'اختيرت كانبيرا عاصمةً كحل وسط بين سيدني وملبورن المتنافستين.'],
+['مدينة','عاصمة كندا؟',['أوتاوا','اوتاوا'],'أوتاوا ليست أكبر مدن كندا، فمدينة تورنتو أكبر منها.'],
+['مدينة','المدينة التي كانت عاصمة الدولة العباسية؟',['بغداد'],'أسّسها الخليفة المنصور عام 762م، وسُمّيت «مدينة السلام».'],
+['حيوان','الثدييّ الوحيد القادر على الطيران فعليًا؟',['الخفاش','خفاش'],'للخفاش جناحان من جلد رقيق ممتد بين أصابعه الطويلة، وهو يرى بالصدى في الظلام.'],
+['حيوان','الحيوان الذي له ثلاثة قلوب؟',['الأخطبوط','اخطبوط','الاخطبوط'],'قلبان يضخّان الدم للخياشيم، وقلب ثالث للجسم، ودمه أزرق اللون.'],
+['حيوان','الطائر الوحيد الذي يستطيع الطيران إلى الخلف؟',['الطنان','الطائر الطنان','طائر طنان','الطائر الطنان'],'يرفرف الطائر الطنان بجناحيه نحو 50 مرة في الثانية ويثبت في مكانه.'],
+['حيوان','أسرع حيوان بري في العالم؟',['الفهد','فهد'],'يصل الفهد إلى نحو 100 كم/س في مسافات قصيرة جدًا.'],
+['حيوان','أكبر الطيور وأكبرها بيضًا ولا تطير؟',['النعامة','نعامة'],'وزن بيضة النعامة قد يقارب 1.5 كجم، أي كمية بيض دجاج كثيرة.'],
+['حيوان','حيوان يُطلق حبرًا أسود للدفاع عن نفسه؟',['الحبار','الأخطبوط','حبار','الاخطبوط'],'يُطلق الحبار والأخطبوط سحابة حبر تُربك المفترس وتخفي مكان هروبه.'],
+['حيوان','أطول الحيوانات عنقًا؟',['الزرافة','زرافة'],'عنق الزرافة طويل لكنه يحوي عدد فقرات العنق نفسه عند الإنسان: سبع فقرات.'],
+['نبات','النبات الذي تُصنع منه الشوكولاتة؟',['الكاكاو','كاكاو'],'تُستخرج الشوكولاتة من بذور شجرة الكاكاو بعد تخميرها وتجفيفها وطحنها.'],
+['نبات','الشجرة التي يُستخرج منها دواء الكينين لعلاج الملاريا؟',['السنكونا','سنكونا','الكينا','كينا','شجرة الكينا'],'عرف السكان الأصليون في أمريكا الجنوبية لحاء السنكونا قبل أن يستخدمه الأوروبيون.'],
+['نبات','زهرة تتفتح في الربيع وهي رمز لليابان؟',['الكرز','زهر الكرز','ساكورا','زهرة الكرز'],'يحتفل اليابانيون بتفتّح الكرز في تقليد «هانامي» كل ربيع.'],
+['نبات','أسرع النباتات نموًا، وقد ينمو نحو متر في اليوم؟',['الخيزران','خيزران'],'الخيزران في الحقيقة عشب عملاق، وبعض أنواعه يطول متر في 24 ساعة.'],
+['فاكهة','فاكهة آسيوية تُلقَّب بـ «ملكة الفواكه»؟',['المانغوستين','المانجوستين','مانغوستين','مانجوستين'],'المانغوستين فاكهة قشرتها أرجوانية ولبّها أبيض حلو حامض.'],
+['فاكهة','الفاكهة التي بذورها ظاهرة على سطحها الخارجي؟',['الفراولة','فراولة'],'ما نراه كبذور على الفراولة هو في الحقيقة ثمار صغيرة جافة.'],
+['خضار','الخضار الأساسي في الكيمتشي الكوري؟',['الكرنب','الملفوف','كرنب','ملفوف','الكرنب الصيني'],'الكيمتشي كرنب مخمّر بالتوابل، وهو طبق وطني في كوريا.'],
+['جماد','الفلز الوحيد الذي يكون سائلًا في درجة حرارة الغرفة؟',['الزئبق','زئبق'],'الزئبق سام، ويُستعمل قديمًا في موازين الحرارة.'],
+['جماد','أصلب مادة طبيعية معروفة؟',['الألماس','الماس','الالماس'],'الألماس صورة من الكربون مرتبة بشكل خاص تعطيه صلابته العالية.'],
+['جماد','الجهاز الذي يقيس الضغط الجوي؟',['البارومتر','بارومتر'],'اخترعه إيفانجليستا توريتشيلي في القرن السابع عشر.'],
+['جماد','الجهاز الذي يسجّل الزلازل؟',['السيزموغراف','السيزموجراف','سيزموغراف','سيزموجراف','مقياس الزلازل'],'يسجّل اهتزازات الأرض، وتُقاس قوة الزلزال بمقاييس مثل ريختر.'],
+['جماد','الحجر الكريم الأخضر الشهير؟',['الزمرد','زمرد'],'عُرف الزمرد منذ العصور الفرعونية ومناجمه في مصر قديمة.'],
+['جماد','الغاز الذي يملأ البالونات الطائرة ولا يشتعل؟',['الهيليوم','هيليوم'],'الهيليوم ثاني أخف عنصر بعد الهيدروجين، وهو غير قابل للاشتعال.'],
+['جماد','المعدن الذي يُستعمل في صنع «سن» القلم الرصاص؟',['الجرافيت','جرافيت'],'ليس في القلم الرصاص رصاص حقيقي؛ هو جرافيت مخلوط بالطين.'],
+['جماد','العنصر الكيميائي الأكثر وفرة في القشرة الأرضية؟',['الأكسجين','الاكسجين','أكسجين','اكسجين'],'يشكل الأكسجين نحو نصف وزن القشرة الأرضية، ومعظمه مرتبط في معادن.'],
+['جماد','الغاز الأكثر وجودًا في الغلاف الجوي للأرض؟',['النيتروجين','النيتروجين','نيتروجين','الأزوت','الازوت'],'يشكل النيتروجين نحو 78% من الهواء، والأكسجين نحو 21%.'],
+['جماد','العنصر الكيميائي الذي رمزه Au؟',['الذهب','ذهب'],'الرمز Au مأخوذ من الاسم اللاتيني «أوروم» (Aurum).'],
+['اختراع','مخترع شبكة الويب العالمية WWW؟',['تيم برنرز لي','برنرز لي','تيم بيرنرز لي','بيرنرز لي'],'اخترعها عام 1989 أثناء عمله في مركز سيرن (CERN) في سويسرا.'],
+['اختراع','من اخترع الطباعة بالحروف المتحركة في أوروبا حوالي 1440م؟',['غوتنبرغ','جوتنبرغ','يوهان غوتنبرغ','جوتنبرج','غوتنبرج'],'طباعة غوتنبرغ نشرت الكتب بسرعة وغيّرت وجه المعرفة في أوروبا.'],
+['اختراع','العالم العربي صاحب كتاب «المناظر» مؤسس علم البصريات؟',['ابن الهيثم','الحسن بن الهيثم'],'أثبت ابن الهيثم أن الرؤية تحدث بدخول الضوء إلى العين لا بخروجه منها.'],
+['اختراع','عالم رياضيات اشتُقّت كلمة «الخوارزميات» من اسمه؟',['الخوارزمي','محمد بن موسى الخوارزمي'],'كتابه «الجبر والمقابلة» هو أصل كلمة الجبر (Algebra).'],
+['شخصية','القائد الذي فتح الأندلس عام 711م؟',['طارق بن زياد','طارق'],'سُمّي جبل طارق (Gibraltar) باسمه، فهو «جبل طارق».'],
+['شخصية','القائد الذي انتصر على الصليبيين في معركة حطين؟',['صلاح الدين الأيوبي','صلاح الدين'],'استعاد بعدها بيت المقدس عام 1187م.'],
+['شخصية','القائد البرتغالي الذي قاد أول رحلة حول العالم وقُتل في الفلبين؟',['ماجلان','ماجيلان','ماغلان','فرديناند ماجلان'],'أكملت رحلته سفينة واحدة بعد موته بقيادة إلكانو عام 1522م.'],
+['شخصية','أول رائد فضاء عربي؟',['سلطان بن سلمان','سلطان بن سلمان آل سعود','الأمير سلطان بن سلمان'],'شارك في رحلة المكوك ديسكفري عام 1985م.'],
+['شخصية','العالم المصري الحاصل على نوبل في الكيمياء عام 1999؟',['أحمد زويل','زويل'],'ابتكر «كيمياء الفيمتو» لتصوير حركة الذرات في زمن قصير جدًا.'],
+['شخصية','الأديب المصري الحاصل على نوبل للآداب عام 1988؟',['نجيب محفوظ','محفوظ'],'من أشهر أعماله «الثلاثية» و«أولاد حارتنا».'],
+['شخصية','شاعر لُقِّب بأمير الشعراء في العصر الحديث؟',['أحمد شوقي','شوقي'],'بُويع بإمارة الشعر عام 1927م في حفل حضره شعراء العرب.'],
+['أكلة','أكلة إسبانية شهيرة تُطبخ بالأرز والزعفران والمأكولات البحرية؟',['الباييلا','باييلا','بايلا','الباييا'],'أصل الباييلا من مدينة فالنسيا، وسُمّيت على اسم الوعاء الذي تُطبخ فيه.'],
+['أكلة','جبن فرنسي أزرق الشهير يُنضج في كهوف؟',['روكفور','الروكفور'],'يُصنع من حليب الأغنام وتُنضجه الفطريات الزرقاء في كهوف جنوب فرنسا.'],
+['لغة','أكثر اللغات من حيث عدد المتحدثين الأصليين؟',['الصينية','الماندرين','الصينية الماندرين'],'يتحدث بالماندرين نحو مليار شخص كلغة أولى أو ثانية.'],
+['لغة','اللغة التي تُكتب بحروف «الهانغول»؟',['الكورية','كورية'],'ابتكر الملك سيجونغ حروف الهانغول عام 1443م لتسهل القراءة على العامة.'],
+['لغة','اللغة الرسمية الأولى لباكستان؟',['الأردية','الاردية','أوردو','اوردو','الأوردو'],'الأردية قريبة من الهندية في النطق، لكنها تُكتب بحروف عربية معدّلة.'],
+['رياضة','عدد لاعبي فريق الكرة الطائرة داخل الملعب؟',['6','ستة','٦'],'يتبادل اللاعبون المراكز في الدوران بعد كل نقطة يكسبها الفريق عند الإرسال.'],
+['رياضة','لعبة أولمبية تُلعب بالمضرب والكرة الريشية فوق شبكة؟',['الريشة الطائرة','البادمنتون','بادمنتون','الريشة'],'الريشة الطائرة من أسرع الألعاب بالمضرب، وقد تتجاوز سرعة الريشة 400 كم/س.'],
+['جبل','أعلى قمة جبلية في أفريقيا؟',['كليمنجارو','كلمنجارو','كيليمانجارو'],'جبل كليمنجارو في تنزانيا بركان خامد ارتفاعه نحو 5895 مترًا.'],
+['نهر','أطول نهر في أوروبا؟',['الفولغا','الفولجا','فولغا','فولجا'],'نهر الفولغا في روسيا يصب في بحر قزوين.'],
+['نهر','نهر يعبر عدة دول أوروبية ويصب في البحر الأسود؟',['الدانوب','دانوب'],'يمر الدانوب بعشر دول، وبأربع عواصم أوروبية.'],
+['بحيرة','أكبر بحيرة مياه عذبة في العالم من حيث المساحة؟',['سوبيريور','بحيرة سوبيريور','سوبيريور العليا','العليا','بحيرة العليا'],'تقع بحيرة سوبيريور بين الولايات المتحدة وكندا.'],
+['بحر','بحر أو بحيرة شديدة الملوحة هي أخفض نقطة على اليابسة؟',['البحر الميت','الميت'],'ملوحته تفوق ملوحة البحار العادية بنحو 8 إلى 10 مرات، ويطفو الإنسان فيه بسهولة.'],
+['كوكب','الكوكب الذي يدور حول نفسه وهو «مائل على جنبه» تقريبًا؟',['أورانوس','اورانوس'],'ميل محور أورانوس نحو 98 درجة، فيبدو كأنه يتدحرج في مداره.'],
+['كوكب','أصغر كواكب المجموعة الشمسية؟',['عطارد'],'عطارد أقرب الكواكب إلى الشمس، وسنته تساوي 88 يومًا أرضيًا فقط.'],
+['جسم','أصغر عظمة في جسم الإنسان؟',['الركاب','عظمة الركاب','الركاب (ستابس)','ستابس'],'عظمة الركاب في الأذن الوسطى، وطولها نحو 3 ملم فقط.'],
+['مهنة','المتخصص بدراسة الطيور؟',['عالم الطيور','الأورنيثولوجي','الاورنيثولوجي','أورنيثولوجي'],'يُسمى هذا العلم «الأورنيثولوجيا»، ومنه كلمة Ornithology.']
+];
+const factToday=()=>{const t=today().split('-').map(Number),n=Math.floor(Date.UTC(t[0],t[1]-1,t[2])/864e5);return FACTS[(n*7+3)%FACTS.length]};
+function factMatch(q,a){const k=key(a);if(!k)return false;return q[2].some(x=>{const kx=key(x);return kx===k||(kx.length>=5&&k.length>=5&&(k.includes(kx)||kx.includes(k)))||(kx.length>=6&&lev(kx,k)<=1)})}
+function factCard(){const q=factToday(),a=(P.fact||{})[today()];
+  return`<div class="card factc"><div class="row sp"><h3>💡 معلومة اليوم</h3><span class="coin">+30</span></div><div class="small mute" style="margin:2px 0 8px">سؤال صعب في خانة «${esc(q[0])}»</div><p style="font-size:18px;margin:0 0 10px"><b>${esc(q[1])}</b></p>
+  ${a?`<p style="margin:0 0 8px">${a.ok?'✅ صح! خدت 30 عملة':a.a?'❌ إجابتك: <b>'+esc(a.a)+'</b>':'🤷 مفيش مشكلة'}</p><div class="factans"><b>الإجابة: ${esc(q[2][0])}</b><p class="small" style="margin:4px 0 0">${esc(q[3])}</p></div><p class="small mute" style="margin:8px 0 0">فيه معلومة جديدة بكرة.</p>`
+  :`<form id="ff" class="row" style="flex-wrap:nowrap" autocomplete="off"><input type="text" id="fa" maxlength="40" placeholder="خمّن الإجابة…" style="flex:1"><button class="btn y" type="submit">✓</button></form><button class="lnk" style="margin-top:8px" data-act="factno">مش عارف… قولي الإجابة</button>`}</div>`}
+function factAnswer(a){const q=factToday();P.fact=P.fact||{};if(P.fact[today()])return;const ok=!!a&&factMatch(q,a);P.fact[today()]={a:a||'',ok};if(ok){addCoins(30);P.xp+=20;bump('facts')}save();if(ok)checkAch();home()}
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='ff'){e.preventDefault();const v=($('#fa')||{}).value||'';if(!v.trim())return toast('اكتب إجابتك');factAnswer(v.trim())}});
+
+if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
 home();
 if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}

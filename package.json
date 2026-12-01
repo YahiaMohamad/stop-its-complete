@@ -2,7 +2,7 @@
   "name": "stop-its-complete",
   "version": "1.0.0",
   "private": true,
-  "description": "Stop! It's Complete - لعبة أتوبيس كومبليت للموبايل",
+  "description": "Stop! It's Complete - \u0644\u0639\u0628\u0629 \u0623\u062a\u0648\u0628\u064a\u0633 \u0643\u0648\u0645\u0628\u0644\u064a\u062a \u0644\u0644\u0645\u0648\u0628\u0627\u064a\u0644",
   "scripts": {
     "android": "npx cap sync android && npx cap open android"
   },
@@ -10,7 +10,8 @@
     "@capacitor/android": "^7.0.0",
     "@capacitor/core": "^7.0.0",
     "@capacitor/keyboard": "^7.0.0",
-    "@capacitor/app": "^7.0.0"
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
