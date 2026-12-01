@@ -1805,7 +1805,7 @@ function hAsk(q){const r=helpAnswer(q);const actBtn=r.act?`<button class="btn k 
   HLOG.push({html:`<div class="msg me">${esc(q)}</div>`});HLOG.push({html:`<div class="msg bot">${esc(r.a)}${(r.also||[]).map(x=>`<div class="small mute" style="margin-top:6px">وكمان: ${esc(x)}</div>`).join('')}${actBtn?'<br>'+actBtn:''}</div>`});HLOG=HLOG.slice(-30);help();setTimeout(()=>{const i=$('#hq');if(i)i.focus()},50)}
 
 /* ====== السحابة: الملاحظات + قاموس اللاعبين المشترك (Google Sheets عن طريق Apps Script) ====== */
-const CLOUD_URL='';// رابط Apps Script بعد النشر (/exec)
+const CLOUD_URL='https://script.google.com/macros/s/AKfycby38iuBVsC4xpjyaZYuJVR_C0ZaF1B-eXteV_3Jp6o-t5Piu9Mb_WE7aosDAiriT3bCcg/exec';// رابط Apps Script بعد النشر (/exec)
 const APPVER='1.0';
 async function cloudPost(obj){if(!CLOUD_URL)return false;try{await fetch(CLOUD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)});return true}catch(e){return false}}
 async function cloudFlush(){if(!CLOUD_URL)return;
