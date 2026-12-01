@@ -9,7 +9,8 @@
  * 1) Extensions > Apps Script  2) امسح الكود القديم كله والصق الكود ده  3) احفظ 💾
  * 4) Deploy > Manage deployments > ✏️ > Version: New version > Deploy   (الرابط بيفضل زي ما هو)
  *
- * في «الكلمات»: الكلمة بتتعتمد لوحدها لما لاعبين مختلفين (2 أو أكتر) يضيفوها،
+ * في «الكلمات»: الكلمة بتتعتمد لوحدها بس لما لاعبين حقيقيين يقبلوها بنفسهم (تصويت أو قبول في لعب جماعي)
+ * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
 const TZ = 'Africa/Cairo';
@@ -201,17 +202,17 @@ function doGet(e) {
     const seen = {}, okIds = {}, pr = ss_().getSheetByName(T_PR);
     if (pr && pr.getLastRow() > 1) pr.getRange(2, 1, pr.getLastRow() - 1, H_PR.length).getValues().forEach(x => { if (!String(x[C_SUS - 1] || '').trim() && num_(x[7]) >= 3) okIds[String(x[0])] = 1; });
     rows.forEach(r => {
-      const c = String(r[1]), k = String(r[3]), id = String(r[5]), ok = String(r[6]).trim();
+      const c = String(r[1]), k = String(r[3]), how = String(r[4]), id = String(r[5]), ok = String(r[6]).trim();
       if (!c || !k) return;
       const key = c + '|' + k;
       seen[key] = seen[key] || { c, k, ids: {}, yes: false, no: false };
-      if (okIds[id]) seen[key].ids[id] = 1;
+      if (okIds[id] && (how === 'vote' || how === 'players')) seen[key].ids[id] = 1;
       if (ok === 'نعم') seen[key].yes = true;
       if (ok === 'لا') seen[key].no = true;
     });
     Object.values(seen).forEach(x => {
       if (x.no) return;
-      if (x.yes || Object.keys(x.ids).length >= 3) (out[x.c] = out[x.c] || []).push(x.k);
+      if (x.yes || Object.keys(x.ids).length >= 2) (out[x.c] = out[x.c] || []).push(x.k);
     });
   }
   return json_({ words: out, at: new Date() });
