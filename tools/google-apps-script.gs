@@ -1,6 +1,9 @@
 /**
  * Stop! It's Complete — الشيت بتاع اللعبة (الإصدار 2)
- * التبويبات (بتتعمل لوحدها): الملاحظات · الكلمات · التقدم · النسخ الاحتياطية · لوحة المتابعة
+ * التبويبات (بتتعمل لوحدها): الملاحظات · الكلمات · التقدم · النسخ الاحتياطية · أسئلة المساعد · لوحة المتابعة
+ *
+ * المساعد الذكي (اختياري): هات مفتاح Gemini مجاني من https://aistudio.google.com/apikey
+ * وحطه في Project Settings ⚙ > Script Properties باسم GEMINI_KEY
  *
  * التركيب أو التحديث:
  * 1) Extensions > Apps Script  2) امسح الكود القديم كله والصق الكود ده  3) احفظ 💾
@@ -10,12 +13,14 @@
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
 const TZ = 'Africa/Cairo';
-const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة';
+const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
+const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
+const DBV = '3';
 const H_FB = ['التاريخ', 'النوع', 'الملاحظة', 'الاسم', 'كود اللاعب', 'للتواصل', 'الشاشة', 'الإصدار', 'الجهاز'];
 const H_W = ['التاريخ', 'الخانة', 'الكلمة', 'المفتاح', 'الطريقة', 'كود اللاعب', 'معتمدة'];
 const H_PR = ['كود اللاعب', 'الاسم', 'الأفاتار', 'المستوى', 'XP', 'العملات', 'الفوز', 'الماتشات', 'أعلى سلسلة', 'آخر ظهور', 'الإصدار',
   'الأسبوع', 'XP الأسبوع', 'الأسبوع اللي فات', 'XP الأسبوع اللي فات', 'سلسلة', 'أنقذه', 'البرق', 'المليون', 'الرحلة', 'السرعة', 'أونلاين', 'عشوائي',
-  'البيانات 1', 'البيانات 2', 'البيانات 3', 'البيانات 4', 'البيانات 5'];
+  'البيانات 1', 'البيانات 2', 'البيانات 3', 'البيانات 4', 'البيانات 5', 'الكود السري'];
 const H_BK = ['الاسم', 'بصمة الكود', 'آخر حفظ', 'الحجم', 'كود اللاعب', 'البيانات 1', 'البيانات 2', 'البيانات 3', 'البيانات 4', 'البيانات 5'];
 const CHUNK = 45000;
 
@@ -33,8 +38,10 @@ function weekNow_() { const d = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd
 function findRow_(s, col, val) { if (s.getLastRow() < 2) return 0; const f = s.getRange(2, col, s.getLastRow() - 1, 1).createTextFinder(String(val)).matchEntireCell(true).findNext(); return f ? f.getRow() : 0; }
 
 function setupAll() {
-  sheet_(T_FB, H_FB); sheet_(T_W, H_W); sheet_(T_PR, H_PR); sheet_(T_BK, H_BK);
-  if (!ss_().getSheetByName(T_DB)) buildDashboard();
+  sheet_(T_FB, H_FB); sheet_(T_W, H_W); sheet_(T_PR, H_PR); sheet_(T_BK, H_BK); sheet_(T_AI, H_AI);
+  const pr = ss_().getSheetByName(T_PR); if (pr.getRange(1, H_PR.length).getValue() !== H_PR[H_PR.length - 1]) pr.getRange(1, 1, 1, H_PR.length).setValues([H_PR]).setFontWeight('bold').setBackground('#fde8c8');
+  const props = PropertiesService.getScriptProperties();
+  if (!ss_().getSheetByName(T_DB) || props.getProperty('dbv') !== DBV) { buildDashboard(); props.setProperty('dbv', DBV); }
 }
 
 function buildDashboard() {
@@ -56,6 +63,7 @@ function buildDashboard() {
     ['📚 كلمات مقترحة', '=COUNTA(' + W + 'C2:C)'],
     ['✅ كلمات اتعتمدت بإيدك', '=COUNTIF(' + W + 'G2:G,"نعم")'],
     ['☁️ نسخ احتياطية', '=COUNTA(' + B + 'A2:A)'],
+    ['🤖 أسئلة للمساعد الذكي', "=COUNTA('" + T_AI + "'!A2:A)"],
     ['', ''],
     ['🎲 المودات (عدد مرات اللعب)', ''],
     ['🔗 سلسلة الكلمات', '=SUM(' + P + 'P2:P)'],
@@ -71,7 +79,7 @@ function buildDashboard() {
   s.getRange(1, 1).setFontSize(18).setFontWeight('bold');
   s.getRange(3, 1, rows.length - 2, 1).setFontWeight('bold');
   s.getRange(3, 2, rows.length - 2, 1).setFontSize(14).setHorizontalAlignment('center');
-  s.getRange(15, 1).setFontSize(14).setBackground('#fde8c8');
+  s.getRange(16, 1).setFontSize(14).setBackground('#fde8c8');
   s.getRange(1, 4).setValue('🏅 أعلى 10 لاعبين (XP)').setFontWeight('bold').setFontSize(14);
   s.getRange(2, 4).setFormula('=IFERROR(QUERY(' + P + 'B2:E,"select B, D, E where B is not null order by E desc limit 10",0),"لسه مفيش")');
   s.getRange(14, 4).setValue('📚 أكتر الكلمات اللي اللاعبين بيضيفوها').setFontWeight('bold').setFontSize(14);
@@ -86,6 +94,8 @@ function onOpen() {
 }
 
 function doPost(e) {
+  let d0 = {}; try { d0 = JSON.parse(e.postData.contents || '{}'); } catch (x) {}
+  if (d0.type === 'ai') return json_(askAI_(d0));
   const lock = LockService.getScriptLock(); lock.tryLock(15000);
   try {
     setupAll();
@@ -106,8 +116,11 @@ function doPost(e) {
       const row = [id, clip_(d.name, 30), clip_(d.avatar, 40), num_(d.lv), num_(d.xp), num_(d.coins), num_(d.wins), num_(d.games), num_(d.chainBest), new Date(), clip_(d.ver, 10),
         num_(d.wk), num_(d.wxp), num_(d.pwk), num_(d.pwxp), num_(st.chainGames), num_(st.rescueGames), num_(st.lightGames), num_(st.milGames), num_(st.jPlays), num_(st.sbGames), num_(st.onlineGames), num_(st.mixGames)].concat(data);
       const r = findRow_(s, 1, id);
+      let code = clip_(d.code, 12).trim();
+      if (r) { const old = String(s.getRange(r, H_PR.length).getValue()).trim(); if (old) code = old; }
+      row.push(code);
       if (r) s.getRange(r, 1, 1, row.length).setValues([row]); else s.appendRow(row);
-      return json_({ ok: true });
+      return json_({ ok: true, code: code });
     }
     if (d.type === 'backup') {
       const name = clip_(d.name, 30).trim(), h = clip_(d.h, 80);
@@ -126,6 +139,13 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.time) return json_({ at: new Date() });
+  if (p.restore && p.id) {
+    const s = ss_().getSheetByName(T_PR); if (!s) return json_({ ok: false, err: 'none' });
+    const r = findRow_(s, 1, clip_(p.id, 12).toUpperCase()); if (!r) return json_({ ok: false, err: 'none' });
+    const v = s.getRange(r, 1, 1, H_PR.length).getValues()[0];
+    if (!String(v[H_PR.length - 1]).trim() || String(v[H_PR.length - 1]).trim() !== String(p.code || '').trim()) return json_({ ok: false, err: 'code' });
+    return json_({ ok: true, at: v[9], data: v.slice(23, 28).join('') });
+  }
   if (p.restore) {
     const s = ss_().getSheetByName(T_BK); if (!s) return json_({ ok: false, err: 'none' });
     const r = findRow_(s, 1, clip_(p.name, 30).trim()); if (!r) return json_({ ok: false, err: 'none' });
@@ -168,4 +188,34 @@ function doGet(e) {
     });
   }
   return json_({ words: out, at: new Date() });
+}
+
+function askAI_(d) {
+  const key = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY');
+  if (!key) return { ok: false, err: 'nokey' };
+  const q = clip_(d.q, 500).trim(); if (!q) return { ok: false, err: 'empty' };
+  const id = clip_(d.id, 12), cache = CacheService.getScriptCache(), ck = 'ai_' + id + '_' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd');
+  const n = Number(cache.get(ck) || 0); if (n >= 40) return { ok: false, err: 'limit' };
+  cache.put(ck, String(n + 1), 21600);
+  const sys = 'إنت مساعد ذكي جوه لعبة الكلمات «Stop! It\'s Complete» (أتوبيس كومبليت). رد دايمًا بالعامية المصرية، بلطف وباختصار (من سطرين لـ6 سطور)، ومن غير ماركداون كتير. ' +
+    'لو السؤال عن اللعبة اعتمد على المعلومات دي بس ومتألفش حاجة مش موجودة فيها، ولو مش لاقي الإجابة قول إنك مش متأكد واقترح يبعت ملاحظة من زرار 💬. ' +
+    'ولو السؤال عن أي حاجة تانية (معلومات عامة، كلمات، لغة، إلخ) جاوب عادي باختصار. اسم اللاعب: ' + clip_(d.name, 30) + '.\n\nمعلومات اللعبة:\n' + clip_(d.ctx, 14000);
+  const models = [PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'].filter(Boolean);
+  let a = '', last = '';
+  for (const m of models) {
+    try {
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + key, {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: q }] }], generationConfig: { maxOutputTokens: 600, temperature: 0.4 } })
+      });
+      last = r.getResponseCode() + '';
+      if (r.getResponseCode() !== 200) continue;
+      const j = JSON.parse(r.getContentText());
+      a = (((j.candidates || [])[0] || {}).content || {}).parts ? j.candidates[0].content.parts.map(x => x.text || '').join('').trim() : '';
+      if (a) break;
+    } catch (x) { last = String(x); }
+  }
+  if (!a) return { ok: false, err: 'ai', detail: last };
+  try { sheet_(T_AI, H_AI).appendRow([new Date(), clip_(d.name, 30), id, q, clip_(a, 2000)]); } catch (x) {}
+  return { ok: true, a: a };
 }
