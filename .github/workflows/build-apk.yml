@@ -49,6 +49,12 @@ jobs:
       - name: Install
         run: npm install
 
+      - name: Extra native plugins (voice + share)
+        run: |
+          npm i @capacitor/share@^7 || echo "share plugin failed"
+          npm i @capacitor-community/speech-recognition@^7 || npm i @capacitor-community/speech-recognition || echo "speech plugin failed"
+        continue-on-error: true
+
       - name: Create Android project
         run: npx cap add android
 
@@ -81,6 +87,10 @@ jobs:
           s=open(p,encoding='utf-8').read()
           s=re.sub(r'\s*android:screenOrientation="[^"]*"','',s)
           s=s.replace('android:name=".MainActivity"','android:name=".MainActivity"\n            android:screenOrientation="fullUser"\n            android:resizeableActivity="true"',1)
+          if 'RECORD_AUDIO' not in s:
+              s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application',1)
+          if 'android.speech.RecognitionService' not in s:
+              s=s.replace('<application','<queries>\n        <intent>\n            <action android:name="android.speech.RecognitionService" />\n        </intent>\n    </queries>\n    <application',1)
           if 'POST_NOTIFICATIONS' not in s:
               s=s.replace('<application','<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application',1)
           open(p,'w',encoding='utf-8').write(s)
