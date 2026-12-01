@@ -631,16 +631,16 @@ function setup(mode){
   ${mode==='local'?`<div class="card"><h3 style="margin-bottom:6px">اللاعبين</h3><p class="small mute" style="margin-top:0">كل واحد يكتب اسمه. في دوره بس هيشوف الحرف، والباقيين ميعرفوش.</p>
    ${P.locals.map((f,i)=>`<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="av s">${i===0?avIn(P.avatar):AVS[(i+3)%AVS.length]}</span><input type="text" value="${esc(f)}" data-loc="${i}" maxlength="16" placeholder="اسم اللاعب ${i+1}" style="flex:1">${i>0?`<button class="btn g sm" data-act="delloc" data-arg="${i}" aria-label="حذف">✕</button>`:''}</div>`).join('')}
    ${P.locals.length<8?`<button class="btn g sm" data-act="addloc">+ إضافة لاعب</button>`:''}</div>`:''}
-  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
-  ${['bots','local','teams','mix'].includes(mode)?`<div class="card"><h3 style="margin-bottom:8px">قواعد إضافية</h3><div class="chips"><button class="chip ${s.uniq?'on':''}" data-act="uniqtg">🧠 دماغ تانية: المكرر = صفر</button><button class="chip ${s.secret!==false?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
-  ${['solo','journey'].includes(mode)?`<div class="card"><div class="chips"><button class="chip ${s.secret!==false?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
-  ${mode==='online'&&(s.omode||'classic')!=='speed'?`<div class="card"><div class="chips"><button class="chip ${s.secret!==false?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
+  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['mix','🎲 عشوائي سريع']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'الحرف بييجي من آخر كلمة اتقالت، وأسرع واحد ياخد النقطة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
+  ${['bots','local','teams','mix'].includes(mode)?`<div class="card"><h3 style="margin-bottom:8px">قواعد إضافية</h3><div class="chips"><button class="chip ${s.uniq?'on':''}" data-act="uniqtg">🧠 دماغ تانية: المكرر = صفر</button><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
+  ${['solo','journey'].includes(mode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
+  ${mode==='online'&&!DUELK.includes(s.omode||'classic')?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${mode==='teams'?teamsSetup():''}
   ${mode==='solo'?`<div class="card"><h3 style="margin-bottom:8px">الحرف</h3><div class="chips"><button class="chip ${P.set.lmode!=='pick'?'on':''}" data-act="lmode" data-arg="wheel">🎡 العجلة العشوائية</button><button class="chip ${P.set.lmode==='pick'?'on':''}" data-act="lmode" data-arg="pick">✋ أختاره بنفسي</button></div></div>`:''}
   ${mode==='bots'?`<div class="card"><h3 style="margin-bottom:8px">عدد المنافسين</h3><div class="chips">${[1,2,3,4].map(n=>`<button class="chip ${s.opp===n?'on':''}" data-act="opp" data-arg="${n}">${n===1?'1 ضد 1':(n+1)+' لاعبين'}</button>`).join('')}</div>
    <h3 style="margin:14px 0 8px">مستوى الكمبيوتر</h3><div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${s.diff===k?'on':''}" data-act="diff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
    <p class="small mute" style="margin:8px 0 0">${{beg:'بيعرف إجابات قليلة وبيغلط كتير.',easy:'بيفوّت خانات كتير وبيغلط أحيانًا.',mid:'منافس عادي، بيعرف أغلب الخانات.',hard:'سريع وقليل الغلط.',legend:'بيعرف تقريبًا كل حاجة، بس زي البني آدم: أحيانًا يتلخبط في الحرف أو يكتب غلط أو ميعرفش.'}[s.diff]||''}</p></div>`:''}
-  ${mode==='mix'?`<div class="card"><p style="margin-top:0">خانات عشوائية، وكل خانة بحرف مختلف. الخانات والحروف بتتغير كل جولة.</p><h3 style="margin-bottom:8px">عدد الخانات</h3><div class="chips">${[3,5,7,9,12].map(n=>`<button class="chip ${s.rcount===n?'on':''}" data-act="rcount" data-arg="${n}">${n}</button>`).join('')}</div>
+  ${mode==='mix'?`<div class="card"><p style="margin-top:0">خانات عشوائية، وكل خانة بحرف مختلف. الخانات والحروف بتتغير كل جولة.</p><button class="btn b w" style="margin-bottom:10px" data-act="fpick" data-arg="mix">👥 العب أونلاين ضد صاحبك (سباق سريع)</button><h3 style="margin-bottom:8px">عدد الخانات</h3><div class="chips">${[3,5,7,9,12].map(n=>`<button class="chip ${s.rcount===n?'on':''}" data-act="rcount" data-arg="${n}">${n}</button>`).join('')}</div>
    <h3 style="margin:14px 0 8px">منافسين من الكمبيوتر</h3><div class="chips">${[0,1,2,3,4].map(n=>`<button class="chip ${(s.mixOpp||0)===n?'on':''}" data-act="mixopp" data-arg="${n}">${n?n:'لوحدي'}</button>`).join('')}</div>
    ${s.mixOpp?`<h3 style="margin:14px 0 8px">مستوى الكمبيوتر</h3><div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${s.diff===k?'on':''}" data-act="diff" data-arg="${k}">${v[0]}</button>`).join('')}</div>`:''}</div>`:`<div class="card"><h3 style="margin-bottom:8px">الخانات</h3>
    <div class="chips"><button class="chip ${s.catMode==='manual'?'on':''}" data-act="catmode" data-arg="manual">أختارها بنفسي</button><button class="chip ${s.catMode==='random'?'on':''}" data-act="catmode" data-arg="random">اللعبة تختار عشوائي</button></div>
@@ -679,7 +679,7 @@ function newGame(mode,ex={}){
   if(mode==='mix'&&P.set.mixOpp)players=players.concat(makeBots(P.set.mixOpp,P.set.diff));
   if(mode==='local')players=P.locals.map((n,i)=>i===0?{...me,name:n.trim()||P.name}:{name:n.trim()||'لاعب '+(i+1),avatar:AVS[(i+3)%AVS.length]}).filter((p,i)=>i===0||p.name);
   const rounds=ex.rounds||P.set.rounds;
-  G={uniq:['bots','local','teams','mix'].includes(mode)&&!!P.set.uniq,secretOff:P.set.secret===false||['train','chal','daily'].includes(mode),tmode:mode==='teams'?(P.set.teamMode||'split'):null,team:mode==='teams'?[0,0,1,1]:null,noWheel:ex.stage!=null||!!ex.chal,mix:mode==='mix'?[]:null,stage:ex.stage,lpick:mode==='solo'&&P.set.lmode==='pick',mode,diff:P.set.diff,players,cats:cs,time:ex.time||resolveTime(cs),rounds,letters:ex.letters||pickLetters(rounds),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,chal:ex.chal||null};
+  G={uniq:['bots','local','teams','mix'].includes(mode)&&!!P.set.uniq,secretOff:P.set.secret!==true||['train','chal','daily'].includes(mode),tmode:mode==='teams'?(P.set.teamMode||'split'):null,team:mode==='teams'?[0,0,1,1]:null,noWheel:ex.stage!=null||!!ex.chal,mix:mode==='mix'?[]:null,stage:ex.stage,lpick:mode==='solo'&&P.set.lmode==='pick',mode,diff:P.set.diff,players,cats:cs,time:ex.time||resolveTime(cs),rounds,letters:ex.letters||pickLetters(rounds),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,chal:ex.chal||null};
   nextRound();
 }
 function nextRound(){
@@ -1017,17 +1017,17 @@ function lobby(){
    <ul class="lb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.map(p=>`<li><span class="av s">${avIn(p.avatar)}</span><b style="flex:1">${esc(p.name)}</b><span class="dot on"></span></li>`).join('')}</ul>
    ${NET.lobby.length?'':'<p class="small mute">مستنيين حد يدخل بالكود…</p>'}
    ${P.fr.length?`<h3 style="margin:12px 0 6px">ادعي صاحب</h3><div class="chips">${P.fr.map((f,i)=>`<button class="chip" data-act="invite" data-arg="${i}">⚔ ${esc(f.name)}</button>`).join('')}</div>`:''}</div>
-  <div class="card small"><b>الإعدادات:</b> ${{classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة'}[P.set.omode||'classic']} · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>
+  <div class="card small"><b>الإعدادات:</b> ${MODEN[P.set.omode||'classic']} · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>
   <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ المباراة</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');
   netUI();
 }
 function hostStart(){
   if(!NET.lobby.length)return;
-  if(P.set.omode==='speed'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players();NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'sbstart',players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id})),you:i,total:SBN})}catch(e){}});return sbStart(true)}
+  if(DUELK.includes(P.set.omode)){NET.inLobby=false;NET.pendSc=rnd(SCN).id;addRecent(NET.lobby);const pl=G0players();NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'sbstart',players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id})),you:i,total:P.set.omode==='rescue'?14:SBN,kind:P.set.omode,sc:NET.pendSc})}catch(e){}});return sbStart(true)}
   const cs=resolveCats(),time=resolveTime(cs),rounds=P.set.rounds,letters=pickLetters(rounds);
   const players=[{name:P.name,avatar:P.avatar,photo:P.photo,me:true}].concat(NET.lobby.map(p=>({...p})));
   NET.inLobby=false;addRecent(NET.lobby);
-  G={mode:'online',uniq:P.set.omode==='uniq',secretOff:P.set.secret===false,players,cats:cs,time,rounds,letters,r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0};
+  G={mode:'online',uniq:P.set.omode==='uniq',secretOff:P.set.secret!==true,players,cats:cs,time,rounds,letters,r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0};
   const custom=cs.filter(c=>P.customCats.some(x=>x.id===c)).map(c=>({id:c,name:catOf(c).name}));
   NET.conns.forEach(c=>{const i=players.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'start',players:players.map((p,j)=>({name:p.name,avatar:p.avatar,id:j?p.id:P.id})),cats:cs,custom,time,rounds,letters,you:i,uniq:G.uniq})}catch(e){}});
   nextRound();
@@ -1218,7 +1218,7 @@ function rescue(){if(P.kids)return toast('«أنقذه!» مقفول في وضع
   RS={sc,bad:0,good:0,log:[]};
   show(`<div class="card center"><h2>🆘 أنقذه!</h2><div class="scene">${sceneSVG(0,'play')}</div><h3 style="margin-top:8px">${esc(sc.n)}</h3><p class="mute">${esc(sc.s)}</p>
   <p>جاوب <b>${NEED} إجابات صح</b> قبل ما تغلط <b>${LIVES} مرات</b>. كل سؤال خانة وحرف جديد و20 ثانية.</p>
-  <button class="btn w y" data-act="rgo">يلا ننقذه!</button><p class="small mute" style="margin:8px 0 0">فيه ${SCN.length} نوع خطر مختلف، كل مرة واحد جديد.</p></div>`,'rescue');}
+  <button class="btn w y" data-act="rgo">يلا ننقذه!</button><button class="btn w b" style="margin-top:8px" data-act="fpick" data-arg="rescue">👥 سباق أونلاين ضد صاحبك</button><p class="small mute" style="margin:8px 0 0">فيه ${SCN.length} نوع خطر مختلف، كل مرة واحد جديد.</p></div>`,'rescue');}
 const sceneSVG=(d,st)=>`<svg viewBox="0 0 300 180" class="scn ${st}">${RS.sc.f(st==='saved'?0:d,st)}${st==='saved'?'<text x="150" y="40" text-anchor="middle" font-size="30">🎉</text>':''}</svg>`;
 function rNext(){
   const L=goodLetter(10),cat=pickQ(L);
@@ -1243,7 +1243,7 @@ function lastLetter(w){const n=norm(w).replace(/[^ء-ي]/g,'');for(let i=n.lengt
 function chain(){CH={chain:0,score:0,lives:3,L:goodLetter(10),words:[],cat:null};
   show(`<div class="card center"><h2>🔗 سلسلة الكلمات</h2><p>كل إجابة لازم تبدأ بآخر حرف من الإجابة اللي قبلها، والخانة بتتغير كل مرة.</p>
   <p class="mute">مثال: <b>سمك</b> ← <b>كرسي</b> ← <b>يوسف</b> ← <b>فراولة</b>…</p><p>عندك ❤️❤️❤️ وكل كلمة ليها 15 ثانية. كل ما السلسلة تطول النقط بتزيد.</p>
-  <p class="small mute">أطول سلسلة ليك: ${(P.st||{}).chainBest||0}</p><button class="btn w y" data-act="chgo">ابدأ السلسلة</button></div>`,'chain');}
+  <p class="small mute">أطول سلسلة ليك: ${(P.st||{}).chainBest||0}</p><button class="btn w y" data-act="chgo">ابدأ السلسلة</button><button class="btn w b" style="margin-top:8px" data-act="fpick" data-arg="chain">👥 العب أونلاين ضد صاحبك</button></div>`,'chain');}
 function chNext(note){
   let cat=pickQ(CH.L,CH.cat);if(!cat){CH.L=goodLetter(8);cat=pickQ(CH.L);note='الحرف صعب، اتغير لـ«'+showL(CH.L)+'»'}CH.cat=cat;
   const top=`<div class="card" style="padding:10px"><div class="row sp"><b>🔗 ${CH.chain}</b><span>${'❤️'.repeat(CH.lives)}${'🖤'.repeat(3-CH.lives)}</span><b>${CH.score} نقطة</b></div>
@@ -1264,7 +1264,7 @@ let LT=null;
 function lightning(){
   show(`<div class="card center"><h2>⚡ سرعة البرق</h2><p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
   <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>
-  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p><button class="btn w y" data-act="ltgo">ابدأ</button></div>`,'light');}
+  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p><button class="btn w y" data-act="ltgo">ابدأ</button><button class="btn w b" style="margin-top:8px" data-act="fpick" data-arg="speed">👥 العب أونلاين ضد صاحبك</button></div>`,'light');}
 function ltStart(){bump('lightGames');LT={L:goodLetter(14),end:Date.now()+60000,score:0,ok:0,n:0,cats:shuffle(dictCats()),i:0,last:''};ltNext()}
 function ltNext(){
   if(Date.now()>=LT.end)return ltEnd();
@@ -1384,7 +1384,7 @@ function settings(){
   <div class="card"><div class="row sp"><div style="flex:1"><h3>🧸 وضع الصغيرين</h3><p class="small mute" style="margin:4px 0 0">خانات أسهل، خط أكبر، وقت أطول بنص المدة، من غير الحروف الصعبة ومن غير «أنقذه!».</p></div><button class="tgl ${P.kids?'on':''}" data-act="kids" aria-pressed="${!!P.kids}"><i></i></button></div></div>
   <div class="card"><div class="row sp"><div style="flex:1"><h3>🔤 الحروف الصعبة</h3><p class="small mute" style="margin:4px 0 0">ث ذ ض ظ في الجولات العشوائية.</p></div><button class="tgl ${P.set.hard?'on':''}" data-act="hardtg" aria-pressed="${!!P.set.hard}"><i></i></button></div></div>
   <div class="grid2"><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="avatars">🦊 الأفاتار</button><button class="btn g" data-act="profile">👤 حسابي</button><button class="btn g" data-act="rules">📜 القواعد</button><button class="btn g" data-act="tutlist">🎬 الشرح</button><button class="btn g" data-act="help">💬 المساعدة</button><button class="btn g" data-act="feedback">📝 شكوى أو اقتراح</button></div>
-  <button class="btn g w" style="margin-top:12px" data-act="rights">📜 حقوق الملكية</button><p class="small mute center" style="margin-top:16px">اللعبة من غير أي أصوات أو موسيقى.</p>`,'settings');}
+  <div class="card"><div class="row sp"><div style="flex:1"><h3>🤫 الكلمة السرية</h3><p class="small mute" style="margin:4px 0 0">كلمة مخفية في كل جولة، واللي يكتبها ياخد +50. مقفولة تلقائيًا.</p></div><button class="chip ${P.set.secret===true?'on':''}" data-act="secretset">${P.set.secret===true?'مفتوحة':'مقفولة'}</button></div></div><button class="btn g w" style="margin-top:12px" data-act="rights">📜 حقوق الملكية</button><p class="small mute center" style="margin-top:16px">اللعبة من غير أي أصوات أو موسيقى.</p>`,'settings');}
 
 /* ====== الحيوانات النادرة (رسومات خاصة) ====== */
 const RARES=[
@@ -1700,49 +1700,55 @@ const h2hTxt=id=>{const h=(P.h2h||{})[id];if(!h||!(h.w+h.l+h.d))return'لسه م
 
 /* ====== معركة السرعة ====== */
 let SB=null;
-const SBN=10;
-function sbQ(){for(let t=0;t<40;t++){const c=rnd(dictCats()),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=6);if(ls.length)return{c,L:rnd(ls)}}return{c:'animal',L:'س'}}
+const SBN=10,DUELK=['speed','chain','rescue','mix'];
+function sbQ(kind,prev){if(kind==='chain'&&prev){const L=lastLetter(prev);if(L){for(let t=0;t<30;t++){const c=rnd(dictCats());if(wordsFor(c,L).length>=4)return{c,L}}}}
+  if(kind==='mix'){for(let t=0;t<40;t++){const c=rnd(dictCats()),ls=LETTERS.filter(l=>wordsFor(c,l).length>=4);if(ls.length)return{c,L:rnd(ls)}}}
+  for(let t=0;t<40;t++){const c=rnd(dictCats()),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=6);if(ls.length)return{c,L:rnd(ls)}}return{c:'animal',L:'س'}}
 function arena(){show(`<h2 style="margin-bottom:6px">⚔ الساحة</h2><p class="small mute" style="margin-top:0">أوضاع المنافسة الخاصة في مكان واحد. تلعبها ضد الكمبيوتر هنا، أو أونلاين مع صحابك من «إعدادات الغرفة ← نوع اللعب».</p>
   <div class="card"><h3>⚡ معركة السرعة</h3><p class="small" style="margin:4px 0 10px">${SBN} أسئلة، كل سؤال خانة وحرف، وأول واحد يكتب إجابة صح ياخد النقطة. لو غلطت تقدر تحاول تاني.</p>
    <div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${P.set.diff===k?'on':''}" data-act="sbdiff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
    <p class="small mute" style="margin:10px 0 6px">عدد اللاعبين:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}">${n+1} لاعبين</button>`).join('')}</div></div>
   <div class="card"><h3>🧠 دماغ تانية</h3><p class="small" style="margin:4px 0 10px">جيم عادي بس بقاعدة قاسية: لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا <b>صفر</b>. لازم تفكر في حاجة محدش هيفكر فيها.</p>
    <div class="grid2"><button class="btn y" data-act="uniqgo" data-arg="bots">ضد الكمبيوتر</button><button class="btn b" data-act="uniqgo" data-arg="local">مع صحابك على نفس الموبايل</button></div></div>
-  <div class="card"><h3>🤫 الكلمة السرية</h3><p class="small" style="margin:4px 0 0">شغالة في كل الجيمات العادية: كل جولة فيه كلمة سرية في خانة منهم، واللي يكتبها بالظبط ياخد <b>+50</b>. تقدر تقفلها من إعدادات أي جيم.</p></div>`,'arena')}
-function sbStart(online){SB={n:-1,total:SBN,online,host:online?NET.host:true,scores:[],log:[],players:online?G0players():[{name:P.name,avatar:P.avatar,me:true}].concat(makeBots(+P.set.sbOpp||1,P.set.diff)),meI:0};
+  <div class="card"><h3>🤫 الكلمة السرية</h3><p class="small" style="margin:4px 0 0">مقفولة تلقائيًا. لو فتحتها من الإعدادات (أو من إعدادات أي جيم) كل جولة فيها كلمة سرية في خانة منهم، واللي يكتبها بالظبط ياخد <b>+50</b>.</p></div>`,'arena')}
+function sbStart(online){const kd=online&&DUELK.includes(P.set.omode)?P.set.omode:'speed';SB={n:-1,total:kd==='rescue'?14:SBN,kind:kd,sc:(online&&NET.pendSc)||rnd(SCN).id,online,host:online?NET.host:true,scores:[],log:[],players:online?G0players():[{name:P.name,avatar:P.avatar,me:true}].concat(makeBots(+P.set.sbOpp||1,P.set.diff)),meI:0};
   SB.scores=SB.players.map(()=>0);if(!online||NET.host)sbNext()}
 const G0players=()=>[{name:P.name,avatar:P.avatar,id:P.id,me:true}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,cid:p.cid})));
-function sbNext(){clearTimeout(SB.tm);SB.n++;if(SB.n>=SB.total)return sbEnd();const q=sbQ();SB.q=q;SB.win=null;SB.wrong={};
+function sbNext(){clearTimeout(SB.tm);SB.n++;if(SB.n>=SB.total||SB.fin)return sbEnd();const q=sbQ(SB.kind,SB.prevW);SB.q=q;SB.win=null;SB.wrong={};
   if(SB.online)netAll({t:'sbq',n:SB.n,c:q.c,L:q.L});sbShow();SB.tm=setTimeout(()=>sbResolve(-1,''),20000);
   if(!SB.online)SB.players.forEach((p,i)=>{if(!p.bot)return;const know=Math.random()<p.acc;if(!know)return;const t=(1-p.acc)*14000+2500+Math.random()*5000;const ws=wordsFor(q.c,q.L);
     setTimeout(()=>{if(SB&&SB.n===q.n0&&SB.win==null)sbResolve(i,rnd(ws.slice(0,30)))},t)});SB.q.n0=SB.n}
+const KIND_T={speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات',rescue:'🆘 سباق الإنقاذ',mix:'🎲 عشوائي سريع'};
+function sbHead(){const k=SB.kind||'speed';return k==='chain'?`🔗 سؤال ${SB.n+1} من ${SB.total} · الحرف هو آخر حرف من آخر كلمة اتقالت`:k==='rescue'?`🆘 أول واحد يوصل ${NEED} إجابات صح بينقذ نفسه · سؤال ${SB.n+1}`:k==='mix'?`🎲 سؤال ${SB.n+1} من ${SB.total} · خانة وحرف عشوائيين · أسرع واحد يكسب`:`سؤال ${SB.n+1} من ${SB.total} · أول واحد يجاوب صح ياخد النقطة`}
+function sbScene(){if(SB.kind!=='rescue')return'';const sc=SCN.find(x=>x.id===SB.sc)||SCN[0],opp=Math.max(0,...SB.scores.filter((x,i)=>i!==SB.meI)),mine=SB.scores[SB.meI]||0;
+  return`<div class="card" style="padding:8px"><div class="scene"><svg viewBox="0 0 300 180" class="scn">${sc.f(Math.min(5,opp),'play')}</svg></div><div class="row sp" style="margin-top:6px"><span>إنقاذك: ${'🟢'.repeat(Math.min(mine,NEED))}${'⚪'.repeat(Math.max(0,NEED-mine))}</span><span class="small mute">الخطر بيقرب كل ما صاحبك يجاوب</span></div></div>`}
 function sbShow(){if(!SB||!SB.q)return;const q=SB.q,canPlay=SB.win==null;
   show(`<div class="sbtop">${SB.players.map((p,i)=>`<span class="opp ${i===SB.meI?'meo':''}"><span class="av s">${i===SB.meI&&!SB.online?avIn(P.avatar):avIn(p.avatar)}</span>${esc(p.name)} <b>${SB.scores[i]}</b></span>`).join('')}</div>
-  <div class="card center sbq"><span class="small mute">سؤال ${SB.n+1} من ${SB.total} · أول واحد يجاوب صح ياخد النقطة</span><div class="row" style="justify-content:center;margin:10px 0"><span class="mini" style="width:74px;height:74px;font-size:52px">${showL(q.L)}</span><b style="font-size:26px">${esc(catOf(q.c).name)}</b></div>
+  ${sbScene()}<div class="card center sbq"><span class="small mute">${sbHead()}</span><div class="row" style="justify-content:center;margin:10px 0"><span class="mini" style="width:74px;height:74px;font-size:52px">${showL(q.L)}</span><b style="font-size:26px">${esc(catOf(q.c).name)}</b></div>
    <div class="tbar"><i id="sbt" style="width:100%"></i></div>
    ${canPlay?`<form id="sbf" class="row" style="margin-top:12px;flex-wrap:nowrap" autocomplete="off"><input type="text" id="sbi" maxlength="30" style="flex:1" placeholder="بسرعة!"><button class="btn y">⚡</button></form><div id="sbm" class="small" style="margin-top:6px"></div>`:`<div class="sbwin">${SB.win>=0?`⚡ <b>${esc(SB.players[SB.win].name)}</b> خد النقطة بـ «${esc(SB.ww)}»`:'⏰ محدش جاوب'}</div>`}</div>
   <div class="small mute center">${SB.log.slice(-4).join(' · ')}</div>`,'sb');
   const t0=Date.now();TIMER=setInterval(()=>{const e=$('#sbt');if(e)e.style.width=Math.max(0,100-(Date.now()-t0)/200)+'%'},200);
-  const f=$('#sbf');if(f){setTimeout(()=>$('#sbi').focus(),50);f.addEventListener('submit',e=>{e.preventDefault();const a=$('#sbi').value.trim();if(!a)return;
+  const f=$('#sbf');if(f){setTimeout(()=>{const x=$('#sbi');if(x)x.focus()},50);f.addEventListener('submit',e=>{e.preventDefault();const a=$('#sbi').value.trim();if(!a)return;
     if(SB.online&&!NET.host){netSend({t:'sba',n:SB.n,a});$('#sbm').textContent='اتبعتت…';$('#sbi').value='';return}
     sbTry(0,a)})}}
 function sbTry(i,a){if(!SB||SB.win!=null)return;const q=SB.q,v=validate(q.c,a,q.L);if(v.s==='ok')return sbResolve(i,a);
   if(i===SB.meI){const m=$('#sbm');if(m)m.innerHTML=`<span class="st no">✕ «${esc(a)}» ${esc(v.why||'')}</span> جرّب تاني`;const x=$('#sbi');if(x){x.value='';x.focus()}}
   else if(SB.online){const c=NET.conns.find(cc=>cc.peer===SB.players[i].cid);try{c&&c.send({t:'sbno',n:SB.n,why:v.why||'غلط'})}catch(e){}}}
-function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0)SB.scores[i]++;SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
+function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0){SB.scores[i]++;SB.prevW=w;if(SB.kind==='rescue'&&SB.scores[i]>=NEED)SB.fin=true}SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
   if(SB.online&&NET.host)netAll({t:'sbw',n:SB.n,i,w,scores:SB.scores});sbShow();if(!SB.online||NET.host)SB.tm=setTimeout(sbNext,1800)}
 function sbEnd(){clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',scores:SB.scores});const me=SB.scores[SB.meI],top=Math.max(...SB.scores),won=me===top&&SB.scores.filter(x=>x===top).length===1;
   markPlayed();if(won){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak);bump('sbWins')}else if(me<top){P.losses++;P.streak=0}P.games++;bump('sbGames');addCoins(me*5+(won?20:0));P.xp+=me*10+(won?50:10);
-  P.history.unshift({d:today(),m:'speed',o:won?'win':me<top?'loss':'draw',s:me,vs:SB.players.filter((p,i)=>i!==SB.meI).map(p=>p.name).join('، ')});P.history=P.history.slice(0,40);
+  P.history.unshift({d:today(),m:SB.kind||'speed',o:won?'win':me<top?'loss':'draw',s:me,vs:SB.players.filter((p,i)=>i!==SB.meI).map(p=>p.name).join('، ')});P.history=P.history.slice(0,40);
   if(SB.online)SB.players.forEach((p,i)=>{if(i!==SB.meI&&p.id)h2hAdd(p.id,me>SB.scores[i]?'w':me<SB.scores[i]?'l':'d')});save();const got=checkAch();
   const order=SB.players.map((p,i)=>({p,i,s:SB.scores[i]})).sort((a,b)=>b.s-a.s);
-  show(`<div class="card center"><h2 style="color:${won?'var(--ok)':'var(--red)'}">${won?'⚡ كسبت المعركة!':me===top?'تعادل!':'خسرت المعركة'}</h2>
+  show(`<div class="card center"><h2 style="color:${won?'var(--ok)':'var(--red)'}">${SB.kind==='rescue'?(won?'🆘 أنقذت نفسك وكسبت!':me===top?'تعادل!':'ملحقتش… صاحبك سبقك'):(won?'⚡ كسبت المعركة!':me===top?'تعادل!':'خسرت المعركة')}</h2>
   <ol class="lb" style="text-align:start;margin-top:10px">${order.map((o,k)=>`<li class="${o.i===SB.meI?'me':''}"><span class="n">${k+1}</span><span class="av s">${avIn(o.p.avatar)}</span><b style="flex:1">${esc(o.p.name)}</b><b>${o.s}</b></li>`).join('')}</ol>
   <p>+${me*5+(won?20:0)} عملة</p>${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
   <div class="grid2">${SB.online?(NET.host?`<button class="btn y" data-act="lobbyback">جولة جديدة</button>`:'')+`<button class="btn g" data-act="leave">خروج</button>`:`<button class="btn y" data-act="sbgo" data-arg="${SB.players.length-1}">معركة تانية</button><button class="btn g" data-act="arena">الساحة</button>`}</div></div>`,'sbend');}
 function sbHostMsg(conn,d){if(!SB||!SB.online)return false;if(d.t!=='sba')return false;const i=SB.players.findIndex(p=>p.cid===conn.peer);if(i>0&&d.n===SB.n)sbTry(i,str(d.a,30));return true}
 function sbClientMsg(d){
-  if(d.t==='sbstart'){SB={n:-1,total:+d.total||SBN,online:true,host:false,players:(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''})),meI:+d.you||1,log:[]};SB.scores=SB.players.map(()=>0);addRecent(SB.players.filter((p,i)=>i!==SB.meI));show(`<div class="card center" style="margin-top:20px"><h2>⚡ معركة السرعة</h2><p>استعد…</p></div>`,'sb');return true}
+  if(d.t==='sbstart'){SB={n:-1,total:+d.total||SBN,kind:DUELK.includes(d.kind)?d.kind:'speed',sc:str(d.sc,12),online:true,host:false,players:(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''})),meI:+d.you||1,log:[]};SB.scores=SB.players.map(()=>0);addRecent(SB.players.filter((p,i)=>i!==SB.meI));show(`<div class="card center" style="margin-top:20px"><h2>${KIND_T[DUELK.includes(d.kind)?d.kind:'speed']}</h2><p>استعد…</p></div>`,'sb');return true}
   if(!SB)return false;
   if(d.t==='sbq'){SB.n=+d.n;SB.q={c:str(d.c,30),L:str(d.L,1)};SB.win=null;sbShow();return true}
   if(d.t==='sbno'&&d.n===SB.n){const m=$('#sbm');if(m)m.innerHTML=`<span class="st no">✕ ${esc(str(d.why,40))}</span> جرّب تاني`;const x=$('#sbi');if(x)x.focus();return true}
@@ -1961,7 +1967,7 @@ const A={
   pickav:a=>{P.avatar=a;P.photo='';save();keep(SCR==='avatars'?avatars:SCR==='cages'?cages:profile)},
   arena,boxes,clan:()=>clanScreen(),openbox:()=>openBox(),
   sbdiff:k=>{P.set.diff=k;save();keep(arena)},sbgo:n=>{P.set.sbOpp=+n||1;save();sbStart(false)},uniqgo:m=>{P.set.uniq=true;save();setup(m)},
-  omode:m=>{P.set.omode=m;save();keep(()=>setup('online'))},uniqtg:()=>{P.set.uniq=!P.set.uniq;save();keep(()=>setup(MODE))},secrettg:()=>{P.set.secret=P.set.secret===false;save();keep(()=>setup(MODE))},
+  omode:m=>{P.set.omode=m;save();keep(()=>setup('online'))},uniqtg:()=>{P.set.uniq=!P.set.uniq;save();keep(()=>setup(MODE))},secrettg:()=>{P.set.secret=!P.set.secret;save();keep(()=>setup(MODE))},secretset:()=>{P.set.secret=!P.set.secret;save();toast(P.set.secret?'🤫 الكلمة السرية اتفتحت':'🤫 الكلمة السرية اتقفلت');keep(settings)},
   clanmake:()=>clanMake(),copyclan:()=>copy(P.clan.id),
   clanreq:()=>{const c=($('#clc').value||'').trim().toUpperCase();const o=c.split('-')[0];if(!/^[A-Z0-9]{4,8}-[A-Z0-9]{2,4}$/.test(c))return toast('الكود شكله XXXXXX-ABC');clanSend('SC-'+o,{kind:'clan_req',cid:c});toast('📨 طلبك اتبعت لصاحب العشيرة')},
   cinvite:id=>{clanSend(id,{kind:'clan_inv',clan:P.clan});toast('📨 الدعوة اتبعتت')},
@@ -2038,7 +2044,7 @@ function rights(){
 
 /* ====== الأصدقاء: متصل / أفاتار / تحدي ====== */
 const FPRES={};
-const MODEN={classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة'};
+const MODEN={classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (سباق)',rescue:'🆘 أنقذه (سباق)',mix:'🎲 عشوائي سريع'};
 const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkm]:\d{1,2}$/.test(a));
 function ago(t){if(!t)return'';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return`من ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return`من ${h} ساعة`;const d=Math.round(h/24);return d===1?'امبارح':`من ${d} يوم`}
 function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst off"><i></i>آخر ظهور ${ago(f.seen)}</span>`:`<span class="pst unk"><i></i>بيتأكد…</span>`;
@@ -2158,6 +2164,19 @@ function factCard(){const q=factToday(),a=(P.fact||{})[today()];
 function factAnswer(a){const q=factToday();P.fact=P.fact||{};if(P.fact[today()])return;const ok=!!a&&factMatch(q,a);P.fact[today()]={a:a||'',ok};if(ok){addCoins(30);P.xp+=20;bump('facts')}save();if(ok)checkAch();home()}
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='ff'){e.preventDefault();const v=($('#fa')||{}).value||'';if(!v.trim())return toast('اكتب إجابتك');factAnswer(v.trim())}});
 
+
+/* ====== اختيار صاحب لسباق أونلاين ====== */
+function friendPick(kind){if(!MODEN[kind])return;if(!P.fr.length){toast('ضيف صاحب الأول من «أصدقائي»');return friends()}
+  const d=document.createElement('div');d.className='cover';
+  d.innerHTML=`<div class="card"><h3>👥 اختار صاحبك</h3><p class="small mute" style="margin:4px 0 10px">${MODEN[kind]} · أسرع واحد يجاوب يكسب</p>
+  <div class="mlist">${P.fr.map((f,i)=>`<button class="btn g w frow2" data-fi="${i}" style="margin-bottom:8px;display:flex;align-items:center;gap:10px;text-align:start"><span class="av s">${f.av&&avOk(f.av)?avIn(f.av):'🙂'}</span><b style="flex:1">${esc(f.name)}</b><span data-pp="${esc(f.id)}">${presTxt(f)}</span></button>`).join('')}</div>
+  <button class="btn g w" data-fi="x">إلغاء</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{if(e.target===d){d.remove();return}const b=e.target.closest('[data-fi]');if(!b)return;const v=b.dataset.fi;d.remove();if(v==='x')return;
+    P.set.omode=kind;save();const f=P.fr[+v];NET.invF={f,mode:kind};invite(+v)});
+  P.fr.forEach(async f=>{const r=await probeFriend(f);if(!r)return;FPRES[f.id]={st:r.st,t:Date.now()};if(r.st!=='off')f.seen=Date.now();const el=d.querySelector(`[data-pp="${f.id}"]`);if(el)el.innerHTML=presTxt(f)});
+  netAskNotif()}
+Object.assign(A,{fpick:k=>friendPick(k)});
 if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
 home();
 if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
