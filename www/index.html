@@ -444,6 +444,45 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
 .rn.lock .rbody{opacity:.85}.rn.mile .rdot{width:52px;height:52px;border-color:#8a3ffc}.rn.mile .rbody{border-color:#8a3ffc55}
 .rn.big .rdot{width:56px;height:56px;margin-inline-start:-4px;background:radial-gradient(circle at 35% 30%,#ffe9a3,#c98f00);color:#3a2600;border-color:#8a5a00;box-shadow:0 0 16px #ffc233aa}.rn.big .rbody{border-color:#ffc233;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--yel) 18%,var(--card)))}
 .rnext{border-style:dashed}.rq{font-size:32px;width:46px;height:46px;border-radius:50%;background:#17111d;display:grid;place-items:center;flex:none}.rdays{text-align:center;background:var(--soft);border-radius:12px;padding:2px 10px}.rdays b{display:block;font-family:Lalezar,LalezarL;font-size:24px;line-height:1.1}.rdays small{font-size:10px;color:var(--mute)}
+
+/* أيقونات الجوايز */
+.pits{position:absolute;left:-20px;right:-20px;top:46px;display:flex;justify-content:center;align-items:flex-start;gap:10px;flex-wrap:wrap;z-index:5;pointer-events:none}
+.pit{display:flex;flex-direction:column;align-items:center;width:76px;opacity:0;transform:translateY(150px) scale(.2)}
+.pit.in{animation:pitin .65s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}@keyframes pitin{60%{opacity:1}to{opacity:1;transform:none}}
+.pit i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-style:normal;background:radial-gradient(circle at 40% 35%,#fffbe6,#ffd54f 60%,#e0a800);box-shadow:0 0 0 3px #fff6c2,0 0 26px #ffd54fcc;animation:pitbob 2s ease-in-out infinite}
+.pit i .av{width:62px;height:62px;border:0}
+.pit small{color:#fff;font-weight:800;font-size:12px;margin-top:6px;text-align:center;line-height:1.3;text-shadow:0 1px 3px #000}
+.pits.sm .pit{width:62px}.pits.sm .pit i{width:54px;height:54px;font-size:30px}.pits.sm .pit i .av{width:48px;height:48px}
+@keyframes pitbob{50%{transform:translateY(-5px)}}
+.pitxt{font-size:15px;line-height:1.8;margin:0}.pitxt b{color:#ffe082}
+.sug.nosug{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.jlt{font-family:Bungee,BungeeL,Lalezar,monospace;font-size:24px;color:var(--red)}
+.gnl{margin-top:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 12px;text-align:start}.gnl span{font-size:14px}.gnl b{color:#ffd54f;font-size:18px}.gnl small{display:block;opacity:.75;font-size:11px;margin-top:4px}.gnl .bar{margin-top:6px;background:rgba(255,255,255,.2)}
+/* كيس الكارت */
+.pack{position:absolute;left:50%;top:50%;width:150px;height:214px;margin:-107px 0 0 -75px;animation:cfly .9s cubic-bezier(.2,.9,.3,1) both;z-index:3}
+.pbody,.ptop{position:absolute;left:0;right:0;background:linear-gradient(115deg,#4a1d96 0%,#7b4bd6 30%,#c2185b 70%,#e0392b 100%);overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,213,79,.85)}
+.pack.rare .pbody,.pack.rare .ptop{background:linear-gradient(115deg,#8a5a00,#ffd54f 40%,#fff3b0 55%,#e0a800 80%,#8a5a00)}
+.ptop{top:0;height:40px;border-radius:14px 14px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,95% 88%,90% 100%,85% 88%,80% 100%,75% 88%,70% 100%,65% 88%,60% 100%,55% 88%,50% 100%,45% 88%,40% 100%,35% 88%,30% 100%,25% 88%,20% 100%,15% 88%,10% 100%,5% 88%,0 100%);transform-origin:100% 100%}
+.pbody{top:35px;bottom:0;border-radius:0 0 16px 16px;display:grid;place-items:center;clip-path:polygon(0 5px,5% 0,10% 5px,15% 0,20% 5px,25% 0,30% 5px,35% 0,40% 5px,45% 0,50% 5px,55% 0,60% 5px,65% 0,70% 5px,75% 0,80% 5px,85% 0,90% 5px,95% 0,100% 5px,100% 100%,0 100%)}
+.pbody::before{content:'';position:absolute;inset:14px;border:2px dashed rgba(255,236,170,.6);border-radius:12px}
+.plogo{font-family:Lalezar,LalezarL;font-size:86px;color:#ffd54f;text-shadow:0 4px 0 rgba(0,0,0,.3),0 0 20px rgba(255,213,79,.6)}.pack.rare .plogo{color:#fff;text-shadow:0 3px 0 #8a5a00}
+.pcut{position:absolute;top:36px;right:0;left:0;height:4px;z-index:4;pointer-events:none}.pcut b{position:absolute;right:0;top:0;height:4px;width:0;background:#fff;border-radius:4px;box-shadow:0 0 10px #fff,0 0 20px #ffd54f}
+.pcut span{position:absolute;right:-14px;top:-15px;font-size:28px;opacity:0;transform:scaleX(-1)}
+.pack.shk{animation:bsh1 .3s ease-in-out infinite}
+.pack.cut .pcut b{animation:cutw .6s cubic-bezier(.4,0,.6,1) forwards}.pack.cut .pcut span{animation:cuts .6s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes cutw{to{width:100%}}@keyframes cuts{0%{opacity:1;right:-14px}90%{opacity:1}100%{opacity:0;right:calc(100% - 10px)}}
+.pack.open .ptop{animation:ptopf .8s cubic-bezier(.2,.8,.3,1) forwards}@keyframes ptopf{to{transform:translate(-80px,-150px) rotate(-55deg);opacity:0}}
+.pack.open .pcut{opacity:0;transition:opacity .2s}
+.plight{position:absolute;left:10%;right:10%;bottom:178px;height:0;background:linear-gradient(to top,rgba(255,240,170,.95),rgba(255,240,170,0));filter:blur(4px);transition:height .45s cubic-bezier(.2,.9,.3,1);border-radius:50% 50% 0 0}.pack.open .plight{height:240px}
+.pack.gone{transition:transform .6s cubic-bezier(.5,0,.7,.4),opacity .6s;transform:translateY(120px) scale(.85);opacity:0}
+.cer.pk .pits{top:40px}
+/* مفتاح القفص */
+.ckey2{position:absolute;left:55px;top:98px;width:32px;height:12px;z-index:6;opacity:0;transform-origin:3% 50%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.cgw.k1 .ckey2{animation:kin2 .8s cubic-bezier(.25,1,.4,1) forwards}@keyframes kin2{0%{opacity:0;transform:translate(70px,-30px) rotate(-30deg)}55%{opacity:1;transform:translate(10px,0) rotate(0)}80%{transform:translate(10px,0)}100%{opacity:1;transform:translate(1px,0)}}
+.cgw.k2 .ckey2{animation:kturn2 .45s cubic-bezier(.5,0,.5,1) forwards}@keyframes kturn2{from{opacity:1;transform:translate(1px,0) perspective(60px) rotateX(0)}to{opacity:1;transform:translate(1px,0) perspective(60px) rotateX(180deg)}}
+.cgw.k3 .ckey2,.cgw.k4 .ckey2{animation:kfall .7s .15s cubic-bezier(.5,0,.8,.6) forwards}@keyframes kfall{from{opacity:1;transform:translate(1px,0) rotateX(180deg)}to{opacity:0;transform:translate(10px,70px) rotate(70deg) rotateX(180deg)}}
+.kspark{position:absolute;left:55px;top:104px;width:2px;height:2px;margin:-1px;border-radius:50%;z-index:7;pointer-events:none}
+.cgw.k2 .kspark{animation:ksp .5s .3s ease-out}@keyframes ksp{0%{box-shadow:0 0 0 0 #fff,0 0 0 0 #ffd54f}40%{box-shadow:0 0 6px 4px #fff,0 0 18px 10px #ffd54f}100%{box-shadow:0 0 0 0 transparent,0 0 30px 20px transparent}}
 </style>
 </head>
 <body>
@@ -599,7 +638,7 @@ function load(){try{const s=JSON.parse(localStorage.getItem(SK)||localStorage.ge
 let P=load();
 function save(){try{localStorage.setItem(SK,JSON.stringify(P))}catch(e){}}
 function lvl(xp){let i=0;while(i<LV.length-1&&xp>=LV[i+1][0])i++;const nx=LV[i+1]?LV[i+1][0]:null;return{n:i+1,t:LV[i][1],pct:nx?Math.round((xp-LV[i][0])/(nx-LV[i][0])*100):100,nx}}
-const avIn=a=>/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
+const avIn=a=>/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${CART[+a.slice(2)]?RVDEF+CART[+a.slice(2)]():rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
 const avHTML=(p,c='')=>{const h=`<span class="av ${c} ${!p.photo&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${p.photo?`<img alt="" src="${esc(p.photo)}">`:avIn(p.avatar)}</span>`;return p===P&&typeof curFrame==='function'?frWrap(h,curFrame()):h};
 let lastCoins=null;function drawMe(){if(P.name){const ln=lvl(P.xp).n;if(P.lvSeen&&ln>P.lvSeen)setTimeout(()=>toast('🎉 وصلت مستوى '+ln+'! هديتك مستنياك في 🛣 طريق المستويات'),900);if(!P.lvSeen||ln>P.lvSeen){P.lvSeen=ln;try{save()}catch(e){}}}const L=lvl(P.xp),up=lastCoins!=null&&P.coins>lastCoins;lastCoins=P.coins;$('#me').innerHTML=P.name?`<span class="coin ${up?'cup':''}">${P.coins}</span><span class="small">م${L.n}</span>${avHTML(P,'s')}`:''}
 const shortId=()=>P.id.replace('SC-','');
@@ -952,7 +991,7 @@ function review(){
     let ctl='';
     if(toggle&&v.s!=='empty')ctl=`<button class="lnk" data-act="ovr" data-arg="${i}|${esc(c)}">${v.s==='ok'?'رفض':'قبول'}</button>`;
     else if(['solo','bots','daily','chal'].includes(G.mode)&&i===G.meI&&v.s==='no'&&v.obj&&G.ov[r][i][c]===undefined)ctl=`<button class="lnk" data-act="object" data-arg="${esc(c)}">اعتراض</button>`;
-    return`<td><div class="ans"><b>${esc(a)||'—'}</b>${tag}${v.note?`<span class="small mute">${esc(v.note)}</span>`:''}${v.why?`<span class="small mute">${esc(v.why)}</span>`:''}${ctl}${v.s!=='ok'&&!p.bot?sugTag(r,c,i):''}</div></td>`}).join('')}</tr>`).join('')}
+    return`<td><div class="ans"><b>${G.mode==='journey'&&p.bot&&a?'🔒':esc(a)||'—'}</b>${tag}${v.note?`<span class="small mute">${esc(v.note)}</span>`:''}${v.why?`<span class="small mute">${esc(v.why)}</span>`:''}${ctl}${v.s!=='ok'&&!p.bot?(G.mode==='journey'?(a?'':'<span class="sug nosug">🚫 لا يوجد إجابة</span>'):sugTag(r,c,i)):''}</div></td>`}).join('')}</tr>`).join('')}
   <tr><td><b>الجولة</b></td>${pl.map((p,i)=>`<td><b class="disp" style="font-size:22px">${G.cats.reduce((a,c)=>a+(((G.res[r][i]||{})[c]||{}).pts||0),0)}</b></td>`).join('')}</tr>
   <tr><td><b>المجموع</b></td>${pl.map((p,i)=>`<td><b class="disp" style="font-size:22px;color:var(--red)">${total(i)}</b></td>`).join('')}</tr></tbody></table></div>
   ${isClient()?`<p class="center mute">مستنيين المضيف يكمّل…</p>`:`<button class="btn w y" data-act="next">${last?'النتيجة النهائية':'الجولة اللي بعدها'}</button>`}`,'review');
@@ -1455,24 +1494,30 @@ function ltEnd(){stopTimers();QQ=null;markPlayed();maxSt('lightBest',LT.score);c
 /* ====== رحلة الخريطة ====== */
 const REG=[['🏛','مصر',['القاهرة','الجيزة','الإسكندرية','بورسعيد','المنصورة','الفيوم','الأقصر','أسوان','سيوة','شرم الشيخ']],['🌲','الشام',['دمشق','حلب','بيروت','عمّان','القدس','غزة','البتراء','اللاذقية']],['🐪','الخليج والجزيرة',['الرياض','جدة','مكة','دبي','أبوظبي','الدوحة','الكويت','المنامة','مسقط','صنعاء']],['🌴','العراق',['بغداد','البصرة','الموصل','أربيل','النجف']],['🕌','المغرب العربي',['تونس','القيروان','الجزائر','وهران','مراكش','فاس','طنجة','طرابلس','نواكشوط']],['🌊','النيل والقرن الأفريقي',['الخرطوم','أم درمان','جيبوتي','مقديشو','جزر القمر']]];
 const STAGES=REG.flatMap(([ic,rn,cs],ri)=>cs.map((c,j)=>({city:c,ic,rn,ri,boss:j===cs.length-1}))).map((s,i)=>{const r=mulberry(4242+i*31),n=Math.min(3+Math.floor(i/5),10);
-  const dc=dictCats(),open=CATS.filter(c=>!c.d).map(c=>c.id),cats=[];while(cats.length<n){const pool=(i>12&&r()<.25)?open:dc,c=pool[Math.floor(r()*pool.length)];if(!cats.includes(c))cats.push(c)}
-  const lp=LETTERS.filter(l=>i>30||!HARD.includes(l));return{...s,i,cats,L:[lp[Math.floor(r()*lp.length)],lp[Math.floor(r()*lp.length)]],time:Math.max(30,n*10+(i<6?20:0)-(i>25?10:0)),rounds:s.boss?2:1}});
+  const lp=LETTERS.filter(l=>i>30||!HARD.includes(l));let L2=[lp[Math.floor(r()*lp.length)],lp[Math.floor(r()*lp.length)]];const nL=s.boss?2:1;
+  let dc=dictCats().filter(c=>L2.slice(0,nL).every(L=>wordsFor(c,L).length>=4));for(let t=0;dc.length<n+2&&t<20;t++){L2=[lp[Math.floor(r()*lp.length)],lp[Math.floor(r()*lp.length)]];dc=dictCats().filter(c=>L2.slice(0,nL).every(L=>wordsFor(c,L).length>=4))}
+  const cats=[];for(let g=0;cats.length<n&&g<400;g++){const c=dc[Math.floor(r()*dc.length)];if(c&&!cats.includes(c))cats.push(c)}
+  return{...s,i,cats,L:L2,time:Math.max(30,n*10+(i<6?20:0)-(i>25?10:0)),rounds:s.boss?2:1}});
 const jStars=()=>Object.values(P.jr||{}).reduce((a,b)=>a+b,0);
-function journey(){P.jr=P.jr||{};const open=i=>i===0||(P.jr[i-1]||0)>=1;let cur=STAGES.findIndex((s,i)=>open(i)&&!(P.jr[i]));if(cur<0)cur=STAGES.length-1;
-  show(`<div class="row sp" style="margin-bottom:6px"><h2>🗺 رحلة الخريطة</h2><span class="badge k">⭐ ${jStars()}/${STAGES.length*3}</span></div><p class="small mute" style="margin-top:0">لف المدن العربية مرحلة مرحلة. اكسب نجمة على الأقل عشان تفتح اللي بعدها، وآخر مدينة في كل منطقة فيها زعيم.</p>
+function journey(){P.jr=P.jr||{};setTimeout(()=>jLockTick(journey),50);const open=i=>i===0||(P.jr[i-1]||0)>=1;let cur=STAGES.findIndex((s,i)=>open(i)&&!(P.jr[i]));if(cur<0)cur=STAGES.length-1;
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>🗺 رحلة الخريطة</h2><span class="badge k">⭐ ${jStars()}/${STAGES.length*3}</span></div><p class="small mute" style="margin-top:0">لف المدن العربية مرحلة مرحلة. اكسب نجمة على الأقل عشان تفتح اللي بعدها، وآخر مدينة في كل منطقة فيها زعيم. لو خسرت مرحلة الرحلة بتقفل 20 دقيقة.</p>${jLockCard()}
   ${REG.map(([ic,rn],ri)=>`<div class="card"><h3 style="margin-bottom:10px">${ic} ${rn}</h3><div class="path">${STAGES.filter(s=>s.ri===ri).map((s,k)=>{const st=P.jr[s.i]||0,op=open(s.i);
     return`<button class="node ${op?'':'lock'} ${s.i===cur?'cur':''} ${s.boss?'boss':''}" style="margin-inline-start:${[0,22,44,22][k%4]}%" data-act="jstage" data-arg="${s.i}" ${op?'':'disabled'}><span class="dot2">${op?(s.boss?'👑':s.i+1):'🔒'}</span><span><b>${esc(s.city)}</b><br><span class="small">${op?(st?'⭐'.repeat(st)+'☆'.repeat(3-st):s.boss?'زعيم المنطقة':s.cats.length+' خانات'):'مقفولة'}</span></span></button>`}).join('')}</div></div>`).join('')}`,'journey');
   setTimeout(()=>{const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})},50);
 }
-function jStage(i){const s=STAGES[+i];
+function jStage(i){const s=STAGES[+i],lk=jLockLeft()>0;setTimeout(()=>jLockTick(()=>jStage(i)),50);
   show(`<div class="card center"><p class="mute" style="margin:0">${s.ic} ${esc(s.rn)} · مرحلة ${s.i+1}</p><h2 style="margin:6px 0">${s.boss?'👑 ':''}${esc(s.city)}</h2>
   ${s.boss?`<p>زعيم المنطقة: <b>الكمبيوتر الأسطوري</b>. لازم تكسبه في جولتين عشان تعدّي.</p>`:`<p>جولة واحدة بحرف «<b>${showL(s.L[0])}</b>» و${s.cats.length} خانات في ${s.time} ثانية.</p><p class="small mute">⭐ 40% من النقط · ⭐⭐ 60% · ⭐⭐⭐ 80%</p>`}
   <div class="chips" style="justify-content:center">${s.cats.map(c=>`<span class="badge off">${esc(catOf(c).name)}</span>`).join('')}</div>
-  <div class="grid2" style="margin-top:14px"><button class="btn y" data-act="jplay" data-arg="${s.i}">ابدأ</button><button class="btn g" data-act="journey">الخريطة</button></div></div>`,'jstage');}
-function jPlay(i){const s=STAGES[+i];newGame('journey',{cats:s.cats,time:s.time,rounds:s.rounds,letters:s.L.slice(0,s.rounds),stage:s.i,boss:s.boss})}
+  ${lk?jLockCard():''}<div class="grid2" style="margin-top:14px"><button class="btn y" data-act="jplay" data-arg="${s.i}" ${lk?'disabled':''}>${lk?'🔒 مقفولة':'ابدأ'}</button><button class="btn g" data-act="journey">الخريطة</button></div></div>`,'jstage');}
+function jPlay(i){if(jLockLeft()>0){toast('⏳ الرحلة مقفولة لسه');return journey()}const s=STAGES[+i];P.jpend=1;save();newGame('journey',{cats:s.cats,time:s.time,rounds:s.rounds,letters:s.L.slice(0,s.rounds),stage:s.i,boss:s.boss})}
 function jResult(me,outcome){const s=STAGES[G.stage],max=G.cats.length*G.rounds*10,ratio=me.t/max;
   let st=s.boss?(outcome==='win'?(ratio>=.6?3:2):0):ratio>=.8?3:ratio>=.6?2:ratio>=.4?1:0;
-  P.jr=P.jr||{};const old=P.jr[s.i]||0;if(st>old){P.jr[s.i]=st;addCoins((st-old)*15)}G.jst={st,old,gain:Math.max(0,st-old)*15};}
+  P.jr=P.jr||{};const old=P.jr[s.i]||0;if(st>old){P.jr[s.i]=st;addCoins((st-old)*15)}G.jst={st,old,gain:Math.max(0,st-old)*15};P.jpend=0;if(st===0)P.jlock=Date.now()+20*60e3;save();}
+const jLockLeft=()=>{if(P.jpend){P.jpend=0;P.jlock=Date.now()+20*60e3;save()}return Math.max(0,(P.jlock||0)-Date.now())};
+const mmss=ms=>{const t=Math.ceil(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+function jLockTick(redo){clearInterval(window.__jl);window.__jl=setInterval(()=>{const e=$('#jlt');if(!e){clearInterval(window.__jl);return}const l=jLockLeft();if(l<=0){clearInterval(window.__jl);redo()}else e.textContent=mmss(l)},1000)}
+const jLockCard=()=>{const l=jLockLeft();return l>0?`<div class="card jlock row" style="flex-wrap:nowrap"><span style="font-size:34px">⏳</span><div style="flex:1"><b>خسرت المرحلة، استريح شوية</b><div class="small mute">الرحلة هتفتح تاني بعد</div></div><b class="jlt" id="jlt" dir="ltr">${mmss(l)}</b></div>`:''};
 
 /* ====== دفتر كلماتي ====== */
 function nbAdd(w,c,L){if(!w)return;P.nb=P.nb||[];const k=key(w)+'|'+c;if(P.nb.some(x=>x.k===k))return;P.nb.unshift({k,w,c,L,d:today()});if(P.nb.length>1500)P.nb.pop();save()}
@@ -1501,7 +1546,7 @@ function giftCard(){if(!P.gift)giftInit();const g=P.gift,can=g.last!==today(),ne
   ${can?`<button class="btn y w" style="margin-top:10px" data-act="gift">استلم: ${gf.coins} عملة${gf.card?` + ${gf.card} كارت قوة`:''}</button>`:`<div style="margin-top:10px">${cdRing('لحد هدية يوم '+next+(next===30?' 🎁 الكبيرة':''))}</div><p class="small mute" style="margin:6px 0 0">استلمت هدية النهارده ✓ ولو فوّت يوم بتكمّل من مكانك.</p>`}</div>`}
 function giveCards(n){const ks=Object.keys(CARDS);P.cards=P.cards||{};const got=[];for(let i=0;i<n;i++){const k=rnd(ks);P.cards[k]=(P.cards[k]||0)+1;got.push(CARDS[k][0])}return got}
 function claimGift(){giftInit();const g=P.gift;if(g.last===today())return;const d=(g.day%30)+1,gf=giftOf(d);g.day=d;g.last=today();addCoins(gf.coins);const c=gf.card?giveCards(gf.card):[];bump('gifts');save();checkAch();
-  boxFX({title:'هدية يوم '+d,big:d%5===0,small:true,html:`<p style="font-size:18px;margin:4px 0"><span class="coin">+${gf.coins} عملة</span></p>${c.length?`<div class="chips" style="justify-content:center">${c.map(x=>`<span class="badge off" style="font-size:22px">${x}</span>`).join('')}</div>`:''}`,btns:[['تمام','y',home]]})}
+  boxFX({title:'هدية يوم '+d,big:d%5===0,small:true,items:[{ic:'🪙',t:'+'+gf.coins,n:gf.coins+' عملة'}].concat(c.map(x=>({ic:x,t:'كارت',n:'كارت '+x}))),btns:[['تمام','y',home]]})}
 function claimBack(){if(!P.backGift)return;P.backGift=0;addCoins(200);const c=giveCards(2);save();toast('👋 أهلًا بيك تاني! +200 عملة و'+c.join(' '));home()}
 
 /* ====== الموسم الشهري ====== */
@@ -1864,7 +1909,8 @@ function openBox(){if(boxAvail()<=0)return;const m=(P.boxes||0)+1,b=boxInfo(m);P
   P.cards=P.cards||{};const got=[];for(let i=0;i<b.cards;i++){const pool=i===0&&b.special?SPECIAL:Object.keys(CARDS);const k=rnd(pool);P.cards[k]=(P.cards[k]||0)+1;got.push(CARDS[k][0]+' '+CARDS[k][1])}
   if(b.big){['shield','rewind'].forEach(k=>{P.cards[k]=(P.cards[k]||0)+1;got.push(CARDS[k][0]+' '+CARDS[k][1])})}
   let av='';if(b.av>=0){const id='b:'+b.av;P.bav=P.bav||[];if(!P.bav.includes(id))P.bav.push(id);av=id}save();checkAch();
-  boxFX({title:'صندوق الفوز رقم '+m,big:b.big||!!av,html:`${av?`<span class="av l t-legend">${avIn(av)}</span><h3 style="margin:6px 0">${esc(BOXR[b.av][0])} (حصري)</h3>`:''}<p><span class="coin">+${b.coins+extra} عملة</span> <span class="badge">+${b.xp} XP</span></p><div class="chips" style="justify-content:center">${got.map(g=>`<span class="badge off">${g}</span>`).join('')}</div>`,
+  const it=[];if(av)it.push({av,t:BOXR[b.av][0],n:'أفاتار '+BOXR[b.av][0]+' (حصري)'});it.push({ic:'🪙',t:'+'+(b.coins+extra),n:(b.coins+extra)+' عملة'},{ic:'⭐',t:'+'+b.xp+' XP',n:b.xp+' XP'});got.forEach(g=>{const [ic,...nm]=g.split(' ');it.push({ic,t:nm.join(' '),n:'كارت '+nm.join(' ')})});
+  boxFX({title:'صندوق الفوز رقم '+m,big:b.big||!!av,items:it,
    btns:(av?[['استخدم الأفاتار','y',()=>{P.avatar=av;P.photo='';save();boxes()}]]:[]).concat([['تمام','g',boxes]])})}
 
 /* ====== سجل المواجهات ====== */
@@ -2012,17 +2058,22 @@ function burst(host,n=40,o={}){if(RM())n=Math.min(n,8);const cs=o.colors||['#ffc
 function fxShell(cls){fxClear();const d=document.createElement('div');d.className='cover cer '+cls;d.innerHTML=`<div class="stg"><div class="rays"></div></div><div class="cerout"></div><p class="small tapsk">اضغط عشان تكمّل</p>`;document.body.appendChild(d);return d}
 function fxOut(d,title,html,btns,note){const o=d.querySelector('.cerout');o.innerHTML=`<h2 class="certi">${title}</h2><div class="cerhtml">${html}</div>${note?`<p class="small mute">${note}</p>`:''}<div class="cerbtns">${btns.map((b,k)=>`<button class="btn ${b[1]}" data-k="${k}">${b[0]}</button>`).join('')}</div>`;
   o.classList.add('in');d.classList.add('cdone');const t=d.querySelector('.tapsk');if(t)t.remove();o.querySelectorAll('[data-k]').forEach(x=>x.onclick=e=>{e.stopPropagation();fxClear();d.remove();btns[+x.dataset.k][2]()})}
+function pitsHTML(it){if(!it||!it.length)return'';const sm=it.length>4?' sm':'';return`<div class="pits${sm}">${it.map((x,k)=>`<div class="pit" style="--d:${(k*.12).toFixed(2)}s"><i>${x.av?`<span class="av t-legend">${avIn(x.av)}</span>`:x.ic}</i><small>${esc(x.t||'')}</small></div>`).join('')}</div>`}
+const pitsTxt=it=>`<p class="pitxt">كسبت: ${(it||[]).map(x=>`<b>${esc(x.n||x.t)}</b>`).join(' · ')}</p>`;
 function boxFX(o){const d=fxShell('bx'+(o.big?' big':'')+(o.small?' sm':''));const st=d.querySelector('.stg');
-  st.insertAdjacentHTML('beforeend',`<div class="gbox"><div class="glight"></div><div class="glid"><i class="rb"></i><span class="bow"></span></div><div class="gbody"><i class="rb"></i><i class="gsh"></i></div></div><div class="prz"></div>`);
+  st.insertAdjacentHTML('beforeend',`<div class="gbox"><div class="glight"></div><div class="glid"><i class="rb"></i><span class="bow"></span></div><div class="gbody"><i class="rb"></i><i class="gsh"></i></div></div><div class="prz"></div>${pitsHTML(o.items)}`);
   const bx=st.querySelector('.gbox'),pz=st.querySelector('.prz');let done=false;
   const open=()=>{if(done)return;done=true;fxClear();bx.classList.remove('s1','s2');bx.classList.add('open');d.classList.add('lit');burst(st,o.big?70:45,{coins:true,r:o.big?220:170});
-    fxAt(250,()=>burst(st,25,{r:120}));fxAt(450,()=>{bx.classList.add('gone');pz.classList.add('in')});fxAt(700,()=>fxOut(d,o.title,o.html,o.btns))};
+    fxAt(250,()=>burst(st,25,{r:120}));fxAt(420,()=>{bx.classList.add('gone');pz.classList.add('in');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'))});fxAt(900+(o.items||[]).length*120,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
   fxAt(550,()=>bx.classList.add('s1'));fxAt(1300,()=>bx.classList.add('s2'));fxAt(2000,open);d.addEventListener('click',open)}
-function cardFX(o){const d=fxShell('cd'+(o.rare?' big':''));const st=d.querySelector('.stg');
-  st.insertAdjacentHTML('beforeend',`<div class="ccard"><div class="cin"><div class="cfb"><span>?</span></div><div class="cff ${o.rare?'rare':''}">${o.face}</div></div></div>`);
-  const cc=st.querySelector('.ccard');let done=false;
-  const open=()=>{if(done)return;done=true;fxClear();cc.classList.add('open');fxAt(380,()=>{d.classList.add('lit');burst(st,o.rare?70:36,{r:o.rare?220:160})});fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))};
-  fxAt(1500,open);d.addEventListener('click',open)}
+function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.querySelector('.stg');
+  st.insertAdjacentHTML('beforeend',`<div class="pack ${o.rare?'rare':''}"><div class="pbody"><span class="plogo">?</span><i class="gsh"></i></div><div class="ptop"><i class="gsh"></i></div><div class="pcut"><b></b><span>✂️</span></div><div class="plight"></div></div>${pitsHTML(o.items)}`);
+  const pk=st.querySelector('.pack');let done=false;
+  const fin=()=>{pk.classList.add('cut','open','gone');d.classList.add('lit');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));burst(st,o.rare?70:40,{r:o.rare?220:160});fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))};
+  const skip=()=>{if(done)return;done=true;fxClear();fin()};
+  fxAt(900,()=>pk.classList.add('shk'));fxAt(1300,()=>{pk.classList.remove('shk');pk.classList.add('cut')});fxAt(1950,()=>pk.classList.add('open'));fxAt(2150,()=>{d.classList.add('lit');burst(st,o.rare?60:34,{r:o.rare?200:150})});
+  fxAt(2350,()=>{if(done)return;done=true;pk.classList.add('gone');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))});
+  d.addEventListener('click',skip)}
 function cageBox(i,ok,big){return`<div class="cgw ${ok?'free':''} ${big?'big':''}"><span class="av l t-${TIER['k:'+i]}">${avIn('k:'+i)}</span>${ok?'<span class="cok">✓</span>':cageSVG()}</div>`}
 function cageSVG(){const bars=Array.from({length:9},(_,k)=>{const x=10+k*11.25;return`<path d="M${x.toFixed(1)} 36V118" />`}).join(''),dome=Array.from({length:7},(_,k)=>{const x=16.5+k*12.8;return`<path d="M55 9Q${x.toFixed(1)} 14 ${x.toFixed(1)} 36" />`}).join('');
   return`<svg class="cgsvg" viewBox="0 0 110 132" aria-hidden="true"><defs><linearGradient id="cgM" x1="0" x2="1"><stop offset="0" stop-color="#5d6b75"/><stop offset=".45" stop-color="#dfe6ea"/><stop offset="1" stop-color="#46525a"/></linearGradient><linearGradient id="cgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#e0a800"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs>
@@ -2031,10 +2082,135 @@ function cageSVG(){const bars=Array.from({length:9},(_,k)=>{const x=10+k*11.25;r
    <rect x="1" y="116" width="108" height="12" rx="5" fill="#3a2a20"/><rect x="1" y="116" width="108" height="4" rx="2" fill="#6d4c41"/></g>
    <g class="cglock"><path class="cgsh" d="M48 98v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#9aa5ad" stroke-width="3.2"/><rect x="44" y="97" width="22" height="17" rx="4" fill="url(#cgG)" stroke="#6b4600" stroke-width="1"/><circle cx="55" cy="104" r="2.4" fill="#3a2600"/><path d="M55 105v5" stroke="#3a2600" stroke-width="2"/></g></svg>`}
 function cageFX(i){const c=CAGE[i],d=fxShell('cg');const st=d.querySelector('.stg');
-  st.insertAdjacentHTML('beforeend',`${cageBox(i,false,true)}<span class="ckey">🔑</span>`);const w=st.querySelector('.cgw');let done=false;
+  st.insertAdjacentHTML('beforeend',`${cageBox(i,false,true)}`);const w=st.querySelector('.cgw');let done=false;
+  w.insertAdjacentHTML('beforeend',`<svg class="ckey2" viewBox="0 0 64 24" aria-hidden="true"><defs><linearGradient id="kgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#e0a800"/><stop offset="1" stop-color="#8a5a00"/></linearGradient></defs><path d="M2 10h36v4H2z" fill="url(#kgd)" stroke="#6b4600" stroke-width=".6"/><path d="M5 14v6h4v-3h3v4h4v-7z" fill="url(#kgd)" stroke="#6b4600" stroke-width=".6"/><circle cx="49" cy="12" r="11" fill="url(#kgd)" stroke="#6b4600" stroke-width=".8"/><circle cx="49" cy="12" r="4.6" fill="#2a1240"/><circle cx="45" cy="7" r="2.4" fill="#fff" opacity=".7"/></svg><i class="kspark"></i>`);
   const fin=()=>{if(done)return;done=true;fxClear();w.classList.add('k1','k2','k3','k4');d.classList.add('lit');burst(st,60,{r:200});fxAt(500,()=>fxOut(d,'🔓 حررته!',`<h3 style="margin:2px 0 4px">${esc(c[0])}</h3><p class="small mute" style="margin:0">بقى الأفاتار بتاعك.</p>`,[['جامد!','y',cages]]))};
   fxAt(80,()=>w.classList.add('k1'));fxAt(900,()=>w.classList.add('k2'));fxAt(1350,()=>w.classList.add('k3'));fxAt(1850,()=>{w.classList.add('k4');d.classList.add('lit');burst(st,60,{r:200});done=true;fxAt(650,()=>fxOut(d,'🔓 حررته!',`<h3 style="margin:2px 0 4px">${esc(c[0])}</h3><p class="small mute" style="margin:0">بقى الأفاتار بتاعك.</p>`,[['جامد!','y',cages]]))});
   d.addEventListener('click',fin)}
+/* رسومات حيوانات الأقفاص */
+const CART=(()=>{
+const eye=(x,y,r=3.4,c='#1b1b1b')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff"/>`;
+const sh=d=>`<path d="${d}" fill="url(#rvH)"/>`;
+const bg=(c,ex='')=>`<rect width="100" height="100" fill="${c}"/>${ex}<rect width="100" height="100" fill="url(#rvB)"/>`;
+const fur=(pts,c,w=1.4)=>pts.map(([x,y,dx,dy])=>`<path d="M${x} ${y}q${dx/2} ${dy*0.6} ${dx} ${dy}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`).join('');
+const waves=(y,c,o=.5)=>`<path d="M0 ${y}q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0V100H0Z" fill="${c}" opacity="${o}"/>`;
+const A=[];
+// 0 mammoth
+A.push(()=>{const b='#7b4a2c',d='#5a3219';return bg('#dcecf7',`<circle cx="18" cy="20" r="2" fill="#fff"/><circle cx="80" cy="14" r="1.6" fill="#fff"/><circle cx="66" cy="28" r="1.3" fill="#fff"/><path d="M0 86q30-8 60-2t40 0V100H0Z" fill="#fff"/>`)+
+`<path d="M22 60q-6-30 18-40q12-8 24 0q20 6 16 34q-2 12-10 18H30q-8-4-8-12Z" fill="${b}"/>
+<path d="M20 56q-8 4-8 14q2 10 12 10q4-10 2-20Z" fill="${d}"/><path d="M80 56q8 4 8 14q-2 10-12 10q-4-10-2-20Z" fill="${d}"/>
+${sh('M22 60q-6-30 18-40q12-8 24 0q20 6 16 34q-2 12-10 18H30q-8-4-8-12Z')}
+<path d="M40 22q10-10 20 0q-4-4-10-3q-6-1-10 3Z" fill="${d}"/>
+${fur([[34,30,-3,5],[44,26,-2,6],[56,26,2,6],[66,30,3,5],[30,44,-3,5],[70,44,3,5]],d)}
+<path d="M44 56q6-6 12 0v14q0 10 6 14q4 2 2 6q-6 2-10-4q-8-8-10-16Z" fill="${b}"/><path d="M44 56q6-6 12 0v14q0 10 6 14q4 2 2 6q-6 2-10-4q-8-8-10-16Z" fill="url(#rvH)"/>
+${fur([[47,62,4,0],[47,68,5,0],[48,74,5,0]],d,1)}
+<path d="M42 66q-12 6-16 20q-1 4 3 2q6-12 15-17Z" fill="#fff6e0" stroke="#cdbb95" stroke-width="1"/><path d="M58 66q12 6 16 20q1 4-3 2q-6-12-15-17Z" fill="#fff6e0" stroke="#cdbb95" stroke-width="1"/>
+${eye(38,50,2.8)}${eye(62,50,2.8)}`});
+// 1 dodo
+A.push(()=>bg('#e8f5e9',`<path d="M0 84h100v16H0Z" fill="#a5d6a7"/>`)+
+`<path d="M26 88q-8-24 6-40q2-20 16-24q16-2 18 14q2 10-4 18q14 6 12 22q-2 10-14 12H34q-6 0-8-2Z" fill="#9aa1a6"/>${sh('M26 88q-8-24 6-40q2-20 16-24q16-2 18 14q2 10-4 18q14 6 12 22q-2 10-14 12H34q-6 0-8-2Z')}
+<path d="M30 60q8 8 18 6q10-2 16 6" stroke="#7f878c" stroke-width="2" fill="none"/>
+<path d="M22 76q-10-6-8-14q8 0 12 8M24 82q-12 0-14-8q8-2 14 4" fill="#f5f5f5" stroke="#cfcfcf"/>
+<path d="M60 26q10-2 22 4q8 4 6 12q-2 6-8 4q-2-4-6-6q-8-2-14-2Z" fill="#c5d16b"/><path d="M80 34q8 2 8 8q-1 4-6 4q-4-6-2-12Z" fill="#e6c12f"/><path d="M62 32q10-1 18 4" stroke="#8d9a3a" stroke-width="1.2" fill="none"/>
+<path d="M50 18q6-4 10 2q-6 0-10-2Z" fill="#7f878c"/>${eye(56,30,2.6)}
+<path d="M40 90l-2 6h8M54 90l2 6h-8" stroke="#e6c12f" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+// 2 thylacine
+A.push(()=>{const b='#c9a26d',d='#5b3b1e';return bg('#fff1d6',`<path d="M0 80q50-10 100 0V100H0Z" fill="#d7b27a" opacity=".5"/>`)+
+`<path d="M26 96q-4-26 10-36h30q14 10 10 36Z" fill="${b}"/>${[0,1,2].map(k=>`<path d="M${36+k*10} 66q2 10-2 22" stroke="${d}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`).join('')}
+<path d="M30 24q-4-10 2-14q8 2 10 12Z" fill="${b}" stroke="${d}" stroke-width="1"/><path d="M70 24q4-10-2-14q-8 2-10 12Z" fill="${b}" stroke="${d}" stroke-width="1"/><path d="M33 22q-1-6 2-8q3 2 4 7Z M67 22q1-6-2-8q-3 2-4 7Z" fill="#f2b5a7"/>
+<path d="M30 40q0-20 20-20t20 20q0 10-4 16q-4 16-16 18q-12-2-16-18q-4-6-4-16Z" fill="${b}"/>${sh('M30 40q0-20 20-20t20 20q0 10-4 16q-4 16-16 18q-12-2-16-18q-4-6-4-16Z')}
+<path d="M40 52q10-4 20 0q0 14-10 20q-10-6-10-20Z" fill="#ead7b4"/><ellipse cx="50" cy="56" rx="4.5" ry="3" fill="#2b1b10"/><path d="M50 59v5M44 66q6 4 12 0" stroke="#2b1b10" stroke-width="1.3" fill="none"/>
+${eye(41,40,3)}${eye(59,40,3)}<path d="M44 26l2 6M50 24v6M56 26l-2 6" stroke="${d}" stroke-width="2" stroke-linecap="round"/>`});
+// 3 quagga
+A.push(()=>{const b='#8b5e3c';return bg('#f1f8e9',`<path d="M0 82q50-8 100 0V100H0Z" fill="#c5e1a5"/>`)+
+`<path d="M44 96q-6-20 2-40l18-4q10 20 6 44Z" fill="${b}"/>
+<path d="M36 18q6-8 12-2l-4 8Z" fill="${b}" stroke="#3b2414"/><path d="M58 16q6-6 10 2l-8 6Z" fill="${b}" stroke="#3b2414"/>
+<path d="M44 22q16-6 22 8l2 20q0 16-8 26q-6 8-16 6q-10-2-12-12q2-20 2-30q2-14 10-18Z" fill="${b}"/>
+${[0,1,2,3,4].map(k=>`<path d="M${40+k*1} ${30+k*7}q12 -3 26 ${-1+k}" stroke="#fff3e0" stroke-width="2.6" fill="none"/>`).join('')}
+${sh('M44 22q16-6 22 8l2 20q0 16-8 26q-6 8-16 6q-10-2-12-12q2-20 2-30q2-14 10-18Z')}
+<path d="M34 66q4-8 14-6q8 4 8 12q-2 8-12 8q-10-2-10-14Z" fill="#3b2414"/><ellipse cx="40" cy="70" rx="1.6" ry="2.4" fill="#000"/><ellipse cx="48" cy="72" rx="1.6" ry="2.4" fill="#000"/>
+<path d="M66 24q8 10 6 28q6 12 2 34" stroke="#3b2414" stroke-width="5" fill="none" stroke-dasharray="2 2"/>${eye(54,40,3)}${eye(42,40,2.4)}
+<path d="M56 96l4-16" stroke="#fff3e0" stroke-width="2" opacity=".6"/>`});
+// 4 sea cow
+A.push(()=>bg('#8fd3f4',`<path d="M0 30h100" stroke="#bdeaff" stroke-width="2" opacity=".6"/><circle cx="20" cy="22" r="2" fill="#e8f8ff" opacity=".8"/><circle cx="82" cy="30" r="3" fill="none" stroke="#e8f8ff"/><path d="M0 88h100v12H0Z" fill="#2f7fa8" opacity=".6"/>`)+
+`<path d="M10 70q4-40 40-44q36 0 42 36q4 26-24 30H30q-20-2-20-22Z" fill="#6b7d86"/>${sh('M10 70q4-40 40-44q36 0 42 36q4 26-24 30H30q-20-2-20-22Z')}
+<path d="M22 50q4 6 2 12M78 46q-2 8 2 14M40 32q6 4 14 0" stroke="#55656e" stroke-width="1.3" fill="none"/>
+<path d="M30 66q20-12 40 0q4 14-20 18q-24-4-20-18Z" fill="#8a9aa2"/>${[[38,70],[44,68],[56,68],[62,70],[42,76],[58,76],[50,74]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#3d4a50"/>`).join('')}
+<path d="M44 72q6-3 12 0" stroke="#3d4a50" stroke-width="1.6" fill="none"/><path d="M34 74l-8 2M34 72l-8-2M66 74l8 2M66 72l8-2" stroke="#3d4a50" stroke-width=".8"/>
+${eye(36,52,2.2)}${eye(64,52,2.2)}<path d="M8 76q-6 6-2 14q6-6 8-12Z M92 76q6 6 2 14q-6-6-8-12Z" fill="#55656e"/>`);
+// 5 moa
+A.push(()=>bg('#e8f1e0',`<path d="M0 74q30-10 60-4t40-2V100H0Z" fill="#9ccc65" opacity=".6"/><path d="M8 72q4-16 8 0M84 70q3-12 6 0" stroke="#558b2f" stroke-width="2" fill="none"/>`)+
+`<path d="M20 98q-6-30 20-36q20-4 34 10q10 14 2 26Z" fill="#6d4c33"/>${fur([[30,70,-2,8],[40,68,-1,9],[50,70,0,9],[60,72,1,8],[70,78,1,8],[26,84,-2,8]],'#4a2f1d',1.6)}${sh('M20 98q-6-30 20-36q20-4 34 10q10 14 2 26Z')}
+<path d="M50 66q-4-26 4-44" stroke="#6d4c33" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M50 66q-4-26 4-44" stroke="#4a2f1d" stroke-width="2" fill="none" stroke-dasharray="1.5 4" opacity=".7"/>
+<ellipse cx="56" cy="18" rx="9" ry="7" fill="#7a5638"/><path d="M63 16q10 0 14 4q-6 3-14 2Z" fill="#d9c7a0" stroke="#a08a5e"/>${eye(57,16,2.3)}`);
+// 6 yeti
+A.push(()=>bg('#dff3fb',`<path d="M0 60l18-22 14 14 18-26 20 22 14-14 16 22V100H0Z" fill="#fff" opacity=".7"/><circle cx="14" cy="16" r="1.5" fill="#fff"/><circle cx="84" cy="12" r="1.8" fill="#fff"/>`)+
+`<path d="M16 100q-4-30 8-44q-4-26 26-34q30 8 26 34q12 14 8 44Z" fill="#f7fbff"/>${fur([[22,58,-4,6],[20,72,-4,6],[78,58,4,6],[80,72,4,6],[34,26,-3,4],[50,20,0,4],[66,26,3,4],[24,86,-3,6],[76,86,3,6]],'#c7d6e0',1.8)}${sh('M16 100q-4-30 8-44q-4-26 26-34q30 8 26 34q12 14 8 44Z')}
+<path d="M32 46q18-12 36 0q4 20-18 30q-22-10-18-30Z" fill="#7d93a8"/>${eye(42,48,2.8,'#0b1a2a')}${eye(58,48,2.8,'#0b1a2a')}<path d="M38 43l8 2M62 43l-8 2" stroke="#3a4b5c" stroke-width="1.6"/>
+<path d="M46 56q4 3 8 0" stroke="#3a4b5c" stroke-width="1.6" fill="none"/><path d="M40 62q10 8 20 0q-10 4-20 0Z" fill="#2a1b1b"/><path d="M43 62l2 4 2-3.5M57 62l-2 4-2-3.5" fill="#fff"/>`);
+// 7 nessie
+A.push(()=>bg('#6aa7a0',`<path d="M0 0h100v40H0Z" fill="#9ccfd0" opacity=".5"/><path d="M0 46l14-10 12 8 16-12 18 10 16-8 24 12V58H0Z" fill="#2f5d50"/>`)+
+`${waves(64,'#24596a',1)}<path d="M66 70q6-14 14 0Z M84 70q4-9 9 0Z" fill="#2e7d5b"/>
+<path d="M30 74q-6-30 6-46q8-10 18-8q10 2 10 10q-4 4-10 2q-6 0-8 10q-4 16 4 32Z" fill="#2e7d5b"/>${sh('M30 74q-6-30 6-46q8-10 18-8q10 2 10 10q-4 4-10 2q-6 0-8 10q-4 16 4 32Z')}
+<path d="M36 40q4 2 4 8M34 52q4 2 4 8M34 64q4 2 4 8" stroke="#a5d6a7" stroke-width="2.4" fill="none" stroke-linecap="round"/>${eye(54,24,2.4)}<path d="M58 30q3 1 5-1" stroke="#1b4d36" stroke-width="1.2" fill="none"/>
+${waves(78,'#1e4f5e',.9)}`);
+// 8 chupacabra
+A.push(()=>bg('#2b2a26',`<circle cx="78" cy="22" r="10" fill="#e9e2b6"/><circle cx="74" cy="20" r="2" fill="#cfc79a"/><path d="M0 86q50-10 100 0V100H0Z" fill="#4e4434"/>`)+
+`<path d="M22 96q-2-28 10-40l-6-20q10 2 14 14q10-4 20 0q4-12 14-14l-6 20q12 12 10 40Z" fill="#6b7a52"/>${sh('M22 96q-2-28 10-40l-6-20q10 2 14 14q10-4 20 0q4-12 14-14l-6 20q12 12 10 40Z')}
+${[0,1,2,3,4].map(k=>`<path d="M${38+k*6} ${46-(k==2?2:0)}l3-12 3 12Z" fill="#3c4a2a"/>`).join('')}
+<path d="M34 64q16-6 32 0q0 16-16 22q-16-6-16-22Z" fill="#596846"/><path d="M38 76q12 6 24 0q-12 10-24 0Z" fill="#1a1208"/><path d="M42 77l2 5 2-4.5M58 77l-2 5-2-4.5" fill="#f5f5dc"/>
+${eye(40,60,3.2,'#d50000')}${eye(60,60,3.2,'#d50000')}<path d="M34 55l10 3M66 55l-10 3" stroke="#2b3320" stroke-width="2"/><ellipse cx="46" cy="70" rx="1.2" ry="1.6" fill="#1a1208"/><ellipse cx="54" cy="70" rx="1.2" ry="1.6" fill="#1a1208"/>`);
+// 9 roc
+A.push(()=>bg('#ffe9b3',`<circle cx="20" cy="20" r="12" fill="#fff4d0"/><path d="M0 92q50-14 100 0V100H0Z" fill="#c8a165"/>`)+
+`<path d="M10 70q10-30 40-26q-8 30-36 40Z" fill="#5d3b22"/><path d="M90 66q-10-30-40-22q8 30 36 38Z" fill="#5d3b22"/>
+<path d="M30 100q-6-34 4-50q4-24 22-26q18 0 20 20q2 12-6 20q8 14 4 36Z" fill="#7a4f2e"/>${sh('M30 100q-6-34 4-50q4-24 22-26q18 0 20 20q2 12-6 20q8 14 4 36Z')}
+<path d="M40 30q10-10 26-2q-8 4-14 2q-6-2-12 0Z" fill="#f2e6cf"/>${fur([[40,62,-3,6],[50,66,0,6],[60,62,3,6],[44,78,-3,6],[56,78,3,6]],'#4a2f1a',1.6)}
+<path d="M66 38q14-2 18 8q2 8-6 10q0-6-4-8q-4-2-8-1Z" fill="#f5b900"/><path d="M66 46q6-1 10 2" stroke="#b07a00" stroke-width="1.2" fill="none"/>
+${eye(60,38,3,'#2b1200')}<path d="M54 33l12 2" stroke="#3b220e" stroke-width="2.2" stroke-linecap="round"/>`);
+// 10 kraken
+A.push(()=>bg('#0f2436',`<circle cx="20" cy="18" r="2" fill="#3f6f8f"/><circle cx="76" cy="30" r="3" fill="none" stroke="#3f6f8f"/><circle cx="86" cy="18" r="1.6" fill="#3f6f8f"/>`)+
+`${[[18,70,-14,10,0,26],[30,76,-6,16,-12,22],[44,78,-2,18,6,20],[58,78,2,18,-6,20],[70,76,8,14,14,22],[82,68,14,8,18,28]].map(([x,y,a,b,c,d])=>`<path d="M${x} ${y-10}q${a} ${b} ${c} ${d}" stroke="#b71c1c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${x} ${y-10}q${a} ${b} ${c} ${d}" stroke="#ef9a9a" stroke-width="2" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/>`).join('')}
+<path d="M24 60q-4-44 26-48q30 4 26 48q-12 10-26 10q-14 0-26-10Z" fill="#d32f2f"/>${sh('M24 60q-4-44 26-48q30 4 26 48q-12 10-26 10q-14 0-26-10Z')}
+<circle cx="40" cy="28" r="3" fill="#ef5350"/><circle cx="58" cy="22" r="2" fill="#ef5350"/><circle cx="62" cy="36" r="2.4" fill="#ef5350"/>
+<ellipse cx="38" cy="50" rx="7" ry="6" fill="#ffecb3"/><ellipse cx="62" cy="50" rx="7" ry="6" fill="#ffecb3"/><rect x="34" y="48.5" width="8" height="3.4" rx="1.6" fill="#1b1b1b"/><rect x="58" y="48.5" width="8" height="3.4" rx="1.6" fill="#1b1b1b"/>`);
+// 11 manticore
+A.push(()=>bg('#4e342e',`<path d="M0 90q50-10 100 0V100H0Z" fill="#3e2723"/>`)+
+`<path d="M84 96q14-40-6-62q-12-12-22-4" stroke="#8d1c1c" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M56 30q-6-6-2-12q8 2 8 10Z" fill="#212121"/>
+<path d="M8 40q10-14 26-4q-10 4-16 14Z" fill="#5d1f1f"/>
+<circle cx="44" cy="58" r="30" fill="#e07b10"/>${[...Array(14)].map((_,k)=>{const a=k/14*Math.PI*2,x=44+Math.cos(a)*30,y=58+Math.sin(a)*30;return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#b85c06"/>`}).join('')}
+<path d="M28 56q0-18 16-18t16 18q0 18-16 20q-16-2-16-20Z" fill="#ffb74d"/>${sh('M28 56q0-18 16-18t16 18q0 18-16 20q-16-2-16-20Z')}
+<path d="M36 64q8-4 16 0q0 8-8 10q-8-2-8-10Z" fill="#ffe0b2"/><path d="M41 63l3 3 3-3Z" fill="#4e342e"/><path d="M44 66v4M39 71q5 3 10 0" stroke="#4e342e" stroke-width="1.2" fill="none"/>
+${eye(37,53,2.6)}${eye(51,53,2.6)}<path d="M33 49l7 2M55 49l-7 2" stroke="#8a4a00" stroke-width="1.6"/>`);
+// 12 hydra
+A.push(()=>bg('#16361b',`<path d="M0 84h100v16H0Z" fill="#2e5d2a"/>`)+
+`${[[20,84,14,26,-14],[50,84,50,16,0],[80,84,86,26,14]].map(([x,y,hx,hy,t])=>`<path d="M${x} ${y+12}q${t*0.6} -30 ${hx-x} ${hy-y}" stroke="#2e7d32" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M${x} ${y+12}q${t*0.6} -30 ${hx-x} ${hy-y}" stroke="#a5d6a7" stroke-width="3" fill="none" stroke-dasharray="2 5" stroke-linecap="round" opacity=".6"/>
+<g transform="translate(${hx} ${hy}) rotate(${t})"><path d="M-10 2q0-12 10-12t10 12q-2 8-10 9q-8-1-10-9Z" fill="#43a047"/><path d="M-10 2q0-12 10-12t10 12q-2 8-10 9q-8-1-10-9Z" fill="url(#rvH)"/><path d="M-5 -9l-3-6 5 4M5 -9l3-6-5 4" fill="#1b5e20"/><path d="M-6 6q6 4 12 0" stroke="#1b3d1c" stroke-width="1.4" fill="none"/><path d="M0 9v4l-2 2M0 13l2 2" stroke="#e53935" stroke-width="1"/><circle cx="-4" cy="-1" r="2" fill="#ffeb3b"/><circle cx="4" cy="-1" r="2" fill="#ffeb3b"/><path d="M-4 -2.5v3M4 -2.5v3" stroke="#000" stroke-width="1"/></g>`).join('')}`);
+// 13 leviathan
+A.push(()=>bg('#0b3d66',`<circle cx="80" cy="16" r="2" fill="#6fb6e6"/><circle cx="14" cy="26" r="2.6" fill="none" stroke="#6fb6e6"/>`)+
+`<path d="M-4 96q20-20 46-6q20 10 40-10" stroke="#1565c0" stroke-width="16" fill="none"/>
+<path d="M16 66q2-30 34-40q30-4 40 20q-4 10-20 14q8 8 4 18q-30 6-58-12Z" fill="#29b6f6"/>${sh('M16 66q2-30 34-40q30-4 40 20q-4 10-20 14q8 8 4 18q-30 6-58-12Z')}
+${[[30,40],[40,34],[50,30],[60,30]].map(([x,y])=>`<path d="M${x} ${y}l4-12 4 12Z" fill="#0277bd"/>`).join('')}
+<path d="M50 60l40-14q-4 10-20 14q8 8 4 18Z" fill="#0d1b2a"/>${[0,1,2,3].map(k=>`<path d="M${58+k*8} ${57-k*3}l2 4 2-5Z M${60+k*7} ${70+k*1}l2-4 2 4Z" fill="#fff"/>`).join('')}
+${[[28,52],[36,46],[40,58],[30,62]].map(([x,y])=>`<path d="M${x} ${y}q3-3 6 0" stroke="#0288d1" stroke-width="1.2" fill="none"/>`).join('')}
+${eye(62,40,3.2,'#ffeb3b')}<path d="M62 37.5v5" stroke="#000" stroke-width="1.2"/><path d="M8 58q-8-4-6-14q8 2 10 10Z" fill="#0277bd"/>
+${waves(86,'#082c4c',.85)}`);
+// 14 chimera
+A.push(()=>bg('#3a1660',`<path d="M0 90q50-10 100 0V100H0Z" fill="#251040"/>`)+
+`<path d="M84 98q10-20-2-30q-8-6-2-14" stroke="#33691e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M80 52q-6-6 2-10q8 2 4 10Z" fill="#558b2f"/><circle cx="80" cy="47" r="1.2" fill="#ff1744"/>
+<path d="M60 40q4-20 18-22q-2 10-8 14q8-2 12 4q-8 4-16 6Z" fill="#cfc4b2"/><path d="M66 22q4-12 14-10q-6 4-8 12Z M74 24q8-8 16-4q-8 2-12 8Z" fill="none" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/>${eye(70,30,1.8)}<path d="M76 38q2 6-2 10" stroke="#a1887f" stroke-width="2" fill="none"/>
+<circle cx="40" cy="60" r="28" fill="#f9a825"/>${[...Array(13)].map((_,k)=>{const a=k/13*Math.PI*2,x=40+Math.cos(a)*28,y=60+Math.sin(a)*28;return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#c17900"/>`}).join('')}
+<path d="M25 58q0-17 15-17t15 17q0 17-15 19q-15-2-15-19Z" fill="#ffcc80"/>${sh('M25 58q0-17 15-17t15 17q0 17-15 19q-15-2-15-19Z')}
+<path d="M33 66q7-4 14 0q0 7-7 9q-7-2-7-9Z" fill="#fff3e0"/><path d="M37 65l3 3 3-3Z" fill="#4e342e"/><path d="M40 68v3M35 72q5 3 10 0" stroke="#4e342e" stroke-width="1.2" fill="none"/>${eye(34,55,2.4)}${eye(46,55,2.4)}`);
+// 15 ice dragon
+A.push(()=>bg('#d6f0fb',`<path d="M0 0h100v100H0Z" fill="url(#rvB)"/>${[[14,14],[84,22],[70,10],[24,40]].map(([x,y])=>`<path d="M${x-3} ${y}h6M${x} ${y-3}v6M${x-2} ${y-2}l4 4M${x+2} ${y-2}l-4 4" stroke="#fff" stroke-width="1"/>`).join('')}`)+
+`<path d="M24 100q-4-30 10-44l-2-10q16-24 38-12q18 10 16 26q-2 10-12 14l-8 2q4 14 2 24Z" fill="#81d4fa"/>${sh('M24 100q-4-30 10-44l-2-10q16-24 38-12q18 10 16 26q-2 10-12 14l-8 2q4 14 2 24Z')}
+<path d="M40 30q-14-12-12-26q8 8 18 18Z M56 26q-4-16 6-24q2 10 0 22Z" fill="#e1f5fe" stroke="#4fc3f7"/>
+<path d="M58 48q14 0 28 2q-2 8-14 10q-10 2-18-2Z" fill="#4fc3f7"/><path d="M62 56l2 4 2-4M70 57l2 4 2-4" fill="#fff"/><circle cx="82" cy="49" r="1.2" fill="#01579b"/>
+${eye(56,40,3,'#0d47a1')}<path d="M50 36l10-1" stroke="#01579b" stroke-width="2"/>${[[36,60],[34,70],[36,80],[30,90]].map(([x,y])=>`<path d="M${x} ${y}l-6-4 2 6Z" fill="#e1f5fe" stroke="#4fc3f7" stroke-width=".8"/>`).join('')}
+<path d="M84 52q10 2 16-2M84 56q10 6 16 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`);
+return A;})();
+
+
 const CAGE=[['الماموث الصوفي','#e3f2fd','#8d6e63','round','n','long','fluff',5],['طائر الدودو','#fff8e1','#9e9e9e','none','big','bill','white',5],['النمر التسماني','#ffe0b2','#c49a6c','point','n','muzzle','stripes',6],['الكواجا','#f1f8e9','#a1887f','point','n','muzzle','stripes',6],
  ['بقرة البحر','#b3e5fc','#78909c','none','n','muzzle','whisk',7],['طائر الموا','#efebe9','#795548','none','big','bill','',7],['الييتي','#e0f7fa','#fafafa','tiny','big','muzzle','fluff',8],['نيسي','#004d40','#26a69a','none','big','nose','spots',8],
  ['التشوباكابرا','#263238','#558b2f','point','huge','flat','quills',9],['الرخ العملاق','#ffecb3','#6d4c41','tuft','big','bill','white',9],['الكراكن','#0d1b2a','#c62828','gill','huge','flat','spots',10],['المانتيكور','#3e2723','#ff8f00','round','big','muzzle','mask',10],
@@ -2066,16 +2242,17 @@ const MRARE=new Set(['كنز','قدرة خاصة','مفاتيح','أفاتار �
 function mystCard(){const ready=!mystLeft();return`<div class="card myst row" style="flex-wrap:nowrap"><span class="mcard ${ready?'glow':''}">🃏</span><div style="flex:1"><b>الكارت المجهول</b><div class="small mute">${ready?'جاهز! ممكن يطلعلك أي حاجة، من بسكوتة لجاكبوت':'الجاي بعد '}${ready?'':`<b data-cd12>${hms(mystLeft())}</b>`}</div></div>${ready?'<button class="btn y sm" data-act="myst">اقلبه</button>':''}</div>`}
 function openMyst(){if(mystLeft())return;P.myst=Date.now();const tot=MPRZ.reduce((a,x)=>a+x[0],0);let r=Math.random()*tot,pick=MPRZ[0];for(const x of MPRZ){if((r-=x[0])<0){pick=x;break}}
   const [ic,txt,av]=pick[2]();bump('mysts');save();checkAch();const rare=MRARE.has(pick[1]);
-  cardFX({rare,face:av?`<span class="av l t-legend">${avIn(av)}</span>`:`<span class="cfi">${ic}</span>`,title:rare?'✨ جايزة نادرة!':'جايزتك',txt:esc(txt),note:'الكارت الجاي بعد 12 ساعة',
+  cardFX({rare,items:[av?{av,t:txt,n:txt}:{ic,t:txt,n:txt}],title:rare?'✨ جايزة نادرة!':'جايزتك',txt:esc(txt),note:'الكارت الجاي بعد 12 ساعة',
    btns:(av?[['استخدمه','y',()=>{P.avatar=av;P.photo='';save();home()}]]:[]).concat([['تمام','g',home]])})}
 
 /* ====== جني الحروف (اسأل اللعبة) ====== */
 let GQ={c:'animal',L:'س'};
-function genie(){const cs=CATS.filter(c=>c.d||c.b),ws=shuffle(wordsFor(GQ.c,GQ.L));
-  show(`<div class="card center genie"><div style="font-size:54px">🧞</div><h2>جني الحروف</h2><p class="small" style="margin:4px 0 0">اختار خانة وحرف، والجني يقولك كل اللي يعرفه.</p></div>
+const GLIM=10;function gnState(){if(!P.gn||P.gn.d!==today())P.gn={d:today(),n:0,seen:[]};return P.gn}
+function genie(){const cs=CATS.filter(c=>c.d||c.b),g=gnState(),gk=GQ.c+'|'+GQ.L;let okq=g.seen.includes(gk);if(!okq&&g.n<GLIM){g.seen.push(gk);g.n++;okq=true;save()}const ws=okq?shuffle(wordsFor(GQ.c,GQ.L)):[];const left=GLIM-g.n;
+  show(`<div class="card center genie"><div style="font-size:54px">🧞</div><h2>جني الحروف</h2><p class="small" style="margin:4px 0 0">اختار خانة وحرف، والجني يقولك كل اللي يعرفه.</p><div class="gnl"><span>🔍 فاضلك <b>${left}</b> من ${GLIM} بحث النهارده</span><div class="bar"><i style="width:${left/GLIM*100}%"></i></div><small>البحث اللي عملته قبل كده النهارده ببلاش، والعدد بيتجدد كل يوم</small></div></div>
   <div class="card"><h3 style="margin-bottom:8px">الخانة</h3><select id="gqc" style="width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px">${cs.map(c=>`<option value="${c.id}" ${c.id===GQ.c?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
   <h3 style="margin:12px 0 8px">الحرف</h3><div class="lgrid">${LETTERS.map(l=>`<button class="chip ${l===GQ.L?'on':''}" data-act="gql" data-arg="${l}">${showL(l)}</button>`).join('')}</div></div>
-  <div class="card"><div class="row sp"><h3>${esc(catOf(GQ.c).name)} بحرف «${showL(GQ.L)}»</h3><span class="badge k">${ws.length}</span></div>
+  ${!okq?`<div class="card center"><div style="font-size:44px">😴</div><h3>الجني تعب النهارده!</h3><p class="mute">خلصت الـ${GLIM} بحث بتوع النهارده. ارجع بكرة والجني هيكون صاحي.</p></div>`:''}<div class="card" ${okq?'':'hidden'}><div class="row sp"><h3>${esc(catOf(GQ.c).name)} بحرف «${showL(GQ.L)}»</h3><span class="badge k">${ws.length}</span></div>
   ${ws.length?`<p class="small mute" style="margin:4px 0 8px">اضغط على أي كلمة تتحفظ في دفترك 📒</p><div class="chips">${ws.slice(0,60).map(w=>`<button class="chip" data-act="gqsave" data-arg="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:'<p class="mute">🧞 الجني مش عارف ولا كلمة بالحرف ده في الخانة دي… لو تعرف واحدة ابعتها في 💬 الملاحظات!</p>'}</div>`,'genie');
   $('#gqc').onchange=e=>{GQ.c=e.target.value;genie()}}
 
@@ -2412,7 +2589,8 @@ function lvApply(n,acc){const r=lvReward(n);P.lvGot=P.lvGot||[];if(P.lvGot.inclu
   if(r.av>=0){const id='l:'+r.av;P.lav=P.lav||[];if(!P.lav.includes(id))P.lav.push(id);acc.avs.push(id)}acc.big=acc.big||r.big||r.box}
 function lvClaim(arg){const ls=arg==='all'?lvCan():[+arg].filter(n=>lvCan().includes(n));if(!ls.length)return;const acc={coins:0,keys:0,cards:[],avs:[],boxes:0,big:false};ls.forEach(n=>lvApply(n,acc));bump('lvClaims',ls.length);save();checkAch();
   const av=acc.avs[acc.avs.length-1];
-  boxFX({title:ls.length>1?`هدايا ${ls.length} مستويات`:`هدية مستوى ${ls[0]}`,big:acc.big,html:`${acc.avs.length?`<div class="row" style="justify-content:center;gap:8px">${acc.avs.map(a=>`<span class="av l t-legend">${avIn(a)}</span>`).join('')}</div><h3 style="margin:6px 0">${acc.avs.map(a=>esc(LVR[+a.slice(2)][0])).join(' · ')} (حصري)</h3>`:''}
+  const it=acc.avs.map(a=>({av:a,t:LVR[+a.slice(2)][0],n:'أفاتار '+LVR[+a.slice(2)][0]})).concat([{ic:'🪙',t:'+'+acc.coins,n:acc.coins+' عملة'}]);if(acc.keys)it.push({ic:'🔑',t:'×'+acc.keys,n:acc.keys+' مفتاح'});if(acc.boxes)it.push({ic:'🎁',t:'×'+acc.boxes,n:acc.boxes+' صندوق'});acc.cards.forEach(c=>it.push({ic:c,t:'كارت',n:'كارت '+c}));
+  boxFX({items:it,title:ls.length>1?`هدايا ${ls.length} مستويات`:`هدية مستوى ${ls[0]}`,big:acc.big,xhtml:`${acc.avs.length?`<div class="row" style="justify-content:center;gap:8px">${acc.avs.map(a=>`<span class="av l t-legend">${avIn(a)}</span>`).join('')}</div><h3 style="margin:6px 0">${acc.avs.map(a=>esc(LVR[+a.slice(2)][0])).join(' · ')} (حصري)</h3>`:''}
    <p style="margin:6px 0"><span class="coin">+${acc.coins} عملة</span>${acc.keys?` <span class="badge">🔑 +${acc.keys}</span>`:''}${acc.boxes?` <span class="badge">🎁 ${acc.boxes} صندوق</span>`:''}</p>${acc.cards.length?`<div class="chips" style="justify-content:center">${acc.cards.map(c=>`<span class="badge off" style="font-size:20px">${c}</span>`).join('')}</div>`:''}`,
    btns:(av?[['استخدم الأفاتار','y',()=>{P.avatar=av;P.photo='';save();road()}]]:[]).concat([['تمام','g',road]])})}
 function road(){const L=lvl(P.xp),g=P.lvGot||[],can=lvCan();
