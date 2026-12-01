@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>/* شيل الكاش القديم (Service Worker) جوه التطبيق عشان التحديث يظهر على طول */
+(function(){try{var nat=!!(window.Capacitor&&(window.Capacitor.isNativePlatform?window.Capacitor.isNativePlatform():window.Capacitor.platform!=='web'))||/^capacitor:|^https?:\/\/localhost/.test(location.href);window.__NATIVE=nat;
+ if(nat&&navigator.serviceWorker){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(function(){if(had&&!sessionStorage.getItem('swfix')){sessionStorage.setItem('swfix','1');location.reload()}})}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e0392b">
@@ -605,7 +608,7 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 <main id="app"></main>
 <div id="toast" role="status"></div>
 <button id="fbb" data-act="feedback" aria-label="ابعت ملاحظة أو شكوى">💬</button>
-<script src="words.js"></script>
+<script>document.write('<script src="words.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (()=>{
 /* ====== البيانات ====== */
@@ -2955,7 +2958,7 @@ Object.assign(A,{haskai:q=>hAsk(q,true),hmore:()=>{HSI=(HSI+6)%HSUG.length;keep(
 if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
 home();
 if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+/* مفيش Service Worker تاني: الملفات جوه التطبيق نفسه */
 })();
 </script>
 </body>
