@@ -87,6 +87,7 @@ jobs:
           s=open(p,encoding='utf-8').read()
           s=re.sub(r'\s*android:screenOrientation="[^"]*"','',s)
           s=s.replace('android:name=".MainActivity"','android:name=".MainActivity"\n            android:screenOrientation="fullUser"\n            android:resizeableActivity="true"',1)
+          s=s.replace('android:allowBackup="true"','android:allowBackup="false"')
           if 'RECORD_AUDIO' not in s:
               s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application',1)
           if 'android.speech.RecognitionService' not in s:
@@ -96,6 +97,11 @@ jobs:
           open(p,'w',encoding='utf-8').write(s)
           print([l for l in s.splitlines() if 'Orientation' in l or 'configChanges' in l or 'POST_NOTIF' in l])
           PY
+
+      - name: Protect game code (minify)
+        run: |
+          npm i --no-save esbuild@0.24 >/dev/null && node tools/minify.js www/index.html "$PWD/node_modules/esbuild" || echo "minify skipped"
+        continue-on-error: true
 
       - name: Bundle fonts for offline use
         run: |

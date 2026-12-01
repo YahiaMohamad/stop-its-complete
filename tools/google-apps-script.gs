@@ -15,12 +15,13 @@
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
-const DBV = '3';
+const DBV = '4';
 const H_FB = ['التاريخ', 'النوع', 'الملاحظة', 'الاسم', 'كود اللاعب', 'للتواصل', 'الشاشة', 'الإصدار', 'الجهاز'];
 const H_W = ['التاريخ', 'الخانة', 'الكلمة', 'المفتاح', 'الطريقة', 'كود اللاعب', 'معتمدة'];
 const H_PR = ['كود اللاعب', 'الاسم', 'الأفاتار', 'المستوى', 'XP', 'العملات', 'الفوز', 'الماتشات', 'أعلى سلسلة', 'آخر ظهور', 'الإصدار',
   'الأسبوع', 'XP الأسبوع', 'الأسبوع اللي فات', 'XP الأسبوع اللي فات', 'سلسلة', 'أنقذه', 'البرق', 'المليون', 'الرحلة', 'السرعة', 'أونلاين', 'عشوائي',
-  'البيانات 1', 'البيانات 2', 'البيانات 3', 'البيانات 4', 'البيانات 5', 'الكود السري'];
+  'البيانات 1', 'البيانات 2', 'البيانات 3', 'البيانات 4', 'البيانات 5', 'الكود السري', 'بصمة الجهاز', 'مشبوه'];
+const C_CODE = 29, C_TOK = 30, C_SUS = 31;
 const H_BK = ['الاسم', 'بصمة الكود', 'آخر حفظ', 'الحجم', 'كود اللاعب', 'البيانات 1', 'البيانات 2', 'البيانات 3', 'البيانات 4', 'البيانات 5'];
 const CHUNK = 45000;
 
@@ -30,6 +31,9 @@ function sheet_(name, head) {
   if (!s) { s = ss_().insertSheet(name); s.appendRow(head); s.setFrozenRows(1); s.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#fde8c8'); }
   return s;
 }
+function rl_(k, lim, ttl) { const c = CacheService.getScriptCache(), n = Number(c.get(k) || 0); if (n >= lim) return false; c.put(k, String(n + 1), ttl || 21600); return true; }
+function day_() { return Utilities.formatDate(new Date(), TZ, 'yyyyMMdd'); }
+function hash_(t) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(t)).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
 function clip_(v, n) { return String(v == null ? '' : v).slice(0, n); }
 function num_(v) { v = Number(v); return isFinite(v) ? v : 0; }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -63,6 +67,7 @@ function buildDashboard() {
     ['📚 كلمات مقترحة', '=COUNTA(' + W + 'C2:C)'],
     ['✅ كلمات اتعتمدت بإيدك', '=COUNTIF(' + W + 'G2:G,"نعم")'],
     ['☁️ نسخ احتياطية', '=COUNTA(' + B + 'A2:A)'],
+    ['🚨 حسابات مشبوهة', '=COUNTIF(' + P + 'AE2:AE,"?*")'],
     ['🤖 أسئلة للمساعد الذكي', "=COUNTA('" + T_AI + "'!A2:A)"],
     ['', ''],
     ['🎲 المودات (عدد مرات اللعب)', ''],
@@ -79,7 +84,7 @@ function buildDashboard() {
   s.getRange(1, 1).setFontSize(18).setFontWeight('bold');
   s.getRange(3, 1, rows.length - 2, 1).setFontWeight('bold');
   s.getRange(3, 2, rows.length - 2, 1).setFontSize(14).setHorizontalAlignment('center');
-  s.getRange(16, 1).setFontSize(14).setBackground('#fde8c8');
+  s.getRange(17, 1).setFontSize(14).setBackground('#fde8c8');
   s.getRange(1, 4).setValue('🏅 أعلى 10 لاعبين (XP)').setFontWeight('bold').setFontSize(14);
   s.getRange(2, 4).setFormula('=IFERROR(QUERY(' + P + 'B2:E,"select B, D, E where B is not null order by E desc limit 10",0),"لسه مفيش")');
   s.getRange(14, 4).setValue('📚 أكتر الكلمات اللي اللاعبين بيضيفوها').setFontWeight('bold').setFontSize(14);
@@ -101,28 +106,46 @@ function doPost(e) {
     setupAll();
     const d = JSON.parse(e.postData.contents || '{}');
     if (d.type === 'feedback') {
+      if (!rl_('fb_' + clip_(d.id, 12) + day_(), 20) || !rl_('fb_all' + day_(), 800)) return json_({ ok: false, err: 'limit' });
       sheet_(T_FB, H_FB).appendRow([new Date(), clip_(d.kind, 40), clip_(d.text, 1000), clip_(d.name, 30), clip_(d.id, 12), clip_(d.contact, 80), clip_(d.scr, 20), clip_(d.ver, 10), clip_(d.ua, 150)]);
       return json_({ ok: true });
     }
     if (d.type === 'words') {
+      if (!rl_('w_' + clip_(d.id, 12) + day_(), 10) || !rl_('w_all' + day_(), 1500)) return json_({ ok: false, err: 'limit' });
       const s = sheet_(T_W, H_W);
       (d.words || []).slice(0, 100).forEach(w => s.appendRow([new Date(), clip_(w.c, 20), clip_(w.w, 40), clip_(w.k, 40), clip_(w.how, 15), clip_(d.id, 12), '']));
       return json_({ ok: true });
     }
     if (d.type === 'progress') {
-      const id = clip_(d.id, 12); if (!id) return json_({ ok: false });
+      const id = clip_(d.id, 12).toUpperCase(); if (!/^SC-[A-Z0-9]{6}$/.test(id)) return json_({ ok: false, err: 'id' });
+      const tok = clip_(d.tok, 80); if (tok.length < 32) return json_({ ok: false, err: 'auth' });
+      if (!rl_('pr_' + id, 30, 3600)) return json_({ ok: false, err: 'limit' });
       const s = sheet_(T_PR, H_PR), st = d.st || {};
+      const r0 = findRow_(s, 1, id); let prev = null;
+      if (r0) { prev = s.getRange(r0, 1, 1, H_PR.length).getValues()[0]; const th = String(prev[C_TOK - 1] || ''); if (th && th !== hash_(tok)) return json_({ ok: false, err: 'auth' }); }
+      else if (!rl_('new_' + Utilities.formatDate(new Date(), TZ, 'yyyyMMddHH'), 300, 3600)) return json_({ ok: false, err: 'limit' });
+      let sus = prev ? String(prev[C_SUS - 1] || '') : '';
+      if (!sus) {
+        const xp = num_(d.xp), coins = num_(d.coins);
+        if (num_(d.tamper) > 0) sus = 'تعديل في بيانات الجهاز';
+        else if (coins > 3000000) sus = 'عملات كتير جدًا';
+        else if (num_(d.wxp) > 80000) sus = 'XP أسبوعي غير طبيعي';
+        else if (prev) { const hrs = Math.max(0.05, (Date.now() - new Date(prev[9]).getTime()) / 36e5), dx = xp - num_(prev[4]), dc = coins - num_(prev[5]);
+          if (dx > 6000 + hrs * 4000) sus = 'XP زاد بسرعة غير طبيعية'; else if (dc > 40000 + hrs * 8000) sus = 'عملات زادت بسرعة غير طبيعية'; }
+        else if (xp > 60000 || coins > 100000) sus = 'حساب جديد بأرقام كبيرة';
+      }
       const data = chunks_(clip_(d.data, CHUNK * 5), 5);
       const row = [id, clip_(d.name, 30), clip_(d.avatar, 40), num_(d.lv), num_(d.xp), num_(d.coins), num_(d.wins), num_(d.games), num_(d.chainBest), new Date(), clip_(d.ver, 10),
         num_(d.wk), num_(d.wxp), num_(d.pwk), num_(d.pwxp), num_(st.chainGames), num_(st.rescueGames), num_(st.lightGames), num_(st.milGames), num_(st.jPlays), num_(st.sbGames), num_(st.onlineGames), num_(st.mixGames)].concat(data);
-      const r = findRow_(s, 1, id);
+      const r = r0;
       let code = clip_(d.code, 12).trim();
-      if (r) { const old = String(s.getRange(r, H_PR.length).getValue()).trim(); if (old) code = old; }
-      row.push(code);
+      if (prev) { const old = String(prev[C_CODE - 1] || '').trim(); if (old) code = old; }
+      row.push(code, hash_(tok), sus);
       if (r) s.getRange(r, 1, 1, row.length).setValues([row]); else s.appendRow(row);
-      return json_({ ok: true, code: code });
+      return json_({ ok: true, code: code, flag: sus ? 1 : 0 });
     }
     if (d.type === 'backup') {
+      if (!rl_('bk_' + clip_(d.id, 12) + day_(), 20)) return json_({ ok: false, err: 'limit' });
       const name = clip_(d.name, 30).trim(), h = clip_(d.h, 80);
       if (name.length < 3 || h.length < 20) return json_({ ok: false, err: 'bad' });
       const s = sheet_(T_BK, H_BK), r = findRow_(s, 1, name);
@@ -143,11 +166,13 @@ function doGet(e) {
     const s = ss_().getSheetByName(T_PR); if (!s) return json_({ ok: false, err: 'none' });
     const r = findRow_(s, 1, clip_(p.id, 12).toUpperCase()); if (!r) return json_({ ok: false, err: 'none' });
     const v = s.getRange(r, 1, 1, H_PR.length).getValues()[0];
-    if (!String(v[H_PR.length - 1]).trim() || String(v[H_PR.length - 1]).trim() !== String(p.code || '').trim()) return json_({ ok: false, err: 'code' });
+    if (!rl_('rs_' + clip_(p.id, 12), 10, 3600)) return json_({ ok: false, err: 'limit' });
+    if (!String(v[C_CODE - 1]).trim() || String(v[C_CODE - 1]).trim() !== String(p.code || '').trim()) return json_({ ok: false, err: 'code' });
     return json_({ ok: true, at: v[9], data: v.slice(23, 28).join('') });
   }
   if (p.restore) {
     const s = ss_().getSheetByName(T_BK); if (!s) return json_({ ok: false, err: 'none' });
+    if (!rl_('rsn_' + clip_(p.name, 30), 10, 3600)) return json_({ ok: false, err: 'limit' });
     const r = findRow_(s, 1, clip_(p.name, 30).trim()); if (!r) return json_({ ok: false, err: 'none' });
     const v = s.getRange(r, 1, 1, H_BK.length).getValues()[0];
     if (String(v[1]) !== String(p.h || '')) return json_({ ok: false, err: 'code' });
@@ -156,7 +181,8 @@ function doGet(e) {
   if (p.board) {
     const wk = weekNow_(), s = ss_().getSheetByName(T_PR), cur = [], last = [];
     if (s && s.getLastRow() > 1) {
-      s.getRange(2, 1, s.getLastRow() - 1, 15).getValues().forEach(r => {
+      s.getRange(2, 1, s.getLastRow() - 1, H_PR.length).getValues().forEach(r => {
+        if (String(r[C_SUS - 1] || '').trim()) return;
         const o = { id: String(r[0]), name: String(r[1]), avatar: String(r[2]), lv: num_(r[3]) };
         if (num_(r[11]) === wk && num_(r[12]) > 0) cur.push(Object.assign({ v: num_(r[12]) }, o));
         if (num_(r[11]) === wk - 1 && num_(r[12]) > 0) last.push(Object.assign({ v: num_(r[12]) }, o));
@@ -172,19 +198,20 @@ function doGet(e) {
   const out = {};
   if (s && s.getLastRow() > 1) {
     const rows = s.getRange(2, 1, s.getLastRow() - 1, 7).getValues();
-    const seen = {};
+    const seen = {}, okIds = {}, pr = ss_().getSheetByName(T_PR);
+    if (pr && pr.getLastRow() > 1) pr.getRange(2, 1, pr.getLastRow() - 1, H_PR.length).getValues().forEach(x => { if (!String(x[C_SUS - 1] || '').trim() && num_(x[7]) >= 3) okIds[String(x[0])] = 1; });
     rows.forEach(r => {
       const c = String(r[1]), k = String(r[3]), id = String(r[5]), ok = String(r[6]).trim();
       if (!c || !k) return;
       const key = c + '|' + k;
       seen[key] = seen[key] || { c, k, ids: {}, yes: false, no: false };
-      seen[key].ids[id] = 1;
+      if (okIds[id]) seen[key].ids[id] = 1;
       if (ok === 'نعم') seen[key].yes = true;
       if (ok === 'لا') seen[key].no = true;
     });
     Object.values(seen).forEach(x => {
       if (x.no) return;
-      if (x.yes || Object.keys(x.ids).length >= 2) (out[x.c] = out[x.c] || []).push(x.k);
+      if (x.yes || Object.keys(x.ids).length >= 3) (out[x.c] = out[x.c] || []).push(x.k);
     });
   }
   return json_({ words: out, at: new Date() });
@@ -196,6 +223,7 @@ function askAI_(d) {
   const q = clip_(d.q, 500).trim(); if (!q) return { ok: false, err: 'empty' };
   const id = clip_(d.id, 12), cache = CacheService.getScriptCache(), ck = 'ai_' + id + '_' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd');
   const n = Number(cache.get(ck) || 0); if (n >= 40) return { ok: false, err: 'limit' };
+  if (!rl_('ai_all_' + day_(), 3000, 21600)) return { ok: false, err: 'limit' };
   cache.put(ck, String(n + 1), 21600);
   const sys = 'إنت مساعد ذكي جوه لعبة الكلمات «Stop! It\'s Complete» (أتوبيس كومبليت). رد دايمًا بالعامية المصرية، بلطف وباختصار (من سطرين لـ6 سطور)، ومن غير ماركداون كتير. ' +
     'لو السؤال عن اللعبة اعتمد على المعلومات دي بس ومتألفش حاجة مش موجودة فيها، ولو مش لاقي الإجابة قول إنك مش متأكد واقترح يبعت ملاحظة من زرار 💬. ' +

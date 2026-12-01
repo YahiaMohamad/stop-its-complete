@@ -537,7 +537,7 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 <button id="fbb" data-act="feedback" aria-label="ابعت ملاحظة أو شكوى">💬</button>
 <script src="words.js"></script>
 <script>
-{
+(()=>{
 /* ====== البيانات ====== */
 const SK='stop_its_complete_v2',OLD='autobus_complete_v1';
 const LETTERS='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
@@ -666,9 +666,17 @@ function dec(s){s=String(s||'').replace(/\s/g,'');const i=s.indexOf('SIC1-');if(
 /* ====== الحساب ====== */
 const DEF={name:'',id:'',avatar:'🦊',photo:'',xp:0,coins:50,wins:0,losses:0,draws:0,games:0,points:0,streak:0,best:0,correct:0,wrong:0,history:[],lS:{},cS:{},daily:{},bought:[],ach:[],customCats:[],sets:[],learned:{},soloBest:0,locals:[],fr:[],ch:[],
   set:{time:'auto',rounds:3,catMode:'manual',rcount:7,cats:PRESETS['كلاسيكية'].slice(),hard:false,opp:1,diff:'mid'}};
-function load(){try{const s=JSON.parse(localStorage.getItem(SK)||localStorage.getItem(OLD));if(s){const o=Object.assign(JSON.parse(JSON.stringify(DEF)),s);o.set=Object.assign({},DEF.set,s.set||{});if(!TIMES.includes(o.set.time))o.set.time='auto';if(!['beg','easy','mid','hard','legend'].includes(o.set.diff))o.set.diff='mid';return o}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+const _k=[0x5a,0x17,0x9c,0x3e].map(x=>x.toString(36)).join('')+'§'+String.fromCharCode(83,73,67,55,121),_h=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const _core=o=>JSON.stringify([o.id,o.coins,o.xp,o.keys||0,o.wins,o.games,o.cards||{},o.cgot||[],o.bav||[],o.lav||[],o.rareGot||[],o.lvGot||[],o.boxes||0,o.bought||[],o.wkClaim||0]);
+const _sgc=c=>_h(c+_k,7)+_h(_k+c,11),_sig=o=>_sgc(_core(o));
+const _CF=['id','coins','xp','keys','wins','games','cards','cgot','bav','lav','rareGot','lvGot','boxes','bought','wkClaim'];
+function _shadowFix(o){try{const t=localStorage.getItem('sic_s2');if(!t)return false;const [b,g]=t.split('.');const c=decodeURIComponent(escape(atob(b)));if(_sgc(c)!==g)return false;const a=JSON.parse(c);if(a[0]!==o.id)return false;_CF.forEach((k,i)=>{o[k]=a[i]});return true}catch(e){return false}}
+const CAP={coins:9999999,xp:20000000,keys:999};
+function sanitize(o){const n=(v,max)=>{v=Number(v);return isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0};o.coins=n(o.coins,CAP.coins);o.xp=n(o.xp,CAP.xp);o.keys=n(o.keys,CAP.keys);['wins','losses','games','boxes','points'].forEach(k=>o[k]=n(o[k],1e7));
+  if(o.cards&&typeof o.cards==='object')for(const k in o.cards)o.cards[k]=n(o.cards[k],999);return o}
+function load(){try{const s=JSON.parse(localStorage.getItem(SK)||localStorage.getItem(OLD));if(s){const o=Object.assign(JSON.parse(JSON.stringify(DEF)),s);o.set=Object.assign({},DEF.set,s.set||{});sanitize(o);let sv=0;try{sv=localStorage.getItem('sic_sv')}catch(e){}if((o._sig&&o._sig!==_sig(o))||(!o._sig&&sv)){o.tamper=(o.tamper||0)+1;_shadowFix(o);sanitize(o)}if(!TIMES.includes(o.set.time))o.set.time='auto';if(!['beg','easy','mid','hard','legend'].includes(o.set.diff))o.set.diff='mid';return o}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
 let P=load();
-function save(){try{localStorage.setItem(SK,JSON.stringify(P))}catch(e){}}
+function save(){try{sanitize(P);P._sig=_sig(P);localStorage.setItem(SK,JSON.stringify(P));try{const c=_core(P);localStorage.setItem('sic_s2',btoa(unescape(encodeURIComponent(c)))+'.'+_sgc(c))}catch(e){}localStorage.setItem('sic_sv','1')}catch(e){}}
 function lvl(xp){let i=0;while(i<LV.length-1&&xp>=LV[i+1][0])i++;const nx=LV[i+1]?LV[i+1][0]:null;return{n:i+1,t:LV[i][1],pct:nx?Math.round((xp-LV[i][0])/(nx-LV[i][0])*100):100,nx}}
 const avIn=a=>/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${CART[+a.slice(2)]?RVDEF+CART[+a.slice(2)]():rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
 const avHTML=(p,c='')=>{const h=`<span class="av ${c} ${!p.photo&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${p.photo?`<img alt="" src="${esc(p.photo)}">`:avIn(p.avatar)}</span>`;return p===P&&typeof curFrame==='function'?frWrap(h,curFrame()):h};
@@ -677,7 +685,7 @@ const shortId=()=>P.id.replace('SC-','');
 const bump=(k,n=1)=>{P.st=P.st||{};P.st[k]=(P.st[k]||0)+n};
 const maxSt=(k,v)=>{P.st=P.st||{};P.st[k]=Math.max(P.st[k]||0,v)};
 function stat(k){const st=P.st||{};return{games:P.games,wins:P.wins,streak:P.best,correct:P.correct,soloBest:P.soloBest,level:lvl(P.xp).n,dailyCount:Object.keys(P.daily).length,qotdCount:Object.values(P.qotd||{}).filter(q=>q.ok).length,friends:P.fr.length,avatarsBought:P.bought.length,customCats:P.customCats.length,letterCount:(P.letters||[]).length,nbWords:(P.nb||[]).length,jStars:typeof jStars==='function'?jStars():0}[k]??(st[k]||0)}
-function addCoins(n){P.coins+=n;bump('coinsEarned',n)}
+function addCoins(n){n=Math.max(0,Math.min(6000,Math.floor(+n||0)));P.coins=Math.min(CAP.coins,P.coins+n);bump('coinsEarned',n)}
 function checkAch(){const got=[];for(const a of ACHS){if(P.ach.includes(a.id))continue;if(stat(a.st)>=a.n){P.ach.push(a.id);addCoins(a.c);P.xp+=a.c;got.push(a)}}
   if(got.length){save();let i=0;const nx=()=>{if(i<got.length){const a=got[i++];toast(`${a.ic} إنجاز: ${a.name}  +${a.c} عملة`);setTimeout(nx,2900)}};nx()}return got}
 const achName=id=>(ACHS.find(a=>a.id===id)||{}).name;
@@ -2803,8 +2811,8 @@ function worldBoard(){const mine=wkTrack(),left=Math.max(0,wkEndMs()-tnow()),dd=
   if(!WB||Date.now()-WBat>120000)wbFetch(true).then(()=>{if(SCR==='board'&&BTAB==='g')keep(worldBoard)})}
 /* ====== حفظ التقدم في الشيت ====== */
 async function cloudSync(force){if(!CLOUD_URL||!P.name||!P.id)return;const now=Date.now();if(!force&&P.syncAt&&now-P.syncAt<10*60e3)return;P.syncAt=now;const wxp=wkTrack(),L=lvl(P.xp);
-  if(!P.scode){P.scode=String(100000+Math.floor(Math.random()*900000));save()}
-  const data=JSON.stringify(P);let j=null;try{j=await cloudCall({type:'progress',code:P.scode,id:P.id,name:P.name,avatar:P.photo?'':P.avatar,lv:L.n,xp:P.xp,coins:P.coins,wins:P.wins,games:P.games,chainBest:(P.st||{}).chainBest||0,ver:APPVER,wk:P.wk.id,wxp,pwk:P.wkPrev?P.wkPrev.id:0,pwxp:P.wkPrev?P.wkPrev.xp:0,st:P.st||{},data})}catch(e){}if(j&&j.ok&&j.code&&String(j.code)!==String(P.scode)){P.scode=String(j.code);P.scodeNew=1;toast('🔑 الكود السري بتاعك اتغيّر، شوفه في النسخة الاحتياطية');if(SCR==='home')keep(home)}save()}
+  if(!P.scode){P.scode=String(100000+Math.floor(Math.random()*900000));save()}if(!P.tok){const a=new Uint8Array(24);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<24;i++)a[i]=Math.random()*256}P.tok=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');save()}
+  const data=JSON.stringify(P);let j=null;try{j=await cloudCall({type:'progress',code:P.scode,tok:P.tok,tamper:P.tamper||0,id:P.id,name:P.name,avatar:P.photo?'':P.avatar,lv:L.n,xp:P.xp,coins:P.coins,wins:P.wins,games:P.games,chainBest:(P.st||{}).chainBest||0,ver:APPVER,wk:P.wk.id,wxp,pwk:P.wkPrev?P.wkPrev.id:0,pwxp:P.wkPrev?P.wkPrev.xp:0,st:P.st||{},data})}catch(e){}if(j&&j.ok&&j.code&&String(j.code)!==String(P.scode)){P.scode=String(j.code);P.scodeNew=1;toast('🔑 الكود السري بتاعك اتغيّر، شوفه في النسخة الاحتياطية');if(SCR==='home')keep(home)}save()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudSync(true)});
 setTimeout(()=>{cloudSync();wbFetch()},4000);
 /* ====== النسخة الاحتياطية ====== */
@@ -2827,14 +2835,14 @@ async function bkSave(){if(!$('#bkn'))return backup();const n=$('#bkn').value.tr
 async function bkLoad(){if(!$('#bkn'))return backup();const n=$('#bkn').value.trim(),c=$('#bkc').value.trim();if(n.length<3||c.length<4)return toast('اكتب الرقم أو الاسم والكود السري');if(!CLOUD_URL)return toast('مش متاح دلوقتي');
   toast('📥 بندوّر…');try{const isId=/^(SC-)?[A-Z0-9]{6}$/i.test(n);let url;if(isId){const id=(n.toUpperCase().startsWith('SC-')?n:'SC-'+n).toUpperCase();url=CLOUD_URL+'?restore=1&id='+encodeURIComponent(id)+'&code='+encodeURIComponent(c)}else{const h=await sha(n.toLowerCase()+'|'+c);url=CLOUD_URL+'?restore=1&name='+encodeURIComponent(n)+'&h='+h}const r=await fetch(url,{cache:'no-store'});const j=await r.json();
    if(!j.ok)return toast(j.err==='code'?'الكود السري غلط':'مفيش نسخة بالاسم ده');let d=null;try{d=JSON.parse(j.data)}catch(e){}if(!d||!d.name)return toast('النسخة بايظة');
-   ask(`ترجّع نسخة «${n}»؟`,`مستوى ${lvl(d.xp||0).n} · ${d.coins||0} عملة · ${d.wins||0} فوز. تقدمك الحالي على الموبايل ده هيتبدل بيها.`,()=>{P=d;P.bk={name:n,at:Date.now()};save();toast('✅ رجعت نسختك');setTimeout(()=>location.reload(),600)},'رجّعها','لا')}catch(e){toast('مفيش إنترنت؟ جرّب تاني')}}
+   ask(`ترجّع نسخة «${n}»؟`,`مستوى ${lvl(d.xp||0).n} · ${d.coins||0} عملة · ${d.wins||0} فوز. تقدمك الحالي على الموبايل ده هيتبدل بيها.`,()=>{P=sanitize(d);if(P._sig&&P._sig!==_sig(P))P.tamper=(P.tamper||0)+1;P.bk={name:n,at:Date.now()};save();toast('✅ رجعت نسختك');setTimeout(()=>location.reload(),600)},'رجّعها','لا')}catch(e){toast('مفيش إنترنت؟ جرّب تاني')}}
 Object.assign(A,{scshow:()=>{const e=$('#scv');if(e)e.textContent=e.textContent.includes('•')?P.scode:'••••••'},cpy:t=>{try{navigator.clipboard.writeText(t);toast('📋 اتنسخ')}catch(e){toast(t)}},backup:()=>backup(),bksave:()=>bkSave(),bkload:()=>bkLoad()});
 Object.assign(A,{haskai:q=>hAsk(q,true),hmore:()=>{HSI=(HSI+6)%HSUG.length;keep(help)}});
 if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
 home();
 if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-}
+})();
 </script>
 </body>
 </html>
