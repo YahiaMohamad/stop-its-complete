@@ -962,6 +962,20 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .wdlg{width:46px;height:46px}.wdhd h2{font-size:24px}
 .wdcat{padding:9px 14px;margin:8px 0}
 .wdt{width:min(12.6vw,52px,calc((100dvh - 470px)/6.4));min-width:38px}
+
+/* غطا الصندوق متطابق مع الصندوق (من غير أجزاء بارزة) */
+.b3lid{left:0;width:160px}
+.b3lfront{left:-4px;width:136px;border-radius:4px 2px 4px 4px}
+.b3lfront .b3rib{left:68px}
+.b3ltop{left:-4px;width:136px;transform:skewX(-50deg);transform-origin:0 100%;border-radius:3px 3px 0 0}
+.b3lside{position:absolute;left:132px;top:20px;width:24px;height:22px;transform-origin:0 0;transform:skewY(-40deg);background:linear-gradient(90deg,#a91d16,#6f110d);border-radius:0 3px 3px 0;box-shadow:0 6px 10px rgba(0,0,0,.25)}
+.big .b3lside{background:linear-gradient(90deg,#4a24a8,#24106a)}
+.b3bow{left:52px;top:-22px}
+/* بعد ما الغطا يترمي: وقفة والنور بيتجمّع جوه الصندوق قبل ما الجوايز تطلع */
+.b3g.glowup .b3glow{transform:scale(17,8);animation:b3gl .9s ease-in-out infinite alternate}
+@keyframes b3gl{from{opacity:.75;filter:brightness(1)}to{opacity:1;filter:brightness(1.35)}}
+.b3g.glowup .b3front{animation:b3hum .9s ease-in-out infinite alternate}
+@keyframes b3hum{to{transform:translateY(-2px)}}
 </style>
 </head>
 <body>
@@ -2763,7 +2777,7 @@ function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''))
   const rib='<i class="b3rib"></i>';
   st.insertAdjacentHTML('beforeend',`<div class="b3g b3rear"><div class="b3hole"></div><div class="b3glow"></div></div>${pitsHTML(o.items)}
    <div class="b3g b3fore"><div class="b3side"><i class="b3shade"></i></div><div class="b3front">${rib}<i class="b3shine"></i></div>
-   <div class="b3lid"><div class="b3ltop">${rib}<i class="b3rib b3rib2"></i></div><div class="b3lfront">${rib}</div><div class="b3bow"><i></i><i></i><b></b></div></div></div><div class="b3floor"></div>`);
+   <div class="b3lid"><div class="b3ltop">${rib}<i class="b3rib b3rib2"></i></div><div class="b3lside"></div><div class="b3lfront">${rib}</div><div class="b3bow"><i></i><i></i><b></b></div></div></div><div class="b3floor"></div>`);
   const gs=st.querySelectorAll('.b3g'),pits=[...st.querySelectorAll('.pit')];let done=false;
   const cls=(c,on=true)=>gs.forEach(g=>g.classList.toggle(c,on));
   // كل جايزة بتبدأ من جوه الصندوق (نقطة الفتحة) وبتطلع لمكانها
@@ -2771,9 +2785,10 @@ function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''))
     pits.forEach((e,k)=>{const r=e.querySelector('i').getBoundingClientRect();const cx=(r.left+r.width/2-sr.left)/z,cy=(r.top+r.height/2-sr.top)/z;
       e.style.setProperty('--fx',(hx-cx).toFixed(1)+'px');e.style.setProperty('--fy',(hy-cy).toFixed(1)+'px');e.style.setProperty('--d',(k*.14).toFixed(2)+'s')})};
   const open=()=>{if(done)return;done=true;fxClear();cls('s1',false);aim();cls('open');d.classList.add('lit');
-    fxAt(520,()=>{pits.forEach(e=>e.classList.add('b3in'));burst(st,o.big?60:36,{coins:true,r:o.big?210:160})});
-    fxAt(1000+pits.length*140,()=>cls('gone'));
-    fxAt(1450+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
+    fxAt(950,()=>cls('glowup'));
+    fxAt(1850,()=>{pits.forEach(e=>e.classList.add('b3in'));burst(st,o.big?60:36,{coins:true,r:o.big?210:160})});
+    fxAt(2350+pits.length*140,()=>cls('gone'));
+    fxAt(2800+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
   fxAt(620,()=>cls('s1'));fxAt(1250,open);d.addEventListener('click',open)}
 function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.querySelector('.stg');
   const it0=(o.items||[])[0]||{};const icon=it0.av?`<span class="av t-legend">${avIn(it0.av)}</span>`:(it0.ic||'🎁');
