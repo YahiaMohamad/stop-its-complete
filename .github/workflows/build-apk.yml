@@ -98,6 +98,9 @@ jobs:
           print([l for l in s.splitlines() if 'Orientation' in l or 'configChanges' in l or 'POST_NOTIF' in l])
           PY
 
+      - name: Stamp app version
+        run: sed -i "s/APPVER='1.0';/APPVER='1.0.${{ github.run_number }}';/" www/index.html
+
       - name: Protect game code (minify)
         run: |
           npm i --no-save esbuild@0.24 >/dev/null && node tools/minify.js www/index.html "$PWD/node_modules/esbuild" || echo "minify skipped"
