@@ -1726,7 +1726,7 @@ const _sgc=c=>_h(c+_k,7)+_h(_k+c,11),_sig=o=>_sgc(_core(o));
 const _CF=['id','coins','xp','keys','wins','games','cards','cgot','bav','lav','rareGot','lvGot','boxes','bought','wkClaim'];
 function _shadowFix(o){try{const t=localStorage.getItem('sic_s2');if(!t)return false;const [b,g]=t.split('.');const c=decodeURIComponent(escape(atob(b)));if(_sgc(c)!==g)return false;const a=JSON.parse(c);if(a[0]!==o.id)return false;_CF.forEach((k,i)=>{o[k]=a[i]});return true}catch(e){return false}}
 const CAP={coins:9999999,xp:20000000,keys:999};
-function sanitize(o){const n=(v,max)=>{v=Number(v);return isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0};o.coins=n(o.coins,CAP.coins);o.xp=n(o.xp,CAP.xp);o.keys=n(o.keys,CAP.keys);['wins','losses','games','boxes','points'].forEach(k=>o[k]=n(o[k],1e7));
+function sanitize(o){if(o.fr&&!Array.isArray(o.fr)){if(o.fr.L&&!o.frs)o.frs=o.fr;o.fr=[];o.frLost=Date.now()}if(!Array.isArray(o.fr))o.fr=[];const n=(v,max)=>{v=Number(v);return isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0};o.coins=n(o.coins,CAP.coins);o.xp=n(o.xp,CAP.xp);o.keys=n(o.keys,CAP.keys);['wins','losses','games','boxes','points'].forEach(k=>o[k]=n(o[k],1e7));
   if(o.cards&&typeof o.cards==='object')for(const k in o.cards)o.cards[k]=n(o.cards[k],999);return o}
 function load(){try{const s=JSON.parse(localStorage.getItem(SK)||localStorage.getItem(OLD));if(s){const o=Object.assign(JSON.parse(JSON.stringify(DEF)),s);o.set=Object.assign({},DEF.set,s.set||{});sanitize(o);let sv=0;try{sv=localStorage.getItem('sic_sv')}catch(e){}if((o._sig&&o._sig!==_sig(o))||(!o._sig&&sv)){o.tamper=(o.tamper||0)+1;_shadowFix(o);sanitize(o)}if(!TIMES.includes(o.set.time))o.set.time='auto';if(!['beg','easy','mid','hard','legend'].includes(o.set.diff))o.set.diff='mid';return o}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
 let P=load();
@@ -2313,10 +2313,10 @@ function onIncoming(conn){
     if(m.kind==='join'){if(NET.host&&NET.inLobby&&NET.lobby.length<7)hostBind(conn);else{conn.send({t:'deny',why:'الغرفة مقفولة أو اللعب بدأ'});setTimeout(()=>conn.close(),600)}}
     else if(String(m.kind||'').startsWith('clan_')){onClan(m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='freq'||m.kind==='facc'){onSocial(conn,m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
-    else if(m.kind==='ping'){try{conn.send({t:'pong',avatar:P.avatar,frame:curFrame(),busy:!!(G&&G.playing)})}catch(e){}setTimeout(()=>{try{conn.close()}catch(e){}},900)}
+    else if(m.kind==='ping'){if(P.frLost&&Date.now()-P.frLost<60*864e5&&fidOk(String(m.id||''))&&!P.fr.some(f=>f.id===m.id))addFriendAuto(m.name,String(m.id),m.avatar,'رجع لقائمة أصدقائك ✓');try{conn.send({t:'pong',avatar:P.avatar,frame:curFrame(),busy:!!(G&&G.playing)})}catch(e){}setTimeout(()=>{try{conn.close()}catch(e){}},900)}
     else if(m.kind==='chalnote'){onChalNote(m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='invite'){if(G&&G.playing){conn.send({t:'deny',why:P.name+' في مباراة دلوقتي'});return setTimeout(()=>conn.close(),600)}
-      ask(`${str(m.name,18)} بيتحداك! ⚔`,'عايز تدخل غرفته وتلعبوا دلوقتي؟',()=>clientBind(conn),'يلا','مش دلوقتي',()=>{conn.send({t:'deny',why:P.name+' مش فاضي دلوقتي'});setTimeout(()=>conn.close(),600)})}
+      ask(`${str(m.name,18)} بيتحداك! ⚔`,'عايز تدخل غرفته وتلعبوا دلوقتي؟',()=>clientBind(conn),'يلا','مش دلوقتي',()=>{conn.send({t:'deny',why:P.name+' مش فاضي دلوقتي'});setTimeout(()=>conn.close(),600)});{const cv=[...document.querySelectorAll('.cover.askc')].pop();if(cv){cv.classList.remove('askc');cv.classList.add('invc')}conn.on('close',()=>{if(cv&&cv.isConnected&&!NET.hostConn){cv.remove();toast('الدعوة اتلغت')}})}}
   });
 }
 function hostBind(conn){if(!NET.conns.includes(conn))NET.conns.push(conn);conn.on('data',d=>hostMsg(conn,d));conn.on('close',()=>dropClient(conn))}
@@ -3240,7 +3240,7 @@ function friends(){
 /* ====== تنويع الحروف ====== */
 /* ====== التنويع الذكي: كل حرف وخانة وسؤال (خانة+حرف) ليه «عمر» من آخر مرة اتسأل،
    واللي بقاله فترة أطول أو عمره ما اتسأل فرصته أكبر بكتير (وزن = (العمر+1)^1.5) ====== */
-function FRm(){if(!P.fr||typeof P.fr!=='object'||!P.fr.L)P.fr={n:0,L:{},C:{},Q:{}};return P.fr}
+function FRm(){if(!P.frs||typeof P.frs!=='object'||!P.frs.L)P.frs={n:0,L:{},C:{},Q:{}};return P.frs}
 function freshW(map,k){const t=map[k];const age=t==null?500:FRm().n-t;return Math.pow(Math.max(0,Math.min(age,500))+1,1.5)}
 const wL=l=>freshW(FRm().L,l),wC=c=>freshW(FRm().C,c),wQ=(c,l)=>freshW(FRm().Q,c+'|'+l);
 function freshPick(arr,wf){if(!arr||!arr.length)return undefined;const w=arr.map(x=>Math.max(1e-6,wf(x)||0));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
