@@ -427,7 +427,7 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
 .dlist b{display:block;font-family:Amiri,AmiriL,serif;font-weight:700;font-size:18px;color:#5a3f0e;line-height:1.5}.dlist p{margin:0;font-size:17px;line-height:1.9;color:#3b2f1d}
 .dfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:12px;border-top:1px solid #d8c391}
 .dsig{display:flex;flex-direction:column;align-items:center;min-width:0}.dsig small{font-family:Cairo,CairoL,sans-serif;font-size:11px;color:#9a7a33;letter-spacing:2px}
-.dsign{font-family:'Aref Ruqaa',RuqaaL,serif;font-weight:700;font-size:34px;color:#1f3a7a;transform:rotate(-5deg);line-height:1.3;margin:2px 0 -6px}.dline{display:block;width:150px;height:1px;background:#8a7346;margin-bottom:3px}
+.dsign{font-family:'Aref Ruqaa',RuqaaL,serif;font-weight:700;font-size:34px;color:#1f3a7a;transform:rotate(-3deg);line-height:1.3;margin:2px 0 -6px}.dline{display:block;width:150px;height:1px;background:#8a7346;margin-bottom:3px}
 .dseal{width:104px;height:104px;flex:none;filter:drop-shadow(0 4px 5px rgba(80,0,0,.4));transform:rotate(-10deg)}
 .nw{white-space:nowrap}.dcopy{text-align:center;font-family:Cairo,CairoL,sans-serif;font-size:12px;color:#8a7346;margin-top:14px}
 /* طريق المستويات */
@@ -633,7 +633,7 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .p3.open,.p3.rise{animation:none;transform:rotateX(8deg)}
 @keyframes p3fly{0%{transform:translateY(-420px) rotate(-30deg) rotateY(60deg) scale(.4);opacity:0}60%{opacity:1}100%{transform:none}}
 @keyframes p3idle{0%,100%{transform:rotateY(-10deg) rotateX(4deg)}50%{transform:rotateY(10deg) rotateX(-2deg)}}
-@keyframes p3shk{25%{transform:rotate(-5deg) rotateY(-12deg)}75%{transform:rotate(5deg) rotateY(12deg)}}
+@keyframes p3shk{25%{transform:rotate(-3deg) rotateY(-12deg)}75%{transform:rotate(5deg) rotateY(12deg)}}
 /* الفويل: لون أساسي + لمعة معدنية + انتفاخ الكيس */
 .p3front,.p3top,.p3back{position:absolute;left:0;right:0}
 .p3front,.p3top{background:linear-gradient(115deg,#3b1580 0%,#7b4bd6 30%,#c2185b 68%,#e0392b 100%)}
@@ -667,9 +667,7 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 /* القص */
 .p3cut{position:absolute;top:36px;right:0;left:0;height:4px;z-index:7;pointer-events:none}
 .p3cut b{position:absolute;right:0;top:0;height:4px;width:0;background:#fff;border-radius:4px;box-shadow:0 0 10px #fff,0 0 22px #ffd54f}
-.p3cut span{position:absolute;right:-14px;top:-15px;font-size:28px;opacity:0;transform:scaleX(-1)}
 .p3.cut .p3cut b{animation:cutw .6s cubic-bezier(.4,0,.6,1) forwards}
-.p3.cut .p3cut span{animation:cuts .6s cubic-bezier(.4,0,.6,1) forwards}
 /* الفتح: الطرف بيطير، والكيس بيتفتح ويبان جواه */
 .p3.open .p3top{animation:p3topf .8s cubic-bezier(.2,.8,.3,1) forwards}
 .p3.open .p3cut{opacity:0;transition:opacity .2s}
@@ -686,9 +684,22 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .p3.rise .p3logo{transform:translateY(16px) scale(.85);opacity:.35}
 .p3.rise .p3glow{transform:scale(16,9);opacity:.85}
 @keyframes p3rise{0%{transform:translateY(0) rotateX(0)}12%{transform:translateY(8px) rotateX(-6deg) scale(.98)}45%{transform:translateY(-95px) rotateX(18deg) rotateY(-16deg)}72%{transform:translateY(-150px) rotateX(-6deg) rotateY(12deg) scale(1.08)}86%{transform:translateY(-138px) rotateX(3deg) rotateY(-5deg) scale(1.04)}100%{transform:translateY(-142px) rotateX(0) rotateY(0) scale(1.06)}}
-.p3w:has(.p3.gone){transition:transform .6s cubic-bezier(.5,0,.7,.4),opacity .6s;transform:translateY(120px) scale(.85);opacity:0}
-.p3.gone .p3prize{opacity:0;transition:opacity .35s}
-.p3.gone{transition:opacity .6s;opacity:0}
+/* النهاية: الكيس بينزل ويختفي، والكارتة نفسها بتنزل للنص وتصغر وتتحول للجايزة (من غير ما تختفي وترجع) */
+.p3.gone .p3back,.p3.gone .p3mouth,.p3.gone .p3glow,.p3.gone .p3front,.p3.gone .p3shadow{transition:transform .55s cubic-bezier(.5,0,.7,.4),opacity .45s;transform:translateY(110px) scale(.9);opacity:0}
+.p3.gone .p3prize{animation:p3topit .55s cubic-bezier(.4,0,.2,1) forwards;opacity:1}
+@keyframes p3topit{0%{transform:translateY(-142px) scale(1.06);opacity:1}75%{opacity:1}100%{transform:translateY(-24px) scale(.42);opacity:0}}
+.pk .pit{transform:scale(.55)}
+.pk .pit.in{animation:pitin .45s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
+/* المقص */
+.p3cut .p3sc{position:absolute;left:100%;top:-13.5px;width:54px;height:31px;opacity:0;transform-origin:4px 18px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.p3.cut .p3cut .p3sc{animation:p3scm .6s cubic-bezier(.4,0,.6,1) forwards}
+.p3.cut .p3sc .scu{animation:p3snu .15s ease-in-out 4 alternate}
+.p3.cut .p3sc .scl{animation:p3snl .15s ease-in-out 4 alternate}
+.p3sc .scu,.p3sc .scl{transform-origin:33px 18px}
+.p3sc .scu{transform:rotate(-16deg)}.p3sc .scl{transform:rotate(16deg)}
+@keyframes p3scm{0%{opacity:0;transform:translateX(10px) rotate(-3deg) scale(.7)}10%{opacity:1;transform:translateX(0) rotate(-3deg) scale(1)}90%{opacity:1}100%{opacity:0;transform:translateX(-158px) rotate(-3deg) scale(1)}}
+@keyframes p3snu{from{transform:rotate(-16deg)}to{transform:rotate(-1deg)}}
+@keyframes p3snl{from{transform:rotate(16deg)}to{transform:rotate(1deg)}}
 </style>
 </head>
 <body>
@@ -2468,7 +2479,7 @@ function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.queryS
     <div class="p3back"><i class="p3edge"></i></div><div class="p3mouth"></div><div class="p3glow"></div>
     <div class="p3prize"><div class="p3card"><i class="p3ic">${icon}</i><b class="p3sh"></b></div></div>
     <div class="p3front"><span class="p3logo">?</span><i class="p3foil"></i><i class="p3lip"></i></div>
-    <div class="p3top"><i class="p3foil"></i></div><div class="p3cut"><b></b><span>✂️</span></div><div class="p3shadow"></div>
+    <div class="p3top"><i class="p3foil"></i></div><div class="p3cut"><b></b><svg class="p3sc" viewBox="0 0 64 36" aria-hidden="true"><defs><linearGradient id="scB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d3da"/><stop offset="1" stop-color="#7d8b95"/></linearGradient><linearGradient id="scH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a65"/><stop offset="1" stop-color="#d84315"/></linearGradient></defs><g class="scu"><path d="M33 16.2L4 16.6Q.5 17.2 3.5 18.4L33 19.4Z" fill="url(#scB)" stroke="#55626b" stroke-width=".7"/><path d="M33 17.4C38 15 40 11 43 8.5" fill="none" stroke="url(#scH)" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="50" cy="7.5" rx="8" ry="5.6" fill="none" stroke="url(#scH)" stroke-width="3.4"/></g><g class="scl"><path d="M33 16.6L4 18.6Q.5 19.4 3.5 20.2L33 19.8Z" fill="url(#scB)" stroke="#55626b" stroke-width=".7"/><path d="M33 18.6C38 21 40 25 43 27.5" fill="none" stroke="url(#scH)" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="50" cy="28.5" rx="8" ry="5.6" fill="none" stroke="url(#scH)" stroke-width="3.4"/></g><circle cx="33" cy="18" r="2.3" fill="#eceff1" stroke="#455a64" stroke-width=".9"/></svg></div><div class="p3shadow"></div>
   </div></div>${pitsHTML(o.items)}`);
   const pk=st.querySelector('.p3');let done=false;
   const out=()=>fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note));
@@ -2477,7 +2488,7 @@ function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.queryS
   fxAt(950,()=>pk.classList.add('shk'));fxAt(1400,()=>{pk.classList.remove('shk');pk.classList.add('cut')});
   fxAt(2000,()=>pk.classList.add('open'));fxAt(2350,()=>pk.classList.add('rise'));
   fxAt(3050,()=>{d.classList.add('lit');burst(st,o.rare?60:34,{r:o.rare?200:150})});
-  fxAt(3800,()=>{if(done)return;done=true;pk.classList.add('gone');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));out()});
+  fxAt(3800,()=>{if(done)return;done=true;pk.classList.add('gone');fxAt(420,()=>st.querySelectorAll('.pit').forEach(e=>e.classList.add('in')));out()});
   d.addEventListener('click',skip)}
 function cageBox(i,ok,big){return`<div class="cgw ${ok?'free':''} ${big?'big':''}"><span class="av l t-${TIER['k:'+i]}">${avIn('k:'+i)}</span>${ok?'<span class="cok">✓</span>':cageSVG(big)}</div>`}
 function cageSVG(big){const bars=Array.from({length:9},(_,k)=>{const x=10+k*11.25;return`<path d="M${x.toFixed(1)} 36V118" />`}).join(''),dome=Array.from({length:7},(_,k)=>{const x=16.5+k*12.8;return`<path d="M55 9Q${x.toFixed(1)} 14 ${x.toFixed(1)} 36" />`}).join('');
