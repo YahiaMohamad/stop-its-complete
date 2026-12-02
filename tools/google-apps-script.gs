@@ -5,14 +5,18 @@
  * المساعد الذكي (اختياري): هات مفتاح Gemini مجاني من https://aistudio.google.com/apikey
  * وحطه في Project Settings ⚙ > Script Properties باسم GEMINI_KEY
  *
- * التركيب أو التحديث:
+ * التركيب أو التحديث اليدوي:
  * 1) Extensions > Apps Script  2) امسح الكود القديم كله والصق الكود ده  3) احفظ 💾
  * 4) Deploy > Manage deployments > ✏️ > Version: New version > Deploy   (الرابط بيفضل زي ما هو)
+ *
+ * التحديث التلقائي (بيتعمل مرة واحدة): شوف الخطوات في tools/AUTO-UPDATE.md
+ * بعدها السكريبت بيشيك على GitHub كل ساعة، ولو فيه نسخة أحدث بيحدّث نفسه ويعمل New version لوحده.
  *
  * في «الكلمات»: الكلمة بتتعتمد لوحدها بس لما لاعبين حقيقيين يقبلوها بنفسهم (تصويت أو قبول في لعب جماعي)
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
+const SCRIPT_VER = 3; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
@@ -285,4 +289,40 @@ function askAI_(d) {
   if (!a) return { ok: false, err: 'ai', detail: last };
   try { sheet_(T_AI, H_AI).appendRow([new Date(), clip_(d.name, 30), id, q, clip_(a, 2000)]); } catch (x) {}
   return { ok: true, a: a };
+}
+
+
+/* ====== التحديث التلقائي من GitHub ====== */
+const AU_REPO = 'https://raw.githubusercontent.com/YahiaMohamad/stop-its-complete/main/tools/';
+const AU_DEPLOY = 'AKfycby38iuBVsC4xpjyaZYuJVR_C0ZaF1B-eXteV_3Jp6o-t5Piu9Mb_WE7aosDAiriT3bCcg'; // رقم النشر اللي في رابط /exec
+
+/** شغّل الدالة دي مرة واحدة بس من المحرر (▶ Run) عشان تفعّل التحديث التلقائي */
+function setupAutoUpdate() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'autoUpdate').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('autoUpdate').timeBased().everyHours(1).create();
+  const r = autoUpdate();
+  Logger.log('✅ التحديث التلقائي اتفعّل. ' + r);
+  return r;
+}
+
+/** بيشيك على GitHub ولو فيه نسخة أحدث بيحدّث نفسه (تقدر تشغّلها بإيدك للتحديث الفوري) */
+function autoUpdate() {
+  const get = f => { const r = UrlFetchApp.fetch(AU_REPO + f + '?t=' + Date.now(), { muteHttpExceptions: true, headers: { 'Cache-Control': 'no-cache' } }); if (r.getResponseCode() !== 200) throw new Error('GitHub ' + r.getResponseCode() + ' ' + f); return r.getContentText(); };
+  const code = get('google-apps-script.gs'), m = code.match(/const SCRIPT_VER = (\d+)/);
+  if (!m) return 'مفيش رقم نسخة في الملف';
+  const nv = Number(m[1]);
+  if (nv <= SCRIPT_VER) return 'السكريبت محدّث (نسخة ' + SCRIPT_VER + ')';
+  const man = get('appsscript.json'); JSON.parse(man);
+  const id = ScriptApp.getScriptId(), api = 'https://script.googleapis.com/v1/projects/' + id;
+  const call = (method, path, body) => {
+    const r = UrlFetchApp.fetch(api + path, { method: method, contentType: 'application/json', muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, payload: body ? JSON.stringify(body) : undefined });
+    const t = r.getContentText();
+    if (r.getResponseCode() >= 300) throw new Error('Apps Script API ' + r.getResponseCode() + ': ' + t.slice(0, 300));
+    return JSON.parse(t || '{}');
+  };
+  call('put', '/content', { files: [{ name: 'Code', type: 'SERVER_JS', source: code }, { name: 'appsscript', type: 'JSON', source: man }] });
+  const ver = call('post', '/versions', { description: 'تحديث تلقائي → نسخة ' + nv });
+  call('put', '/deployments/' + AU_DEPLOY, { deploymentConfig: { scriptId: id, versionNumber: ver.versionNumber, manifestFileName: 'appsscript', description: 'نسخة ' + nv } });
+  try { PropertiesService.getScriptProperties().setProperty('LAST_AUTO_UPDATE', new Date().toISOString() + ' → ' + nv); } catch (x) {}
+  return 'اتحدّث من ' + SCRIPT_VER + ' لـ ' + nv;
 }
