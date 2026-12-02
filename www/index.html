@@ -734,10 +734,10 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .b3glow{position:absolute;left:50%;top:20px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle,#fff8d0,rgba(255,213,79,.9) 35%,rgba(255,213,79,0) 70%);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1),opacity .4s}
 .b3floor{position:absolute;left:50%;top:286px;width:170px;height:18px;margin-left:-85px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);z-index:1;transition:opacity .5s}
 /* الفتح */
-.b3g.open .b3lid{animation:b3lid .75s cubic-bezier(.25,.9,.3,1.1) forwards}
-@keyframes b3lid{0%{transform:none}25%{transform:translateY(-26px) rotate(-6deg)}100%{transform:translate(-62px,-48px) rotate(-38deg) rotateX(48deg);opacity:.95}}
-.b3g.open .b3hole{opacity:1}
-.b3g.open .b3glow{opacity:1;transform:scale(15,6)}
+.b3g.open .b3lid{animation:b3lid .85s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes b3lid{0%{transform:none}22%{transform:translateY(-34px) rotate(-6deg) scale(1.04)}40%{transform:translate(-20px,-60px) rotate(-30deg) rotateX(30deg)}100%{transform:translate(-210px,-150px) rotate(-150deg) rotateX(70deg) scale(.7);opacity:0}}
+.b3g.open .b3hole{opacity:1;transition-delay:.2s}
+.b3g.open .b3glow{opacity:1;transform:scale(15,6);transition-delay:.3s}
 .b3g.open{animation:b3pop .35s ease-out}
 @keyframes b3pop{40%{transform:scaleY(.92) scaleX(1.05)}100%{transform:none}}
 /* الجوايز بتطلع من الفتحة في قوس */
@@ -942,6 +942,26 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 
 .wdt.dn{transform:rotateX(180deg)}
 .wdr.chk .wdt .wdf{animation:wdchk .6s ease-in-out infinite alternate}@keyframes wdchk{to{border-color:#ffb300;box-shadow:0 4px 0 #ffb300}}
+
+/* حزّر فزّر: كيبورد ثابت تحت + إحساس الضغط */
+.wdbot{position:sticky;bottom:0;z-index:20;margin:0 -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 14px);backdrop-filter:blur(2px)}
+.wdhelps{grid-template-columns:repeat(3,1fr);gap:6px}
+.wdhb{flex-direction:row;justify-content:center;gap:5px;padding:7px 4px;border-radius:14px}
+.wdhb span{font-size:17px}.wdhb b{font-size:11.5px}.wdhb small{font-size:10.5px}
+.wdt{width:min(12.6vw,52px)}
+.wdgrid{gap:6px}.wdr{gap:6px}
+.wdk.prs{animation:wdprs .16s ease-out}
+@keyframes wdprs{0%{transform:translateY(3px) scale(.94);box-shadow:0 1px 0 #cfc4b0;filter:brightness(.92)}100%{transform:none}}
+.wdpv{position:fixed;z-index:9999;transform:translate(-50%,-110%);min-width:46px;height:54px;padding:0 6px;border-radius:14px;display:grid;place-items:center;font-family:Lalezar,LalezarL;font-size:30px;background:#fff;color:#17111d;box-shadow:0 8px 20px rgba(0,0,0,.28);pointer-events:none;animation:wdpv .42s ease-out forwards}
+@keyframes wdpv{0%{opacity:0;transform:translate(-50%,-80%) scale(.6)}25%{opacity:1;transform:translate(-50%,-115%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-130%)}}
+.wdk.r{background:linear-gradient(#ef4444,#b91c1c)!important;color:#fff!important;box-shadow:0 4px 0 #7f1d1d!important;opacity:1!important}
+.wdt.in .wdf{animation:none}
+
+.wdhb i{display:flex;flex-direction:column;align-items:flex-start;font-style:normal;line-height:1.15}
+.wdhb b{white-space:nowrap}
+.wdlg{width:46px;height:46px}.wdhd h2{font-size:24px}
+.wdcat{padding:9px 14px;margin:8px 0}
+.wdt{width:min(12.6vw,52px,calc((100dvh - 470px)/6.4));min-width:38px}
 </style>
 </head>
 <body>
@@ -2365,7 +2385,7 @@ const MODES=[
  {id:'settings',ic:'⚙️',n:'الإعدادات المفيدة',rules:['📱 وضع الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة.','🔠 حجم الخط: عادي، كبير، كبير جدًا.','🎤 الإجابة بالصوت: دوس على 🎤 وخليك ضاغط وإنت بتتكلم، وسيبه لما تخلص.','🧸 وضع الصغيرين، 🔤 الحروف الصعبة، 🤫 الكلمة السرية.','كل دول مقفولين تلقائيًا وتفتحهم لو محتاجهم.'],
   steps:[['الشاشات الصغيرة','لو حاجة خارجة عن الشاشة شغّله.',()=>mkx.sw('📱 وضع الشاشات الصغيرة')],['حجم الخط','اختار الحجم المريح ليك.',()=>`<div class="mock"><div class="seg"><button style="pointer-events:none">عادي</button><button class="on" style="pointer-events:none">كبير</button><button style="pointer-events:none">كبير جدًا</button></div></div>`],['الصوت','زرار 🎤 بيظهر جنب خانة الإجابة. اضغط وخليك ضاغط واتكلم.',()=>mk.big('🎤')]]},
  {id:'gx',ic:'🔥',n:'صفّها! (إكس أو وبينجو)',rules:['لوحة مربعات، كل مربع فيه خانة وحرف مختلف. إكس أو 3×3، وبينجو 4×4.','كل واحد بدوره يختار المربع اللي عايزه ويكتب كلمة صح عشان المربع ياخد علامته.','الإجابة بتتراجع بالقاموس والبحث الذكي زي باقي اللعبة. لو اتحسبت غلط تقدر تعترض والحكم الذكي يراجعها.','لو غلط فعلًا أو الوقت خلص المحاولة بتروح والمربع بيفضل فاضي والدور بيروح لمنافسك. ولو المربع اتغلط فيه مرتين سؤاله بيتغير.','في إكس أو أول واحد يصفّ 3 ورا بعض يكسب، وفي البينجو 4 ورا بعض (صف أو عمود أو قطري).','تقدر تلعب ضد الكمبيوتر، أو مع صاحبك على نفس الموبايل، أو أونلاين، وبمستوى أسئلة من مبتدئ لأسطوري، وبوقت أو من غير وقت.']},
- {id:'wd',ic:'🧩',n:'حزّر فزّر',rules:['بتشوف الخانة وعدد حروف الكلمة بس، وعندك 6 محاولات تخمّنها.','بعد كل محاولة: 🟩 حرف صح في مكانه، 🟨 موجود بس في مكان تاني، 🟥 مش في الكلمة خالص.','أدوات المساعدة: 🔍 اكشف حرف (250)، 🧹 شيل 6 حروف غلط (150)، ➕ محاولة زيادة (300).','التخمين لازم يكون كلمة حقيقية ليها معنى بنفس عدد الحروف، حتى لو مش من نفس الخانة.','كل ما تخمّن أسرع الجايزة بتكبر، واللعبة مفتوحة طول اليوم وكل مرة كلمة جديدة.']},
+ {id:'wd',ic:'🧩',n:'حزّر فزّر',rules:['بتشوف الخانة وعدد حروف الكلمة بس، وعندك 6 محاولات تخمّنها.','بعد كل محاولة: 🟩 حرف صح في مكانه، 🟨 موجود بس في مكان تاني، 🟥 مش في الكلمة خالص.','الكلمة من 3 لـ5 حروف ومن الخانات اللي ليها إجابات واضحة، وة زي ه و ى زي ي.','أدوات المساعدة: 🔍 اكشف حرف (250)، 🧹 شيل 6 حروف غلط (150)، ➕ محاولة زيادة (300).','التخمين لازم يكون كلمة حقيقية ليها معنى بنفس عدد الحروف، حتى لو مش من نفس الخانة.','كل ما تخمّن أسرع الجايزة بتكبر، واللعبة مفتوحة طول اليوم وكل مرة كلمة جديدة.']},
  {id:'backup',ic:'☁️',n:'حسابك ونسختك الاحتياطية',rules:['تقدمك بيتحفظ تلقائيًا أونلاين برقمك (SC-…) وكود سري بيتعمل لوحده.','الرقم والكود السري موجودين في «☁️ النسخة الاحتياطية» في الإعدادات، احفظهم.','لو غيّرت موبايلك أو مسحت اللعبة: اكتب رقمك والكود السري وترجّع كل حاجة.','تقدر كمان تحفظ نسخة باسم من اختيارك وكود من اختيارك.'],
   steps:[['رقمك وكودك','بيظهروا في صفحة النسخة الاحتياطية.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div><div>🔑 482913</div></div>`],['الاسترجاع','اكتب الرقم والكود ودوس «رجّع».',()=>mk.btn('📥 رجّع نسختي','b')]]},
  {id:'share',ic:'🟢',n:'المشاركة والتصويت',rules:['بعد أي نتيجة فيه زرار «🟢 شارك على واتساب» ومعاه رابط تحميل اللعبة.','🗳 في اللعب الجماعي أي إجابة مش في القاموس ممكن تتصوّت عليها، والأغلبية تحكم، والكلمة المقبولة بتتبعت لقاموس اللاعبين.'],
@@ -2751,9 +2771,9 @@ function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''))
     pits.forEach((e,k)=>{const r=e.querySelector('i').getBoundingClientRect();const cx=(r.left+r.width/2-sr.left)/z,cy=(r.top+r.height/2-sr.top)/z;
       e.style.setProperty('--fx',(hx-cx).toFixed(1)+'px');e.style.setProperty('--fy',(hy-cy).toFixed(1)+'px');e.style.setProperty('--d',(k*.14).toFixed(2)+'s')})};
   const open=()=>{if(done)return;done=true;fxClear();cls('s1',false);aim();cls('open');d.classList.add('lit');
-    fxAt(180,()=>{pits.forEach(e=>e.classList.add('b3in'));burst(st,o.big?60:36,{coins:true,r:o.big?210:160})});
-    fxAt(650+pits.length*140,()=>cls('gone'));
-    fxAt(1100+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
+    fxAt(520,()=>{pits.forEach(e=>e.classList.add('b3in'));burst(st,o.big?60:36,{coins:true,r:o.big?210:160})});
+    fxAt(1000+pits.length*140,()=>cls('gone'));
+    fxAt(1450+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
   fxAt(620,()=>cls('s1'));fxAt(1250,open);d.addEventListener('click',open)}
 function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.querySelector('.stg');
   const it0=(o.items||[])[0]||{};const icon=it0.av?`<span class="av t-legend">${avIn(it0.av)}</span>`:(it0.ic||'🎁');
@@ -3449,7 +3469,8 @@ const GXK={xo:{n:3,name:'إكس أو 3×3',ic:'❌⭕',win:3},bingo:{n:4,name:'�
 const GXN='صفّها!';
 const GXBAND={beg:[18,999],easy:[12,999],mid:[6,40],hard:[3,9],legend:[1,3]};
 const GXT=[10,20,30,0];
-const gxShort=c=>{const n=catOf(c).name||'';return n.replace(/^(اسم|نوع|شيء) /,'')};
+const GXSN={techbrand:'موبايلات وأجهزة',fashbrand:'ماركة لبس',foodbrand:'ماركة أكل',carbrand:'ماركة عربيات',brand:'ماركة',player:'لاعب كورة',celeb:'شخص مشهور',cartoon:'كرتون',breakfast:'فطار',kitchen:'في المطبخ',school:'في المدرسة',street:'في الشارع',sea:'في البحر',house:'في البيت',expensive:'حاجة غالية',travel:'في السفر',bag:'في الشنطة',space:'في الفضاء',popular:'أكلة شعبية',wear:'بيتلبس',fly:'بيطير',sound:'ليه صوت',fear:'بيخوّف',daily:'يومي',red:'لونه أحمر',need:'مقدرش أستغنى عنه'};
+const gxShort=c=>{if(GXSN[c])return GXSN[c];const n=catOf(c).name||'';return n.replace(/^(اسم|نوع|شيء) /,'')};
 function gxLines(n){const L=[];for(let i=0;i<n;i++){L.push([...Array(n)].map((_,j)=>i*n+j));L.push([...Array(n)].map((_,j)=>j*n+i))}L.push([...Array(n)].map((_,j)=>j*n+j));L.push([...Array(n)].map((_,j)=>j*n+(n-1-j)));return L}
 /* سؤال جديد: خانة مش مستخدمة في اللوحة + حرف مش مستخدم في اللوحة + مش متسأل قريب */
 function gxQ(diff,avoidC,avoidL){const [mn,mx]=GXBAND[diff]||GXBAND.mid;const all=dictCats(),cats=all.filter(c=>!(avoidC||[]).includes(c));
@@ -3499,7 +3520,7 @@ function gxMark(o,anim){if(GX.kind==='xo')return o===0?`<svg viewBox="0 0 60 60"
   return`<span class="gxstamp p${o} ${anim?'draw':''}"><span class="av s">${avIn(GX.players[o].avatar)}</span></span>`}
 function gxHead(){return`<div class="gxhd">${GX.players.map((p,i)=>`<div class="gxpl p${i} ${GX.turn===i&&GX.win==null?'now':''} ${GX.win===i?'won':''}">
    <div class="gxav">${i===0?avHTML(P,'s'):`<span class="av s">${avIn(p.avatar)}</span>`}<i class="gxring" id="gxr${i}"></i></div>
-   <div class="gxpn"><b>${esc(i===GX.meI&&!GX.local?p.name+' (إنت)':p.name)}${p.bot?' 🤖':''}</b><small>${GX.kind==='xo'?(i===0?'<span class="cx">✕</span>':'<span class="co">◯</span>'):'<span class="dot p'+i+'"></span>'} ${GX.cells.filter(c=>c.o===i).length} مربع</small></div></div>`).join('<div class="gxvs">VS</div>')}</div>`}
+   <div class="gxpn"><b>${esc(i===GX.meI&&!GX.local?p.name+' (إنت)':p.name)}${p.bot&&!/🤖/.test(p.name)?' 🤖':''}</b><small>${GX.kind==='xo'?(i===0?'<span class="cx">✕</span>':'<span class="co">◯</span>'):'<span class="dot p'+i+'"></span>'} ${GX.cells.filter(c=>c.o===i).length} مربع</small></div></div>`).join('<div class="gxvs">VS</div>')}</div>`}
 function gxDraw(first){if(!GX)return;const n=GX.n,here=gxHere(),pick=GX.phase==='pick'&&here&&GX.win==null,who=GX.players[GX.turn];
   const cell=(x,i)=>{const taken=x.o!==-1;return`<button type="button" class="gxc ${taken?'own p'+x.o:''} ${GX.sel===i?'sel':''} ${pick&&!taken?'can':''} ${GX.line&&GX.line.includes(i)?'wl':''} ${x.f?'tried':''}" data-act="gxpick" data-arg="${i}" ${pick&&!taken?'':'tabindex="-1"'} style="--i:${i}">
     <span class="gxf"><span class="gxL">${showL(x.L)}</span><span class="gxC">${esc(gxShort(x.c))}</span>${x.f?'<i class="gxtr">✕</i>':''}</span>
@@ -3561,7 +3582,8 @@ function gxCheck(){const C=GX.cells;for(const ln of GX.lines){const o=C[ln[0]].o
   if(C.every(c=>c.o!==-1)){const a=cnt(0),b=cnt(1);return{w:GX.kind==='xo'||a===b?-1:(a>b?0:1),line:null,full:true}}
   if(!GX.lines.some(ln=>new Set(ln.map(k=>C[k].o).filter(o=>o!==-1)).size<2)){const a=cnt(0),b=cnt(1);return{w:a===b?-1:(a>b?0:1),line:null,blocked:true}}
   return null}
-function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,p=k=>[(k%n)*100+50,Math.floor(k/n)*100+50],a=p(ln[0]),b=p(ln[ln.length-1]);
+function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,cs=document.querySelectorAll('.gxc'),sr=s.getBoundingClientRect();
+  const p=k=>{const r=cs[k]&&cs[k].getBoundingClientRect();if(!r||!sr.width)return[(k%n)*100+50,Math.floor(k/n)*100+50];return[(r.left+r.width/2-sr.left)/sr.width*n*100,(r.top+r.height/2-sr.top)/sr.height*n*100]},a=p(ln[0]),b=p(ln[ln.length-1]);
   s.innerHTML=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="gxl p${GX.cells[ln[0]].o}"/>`}
 
 /* ---------- النهاية ---------- */
@@ -3570,7 +3592,7 @@ function gxEnd(r){clearInterval(GX.tm);GX.win=r.w;GX.line=r.line;GX.phase='end';
   const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;bump(GX.kind==='xo'?'xoWins':'bingoWins')}
   const op=GX.players[1-GX.meI];if(GX.online&&op&&op.id)h2hAdd(op.id,won?'w':draw?'d':'l');save();drawMe();checkAch();
   const host=$('.gxstage');if(host&&(won||loc&&!draw))burst(host,70,{r:220});
-  setTimeout(()=>{if(!GX)return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres';
+  const gid=GX.id;setTimeout(()=>{if(!GX||GX.id!==gid||SCR!=='gxplay')return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres';
     const title=draw?'تعادل!':loc?`${esc(wn.name)} كسب! 🎉`:won?'كسبت!':esc(wn.name)+' كسب';
     d.innerHTML=`<div class="card center"><div class="gxtro ${won||loc&&!draw?'w':draw?'d':'l'}">${draw?'🤝':won||loc?'🏆':'😤'}</div><h2>${title}</h2>
      <p class="mute">${r.blocked?'مفيش خط ممكن يكمل، فالأكتر مربعات كسب.':r.full&&!draw?'اللوحة خلصت والأكتر مربعات كسب.':draw?'اللوحة اتملت من غير خط.':'صفّها '+(GX.kind==='xo'?'3':'4')+' ورا بعض 🔥'}</p>
@@ -3620,15 +3642,17 @@ const WDN='حزّر فزّر';
 const wdNorm=w=>String(w||'').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
 const wdLetters=w=>[...wdNorm(w)];
 const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',250],kill:['🧹','شيل 6 حروف غلط','بيلوّن في الكيبورد 6 حروف مش في الكلمة',150],more:['➕','محاولة زيادة','بتاخد سطر سابع (مرة واحدة)',300]};
-function wdPick(){const used=new Set(P.wdu||[]);
-  for(let t=0;t<400;t++){const c=freshPick(dictCats(),wC);const list=D[catOf(c).d].split('،').map(x=>x.trim()).slice(0,180);
-    const ok=list.filter(w=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=6)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));
+const WDC=['animal','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
+function wdPick(){const used=new Set(P.wdu||[]);const pool=dictCats().filter(c=>WDC.includes(c));
+  for(let t=0;t<400;t++){const c=freshPick(pool.length?pool:dictCats(),wC);const list=D[catOf(c).d].split('،').map(x=>x.trim()).slice(0,180);
+    const ok=list.filter(w=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=5)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));
     if(!ok.length)continue;const w=ok[Math.floor(Math.random()**1.4*Math.min(ok.length,90))];useMark(c,null);return{c,w,ans:wdLetters(w)}}
   P.wdu=[];return wdPick()}
 function wordle(){if(!WD||WD.done)wdNew();else wdDraw()}
 function wdNew(){const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:[],max:6,keys:{},done:false,win:false,rev:{},more:false};
   P.wdu=(P.wdu||[]).concat(q.c+'|'+wdNorm(q.w)).slice(-3000);save();wdDraw(true)}
-function wdEval(g,ans){const n=ans.length,res=Array(n).fill('r'),left={};
+const wdEq=c=>({'ة':'ه','ى':'ي'}[c]||c);
+function wdEval(g0,a0){const g=g0.map(wdEq),ans=a0.map(wdEq),n=ans.length,res=Array(n).fill('r'),left={};
   ans.forEach((a,i)=>{if(g[i]===a)res[i]='g';else left[a]=(left[a]||0)+1});
   g.forEach((x,i)=>{if(res[i]==='g')return;if(left[x]){res[i]='y';left[x]--}});return res}
 function wdDraw(first){if(!WD)return;const n=WD.n,rows=[];
@@ -3641,15 +3665,15 @@ function wdDraw(first){if(!WD)return;const n=WD.n,rows=[];
    <div class="wdcat"><small>الخانة</small><b>${esc(catOf(WD.c).name)}</b><span>${n} حروف</span></div>
    <div class="wdgrid ${first?'intro':''}" style="--n:${n}">${rows.join('')}</div>
    ${WD.done?`<div class="wdend ${WD.win?'w':'l'}"><b>${WD.win?['🤯 عبقري!','🔥 جامد!','👏 حلو!','👍 كويس!','😅 لحقت!','😮‍💨 في آخر لحظة!','😮‍💨 في آخر لحظة!'][WD.rows.length-1]:'الكلمة كانت'}</b>${WD.win?`<span>+${WD.prize} عملة</span>`:`<span class="wdans">${esc(WD.w)}</span>`}<button class="btn y w" data-act="wdnext" style="margin-top:10px">🧩 كلمة جديدة</button></div>`
-   :`<div class="wdhelps">${Object.entries(WDH).map(([k,v])=>`<button type="button" class="wdhb" data-act="wdhelp" data-arg="${k}" ${k==='more'&&WD.more?'disabled':''}><span>${v[0]}</span><b>${v[1]}</b><small>🪙 ${v[3]}</small></button>`).join('')}</div>
-   <div class="wdkb">${WDK.map((r,i)=>`<div class="wdkr">${i===2?'<button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok">إدخال</button>':''}${r.map(key).join('')}${i===2?'<button type="button" class="wdk wide" data-act="wdkey" data-arg="del">⌫</button>':''}</div>`).join('')}</div>`}
+   :`<div class="wdbot"><div class="wdhelps">${Object.entries(WDH).map(([k,v])=>`<button type="button" class="wdhb" data-act="wdhelp" data-arg="${k}" ${k==='more'&&WD.more?'disabled':''}><span>${v[0]}</span><i><b>${{rev:'اكشف حرف',kill:'امسح 6 حروف',more:'محاولة +1'}[k]}</b><small>🪙 ${v[3]}</small></i></button>`).join('')}</div>
+   <div class="wdkb">${WDK.map((r,i)=>`<div class="wdkr">${i===2?'<button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok">إدخال</button>':''}${r.map(key).join('')}${i===2?'<button type="button" class="wdk wide" data-act="wdkey" data-arg="del">⌫</button>':''}</div>`).join('')}</div></div>`}
    <p class="small mute center" style="margin:10px 0 0">🟩 صح في مكانه · 🟨 موجود في مكان تاني · 🟥 مش في الكلمة</p></div>`,'wordle')}
 const wdLogo=()=>`<svg viewBox="0 0 64 64" class="wdlg"><rect x="2" y="6" width="60" height="56" rx="14" fill="#123"/><rect x="2" y="2" width="60" height="56" rx="14" fill="#1f2a44"/>${[['#22c55e','ح'],['#f5b301','ز'],['#ef4444','ر']].map(([c,l],i)=>`<g transform="translate(${44-i*17} 18)"><rect x="-7" y="-1" width="15" height="17" rx="4" fill="#0b1220" opacity=".5"/><rect x="-7.5" y="-3" width="15" height="17" rx="4" fill="${c}"/><text x="0" y="9.5" text-anchor="middle" font-family="Lalezar,LalezarL" font-size="12" fill="#fff">${l}</text></g>`).join('')}<rect x="10" y="40" width="44" height="8" rx="4" fill="#2f3b5c"/><rect x="10" y="40" width="26" height="8" rx="4" fill="#22c55e"/></svg>`;
 function wdType(k){if(!WD||WD.done||WD.busy)return;
   if(k==='del'){WD.cur.pop();return wdRowRedraw()}
   if(k==='ok'){if(WD.cur.length<WD.n){const r=$('#wdr'+WD.rows.length);if(r){r.classList.remove('shk');void r.offsetWidth;r.classList.add('shk')}return toast(`الكلمة ${WD.n} حروف`)}return wdCheck()}
   if(WD.cur.length>=WD.n)return;WD.cur.push(wdNorm(k)||k);wdRowRedraw()}
-function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
+function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);if(ch&&!was&&i===WD.cur.length-1){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}})}
 /* التخمين لازم يكون كلمة حقيقية (أي كلمة ليها معنى، حتى لو من خانة تانية) */
 let WDSET=null;const wdKey=w=>wdNorm(w).replace(/ة/g,'ه').replace(/ى/g,'ي');
@@ -3667,7 +3691,7 @@ async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);WD.busy=
   if(ok!==true){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast(ok===false?'🤔 «'+g.join('')+'» مش كلمة معروفة، جرّب كلمة حقيقية':'📡 مش لاقيينها في القاموس ومحتاجين نت نتأكد منها')}
   wdSubmit()}
 function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans);WD.rows.push({g,r});WD.cur=[];WD.just=WD.rows.length-1;
-  g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]],cur={g:3,y:2,r:1}[WD.keys[x]]||0;if(o>cur)WD.keys[x]=r[i]});
+  g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]];[x].concat({'ه':['ة'],'ة':['ه'],'ي':['ى'],'ى':['ي']}[x]||[]).forEach(k=>{const cur={g:3,y:2,r:1}[WD.keys[k]]||0;if(o>cur&&!(o===1&&WD.ans.map(wdEq).includes(wdEq(k))))WD.keys[k]=r[i]})});
   const win=r.every(x=>x==='g'),out=WD.rows.length>=WD.max;
   if(win||out){WD.done=true;WD.win=win;P.st=P.st||{};
     if(win){WD.prize=[120,90,70,50,35,25,20][WD.rows.length-1]||20;addCoins(WD.prize);P.xp+=30+(7-WD.rows.length)*10;bump('wdWins');P.st.wdStreak=(P.st.wdStreak||0)+1;maxSt('wdBest',P.st.wdStreak)}
@@ -3680,6 +3704,8 @@ function wdHelp(k){if(!WD||WD.done||!WDH[k])return;const cost=WDH[k][3];if(k==='
   if(k==='kill'){const pool=WDK.flat().filter(x=>!WD.ans.includes(x)&&!WD.keys[x]);if(!pool.length)return toast('مفيش حروف غلط تانية');shuffle(pool).slice(0,6).forEach(x=>WD.keys[x]='r')}
   if(k==='more'){WD.max=7;WD.more=true}
   P.coins-=cost;bump('wdHelps');save();drawMe();toast(`${WDH[k][0]} ${WDH[k][1]} (−${cost} عملة)`);wdDraw()}
+document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk');if(!k)return;k.classList.remove('prs');void k.offsetWidth;k.classList.add('prs');try{navigator.vibrate&&navigator.vibrate(7)}catch(x){}
+  if(k.dataset.arg&&k.dataset.arg.length===1){const r=k.getBoundingClientRect(),b=document.createElement('div');b.className='wdpv';b.textContent=k.dataset.arg;b.style.left=(r.left+r.width/2)+'px';b.style.top=r.top+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),420)}},{passive:true});
 document.addEventListener('keydown',e=>{if(SCR!=='wordle'||!WD||WD.done)return;if(e.key==='Enter')wdType('ok');else if(e.key==='Backspace')wdType('del');else if(/^[ء-ي]$/.test(e.key))wdType(e.key)});
 Object.assign(A,{wordle:()=>wordle(),wdkey:k=>wdType(k),wdnext:()=>wdNew(),wdhelp:k=>wdHelp(k)});
 
