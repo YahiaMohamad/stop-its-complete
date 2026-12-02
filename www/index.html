@@ -941,6 +941,7 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .qnav button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 
 .wdt.dn{transform:rotateX(180deg)}
+.wdr.chk .wdt .wdf{animation:wdchk .6s ease-in-out infinite alternate}@keyframes wdchk{to{border-color:#ffb300;box-shadow:0 4px 0 #ffb300}}
 </style>
 </head>
 <body>
@@ -2364,7 +2365,7 @@ const MODES=[
  {id:'settings',ic:'⚙️',n:'الإعدادات المفيدة',rules:['📱 وضع الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة.','🔠 حجم الخط: عادي، كبير، كبير جدًا.','🎤 الإجابة بالصوت: دوس على 🎤 وخليك ضاغط وإنت بتتكلم، وسيبه لما تخلص.','🧸 وضع الصغيرين، 🔤 الحروف الصعبة، 🤫 الكلمة السرية.','كل دول مقفولين تلقائيًا وتفتحهم لو محتاجهم.'],
   steps:[['الشاشات الصغيرة','لو حاجة خارجة عن الشاشة شغّله.',()=>mkx.sw('📱 وضع الشاشات الصغيرة')],['حجم الخط','اختار الحجم المريح ليك.',()=>`<div class="mock"><div class="seg"><button style="pointer-events:none">عادي</button><button class="on" style="pointer-events:none">كبير</button><button style="pointer-events:none">كبير جدًا</button></div></div>`],['الصوت','زرار 🎤 بيظهر جنب خانة الإجابة. اضغط وخليك ضاغط واتكلم.',()=>mk.big('🎤')]]},
  {id:'gx',ic:'🔥',n:'صفّها! (إكس أو وبينجو)',rules:['لوحة مربعات، كل مربع فيه خانة وحرف مختلف. إكس أو 3×3، وبينجو 4×4.','كل واحد بدوره يختار المربع اللي عايزه ويكتب كلمة صح عشان المربع ياخد علامته.','الإجابة بتتراجع بالقاموس والبحث الذكي زي باقي اللعبة. لو اتحسبت غلط تقدر تعترض والحكم الذكي يراجعها.','لو غلط فعلًا أو الوقت خلص المحاولة بتروح والمربع بيفضل فاضي والدور بيروح لمنافسك. ولو المربع اتغلط فيه مرتين سؤاله بيتغير.','في إكس أو أول واحد يصفّ 3 ورا بعض يكسب، وفي البينجو 4 ورا بعض (صف أو عمود أو قطري).','تقدر تلعب ضد الكمبيوتر، أو مع صاحبك على نفس الموبايل، أو أونلاين، وبمستوى أسئلة من مبتدئ لأسطوري، وبوقت أو من غير وقت.']},
- {id:'wd',ic:'🧩',n:'حزّر فزّر',rules:['بتشوف الخانة وعدد حروف الكلمة بس، وعندك 6 محاولات تخمّنها.','بعد كل محاولة: 🟩 حرف صح في مكانه، 🟨 موجود بس في مكان تاني، 🟥 مش في الكلمة خالص.','أدوات المساعدة: 🔍 اكشف حرف (250)، 🧹 شيل 6 حروف غلط (150)، ➕ محاولة زيادة (300).','كل ما تخمّن أسرع الجايزة بتكبر، واللعبة مفتوحة طول اليوم وكل مرة كلمة جديدة.']},
+ {id:'wd',ic:'🧩',n:'حزّر فزّر',rules:['بتشوف الخانة وعدد حروف الكلمة بس، وعندك 6 محاولات تخمّنها.','بعد كل محاولة: 🟩 حرف صح في مكانه، 🟨 موجود بس في مكان تاني، 🟥 مش في الكلمة خالص.','أدوات المساعدة: 🔍 اكشف حرف (250)، 🧹 شيل 6 حروف غلط (150)، ➕ محاولة زيادة (300).','التخمين لازم يكون كلمة حقيقية ليها معنى بنفس عدد الحروف، حتى لو مش من نفس الخانة.','كل ما تخمّن أسرع الجايزة بتكبر، واللعبة مفتوحة طول اليوم وكل مرة كلمة جديدة.']},
  {id:'backup',ic:'☁️',n:'حسابك ونسختك الاحتياطية',rules:['تقدمك بيتحفظ تلقائيًا أونلاين برقمك (SC-…) وكود سري بيتعمل لوحده.','الرقم والكود السري موجودين في «☁️ النسخة الاحتياطية» في الإعدادات، احفظهم.','لو غيّرت موبايلك أو مسحت اللعبة: اكتب رقمك والكود السري وترجّع كل حاجة.','تقدر كمان تحفظ نسخة باسم من اختيارك وكود من اختيارك.'],
   steps:[['رقمك وكودك','بيظهروا في صفحة النسخة الاحتياطية.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div><div>🔑 482913</div></div>`],['الاسترجاع','اكتب الرقم والكود ودوس «رجّع».',()=>mk.btn('📥 رجّع نسختي','b')]]},
  {id:'share',ic:'🟢',n:'المشاركة والتصويت',rules:['بعد أي نتيجة فيه زرار «🟢 شارك على واتساب» ومعاه رابط تحميل اللعبة.','🗳 في اللعب الجماعي أي إجابة مش في القاموس ممكن تتصوّت عليها، والأغلبية تحكم، والكلمة المقبولة بتتبعت لقاموس اللاعبين.'],
@@ -3644,12 +3645,27 @@ function wdDraw(first){if(!WD)return;const n=WD.n,rows=[];
    <div class="wdkb">${WDK.map((r,i)=>`<div class="wdkr">${i===2?'<button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok">إدخال</button>':''}${r.map(key).join('')}${i===2?'<button type="button" class="wdk wide" data-act="wdkey" data-arg="del">⌫</button>':''}</div>`).join('')}</div>`}
    <p class="small mute center" style="margin:10px 0 0">🟩 صح في مكانه · 🟨 موجود في مكان تاني · 🟥 مش في الكلمة</p></div>`,'wordle')}
 const wdLogo=()=>`<svg viewBox="0 0 64 64" class="wdlg"><rect x="2" y="6" width="60" height="56" rx="14" fill="#123"/><rect x="2" y="2" width="60" height="56" rx="14" fill="#1f2a44"/>${[['#22c55e','ح'],['#f5b301','ز'],['#ef4444','ر']].map(([c,l],i)=>`<g transform="translate(${44-i*17} 18)"><rect x="-7" y="-1" width="15" height="17" rx="4" fill="#0b1220" opacity=".5"/><rect x="-7.5" y="-3" width="15" height="17" rx="4" fill="${c}"/><text x="0" y="9.5" text-anchor="middle" font-family="Lalezar,LalezarL" font-size="12" fill="#fff">${l}</text></g>`).join('')}<rect x="10" y="40" width="44" height="8" rx="4" fill="#2f3b5c"/><rect x="10" y="40" width="26" height="8" rx="4" fill="#22c55e"/></svg>`;
-function wdType(k){if(!WD||WD.done)return;
+function wdType(k){if(!WD||WD.done||WD.busy)return;
   if(k==='del'){WD.cur.pop();return wdRowRedraw()}
-  if(k==='ok'){if(WD.cur.length<WD.n){const r=$('#wdr'+WD.rows.length);if(r){r.classList.remove('shk');void r.offsetWidth;r.classList.add('shk')}return toast(`الكلمة ${WD.n} حروف`)}return wdSubmit()}
+  if(k==='ok'){if(WD.cur.length<WD.n){const r=$('#wdr'+WD.rows.length);if(r){r.classList.remove('shk');void r.offsetWidth;r.classList.add('shk')}return toast(`الكلمة ${WD.n} حروف`)}return wdCheck()}
   if(WD.cur.length>=WD.n)return;WD.cur.push(wdNorm(k)||k);wdRowRedraw()}
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);if(ch&&!was&&i===WD.cur.length-1){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}})}
+/* التخمين لازم يكون كلمة حقيقية (أي كلمة ليها معنى، حتى لو من خانة تانية) */
+let WDSET=null;const wdKey=w=>wdNorm(w).replace(/ة/g,'ه').replace(/ى/g,'ي');
+function wdSet(){if(WDSET)return WDSET;WDSET=new Set();for(const d in D)String(D[d]).split('،').forEach(x=>String(x).split(/\s+/).forEach(t=>{t=t.replace(/^(و|ب)?ال(?=...)/,m=>m);const k=wdKey(t);if(k.length>=2)WDSET.add(k);if(/^ال../.test(k))WDSET.add(k.slice(2))}));
+  'كبير صغير جميل حلو وحش طويل قصير سريع بطيء جديد قديم سعيد حزين قوي ضعيف غني فقير حار بارد سخن ساقع نظيف وسخ قريب بعيد كتير قليل عالي واطي واسع ضيق تقيل خفيف غالي رخيص صعب سهل ذكي شاطر كسلان جوعان عطشان تعبان فرحان زعلان نايم صاحي مبسوط هادي عصبي طيب شرير صادق كداب كريم بخيل شجاع جبان أبيض أسود أحمر أخضر أصفر أزرق بني رمادي وردي بنفسجي برتقالي ذهبي فضي يوم ليل نهار صبح ضهر عصر مغرب عشا ساعة دقيقة ثانية أسبوع شهر سنة امبارح النهارده بكرة دلوقتي بيت شارع مدينة قرية بلد دنيا عالم سما أرض بحر نهر جبل صحرا شجرة ورد زرع مطر شمس قمر نجمة سحاب هوا نار مية تراب حجر رمل ثلج برق رعد ريح أب أم أخ أخت ابن بنت جد جدة عم خال عمة خالة ولد راجل ست طفل صاحب حبيب جار عيلة ناس قلب عين ودن أنف بق سنة لسان إيد رجل راس شعر وش ضهر بطن كتف صباع ركبة دم عضم جلد كلام صوت كلمة حرف رقم اسم سؤال جواب حب فرح حزن خوف غضب أمل حلم فكرة سر قصة حكاية لعبة كورة جري مشي نوم أكل شرب لبس بيع شرا كتب قرا لعب ضحك عيط رسم غنا رقص سفر شغل علم درس امتحان نجاح باب شباك حيطة سقف أوضة مطبخ حمام سلم كرسي ترابيزة سرير مكتب كتاب قلم ورقة شنطة موبايل تليفون فلوس عربية قطر طيارة مركب عجلة طريق كوبري محطة مدرسة جامعة مستشفى جامع كنيسة سوق محل مطعم قهوة نادي ملعب حديقة جنينة سجن قصر برج خير شر حق عدل سلام حرب نصر صبر شكر ذنب عيد فرح زفاف هدية جايزة كنز ذهب فضة ملح سكر عسل لبن عيش رز لحمة فراخ سمك بيض جبنة فول طعمية شاي قهوة عصير ميه كاس فنجان طبق معلقة شوكة سكينة حلة'.split(' ').forEach(t=>WDSET.add(wdKey(t)));
+  for(const c in (P.learned||{}))(P.learned[c]||[]).forEach(k=>String(k).split(/\s+/).forEach(t=>WDSET.add(wdKey(t))));return WDSET}
+const WDWEB={};
+async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(WD.w)===k)return true;if(k in WDWEB)return WDWEB[k];
+  const vars=[...new Set([w,w.replace(/ه$/,'ة'),w.replace(/ة$/,'ه'),w.replace(/ي$/,'ى'),'ال'+w])].map(encodeURIComponent).join('|');
+  const hit=async host=>{const j=await wiki('action=query&redirects=1&titles='+vars,4500,host);return Object.values((j.query||{}).pages||{}).some(pg=>!('missing' in pg)&&!('invalid' in pg))};
+  const r=await anyTrue([hit('ar.wiktionary.org').then(v=>v||Promise.reject()),hit('ar.wikipedia.org').then(v=>v||Promise.reject()),hit('arz.wikipedia.org').then(v=>v||Promise.reject())]);
+  const ok=r===true?true:r===false?false:null;if(ok!==null)WDWEB[k]=ok;return ok}
+async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);WD.busy=1;const row=$('#wdr'+WD.rows.length);if(row)row.classList.add('chk');
+  const ok=await wdReal(g);WD.busy=0;if(row)row.classList.remove('chk');
+  if(ok!==true){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast(ok===false?'🤔 «'+g.join('')+'» مش كلمة معروفة، جرّب كلمة حقيقية':'📡 مش لاقيينها في القاموس ومحتاجين نت نتأكد منها')}
+  wdSubmit()}
 function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans);WD.rows.push({g,r});WD.cur=[];WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]],cur={g:3,y:2,r:1}[WD.keys[x]]||0;if(o>cur)WD.keys[x]=r[i]});
   const win=r.every(x=>x==='g'),out=WD.rows.length>=WD.max;
