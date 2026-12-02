@@ -778,6 +778,100 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .mini.lland{animation:lland .45s cubic-bezier(.3,1.7,.5,1)}
 @keyframes lland{0%{transform:scale(1.25)}100%{transform:scale(1)}}
 #toast{transition:transform .38s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+
+/* ====== بينجو و إكس أو كومبليت ====== */
+.gxhero h2{margin:0 0 4px}
+.gxtabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.gxtab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px 12px;border-radius:20px;border:2px solid transparent;background:var(--card,#fff);box-shadow:0 6px 0 rgba(0,0,0,.08),0 10px 22px rgba(0,0,0,.08);font:inherit;color:inherit;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.gxtab.on{border-color:#ffb300;transform:translateY(-3px);box-shadow:0 9px 0 rgba(255,179,0,.35),0 14px 26px rgba(255,150,0,.2)}
+.gxtab b{font-size:15px}.gxtab small{opacity:.7;font-size:12px}
+.gxmi{width:46px;height:46px;color:var(--ink,#17111d)}
+.mopts.g2{grid-template-columns:1fr 1fr}
+.gxwrap{max-width:440px;margin:0 auto;overflow-x:clip;overflow-y:visible}
+.gxhd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.gxpl{flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:18px;background:var(--card,#fff);box-shadow:0 4px 0 rgba(0,0,0,.07);border:2px solid transparent;transition:all .3s;min-width:0}
+.gxpl.p1{flex-direction:row-reverse;text-align:end}
+.gxpl.now{border-color:currentColor;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.gxpl.p0{color:#ff3d5a}.gxpl.p1{color:#2f7bff}
+.xo .gxpl.p0,.bingo .gxpl.p0{color:#ff3d5a}.bingo .gxpl.p0{color:#ff9800}.bingo .gxpl.p1{color:#2f7bff}
+.gxpn{min-width:0;color:var(--ink,#17111d)}.gxpn b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gxpn small{font-size:12px;opacity:.8}
+.cx{color:#ff3d5a;font-weight:900}.co{color:#2f7bff;font-weight:900}
+.dot.p0,.dot.p1{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}.dot.p0{background:#ff9800}.dot.p1{background:#2f7bff}
+.gxav{position:relative;flex:none}
+.gxring{position:absolute;inset:-5px;border-radius:50%;--p:100;background:conic-gradient(currentColor calc(var(--p)*1%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 60%,#000 61%);mask:radial-gradient(circle,transparent 60%,#000 61%);opacity:0;transition:opacity .3s}
+.gxpl.now .gxring{opacity:1}
+.gxpl.won{animation:gxwon 1s ease-in-out infinite}
+@keyframes gxwon{50%{transform:translateY(-4px) scale(1.03)}}
+.gxvs{font-family:Lalezar,LalezarL;font-size:18px;color:#ffb300;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.gxst{text-align:center;margin:8px 0 10px;font-weight:800;min-height:22px}
+/* اللوحة 3D */
+.gxstage{perspective:1100px;padding:4px 2px 18px}
+.gxboard{position:relative;perspective:700px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;padding:12px;border-radius:24px;transform:rotateX(14deg);transform-origin:50% 80%;
+ background:linear-gradient(160deg,#2b1d4a,#17111d);box-shadow:0 2px 0 #3d2a66 inset,0 10px 0 #0d0812,0 22px 36px rgba(0,0,0,.35)}
+.gxboard.intro{animation:gxin .7s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes gxin{from{transform:rotateX(55deg) translateY(40px) scale(.85);opacity:0}}
+.gxboard.intro .gxc{animation:gxcin .5s cubic-bezier(.3,1.5,.5,1) calc(.25s + var(--i)*.04s) both}
+@keyframes gxcin{from{transform:translateY(-30px) scale(.6);opacity:0}}
+.gxc{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:16px;font:inherit;cursor:default;background:none;transform-style:preserve-3d;transition:transform .25s}
+.gxc .gxf,.gxc .gxb{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gxc .gxf{background:linear-gradient(160deg,#fffdf5,#ffe9b8);box-shadow:0 5px 0 #c98a00,0 8px 12px rgba(0,0,0,.3),inset 0 2px 0 #fff;color:#17111d;gap:2px}
+.gxc .gxb{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,#eef1f6);box-shadow:0 5px 0 #9aa5b4,0 8px 12px rgba(0,0,0,.3),inset 0 2px 0 #fff}
+.gxc.own{transform:rotateY(180deg)}
+.gxc.own.p0 .gxb{background:linear-gradient(160deg,#fff2f4,#ffd6dd);box-shadow:0 5px 0 #d81b46,0 8px 14px rgba(216,27,70,.35),inset 0 2px 0 #fff}
+.gxc.own.p1 .gxb{background:linear-gradient(160deg,#eef5ff,#cfe2ff);box-shadow:0 5px 0 #1e5fd6,0 8px 14px rgba(30,95,214,.35),inset 0 2px 0 #fff}
+.bingo .gxc.own.p0 .gxb{background:linear-gradient(160deg,#fff8e6,#ffe0a3);box-shadow:0 5px 0 #e08a00,0 8px 14px rgba(224,138,0,.35),inset 0 2px 0 #fff}
+.gxL{font-family:Lalezar,LalezarL;font-size:30px;line-height:1;color:#c2185b;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+.n4 .gxL{font-size:24px}
+.gxC{font-size:11.5px;font-weight:800;line-height:1.15;text-align:center;padding:0 4px;max-height:2.4em;overflow:hidden}
+.n4 .gxC{font-size:10px}
+.gxc.can{cursor:pointer}
+.gxc.can:hover,.gxc.can:focus-visible{transform:translateY(-4px)}
+.gxc.can .gxf{animation:gxcan 2.4s ease-in-out infinite}
+@keyframes gxcan{50%{box-shadow:0 5px 0 #c98a00,0 10px 18px rgba(255,179,0,.55),inset 0 2px 0 #fff}}
+.gxc.sel{transform:translateY(-8px) scale(1.06);z-index:2}
+.gxc.sel .gxf{background:linear-gradient(160deg,#fff,#ffd54f);box-shadow:0 7px 0 #b07800,0 0 0 3px #ffb300,0 14px 24px rgba(255,160,0,.5),inset 0 2px 0 #fff}
+.gxc.bad .gxf{animation:gxbad .5s ease}
+@keyframes gxbad{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gxc.bad .gxf{background:linear-gradient(160deg,#fff,#ffcdd2)}
+.gxc.wl .gxb{animation:gxwl 1s ease-in-out infinite}
+@keyframes gxwl{50%{filter:brightness(1.15) drop-shadow(0 0 10px #ffd54f)}}
+.gxc.own:has(.draw){animation:gxflip .6s cubic-bezier(.3,1.3,.5,1)}
+@keyframes gxflip{from{transform:rotateY(0) translateY(-10px)}to{transform:rotateY(180deg)}}
+.gxw{position:absolute;bottom:4px;left:3px;right:3px;font-size:9.5px;font-weight:800;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.gxx,.gxo{width:62%;height:62%;fill:none;stroke-linecap:round}
+.gxx path{stroke:#ff3d5a;stroke-width:10;filter:drop-shadow(0 3px 0 #b3123a)}
+.gxo circle{stroke:#2f7bff;stroke-width:9;filter:drop-shadow(0 3px 0 #1748a8)}
+.gxx.draw path{stroke-dasharray:43;stroke-dashoffset:43;animation:gxdr .3s .35s ease-out forwards}.gxx.draw path+path{animation-delay:.6s}
+.gxo.draw circle{stroke-dasharray:101;stroke-dashoffset:101;animation:gxdr .55s .35s ease-out forwards;transform:rotate(-90deg);transform-origin:center}
+@keyframes gxdr{to{stroke-dashoffset:0}}
+.gxstamp{width:66%;height:66%;border-radius:50%;display:grid;place-items:center;position:relative}
+.gxstamp.p0{background:radial-gradient(circle at 35% 30%,#ffe082,#ff9800 70%);box-shadow:0 4px 0 #c66a00,inset 0 -3px 6px rgba(0,0,0,.2)}
+.gxstamp.p1{background:radial-gradient(circle at 35% 30%,#bbdefb,#2f7bff 70%);box-shadow:0 4px 0 #1748a8,inset 0 -3px 6px rgba(0,0,0,.2)}
+.gxstamp .av{width:78%;height:78%;border:0;background:none}
+.gxstamp.draw{animation:gxstamp .55s .3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes gxstamp{from{transform:scale(2.2) rotate(-25deg);opacity:0}60%{opacity:1}}
+.gxline{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none;overflow:visible;z-index:5}
+.gxl{stroke-width:14;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:gxdr .7s ease-out forwards;filter:drop-shadow(0 0 8px #fff)}
+.gxl.p0{stroke:#ff3d5a}.gxl.p1{stroke:#2f7bff}.bingo .gxl.p0{stroke:#ff9800}
+/* لوحة السؤال */
+.gxq{margin-top:4px;padding:12px;border-radius:20px;background:var(--card,#fff);box-shadow:0 6px 0 rgba(0,0,0,.08),0 12px 26px rgba(0,0,0,.12);animation:gxqin .35s cubic-bezier(.2,.9,.3,1.2);border:2px solid #ffb300}
+.gxq.op{border-color:transparent;opacity:.95}
+.gxq.warn{border-color:var(--bad,#e53935);animation:gxwarn .6s ease-in-out infinite alternate}
+@keyframes gxwarn{to{box-shadow:0 0 0 4px rgba(229,57,53,.2),0 12px 26px rgba(0,0,0,.12)}}
+@keyframes gxqin{from{transform:translateY(20px);opacity:0}}
+.gxqh{display:flex;align-items:center;gap:10px}
+.gxqh small{display:block}.gxqh b{font-size:19px}
+.gxqL{width:52px;height:52px;flex:none;border-radius:15px;display:grid;place-items:center;font-family:Lalezar,LalezarL;font-size:32px;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc233 55%,#c98a00);border:3px solid #17111d;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.gxclk{font-family:Lalezar,LalezarL;font-size:30px;min-width:44px;text-align:center}
+.gxtyping{display:flex;gap:6px;justify-content:center;padding:14px 0 4px;min-height:40px;align-items:center}
+.gxtyping i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.4;animation:gxty 1s ease-in-out infinite}.gxtyping i:nth-child(2){animation-delay:.15s}.gxtyping i:nth-child(3){animation-delay:.3s}
+@keyframes gxty{30%{opacity:1;transform:translateY(-5px)}}
+.gxbw{font-size:20px;animation:gxqin .3s ease}
+.gxres .card{max-width:340px;animation:gxqin .45s cubic-bezier(.2,.9,.3,1.3)}
+.gxtro{font-size:76px;line-height:1;margin:6px 0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.gxtro.w{animation:gxtro 1.2s ease-in-out infinite}
+@keyframes gxtro{50%{transform:translateY(-8px) rotate(-6deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.gxboard{transform:none}.gxc.own:has(.draw){animation:none}}
 </style>
 </head>
 <body>
@@ -1142,7 +1236,7 @@ function home(){
    <button class="tile" data-act="setup" data-arg="mix"><span>🎲</span><b>الجيم العشوائي</b><small>كل خانة بحرف مختلف</small></button>
    <button class="tile" data-act="journey"><span>🗺</span><b>رحلة الخريطة</b><small>⭐ ${jStars()} · ${STAGES.length} مدينة</small></button>
    ${P.kids?'':`<button class="tile" data-act="rescue"><span>🆘</span><b>أنقذه!</b><small>${SCN.length} نوع خطر</small></button>`}
-   <button class="tile" data-act="chain"><span>🔗</span><b>سلسلة الكلمات</b><small>أطول سلسلة ${(P.st||{}).chainBest||0}</small></button>
+   <button class="tile gxtile" data-act="gx"><span>🎯</span><b>بينجو و إكس أو</b><small>جديد ✨ ضد الكمبيوتر أو صاحبك</small></button><button class="tile" data-act="chain"><span>🔗</span><b>سلسلة الكلمات</b><small>أطول سلسلة ${(P.st||{}).chainBest||0}</small></button>
    <button class="tile" data-act="lightning"><span>⚡</span><b>سرعة البرق</b><small>أعلى نتيجة ${(P.st||{}).lightBest||0}</small></button>
    <button class="tile" data-act="daily"><span>★</span><b>التحدي اليومي</b><small>${dd!=null?cdInline():'✅ متاح دلوقتي'}</small></button>
    <button class="tile" data-act="avatars"><span>🛍</span><b>المتجر</b><small>أفاتارات وكروت قوة</small></button>
@@ -1172,7 +1266,7 @@ function setup(mode){
   ${mode==='local'?`<div class="card"><h3 style="margin-bottom:6px">اللاعبين</h3><p class="small mute" style="margin-top:0">كل واحد يكتب اسمه. في دوره بس هيشوف الحرف، والباقيين ميعرفوش.</p>
    ${P.locals.map((f,i)=>`<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="av s">${i===0?avIn(P.avatar):AVS[(i+3)%AVS.length]}</span><input type="text" value="${esc(f)}" data-loc="${i}" maxlength="16" placeholder="اسم اللاعب ${i+1}" style="flex:1">${i>0?`<button class="btn g sm" data-act="delloc" data-arg="${i}" aria-label="حذف">✕</button>`:''}</div>`).join('')}
    ${P.locals.length<8?`<button class="btn g sm" data-act="addloc">+ إضافة لاعب</button>`:''}</div>`:''}
-  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['mix','🎲 عشوائي سريع']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
+  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['mix','🎲 عشوائي سريع'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس). الوقت والمستوى من شاشة بينجو و إكس أو.',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
   ${['bots','local','teams','mix'].includes(mode)?`<div class="card"><h3 style="margin-bottom:8px">قواعد إضافية</h3><div class="chips"><button class="chip ${s.uniq?'on':''}" data-act="uniqtg">🧠 دماغ تانية: المكرر = صفر</button><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${['solo','journey'].includes(mode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${mode==='online'&&!DUELK.includes(s.omode||'classic')?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
@@ -1538,7 +1632,7 @@ function dropClient(conn){NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=
   else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);checkAll()}}}
 const lobbyMsg=()=>({t:'lobby',players:[{name:P.name,avatar:P.avatar,host:true,id:P.id}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
 const resolveCatsPreview=()=>P.set.catMode==='manual'?P.set.cats.map(c=>catOf(c).name):['عشوائي ('+P.set.rcount+')'];
-function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(sbHostMsg(conn,d))return;
+function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(gxHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
   if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({id:fidOk(d.id)?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkm]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id))addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
   else if(d.t==='words')mergeWords(d)
   else if(d.t==='deny'){toast(str(d.why,60));NET.inviting=null;dropClient(conn);conn.close()}
@@ -1554,6 +1648,7 @@ function clientBind(conn){if(NET.host){netAll({t:'deny',why:'المضيف قفل
   conn.send({t:'hello',name:P.name,avatar:P.avatar,id:P.id});conn.send(wordsPack());NET.lobby=[];clientLobby()}
 function clientMsg(d){if(!d||typeof d!=='object')return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   if(d.t==='chfin'){const meI=(CH&&CH.par&&CH.par.meI)||1;return chShowFin(d.res||[],meI)}
+  if(gxNet(d))return;
   if(sbClientMsg(d))return;
   if(d.t==='words')mergeWords(d);
   else if(d.t==='lobby'){NET.lobby=(d.players||[]).slice(0,8).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),host:!!p.host,id:fidOk(p.id)?p.id:''}));const h=NET.lobby.find(p=>p.host);if(h&&NET.joinCode&&h.id==='SC-'+NET.joinCode){addFriendAuto(h.name,h.id,h.avatar,'بقى صاحبك 🤝');NET.joinCode=null}NET.linfo=d;if(SCR==='clobby'||SCR==='final')clientLobby()}
@@ -1597,6 +1692,7 @@ function lobby(){
 function hostStart(){
   if(!NET.lobby.length)return;
   if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
+  if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
   if(DUELK.includes(P.set.omode)){NET.inLobby=false;NET.pendSc=rnd(SCN).id;addRecent(NET.lobby);const pl=G0players();NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'sbstart',players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id})),you:i,total:P.set.omode==='rescue'?14:SBN,kind:P.set.omode,sc:NET.pendSc})}catch(e){}});return sbStart(true)}
   const cs=resolveCats(),time=resolveTime(cs),rounds=P.set.rounds,letters=pickLetters(rounds);
   const players=[{name:P.name,avatar:P.avatar,photo:P.photo,me:true}].concat(NET.lobby.map(p=>({...p})));
@@ -2198,6 +2294,7 @@ const MODES=[
   steps:[['كروت القوة','بتظهر تحت العداد وإنت بتلعب.',()=>`<div class="mock">${Object.values(CARDS).slice(0,3).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`],['الدفتر','راجع الكلمات بكروت تقلبها.',()=>mk.big('📒')],['الجني','10 بحث في اليوم، ونفس البحث تاني ببلاش.',()=>mkx.bar(70,'🔍 فاضلك 7 من 10 بحث النهارده')]]},
  {id:'settings',ic:'⚙️',n:'الإعدادات المفيدة',rules:['📱 وضع الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة.','🔠 حجم الخط: عادي، كبير، كبير جدًا.','🎤 الإجابة بالصوت: دوس على 🎤 وخليك ضاغط وإنت بتتكلم، وسيبه لما تخلص.','🧸 وضع الصغيرين، 🔤 الحروف الصعبة، 🤫 الكلمة السرية.','كل دول مقفولين تلقائيًا وتفتحهم لو محتاجهم.'],
   steps:[['الشاشات الصغيرة','لو حاجة خارجة عن الشاشة شغّله.',()=>mkx.sw('📱 وضع الشاشات الصغيرة')],['حجم الخط','اختار الحجم المريح ليك.',()=>`<div class="mock"><div class="seg"><button style="pointer-events:none">عادي</button><button class="on" style="pointer-events:none">كبير</button><button style="pointer-events:none">كبير جدًا</button></div></div>`],['الصوت','زرار 🎤 بيظهر جنب خانة الإجابة. اضغط وخليك ضاغط واتكلم.',()=>mk.big('🎤')]]},
+ {id:'gx',ic:'🎯',n:'بينجو و إكس أو كومبليت',rules:['لوحة مربعات، كل مربع فيه خانة وحرف. إكس أو 3×3، وبينجو 4×4.','كل واحد بدوره يختار المربع اللي عايزه ويكتب كلمة صح عشان المربع ياخد علامته.','لو الإجابة غلط أو الوقت خلص، السؤال بتاع المربع بيتغير والدور بيروح لمنافسك.','في إكس أو أول واحد يعمل 3 ورا بعض يكسب، وفي البينجو 4 ورا بعض (صف أو عمود أو قطري). لو مفيش خط ممكن يكمل، الأكتر مربعات يكسب.','تقدر تلعب ضد الكمبيوتر (5 مستويات) أو ضد صاحبك أونلاين، وبوقت أو من غير وقت. المستوى الأسطوري فيه أصعب أسئلة في اللعبة.']},
  {id:'backup',ic:'☁️',n:'حسابك ونسختك الاحتياطية',rules:['تقدمك بيتحفظ تلقائيًا أونلاين برقمك (SC-…) وكود سري بيتعمل لوحده.','الرقم والكود السري موجودين في «☁️ النسخة الاحتياطية» في الإعدادات، احفظهم.','لو غيّرت موبايلك أو مسحت اللعبة: اكتب رقمك والكود السري وترجّع كل حاجة.','تقدر كمان تحفظ نسخة باسم من اختيارك وكود من اختيارك.'],
   steps:[['رقمك وكودك','بيظهروا في صفحة النسخة الاحتياطية.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div><div>🔑 482913</div></div>`],['الاسترجاع','اكتب الرقم والكود ودوس «رجّع».',()=>mk.btn('📥 رجّع نسختي','b')]]},
  {id:'share',ic:'🟢',n:'المشاركة والتصويت',rules:['بعد أي نتيجة فيه زرار «🟢 شارك على واتساب» ومعاه رابط تحميل اللعبة.','🗳 في اللعب الجماعي أي إجابة مش في القاموس ممكن تتصوّت عليها، والأغلبية تحكم، والكلمة المقبولة بتتبعت لقاموس اللاعبين.'],
@@ -2959,7 +3056,7 @@ function rights(){const C=`<svg class="dcor" viewBox="0 0 80 80" aria-hidden="tr
 
 /* ====== الأصدقاء: متصل / أفاتار / تحدي ====== */
 const FPRES={};
-const MODEN={classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🎲 عشوائي سريع'};
+const MODEN={xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🎲 عشوائي سريع'};
 const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkm]:\d{1,2}$/.test(a));
 function ago(t){if(!t)return'';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return`من ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return`من ${h} ساعة`;const d=Math.round(h/24);return d===1?'امبارح':`من ${d} يوم`}
 function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst off"><i></i>آخر ظهور ${ago(f.seen)}</span>`:`<span class="pst unk"><i></i>بيتأكد…</span>`;
@@ -3271,6 +3368,155 @@ async function bkLoad(){if(!$('#bkn'))return backup();const n=$('#bkn').value.tr
    ask(`ترجّع نسخة «${n}»؟`,`مستوى ${lvl(d.xp||0).n} · ${d.coins||0} عملة · ${d.wins||0} فوز. تقدمك الحالي على الموبايل ده هيتبدل بيها.`,()=>{P=sanitize(d);if(P._sig&&P._sig!==_sig(P))P.tamper=(P.tamper||0)+1;P.bk={name:n,at:Date.now()};save();toast('✅ رجعت نسختك');setTimeout(()=>location.reload(),600)},'رجّعها','لا')}catch(e){toast('مفيش إنترنت؟ جرّب تاني')}}
 Object.assign(A,{scshow:()=>{const e=$('#scv');if(e)e.textContent=e.textContent.includes('•')?P.scode:'••••••'},cpy:t=>{try{navigator.clipboard.writeText(t);toast('📋 اتنسخ')}catch(e){toast(t)}},backup:()=>backup(),bksave:()=>bkSave(),bkload:()=>bkLoad()});
 Object.assign(A,{haskai:q=>hAsk(q,true),hmore:()=>{HSI=(HSI+6)%HSUG.length;keep(help)}});
+/* ====== 🎯 بينجو كومبليت و ❌⭕ إكس أو كومبليت ======
+   لوحة مربعات، كل مربع فيه خانة وحرف. كل لاعب في دوره يختار المربع اللي عايزه ويجاوب:
+   صح = المربع بتاعه، غلط = المربع بيتغير سؤاله ويروح الدور للتاني.
+   إكس أو 3×3 (3 ورا بعض) · بينجو 4×4 (4 ورا بعض) · ضد الكمبيوتر أو صاحبك أونلاين */
+let GX=null;
+const GXK={xo:{n:3,name:'إكس أو كومبليت',ic:'❌⭕',win:3},bingo:{n:4,name:'بينجو كومبليت',ic:'🎯',win:4}};
+const GXBAND={beg:[18,999],easy:[12,999],mid:[6,40],hard:[3,9],legend:[1,3]};
+const GXT=[10,20,30,0];
+const gxShort=c=>{const n=catOf(c).name||'';return n.replace(/^(اسم|نوع|شيء) /,'').replace(/^شيء /,'')};
+function gxLines(n){const L=[];for(let i=0;i<n;i++){L.push([...Array(n)].map((_,j)=>i*n+j));L.push([...Array(n)].map((_,j)=>j*n+i))}L.push([...Array(n)].map((_,j)=>j*n+j));L.push([...Array(n)].map((_,j)=>j*n+(n-1-j)));return L}
+function gxQ(diff,avoid){const [mn,mx]=GXBAND[diff]||GXBAND.mid;const cats=dictCats().filter(c=>!(avoid||[]).includes(c));
+  for(let t=0;t<80;t++){const c=freshPick(cats.length?cats:dictCats(),wC);const ls=LETTERS.filter(l=>(diff==='hard'||diff==='legend'||!HARD.includes(l))&&(k=>k>=mn&&k<=mx)(wordsFor(c,l).length));
+    if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));useMark(c,L);return{c,L}}}
+  const c=rnd(['animal','country','boy','girl','food','fruit']);return{c,L:rnd(LETTERS.filter(l=>wordsFor(c,l).length>=3))}}
+function gxBoard(kind,diff){const n=GXK[kind].n,cells=[],used=[];for(let i=0;i<n*n;i++){const q=gxQ(diff,used);used.push(q.c);cells.push({c:q.c,L:q.L,o:-1,w:''})}save();return cells}
+
+/* ---------- الشاشة الأولى ---------- */
+function gx(kind){kind=GXK[kind]?kind:(P.set.gxk||'xo');P.set.gxk=kind;const m=['bot','online'].includes(P.set.gxm)?P.set.gxm:'bot',d=DIFF[P.set.diff]?P.set.diff:'mid',T=GXT.includes(P.set.gxt)?P.set.gxt:20;
+  const tab=(k)=>`<button type="button" class="gxtab ${kind===k?'on':''}" data-act="gxk" data-arg="${k}"><span>${k==='xo'?gxMini('xo'):gxMini('bingo')}</span><b>${GXK[k].name}</b><small>${k==='xo'?'3×3 · ثلاثة ورا بعض':'4×4 · أربعة ورا بعض'}</small></button>`;
+  const op=(k,ic,t,sub)=>`<button type="button" class="mopt ${m===k?'on':''}" data-act="gxm" data-arg="${k}"><span class="i">${ic}</span><b>${t}</b><small>${sub}</small></button>`;
+  show(`<div class="gxhero"><h2>${GXK[kind].ic} ${GXK[kind].name}</h2><p class="small mute" style="margin:2px 0 0">كل مربع فيه خانة وحرف. في دورك اختار المربع اللي عايزه وجاوب صح عشان ياخد علامتك. ${kind==='xo'?'أول واحد يعمل 3 ورا بعض (صف أو عمود أو قطري) يكسب.':'أول واحد يعمل 4 ورا بعض يكسب، ولو اللوحة خلصت الأكتر مربعات يكسب.'} لو غلطت السؤال بيتغير والدور بيروح لمنافسك.</p></div>
+  <div class="gxtabs">${tab('xo')}${tab('bingo')}</div>
+  <div class="card"><div class="mhub" style="margin-top:0"><div class="mlab">المنافس</div><div class="mopts g2">${op('bot','🤖','الكمبيوتر','5 مستويات')}${op('online','👥','صاحبك أونلاين','كل واحد بدوره')}</div>
+  <div class="mlab">مستوى الأسئلة${m==='bot'?' والكمبيوتر':''}</div><div class="seg">${Object.entries(DIFF).map(([k,v])=>`<button type="button" class="${d===k?'on':''}" data-act="gxd" data-arg="${k}">${v[0]}</button>`).join('')}</div>
+  <p class="small mute" style="margin:6px 0 0">${{beg:'أسئلة سهلة جدًا ليها إجابات كتير.',easy:'أسئلة سهلة.',mid:'أسئلة متوسطة.',hard:'أسئلة صعبة، إجاباتها قليلة.',legend:'🔥 أصعب أسئلة في اللعبة: خانات وحروف ليها إجابة أو اتنين بس!'}[d]}</p>
+  <div class="mlab">وقت كل إجابة</div><div class="seg">${GXT.map(t=>`<button type="button" class="${T===t?'on':''}" data-act="gxt" data-arg="${t}">${t?t+' ث':'⏱ من غير وقت'}</button>`).join('')}</div>
+  <button class="btn y w gob" data-act="gxgo">${m==='bot'?'🤖 ابدأ ضد الكمبيوتر':'👥 اختار صاحبك'}</button></div></div>`,'gx')}
+const gxMini=k=>k==='xo'?`<svg viewBox="0 0 30 30" class="gxmi"><path d="M10 0V30M20 0V30M0 10H30M0 20H30" stroke="currentColor" stroke-width="1.6" opacity=".45"/><path d="M2.5 2.5L7.5 7.5M7.5 2.5L2.5 7.5M12.5 12.5L17.5 17.5M17.5 12.5L12.5 17.5" stroke="#ff4d6d" stroke-width="2.2" stroke-linecap="round"/><circle cx="25" cy="5" r="3" fill="none" stroke="#3d8bff" stroke-width="2.2"/><circle cx="15" cy="25" r="3" fill="none" stroke="#3d8bff" stroke-width="2.2"/></svg>`
+ :`<svg viewBox="0 0 30 30" class="gxmi">${[...Array(16)].map((_,i)=>`<rect x="${(i%4)*7.5+.6}" y="${Math.floor(i/4)*7.5+.6}" width="6.3" height="6.3" rx="1.6" fill="${[0,5,10,15].includes(i)?'#ffb300':[2,7].includes(i)?'#3d8bff':'currentColor'}" opacity="${[0,5,10,15,2,7].includes(i)?1:.22}"/>`).join('')}</svg>`;
+
+/* ---------- بداية اللعبة ---------- */
+function gxStart(online,ex){const kind=ex?ex.kind:(P.set.gxk||'xo'),diff=ex?ex.diff:(DIFF[P.set.diff]?P.set.diff:'mid'),T=ex?ex.T:(GXT.includes(P.set.gxt)?P.set.gxt:20);
+  const me={name:P.name,avatar:P.avatar,photo:P.photo,id:P.id};let players,meI=0;
+  if(ex){players=ex.players;meI=ex.you}else if(online){const o=G0players()[1]||{name:'صاحبك',avatar:'🙂'};players=[me,{name:o.name,avatar:o.avatar,id:o.id,cid:o.cid}]}
+  else{const b=makeBots(1,diff)[0];players=[me,{name:b.name,avatar:b.avatar,bot:true,acc:b.acc}]}
+  GX={kind,n:GXK[kind].n,diff,T,online:!!online,host:online?NET.host:true,players,meI,cells:ex?ex.cells:gxBoard(kind,diff),turn:ex?ex.first:(Math.random()<.5?0:1),phase:'pick',sel:-1,win:null,line:null,log:[],tries:0,id:Date.now()};
+  GX.lines=gxLines(GX.n);
+  if(online&&NET.host&&!ex){NET.inLobby=false;addRecent(NET.lobby);NET.conns.forEach(c=>{if(c.peer!==GX.players[1].cid)return;try{c.send({t:'gxstart',kind,diff,T,cells:GX.cells.map(x=>({c:x.c,L:x.L})),first:GX.turn,you:1,players:GX.players.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))})}catch(e){}})}
+  bump(kind==='xo'?'xoGames':'bingoGames');save();gxDraw(true);gxTurn()}
+const gxMine=()=>GX&&GX.turn===GX.meI;
+function gxTurn(){if(!GX||GX.win!=null)return;GX.phase='pick';GX.sel=-1;gxDraw();
+  const p=GX.players[GX.turn];if(!GX.online&&p.bot){setTimeout(()=>{if(GX&&GX.phase==='pick'&&GX.players[GX.turn]===p)gxBotPick()},900+Math.random()*900)}}
+
+/* ---------- الرسم ---------- */
+function gxMark(k,o,anim){if(o==='x'||o===0&&GX.kind==='xo')return`<svg viewBox="0 0 60 60" class="gxx ${anim?'draw':''}"><path d="M15 15L45 45"/><path d="M45 15L15 45"/></svg>`;
+  if(GX.kind==='xo')return`<svg viewBox="0 0 60 60" class="gxo ${anim?'draw':''}"><circle cx="30" cy="30" r="16"/></svg>`;
+  return`<span class="gxstamp p${o} ${anim?'draw':''}"><span class="av s">${avIn(GX.players[o].avatar)}</span></span>`}
+function gxHead(){const T=GX.T;return`<div class="gxhd">${GX.players.map((p,i)=>`<div class="gxpl p${i} ${GX.turn===i&&GX.win==null?'now':''} ${GX.win===i?'won':''}">
+   <div class="gxav">${i===GX.meI?avHTML(P,'s'):`<span class="av s">${avIn(p.avatar)}</span>`}<i class="gxring" id="gxr${i}"></i></div>
+   <div class="gxpn"><b>${esc(p.name)}${i===GX.meI?' (إنت)':''}</b><small>${GX.kind==='xo'?(i===0?'<span class="cx">✕</span>':'<span class="co">◯</span>'):'<span class="dot p'+i+'"></span>'} ${GX.cells.filter(c=>c.o===i).length} مربع</small></div></div>`).join('<div class="gxvs">VS</div>')}</div>`}
+function gxDraw(first){if(!GX)return;const n=GX.n,mine=gxMine(),pick=GX.phase==='pick'&&mine&&GX.win==null;
+  const cell=(x,i)=>{const taken=x.o!==-1;return`<button type="button" class="gxc ${taken?'own p'+x.o:''} ${GX.sel===i?'sel':''} ${pick&&!taken?'can':''} ${GX.line&&GX.line.includes(i)?'wl':''}" data-act="gxpick" data-arg="${i}" ${pick&&!taken?'':'tabindex="-1"'} style="--i:${i}">
+    <span class="gxf"><span class="gxL">${showL(x.L)}</span><span class="gxC">${esc(gxShort(x.c))}</span></span>
+    <span class="gxb">${taken?gxMark(i,x.o,x.fresh):''}${taken&&x.w?`<small class="gxw">${esc(x.w)}</small>`:''}</span></button>`};
+  const st=GX.win!=null?'':GX.phase==='pick'?(mine?'👆 دورك: اختار المربع اللي عايزه':`⏳ دور ${esc(GX.players[GX.turn].name)}… بيختار مربع`):(mine?'✍️ جاوب':`🤔 ${esc(GX.players[GX.turn].name)} بيجاوب…`);
+  show(`<div class="gxwrap ${GX.kind}">${gxHead()}<p class="gxst" id="gxst">${st}</p>
+   <div class="gxstage"><div class="gxboard n${n} ${first?'intro':''}" style="--n:${n}">${GX.cells.map(cell).join('')}<svg class="gxline" id="gxline" viewBox="0 0 ${n*100} ${n*100}" preserveAspectRatio="none"></svg></div></div>
+   <div id="gxpanel"></div>
+   <div class="row sp" style="margin-top:10px"><span class="small mute">${DIFF[GX.diff][0]} · ${GX.T?GX.T+' ث للإجابة':'من غير وقت'}</span><button class="lnk" data-act="gxquit">🏳 انسحاب</button></div></div>`,'gxplay');
+  GX.cells.forEach(c=>c.fresh=false);if(GX.line)gxDrawLine(GX.line);if(GX.phase==='ans')gxPanel()}
+
+/* ---------- الاختيار والإجابة ---------- */
+function gxSelect(i,remote){if(!GX||GX.win!=null||GX.phase!=='pick'||GX.cells[i].o!==-1)return;
+  if(!remote&&!gxMine()&&!(GX.players[GX.turn].bot&&!GX.online))return;
+  GX.sel=i;GX.phase='ans';GX.ansT0=Date.now();GX.dl=GX.T?Date.now()+GX.T*1000:0;
+  if(GX.online&&!remote&&gxMine())gxSend({t:'gxsel',i,id:GX.id});
+  gxDraw();if(gxMine())gxTimer();else if(GX.players[GX.turn].bot&&!GX.online)gxBotAnswer();else gxTimer()}
+function gxPanel(){const pn=$('#gxpanel');if(!pn||GX.sel<0)return;const x=GX.cells[GX.sel],mine=gxMine();
+  pn.innerHTML=`<div class="gxq ${mine?'me':'op'}"><div class="gxqh"><span class="gxqL">${showL(x.L)}</span><div style="flex:1"><small class="mute">${mine?'اكتب':esc(GX.players[GX.turn].name)+' بيكتب'} كلمة بحرف «${showL(x.L)}»</small><b>${esc(catOf(x.c).name)}</b></div><span class="gxclk" id="gxclk">${GX.T?GX.T:'∞'}</span></div>
+   ${GX.T?'<div class="tbar"><i id="gxtb" style="width:100%"></i></div>':''}
+   ${mine?`<form id="gxf" class="row" style="margin-top:10px;flex-wrap:nowrap" autocomplete="off"><input type="text" id="gxi" maxlength="30" enterkeyhint="done" style="flex:1" placeholder="إجابتك…"><button class="btn y" type="submit">✓</button></form>`:`<div class="gxtyping" id="gxty"><i></i><i></i><i></i></div>`}</div>`;
+  if(mine){const f=$('#gxf');f.addEventListener('submit',e=>{e.preventDefault();const a=$('#gxi').value.trim();if(a)gxAnswer(a)});setTimeout(()=>{const i=$('#gxi');if(i)i.focus()},80)}}
+function gxTimer(){clearInterval(GX.tm);if(!GX.T)return;const T=GX.T*1000,id=GX.id,sel=GX.sel;
+  GX.tm=setInterval(()=>{if(!GX||GX.id!==id||GX.phase!=='ans'||GX.sel!==sel){clearInterval(GX&&GX.tm);return}const left=Math.max(0,GX.dl-Date.now()),c=$('#gxclk'),b=$('#gxtb'),r=$('#gxr'+GX.turn);
+    if(c)c.textContent=Math.ceil(left/1000);if(b)b.style.width=(left/T*100)+'%';if(r)r.style.setProperty('--p',(left/T*100).toFixed(1));
+    const q=$('.gxq');if(q)q.classList.toggle('warn',left<4000);
+    if(left<=0){clearInterval(GX.tm);if(gxMine())gxResolve(false,'',true)}},100)}
+async function gxAnswer(a){if(!GX||GX.phase!=='ans'||!gxMine()||GX.busy)return;GX.busy=1;const x=GX.cells[GX.sel],inp=$('#gxi');if(inp)inp.readOnly=true;
+  let v=validate(x.c,a,x.L);const d=catOf(x.c).d;
+  if(v.s==='no'&&v.obj&&d){const c=$('#gxclk');if(c)c.textContent='🔎';clearInterval(GX.tm);const ok=await Promise.race([smartCheck(x.c,a,x.L),new Promise(r=>setTimeout(()=>r(null),8000))]);if(ok)v=validate(x.c,a,x.L)}
+  GX.busy=0;if(!GX||GX.phase!=='ans')return;
+  if(v.s==='ok'){const n=wordsFor(x.c,x.L).length;if(n>=1&&n<=2){const pz=rarePrize();bump('rareAns');setTimeout(()=>toast('💎 إجابة نادرة! '+pz),400)}}
+  gxResolve(v.s==='ok',v.s==='ok'?(v.canon||a):a,false,v.why)}
+function gxResolve(ok,w,timeout,why){if(!GX||GX.phase!=='ans')return;clearInterval(GX.tm);const i=GX.sel,x=GX.cells[i],who=GX.turn;let nc=null,sug='';
+  if(!ok){sug=(wordsFor(x.c,x.L)[0])||'';nc=gxQ(GX.diff,GX.cells.map(c=>c.c))}
+  const msg={t:'gxres',i,ok,w:String(w||'').slice(0,30),nc,sug,id:GX.id,to:!!timeout};
+  if(GX.online&&(gxMine()))gxSend(msg);gxApply(msg,who,why)}
+function gxApply(m,who,why){const x=GX.cells[m.i];if(!x)return;GX.phase='done';
+  if(m.ok){x.o=who;x.w=m.w;x.fresh=true}
+  gxDraw();const el=document.querySelector(`.gxc[style*="--i:${m.i};"]`)||document.querySelectorAll('.gxc')[m.i];
+  if(!m.ok&&el){el.classList.add('bad');}
+  const nm=who===GX.meI?'إنت':GX.players[who].name;
+  const st=$('#gxst');if(st)st.innerHTML=m.ok?`✅ ${esc(nm)}: <b>${esc(m.w)}</b>`:`${m.to?'⏰ الوقت خلص':'❌ '+esc(m.w||'')+' غلط'}${m.sug?` · كان ممكن «${esc(m.sug)}»`:''} · السؤال اتغير`;
+  if(who===GX.meI){qStat(x.c,!!m.ok,Date.now()-(GX.ansT0||Date.now()));if(m.ok)bump('gxOk')}
+  setTimeout(()=>{if(!GX)return;if(!m.ok&&m.nc){x.c=m.nc.c;x.L=m.nc.L}const w=gxCheck();if(w)return gxEnd(w);GX.turn=1-GX.turn;gxTurn()},m.ok?1150:1700)}
+function gxCheck(){const C=GX.cells,need=GXK[GX.kind].win;for(const ln of GX.lines){const o=C[ln[0]].o;if(o!==-1&&ln.every(k=>C[k].o===o)&&ln.length>=need)return{w:o,line:ln}}
+  if(C.every(c=>c.o!==-1)){const a=C.filter(c=>c.o===0).length,b=C.filter(c=>c.o===1).length;return{w:GX.kind==='xo'||a===b?-1:(a>b?0:1),line:null,full:true}}
+  // لو مفيش أي خط ممكن يكمل لحد: بينتهي بالأكتر مربعات
+  if(!GX.lines.some(ln=>{const os=new Set(ln.map(k=>C[k].o).filter(o=>o!==-1));return os.size<2})){const a=C.filter(c=>c.o===0).length,b=C.filter(c=>c.o===1).length;return{w:a===b?-1:(a>b?0:1),line:null,blocked:true}}
+  return null}
+function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,p=k=>[(k%n)*100+50,Math.floor(k/n)*100+50],a=p(ln[0]),b=p(ln[ln.length-1]);
+  s.innerHTML=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="gxl p${GX.cells[ln[0]].o}"/>`}
+
+/* ---------- النهاية ---------- */
+function gxEnd(r){clearInterval(GX.tm);GX.win=r.w;GX.line=r.line;GX.phase='end';GX.sel=-1;if(GX.online&&NET.host)netAll({t:'gxend',w:r.w,line:r.line,id:GX.id});
+  gxDraw();const won=r.w===GX.meI,draw=r.w===-1;const mult={beg:.6,easy:.8,mid:1,hard:1.4,legend:2}[GX.diff]||1;
+  const coins=Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won){P.wins++;bump(GX.kind==='xo'?'xoWins':'bingoWins')}
+  const op=GX.players[1-GX.meI];if(GX.online&&op&&op.id)h2hAdd(op.id,won?'w':draw?'d':'l');save();drawMe();checkAch();
+  const host=$('.gxstage');if(host&&won)burst(host,70,{r:220});
+  setTimeout(()=>{if(!GX)return;const d=document.createElement('div');d.className='cover gxres';
+    d.innerHTML=`<div class="card center"><div class="gxtro ${won?'w':draw?'d':'l'}">${won?'🏆':draw?'🤝':'😤'}</div><h2>${won?'كسبت!':draw?'تعادل!':esc(GX.players[r.w].name)+' كسب'}</h2>
+     <p class="mute">${r.blocked?'مفيش خط ممكن يكمل، فالأكتر مربعات كسب.':r.full&&!draw?'اللوحة خلصت والأكتر مربعات كسب.':won?'عملت '+(GX.kind==='xo'?'3':'4')+' ورا بعض 🔥':draw?'اللوحة اتملت من غير خط.':'المرة الجاية هتعملها!'}</p>
+     <p><span class="badge k">+${coins} عملة</span> <span class="badge">+${xp} XP</span></p>
+     <div class="grid2">${GX.online?(NET.host?'<button class="btn y" data-act="lobbyback">ماتش تاني</button>':'')+'<button class="btn g" data-act="leave">خروج</button>':`<button class="btn y" data-act="gxagain">ماتش تاني</button><button class="btn g" data-act="gxhome">رجوع</button>`}</div></div>`;
+    d.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)d.remove()});document.body.appendChild(d)},won?1500:1100)}
+
+/* ---------- الكمبيوتر ---------- */
+function gxBotChance(c,L){const p=GX.players[GX.turn],n=wordsFor(c,L).length;return Math.max(.12,Math.min(.97,(p.acc||.6)*(n>=12?1.08:n>=6?.95:n>=3?.8:.62)))}
+function gxBotPick(){const C=GX.cells,me=GX.turn,op=1-me,free=C.map((c,i)=>i).filter(i=>C[i].o===-1);if(!free.length)return;
+  const lv=GX.diff,smart={beg:.25,easy:.45,mid:.7,hard:.88,legend:.97}[lv]||.7;let best=free[0],bv=-1e9;
+  for(const i of free){let v=0;for(const ln of GX.lines){if(!ln.includes(i))continue;const mine=ln.filter(k=>C[k].o===me).length,his=ln.filter(k=>C[k].o===op).length;
+      if(his===0)v+=Math.pow(mine+1,2.4)*(mine===ln.length-1?6:1);if(mine===0)v+=Math.pow(his,2.3)*(his===ln.length-1?4.5:.8)}
+    v*=.55+gxBotChance(C[i].c,C[i].L);v+=Math.random()*(1-smart)*14;if(v>bv){bv=v;best=i}}
+  if(Math.random()>smart)best=rnd(free);gxSelect(best,true)}
+function gxBotAnswer(){const x=GX.cells[GX.sel],ok=Math.random()<gxBotChance(x.c,x.L),ws=wordsFor(x.c,x.L);const id=GX.id,sel=GX.sel;
+  const T=GX.T?GX.T*1000:20000,t=Math.min(T-900,1600+Math.random()*Math.min(4500,T*.4));gxTimer();
+  setTimeout(()=>{if(!GX||GX.id!==id||GX.sel!==sel||GX.phase!=='ans')return;
+    const w=ok?rnd(ws.slice(0,40)):'';const ty=$('#gxty');if(ty)ty.innerHTML=`<b class="gxbw">${ok?esc(w):'🤷 مش عارف'}</b>`;
+    setTimeout(()=>{if(GX&&GX.id===id&&GX.sel===sel&&GX.phase==='ans')gxResolve(ok,w,!ok)},650)},t);
+  if(GX.T)setTimeout(()=>{if(GX&&GX.id===id&&GX.sel===sel&&GX.phase==='ans')gxResolve(false,'',true)},T+60)}
+
+/* ---------- أونلاين ---------- */
+const gxSend=m=>{if(NET.host)netAll(m);else netSend(m)};
+function gxNet(d){if(!GX&&d.t!=='gxstart')return false;
+  if(d.t==='gxstart'){const cells=(d.cells||[]).slice(0,16).map(x=>({c:str(x.c,30),L:str(x.L,1),o:-1,w:''}));if(!GXK[d.kind]||cells.length!==GXK[d.kind].n**2)return true;
+    gxStart(true,{kind:d.kind,diff:DIFF[d.diff]?d.diff:'mid',T:GXT.includes(+d.T)?+d.T:20,cells,first:+d.first?1:0,you:1,players:(d.players||[]).slice(0,2).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}))});addRecent(GX.players.filter((p,i)=>i!==GX.meI));return true}
+  if(d.t==='gxsel'){if(GX.turn!==GX.meI)gxSelect(+d.i,true);return true}
+  if(d.t==='gxres'){if(GX.turn===GX.meI||GX.phase!=='ans')return true;const nc=d.nc&&d.nc.c?{c:str(d.nc.c,30),L:str(d.nc.L,1)}:null;gxApply({i:+d.i,ok:!!d.ok,w:str(d.w,30),nc,sug:str(d.sug,30),to:!!d.to},GX.turn);return true}
+  if(d.t==='gxend'){return true}
+  if(d.t==='gxquit'){toast('🏳 '+GX.players[1-GX.meI].name+' انسحب');gxEnd({w:GX.meI,line:null});return true}
+  return false}
+function gxHostMsg(conn,d){if(!d||!String(d.t||'').startsWith('gx'))return false;return gxNet(d)}
+
+Object.assign(A,{
+  gx:()=>gx(),gxk:k=>{if(!GXK[k])return;P.set.gxk=k;save();keep(()=>gx(k))},gxm:m=>{P.set.gxm=m;save();keep(()=>gx())},gxd:k=>{if(!DIFF[k])return;P.set.diff=k;save();keep(()=>gx())},gxt:t=>{P.set.gxt=+t;save();keep(()=>gx())},
+  gxgo:()=>{const k=P.set.gxk||'xo';if(P.set.gxm==='online')return friendPick(k);gxStart(false)},
+  gxpick:i=>gxSelect(+i),gxagain:()=>gxStart(false),gxhome:()=>{GX=null;gx()},
+  gxquit:()=>ask('انسحاب؟','لو انسحبت المنافس هيكسب الماتش.',()=>{if(!GX)return home();if(GX.online)gxSend({t:'gxquit'});const w=1-GX.meI;clearInterval(GX.tm);GX.phase='end';GX.win=w;GX=null;home()})});
+
 if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
 home();
 if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
