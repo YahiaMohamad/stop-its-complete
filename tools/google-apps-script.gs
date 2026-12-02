@@ -16,10 +16,11 @@
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 6; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 7; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
+const T_MB = 'صندوق الرسائل', H_MB = ['الوقت (ms)', 'إلى', 'من', 'الاسم', 'الأفاتار', 'النوع', 'البيانات', 'التاريخ'];
 const DBV = '4';
 const H_FB = ['التاريخ', 'النوع', 'الملاحظة', 'الاسم', 'كود اللاعب', 'للتواصل', 'الشاشة', 'الإصدار', 'الجهاز'];
 const H_W = ['التاريخ', 'الخانة', 'الكلمة', 'المفتاح', 'الطريقة', 'كود اللاعب', 'معتمدة'];
@@ -106,11 +107,20 @@ function onOpen() {
 function doPost(e) {
   let d0 = {}; try { d0 = JSON.parse(e.postData.contents || '{}'); } catch (x) {}
   if (d0.type === 'ai') return json_(askAI_(d0));
+  if (d0.type === 'inbox') return json_(inbox_(d0));
+
   if (d0.type === 'judge') return json_(judge_(d0));
   const lock = LockService.getScriptLock(); lock.tryLock(15000);
   try {
     setupAll();
     const d = JSON.parse(e.postData.contents || '{}');
+    if (d.type === 'mail') {
+      const to = clip_(d.to, 12).toUpperCase(), from = clip_(d.from, 12).toUpperCase(), kind = clip_(d.kind, 20);
+      if (!/^SC-[A-Z0-9]{4,8}$/.test(to) || !/^SC-[A-Z0-9]{4,8}$/.test(from) || to === from || !/^(freq|facc|chalnote|clan_[a-z]{1,12})$/.test(kind)) return json_({ ok: false, err: 'bad' });
+      if (!rl_('mb_' + from + day_(), 120) || !rl_('mb_all' + day_(), 20000)) return json_({ ok: false, err: 'limit' });
+      sheet_(T_MB, H_MB).appendRow([Date.now(), to, from, clip_(d.name, 18), clip_(d.avatar, 8), kind, clip_(JSON.stringify(d.data || {}), 4000), new Date()]);
+      return json_({ ok: true });
+    }
     if (d.type === 'feedback') {
       if (!rl_('fb_' + clip_(d.id, 12) + day_(), 20) || !rl_('fb_all' + day_(), 800)) return json_({ ok: false, err: 'limit' });
       sheet_(T_FB, H_FB).appendRow([new Date(), clip_(d.kind, 40), clip_(d.text, 1000), clip_(d.name, 30), clip_(d.id, 12), clip_(d.contact, 80), clip_(d.scr, 20), clip_(d.ver, 10), clip_(d.ua, 150)]);
@@ -427,4 +437,17 @@ function grounded_(key, cat, L, w) {
     } catch (x) {}
   }
   return null;
+}
+
+
+/* ====== 📬 صندوق الرسائل: طلبات الصداقة والدعوات بتوصل حتى لو صاحبك قافل اللعبة ====== */
+function inbox_(d) {
+  const id = clip_(d.id, 12).toUpperCase(); if (!/^SC-[A-Z0-9]{4,8}$/.test(id)) return { ok: false, err: 'id' };
+  if (!rl_('ib_' + id, 120, 3600)) return { ok: false, err: 'limit' };
+  const s = ss_().getSheetByName(T_MB); if (!s || s.getLastRow() < 2) return { ok: true, msgs: [], now: Date.now() };
+  const since = num_(d.since), n = s.getLastRow() - 1, rows = s.getRange(2, 1, n, 7).getValues(), out = [];
+  rows.forEach(r => { if (String(r[1]) === id && num_(r[0]) > since) { let x = {}; try { x = JSON.parse(r[6] || '{}'); } catch (e) {} out.push({ t: num_(r[0]), from: String(r[2]), name: String(r[3]), avatar: String(r[4]), kind: String(r[5]), data: x }); } });
+  // تنضيف: امسح الرسائل الأقدم من 21 يوم من وقت للتاني
+  if (Math.random() < 0.05) { try { const old = Date.now() - 21 * 864e5; let k = 0; while (k < n && num_(rows[k][0]) < old) k++; if (k > 0) s.deleteRows(2, k); } catch (e) {} }
+  return { ok: true, msgs: out.slice(-50), now: Date.now() };
 }
