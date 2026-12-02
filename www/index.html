@@ -1239,6 +1239,31 @@ html,body{overflow-x:clip;max-width:100%}
 .avrare .card{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:#fff}.avrare .card .mute{color:#c4b5fd}
 .avrare .rt{border:0;background:linear-gradient(160deg,#2e2152,#17102e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);color:#fff}.avrare .rt.on{box-shadow:0 0 0 3px #fde68a}.avrare .rt.dark .av{background:#0b0616}
 .ssh{flex-wrap:wrap}.ssh small{flex-basis:100%}
+/* 🃏 كروت القوة الفاخرة */
+.pwgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:600px){.pwgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pwc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 12px;border:0;border-radius:18px;font:inherit;color:#fff;cursor:pointer;overflow:hidden;isolation:isolate;
+ background:radial-gradient(120% 70% at 50% 0,color-mix(in srgb,var(--c1) 55%,transparent),transparent 70%),linear-gradient(170deg,var(--c2),#0b0716 85%);
+ box-shadow:0 0 0 2px #e9c46a,0 0 0 4px #3a2508,0 0 0 5px color-mix(in srgb,#e9c46a 60%,transparent),0 10px 22px rgba(0,0,0,.35);transition:transform .15s}
+.pwc:active{transform:translateY(3px) rotateX(8deg) scale(.98)}
+.pwc::before{content:'';position:absolute;inset:6px;border-radius:13px;border:1px solid rgba(233,196,106,.55);pointer-events:none;z-index:-1}
+.pwc::after{content:'';position:absolute;inset:0;background:radial-gradient(4px 4px at 10px 10px,#fde68a,transparent),radial-gradient(4px 4px at calc(100% - 10px) 10px,#fde68a,transparent),radial-gradient(4px 4px at 10px calc(100% - 10px),#fde68a,transparent),radial-gradient(4px 4px at calc(100% - 10px) calc(100% - 10px),#fde68a,transparent);pointer-events:none}
+.pwfoil{position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,color-mix(in srgb,var(--c1) 40%,transparent) 52%,transparent 62%);background-size:260% 100%;animation:pwfoil 4s ease-in-out infinite;animation-delay:var(--d);mix-blend-mode:screen}
+@keyframes pwfoil{0%,30%{background-position:120% 0}100%{background-position:-60% 0}}
+.pwno{position:absolute;top:9px;inset-inline-start:12px;font:900 10px Bungee,sans-serif;letter-spacing:1px;color:#e9c46a;opacity:.85}
+.pwcnt{position:absolute;top:8px;inset-inline-end:10px;padding:1px 8px;border-radius:999px;font-weight:900;font-size:12px;background:#22c55e;color:#04210f;box-shadow:0 2px 0 #14532d}
+.pwart{position:relative;width:78px;height:78px;margin-top:8px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c1) 85%,#fff),var(--c2) 75%);box-shadow:0 0 0 3px rgba(233,196,106,.9),0 0 24px color-mix(in srgb,var(--c1) 70%,transparent),inset 0 -8px 14px rgba(0,0,0,.35)}
+.pwart b{font-size:38px;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));animation:lgbob 3s ease-in-out infinite;animation-delay:var(--d)}
+.pwring{position:absolute;inset:-9px;border-radius:50%;border:2px dashed rgba(233,196,106,.6);animation:rspin 18s linear infinite}
+.pwname{margin-top:4px;padding:3px 12px;border-radius:8px;font-weight:900;font-size:14px;color:#2b1a00;background:linear-gradient(180deg,#fff1c1,#e9c46a);box-shadow:0 2px 0 #8a6414;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pwdesc{font-size:11.5px;line-height:1.4;opacity:.85;text-align:center;min-height:3.2em}
+/* إطارات الأساطير */
+.av.t-myth{box-shadow:0 0 0 3px #ef4444,0 0 0 5px #fdba74,0 0 22px #f97316;animation:glow 1.6s infinite alternate}
+.av.t-cosmic{box-shadow:0 0 0 3px #22d3ee,0 0 0 5px #c026d3,0 0 26px #a855f7,0 0 40px #22d3ee66;animation:cosav 3s linear infinite}
+@keyframes cosav{50%{box-shadow:0 0 0 3px #c026d3,0 0 0 5px #22d3ee,0 0 30px #22d3ee,0 0 44px #c026d366}}
+.av.t-legend svg,.av.t-myth svg,.av.t-cosmic svg{border-radius:50%}
+.sitem.lgx .spv .av{width:72px;height:72px}
+.tier.myth{background:#dc2626}.tier.cosmic{background:linear-gradient(90deg,#06b6d4,#c026d3)}
 </style>
 </head>
 <body>
@@ -1288,11 +1313,107 @@ const AVG=[['حيوانات برية',['🦁','🐯','🦊','🐰','🐻','🐼'
  ['شخصيات الفاكهة والخضار',['🍎','🍌','🍉','🍇','🍓','🍒','🍑','🍍','🥭','🥝','🍋','🍊','🍐','🥥','🥕','🍆','🥦','🌽','🥔','🧅','🧄','🌶️','🥒','🍅','🥑','🍄']]];
 const AVS=AVG.flatMap(g=>g[1]);
 const BOTAV=['🦁','🐯','🦊','🐰','🐻','🐼','🐺','🦉','🐧','🐱','🐶','🐵','🐨','🐸','🐬','🦜','🐢','🦒'];
-const TIERN={rare:'نادر',epic:'ملحمي',legend:'أسطوري'};
+const TIERN={rare:'نادر',epic:'ملحمي',legend:'أسطوري',myth:'خرافي',cosmic:'كوني'};
 const PREM=[{e:'🐲',n:'تنين صغير',tier:'rare',lv:3},{e:'🦅',n:'نسر البطل',tier:'rare',ach:'streak_5'},{e:'🦄',n:'يونيكورن',tier:'epic',lv:5},{e:'🦖',n:'ديناصور ريكس',tier:'epic',lv:7},
  {e:'🐙',n:'أخطبوط الأعماق',tier:'rare',price:150},{e:'🦩',n:'فلامنجو',tier:'rare',price:200},{e:'🦚',n:'طاووس ملكي',tier:'rare',price:250},{e:'🐆',n:'فهد صياد',tier:'rare',price:250},{e:'🐳',n:'حوت أزرق',tier:'rare',price:300},{e:'👽',n:'زائر فضائي',tier:'rare',price:350,lv:2},
  {e:'🦈',n:'قرش أبيض',tier:'epic',price:400,lv:2},{e:'🦣',n:'ماموث',tier:'epic',price:500,lv:3},{e:'🛸',n:'طبق طائر',tier:'epic',price:550,lv:3},{e:'🦤',n:'طائر الدودو المنقرض',tier:'epic',price:600,lv:4},{e:'🐋',n:'حوت العنبر',tier:'epic',price:650,lv:4},{e:'🧜',n:'حورية البحر',tier:'epic',price:700,lv:4},
  {e:'🦕',n:'ديناصور عملاق',tier:'legend',price:1000,lv:5},{e:'🧞',n:'جني المصباح',tier:'legend',price:1200,lv:5},{e:'🐉',n:'تنين ذهبي',tier:'legend',price:1500,lv:6},{e:'🪐',n:'كوكب حي',tier:'legend',price:2000,lv:7}];
+/* 👑 أفاتارات الأساطير: رسومات أصلية SVG */
+const LXD=(id,stops,type='r',xy='')=>type==='r'?`<radialGradient id="${id}" ${xy||'cx=".5" cy=".4" r=".7"'}>${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</radialGradient>`:`<linearGradient id="${id}" ${xy||'x1="0" y1="0" x2="0" y2="1"'}>${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const LXSTARS=(n,seed,col='#fff')=>{let s=seed,o='';for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const x=s/233280*100;s=(s*9301+49297)%233280;const y=s/233280*100;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.4+(i%3)*.35).toFixed(2)}" fill="${col}" opacity="${(.5+(i%4)*.12).toFixed(2)}"/>`}return o};
+const LXEYE=(x,y,r,c,p='#0b0616')=>`<circle cx="${x}" cy="${y}" r="${r+1.6}" fill="${c}" opacity=".35"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.92}" fill="${c}"/><ellipse cx="${x}" cy="${y+.3}" rx="${r*.38}" ry="${r*.8}" fill="${p}"/><circle cx="${x-r*.35}" cy="${y-r*.4}" r="${r*.28}" fill="#fff"/>`;
+const LEGX=[
+ ['عنقاء الشمس','legend',2500,'🔥',k=>`<defs>${LXD(k+'a',['#ffcf5a','#ff6a1a','#7a0d12'])}${LXD(k+'b',['#fff3a8','#ffb21a','#ff4d12'],'l')}${LXD(k+'c',['#ffe066','#ff8c1a'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>
+  ${[[-38,'#ff4d12'],[-14,'#ffb21a'],[14,'#ffb21a'],[38,'#ff4d12']].map(([a,c])=>`<path d="M50 52C44 34 46 18 50 6C54 18 56 34 50 52Z" fill="${c}" transform="rotate(${a} 50 56)" opacity=".95"/>`).join('')}
+  <path d="M50 8C56 22 58 32 52 46L48 46C42 32 44 22 50 8Z" fill="url(#${k}b)"/>
+  <path d="M10 88C18 64 30 58 40 60C34 70 30 80 30 92Z" fill="url(#${k}b)"/><path d="M90 88C82 64 70 58 60 60C66 70 70 80 70 92Z" fill="url(#${k}b)"/>
+  <path d="M50 40C66 40 74 52 72 66C70 80 60 92 50 92C40 92 30 80 28 66C26 52 34 40 50 40Z" fill="url(#${k}c)"/>
+  <path d="M50 68L58 76L50 86L42 76Z" fill="#7a2a00"/><path d="M50 68L58 76L50 78Z" fill="#c95a00"/>
+  ${LXEYE(41,60,4.6,'#fff7c2','#b31200')}${LXEYE(59,60,4.6,'#fff7c2','#b31200')}<path d="M33 52L45 56M67 52L55 56" stroke="#7a1a00" stroke-width="2.4" stroke-linecap="round"/>`],
+ ['ذئب القمر الفضي','legend',3500,'🌙',k=>`<defs>${LXD(k+'a',['#2b3a78','#141a3d','#05060f'])}${LXD(k+'b',['#f4f7ff','#b9c4dc','#6b7894'],'l')}${LXD(k+'c',['#ffffff','#dfe6f5'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(18,7)}
+  <circle cx="78" cy="20" r="11" fill="#fff6d6"/><circle cx="83" cy="17" r="10" fill="#141a3d"/>
+  <path d="M24 46L20 10L42 32Z" fill="url(#${k}b)"/><path d="M76 46L80 10L58 32Z" fill="url(#${k}b)"/><path d="M26 40L24 18L38 32Z" fill="#9aa4c4"/><path d="M74 40L76 18L62 32Z" fill="#9aa4c4"/>
+  <path d="M50 26C70 26 82 40 82 56C82 66 74 72 66 78L50 96L34 78C26 72 18 66 18 56C18 40 30 26 50 26Z" fill="url(#${k}b)"/>
+  <path d="M50 52C60 52 66 62 64 72L50 92L36 72C34 62 40 52 50 52Z" fill="url(#${k}c)"/>
+  <path d="M30 58L40 50M70 58L60 50" stroke="#59658a" stroke-width="2"/>${LXEYE(39,52,4.2,'#7fe6ff','#05223a')}${LXEYE(61,52,4.2,'#7fe6ff','#05223a')}
+  <path d="M44 74Q50 70 56 74L50 80Z" fill="#1c2238"/><path d="M50 80V86" stroke="#1c2238" stroke-width="1.6"/>`],
+ ['أسد الزمرد','legend',5000,'💚',k=>`<defs>${LXD(k+'a',['#1f8f5a','#0a3d2a','#03160f'])}${LXD(k+'b',['#7af5c0','#10b981','#065f46'],'l')}${LXD(k+'c',['#ffe7a3','#f4b942','#b9781a'],'l')}${LXD(k+'d',['#e0fff1','#34d399','#047857'],'l','x1="0" y1="0" x2="1" y2="1"')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>
+  ${[...Array(14)].map((_,i)=>`<path d="M50 54L44 14Q50 8 56 14Z" fill="url(#${k}b)" stroke="#043b2b" stroke-width=".6" transform="rotate(${i*360/14} 50 54)"/>`).join('')}
+  <circle cx="50" cy="56" r="25" fill="url(#${k}c)"/><circle cx="30" cy="38" r="6" fill="url(#${k}c)"/><circle cx="70" cy="38" r="6" fill="url(#${k}c)"/>
+  <path d="M50 30L56 37L50 44L44 37Z" fill="url(#${k}d)" stroke="#fff" stroke-width=".8"/>
+  ${LXEYE(40,54,4.2,'#6effc4','#022c1e')}${LXEYE(60,54,4.2,'#6effc4','#022c1e')}
+  <path d="M44 64Q50 61 56 64L50 70Z" fill="#5b2a0e"/><path d="M50 70Q46 76 41 74M50 70Q54 76 59 74" stroke="#5b2a0e" stroke-width="1.8" fill="none"/>`],
+ ['بومة النجوم','legend',7000,'🦉',k=>`<defs>${LXD(k+'a',['#5b2fb5','#24105a','#0a0420'])}${LXD(k+'b',['#a78bfa','#6d28d9','#3b0f7a'],'l')}${LXD(k+'c',['#fde68a','#f59e0b'],'r','cx=".5" cy=".5" r=".6"')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(22,13,'#fde68a')}
+  <path d="M22 28L30 8L40 24ZM78 28L70 8L60 24Z" fill="url(#${k}b)"/>
+  <path d="M50 20C72 20 84 38 84 58C84 82 68 96 50 96C32 96 16 82 16 58C16 38 28 20 50 20Z" fill="url(#${k}b)"/>
+  <path d="M50 58C62 58 70 70 70 82C70 92 60 96 50 96C40 96 30 92 30 82C30 70 38 58 50 58Z" fill="#c4b5fd" opacity=".55"/>
+  ${[[40,72],[50,80],[60,72],[45,88],[55,88]].map(([x,y])=>`<path d="M${x} ${y-3}L${x+1} ${y-1}L${x+3} ${y}L${x+1} ${y+1}L${x} ${y+3}L${x-1} ${y+1}L${x-3} ${y}L${x-1} ${y-1}Z" fill="#fde68a"/>`).join('')}
+  <circle cx="36" cy="46" r="13" fill="url(#${k}c)"/><circle cx="64" cy="46" r="13" fill="url(#${k}c)"/><circle cx="36" cy="46" r="8" fill="#140733"/><circle cx="64" cy="46" r="8" fill="#140733"/>
+  <path d="M36 40L37.6 44.4L42 46L37.6 47.6L36 52L34.4 47.6L30 46L34.4 44.4Z" fill="#fff"/><path d="M64 40L65.6 44.4L70 46L65.6 47.6L64 52L62.4 47.6L58 46L62.4 44.4Z" fill="#fff"/>
+  <path d="M46 56L54 56L50 64Z" fill="#f59e0b"/>`],
+ ['نمر البرق','myth',9000,'⚡',k=>`<defs>${LXD(k+'a',['#3ac1ff','#1e40af','#0b1240'])}${LXD(k+'b',['#ffd27a','#ff8a1f','#c2410c'],'l')}${LXD(k+'c',['#fff','#fde7c8'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>
+  <path d="M12 10L24 30L18 32L30 52" stroke="#e0f7ff" stroke-width="2.4" fill="none"/><path d="M88 12L78 30L84 32L72 50" stroke="#e0f7ff" stroke-width="2.4" fill="none"/>
+  <path d="M26 36L22 16L40 28ZM74 36L78 16L60 28Z" fill="url(#${k}b)"/>
+  <path d="M50 24C72 24 84 40 84 58C84 78 68 94 50 94C32 94 16 78 16 58C16 40 28 24 50 24Z" fill="url(#${k}b)"/>
+  <path d="M50 60C62 60 70 70 68 80C66 90 58 94 50 94C42 94 34 90 32 80C30 70 38 60 50 60Z" fill="url(#${k}c)"/>
+  <path d="M50 26L46 34L52 36L48 44" stroke="#111" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M18 50L30 52M17 60L29 60M82 50L70 52M83 60L71 60M30 30L36 40M70 30L64 40" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+  ${LXEYE(38,52,4.6,'#fff36b','#0b0616')}${LXEYE(62,52,4.6,'#fff36b','#0b0616')}
+  <path d="M45 66Q50 62 55 66L50 72Z" fill="#e2556a"/><path d="M50 72Q46 78 40 76M50 72Q54 78 60 76" stroke="#5a2410" stroke-width="1.6" fill="none"/>
+  <path d="M28 70L38 72M72 70L62 72" stroke="#5a2410" stroke-width="1" opacity=".6"/>`],
+ ['تنين الكريستال','myth',12000,'💎',k=>`<defs>${LXD(k+'a',['#2dd4bf','#0f4c5c','#04121a'])}${LXD(k+'b',['#a5f3fc','#22d3ee','#0e7490'],'l','x1="0" y1="0" x2="1" y2="1"')}${LXD(k+'c',['#e0fbff','#67e8f9'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(10,21,'#a5f3fc')}
+  <path d="M30 40L14 6L36 30ZM70 40L86 6L64 30Z" fill="url(#${k}c)" stroke="#0e7490" stroke-width="1"/>
+  <path d="M36 32L28 16L42 28ZM64 32L72 16L58 28Z" fill="#cffafe"/>
+  <path d="M50 22L74 34L80 58L68 84L50 96L32 84L20 58L26 34Z" fill="url(#${k}b)" stroke="#e0fbff" stroke-width="1.2"/>
+  <path d="M50 22L50 96M26 34L50 58L74 34M20 58L50 58L80 58M32 84L50 58L68 84" stroke="#e0fbff" stroke-width=".7" opacity=".55" fill="none"/>
+  <path d="M38 70L50 64L62 70L56 86L44 86Z" fill="#164e63" opacity=".85"/><circle cx="45" cy="74" r="1.8" fill="#0a1a22"/><circle cx="55" cy="74" r="1.8" fill="#0a1a22"/>
+  ${LXEYE(37,50,4.2,'#ff5cf4','#3b0140')}${LXEYE(63,50,4.2,'#ff5cf4','#3b0140')}<path d="M29 44L44 47M71 44L56 47" stroke="#083344" stroke-width="2.2" stroke-linecap="round"/>`],
+ ['حارس الأوريكالكوم','myth',15000,'🛡',k=>`<defs>${LXD(k+'a',['#ff9a5a','#7a2d10','#1f0a04'])}${LXD(k+'b',['#ffe0b0','#f08a4b','#b4532a','#6e2a12'],'l','x1="0" y1="0" x2="1" y2="1"')}${LXD(k+'c',['#9ffcff','#22d3ee'],'l','x1="0" y1="0" x2="1" y2="0"')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>
+  <path d="M50 4L54 18L50 22L46 18Z" fill="#ffe0b0"/><path d="M44 16Q50 6 56 16L56 22L44 22Z" fill="#e11d48"/>
+  <path d="M50 18C72 18 82 34 82 54L80 80L66 94L34 94L20 80L18 54C18 34 28 18 50 18Z" fill="url(#${k}b)" stroke="#3b1406" stroke-width="1.4"/>
+  <path d="M26 46H74L70 58H30Z" fill="#160602"/><path d="M30 50H70L68 55H32Z" fill="url(#${k}c)"/><rect x="30" y="50" width="40" height="5" fill="url(#${k}c)" opacity=".5" filter="blur(2px)"/>
+  <path d="M50 58V92M40 66V90M60 66V90" stroke="#3b1406" stroke-width="2"/><path d="M36 26Q50 20 64 26" stroke="#ffe0b0" stroke-width="2" fill="none" opacity=".7"/>
+  <circle cx="24" cy="66" r="2" fill="#ffe0b0"/><circle cx="76" cy="66" r="2" fill="#ffe0b0"/><circle cx="26" cy="76" r="2" fill="#ffe0b0"/><circle cx="74" cy="76" r="2" fill="#ffe0b0"/>`],
+ ['سمكة السديم','myth',20000,'🐟',k=>`<defs>${LXD(k+'a',['#3b0764','#1e1b4b','#020617'])}${LXD(k+'b',['#ffd1f0','#f472b6','#9333ea','#4338ca'],'l','x1="0" y1="0" x2="1" y2="1"')}${LXD(k+'c',['#fbcfe8','#c084fc'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(26,5)}
+  <path d="M76 30C92 20 96 40 84 50C96 60 92 80 76 70" fill="url(#${k}c)" opacity=".85"/>
+  <path d="M14 50C14 30 40 18 64 30C74 36 80 44 80 50C80 56 74 64 64 70C40 82 14 70 14 50Z" fill="url(#${k}b)"/>
+  ${LXSTARS(9,31,'#fff').replace(/<circle/g,'<circle clip-path="none"')}
+  <path d="M40 30Q48 16 58 28Z" fill="url(#${k}c)"/><path d="M42 70Q50 84 58 70Z" fill="url(#${k}c)"/>
+  <path d="M44 34Q50 50 44 66M54 34Q60 50 54 66" stroke="#fff" stroke-width="1" opacity=".4" fill="none"/>
+  ${LXEYE(28,46,4.4,'#e0f2fe','#1e1b4b')}<path d="M16 54Q22 58 26 54" stroke="#3b0764" stroke-width="1.6" fill="none"/>
+  <circle cx="34" cy="60" r="1.2" fill="#fff"/><circle cx="62" cy="40" r="1.4" fill="#fff"/><circle cx="66" cy="58" r="1" fill="#fff"/>`],
+ ['فرعون المجرّات','cosmic',25000,'🏺',k=>`<defs>${LXD(k+'a',['#1d4ed8','#0b1a4a','#020617'])}${LXD(k+'b',['#fff1b8','#f5c542','#a16207'],'l')}${LXD(k+'c',['#f8e3c0','#d6a86a'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(16,41,'#fde68a')}
+  <path d="M50 10C74 10 84 26 86 44L92 96H8L14 44C16 26 26 10 50 10Z" fill="url(#${k}b)"/>
+  ${[0,1,2,3,4,5].map(i=>`<path d="M${14+i*1.2} ${50+i*8}H${86-i*1.2}" stroke="#1e3a8a" stroke-width="3.4" opacity=".9"/>`).join('')}
+  <path d="M30 26L38 40L62 40L70 26Z" fill="#1e3a8a" opacity=".35"/>
+  <path d="M50 28C64 28 70 40 70 54C70 70 60 82 50 82C40 82 30 70 30 54C30 40 36 28 50 28Z" fill="url(#${k}c)"/>
+  <path d="M30 36L36 22L42 34ZM70 36L64 22L58 34Z" fill="url(#${k}c)"/>
+  <path d="M33 51H46M54 51H67" stroke="#0b0616" stroke-width="2.4" stroke-linecap="round"/>${LXEYE(40,52,3.8,'#22d3ee','#0b0616')}${LXEYE(60,52,3.8,'#22d3ee','#0b0616')}
+  <path d="M46 63Q50 60 54 63L50 67Z" fill="#7c2d12"/><path d="M50 67V71M50 71Q46 74 43 72M50 71Q54 74 57 72" stroke="#7c2d12" stroke-width="1.3" fill="none"/>
+  <path d="M44 14Q50 4 56 14Q50 22 44 14Z" fill="#22d3ee" stroke="#fff1b8" stroke-width="1"/>`],
+ ['ثعلب الشفق','cosmic',32000,'🌌',k=>`<defs>${LXD(k+'a',['#0f766e','#1e1b4b','#020617'],'l')}${LXD(k+'b',['#5eead4','#a78bfa','#f472b6'],'l','x1="0" y1="1" x2="1" y2="0"')}${LXD(k+'c',['#fff7ed','#fdba74','#ea580c'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(20,57)}
+  <path d="M0 30Q30 10 50 26T100 22V40Q70 30 50 42T0 46Z" fill="url(#${k}b)" opacity=".45"/>
+  ${[-60,-35,35,60].map(a=>`<path d="M50 70C40 52 42 30 50 18C58 30 60 52 50 70Z" fill="url(#${k}b)" transform="rotate(${a} 50 78)" opacity=".9"/>`).join('')}
+  <path d="M28 44L22 16L44 34ZM72 44L78 16L56 34Z" fill="url(#${k}c)"/><path d="M30 38L27 22L40 33ZM70 38L73 22L60 33Z" fill="#1e1b4b"/>
+  <path d="M50 30C68 30 78 44 78 56C78 66 66 74 50 94C34 74 22 66 22 56C22 44 32 30 50 30Z" fill="url(#${k}c)"/>
+  <path d="M50 58C58 58 66 64 66 68L50 92L34 68C34 64 42 58 50 58Z" fill="#fff7ed"/>
+  ${LXEYE(40,54,4,'#5eead4','#042f2e')}${LXEYE(60,54,4,'#5eead4','#042f2e')}<path d="M46 84L54 84L50 90Z" fill="#1e1b4b"/>`],
+ ['حوت المجرّة','cosmic',40000,'🐋',k=>`<defs>${LXD(k+'a',['#312e81','#0f0a2e','#020010'])}${LXD(k+'b',['#22d3ee','#6366f1','#a21caf','#1e1b4b'],'l','x1="0" y1="0" x2="1" y2="1"')}<clipPath id="${k}k"><path d="M8 60C8 40 30 30 54 34C70 36 80 46 82 54L94 44L92 66L84 64C78 76 64 84 44 84C22 84 8 76 8 60Z"/></clipPath></defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(24,77)}
+  ${[0,1,2,3,4].map(i=>`<circle cx="${30+i*4-8}" cy="${26-i*4}" r="${2.4-i*.3}" fill="#a5f3fc" opacity="${.9-i*.12}"/>`).join('')}<path d="M24 30L28 14L32 30" stroke="#a5f3fc" stroke-width="1.4" fill="none" opacity=".7"/>
+  <path d="M8 60C8 40 30 30 54 34C70 36 80 46 82 54L94 44L92 66L84 64C78 76 64 84 44 84C22 84 8 76 8 60Z" fill="url(#${k}b)"/>
+  <g clip-path="url(#${k}k)">${LXSTARS(30,91)}<ellipse cx="46" cy="58" rx="24" ry="8" fill="#fff" opacity=".12" transform="rotate(-12 46 58)"/></g>
+  <path d="M12 66Q40 78 70 68" stroke="#e0e7ff" stroke-width="1.4" fill="none" opacity=".6"/><path d="M14 70Q38 80 64 74" stroke="#e0e7ff" stroke-width="1" fill="none" opacity=".4"/>
+  ${LXEYE(26,56,3.4,'#fef9c3','#1e1b4b')}<path d="M40 70Q46 80 56 74" fill="#a5b4fc" opacity=".6"/>`],
+ ['سيد السديم','cosmic',50000,'👑',k=>`<defs>${LXD(k+'a',['#000','#0b0420','#000'])}${LXD(k+'b',['#fef3c7','#f0abfc','#7c3aed','#1e1b4b'],'r','cx=".45" cy=".4" r=".65"')}${LXD(k+'c',['#fff7cc','#fbbf24','#b45309'],'l')}${LXD(k+'d',['#22d3ee','#e879f9','#fbbf24'],'l','x1="0" y1="0" x2="1" y2="0"')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(34,99)}
+  <ellipse cx="50" cy="58" rx="46" ry="12" fill="none" stroke="url(#${k}d)" stroke-width="2.4" opacity=".8" transform="rotate(-14 50 58)"/>
+  <circle cx="50" cy="56" r="28" fill="url(#${k}b)"/><circle cx="50" cy="56" r="28" fill="none" stroke="#fde68a" stroke-width="1" opacity=".6"/>
+  <path d="M8 66Q50 82 92 50" stroke="url(#${k}d)" stroke-width="2.4" fill="none" opacity=".9"/>
+  <path d="M30 32L34 14L42 26L50 8L58 26L66 14L70 32Z" fill="url(#${k}c)" stroke="#78350f" stroke-width="1"/><circle cx="50" cy="20" r="2.6" fill="#22d3ee"/><circle cx="38" cy="25" r="1.8" fill="#e879f9"/><circle cx="62" cy="25" r="1.8" fill="#e879f9"/>
+  <ellipse cx="40" cy="54" rx="5" ry="3.4" fill="#fff"/><ellipse cx="60" cy="54" rx="5" ry="3.4" fill="#fff"/><ellipse cx="40" cy="54" rx="5" ry="3.4" fill="#22d3ee" opacity=".5"/><ellipse cx="60" cy="54" rx="5" ry="3.4" fill="#22d3ee" opacity=".5"/>
+  <path d="M42 68Q50 73 58 68" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>${LXSTARS(6,123,'#fff').replace(/r="/g,'r="0.').replace(/r="0\.0\./g,'r="0.')}`]];
+const legxSVG=i=>{const L=LEGX[i];return L?L[4]('lx'+i):''};
+
+LEGX.forEach((l,i)=>PREM.push({e:'x:'+i,n:l[0],tier:l[1],price:l[2],leg:1}));
 const TIER=Object.fromEntries(PREM.map(x=>[x.e,x.tier]));
 TIERN.season='موسمي';
 const _OLD_RARE=[{e:'🐲',lv:3,t:'مستوى 3'},{e:'🦄',lv:5,t:'مستوى 5'},{e:'🦖',lv:7,t:'مستوى 7'},{e:'🦅',ach:'streak5',t:'5 انتصارات'},{e:'🐙',price:150,t:'150'},{e:'🦚',price:300,t:'300'},{e:'🐳',price:500,t:'500'}];
@@ -1411,7 +1532,7 @@ function load(){try{const s=JSON.parse(localStorage.getItem(SK)||localStorage.ge
 let P=load();
 function save(){try{try{dxpHook()}catch(e){}sanitize(P);P._sig=_sig(P);localStorage.setItem(SK,JSON.stringify(P));try{const c=_core(P);localStorage.setItem('sic_s2',btoa(unescape(encodeURIComponent(c)))+'.'+_sgc(c))}catch(e){}localStorage.setItem('sic_sv','1')}catch(e){}}
 function lvl(xp){let i=0;while(i<LV.length-1&&xp>=LV[i+1][0])i++;const nx=LV[i+1]?LV[i+1][0]:null;return{n:i+1,t:LV[i][1],pct:nx?Math.round((xp-LV[i][0])/(nx-LV[i][0])*100):100,nx}}
-const avIn=a=>/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${CART[+a.slice(2)]?RVDEF+CART[+a.slice(2)]():rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
+const avIn=a=>/^x:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${legxSVG(+a.slice(2))}</svg>`:/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${CART[+a.slice(2)]?RVDEF+CART[+a.slice(2)]():rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
 const avHTML=(p,c='')=>{const h=`<span class="av ${c} ${!p.photo&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${p.photo?`<img alt="" src="${esc(p.photo)}">`:avIn(p.avatar)}</span>`;return p===P&&typeof curFrame==='function'?frWrap(h,curFrame()):h};
 let lastCoins=null;function drawMe(){if(P.name){const ln=lvl(P.xp).n;if(P.lvSeen&&ln>P.lvSeen)setTimeout(()=>toast('🎉 وصلت مستوى '+ln+'! هديتك مستنياك في 🛣 طريق المستويات'),900);if(!P.lvSeen||ln>P.lvSeen){P.lvSeen=ln;try{save()}catch(e){}}}const L=lvl(P.xp),up=lastCoins!=null&&P.coins>lastCoins;lastCoins=P.coins;$('#me').innerHTML=P.name?`<span class="coin ${up?'cup':''}">${P.coins}</span><span class="small">م${L.n}</span>${avHTML(P,'s')}`:''}
 const shortId=()=>P.id.replace('SC-','');
@@ -2134,14 +2255,16 @@ function rareOk(x){if(P.bought.includes(x.e))return true;if(x.price)return false
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='upa')loadPhoto(e.target.files[0],()=>{toast('صورتك اتحطت ✓');drawMe();keep(avatars)})});
 function avatars(){shop(SHOPT)}
 function avatarsHTML(){
-  const L=lvl(P.xp).n,TM={rare:'r',epic:'e',legend:'l'};
+  const L=lvl(P.xp).n,TM={rare:'r',epic:'e',legend:'l',myth:'m',cosmic:'x'};
+  const premCard=x=>{const own=rareOk(x),lock=x.lv&&L<x.lv,on=own&&P.avatar===x.e&&!P.photo;return`<button type="button" class="sitem t-${TM[x.tier]||'r'} ${on?'on':''} ${x.leg?'lgx':''}" data-act="rare" data-arg="${x.e}"><span class="stier">${TIERN[x.tier]}</span><div class="spv"><span class="av l t-${x.tier}">${avIn(x.e)}</span></div><b class="sname">${esc(x.n)}</b>${own?`<span class="sbtn ${on?'eq':'use'}">${on?'✓ مستخدم':'استخدم'}</span>`:x.price&&!lock?`<span class="sbtn"><i class="gem"></i>${x.price.toLocaleString('en')}</span>`:`<span class="sbtn eq">🔒 ${x.ach&&!x.price?esc(achName(x.ach)||''):'مستوى '+x.lv}</span>`}</button>`};
   const pick=(list,cls,fs)=>`<div class="avs avd">${list.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}"><span class="av ${cls||'t-legend'}" style="width:100%;height:100%${fs?';font-size:'+fs:''}">${avIn(a)}</span></button>`).join('')}</div>`;
   return(`<div class="avhero"><div class="avhav">${avHTML(P,'l')}</div><div class="avhtx"><small>${P.photo?'صورتك الشخصية':'الأفاتار الحالي'}</small><b>${esc(P.name||'')}</b><label class="sbtn use" style="cursor:pointer">📷 حط صورتك<input type="file" id="upa" accept="image/*" hidden></label></div></div>
   <div class="slist" style="margin-bottom:16px"><div class="srow dk"><span class="sric">🔒</span><div class="srtx"><b>الأقفاص</b><small>🔑 ${P.keys||0} مفتاح · ${(P.cgot||[]).length}/${CAGE.length} حيوان اتحرر</small></div><button type="button" class="sbtn" data-act="cages">افتح</button></div>
    <div class="srow dk"><span class="sric">🃏</span><div class="srtx"><b>كروت القوة</b><small>${Object.keys(CARDS).length} كروت بتتشترى من قسم المساعدات</small></div><button type="button" class="sbtn use" data-act="shopt" data-arg="boost">⚡ روح</button></div></div>
   ${(P.mav||[]).length?shopSec('🃏 أفاتارات الكارت المجهول','',pick(P.mav)):''}
   <div class="ssec avrare">${rareCard()}</div>
-  ${shopSec('✨ أفاتارات مميزة','بعضها بالمستوى أو الإنجازات، والباقي بالعملات',`<div class="sgrid">${PREM.map(x=>{const own=rareOk(x),lock=x.lv&&L<x.lv,on=own&&P.avatar===x.e&&!P.photo;
+  ${shopSec('👑 أفاتارات الأساطير','رسومات أصلية حصرية · كل واحدة أجمد وأغلى من اللي قبلها',`<div class="sgrid">${PREM.filter(x=>x.leg).map(premCard).join('')}</div>`)}
+  ${shopSec('✨ أفاتارات مميزة','بعضها بالمستوى أو الإنجازات، والباقي بالعملات',`<div class="sgrid">${PREM.filter(x=>!x.leg).map(x=>{const own=rareOk(x),lock=x.lv&&L<x.lv,on=own&&P.avatar===x.e&&!P.photo;
     return`<button type="button" class="sitem t-${TM[x.tier]||'r'} ${on?'on':''}" data-act="rare" data-arg="${x.e}"><span class="stier">${TIERN[x.tier]}</span><div class="spv"><span class="av l t-${x.tier}">${x.e}</span></div><b class="sname">${esc(x.n)}</b>${own?`<span class="sbtn ${on?'eq':'use'}">${on?'✓ مستخدم':'استخدم'}</span>`:x.price&&!lock?`<span class="sbtn"><i class="gem"></i>${x.price.toLocaleString('en')}</span>`:`<span class="sbtn eq">🔒 ${x.ach&&!x.price?esc(achName(x.ach)||''):'مستوى '+x.lv}</span>`}</button>`}).join('')}</div>`)}
   ${(P.lav||[]).length?shopSec('🛣 أفاتارات المستويات','حصرية',pick(P.lav)):''}
   ${(P.bav||[]).length?shopSec('🎁 أفاتارات الصناديق','حصرية',pick(P.bav)):''}
@@ -4350,10 +4473,12 @@ function shop(t){shopInit();SHOPT=SHOPTABS.some(x=>x[0]===t)?t:SHOPT||'hot';cons
   const boxes=`<div class="sbig">${Object.entries(SHOPBOX).map(([id,b])=>`<button type="button" class="sbox t-${b.t}" data-act="sbox" data-arg="${id}"><span class="stier">${TIERS[b.t][0]}</span><div class="sbic">${b.ic}</div><b>${b.n}</b><small>${b.d}</small><span class="sbtn"><i class="gem"></i>${b.p.toLocaleString('en')}</span></button>`).join('')}</div>`;
   const boost=`<div class="slist">${Object.entries(BOOST).map(([k,b])=>{const st=k==='dxp'&&dxpOn()?`⏳ شغّال · ${mmss((P.dxpU||0)-tnow())}`:k==='shield'||k==='pick'?`معاك ${invN(k)}`:k==='gnx'?`بحث النهارده: ${gnState().n}/${gnLim()}`:k==='milx'?`محاولات النهارده: ${milPlays()}/${milMax()}`:k==='jun'?(jLockLeft()>0?'🔒 الرحلة مقفولة':'الرحلة مفتوحة'):'';
     return`<div class="srow"><span class="sric">${b[0]}</span><div class="srtx"><b>${b[1]}</b><small>${b[2]}</small>${st?`<em>${st}</em>`:''}</div><button type="button" class="sbtn" data-act="sboost" data-arg="${k}" ${k==='jun'&&jLockLeft()<=0?'disabled':''}><i class="gem"></i>${b[3]}</button></div>`}).join('')}
-    ${Object.entries(CARDS).map(([k,c])=>`<div class="srow"><span class="sric">${c[0]}</span><div class="srtx"><b>${c[1]}</b><small>${c[2]}</small><em>معاك ${(P.cards||{})[k]||0}</em></div><button type="button" class="sbtn" data-act="buycard" data-arg="${k}"><i class="gem"></i>${c[3]}</button></div>`).join('')}</div>`;
+</div>`;
+  const PWC={freeze:['#7dd3fc','#1e3a8a'],time:['#fcd34d','#9a3412'],swap:['#86efac','#14532d'],reveal:['#fde68a','#a16207'],double:['#f9a8d4','#831843'],shield:['#cbd5e1','#334155'],spy:['#c4b5fd','#2e1065'],secret:['#5eead4','#134e4a'],freezeOpp:['#a5f3fc','#155e75'],rewind:['#fdba74','#7c2d12']};
+  const pcards=`<div class="pwgrid">${Object.entries(CARDS).map(([k,c],i)=>{const n=(P.cards||{})[k]||0,cl=PWC[k]||['#e9d5ff','#4c1d95'];return`<button type="button" class="pwc" data-act="buycard" data-arg="${k}" style="--c1:${cl[0]};--c2:${cl[1]};--d:${i*.37}s"><i class="pwfoil"></i><span class="pwno">${String(i+1).padStart(2,'0')}</span>${n?`<span class="pwcnt">×${n}</span>`:''}<span class="pwart"><i class="pwring"></i><b dir="ltr">${c[0]}</b></span><span class="pwname">${c[1]}</span><small class="pwdesc">${c[2]}</small><span class="sbtn"><i class="gem"></i>${c[3]}</span></button>`}).join('')}</div>`;
   const catsH=`<div class="slist">${Object.entries(CPACK).map(([id,p])=>{const own=P.own.cat.includes(id),ws=(D[id]||'').split('،');return`<div class="srow cat ${own?'own':''}"><span class="sric">${p[0]}</span><div class="srtx"><b>${p[1]}</b><small>${ws.length} كلمة · مثلًا: ${esc(shuffle(ws.slice(0,40)).slice(0,3).join('، '))}</small>${own?'<em>✓ مفتوحة وموجودة في اختيار الخانات</em>':''}</div>${own?'<span class="sok">🔓</span>':`<button type="button" class="sbtn" data-act="buycat" data-arg="${id}"><i class="gem"></i>${p[2]}</button>`}</div>`}).join('')}</div>`;
   const hot=shopSec('🎁 الصناديق','جوايز وسكنات نادرة',boxes)+shopSec('⚡ مساعدات سريعة','',`<div class="slist">${['dxp','shield','pick'].map(k=>{const b=BOOST[k];return`<div class="srow"><span class="sric">${b[0]}</span><div class="srtx"><b>${b[1]}</b><small>${b[2]}</small></div><button type="button" class="sbtn" data-act="sboost" data-arg="${k}"><i class="gem"></i>${b[3]}</button></div>`}).join('')}</div>`)+shopSec('🌌 الأغلى في المتجر','',`<div class="sgrid">${[['wheel','nebula'],['fx','nova'],['box','nebula'],['clan','sun']].map(([k,id])=>skinCard(k,id)).join('')}</div>`);
-  const body=T==='hot'?hot:T==='boxes'?shopSec('🎁 الصناديق','كل ما الصندوق أغلى الجوايز أضخم',boxes):T==='boost'?shopSec('⚡ المساعدات وكروت القوة','',boost):T==='wheel'?shopSec('🎡 سكنات عجلة الحروف','شكل العجلة اللي بتلف وتختار الحرف',grid('wheel')):T==='fx'?shopSec('✨ تأثيرات الإجابة الصح','بتظهر لما تجاوب صح في الأوضاع السريعة وصفّها وحزّر فزّر',grid('fx')):
+  const body=T==='hot'?hot:T==='boxes'?shopSec('🎁 الصناديق','كل ما الصندوق أغلى الجوايز أضخم',boxes):T==='boost'?shopSec('⚡ المساعدات','',boost)+shopSec('🃏 كروت القوة','بتستخدمها وإنت بتلعب · دوس على الكارت عشان تشتريه',pcards):T==='wheel'?shopSec('🎡 سكنات عجلة الحروف','شكل العجلة اللي بتلف وتختار الحرف',grid('wheel')):T==='fx'?shopSec('✨ تأثيرات الإجابة الصح','بتظهر لما تجاوب صح في الأوضاع السريعة وصفّها وحزّر فزّر',grid('fx')):
    T==='box'?shopSec('📦 شكل صندوق الهدايا','',grid('box'))+shopSec('🎴 شكل كيس الكارت','',grid('pack')):T==='xo'?shopSec('❌⭕ علامات صفّها','بدل X وO',grid('xo')):T==='kb'?shopSec('⌨️ ألوان كيبورد حزّر فزّر','',grid('kb')):T==='clan'?shopSec('🛡 شعارات العشيرة',P.clan?'الشعار بيظهر جنب اسم عشيرتك':'اعمل عشيرة عشان تستخدم الشعار',grid('clan')):T==='cats'?shopSec('🗂 خانات جديدة','كل خانة بقاموس خاص بيها وبتشتغل في كل الأوضاع',catsH):'<div class="avtab">'+avatarsHTML()+'</div>';
   show(`<div class="shopw"><div class="shead"><div><h2>🛍 المتجر</h2><small>${dxpOn()?'<span class="dxpb">⚡×2 XP شغّال</span>':'اصرف عملاتك على حاجات جامدة'}</small></div><div class="swal"><i class="gem"></i><b>${P.coins.toLocaleString('en')}</b></div></div>
    <div class="stabs">${SHOPTABS.map(([k,ic,n])=>`<button type="button" class="${T===k?'on':''}" data-act="shopt" data-arg="${k}"><span>${ic}</span>${n}</button>`).join('')}</div><div class="sbody">${body}</div></div>`,'avatars');
