@@ -1439,6 +1439,31 @@ body.typing .focusbar{margin-top:4px}body.typing .tbar{margin-top:4px}
 .gnres{animation:hmsg .35s ease-out}.gnres .chips .chip{background:color-mix(in srgb,var(--gp2) 9%,var(--card));border-color:color-mix(in srgb,var(--gp2) 28%,var(--line))}
 .gnres .badge.k{background:linear-gradient(135deg,#fde68a,#f5b301);color:#3b2300}
 .ladder.mlad span{background:#0b0f45;border:1px solid #2a3190;color:#cfd8ff}.ladder.mlad span.top{background:linear-gradient(90deg,#ffe082,#c9a227);color:#1a1200}.ladder.mlad span.safe{border-color:#ffd54f;color:#fff}
+/* العجلة: مسافة كفاية للإطار عشان العنوان مايتغطاش */
+.w3.wheelbox{margin:7% auto 9%}
+/* أدوات مساعدة حزّر فزّر */
+.wdhelps{gap:8px!important}
+.wdhb{flex-direction:row!important;align-items:center;justify-content:flex-start!important;gap:7px!important;padding:7px 8px!important;border:0!important;border-radius:16px!important;background:var(--card)!important;box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line)!important;min-width:0;text-align:start}
+.wdhb span{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:11px;font-size:17px!important;background:var(--tint)}
+.wdhb i{flex:1;min-width:0;align-items:flex-start!important;gap:2px}
+.wdhb b{white-space:normal!important;font-size:11.5px!important;line-height:1.2}
+.wdhb small{font-size:10.5px!important;padding:0 7px;border-radius:99px;background:#fff4cc;color:#8a5a00!important}
+/* شاشة التأكد من الإجابات */
+.vfy{margin-top:20px;padding:22px 16px}
+.vfyl{position:relative;width:104px;height:104px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--yel) 35%,var(--card)),var(--card) 70%)}
+.vfyr{position:absolute;inset:6px;border-radius:50%;border:3px dashed color-mix(in srgb,var(--yel) 70%,var(--line));animation:rspin 6s linear infinite}
+.vfyi{position:absolute;left:50%;top:50%;font-size:40px;margin:-24px 0 0 -24px;width:48px;height:48px;display:grid;place-items:center;animation:vfyo 2.4s ease-in-out infinite}
+@keyframes vfyo{0%{transform:translate(-14px,-8px) rotate(-8deg)}25%{transform:translate(12px,-12px) rotate(6deg)}50%{transform:translate(14px,10px) rotate(-4deg)}75%{transform:translate(-12px,12px) rotate(8deg)}100%{transform:translate(-14px,-8px) rotate(-8deg)}}
+.vfyw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.vfyc{position:relative;display:flex;flex-direction:column;align-items:center;padding:7px 14px 6px;border-radius:14px;background:var(--soft);overflow:hidden;transition:background .3s,box-shadow .3s}
+.vfyc b{font-size:15px}.vfyc small{font-size:11px;color:var(--mute)}
+.vfyc i{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);background-size:250% 100%;animation:p3foil 1.4s linear infinite}
+.vfyc.ok{background:color-mix(in srgb,#22c55e 18%,var(--card));box-shadow:inset 0 0 0 1.5px #22c55e}.vfyc.no{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);opacity:.75}
+.vfyc.ok i,.vfyc.no i{display:none}.vfyc.ok b::after{content:' ✓';color:#16a34a}
+/* جوايز الصندوق: من غير طلوع ونزول */
+.pit i{animation:pitglow 2.4s ease-in-out infinite!important}
+@keyframes pitglow{50%{box-shadow:0 0 0 3px #fff6c2,0 0 38px #ffd54f}}
+.b3x.settle .pits{transform:none!important}
 </style>
 </head>
 <body>
@@ -1816,8 +1841,9 @@ async function verifyRound(r){
   const L=G.letters[r],todo=[];
   G.players.forEach((p,i)=>G.cats.forEach(c=>{const a=G.ans[r][i][c];const v=validate(c,a,LP(r,i,c));const d=catOf(c).d;if(v.s==='no'&&v.obj&&d)todo.push([d,a,i,c,LP(r,i,c)])}));
   if(!todo.length)return;
-  show(`<div class="card center" style="margin-top:20px"><div class="sign spin" style="font-size:70px">🔎</div><h2>بندوّر على الإجابات</h2><p class="mute">${todo.length} إجابة مش في القاموس، بنتأكد منها بالبحث…</p></div>`,'verify');
-  const res=await Promise.race([Promise.all(todo.map(([d,a,i,c,LL])=>smartCheck(c,a,LL))),new Promise(r=>setTimeout(()=>r(null),12000))]);
+  show(`<div class="card center vfy"><div class="vfyl"><span class="vfyr"></span><span class="vfyi">🔍</span></div><h2>بنتأكد من الإجابات</h2><p class="mute small" style="margin:4px 0 12px">${todo.length} إجابة مش في القاموس، بندوّر عليها في المصادر…</p>
+   <div class="vfyw">${todo.slice(0,14).map(([d,a,i,c],j)=>`<span class="vfyc" id="vf${j}"><b>${esc(a)}</b><small>${esc(catOf(c).name)}</small><i></i></span>`).join('')}</div></div>`,'verify');
+  const res=await Promise.race([Promise.all(todo.map(([d,a,i,c,LL],j)=>smartCheck(c,a,LL).then(v=>{const e=document.getElementById('vf'+j);if(e)e.classList.add(v?'ok':'no');return v}))),new Promise(r=>setTimeout(()=>r(null),12000))]);
   if(res)todo.forEach(([d,a,i,c],j)=>{if(res[j]){shareWord(c,a,'search');if(i===G.meI)bump('webFinds')}});
 }
 /* حكم ذكي: لو الكلمة مش في القاموس ولا لقيناها بالبحث، بنسأل الذكاء الاصطناعي */
@@ -1996,8 +2022,8 @@ function turnIntro(){
   <p class="mute">ادّي الموبايل لـ${esc(p.name)}. الحرف هيظهر بعد ما يضغط «جاهز»، فمحدش تاني يبص!</p><button class="btn w y" data-act="ready">جاهز</button></div>`,'turn');
 }
 function wheelHTML(pool){const n=pool.length,seg=360/n,SK=eqd('wheel'),C=SK.seg;const lum=h=>{const x=parseInt(h.slice(1),16);return((x>>16)*.299+((x>>8)&255)*.587+(x&255)*.114)};let g='';
-  pool.forEach((l,i)=>{const r=d=>(d-90)*Math.PI/180,a0=r(i*seg),a1=r((i+1)*seg),am=r((i+.5)*seg),tx=(Math.cos(am)*76).toFixed(1),ty=(Math.sin(am)*76).toFixed(1);
-    g+=`<path d="M0 0L${(Math.cos(a0)*100).toFixed(2)} ${(Math.sin(a0)*100).toFixed(2)}A100 100 0 0 1 ${(Math.cos(a1)*100).toFixed(2)} ${(Math.sin(a1)*100).toFixed(2)}Z" fill="${C[i%4]}" stroke="#17111d" stroke-width=".8"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-family="Lalezar,Cairo" font-size="${n>24?18:21}" fill="${lum(C[i%4])>160?'#17111d':'#fff'}" stroke="${lum(C[i%4])>160?'rgba(255,255,255,.5)':'rgba(0,0,0,.35)'}" stroke-width=".6" paint-order="stroke" transform="rotate(${((i+.5)*seg).toFixed(1)} ${tx} ${ty})">${showL(l)}</text>`});
+  pool.forEach((l,i)=>{const r=d=>(d-90)*Math.PI/180,a0=r(i*seg),a1=r((i+1)*seg),am=r((i+.5)*seg),rr=n>24?80:76,tx=(Math.cos(am)*rr).toFixed(1),ty=(Math.sin(am)*rr).toFixed(1),fs=(n>24?16:20)*('شصضسثقفعغكطظ'.includes(l)?.82:1);
+    g+=`<path d="M0 0L${(Math.cos(a0)*100).toFixed(2)} ${(Math.sin(a0)*100).toFixed(2)}A100 100 0 0 1 ${(Math.cos(a1)*100).toFixed(2)} ${(Math.sin(a1)*100).toFixed(2)}Z" fill="${C[i%4]}" stroke="#17111d" stroke-width=".8"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-family="Lalezar,Cairo" font-size="${fs.toFixed(1)}" fill="${lum(C[i%4])>160?'#17111d':'#fff'}" stroke="${lum(C[i%4])>160?'rgba(255,255,255,.5)':'rgba(0,0,0,.35)'}" stroke-width=".4" paint-order="stroke" transform="rotate(${((i+.5)*seg).toFixed(1)} ${tx} ${ty})">${showL(l)}</text>`});
   const bulbs=Array.from({length:24},(_,k)=>{const a=(k*15-90)*Math.PI/180;return`<circle class="wb${k%2}" cx="${(Math.cos(a)*111).toFixed(1)}" cy="${(Math.sin(a)*111).toFixed(1)}" r="3.2"/>`}).join('');
   return`<div class="wheelbox w3 ${SK.cls||''}" style="--wb:${SK.bulb};--h0:${SK.hub[0]};--h1:${SK.hub[1]};--h2:${SK.hub[2]}"><div class="wtilt"><svg viewBox="-122 -122 244 244" class="wrim" aria-hidden="true"><defs><linearGradient id="wrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${SK.rim[0]}"/><stop offset=".3" stop-color="${SK.rim[1]}"/><stop offset=".6" stop-color="${SK.rim[2]}"/><stop offset="1" stop-color="${SK.rim[3]}"/></linearGradient></defs><circle r="118" fill="url(#wrG)"/><circle r="104" fill="#17111d"/><g class="wbulbs">${bulbs}</g></svg>
    <svg viewBox="-106 -106 212 212" class="wheel" id="wh" aria-label="عجلة الحروف"><circle r="104" fill="#17111d"/>${g}</svg>
@@ -4326,16 +4352,21 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};return P.winfo[c+'|'+key(w)]}
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===2?x:null}
 function wiCard(w,c){const x=wiGet(w,c);return`<div class="wic"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span> بندوّر في مصادر المعرفة…'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k])return P.winfo[k];
-  const d=catOf(c).d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');const vars=[...new Set([w,bare,'ال'+bare,w.replace(/ه$/,'ة')])].slice(0,5);
-  const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/\s+/g,' ').trim();
-  const pick=pages=>{const ps=Object.values(pages||{}).filter(pg=>!('missing' in pg)&&pg.extract&&!/(قد يشير|توضيح|صفحة توضيح)/.test(pg.extract));if(!ps.length)return null;
-    const good=ps.find(pg=>hints.some(h=>norm(pg.extract).includes(norm(h))))||ps[0];const sents=clean(good.extract).split(/(?<=[.!؟])\s+/).slice(0,2).join(' ');return sents.slice(0,260)};
-  for(const [host,src] of [['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']]){try{const j=await wiki('action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exsentences=2&titles='+encodeURIComponent(vars.join('|')),5000,host);const t=pick((j.query||{}).pages);if(t){const r={t,s:src};P.winfo[k]=r;wiTrim();save();return r}}catch(e){}}
-  try{const a=await aiAsk(`عرّفني في جملة أو اتنين بالعامية المصرية على «${w}» (من خانة «${catOf(c).name}» في لعبة الكلمات). لو مش متأكد قول معلومة عامة بس من غير تأليف.`);if(a&&!/خلصت أسئلتك/.test(a)){const r={t:a.replace(/\s+/g,' ').slice(0,280),s:'المساعد الذكي'};P.winfo[k]=r;wiTrim();save();return r}}catch(e){}
-  return{t:`«${w}» موجودة في قاموس اللعبة في خانة «${catOf(c).name}». مقدرناش نجيب معلومة أكتر دلوقتي${navigator.onLine?'':' (محتاج نت)'}.`,s:''}}
+async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===2)return P.winfo[k];
+  const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
+  const keepIt=r=>{r.v=2;P.winfo[k]=r;wiTrim();save();return r};
+  const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
+  // 1) المساعد الذكي: معلومة مفيدة وظريفة عن المعنى المقصود في الخانة بالظبط
+  try{const a=await aiAsk(`عرّفني على «${w}» (المقصود بيها «${cn}») في جملتين قصيرين بالعامية المصرية: أول جملة إيه هي بالظبط، وتاني جملة معلومة مفيدة أو طريفة عنها${/(ولد|بنت)/.test(cn)?' (لو اسم: معناه وأصله)':''}. ركّز على معنى «${cn}» بس، من غير مقدمة ولا آيات ولا كلام عام. لو مش متأكد من المعلومة متألفش، قول المعنى العام المؤكد بس.`);
+    const t=clean(a);if(t&&t.length>15&&!/(خلصت أسئلتك|مفيش إجابة|مش لاقي|مش عارف|لا أعرف)/.test(t))return keepIt({t:t.slice(0,300),s:'المساعد الذكي ✨'})}catch(e){}
+  // 2) ويكيبيديا بس لو الصفحة عن نفس الكلمة بالظبط ومن نفس الخانة
+  const vars=[...new Set([w,bare,'ال'+bare,w.replace(/ه$/,'ة')])].slice(0,5),nv=vars.map(x=>norm(x));
+  const pick=pages=>{const ps=Object.values(pages||{}).filter(pg=>!('missing' in pg)&&pg.extract&&!/(قد يشير|توضيح|صفحة توضيح)/.test(pg.extract)&&nv.includes(norm(String(pg.title||'').replace(/\s*\(.*\)$/,'')))&&norm(pg.extract).includes(norm(bare)));
+    const good=hints.length?ps.find(pg=>hints.some(h=>norm(pg.extract).includes(norm(h)))):ps[0];if(!good)return null;return clean(good.extract).split(/(?<=[.!؟])\s+/).slice(0,2).join(' ').slice(0,260)};
+  for(const [host,src] of [['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']]){try{const j=await wiki('action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exsentences=2&titles='+encodeURIComponent(vars.join('|')),5000,host);const t=pick((j.query||{}).pages);if(t)return keepIt({t,s:src})}catch(e){}}
+  return{t:`«${w}» من خانة «${cn}» وموجودة في قاموس اللعبة. مقدرناش نجيب معلومة مؤكدة عنها دلوقتي${navigator.onLine?'':' (محتاج نت)'}.`,s:''}}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
 async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const r=await wordInfo(w,c);const e2=$(sel);if(!e2)return;
   e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
