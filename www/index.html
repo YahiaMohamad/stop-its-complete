@@ -981,6 +981,10 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .b3x .pits{top:-6px!important;bottom:150px!important;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
 .b3x.settle .pits{transform:translateY(78px)}
 .b3x .pits.sm{row-gap:26px}
+
+/* لما الصندوق بيمشي: الجوايز فوقه دايمًا، ومبتنزلش للنص غير بعد ما يختفي خالص */
+.b3x .stg.pfront .pits{z-index:8!important}
+.b3g.gone{transition:transform .55s cubic-bezier(.5,0,.7,.4),opacity .3s!important}
 </style>
 </head>
 <body>
@@ -2792,8 +2796,8 @@ function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''))
   const open=()=>{if(done)return;done=true;fxClear();cls('s1',false);aim();cls('open');d.classList.add('lit');
     fxAt(950,()=>cls('glowup'));
     fxAt(1850,()=>{pits.forEach(e=>e.classList.add('b3in'));burst(st,o.big?60:36,{coins:true,r:o.big?210:160})});
-    fxAt(2350+pits.length*140,()=>{cls('gone');d.classList.add('settle')});
-    fxAt(2800+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
+    fxAt(2350+pits.length*140,()=>{st.classList.add('pfront');cls('gone')});fxAt(2950+pits.length*140,()=>d.classList.add('settle'));
+    fxAt(3350+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
   fxAt(620,()=>cls('s1'));fxAt(1250,open);d.addEventListener('click',open)}
 function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.querySelector('.stg');
   const it0=(o.items||[])[0]||{};const icon=it0.av?`<span class="av t-legend">${avIn(it0.av)}</span>`:(it0.ic||'🎁');
