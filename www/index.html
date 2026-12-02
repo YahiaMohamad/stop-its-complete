@@ -700,6 +700,84 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 @keyframes p3scm{0%{opacity:0;transform:translateX(10px) rotate(-3deg) scale(.7)}10%{opacity:1;transform:translateX(0) rotate(-3deg) scale(1)}90%{opacity:1}100%{opacity:0;transform:translateX(-158px) rotate(-3deg) scale(1)}}
 @keyframes p3snu{from{transform:rotate(-16deg)}to{transform:rotate(-1deg)}}
 @keyframes p3snl{from{transform:rotate(16deg)}to{transform:rotate(1deg)}}
+
+/* ====== صندوق الهدايا 3D: الغطا بيتفتح على مفصلة والجوايز بتطلع من جوه ====== */
+.b3x .stg{perspective:800px}
+.b3g{position:absolute;left:50%;top:150px;width:150px;height:150px;margin-left:-75px;pointer-events:none;animation:b3fly .7s cubic-bezier(.2,.9,.3,1.15) both}
+.b3rear{z-index:2}.b3fore{z-index:6}
+.b3x .pits{z-index:4!important}
+.b3g.s1{animation:b3shk .32s ease-in-out infinite}
+@keyframes b3fly{0%{transform:translateY(-380px) rotate(-20deg) scale(.5);opacity:0}55%{opacity:1}80%{transform:translateY(8px) scaleY(.94) scaleX(1.04)}100%{transform:none}}
+@keyframes b3shk{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg) translateY(-3px)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg) translateY(-2px)}80%{transform:rotate(2deg)}}
+/* الجسم: وش + جنب مايل */
+.b3front{position:absolute;left:0;top:28px;width:128px;height:110px;border-radius:6px 0 10px 10px;background:linear-gradient(160deg,#ff5a4f,#e0392b 45%,#a9201a);box-shadow:inset 0 -14px 20px rgba(0,0,0,.28),inset 0 6px 10px rgba(255,255,255,.18);overflow:hidden}
+.b3side{position:absolute;left:128px;top:28px;width:24px;height:110px;background:linear-gradient(90deg,#9e1c16,#6f110d);transform-origin:0 0;transform:skewY(-40deg);border-radius:0 4px 6px 0;overflow:hidden}
+.b3shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.25))}
+.b3rib{position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(90deg,#c98a00,#ffe082 45%,#f2c230 60%,#b07800);box-shadow:0 0 0 1px rgba(122,77,0,.35)}
+.b3front .b3rib{left:64px}
+.b3shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 60%);background-size:260% 100%;animation:p3foil 3s ease-in-out infinite}
+.big .b3front{background:linear-gradient(160deg,#9b6bff,#6a3de0 45%,#3d1d9a)}.big .b3side{background:linear-gradient(90deg,#3d1d9a,#24106a)}
+.big .b3ltop,.big .b3lfront{background:linear-gradient(160deg,#b28cff,#7b4bd6)!important}
+/* الغطا */
+.b3lid{position:absolute;left:-6px;top:0;width:164px;height:44px;transform-origin:50% 18px;z-index:3}
+.b3ltop{position:absolute;left:0;top:0;width:140px;height:20px;background:linear-gradient(170deg,#ff8a80,#ef4b3f);transform-origin:0 100%;transform:skewX(-50deg) translateX(23px);border-radius:4px 4px 0 0;overflow:hidden;box-shadow:inset 0 2px 3px rgba(255,255,255,.4)}
+.b3ltop .b3rib{left:58%;width:16px}.b3ltop .b3rib2{left:0;right:0;top:50%;bottom:auto;width:auto;height:12px;margin:-6px 0 0;background:linear-gradient(#c98a00,#ffe082 45%,#b07800)}
+.b3lfront{position:absolute;left:0;top:20px;width:140px;height:22px;background:linear-gradient(#f2463a,#c2281e);border-radius:3px 0 4px 4px;box-shadow:0 6px 10px rgba(0,0,0,.3),inset 0 -3px 5px rgba(0,0,0,.2);overflow:hidden}
+.b3lfront::after{content:'';position:absolute;left:140px;top:0;width:0;height:0}
+.b3lfront .b3rib{left:70px}
+.b3bow{position:absolute;left:58px;top:-22px;width:60px;height:34px}
+.b3bow i{position:absolute;top:2px;width:30px;height:24px;border:6px solid #f2c230;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:inset 0 0 0 1px #b07800,0 2px 3px rgba(0,0,0,.25)}
+.b3bow i:first-child{left:-2px;transform:rotate(-18deg)}.b3bow i:nth-child(2){right:-2px;transform:rotate(18deg)}
+.b3bow b{position:absolute;left:23px;top:14px;width:14px;height:12px;border-radius:4px;background:radial-gradient(circle at 40% 35%,#fff1b8,#e0a800)}
+/* جوه الصندوق */
+.b3hole{position:absolute;left:4px;top:6px;width:146px;height:28px;background:radial-gradient(ellipse at 45% 70%,#1a0503,#3b0d08 60%,#5a1510);clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);opacity:0;transition:opacity .25s}
+.b3glow{position:absolute;left:50%;top:20px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle,#fff8d0,rgba(255,213,79,.9) 35%,rgba(255,213,79,0) 70%);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1),opacity .4s}
+.b3floor{position:absolute;left:50%;top:286px;width:170px;height:18px;margin-left:-85px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);z-index:1;transition:opacity .5s}
+/* الفتح */
+.b3g.open .b3lid{animation:b3lid .75s cubic-bezier(.25,.9,.3,1.1) forwards}
+@keyframes b3lid{0%{transform:none}25%{transform:translateY(-26px) rotate(-6deg)}100%{transform:translate(-62px,-48px) rotate(-38deg) rotateX(48deg);opacity:.95}}
+.b3g.open .b3hole{opacity:1}
+.b3g.open .b3glow{opacity:1;transform:scale(15,6)}
+.b3g.open{animation:b3pop .35s ease-out}
+@keyframes b3pop{40%{transform:scaleY(.92) scaleX(1.05)}100%{transform:none}}
+/* الجوايز بتطلع من الفتحة في قوس */
+.b3x .pit{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(.3)}
+.b3x .pit.b3in{animation:b3rise .9s cubic-bezier(.25,.85,.3,1.1) var(--d) forwards}
+.b3x .pit.in{opacity:1;transform:none}
+@keyframes b3rise{0%{opacity:1;transform:translate(var(--fx),calc(var(--fy) + 30px)) scale(.35)}45%{opacity:1;transform:translate(calc(var(--fx)*.55),calc(var(--fy)*.4 - 95px)) scale(1.12) rotate(-8deg)}75%{transform:translate(0,-8px) scale(.96) rotate(3deg)}100%{opacity:1;transform:none}}
+.b3x .pit small{opacity:0;transition:opacity .3s .5s}.b3x .pit.b3in small{opacity:1}
+/* بعد ما الجوايز تطلع: الصندوق بينزل ويختفي بالراحة */
+.b3g.gone{transition:transform .6s cubic-bezier(.5,0,.7,.4),opacity .5s;transform:translateY(130px) scale(.85)!important;opacity:0;animation:none}
+.b3g.gone~.b3floor,.stg:has(.b3g.gone) .b3floor{opacity:0}
+.sm .b3g{transform:scale(.9)}
+
+/* ====== عجلة الحروف 3D ====== */
+.w3{position:relative;perspective:900px}
+.w3 .wtilt{position:relative;transform:rotateX(12deg);transform-style:flat}
+.w3 .wrim{position:absolute;inset:-7%;width:114%;height:114%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.w3 .wheel{position:relative;filter:none}
+.w3 .wgloss{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.w3 .wwin{fill:#fff;opacity:0}
+.w3.won .wwin{animation:wwin .9s ease-out forwards}
+@keyframes wwin{0%{opacity:0}30%{opacity:.55}100%{opacity:.28}}
+.wb0,.wb1{fill:#fff6c8}
+.w3 .wb0{animation:wbl .5s steps(1) infinite}.w3 .wb1{animation:wbl .5s steps(1) .25s infinite}
+.w3.won .wb0,.w3.won .wb1{animation:wbl .18s steps(1) infinite}
+@keyframes wbl{0%{fill:#fff6c8;filter:drop-shadow(0 0 3px #ffd54f)}50%{fill:#8a5a00;filter:none}}
+.w3 .hub{z-index:3;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc233 55%,#c98a00);border-color:#17111d;box-shadow:0 6px 0 rgba(0,0,0,.25),inset 0 -4px 8px rgba(0,0,0,.2)}
+.w3.won .hub{animation:wonhub .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes wonhub{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1.18);box-shadow:0 0 0 6px rgba(255,213,79,.5),0 0 30px #ffd54f}}
+.wpin{position:absolute;left:50%;top:-14px;width:34px;height:44px;margin-left:-17px;z-index:4;transform-origin:50% 10px}
+.wpin i{position:absolute;inset:0;background:linear-gradient(90deg,#b71c1c,#ff5252 45%,#b71c1c);clip-path:polygon(0 0,100% 0,100% 30%,50% 100%,0 30%);border-radius:6px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.wpin::after{content:'';position:absolute;left:50%;top:5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#bdbdbd);z-index:2}
+.wpin.tk{animation:wtk .12s ease-out}
+@keyframes wtk{0%{transform:rotate(0)}35%{transform:rotate(-22deg)}100%{transform:rotate(0)}}
+.wskip{margin:4px 0 0;opacity:.7}
+.w3.spinning{cursor:pointer}
+.flyL{position:fixed;z-index:9999;display:grid;place-items:center;border-radius:22%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc233 55%,#c98a00);border:4px solid #17111d;font-family:Lalezar,LalezarL;color:#17111d;box-shadow:0 10px 24px rgba(0,0,0,.35);pointer-events:none;transform-origin:center}
+.mini.lland{animation:lland .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes lland{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+#toast{transition:transform .38s cubic-bezier(.3,1.4,.5,1),opacity .25s}
 </style>
 </head>
 <body>
@@ -822,7 +900,14 @@ function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i
 CATS.forEach(c=>{if(!c.d&&D[c.id])c.b=c.id});
 const IDX={};for(const k in D){const m=new Map();D[k].split('،').forEach(w=>m.set(key(w),w.trim()));IDX[k]=m}
 const catOf=id=>CATS.find(c=>c.id===id)||P.customCats.find(c=>c.id===id)||(typeof NET!=='undefined'&&NET.tmpCats.find(c=>c.id===id))||{id,name:String(id),group:G6};
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
+/* الإشعارات بقت طابور: كل إشعار بياخد وقته، والجديد مبيمسحش القديم */
+const TQ=[];let tOn=false;
+function tFlip(){const e=$('#toast');e.classList.remove('on');setTimeout(tNext,220)}
+function toast(t){t=String(t);const e=$('#toast');if(TQ.includes(t)||(e.textContent===t&&tOn))return;TQ.push(t);if(TQ.length>4)TQ.splice(0,TQ.length-4);
+  if(!tOn)return tNext();const left=1600-(Date.now()-(e._st||0));clearTimeout(e._t);e._t=setTimeout(tFlip,Math.max(150,left))}
+function tNext(){const e=$('#toast');const t=TQ.shift();if(t==null){tOn=false;e.classList.remove('on');return}tOn=true;
+  e.classList.remove('on');void e.offsetWidth;e.textContent=t;e.classList.add('on');e._st=Date.now();const ms=TQ.length?1600:2800;clearTimeout(e._t);
+  e._t=setTimeout(()=>{if(TQ.length)tFlip();else{e.classList.remove('on');tOn=false}},ms)}
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let TOFF=+(localStorage.getItem('sic_toff')||0)||0;
 const tnow=()=>{const t=Date.now()+TOFF;let m=0;try{m=+(localStorage.getItem('sic_tmax')||0)}catch(e){}if(m&&t<m-5*60e3)return m;if(t>m)try{localStorage.setItem('sic_tmax',String(t))}catch(e){}return t};
@@ -1154,19 +1239,37 @@ function turnIntro(){
   <p class="mute">ادّي الموبايل لـ${esc(p.name)}. الحرف هيظهر بعد ما يضغط «جاهز»، فمحدش تاني يبص!</p><button class="btn w y" data-act="ready">جاهز</button></div>`,'turn');
 }
 function wheelHTML(pool){const n=pool.length,seg=360/n,C=['#e0392b','#ffc233','#2a6fdb','#c6ff3d'];let g='';
-  pool.forEach((l,i)=>{const r=d=>(d-90)*Math.PI/180,a0=r(i*seg),a1=r((i+1)*seg),am=r((i+.5)*seg),tx=(Math.cos(am)*80).toFixed(1),ty=(Math.sin(am)*80).toFixed(1);
-    g+=`<path d="M0 0L${(Math.cos(a0)*100).toFixed(2)} ${(Math.sin(a0)*100).toFixed(2)}A100 100 0 0 1 ${(Math.cos(a1)*100).toFixed(2)} ${(Math.sin(a1)*100).toFixed(2)}Z" fill="${C[i%4]}" stroke="#17111d" stroke-width=".8"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-family="Lalezar,Cairo" font-size="${n>24?14:17}" fill="${i%2?'#17111d':'#fff'}" transform="rotate(${((i+.5)*seg).toFixed(1)} ${tx} ${ty})">${showL(l)}</text>`});
-  return`<div class="wheelbox"><div class="pin"></div><svg viewBox="-106 -106 212 212" class="wheel" id="wh" aria-label="عجلة الحروف"><circle r="104" fill="#17111d"/>${g}</svg><div class="hub" id="wc">?</div></div>`}
+  pool.forEach((l,i)=>{const r=d=>(d-90)*Math.PI/180,a0=r(i*seg),a1=r((i+1)*seg),am=r((i+.5)*seg),tx=(Math.cos(am)*76).toFixed(1),ty=(Math.sin(am)*76).toFixed(1);
+    g+=`<path d="M0 0L${(Math.cos(a0)*100).toFixed(2)} ${(Math.sin(a0)*100).toFixed(2)}A100 100 0 0 1 ${(Math.cos(a1)*100).toFixed(2)} ${(Math.sin(a1)*100).toFixed(2)}Z" fill="${C[i%4]}" stroke="#17111d" stroke-width=".8"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-family="Lalezar,Cairo" font-size="${n>24?18:21}" fill="${C[i%4]==='#ffc233'||C[i%4]==='#c6ff3d'?'#17111d':'#fff'}" stroke="${C[i%4]==='#ffc233'||C[i%4]==='#c6ff3d'?'rgba(255,255,255,.5)':'rgba(0,0,0,.35)'}" stroke-width=".6" paint-order="stroke" transform="rotate(${((i+.5)*seg).toFixed(1)} ${tx} ${ty})">${showL(l)}</text>`});
+  const bulbs=Array.from({length:24},(_,k)=>{const a=(k*15-90)*Math.PI/180;return`<circle class="wb${k%2}" cx="${(Math.cos(a)*111).toFixed(1)}" cy="${(Math.sin(a)*111).toFixed(1)}" r="3.2"/>`}).join('');
+  return`<div class="wheelbox w3"><div class="wtilt"><svg viewBox="-122 -122 244 244" class="wrim" aria-hidden="true"><defs><linearGradient id="wrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".3" stop-color="#e8b923"/><stop offset=".6" stop-color="#8a5a00"/><stop offset="1" stop-color="#f2c230"/></linearGradient></defs><circle r="118" fill="url(#wrG)"/><circle r="104" fill="#17111d"/><g class="wbulbs">${bulbs}</g></svg>
+   <svg viewBox="-106 -106 212 212" class="wheel" id="wh" aria-label="عجلة الحروف"><circle r="104" fill="#17111d"/>${g}</svg>
+   <svg viewBox="-106 -106 212 212" class="wgloss" aria-hidden="true"><defs><radialGradient id="wgG" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs><circle r="100" fill="url(#wgG)"/><path class="wwin" d="M0 0L${(Math.cos((-90-180/n)*Math.PI/180)*100).toFixed(2)} ${(Math.sin((-90-180/n)*Math.PI/180)*100).toFixed(2)}A100 100 0 0 1 ${(Math.cos((-90+180/n)*Math.PI/180)*100).toFixed(2)} ${(Math.sin((-90+180/n)*Math.PI/180)*100).toFixed(2)}Z"/></svg>
+   <div class="hub" id="wc">?</div></div><div class="wpin" id="wpin"><i></i></div></div>`}
 function reveal(){const L=G.plet?G.plet[G.r][G.turn]:G.letters[G.r];
   show(`<div class="center" style="padding-top:24px"><p class="mute">الجولة ${G.r+1} من ${G.rounds}</p>${G.mix?`<div class="sign pop" style="font-size:90px">🎲</div><h2>كل خانة بحرف مختلف!</h2>`:`<div class="sign pop">${showL(L)}</div><h2>الحرف «${showL(L)}»</h2>`}</div>`,'spin');FX=setTimeout(play,G.mix?1300:1000)}
 function spin(){
   if(G.noWheel||G.mix)return reveal();
   const L=G.plet?G.plet[G.r][G.turn]:G.letters[G.r],pool=LETTERS.filter(l=>P.set.hard||!HARD.includes(l)||l===L);
-  show(`<div class="center" style="padding-top:6px"><p class="mute" style="margin:0">الجولة ${G.r+1} من ${G.rounds}</p>${wheelHTML(pool)}<h2 id="wt">العجلة بتلف…</h2></div>`,'spin');
+  show(`<div class="center" style="padding-top:6px"><p class="mute" style="margin:0">الجولة ${G.r+1} من ${G.rounds}</p>${wheelHTML(pool)}<h2 id="wt">العجلة بتلف…</h2><p class="small mute wskip">اضغط على العجلة عشان توقفها</p></div>`,'spin');
   const idx=pool.indexOf(L),seg=360/pool.length,R=360*6-(idx+.5)*seg+(Math.random()-.5)*seg*.6,fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const w=$('#wh');if(w)w.style.transform=`rotate(${R}deg)`}));
-  FX=setTimeout(()=>{const t=$('#wt'),c=$('#wc');if(c){c.textContent=showL(L);c.classList.add('pop')}if(t)t.innerHTML=`الحرف <span style="color:var(--red)">«${showL(L)}»</span>`;FX=setTimeout(play,1000)},fast?150:3100);
+  const w=$('#wh'),pin=$('#wpin'),box=$('.wheelbox');let stopped=false,lastSeg=0,raf=0;
+  const ang=()=>{const m=getComputedStyle(w).transform;if(!m||m==='none')return 0;const v=m.match(/matrix\(([^)]+)\)/);if(!v)return 0;const [a,b]=v[1].split(',').map(Number);let d=Math.atan2(b,a)*180/Math.PI;return d<0?d+360:d};
+  let acc=0,prev=0;const tick=()=>{const a=ang();let dlt=a-prev;if(dlt<-180)dlt+=360;prev=a;acc+=dlt;const sg=Math.floor((acc+seg/2)/seg);if(sg!==lastSeg){lastSeg=sg;pin.classList.remove('tk');void pin.offsetWidth;pin.classList.add('tk')}if(!stopped)raf=requestAnimationFrame(tick)};
+  const land=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);clearTimeout(FX);box.classList.add('won');
+    const t=$('#wt'),c=$('#wc');if(c){c.textContent=showL(L);c.classList.add('pop')}if(t)t.innerHTML=`الحرف <span style="color:var(--red)">«${showL(L)}»</span>`;const sk=$('.wskip');if(sk)sk.style.visibility='hidden';
+    FX=setTimeout(()=>flyLetter(c,L,play),900)};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!w)return;w.style.transform=`rotate(${R}deg)`;box.classList.add('spinning');if(!fast)raf=requestAnimationFrame(tick)}));
+  if(box)box.addEventListener('click',()=>{if(stopped)return;w.style.transition='transform .55s cubic-bezier(.2,.8,.3,1)';w.style.transform=`rotate(${R}deg)`;clearTimeout(FX);FX=setTimeout(land,560)});
+  FX=setTimeout(land,fast?150:3100);
 }
+/* الحرف بيطير من نص العجلة لمكانه فوق في ورقة اللعب */
+function flyLetter(src,L,next){const r0=src&&src.getBoundingClientRect();next();if(!r0||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const tg=document.querySelector('#ph .mini');if(!tg)return;const r1=tg.getBoundingClientRect();
+  const f=document.createElement('div');f.className='flyL';f.textContent=showL(L);document.body.appendChild(f);
+  const sz=Math.max(r0.width,40);f.style.cssText=`left:${r0.left}px;top:${r0.top}px;width:${sz}px;height:${sz}px;font-size:${sz*.62}px`;tg.style.visibility='hidden';
+  const dx=r1.left+r1.width/2-(r0.left+sz/2),dy=r1.top+r1.height/2-(r0.top+sz/2),k=r1.width/sz;
+  f.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(${(1+k)/2+.25}) rotate(-12deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(0)`}],{duration:650,easing:'cubic-bezier(.3,.8,.3,1)'}).onfinish=()=>{f.remove();tg.style.visibility='';tg.classList.remove('lland');void tg.offsetWidth;tg.classList.add('lland')}}
 function pickLetter(){
   const used=G.letters.slice(0,G.r);
   show(`<div class="card center"><p class="mute" style="margin:0">الجولة ${G.r+1} من ${G.rounds}</p><h2 style="margin:6px 0 12px">اختار الحرف بنفسك</h2>
@@ -2467,12 +2570,22 @@ function fxOut(d,title,html,btns,note){const o=d.querySelector('.cerout');o.inne
   o.classList.add('in');d.classList.add('cdone');const t=d.querySelector('.tapsk');if(t)t.remove();o.querySelectorAll('[data-k]').forEach(x=>x.onclick=e=>{e.stopPropagation();fxClear();d.remove();btns[+x.dataset.k][2]()})}
 function pitsHTML(it){if(!it||!it.length)return'';const sm=it.length>4?' sm':'';return`<div class="pits${sm}">${it.map((x,k)=>`<div class="pit" style="--d:${(k*.12).toFixed(2)}s"><i>${x.av?`<span class="av t-legend">${avIn(x.av)}</span>`:x.ic}</i><small>${esc(x.t||'')}</small></div>`).join('')}</div>`}
 const pitsTxt=it=>`<p class="pitxt">كسبت: ${(it||[]).map(x=>`<b>${esc(x.n||x.t)}</b>`).join(' · ')}</p>`;
-function boxFX(o){const d=fxShell('bx'+(o.big?' big':'')+(o.small?' sm':''));const st=d.querySelector('.stg');
-  st.insertAdjacentHTML('beforeend',`<div class="gbox"><div class="glight"></div><div class="glid"><i class="rb"></i><span class="bow"></span></div><div class="gbody"><i class="rb"></i><i class="gsh"></i></div></div><div class="prz"></div>${pitsHTML(o.items)}`);
-  const bx=st.querySelector('.gbox'),pz=st.querySelector('.prz');let done=false;
-  const open=()=>{if(done)return;done=true;fxClear();bx.classList.remove('s1','s2');bx.classList.add('open');d.classList.add('lit');burst(st,o.big?70:45,{coins:true,r:o.big?220:170});
-    fxAt(250,()=>burst(st,25,{r:120}));fxAt(420,()=>{bx.classList.add('gone');pz.classList.add('in');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'))});fxAt(900+(o.items||[]).length*120,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
-  fxAt(550,()=>bx.classList.add('s1'));fxAt(1300,()=>bx.classList.add('s2'));fxAt(2000,open);d.addEventListener('click',open)}
+function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''));const st=d.querySelector('.stg');
+  const rib='<i class="b3rib"></i>';
+  st.insertAdjacentHTML('beforeend',`<div class="b3g b3rear"><div class="b3hole"></div><div class="b3glow"></div></div>${pitsHTML(o.items)}
+   <div class="b3g b3fore"><div class="b3side"><i class="b3shade"></i></div><div class="b3front">${rib}<i class="b3shine"></i></div>
+   <div class="b3lid"><div class="b3ltop">${rib}<i class="b3rib b3rib2"></i></div><div class="b3lfront">${rib}</div><div class="b3bow"><i></i><i></i><b></b></div></div></div><div class="b3floor"></div>`);
+  const gs=st.querySelectorAll('.b3g'),pits=[...st.querySelectorAll('.pit')];let done=false;
+  const cls=(c,on=true)=>gs.forEach(g=>g.classList.toggle(c,on));
+  // كل جايزة بتبدأ من جوه الصندوق (نقطة الفتحة) وبتطلع لمكانها
+  const aim=()=>{const sr=st.getBoundingClientRect(),z=parseFloat(getComputedStyle(st).zoom)||1,hx=sr.width/z/2+2,hy=172;
+    pits.forEach((e,k)=>{const r=e.querySelector('i').getBoundingClientRect();const cx=(r.left+r.width/2-sr.left)/z,cy=(r.top+r.height/2-sr.top)/z;
+      e.style.setProperty('--fx',(hx-cx).toFixed(1)+'px');e.style.setProperty('--fy',(hy-cy).toFixed(1)+'px');e.style.setProperty('--d',(k*.14).toFixed(2)+'s')})};
+  const open=()=>{if(done)return;done=true;fxClear();cls('s1',false);aim();cls('open');d.classList.add('lit');
+    fxAt(180,()=>{pits.forEach(e=>e.classList.add('b3in'));burst(st,o.big?60:36,{coins:true,r:o.big?210:160})});
+    fxAt(650+pits.length*140,()=>cls('gone'));
+    fxAt(1100+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
+  fxAt(620,()=>cls('s1'));fxAt(1250,open);d.addEventListener('click',open)}
 function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.querySelector('.stg');
   const it0=(o.items||[])[0]||{};const icon=it0.av?`<span class="av t-legend">${avIn(it0.av)}</span>`:(it0.ic||'🎁');
   st.insertAdjacentHTML('beforeend',`<div class="p3w"><div class="p3 ${o.rare?'rare':''}">
