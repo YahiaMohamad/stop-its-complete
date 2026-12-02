@@ -16,7 +16,7 @@
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 3; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 4; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
@@ -100,7 +100,7 @@ function buildDashboard() {
 }
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('🛑 اللعبة').addItem('جهّز التبويبات', 'setupAll').addItem('أعد بناء لوحة المتابعة', 'buildDashboard').addToUi();
+  SpreadsheetApp.getUi().createMenu('🛑 اللعبة').addItem('جهّز التبويبات', 'setupAll').addItem('أعد بناء لوحة المتابعة', 'buildDashboard').addItem('🤖 راجع الكلمات الجديدة دلوقتي', 'autoReviewWords').addToUi();
 }
 
 function doPost(e) {
@@ -307,6 +307,7 @@ function setupAutoUpdate() {
 
 /** بيشيك على GitHub ولو فيه نسخة أحدث بيحدّث نفسه (تقدر تشغّلها بإيدك للتحديث الفوري) */
 function autoUpdate() {
+  try { autoReviewWords(); } catch (x) { Logger.log('مراجعة الكلمات: ' + x); }
   const get = f => { const r = UrlFetchApp.fetch(AU_REPO + f + '?t=' + Date.now(), { muteHttpExceptions: true, headers: { 'Cache-Control': 'no-cache' } }); if (r.getResponseCode() !== 200) throw new Error('GitHub ' + r.getResponseCode() + ' ' + f); return r.getContentText(); };
   const code = get('google-apps-script.gs'), m = code.match(/const SCRIPT_VER = (\d+)/);
   if (!m) return 'مفيش رقم نسخة في الملف';
@@ -325,4 +326,80 @@ function autoUpdate() {
   call('put', '/deployments/' + AU_DEPLOY, { deploymentConfig: { scriptId: id, versionNumber: ver.versionNumber, manifestFileName: 'appsscript', description: 'نسخة ' + nv } });
   try { PropertiesService.getScriptProperties().setProperty('LAST_AUTO_UPDATE', new Date().toISOString() + ' → ' + nv); } catch (x) {}
   return 'اتحدّث من ' + SCRIPT_VER + ' لـ ' + nv;
+}
+
+
+/* ====== مراجعة الكلمات تلقائيًا بالذكاء الاصطناعي ======
+ * كل ساعة (مع التحديث التلقائي) بيمر على تبويب «الكلمات»: أي كلمة لسه ملهاش قرار
+ * بيسأل عنها Gemini، ولو صحيحة يكتب «نعم» في «معتمدة» فتتضاف لقاموس كل اللاعبين.
+ * اللي يرفضها بيتعلم عليها في عمود «مراجعة الذكاء» وتفضل مستنية قرارك (تقدر تكتب «نعم» بإيدك). */
+const CAT_NAMES = {boy:'اسم ولد',girl:'اسم بنت',animal:'حيوان',plant:'نبات',object:'جماد',food:'أكلة',country:'بلد',city:'مدينة',gov:'محافظة',job:'مهنة',sweet:'اسم حلوى',drink:'مشروب',fruit:'فاكهة',veg:'خضار',cheese:'نوع جبن',spice:'نوع توابل',breakfast:'وجبة إفطار',popular:'أكلة شعبية',juice:'نوع عصير',bakery:'مخبوزات',celeb:'شخصية مشهورة',player:'لاعب كرة قدم',actor:'ممثل',singer:'مطرب',movie:'فيلم',series:'مسلسل',book:'كتاب',invention:'اختراع',brand:'ماركة تجارية',carbrand:'ماركة عربيات',techbrand:'ماركة موبايلات وأجهزة',fashbrand:'ماركة لبس وساعات',foodbrand:'ماركة أكل ومشروبات',lang:'لغة',sport:'رياضة',cartoon:'شخصية كرتونية',kitchen:'شيء في المطبخ',school:'شيء في المدرسة',street:'شيء في الشارع',sea:'شيء تجده في البحر',red:'شيء لونه أحمر',daily:'شيء نستخدمه يوميًا',wear:'شيء يمكن ارتداؤه',fly:'شيء يطير',sound:'شيء يصدر صوتًا',fear:'شيء يخاف منه الناس',expensive:'شيء غالي الثمن',space:'شيء في الفضاء',travel:'شيء نستخدمه في السفر',bag:'شيء تجده في حقيبة',house:'شيء في المنزل'};
+
+function autoReviewWords() {
+  const key = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY');
+  if (!key) return 'مفيش GEMINI_KEY';
+  const s = ss_().getSheetByName(T_W); if (!s || s.getLastRow() < 2) return 'مفيش كلمات';
+  if (!String(s.getRange(1, 8).getValue()).trim()) s.getRange(1, 8).setValue('مراجعة الذكاء').setFontWeight('bold').setBackground('#fde8c8');
+  const n = s.getLastRow() - 1, rows = s.getRange(2, 1, n, 8).getValues();
+  const groups = {}, decided = {};
+  rows.forEach((r, i) => {
+    const c = String(r[1]).trim(), w = String(r[2]).trim(), k = String(r[3]).trim(), ok = String(r[6]).trim(), ai = String(r[7]).trim();
+    if (!c || !w) return;
+    const g = c + '|' + (k || w);
+    if (ok === 'نعم' || ok === 'لا' || ai) { decided[g] = decided[g] || (ok === 'نعم' ? 'yes' : ok === 'لا' ? 'no' : (ai.indexOf('✅') >= 0 ? 'yes' : 'ai-no')); }
+    if (!ok && !ai) (groups[g] = groups[g] || { c: c, w: w, rows: [] }).rows.push(i);
+  });
+  // الكلمات اللي اتقرر فيها قبل كده: طبّق نفس القرار على التكرارات من غير ما تسأل تاني
+  const todo = [];
+  Object.keys(groups).forEach(g => { if (decided[g]) { groups[g].dec = decided[g]; } else if (CAT_NAMES[groups[g].c]) todo.push(groups[g]); });
+  const batch = todo.slice(0, 160);
+  for (let i = 0; i < batch.length; i += 40) {
+    const part = batch.slice(i, i + 40), res = aiBatch_(key, part);
+    if (!res) break;
+    part.forEach((x, j) => { if (res[j] === true) x.dec = 'yes'; else if (res[j] === false) x.dec = 'ai-no'; });
+  }
+  const col7 = rows.map(r => [r[6]]), col8 = rows.map(r => [r[7]]);
+  let yes = 0, no = 0;
+  Object.values(groups).forEach(x => {
+    if (!x.dec) return;
+    x.rows.forEach(i => {
+      if (x.dec === 'yes') { col7[i][0] = 'نعم'; col8[i][0] = '✅ اتعتمدت تلقائي'; }
+      else if (x.dec === 'no') { col7[i][0] = 'لا'; }
+      else { col8[i][0] = '❌ الذكاء شايفها غلط (راجعها)'; }
+    });
+    if (x.dec === 'yes') yes++; else no++;
+  });
+  s.getRange(2, 7, n, 1).setValues(col7);
+  s.getRange(2, 8, n, 1).setValues(col8);
+  const msg = 'اتراجع ' + (yes + no) + ' كلمة: ' + yes + ' اتعتمدت و' + no + ' محتاجة مراجعتك';
+  Logger.log(msg);
+  try { ss_().toast(msg, '🤖 مراجعة الكلمات', 8); } catch (x) {}
+  return msg;
+}
+
+function aiBatch_(key, items) {
+  const sys = 'إنت حكم عادل في لعبة الكلمات المصرية «أتوبيس كومبليت». هتاخد قايمة مرقمة، كل سطر فيه خانة وإجابة لاعب. ' +
+    'لكل سطر قرر لو الإجابة حاجة حقيقية ومنطقية ينفع تتحسب صح في الخانة دي. اقبل: العامية المصرية والفصحى، الأخطاء الإملائية البسيطة، ' +
+    'الإجابات المركبة المنطقية (زي «ارنب مشوي» في أكلة أو «كركم بلبن» في مشروب)، والأسماء الحقيقية المعروفة. ' +
+    'ارفض: الكلام العشوائي أو المتألف، والحاجات اللي مش من نوع الخانة، والتركيبات اللي ملهاش معنى، والشتايم. ' +
+    'رد بـ JSON بس: مصفوفة true/false بنفس ترتيب وعدد السطور، مثال: [true,false,true]';
+  const q = items.map((x, i) => (i + 1) + ') الخانة: «' + CAT_NAMES[x.c] + '» — الإجابة: «' + x.w + '»').join('\n');
+  const models = [PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'].filter(Boolean);
+  for (const m of models) {
+    try {
+      const gc = { maxOutputTokens: 600, temperature: 0, responseMimeType: 'application/json' };
+      if (/2\.5/.test(m)) gc.thinkingConfig = { thinkingBudget: 0 };
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + key, {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: q }] }], generationConfig: gc })
+      });
+      if (r.getResponseCode() !== 200) continue;
+      const j = JSON.parse(r.getContentText());
+      const t = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(x => x.text || '').join('');
+      const mm = t.match(/\[[\s\S]*\]/); if (!mm) continue;
+      const a = JSON.parse(mm[0]);
+      if (Array.isArray(a) && a.length === items.length) return a.map(v => v === true || v === 'true');
+    } catch (x) {}
+  }
+  return null;
 }
