@@ -1223,6 +1223,22 @@ html,body{overflow-x:clip;max-width:100%}
 .trow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .ttier{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;color:#fff;background:var(--tc)}
 .tshop .chip{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+
+/* تبويب الأفاتارات بستايل المتجر */
+.avhero{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:12px;border-radius:22px;color:#fff;background:radial-gradient(120% 140% at 0 0,#7c3aed 0,#2a1658 55%,#120a26 100%);box-shadow:0 10px 26px rgba(40,10,90,.3),inset 0 0 0 2px rgba(255,255,255,.08)}
+.avhav{padding:4px;border-radius:50%;background:conic-gradient(#22d3ee,#a855f7,#f59e0b,#22d3ee);animation:rspin 8s linear infinite}.avhav>*{animation:rspin 8s linear infinite reverse}
+.avhtx{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}.avhtx small{opacity:.7}.avhtx b{font-size:20px}
+.srow.dk{background:linear-gradient(160deg,#21163f,#120b24);color:#fff;box-shadow:inset 0 0 0 2px rgba(168,85,247,.45),0 4px 0 #05030a}.srow.dk .sric{background:linear-gradient(135deg,#4c1d95,#be185d)}
+.avtab .ssec{padding:12px;border-radius:22px;background:linear-gradient(170deg,#1b1233,#0f0a1f);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.avtab .ssh small{color:#c4b5fd;opacity:1}
+.avd{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+.avd button{border:0!important;border-radius:16px;background:linear-gradient(160deg,#2e2152,#17102e)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 3px 0 #05030a;transition:transform .12s}
+.avd button:active{transform:scale(.92)}
+.avd button.on{background:linear-gradient(160deg,#f59e0b,#db2777)!important;box-shadow:0 0 0 3px #fde68a,0 0 16px rgba(245,158,11,.6)}
+.avtab .sitem .av.l{width:64px;height:64px;font-size:34px}
+.avrare .card{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:#fff}.avrare .card .mute{color:#c4b5fd}
+.avrare .rt{border:0;background:linear-gradient(160deg,#2e2152,#17102e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);color:#fff}.avrare .rt.on{box-shadow:0 0 0 3px #fde68a}.avrare .rt.dark .av{background:#0b0616}
+.ssh{flex-wrap:wrap}.ssh small{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -2118,19 +2134,19 @@ function rareOk(x){if(P.bought.includes(x.e))return true;if(x.price)return false
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='upa')loadPhoto(e.target.files[0],()=>{toast('صورتك اتحطت ✓');drawMe();keep(avatars)})});
 function avatars(){shop(SHOPT)}
 function avatarsHTML(){
-  const L=lvl(P.xp).n;
-  return(`  <div class="card center">${avHTML(P,'l')}<p class="small mute" style="margin:6px 0 8px">${P.photo?'صورتك الشخصية':'الأفاتار الحالي'}</p><label class="btn k sm" style="display:inline-flex;cursor:pointer">📷 حط صورتك<input type="file" id="upa" accept="image/*" hidden></label></div>
-  <div class="card row sp"><div><b>🔒 الأقفاص</b><div class="small mute">🔑 ${P.keys||0} مفتاح · ${(P.cgot||[]).length}/${CAGE.length} حيوان اتحرر</div></div><button class="btn y sm" data-act="cages">افتح الأقفاص</button></div>
-  ${(P.mav||[]).length?`<div class="card"><h3 style="margin-bottom:8px">🃏 أفاتارات الكارت المجهول</h3><div class="avs">${P.mav.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}"><span class="av t-legend" style="width:100%;height:100%">${avIn(a)}</span></button>`).join('')}</div></div>`:''}
-  ${rareCard()}
-  <div class="card"><h3 style="margin-bottom:6px">🃏 كروت القوة</h3><p class="small mute" style="margin-top:0">استخدمها وإنت بتلعب لوحدك أو ضد الكمبيوتر أو في الرحلة أو الأوضاع المميزة.</p>
-   <div class="shop">${Object.entries(CARDS).map(([k,c])=>`<button class="item" data-act="buycard" data-arg="${k}"><span style="font-size:34px">${c[0]}</span><b>${c[1]}</b><span class="small mute">${c[2]}</span><span class="small">${c[3]} 🪙 · معاك ${(P.cards||{})[k]||0}</span></button>`).join('')}</div></div>
-  <div class="card"><h3 style="margin-bottom:6px">أفاتارات مميزة ✨</h3><p class="small mute" style="margin-top:0">كائنات نادرة بإطارات مميزة. بعضها بيتفتح بالمستوى أو بالإنجازات، والباقي بتشتريه بالعملات.</p>
-   <div class="shop">${PREM.map(x=>{const own=rareOk(x),lock=x.lv&&L<x.lv;return`<button class="item ${own?'own':''}" data-act="rare" data-arg="${x.e}"><span class="av l t-${x.tier}">${x.e}</span><b>${esc(x.n)}</b><span class="tier ${x.tier}">${TIERN[x.tier]}</span><span class="small">${own?(P.avatar===x.e&&!P.photo?'✓ مستخدم':'اختياره'):x.price?(lock?'🔒 مستوى '+x.lv:x.price+' 🪙'):x.ach?'🔒 '+esc(achName(x.ach)||''):'🔒 مستوى '+x.lv}</span></button>`}).join('')}</div></div>
-  ${(P.lav||[]).length?`<div class="card"><h3 style="margin-bottom:8px">🛣 أفاتارات المستويات <span class="small mute">حصرية</span></h3><div class="avs">${P.lav.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}"><span class="av t-legend" style="width:100%;height:100%">${avIn(a)}</span></button>`).join('')}</div></div>`:''}
-  ${(P.bav||[]).length?`<div class="card"><h3 style="margin-bottom:8px">🎁 أفاتارات الصناديق <span class="small mute">حصرية</span></h3><div class="avs">${P.bav.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}"><span class="av t-legend" style="width:100%;height:100%">${avIn(a)}</span></button>`).join('')}</div></div>`:''}
-  ${(P.sav||[]).length?`<div class="card"><h3 style="margin-bottom:8px">🏆 أفاتارات المواسم <span class="small mute">حصرية</span></h3><div class="avs">${P.sav.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}"><span class="av t-season" style="width:100%;height:100%;font-size:28px">${a}</span></button>`).join('')}</div></div>`:''}
-  ${AVG.map(([g,list])=>`<div class="card"><h3 style="margin-bottom:8px">${g} <span class="small mute">مجانًا</span></h3><div class="avs">${list.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}">${a}</button>`).join('')}</div></div>`).join('')}`);
+  const L=lvl(P.xp).n,TM={rare:'r',epic:'e',legend:'l'};
+  const pick=(list,cls,fs)=>`<div class="avs avd">${list.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}"><span class="av ${cls||'t-legend'}" style="width:100%;height:100%${fs?';font-size:'+fs:''}">${avIn(a)}</span></button>`).join('')}</div>`;
+  return(`<div class="avhero"><div class="avhav">${avHTML(P,'l')}</div><div class="avhtx"><small>${P.photo?'صورتك الشخصية':'الأفاتار الحالي'}</small><b>${esc(P.name||'')}</b><label class="sbtn use" style="cursor:pointer">📷 حط صورتك<input type="file" id="upa" accept="image/*" hidden></label></div></div>
+  <div class="slist" style="margin-bottom:16px"><div class="srow dk"><span class="sric">🔒</span><div class="srtx"><b>الأقفاص</b><small>🔑 ${P.keys||0} مفتاح · ${(P.cgot||[]).length}/${CAGE.length} حيوان اتحرر</small></div><button type="button" class="sbtn" data-act="cages">افتح</button></div>
+   <div class="srow dk"><span class="sric">🃏</span><div class="srtx"><b>كروت القوة</b><small>${Object.keys(CARDS).length} كروت بتتشترى من قسم المساعدات</small></div><button type="button" class="sbtn use" data-act="shopt" data-arg="boost">⚡ روح</button></div></div>
+  ${(P.mav||[]).length?shopSec('🃏 أفاتارات الكارت المجهول','',pick(P.mav)):''}
+  <div class="ssec avrare">${rareCard()}</div>
+  ${shopSec('✨ أفاتارات مميزة','بعضها بالمستوى أو الإنجازات، والباقي بالعملات',`<div class="sgrid">${PREM.map(x=>{const own=rareOk(x),lock=x.lv&&L<x.lv,on=own&&P.avatar===x.e&&!P.photo;
+    return`<button type="button" class="sitem t-${TM[x.tier]||'r'} ${on?'on':''}" data-act="rare" data-arg="${x.e}"><span class="stier">${TIERN[x.tier]}</span><div class="spv"><span class="av l t-${x.tier}">${x.e}</span></div><b class="sname">${esc(x.n)}</b>${own?`<span class="sbtn ${on?'eq':'use'}">${on?'✓ مستخدم':'استخدم'}</span>`:x.price&&!lock?`<span class="sbtn"><i class="gem"></i>${x.price.toLocaleString('en')}</span>`:`<span class="sbtn eq">🔒 ${x.ach&&!x.price?esc(achName(x.ach)||''):'مستوى '+x.lv}</span>`}</button>`}).join('')}</div>`)}
+  ${(P.lav||[]).length?shopSec('🛣 أفاتارات المستويات','حصرية',pick(P.lav)):''}
+  ${(P.bav||[]).length?shopSec('🎁 أفاتارات الصناديق','حصرية',pick(P.bav)):''}
+  ${(P.sav||[]).length?shopSec('🏆 أفاتارات المواسم','حصرية',pick(P.sav,'t-season','28px')):''}
+  ${AVG.map(([g,list])=>shopSec(g,'مجانًا',`<div class="avs avd">${list.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}">${a}</button>`).join('')}</div>`)).join('')}`);
 }
 function achs(){
   const groups=[...new Set(ACHS.map(a=>a.grp))],done=P.ach.filter(id=>ACHS.some(a=>a.id===id)).length;
@@ -4338,7 +4354,7 @@ function shop(t){shopInit();SHOPT=SHOPTABS.some(x=>x[0]===t)?t:SHOPT||'hot';cons
   const catsH=`<div class="slist">${Object.entries(CPACK).map(([id,p])=>{const own=P.own.cat.includes(id),ws=(D[id]||'').split('،');return`<div class="srow cat ${own?'own':''}"><span class="sric">${p[0]}</span><div class="srtx"><b>${p[1]}</b><small>${ws.length} كلمة · مثلًا: ${esc(shuffle(ws.slice(0,40)).slice(0,3).join('، '))}</small>${own?'<em>✓ مفتوحة وموجودة في اختيار الخانات</em>':''}</div>${own?'<span class="sok">🔓</span>':`<button type="button" class="sbtn" data-act="buycat" data-arg="${id}"><i class="gem"></i>${p[2]}</button>`}</div>`}).join('')}</div>`;
   const hot=shopSec('🎁 الصناديق','جوايز وسكنات نادرة',boxes)+shopSec('⚡ مساعدات سريعة','',`<div class="slist">${['dxp','shield','pick'].map(k=>{const b=BOOST[k];return`<div class="srow"><span class="sric">${b[0]}</span><div class="srtx"><b>${b[1]}</b><small>${b[2]}</small></div><button type="button" class="sbtn" data-act="sboost" data-arg="${k}"><i class="gem"></i>${b[3]}</button></div>`}).join('')}</div>`)+shopSec('🌌 الأغلى في المتجر','',`<div class="sgrid">${[['wheel','nebula'],['fx','nova'],['box','nebula'],['clan','sun']].map(([k,id])=>skinCard(k,id)).join('')}</div>`);
   const body=T==='hot'?hot:T==='boxes'?shopSec('🎁 الصناديق','كل ما الصندوق أغلى الجوايز أضخم',boxes):T==='boost'?shopSec('⚡ المساعدات وكروت القوة','',boost):T==='wheel'?shopSec('🎡 سكنات عجلة الحروف','شكل العجلة اللي بتلف وتختار الحرف',grid('wheel')):T==='fx'?shopSec('✨ تأثيرات الإجابة الصح','بتظهر لما تجاوب صح في الأوضاع السريعة وصفّها وحزّر فزّر',grid('fx')):
-   T==='box'?shopSec('📦 شكل صندوق الهدايا','',grid('box'))+shopSec('🎴 شكل كيس الكارت','',grid('pack')):T==='xo'?shopSec('❌⭕ علامات صفّها','بدل X وO',grid('xo')):T==='kb'?shopSec('⌨️ ألوان كيبورد حزّر فزّر','',grid('kb')):T==='clan'?shopSec('🛡 شعارات العشيرة',P.clan?'الشعار بيظهر جنب اسم عشيرتك':'اعمل عشيرة عشان تستخدم الشعار',grid('clan')):T==='cats'?shopSec('🗂 خانات جديدة','كل خانة بقاموس خاص بيها وبتشتغل في كل الأوضاع',catsH):avatarsHTML();
+   T==='box'?shopSec('📦 شكل صندوق الهدايا','',grid('box'))+shopSec('🎴 شكل كيس الكارت','',grid('pack')):T==='xo'?shopSec('❌⭕ علامات صفّها','بدل X وO',grid('xo')):T==='kb'?shopSec('⌨️ ألوان كيبورد حزّر فزّر','',grid('kb')):T==='clan'?shopSec('🛡 شعارات العشيرة',P.clan?'الشعار بيظهر جنب اسم عشيرتك':'اعمل عشيرة عشان تستخدم الشعار',grid('clan')):T==='cats'?shopSec('🗂 خانات جديدة','كل خانة بقاموس خاص بيها وبتشتغل في كل الأوضاع',catsH):'<div class="avtab">'+avatarsHTML()+'</div>';
   show(`<div class="shopw"><div class="shead"><div><h2>🛍 المتجر</h2><small>${dxpOn()?'<span class="dxpb">⚡×2 XP شغّال</span>':'اصرف عملاتك على حاجات جامدة'}</small></div><div class="swal"><i class="gem"></i><b>${P.coins.toLocaleString('en')}</b></div></div>
    <div class="stabs">${SHOPTABS.map(([k,ic,n])=>`<button type="button" class="${T===k?'on':''}" data-act="shopt" data-arg="${k}"><span>${ic}</span>${n}</button>`).join('')}</div><div class="sbody">${body}</div></div>`,'avatars');
   try{const o=document.querySelector('.stabs .on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
