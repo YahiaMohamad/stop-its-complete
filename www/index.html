@@ -5,7 +5,7 @@
 (function(){try{var nat=!!(window.Capacitor&&(window.Capacitor.isNativePlatform?window.Capacitor.isNativePlatform():window.Capacitor.platform!=='web'))||/^capacitor:|^https?:\/\/localhost/.test(location.href);window.__NATIVE=nat;
  if(nat&&navigator.serviceWorker){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(function(){if(had&&!sessionStorage.getItem('swfix')){sessionStorage.setItem('swfix','1');location.reload()}})}}catch(e){}})();</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#e0392b">
 <title>Stop! It's Complete</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1170,7 +1170,7 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 /* كيبورد حزّر فزّر */
 .wdkb.kbs .wdk:not(.g):not(.y):not(.r):not(.ok){background:linear-gradient(var(--ka),var(--kb2));color:var(--kf);box-shadow:0 4px 0 var(--ks)}
 .dxpm{font-size:11px;font-weight:900;padding:2px 6px;border-radius:999px;background:linear-gradient(90deg,#22d3ee,#a855f7);color:#fff}
-html,body{overflow-x:clip;max-width:100%}
+main{overflow-x:clip}
 /* ====== 📜 صفحة القواعد الجديدة ====== */
 .rhero{position:relative;overflow:hidden;padding:18px 16px 14px;border-radius:24px;color:#fff;background:radial-gradient(130% 120% at 100% 0,#ff7a59 0,#e0463c 40%,#7a1f4f 100%);box-shadow:0 12px 28px rgba(160,40,60,.3)}
 .rhero::after{content:'📜';position:absolute;left:-14px;bottom:-30px;font-size:120px;opacity:.12;transform:rotate(-18deg)}
@@ -1428,6 +1428,11 @@ body.milth input[type=text]{background:#fff;color:#1e1b4b;border-color:#e2c15a}b
 .wdr.tp0 .wdt{border-color:color-mix(in srgb,#3b82f6 45%,var(--line))}.wdr.tp1 .wdt{border-color:color-mix(in srgb,#ec4899 45%,var(--line))}
 .wddfin{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;padding:10px;border-radius:16px;background:var(--tint)}.wddfin b{font-size:18px}.wddfin span{font:28px Lalezar,LalezarL,Cairo}
 .wdhelps[hidden]{display:none!important}
+/* وإنت بتكتب: الهيدر يصغر عشان الخانة تبان */
+body.typing .ph .small,body.typing .playhead .opps{display:none}
+body.typing .playhead{padding:4px 0 6px}
+body.typing .playhead .cards{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:4px}body.typing .playhead .cards::-webkit-scrollbar{display:none}body.typing #cbar .small.mute{display:none}
+body.typing .focusbar{margin-top:4px}body.typing .tbar{margin-top:4px}
 </style>
 </head>
 <body>
@@ -1853,7 +1858,7 @@ function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HAR
 let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
-function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;SCR=name;const mn=app();mn.innerHTML=html;mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}window.scrollTo(0,0)}
+function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;SCR=name;const mn=app();mn.innerHTML=html;mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}window.scrollTo(0,0)}
 
 let TDT='';
 function home(){
@@ -2010,12 +2015,14 @@ function spin(){
   FX=setTimeout(land,fast?150:3100);
 }
 /* الحرف بيطير من نص العجلة لمكانه فوق في ورقة اللعب */
-function flyLetter(src,L,next){const r0=src&&src.getBoundingClientRect();next();if(!r0||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let FLYT=0;
+function fitField(el){try{if(!el||!el.isConnected)return;const ph=$('#ph'),hb=ph?ph.getBoundingClientRect().bottom:60,box=el.closest('.field')||el,r=box.getBoundingClientRect(),ri=el.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight,top=hb+8;if(r.top<top||ri.bottom>vh-10)window.scrollBy(0,r.top-top)}catch(e){}}
+function flyLetter(src,L,next){const r0=src&&src.getBoundingClientRect();if(r0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)FLYT=Date.now()+700;next();if(!r0||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const tg=document.querySelector('#ph .mini');if(!tg)return;const r1=tg.getBoundingClientRect();
   const f=document.createElement('div');f.className='flyL';f.textContent=showL(L);document.body.appendChild(f);
   const sz=Math.max(r0.width,40);f.style.cssText=`left:${r0.left}px;top:${r0.top}px;width:${sz}px;height:${sz}px;font-size:${sz*.62}px`;tg.style.visibility='hidden';
   const dx=r1.left+r1.width/2-(r0.left+sz/2),dy=r1.top+r1.height/2-(r0.top+sz/2),k=r1.width/sz;
-  f.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(${(1+k)/2+.25}) rotate(-12deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(0)`}],{duration:650,easing:'cubic-bezier(.3,.8,.3,1)'}).onfinish=()=>{f.remove();tg.style.visibility='';tg.classList.remove('lland');void tg.offsetWidth;tg.classList.add('lland')}}
+  f.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(${(1+k)/2+.25}) rotate(-12deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(0)`}],{duration:650,easing:'cubic-bezier(.3,.8,.3,1)',fill:'forwards'}).onfinish=()=>{tg.style.visibility='';f.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'}).onfinish=()=>f.remove();tg.classList.remove('lland');void tg.offsetWidth;tg.classList.add('lland')}}
 function usePick(){if(!G||invN('pick')<=0)return;clearTimeout(FX);P.inv.pick--;bump('pickUsed');save();toast('✋ اختار الحرف اللي يريحك');pickLetter()}
 function pickLetter(){
   const used=G.letters.slice(0,G.r);
@@ -2038,13 +2045,13 @@ function play(){
   f.addEventListener('input',e=>{const c=e.target.dataset.cat;if(c)mine[c]=e.target.value;$('#stopb').disabled=G.mode!=='train'&&(G.assign?G.assign[pi]:G.cats).some(c=>!(mine[c]||'').trim());progTick()});
   f.addEventListener('submit',e=>{e.preventDefault();if(G.mode!=='train')bump('completes');if(G.mode==='online')netStop();endTurn('complete')});
   f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('c')){e.preventDefault();const n=$('#c'+(+e.target.id.slice(1)+1));n?n.focus():e.target.blur()}});
-  setTimeout(()=>{const c=$('#c0');if(c)c.focus()},50);
+  setTimeout(()=>{const c=$('#c0');if(c){try{c.focus({preventScroll:true})}catch(_){c.focus()}fitField(c)}},Math.max(50,FLYT-Date.now()));
   document.body.classList.add('playing');
   const cur=()=>document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.cat?document.activeElement:null;
   const fbUpd=()=>{const el=cur(),fb=$('#fb');if(!fb)return;if(!el){fb.classList.remove('on');return}const i=+el.id.slice(1);fb.classList.add('on');
     const cc=el.dataset.cat,tot=document.querySelectorAll('#f input').length;$('#fbc').textContent=`✏️ ${catOf(cc).name}${G.mix?' · حرف «'+showL(Lof(G.r,cc))+'»':''} (${i+1}/${tot})`;$('#fbv').textContent=el.value||'اكتب هنا… الكلام هيظهر في الشريط ده';$('#fbv').classList.toggle('mute',!el.value)};
-  f.addEventListener('focusin',e=>{fbUpd();const el=e.target;setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},280)});
-  f.addEventListener('focusout',()=>setTimeout(fbUpd,50));f.addEventListener('input',fbUpd);
+  f.addEventListener('focusin',e=>{fbUpd();document.body.classList.add('typing');const el=e.target;[40,300,650].forEach(t=>setTimeout(()=>{if(document.activeElement===el)fitField(el)},t))});
+  f.addEventListener('focusout',()=>setTimeout(()=>{fbUpd();if(!cur())document.body.classList.remove('typing')},60));f.addEventListener('input',fbUpd);
   const go=d=>{const el=cur();const i=el?+el.id.slice(1)+d:0;const n=$('#c'+Math.max(0,Math.min(document.querySelectorAll('#f input').length-1,i)));if(n)n.focus()};
   ['fbp','fbn'].forEach((id,j)=>{const b=$('#'+id);b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>go(j?1:-1))});
   let t0=Date.now(),T=G.time*1000,frz=0,lastT=Date.now();
@@ -3734,7 +3741,7 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
 /* ====== الكيبورد ====== */
 {const setKb=h=>{document.documentElement.style.setProperty('--kb',Math.max(0,h|0)+'px');document.body.classList.toggle('kb',h>80)};
  try{const K=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Keyboard;if(K){K.addListener('keyboardWillShow',i=>setKb(i.keyboardHeight));K.addListener('keyboardWillHide',()=>setKb(0))}}catch(e){}
- if(window.visualViewport){const vv=visualViewport;const f=()=>setKb(innerHeight-vv.height-vv.offsetTop);vv.addEventListener('resize',f);vv.addEventListener('scroll',f)}}
+ if(window.visualViewport){const vv=visualViewport;const f=()=>setKb(innerHeight-vv.height-vv.offsetTop);vv.addEventListener('resize',f);vv.addEventListener('scroll',f);vv.addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.cat&&a.closest('#f'))setTimeout(()=>fitField(a),40)})}}
 
 /* ====== البداية ====== */
 applyPal();applyKids();giftInit();seasonInit();daysInit();
