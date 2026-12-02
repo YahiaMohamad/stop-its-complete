@@ -1025,6 +1025,44 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .twt.g{background:linear-gradient(160deg,#4ade80,#16a34a)}.twt.y{background:linear-gradient(160deg,#fcd34d,#e0a100)}.twt.r{background:linear-gradient(160deg,#f87171,#dc2626)}
 .twk{width:34px;height:40px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff}
 .twk.g{background:#16a34a}.twk.y{background:#e0a100}.twk.r{background:#dc2626}
+
+/* سويتش الأقسام في الشرح */
+.tvs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:none}
+.tvs::-webkit-scrollbar{display:none}
+.tvs button{flex:none;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:800;font-size:13px;padding:8px 12px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.tvs button.on{background:linear-gradient(135deg,#ffd54f,#ffb300);border-color:#e0a100;color:#2b1a00;box-shadow:0 3px 0 #b07800}
+.tutc{animation:tutin .3s ease}
+@keyframes tutin{from{opacity:0;transform:translateX(-12px)}}
+.txrow{display:flex;flex-direction:column;gap:6px}
+.txs{display:flex;justify-content:space-between;padding:6px 10px;border-radius:10px;font-weight:800}
+.txs.ok{background:#dcfce7;color:#166534}.txs.mid{background:#fef3c7;color:#92400e}.txs.no{background:#fee2e2;color:#991b1b}
+.txwh{position:relative;width:110px;height:110px;margin:0 auto;border-radius:50%;background:conic-gradient(#e0392b 0 25%,#ffc233 0 50%,#2a6fdb 0 75%,#c6ff3d 0);border:6px solid #e8b923;animation:txsp 3s cubic-bezier(.12,.72,.18,1) infinite}
+.txwh b{position:absolute;inset:32%;border-radius:50%;background:#ffc233;border:3px solid #17111d;display:grid;place-items:center;font-family:Lalezar,LalezarL;font-size:22px;color:#17111d;animation:txsp 3s cubic-bezier(.12,.72,.18,1) infinite reverse}
+@keyframes txsp{to{transform:rotate(1080deg)}}
+.tst{font-style:normal;font-size:20px;width:80%;height:80%;border-radius:50%;display:grid;place-items:center}.tst.a{background:#ffb74d}.tst.b{background:#64b5f6}
+
+/* حزّر فزّر: كيبورد زي الموبايل + مؤشر + ضغط مطوّل */
+.wdk{position:relative}
+.wdk .lpd{position:absolute;top:2px;left:4px;font-style:normal;font-size:9px;opacity:.45}
+.wdk.bk{flex:1.4;max-width:56px;font-size:20px;background:linear-gradient(#e9e2d3,#d8cfbd)}
+.wdk.wide.ok{max-width:none;flex:1;height:46px;font-size:16px}
+.wdlpop{position:fixed;z-index:10000;display:flex;gap:4px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.3);animation:wdpv .2s ease-out reverse both;animation:none}
+.wdlpop button{width:46px;height:50px;border:0;border-radius:12px;background:#f4efe4;font:inherit;font-weight:800;font-size:24px;color:#17111d;cursor:pointer}
+.wdlpop button:active,.wdlpop button:hover{background:#ffd54f}
+.wdr.cur .wdt{cursor:pointer}
+.wdt.cur .wdf{border-color:#ffb300!important;box-shadow:0 4px 0 #e0a100,0 0 0 3px rgba(255,179,0,.25)!important}
+.wdt.cur .wdf::after{content:'';position:absolute;bottom:7px;left:30%;right:30%;height:3px;border-radius:3px;background:#ffb300;animation:wdcar 1s steps(1) infinite}
+.wdt.cur.in .wdf::after{display:none}
+@keyframes wdcar{50%{opacity:0}}
+/* كارت المعلومة */
+.wic{margin-top:12px;padding:12px 14px;border-radius:16px;text-align:start;background:linear-gradient(135deg,#eef6ff,#f6efff);border:1px solid rgba(80,100,200,.18);color:#1f2a44}
+.wic.in{animation:gxqin .4s ease}
+.wih{font-weight:900;margin-bottom:6px}
+.wib{font-size:14px;line-height:1.7}
+.wis{display:block;margin-top:6px;opacity:.6;font-size:11.5px}
+.wild{display:inline-flex;gap:3px;vertical-align:middle}.wild i{width:6px;height:6px;border-radius:50%;background:#6b7cff;animation:gxty 1s ease-in-out infinite}.wild i:nth-child(2){animation-delay:.15s}.wild i:nth-child(3){animation-delay:.3s}
+.nbw{border:0;font:inherit;cursor:pointer}.nbw i{font-style:normal;font-size:11px;opacity:.6}
+.nbsheet{max-width:420px;animation:gxqin .35s cubic-bezier(.2,.9,.3,1.3)}
 </style>
 </head>
 <body>
@@ -2211,7 +2249,11 @@ function notebook(){const nb=P.nb||[],known=nb.filter(x=>x.ok).length,groups={};
   show(`<div class="row sp" style="margin-bottom:6px"><h2>📒 دفتر كلماتي</h2><span class="badge k">${nb.length} كلمة</span></div>
   <p class="small mute" style="margin-top:0">كل إجابة نموذجية بتظهرلك لما تغلط أو تسيب خانة فاضية بتتحفظ هنا عشان تتعلمها. حافظ منهم ${known}.</p>
   ${nb.length?`<button class="btn y w" data-act="nbcards">🃏 راجع بالكروت</button>`:'<div class="card center mute">الدفتر لسه فاضي. العب، وأي خانة تغلط فيها هتتعلم كلمتها هنا.</div>'}
-  ${Object.entries(groups).map(([c,l])=>`<div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">${esc(catOf(c).name)} <span class="small mute">(${l.length})</span></h3><div class="chips">${l.slice(0,80).map(x=>`<span class="badge ${x.ok?'k':'off'}">${x.ok?'✓ ':''}${esc(x.w)}</span>`).join('')}</div></div>`).join('')}`,'nb');}
+  ${Object.entries(groups).map(([c,l])=>`<div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">${esc(catOf(c).name)} <span class="small mute">(${l.length})</span></h3><div class="chips">${l.slice(0,80).map(x=>`<button type="button" class="badge nbw ${x.ok?'k':'off'}" data-act="nbinfo" data-arg="${esc(x.k)}">${x.ok?'✓ ':''}${esc(x.w)} <i>💡</i></button>`).join('')}</div></div>`).join('')}`,'nb');}
+function nbInfo(k){const x=(P.nb||[]).find(y=>y.k===k);if(!x)return;document.querySelectorAll('.cover.nbi').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover nbi';
+  d.innerHTML=`<div class="card nbsheet"><div class="row sp"><span class="badge">${esc(catOf(x.c).name)}</span><button class="btn g sm" data-x="1">✕</button></div><h2 style="margin:10px 0 4px">${esc(x.w)}</h2><div id="nbinf">${wiCard(x.w,x.c)}</div>
+   <div class="grid2" style="margin-top:12px"><button class="btn ${x.ok?'g':'k'}" data-ok="1">${x.ok?'↩︎ لسه بتعلمها':'✓ حفظتها'}</button><button class="btn g" data-x="1">تمام</button></div></div>`;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]')){d.remove();return}if(e.target.closest('[data-ok]')){x.ok=!x.ok;save();d.remove();keep(notebook)}});document.body.appendChild(d);wiLoad(x.w,x.c,'#nbinf')}
 function nbCards(){const nb=(P.nb||[]).filter(x=>!x.ok),pool=nb.length?nb:(P.nb||[]);if(!pool.length)return notebook();NBF=rnd(pool);
   show(`<div class="row sp" style="margin-bottom:10px"><h2>🃏 كروت المراجعة</h2><button class="btn g sm" data-act="notebook">الدفتر</button></div>
   <button class="flash" id="fl" data-act="nbflip"><span class="small mute">اذكر</span><b>${esc(catOf(NBF.c).name)}</b><span>بحرف</span><span class="mini" style="margin:6px auto 0">${showL(NBF.L)}</span><span class="small mute" style="margin-top:10px">اضغط عشان تشوف الإجابة</span></button>
@@ -2463,18 +2505,18 @@ const MODES=[
 function rules(){
   show(`<h2 style="margin-bottom:6px">📜 القواعد</h2><p class="small mute" style="margin-top:0">اضغط على أي وضع تشوف قواعده، أو دوّر على اللي عايزه.</p>
   <input type="search" id="rlq" class="rlq" placeholder="🔍 دوّر في القواعد… (مثلًا: اعتراض، أونلاين، حزّر)" autocomplete="off">
-  <div id="rlist">${MODES.map(m=>`<details class="card rul" data-q="${esc(norm(m.n+' '+m.rules.join(' ')))}"><summary><span class="rlic">${m.ic}</span><b>${m.n}</b><small class="mute">${m.rules.length} قواعد</small></summary><ol class="rlol">${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol><div class="row" style="gap:8px;flex-wrap:wrap">${m.steps&&m.steps.length?`<button class="btn y sm" data-act="tut" data-arg="${m.id}">🎬 شرح تفاعلي (${m.steps.length} خطوات)</button>`:''}${TUTGO[m.id]?`<button class="btn g sm" data-act="tutgo" data-arg="${m.id}">▶️ العبه</button>`:''}</div></details>`).join('')}</div><p class="small mute center" id="rlnone" style="display:none">مفيش قاعدة بالكلام ده، جرّب تسأل المساعد 💬</p>
+  <div id="rlist">${MODES.map(m=>`<details class="card rul" data-q="${esc(norm(m.n+' '+m.rules.join(' ')))}"><summary><span class="rlic">${m.ic}</span><b>${m.n}</b><small class="mute">${m.rules.length} قواعد</small></summary><ol class="rlol">${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol><div class="row" style="gap:8px;flex-wrap:wrap">${m.steps&&m.steps.length?`<button class="btn y sm" data-act="tut" data-arg="${m.id}">🎬 شرح تفاعلي (${m.vars?m.vars.reduce((a,x)=>a+x.steps.length,0):m.steps.length} خطوة)</button>`:''}${TUTGO[m.id]?`<button class="btn g sm" data-act="tutgo" data-arg="${m.id}">▶️ العبه</button>`:''}</div></details>`).join('')}</div><p class="small mute center" id="rlnone" style="display:none">مفيش قاعدة بالكلام ده، جرّب تسأل المساعد 💬</p>
   <div class="grid2"><button class="btn y" data-act="tutlist">🎬 الشرح</button><button class="btn b" data-act="help">💬 المساعدة</button></div>`,'rules');
   const q=$('#rlq');q.addEventListener('input',()=>{const v=norm(q.value.trim());const tk=v.split(' ').filter(t=>t.length>=2).map(t=>t.replace(/^ال(?=...)/,''));let n=0;document.querySelectorAll('#rlist .rul').forEach(d=>{const ok=!v||tk.every(t=>d.dataset.q.includes(t)||t.length>=5&&d.dataset.q.includes(t.slice(1)));d.style.display=ok?'':'none';if(ok)n++;d.open=!!v&&ok});$('#rlnone').style.display=n?'none':'block'})}
 let TUT=null;
-function tutList(){const MS=MODES.filter(m=>m.steps&&m.steps.length);show(`<h2 style="margin-bottom:6px">🎬 الشرح خطوة بخطوة</h2><p class="small mute" style="margin-top:0">اختار الوضع اللي عايز تتعلمه.</p><div class="tiles">${MS.map(m=>`<button class="tile" data-act="tut" data-arg="${m.id}"><span>${m.ic}</span><b>${m.n}</b><small>${m.steps.length} خطوات</small></button>`).join('')}</div>`,'tutlist')}
-function tut(id,i=0){const m=MODES.find(x=>x.id===id);if(!m||!m.steps||!m.steps.length)return tutList();i=Math.max(0,Math.min(m.steps.length-1,+i||0));TUT={id,i};const st=m.steps[i];
+function tutList(){const MS=MODES.filter(m=>m.steps&&m.steps.length);show(`<h2 style="margin-bottom:6px">🎬 الشرح خطوة بخطوة</h2><p class="small mute" style="margin-top:0">اختار الوضع اللي عايز تتعلمه.</p><div class="tiles">${MS.map(m=>`<button class="tile" data-act="tut" data-arg="${m.id}"><span>${m.ic}</span><b>${m.n}</b><small>${(n=>n>10?n+' خطوة':n+' خطوات')(m.vars?m.vars.reduce((a,x)=>a+x.steps.length,0):m.steps.length)}${m.vars?' · '+m.vars.length+' أقسام':''}</small></button>`).join('')}</div>`,'tutlist')}
+function tut(id,i=0,v=0){const m=MODES.find(x=>x.id===id);if(!m||!m.steps||!m.steps.length)return tutList();v=m.vars?Math.max(0,Math.min(m.vars.length-1,+v||0)):0;const SS=m.vars?m.vars[v].steps:m.steps;i=Math.max(0,Math.min(SS.length-1,+i||0));TUT={id,i,v};const st=SS[i];
   show(`<div class="row sp" style="margin-bottom:8px"><h2>${m.ic} ${m.n}</h2><button class="btn g sm" data-act="tutlist">كل الشروحات</button></div>
-  <div class="card tutc"><div class="dots">${m.steps.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><span class="small mute">خطوة ${i+1} من ${m.steps.length}</span><h3 style="margin:4px 0 10px">${st[0]}</h3>${st[2]()}<p style="margin:12px 0 0">${st[1]}</p></div>
-  <div class="grid2"><button class="btn g" data-act="tutnav" data-arg="-1" ${i?'':'disabled'}>→ السابق</button>${i<m.steps.length-1?`<button class="btn y" data-act="tutnav" data-arg="1">التالي ←</button>`:`<button class="btn k" data-act="tutgo" data-arg="${id}">جرّبه دلوقتي!</button>`}</div>
+  ${m.vars?`<div class="tvs">${m.vars.map((x,k)=>`<button type="button" class="${k===v?'on':''}" data-act="tutv" data-arg="${id}|${k}">${x.n}</button>`).join('')}</div>`:''}<div class="card tutc"><div class="dots">${SS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><span class="small mute">خطوة ${i+1} من ${SS.length}${m.vars?' · '+m.vars[v].n:''}</span><h3 style="margin:4px 0 10px">${st[0]}</h3>${st[2]()}<p style="margin:12px 0 0">${st[1]}</p></div>
+  <div class="grid2"><button class="btn g" data-act="tutnav" data-arg="-1" ${i?'':'disabled'}>→ السابق</button>${i<SS.length-1?`<button class="btn y" data-act="tutnav" data-arg="1">التالي ←</button>`:`<button class="btn k" data-act="tutgo" data-arg="${id}">جرّبه دلوقتي!</button>`}</div>
   <details class="card rul" style="margin-top:14px"><summary><b>📜 القواعد كاملة</b></summary><ul>${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`,'tut');
   document.querySelectorAll('.tryin').forEach(inp=>inp.addEventListener('input',()=>{const o=inp.parentElement.querySelector('.tryout');if(!inp.value.trim()){o.innerHTML='';return}const v=validate(inp.dataset.cat,inp.value,inp.dataset.l);
-    o.innerHTML=v.s==='ok'?`<span class="st ok">✓ صح</span> ${v.note?esc(v.note):''}`:`<span class="st no">✕</span> ${esc(v.why||'')}`}));}
+    o.innerHTML=v.s==='ok'?`<span class="st ok">✓ صح</span> ${v.note?esc(v.note):''}`:`<span class="st no">✕</span> ${esc(v.why||'')}`}));;try{const o=document.querySelector('.tvs .on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
 const TUTGO={gx:()=>gx(),wd:()=>wordle(),basics:()=>setup('solo'),solo:()=>setup('solo'),bots:()=>setup('bots'),local:()=>setup('local'),teams:()=>setup('teams'),online:online,friends:friends,mix:()=>setup('mix'),train:()=>setup('train'),journey:journey,rescue:rescue,chain:chain,lightning:lightning,mil:mil,daily:home,rewards:frames,shop:avatars,missions:home,levels:()=>road(),world:()=>{BTAB='g';board()},cages:cages,settings:settings,backup:()=>backup(),share:home};
 
 /* ====== المساعدة الذكية ====== */
@@ -3171,7 +3213,7 @@ const A={
   clanleave:()=>ask(P.clan.owner===P.id?'تقفل العشيرة؟':'تخرج من العشيرة؟','',()=>{const c=P.clan;if(c.owner===P.id){const all=c.members.filter(m=>m.id!==P.id);c.members=[{id:P.id,name:P.name}];all.forEach(m=>clanSend(m.id,{kind:'clan_sync',clan:{...c,v:(c.v||0)+5}}))}else clanSend(c.owner,{kind:'clan_leave'});P.clan=null;save();clanScreen()},'أيوه'),
   clanplay:async()=>{const ms=P.clan.members.filter(m=>m.id!==P.id);if(!ms.length)return toast('ضيف أعضاء الأول');ms.forEach(m=>{if(!P.fr.some(f=>f.id===m.id))P.fr.push({name:m.name,id:m.id,av:m.av})});save();
     for(const m of ms){await invite(P.fr.findIndex(f=>f.id===m.id))}},
-  frames,help,rules,tutlist:()=>tutList(),tut:id=>tut(id,0),tutnav:d=>tut(TUT.id,TUT.i+(+d)),tutgo:id=>(TUTGO[id]||home)(),
+  frames,help,rules,tutlist:()=>tutList(),tut:id=>tut(id,0,0),tutnav:d=>tut(TUT.id,TUT.i+(+d),TUT.v||0),tutv:a=>{const [id,v]=String(a).split('|');tut(id,0,+v||0)},tutgo:id=>(TUTGO[id]||home)(),
   setframe:i=>{P.frame=+i;save();keep(frames)},hask:q=>hAsk(q),hgo:x=>x.includes(':')?setup(x.split(':')[1]):(A[x]||home)(),
   notebook,settings,season,mil,raregift:()=>rareGift(),
   thint:c=>tHint(c),tuse:a=>{const [i,w]=a.split('|');const el=$('#c'+i);if(el){el.value=w;el.dispatchEvent(new Event('input',{bubbles:true}))}},
@@ -3728,7 +3770,8 @@ Object.assign(A,{
    خانة من خانات القاموس + مربعات فاضية بعدد حروف الكلمة. خمّن الكلمة:
    🟩 حرف صح في مكانه · 🟨 حرف موجود بس في مكان تاني · 🟥 حرف مش موجود. 6 محاولات، مفتوحة طول اليوم */
 let WD=null;
-const WDK=['ض ص ث ق ف غ ع ه خ ح ج','ش س ي ب ل ا ت ن م ك ط','ذ ء ئ ؤ ر ى ة و ز ظ د','أ إ آ'].map(r=>r.split(' '));
+const WDK=['ض ص ث ق ف غ ع ه خ ح ج','ش س ي ب ل ا ت ن م ك ط','ذ ء ؤ ر ى ة و ز ظ د'].map(r=>r.split(' '));
+const WDLP={'ا':['أ','إ','آ'],'ي':['ئ'],'ى':['ئ'],'و':['ؤ'],'ء':['ئ','ؤ','أ','إ'],'ه':['ة'],'ة':['ه']};
 const WDN='حزّر فزّر';
 const wdNorm=w=>String(w||'').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
 const wdLetters=w=>[...String(w||'').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/ٱ/g,'ا').trim()];
@@ -3740,7 +3783,7 @@ function wdPick(){const used=new Set(P.wdu||[]);const pool=dictCats().filter(c=>
     if(!ok.length)continue;const w=ok[Math.floor(Math.random()**1.4*Math.min(ok.length,90))];useMark(c,null);return{c,w,ans:wdLetters(w)}}
   P.wdu=[];return wdPick()}
 function wordle(){if(!WD||WD.done)wdNew();else wdDraw()}
-function wdNew(){const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:[],max:6,keys:{},done:false,win:false,rev:{},more:false};
+function wdNew(){const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};
   P.wdu=(P.wdu||[]).concat(q.c+'|'+wdNorm(q.w)).slice(-3000);save();wdDraw(true)}
 const wdEq=c=>({'ة':'ه','ى':'ي','ئ':'ي','ؤ':'و','أ':'ا','إ':'ا','آ':'ا'}[c]||c);
 function wdEval(g0,a0){const g=g0.map(wdEq),ans=a0.map(wdEq),n=ans.length,res=Array(n).fill('r'),left={};
@@ -3749,23 +3792,39 @@ function wdEval(g0,a0){const g=g0.map(wdEq),ans=a0.map(wdEq),n=ans.length,res=Ar
 function wdDraw(first){if(!WD)return;const n=WD.n,rows=[];
   for(let r=0;r<WD.max;r++){const done=WD.rows[r],cur=r===WD.rows.length&&!WD.done;let cells='';
     for(let i=0;i<n;i++){const ch=done?(done.r[i]==='g'?WD.ans[i]:done.g[i]):cur?(WD.cur[i]||(WD.rev[i]?'':'')):'';const cls=done?done.r[i]:'';const hint=cur&&!WD.cur[i]&&WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'';
-      cells+=`<span class="wdt ${done?(r===WD.just?'fl ':'dn ')+cls:''} ${cur&&WD.cur[i]?'in':''}" style="--k:${i}">${done?`<b class="wdf"></b><b class="wdb">${ch}</b>`:`<b class="wdf">${ch||''}${hint}</b>`}</span>`}
+      cells+=`<span class="wdt ${done?(r===WD.just?'fl ':'dn ')+cls:''} ${cur&&WD.cur[i]?'in':''} ${cur&&WD.pos===i?'cur':''}" style="--k:${i}" ${cur?`data-act="wdpos" data-arg="${i}"`:''}>${done?`<b class="wdf"></b><b class="wdb">${ch}</b>`:`<b class="wdf">${ch||''}${hint}</b>`}</span>`}
     rows.push(`<div class="wdr ${cur?'cur':''} ${done&&done.r.every(x=>x==='g')?'win':''}" id="wdr${r}">${cells}</div>`)}
-  const key=k=>`<button type="button" class="wdk ${WD.keys[k]||''}" data-act="wdkey" data-arg="${k}">${k}</button>`;
+  const key=k=>`<button type="button" class="wdk ${WD.keys[k]||''} ${WDLP[k]?'lp':''}" data-act="wdkey" data-arg="${k}">${k}${WDLP[k]?`<i class="lpd">${WDLP[k][0]}</i>`:''}</button>`;
   show(`<div class="wdwrap"><div class="wdhd"><div class="wdlogo">${wdLogo()}</div><div style="flex:1"><h2>${WDN}</h2><small class="mute">🔥 ${(P.st||{}).wdStreak||0} ورا بعض · ${(P.st||{}).wdWins||0} كلمة · مفتوحة طول اليوم</small></div></div>
    <div class="wdcat"><small>الخانة</small><b>${esc(catOf(WD.c).name)}</b><span>${n} حروف</span></div>
    <div class="wdgrid ${first?'intro':''}" style="--n:${n}">${rows.join('')}</div>
-   ${WD.done?`<div class="wdend ${WD.win?'w':'l'}"><b>${WD.win?['🤯 عبقري!','🔥 جامد!','👏 حلو!','👍 كويس!','😅 لحقت!','😮‍💨 في آخر لحظة!','😮‍💨 في آخر لحظة!'][WD.rows.length-1]:'الكلمة كانت'}</b>${WD.win?`<span>+${WD.prize} عملة</span>`:`<span class="wdans">${esc(WD.w)}</span>`}<button class="btn y w" data-act="wdnext" style="margin-top:10px">🧩 كلمة جديدة</button></div>`
+   ${WD.done?`<div class="wdend ${WD.win?'w':'l'}"><b>${WD.win?['🤯 عبقري!','🔥 جامد!','👏 حلو!','👍 كويس!','😅 لحقت!','😮‍💨 في آخر لحظة!','😮‍💨 في آخر لحظة!'][WD.rows.length-1]:'الكلمة كانت'}</b>${WD.win?`<span>+${WD.prize} عملة</span>`:`<span class="wdans">${esc(WD.w)}</span>`}<div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div><button class="btn y w" data-act="wdnext" style="margin-top:10px">🧩 كلمة جديدة</button></div>`
    :`<div class="wdbot"><div class="wdhelps">${Object.entries(WDH).map(([k,v])=>`<button type="button" class="wdhb" data-act="wdhelp" data-arg="${k}" ${k==='more'&&WD.more?'disabled':''}><span>${v[0]}</span><i><b>${{rev:'اكشف حرف',kill:'امسح 6 حروف',more:'محاولة +1'}[k]}</b><small>🪙 ${v[3]}</small></i></button>`).join('')}</div>
-   <div class="wdkb">${WDK.map((r,i)=>`<div class="wdkr">${i===3?'<button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok">إدخال</button>':''}${r.map(key).join('')}${i===3?'<button type="button" class="wdk wide" data-act="wdkey" data-arg="del">⌫ مسح</button>':''}</div>`).join('')}</div></div>`}
+   <div class="wdkb">${WDK.map((r,i)=>`<div class="wdkr">${r.map(key).join('')}${i===2?'<button type="button" class="wdk bk" data-act="wdkey" data-arg="del" aria-label="مسح">⌫</button>':''}</div>`).join('')}<div class="wdkr"><button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok">إدخال ✓</button></div></div></div>`}
    <p class="small mute center" style="margin:10px 0 0">🟩 صح في مكانه · 🟨 موجود في مكان تاني · 🟥 مش في الكلمة</p></div>`,'wordle')}
 const wdLogo=()=>`<svg viewBox="0 0 64 64" class="wdlg"><rect x="2" y="6" width="60" height="56" rx="14" fill="#123"/><rect x="2" y="2" width="60" height="56" rx="14" fill="#1f2a44"/>${[['#22c55e','ح'],['#f5b301','ز'],['#ef4444','ر']].map(([c,l],i)=>`<g transform="translate(${44-i*17} 18)"><rect x="-7" y="-1" width="15" height="17" rx="4" fill="#0b1220" opacity=".5"/><rect x="-7.5" y="-3" width="15" height="17" rx="4" fill="${c}"/><text x="0" y="9.5" text-anchor="middle" font-family="Lalezar,LalezarL" font-size="12" fill="#fff">${l}</text></g>`).join('')}<rect x="10" y="40" width="44" height="8" rx="4" fill="#2f3b5c"/><rect x="10" y="40" width="26" height="8" rx="4" fill="#22c55e"/></svg>`;
-function wdType(k){if(!WD||WD.done||WD.busy)return;
-  if(k==='del'){WD.cur.pop();return wdRowRedraw()}
-  if(k==='ok'){if(WD.cur.length<WD.n){const r=$('#wdr'+WD.rows.length);if(r){r.classList.remove('shk');void r.offsetWidth;r.classList.add('shk')}return toast(`الكلمة ${WD.n} حروف`)}return wdCheck()}
-  if(WD.cur.length>=WD.n)return;WD.cur.push(k);wdRowRedraw()}
+function wdNextPos(from){const n=WD.n;for(let d=1;d<=n;d++){const j=(from+d)%n;if(!WD.cur[j])return j}return Math.min(from+1,n-1)}
+function wdType(k){if(!WD||WD.done||WD.busy)return;if(WD.cur.length!==WD.n)WD.cur=Array.from({length:WD.n},(_,i)=>WD.cur[i]||'');
+  if(k==='del'){if(WD.cur[WD.pos])WD.cur[WD.pos]='';else{const p=Math.max(0,WD.pos-1);WD.cur[p]='';WD.pos=p}return wdRowRedraw()}
+  if(k==='ok'){if(WD.cur.some(x=>!x)){WD.pos=WD.cur.findIndex(x=>!x);const r=$('#wdr'+WD.rows.length);if(r){r.classList.remove('shk');void r.offsetWidth;r.classList.add('shk')}return toast(`الكلمة ${WD.n} حروف`)}return wdCheck()}
+  const at=WD.pos;WD.cur[at]=k;WD.popAt=at;WD.pos=WD.cur.every(x=>x)?Math.min(at+1,WD.n-1):wdNextPos(at);wdRowRedraw()}
+function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i||0));wdRowRedraw();try{navigator.vibrate&&navigator.vibrate(5)}catch(e){}}
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
-  f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);if(ch&&!was&&i===WD.cur.length-1){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}})}
+  f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
+/* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
+function wiGet(w,c){P.winfo=P.winfo||{};return P.winfo[c+'|'+key(w)]}
+function wiCard(w,c){const x=wiGet(w,c);return`<div class="wic"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span> بندوّر في مصادر المعرفة…'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
+async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k])return P.winfo[k];
+  const d=catOf(c).d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');const vars=[...new Set([w,bare,'ال'+bare,w.replace(/ه$/,'ة')])].slice(0,5);
+  const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/\s+/g,' ').trim();
+  const pick=pages=>{const ps=Object.values(pages||{}).filter(pg=>!('missing' in pg)&&pg.extract&&!/(قد يشير|توضيح|صفحة توضيح)/.test(pg.extract));if(!ps.length)return null;
+    const good=ps.find(pg=>hints.some(h=>norm(pg.extract).includes(norm(h))))||ps[0];const sents=clean(good.extract).split(/(?<=[.!؟])\s+/).slice(0,2).join(' ');return sents.slice(0,260)};
+  for(const [host,src] of [['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']]){try{const j=await wiki('action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exsentences=2&titles='+encodeURIComponent(vars.join('|')),5000,host);const t=pick((j.query||{}).pages);if(t){const r={t,s:src};P.winfo[k]=r;wiTrim();save();return r}}catch(e){}}
+  try{const a=await aiAsk(`عرّفني في جملة أو اتنين بالعامية المصرية على «${w}» (من خانة «${catOf(c).name}» في لعبة الكلمات). لو مش متأكد قول معلومة عامة بس من غير تأليف.`);if(a&&!/خلصت أسئلتك/.test(a)){const r={t:a.replace(/\s+/g,' ').slice(0,280),s:'المساعد الذكي'};P.winfo[k]=r;wiTrim();save();return r}}catch(e){}
+  return{t:`«${w}» موجودة في قاموس اللعبة في خانة «${catOf(c).name}». مقدرناش نجيب معلومة أكتر دلوقتي${navigator.onLine?'':' (محتاج نت)'}.`,s:''}}
+function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
+async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const r=await wordInfo(w,c);const e2=$(sel);if(!e2)return;
+  e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
 /* التخمين لازم يكون كلمة حقيقية (أي كلمة ليها معنى، حتى لو من خانة تانية) */
 let WDSET=null;const wdKey=w=>wdNorm(w).replace(/ة/g,'ه').replace(/ى/g,'ي');
 function wdSet(){if(WDSET)return WDSET;WDSET=new Set();for(const d in D)String(D[d]).split('،').forEach(x=>String(x).split(/\s+/).forEach(t=>{t=t.replace(/^(و|ب)?ال(?=...)/,m=>m);const k=wdKey(t);if(k.length>=2)WDSET.add(k);if(/^ال../.test(k))WDSET.add(k.slice(2))}));
@@ -3777,29 +3836,194 @@ async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(
   const hit=async host=>{const j=await wiki('action=query&redirects=1&titles='+vars,4500,host);return Object.values((j.query||{}).pages||{}).some(pg=>!('missing' in pg)&&!('invalid' in pg))};
   const r=await anyTrue([hit('ar.wiktionary.org').then(v=>v||Promise.reject()),hit('ar.wikipedia.org').then(v=>v||Promise.reject()),hit('arz.wikipedia.org').then(v=>v||Promise.reject())]);
   const ok=r===true?true:r===false?false:null;if(ok!==null)WDWEB[k]=ok;return ok}
-async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);WD.busy=1;const row=$('#wdr'+WD.rows.length);if(row)row.classList.add('chk');
+async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);if(g.some(x=>!x))return;WD.busy=1;const row=$('#wdr'+WD.rows.length);if(row)row.classList.add('chk');
   const ok=await wdReal(g);WD.busy=0;if(row)row.classList.remove('chk');
   if(ok!==true){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast(ok===false?'🤔 «'+g.join('')+'» مش كلمة معروفة، جرّب كلمة حقيقية':'📡 مش لاقيينها في القاموس ومحتاجين نت نتأكد منها')}
   wdSubmit()}
-function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans);WD.rows.push({g,r});WD.cur=[];WD.just=WD.rows.length-1;
+function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans);WD.rows.push({g,r});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]];[x].concat({'ه':['ة'],'ة':['ه'],'ي':['ى'],'ى':['ي']}[x]||[]).forEach(k=>{const cur={g:3,y:2,r:1}[WD.keys[k]]||0;if(o>cur&&!(o===1&&WD.ans.map(wdEq).includes(wdEq(k))))WD.keys[k]=r[i]})});
   const win=r.every(x=>x==='g'),out=WD.rows.length>=WD.max;
   if(win||out){WD.done=true;WD.win=win;P.st=P.st||{};
     if(win){WD.prize=[120,90,70,50,35,25,20][WD.rows.length-1]||20;addCoins(WD.prize);P.xp+=30+(7-WD.rows.length)*10;bump('wdWins');P.st.wdStreak=(P.st.wdStreak||0)+1;maxSt('wdBest',P.st.wdStreak)}
     else P.st.wdStreak=0;save();drawMe();checkAch()}
-  wdDraw();WD.just=-1;
+  wdDraw();WD.just=-1;if(WD.done)wiLoad(WD.w,WD.c,'#wdinfo');
   if(WD.done&&win)setTimeout(()=>{const gr=$('.wdgrid');if(gr)burst(gr,60,{r:200})},WD.n*260+300)}
 function wdHelp(k){if(!WD||WD.done||!WDH[k])return;const cost=WDH[k][3];if(k==='more'&&WD.more)return;
   if(P.coins<cost)return toast(`محتاج ${cost} عملة`);
-  if(k==='rev'){const miss=WD.ans.map((a,i)=>i).filter(i=>!WD.rev[i]&&!WD.rows.some(r=>r.r[i]==='g'));if(!miss.length)return toast('كل الحروف ظاهرة خلاص');const i=rnd(miss);WD.rev[i]=WD.ans[i];WD.keys[WD.ans[i]]=WD.keys[WD.ans[i]]==='g'?'g':(WD.keys[WD.ans[i]]||'y')}
+  if(k==='rev'){const miss=WD.ans.map((a,i)=>i).filter(i=>!WD.rev[i]&&!WD.rows.some(r=>r.r[i]==='g'));if(!miss.length)return toast('كل الحروف ظاهرة خلاص');const i=rnd(miss);WD.rev[i]=WD.ans[i];if(WD.cur.length===WD.n&&!WD.cur[i])WD.cur[i]=WD.ans[i];WD.keys[WD.ans[i]]=WD.keys[WD.ans[i]]==='g'?'g':(WD.keys[WD.ans[i]]||'y')}
   if(k==='kill'){const AE=WD.ans.map(wdEq);const pool=WDK.flat().filter(x=>!AE.includes(wdEq(x))&&!WD.keys[x]);if(!pool.length)return toast('مفيش حروف غلط تانية');shuffle(pool).slice(0,6).forEach(x=>WD.keys[x]='r')}
   if(k==='more'){WD.max=7;WD.more=true}
   P.coins-=cost;bump('wdHelps');save();drawMe();toast(`${WDH[k][0]} ${WDH[k][1]} (−${cost} عملة)`);wdDraw()}
 document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk');if(!k)return;k.classList.remove('prs');void k.offsetWidth;k.classList.add('prs');try{navigator.vibrate&&navigator.vibrate(7)}catch(x){}
   if(k.dataset.arg&&k.dataset.arg.length===1){const r=k.getBoundingClientRect(),b=document.createElement('div');b.className='wdpv';b.textContent=k.dataset.arg;b.style.left=(r.left+r.width/2)+'px';b.style.top=r.top+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),420)}},{passive:true});
+let WDLPT=0,WDLPX=0,WDLPK='';
+document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk.lp');if(!k)return;clearTimeout(WDLPT);
+  WDLPT=setTimeout(()=>{const ops=WDLP[k.dataset.arg];if(!ops)return;WDLPX=Date.now();WDLPK=k.dataset.arg;document.querySelectorAll('.wdlpop').forEach(x=>x.remove());const r=k.getBoundingClientRect(),pp=document.createElement('div');pp.className='wdlpop';
+    pp.innerHTML=ops.map(o=>`<button type="button" data-o="${o}">${o}</button>`).join('');document.body.appendChild(pp);const w=pp.offsetWidth;pp.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';pp.style.top=(r.top-pp.offsetHeight-8)+'px';
+    try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
+    setTimeout(()=>document.addEventListener('pointerdown',function cl(ev){if(!pp.contains(ev.target)){pp.remove();document.removeEventListener('pointerdown',cl,true)}},true),50)},380)},{passive:true});
+['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('.wdk.lp'))clearTimeout(WDLPT)},{passive:true}));
+document.addEventListener('pointerup',e=>{const pp=document.querySelector('.wdlpop');if(!pp)return;const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('.wdlpop [data-o]');if(b){wdType(b.dataset.o);pp.remove()}},{passive:true});
 document.addEventListener('keydown',e=>{if(SCR!=='wordle'||!WD||WD.done)return;if(e.key==='Enter')wdType('ok');else if(e.key==='Backspace')wdType('del');else if(/^[ء-ي]$/.test(e.key))wdType(e.key)});
-Object.assign(A,{wordle:()=>wordle(),wdkey:k=>wdType(k),wdnext:()=>wdNew(),wdhelp:k=>wdHelp(k)});
+Object.assign(A,{nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<1500){WDLPK='';return}wdType(k)},wdnext:()=>wdNew(),wdhelp:k=>wdHelp(k)});
 
+
+/* ====== شروحات إضافية + شروحات بأكتر من طريقة لعب (سويتش فوق الشرح) ====== */
+const TXU=h=>()=>mkx.ui(h),TXC=a=>()=>mkx.chips(a),TXL=a=>()=>mkx.list(a),TXS=t=>()=>mkx.sw(t),TXB=(p,t)=>()=>mkx.bar(p,t);
+const TXTRY=(c,l,ph)=>()=>`<div class="mock"><div class="row" style="flex-wrap:nowrap"><input class="tryin" data-cat="${c}" data-l="${l}" placeholder="${ph}" style="flex:1"></div><div class="tryout small" style="margin-top:6px"></div></div>`;
+const TXSCORE=()=>mkx.ui(`<div class="txrow"><span class="txs ok">سمكة · فريدة <b>10</b></span><span class="txs mid">سبانخ · مكررة <b>5</b></span><span class="txs no">ستارة · غلط <b>0</b></span></div>`);
+const TXWHEEL=()=>mkx.ui(`<div class="txwh"><i></i><b>ق</b></div>`);
+const TXGRID=(n,marks)=>()=>mkx.ui(`<div class="tgx" style="grid-template-columns:repeat(${n},${n>3?46:58}px)">${[...Array(n*n)].map((_,i)=>{const m=(marks||{})[i];return`<span class="tgc ${m?'own':''}">${m==='x'?'<i class="tx">✕</i>':m==='o'?'<i class="to">◯</i>':m==='a'?'<i class="tst a">🦊</i>':m==='b'?'<i class="tst b">🐼</i>':'<b>'+LETTERS[(i*5+3)%25]+'</b>'}</span>`}).join('')}</div>`);
+const TX={
+ basics:{more:[
+  ['حساب النقط','الإجابة الصح اللي محدش كتبها غيرك = 10، الصح المكررة = 5، والغلط أو الفاضية = 0.',TXSCORE],
+  ['جرّب التصحيح','اكتب حيوان بحرف «ق» حتى لو بإملاء غلط، زي «قطه» أو «قرد».',TXTRY('animal','ق','حيوان بحرف ق…')],
+  ['كروت القوة','في أي جولة تحت الخانات فيه كروت قوة: تجميد الوقت، وقت زيادة، كشف إجابة، دبل النقط، وتبديل الحرف. بتتشترى من المتجر أو تكسبها.',TXC(['❄️ تجميد','⏰ +20 ث','👁 كشف','✖️2 دبل','🔄 تبديل'])],
+  ['الإجابة بالصوت','لو مفعّلة من الإعدادات: دوس على 🎤 وخليك ضاغط وإنت بتقول الكلمة، وسيبه لما تخلص.',TXS('🎤 الإجابة بالصوت')]]},
+ solo:{vars:[
+  {n:'🎡 العجلة بتختار',steps:[
+   ['العجلة','العجلة بتلف وتختار حرف عشوائي، والمؤشر بيتكتك على الحروف وهي بتهدى. تقدر تضغط على العجلة توقفها لو مستعجل.',TXWHEEL],
+   ['الحرف بيطير','الحرف اللي وقفت عليه بيطير لفوق في ورقة اللعب، وتبدأ تكتب على طول.',TXC(['🎡','←','ق'])],
+   ['الخانات','اختار الخانات بنفسك، أو مجموعة جاهزة، أو عشوائي من 3 لـ15 خانة.',TXC(['كلاسيكية','ماركات','أكل','عشوائي 7'])],
+   ['الوقت','من 20 ثانية لـ5 دقايق، أو «تلقائي» حسب عدد الخانات، والوقت المقترح عليه ★.',TXB(65,'⏱ 45 ثانية')],
+   ['من غير وقت','لو بتكتب ببطء اقفل العداد، والجولة بتخلص لما تدوس Stop.',TXS('⏱ من غير وقت')],
+   ['أحسن نتيجة','أعلى نقط عملتها بتتسجل، وكل مرة تحاول تكسرها.',TXC(['🏆 أحسن نتيجة: 120'])]]},
+  {n:'✋ تختار الحرف بنفسك',steps:[
+   ['شغّلها','من إعدادات «مع نفسك» اختار «الحرف ← أختاره بنفسي».',TXC(['🎡 العجلة','✋ أختاره بنفسي'])],
+   ['اختار الحرف','قبل كل جولة بتظهرلك كل الحروف، والحروف اللي لعبتها قبل كده بتبقى مقفولة.',TXC(['ا','ب','ت','~ث~','ج','ح'])],
+   ['أو لف العجلة','لو محتار اضغط «🎡 لف العجلة بدل كده».',TXC(['🎡 لف العجلة'])],
+   ['تدرّب على حرف صعب','الطريقة دي ممتازة لو عايز تتمرن على حرف معين بتتلخبط فيه.',TXTRY('country','ص','بلد بحرف ص…')]]}]},
+ bots:{more:[
+  ['تقدمهم وإنت بتلعب','فوق الورقة بتشوف كل منافس من الكمبيوتر حل كام خانة.',TXB(70,'🤖 سارة: 5 من 7')],
+  ['الكمبيوتر بيقفل عليك','لو الكمبيوتر خلّص قبلك ممكن يدوس Stop ويقفل الجولة، فخلي بالك.',TXC(['🛑 Stop!'])],
+  ['من غير وقت','لو شغّلت «من غير وقت» الكمبيوتر بيستناك لحد ما إنت تدوس Stop.',TXS('⏱ من غير وقت')],
+  ['دماغ تانية','قاعدة اختيارية: لو إنت والكمبيوتر كتبتوا نفس الإجابة الاتنين ياخدوا صفر.',TXS('🧠 دماغ تانية')],
+  ['الاعتراض','في التصحيح لو إجابتك اترفضت اضغط «✋ اعتراض» والحكم الذكي يراجعها.',TXC(['✋ اعتراض'])]]},
+ local:{more:[
+  ['الحرف مستخبي','كل لاعب بيشوف الحرف في دوره بس، فمحدش يعرف إجابات التاني.',TXC(['🙈 دور أحمد','اضغط لما تبقى جاهز'])],
+  ['قبول ورفض','في التصحيح تقدروا تقلبوا حكم اللعبة بزرار «قبول» أو «رفض» لو اتفقتوا.',TXC(['✓ قبول','✕ رفض'])],
+  ['دماغ تانية','لو شغّلتوها: أي إجابة مكررة بين اتنين بتاخد صفر.',TXS('🧠 دماغ تانية')],
+  ['من غير وقت','كل لاعب يخلّص براحته ويدوس Stop.',TXS('⏱ من غير وقت')]]},
+ teams:{vars:[
+  {n:'🧩 حرف واحد والخانات بتتقسم',steps:[
+   ['الفرق','4 لاعبين على موبايل واحد: الفريق الأحمر والفريق الأزرق.',TXC(['🔴 أحمد + منى','🔵 كريم + سلمى'])],
+   ['تقسيم الخانات','كل جولة بحرف واحد، والخانات بتتقسم بين لاعبين الفريق: كل واحد بياخد نصها.',TXL(['أحمد: حيوان، بلد، أكلة','منى: اسم ولد، نبات، جماد'])],
+   ['الدور','كل لاعب بيلعب دوره على خاناته بس والحرف مستخبي عن الباقيين.',TXC(['دور منى','🙈'])],
+   ['المجموع','نقط الفريق = مجموع نقط لاعبينه، والفريق الأعلى يكسب.',TXB(60,'🔴 85 · 🔵 70')]]},
+  {n:'🔤 حرفين: كل لاعب وخصمه نفس الحرف',steps:[
+   ['الفكرة','كل جولة فيها حرفين، وكل لاعب بيتقابل مع لاعب من الفريق التاني على نفس الحرف.',TXC(['أحمد ⇄ كريم: «س»','منى ⇄ سلمى: «م»'])],
+   ['كل الخانات','هنا كل لاعب بيحل كل الخانات بحرفه.',TXL(['حيوان بحرف س','بلد بحرف س','…'])],
+   ['المنافسة','الإجابة المكررة بين اتنين على نفس الحرف بتاخد 5 بس، فحاول تفكر بشكل مختلف.',TXSCORE],
+   ['المجموع','في الآخر مجموع الفريق هو اللي بيكسب.',TXB(55,'🔴 120 · 🔵 95')]]}]},
+ online:{vars:[
+  {n:'🎮 كلاسيك ودماغ تانية',steps:[
+   ['الغرفة','اعمل غرفة وابعت كودها، أو ادخل غرفة صاحبك بكوده، لحد 8 لاعبين.',TXC(['🏠 اعمل غرفة','🔑 ادخل بكود'])],
+   ['المضيف','المضيف بيختار الخانات والوقت وعدد الجولات ونوع اللعب، والباقيين بيشوفوه.',TXC(['🎮 كلاسيك','🧠 دماغ تانية'])],
+   ['التصويت','أي حد يقدر يطلب تصويت على إجابة مش في القاموس، وكل واحد بيصوّت من موبايله.',TXC(['🗳 صوّتوا','👍 3','👎 1'])],
+   ['دماغ تانية','نفس الكلاسيك، بس الإجابة اللي اتنين كتبوها بتاخد صفر.',TXS('🧠 دماغ تانية')]]},
+  {n:'⚡ سرعة وعشوائي',steps:[
+   ['السرعة','10 أسئلة، كل سؤال خانة وحرف، وأول واحد يجاوب صح ياخد النقطة.',TXC(['حيوان بحرف ف','⚡ الأسرع'])],
+   ['العشوائي السريع','كل سؤال خانة وحرف عشوائيين خالص.',TXC(['🎲 مدينة بحرف ر'])],
+   ['لو غلطت','تقدر تحاول تاني لحد ما حد يجاوب صح أو الوقت يخلص.',TXC(['✕ جرّب تاني'])]]},
+  {n:'🔗 السلسلة',steps:[
+   ['البداية','الكل بيبدأ بنفس الحرف، وكل واحد بيعمل سلسلته لوحده.',TXC(['سمك ← كرسي ← يوسف'])],
+   ['الأطول يكسب','مش الأسرع: اللي سلسلته أطول في الآخر هو الكسبان، وكل واحد عنده 3 أرواح.',TXB(70,'🔗 أطول سلسلة')]]},
+  {n:'🆘 أنقذه',steps:[
+   ['السباق','أول واحد يجاوب 6 إجابات صح بينقذ نفسه.',TXB(50,'🟢🟢🟢⚪⚪⚪')],
+   ['الخطر بيقرب','كل إجابة صح من صاحبك بتقرّب الخطر منك.',TXC(['🦈','🔥','🌋'])]]},
+  {n:'🔥 صفّها',steps:[
+   ['لاعبين بس','إكس أو أو بينجو أونلاين بين لاعبين، كل واحد من موبايله.',TXGRID(3,{0:'x',4:'o'})],
+   ['الدور','كل واحد بدوره يختار مربع ويجاوب، والتاني بيتفرج وهو بيكتب.',TXC(['👆 دورك','🤔 بيجاوب…'])]]}]},
+ friends:{more:[
+  ['التحدي','من قايمة صحابك دوس «⚔ تحدي» واختار المود، ولو مش فاتح بيوصله إشعار.',TXC(['⚔ تحدي','🔥 صفّها','🔗 سلسلة'])],
+  ['تاريخكم','بتشوف كام مرة كسبت وخسرت قدام كل صاحب.',TXC(['✓ 5','✕ 3'])]]},
+ mix:{more:[
+  ['حرف لكل خانة','جنب كل خانة الحرف بتاعها، ومفيش حرفين زي بعض في نفس الجولة.',TXL(['حيوان: ق','بلد: م','أكلة: ب'])],
+  ['ضد مين','لوحدك، أو ضد الكمبيوتر بعدد منافسين، أو أونلاين.',()=>mkx.opts()],
+  ['الاعتراض','لو اترفضت إجابة في التصحيح اضغط «✋ اعتراض».',TXC(['✋ اعتراض'])]]},
+ train:{more:[
+  ['💡 الإجابة النموذجية','جنب كل خانة زرار 💡 بيوريك إجابة، ولو عايز غيرها اضغط تاني.',TXC(['💡','قرد','💡','قطة'])],
+  ['دفترك','كل إجابة شفتها بتتحفظ في 📒 دفتر كلماتي عشان تراجعها بالكروت.',TXC(['📒 دفتر كلماتي','🃏 راجع'])]]},
+ journey:{more:[
+  ['النجوم','40% من النقط = ⭐، و60% = ⭐⭐، و80% = ⭐⭐⭐، ولازم نجمة عشان تفتح اللي بعدها.',TXB(80,'⭐⭐⭐')],
+  ['الزعيم','آخر مدينة في كل منطقة فيها زعيم أسطوري لازم تكسبه في جولتين، وإجاباته مستخبية.',TXC(['👑 زعيم الصعيد'])],
+  ['القفل','لو خسرت مرحلة أو خرجت من نصها الرحلة بتقفل 20 دقيقة.',TXC(['🔒 20:00'])]]},
+ rescue:{vars:[
+  {n:'🧍 لوحدك',steps:[
+   ['الخطر','شخص في خطر، و22 نوع خطر بيتغيروا كل مرة.',TXC(['🦈','🔥','🌋','🌊'])],
+   ['الأسئلة','كل سؤال خانة وحرف و20 ثانية، أو من غير وقت.',TXTRY('fruit','ت','فاكهة بحرف ت…')],
+   ['أنقذته','6 إجابات صح = أنقذته (+50 عملة)، و5 غلطات = ملحقتوش.',TXB(66,'🟢🟢🟢🟢⚪⚪')],
+   ['الاعتراض','لو اتحسبت غلط يظهرلك شريط «✋ اعتراض» لمدة 5 ثواني.',TXC(['✋ اعتراض','كمّل ›'])]]},
+  {n:'🤖 ضد الكمبيوتر',steps:[
+   ['السباق','إنت والكمبيوتر على نفس الأسئلة، وأول واحد يوصل 6 صح بينقذ نفسه.',TXB(50,'إنت 🟢🟢🟢 · 🤖 🟢🟢')],
+   ['المستوى','5 مستويات من مبتدئ لأسطوري.',TXC(['مبتدئ','سهل','متوسط','صعب','أسطوري'])]]},
+  {n:'👥 مع صاحبك أونلاين',steps:[
+   ['الدعوة','من «صاحبك أونلاين» اختار صاحبك وهيوصله دعوة.',TXC(['👥 اختار صاحبك'])],
+   ['السباق','أول واحد يجاوب 6 صح يكسب، وكل إجابة منك بتقرّب الخطر من صاحبك.',TXB(60,'🆘 سباق')]]}]},
+ chain:{vars:[
+  {n:'🧍 لوحدك',steps:[
+   ['الفكرة','كل كلمة لازم تبدأ بآخر حرف من الكلمة اللي قبلها، والخانة بتتغير كل مرة.',TXC(['سمك','←','كرسي','←','يوسف'])],
+   ['الأرواح','عندك 3 أرواح و15 ثانية لكل كلمة، أو من غير وقت.',TXC(['❤️❤️❤️','⏱ 15'])],
+   ['النقط','كل ما السلسلة تطول النقط بتزيد، وأطول سلسلة ليك بتتسجل.',TXB(80,'🔗 12')],
+   ['حرف جديد','لو الحرف صعب تقدر تبدّله بكارت 🔄.',TXC(['🔄 حرف جديد'])]]},
+  {n:'🤖 ضد الكمبيوتر',steps:[
+   ['السباق','إنت والكمبيوتر كل واحد بسلسلته، واللي سلسلته أطول يكسب، مش الأسرع.',TXB(60,'إنت 8 · 🤖 6')],
+   ['المستوى','كل ما المستوى يعلى الكمبيوتر بيعمل سلسلة أطول.',TXC(['سهل','متوسط','أسطوري'])]]},
+  {n:'👥 أونلاين',steps:[
+   ['نفس الحرف','الكل بيبدأ بنفس الحرف، وكل واحد بيعمل سلسلته.',TXC(['حرف البداية: م'])],
+   ['النتيجة','في الآخر بتشوفوا سلاسلكم جنب بعض، والأطول يكسب.',TXB(70,'🏆 الأطول')]]}]},
+ lightning:{vars:[
+  {n:'🧍 لوحدك',steps:[
+   ['دقيقة واحدة','حرف واحد، والخانات بتنزل ورا بعض لمدة دقيقة.',TXB(90,'⏱ 60 ثانية')],
+   ['المضاعف','أقل من 4 ثواني = ×3، أقل من 8 = ×2، غير كده ×1.',TXC(['⚡×3','×2','×1'])],
+   ['عدّي','أي خانة صعبة تقدر تعدّيها من غير خسارة.',TXC(['⏭ اللي بعده'])]]},
+  {n:'🤖 ضد الكمبيوتر',steps:[
+   ['المقارنة','بتلعب الدقيقة ونقطك بتتقارن بنقط الكمبيوتر في الآخر.',TXB(55,'إنت 140 · 🤖 120')],
+   ['المستوى','الكمبيوتر الأسطوري سريع جدًا.',TXC(['مبتدئ','…','أسطوري'])]]}]},
+ mil:{more:[
+  ['💡 تلميح','بيوريك أول حرف من إجابة صح.',TXC(['💡 تلميح'])],
+  ['✂️ حذف','بيشيل الحروف أو الاحتمالات الغلط ويسهّل السؤال.',TXC(['✂️ حذف'])],
+  ['👥 الجمهور','الجمهور بيقترح إجابات، وغالبًا واحدة منهم صح.',TXC(['👥 الجمهور'])],
+  ['🔄 بدّل','بيبدّل السؤال بسؤال تاني من نفس الصعوبة.',TXC(['🔄 بدّل'])],
+  ['🏳 انسحب','في أي وقت تقدر تنسحب وتاخد فلوس آخر درجة، لكن لو غلطت بتخرج من غير حاجة.',TXC(['🏳 انسحب وخد 1000'])]]},
+ daily:{more:[
+  ['💡 معلومة اليوم','سؤال صعب في المعلومات العامة، ولو مش عارفه بيقولك الإجابة.',TXC(['💡 معلومة اليوم'])]]},
+ missions:{more:[['المهمة','كل مهمة فيها زرار «العب» يوديك للمود بتاعها على طول.',TXB(66,'🎯 2 من 3')]]},
+ levels:{more:[['الهدايا','عملات كل مستوى، ومفاتيح كل 3، وكروت كل 5، وصندوق وأفاتار حصري كل 10.',TXC(['🪙','🔑','🎴','🎁'])]]},
+ cages:{more:[['فتح القفص','اختار الحيوان وادفع المفاتيح، والمفتاح بيدخل القفل ويلف والحيوان بيخرج.',TXC(['🔑 ×3','🔓'])]]},
+ shop:{more:[['🧞 الجني','اختار خانة وحرف ويقولك الكلمات اللي يعرفها، أو اسأل المساعد «حيوان بحرف ق».',TXC(['🧞 حيوان بحرف ق'])]]},
+ settings:{more:[['🔠 حجم الخط','3 أحجام: عادي وكبير وكبير جدًا.',TXC(['A','A+','A++'])],['🧸 وضع الصغيرين','خانات أسهل، خط أكبر، ووقت أطول بنص المدة.',TXS('🧸 وضع الصغيرين')]]},
+ gx:{vars:[
+  {n:'❌⭕ إكس أو 3×3',steps:[
+   ['اللوحة','9 مربعات، كل مربع فيه خانة وحرف مختلف.',TXGRID(3)],
+   ['اختار وجاوب','في دورك اضغط المربع اللي عايزه واكتب كلمة. جرّب: أكلة بحرف «ب».',TXTRY('food','ب','أكلة بحرف ب…')],
+   ['X وO','اللي بيبدأ بيتحدد بالصدفة. إجابتك الصح بترسم علامتك في المربع، والكلمة بتتكتب تحتها.',TXGRID(3,{0:'x',4:'o',8:'x'})],
+   ['الغلط والاعتراض','لو غلط تقدر تعترض، ولو غلط فعلًا المربع بيفضل فاضي بنفس سؤاله، وعليه ✕ صغيرة، والدور بيروح للتاني.',TXC(['✋ اعتراض','✕ محاولة'])],
+   ['صفّها!','أول واحد يعمل 3 ورا بعض (صف أو عمود أو قطري) يكسب، ولو اللوحة اتملت يبقى تعادل.',TXGRID(3,{0:'x',4:'x',8:'x',2:'o',5:'o'})]]},
+  {n:'🎯 بينجو 4×4',steps:[
+   ['اللوحة','16 مربع، كل مربع بخانة وحرف مختلف.',TXGRID(4)],
+   ['الختم','إجابتك الصح بتختم المربع بالأفاتار بتاعك.',TXGRID(4,{0:'a',5:'b',10:'a'})],
+   ['4 ورا بعض','أول واحد يعمل 4 ورا بعض يكسب. لو مفيش خط ممكن يكمل، الأكتر مربعات يكسب.',TXGRID(4,{0:'a',5:'a',10:'a',15:'a',3:'b',6:'b'})]]},
+  {n:'⚙️ الاختيارات',steps:[
+   ['ضد مين','🤖 الكمبيوتر بـ5 مستويات، 📱 صاحبك جنبك على نفس الموبايل (بتكتب اسمه)، أو 🌐 صاحبك أونلاين.',TXC(['🤖 الكمبيوتر','📱 صاحبك جنبك','🌐 أونلاين'])],
+   ['صعوبة الأسئلة','من مبتدئ لأسطوري في كل الحالات، حتى مع صاحبك. الأسطوري كل مربع ليه إجابة أو اتنين بس.',TXC(['مبتدئ','سهل','متوسط','صعب','🔥 أسطوري'])],
+   ['الوقت','10 أو 20 أو 30 ثانية لكل إجابة، أو من غير وقت، وحوالين صورتك دايرة بتخلص مع وقتك.',TXC(['10 ث','20 ث','30 ث','من غير وقت'])]]}]},
+ wd:{more:[
+  ['الكيبورد','زي كيبورد الموبايل بالظبط. اضغط مطولًا على «ا» عشان أ إ آ، وعلى «ي» أو «ى» عشان ئ.',TXC(['ا ← أ إ آ','ى ← ئ'])],
+  ['عدّل أي حرف','اضغط على أي مربع في السطر اللي بتكتبه وهيتعلم عليه، واكتب الحرف الجديد مكانه على طول من غير ما تمسح الباقي.',TXC(['👆 دوس على المربع','✍️ اكتب الجديد'])],
+  ['معلومة عن الكلمة','بعد ما تخلّص بيظهرلك كارت فيه معلومة عن الكلمة من مصادر المعرفة، عشان تعرف الكلمات الغريبة.',TXC(['💡 تعرف إيه عن «الخبر»؟'])],
+  ['🔍 اكشف حرف','بيحط حرف صح في مكانه في السطر اللي بتكتبه (250 عملة).',TXC(['🔍 250'])],
+  ['🧹 امسح 6 حروف','بيلوّن 6 حروف مش في الكلمة بالأحمر في الكيبورد (150 عملة).',TXC(['🧹 150'])],
+  ['➕ محاولة زيادة','سطر سابع لمرة واحدة في الكلمة (300 عملة).',TXC(['➕ 300'])],
+  ['🔥 ورا بعض','كل كلمة تخمّنها بتزوّد عدّاد الكلمات اللي خمنتها ورا بعض، ولو خسرت بيرجع صفر.',TXC(['🔥 5 ورا بعض'])]]}};
+const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rules:['معركة السرعة: 10 أسئلة، وأول واحد يجاوب صح ياخد النقطة.','دماغ تانية: الإجابة المكررة بين اتنين بتاخد صفر.','الكلمة السرية: لو فتحتها، كل جولة فيها كلمة سرية في خانة، واللي يكتبها بالظبط ياخد +50.'],
+ vars:[{n:'⚡ معركة السرعة',steps:[['الأسئلة','10 أسئلة، كل سؤال خانة وحرف.',TXC(['حيوان بحرف ف'])],['الأسرع','أول واحد يكتب إجابة صح ياخد النقطة، ولو غلطت جرّب تاني.',TXC(['⚡ +1'])],['المنافسين','من 2 لـ5 لاعبين ضد الكمبيوتر، وبالمستوى اللي تختاره.',TXC(['2','3','4','5'])]]},
+  {n:'🧠 دماغ تانية',steps:[['القاعدة','لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',TXC(['قطة = قطة → 0'])],['فكّر مختلف','دوّر على إجابات محدش هيفكر فيها.',TXC(['قنفذ 🦔 → 10'])]]},
+  {n:'🤫 الكلمة السرية',steps:[['شغّلها','من الإعدادات أو إعدادات أي جيم.',TXS('🤫 الكلمة السرية')],['+50','لو كتبت الكلمة السرية بالظبط في خانتها بتاخد 50 نقطة زيادة.',TXC(['🤫 +50'])]]}]};
+(function(){try{if(!MODES.some(m=>m.id==='arena')){const k=MODES.findIndex(m=>m.id==='friends');MODES.splice(k>=0?k+1:MODES.length,0,ARENAM)}
+  MODES.forEach(m=>{const x=TX[m.id];if(x&&x.more)m.steps=(m.steps||[]).concat(x.more);if(x&&x.vars)m.vars=x.vars;
+    if(m.vars){if(m.steps&&m.steps.length&&!m.vars.some(v=>v.base)){m.vars=[{n:'🧭 الأساسيات',steps:m.steps,base:1}].concat(m.vars)}m.steps=m.vars[0].steps}});
+  TUTGO.arena=()=>arena()}catch(e){}})();
 
 if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
 home();
