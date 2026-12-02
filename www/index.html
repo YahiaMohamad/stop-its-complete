@@ -491,7 +491,7 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
 .micb{flex:none;width:46px;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;margin-inline-start:6px}
 .micb.on{background:var(--red);border-color:var(--red);animation:micp 1s infinite}@keyframes micp{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 30%,transparent)}}
 .field:has(.micb){position:relative}.field .micb{position:absolute;inset-inline-end:4px;bottom:4px;width:40px;min-height:40px;border:0;background:transparent}.field input:has(+.micb){padding-inline-end:46px}
-/* وضع الشاشات الصغيرة */
+/* نظام الشاشات الصغيرة */
 html.compact .ftabs{flex-wrap:wrap;overflow:visible}html.compact .ftab{flex:1 1 auto;text-align:center}
 html.compact .card{padding:12px}html.compact main{padding-inline:8px}
 html.compact .grid2{gap:8px}html.compact .lnk,html.compact .chip,html.compact button.sm,html.compact .btn.sm{min-height:42px;min-width:42px}
@@ -1411,6 +1411,23 @@ body.milth input[type=text]{background:#fff;color:#1e1b4b;border-color:#e2c15a}b
 .mlad span{background:#eef1ff;border-color:#c7d2fe;color:#3730a3}.mlad span.safe{border-color:#e2c15a;color:#1e1b4b;background:#fff8e1}
 .genie{background:linear-gradient(135deg,color-mix(in srgb,#a855f7 22%,var(--card)),color-mix(in srgb,#6366f1 16%,var(--card)));color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#a855f7 35%,var(--line)),var(--sh1)}.genie h2{color:#7c3aed}
 .genie .gnl{background:color-mix(in srgb,#7c3aed 9%,transparent)}.genie .gnl b{color:#7c3aed}
+/* 🧩 مبارزة حزّر فزّر */
+.solosvg{width:1.15em;height:1.15em;vertical-align:-.2em}.mopt .i .solosvg{width:34px;height:34px}.gic .solosvg{width:30px;height:30px}
+.wdmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.wdmodes button{border:0;border-radius:14px;padding:9px 6px;font:inherit;font-weight:800;font-size:13px;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line),var(--sh1);cursor:pointer}
+.wddb{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+.wddp{flex:1;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);min-width:0;transition:box-shadow .2s,transform .2s}
+.wddp b{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wddp em{font-style:normal;font:22px/1 Lalezar,LalezarL,Cairo}
+.wddp.p0{--pc:#3b82f6}.wddp.p1{--pc:#ec4899}.wddp em{color:var(--pc)}
+.wddp.on{box-shadow:inset 0 0 0 2.5px var(--pc),0 4px 14px color-mix(in srgb,var(--pc) 30%,transparent);transform:translateY(-2px)}
+.wddv{font:900 12px Bungee,sans-serif;color:var(--mute)}
+.wddr{text-align:center;font-size:12.5px;font-weight:800;color:var(--mute);margin-bottom:8px}
+.wdr{position:relative}
+.wdr.dp0::after,.wdr.dp1::after,.wdr.tp0::after,.wdr.tp1::after{content:'';position:absolute;inset-inline-start:-12px;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%)}
+.wdr.dp0::after,.wdr.tp0::after{background:#3b82f6}.wdr.dp1::after,.wdr.tp1::after{background:#ec4899}
+.wdr.tp0 .wdt{border-color:color-mix(in srgb,#3b82f6 45%,var(--line))}.wdr.tp1 .wdt{border-color:color-mix(in srgb,#ec4899 45%,var(--line))}
+.wddfin{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;padding:10px;border-radius:16px;background:var(--tint)}.wddfin b{font-size:18px}.wddfin span{font:28px Lalezar,LalezarL,Cairo}
+.wdhelps[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1859,7 +1876,7 @@ function home(){
   <div class="today"><div class="tdtabs" role="tablist">${T.map(t=>`<button type="button" role="tab" class="${t[0]===act?'on':''}" data-act="tdt" data-arg="${t[0]}"><span>${t[1]}</span>${t[2]}${t[4]?'<i class="tdd"></i>':''}</button>`).join('')}</div>
    ${T.map(t=>`<div class="tdp" data-tp="${t[0]}" ${t[0]===act?'':'hidden'}>${t[3]}</div>`).join('')}</div>
   <div class="shh"><h3>🧭 اكتشف</h3></div>
-  <div class="disc">${[['avatars','','🛍','المتجر','سكنات وصناديق'],['clan','',P.clan&&P.clan.logo&&CLK[P.clan.logo]?clanEmb(P.clan.logo,34):P.clan?esc(P.clan.em):'🛡',P.clan?esc(P.clan.name):'العشيرة',P.clan?P.clan.members.length+' أعضاء':(P.cinv||[]).length?'🔔 دعوة':'جروب صحابك'],['cages','','🔒','الأقفاص','🔑 '+(P.keys||0)],['genie','','🧞','الجني','كلمات بأي حرف'],['boxes','','🎁','صناديق الفوز',boxAvail()>0?'🔔 جاهز':'فاضل '+(5-P.wins%5)+' فوز'],['season','','🏆','الموسم',(()=>{try{seasonInit();return sPts()+'/100'}catch(e){return''}})()],['notebook','','📒','الدفتر',(P.nb||[]).length+' كلمة'],['board','','🌍','الترتيب','دوري الأسبوع'],['achs','','🏅','الإنجازات','اكسب عملات']].map(d=>`<button type="button" class="dtile" data-act="${d[0]}"${d[1]?` data-arg="${d[1]}"`:''}><span class="dic">${d[2]}</span><b>${d[3]}</b><small>${d[4]}</small></button>`).join('')}</div>
+  <div class="disc">${[['avatars','','🛍','المتجر','سكنات وصناديق'],['clan','',P.clan&&P.clan.logo&&CLK[P.clan.logo]?clanEmb(P.clan.logo,34):P.clan?esc(P.clan.em):'🛡',P.clan?esc(P.clan.name):'العشيرة',P.clan?P.clan.members.length+' أعضاء':(P.cinv||[]).length?'🔔 دعوة':'جروب صحابك'],['cages','','🎒','مجموعتي','أقفاص وصناديق وإطارات'],['genie','','🧞','الجني','كلمات بأي حرف'],['boxes','','🎁','صناديق الفوز',boxAvail()>0?'🔔 جاهز':'فاضل '+(5-P.wins%5)+' فوز'],['season','','🏆','الموسم',(()=>{try{seasonInit();return sPts()+'/100'}catch(e){return''}})()],['notebook','','📒','الدفتر',(P.nb||[]).length+' كلمة'],['board','','🌍','الترتيب','دوري الأسبوع'],['achs','','🏅','الإنجازات','اكسب عملات']].map(d=>`<button type="button" class="dtile" data-act="${d[0]}"${d[1]?` data-arg="${d[1]}"`:''}><span class="dic">${d[2]}</span><b>${d[3]}</b><small>${d[4]}</small></button>`).join('')}</div>
   <div class="qnav"><button data-act="frames"><span>🖼</span><b>الإطارات</b></button><button data-act="themes"><span>🎨</span><b>الألوان</b></button><button data-act="cats" data-arg="home"><span>🗂</span><b>الخانات</b></button><button data-act="rules"><span>📜</span><b>القواعد</b></button><button data-act="tutlist"><span>🎬</span><b>الشرح</b></button><button data-act="help"><span>💬</span><b>المساعد</b></button><button data-act="friends"><span>${FRSVG}</span><b>أصدقائي</b></button><button data-act="settings"><span>⚙️</span><b>الإعدادات</b></button></div>`,'home');
 }
 function playHub(){const dd=P.daily[today()];
@@ -1867,7 +1884,7 @@ function playHub(){const dd=P.daily[today()];
   show(`<div class="phead"><h2>🎮 العب</h2><small>اختار اللعبة اللي على مزاجك</small></div>
   <div class="shh"><h3>🚌 أتوبيس كومبليت</h3></div><div class="ggrid">
    ${G('setup','solo','⏱','مع نفسك','حطّم رقمك ('+P.soloBest+')','#8b5cf6')}${G('setup','bots','🤖','ضد الكمبيوتر','5 مستويات','#ef4444')}
-   ${G('setup','local','👥','على نفس الموبايل','الحرف مخفي','#3b82f6')}${G('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
+   ${G('lochub','','👥','على نفس الموبايل','5 ألعاب مع صحابك','#3b82f6')}${G('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
    ${G('online','','🌐','أونلاين','غرفة بكود','#14b8a6')}${G('friends','',FRSVG,'أصدقائي',((P.freq||[]).length?'🔔 '+P.freq.length+' طلب · ':'')+P.fr.length+' أصدقاء','#84cc16')}
    ${G('setup','train','🎓','التدريب','من غير وقت','#0ea5e9')}${G('setup','mix','🎲','الجيم العشوائي','كل خانة بحرف','#f97316')}</div>
   <div class="shh"><h3>🔥 ألعاب سريعة</h3></div><div class="ggrid">
@@ -1892,26 +1909,26 @@ let MODE='solo',CATBACK='home';
 function setup(mode){
   MODE=mode;const s=P.set;
   if(mode==='local'&&!P.locals.length)P.locals=[P.name,'لاعب 2'];
-  const title={train:'🎓 وضع التدريب',teams:'👥 فرق 2 ضد 2',mix:'🎲 الجيم العشوائي',solo:'مع نفسك ضد الوقت',bots:'ضد الكمبيوتر',local:'أصحاب على نفس الموبايل',online:'إعدادات الغرفة',chal:'تحدي بكود'}[mode];
+  const title={train:'🎓 التدريب',teams:'👥 فرق 2 ضد 2',mix:'🎲 الجيم العشوائي',solo:'مع نفسك ضد الوقت',bots:'ضد الكمبيوتر',local:'أصحاب على نفس الموبايل',online:'إعدادات الغرفة',chal:'تحدي بكود'}[mode];
   const nC=mode==='mix'||s.catMode!=='manual'?s.rcount:s.cats.length;
   const startLbl={train:'ابدأ التدريب',teams:'ابدأ ماتش الفرق',mix:'يلا عشوائي!',solo:'ابدأ',bots:'ابدأ ضد الكمبيوتر',local:'ابدأ المباراة',online:NET.host&&NET.inLobby?'حفظ والرجوع للغرفة':'إنشاء الغرفة',chal:'العب وابعت التحدي'}[mode];
   show(`<h2 style="margin-bottom:12px">${title}</h2>
   ${mode==='chal'?`<p class="mute" style="margin-top:0">هتلعب الجولات دي دلوقتي، وبعدها تاخد كود تبعته لصاحبك على واتساب. هو يلعب نفس الحروف والخانات ويقارن نتيجته بيك.</p>`:''}
-  ${mode==='local'?`<div class="card"><h3 style="margin-bottom:6px">اللاعبين</h3><p class="small mute" style="margin-top:0">كل واحد يكتب اسمه. في دوره بس هيشوف الحرف، والباقيين ميعرفوش.</p>
+  ${mode==='local'||(mode==='mix'&&s.mixLoc)?`<div class="card"><h3 style="margin-bottom:6px">اللاعبين</h3><p class="small mute" style="margin-top:0">كل واحد يكتب اسمه. في دوره بس هيشوف الحرف، والباقيين ميعرفوش.</p>
    ${P.locals.map((f,i)=>`<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="av s">${i===0?avIn(P.avatar):AVS[(i+3)%AVS.length]}</span><input type="text" value="${esc(f)}" data-loc="${i}" maxlength="16" placeholder="اسم اللاعب ${i+1}" style="flex:1">${i>0?`<button class="btn g sm" data-act="delloc" data-arg="${i}" aria-label="حذف">✕</button>`:''}</div>`).join('')}
    ${P.locals.length<8?`<button class="btn g sm" data-act="addloc">+ إضافة لاعب</button>`:''}</div>`:''}
-  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['mix','🎲 عشوائي سريع'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس). الوقت والمستوى من شاشة بينجو و إكس أو.',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
+  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['mix','🎲 عشوائي سريع'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس). الوقت والمستوى من شاشة بينجو و إكس أو.',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
   ${['bots','local','teams','mix'].includes(mode)?`<div class="card"><h3 style="margin-bottom:8px">قواعد إضافية</h3><div class="chips"><button class="chip ${s.uniq?'on':''}" data-act="uniqtg">🧠 دماغ تانية: المكرر = صفر</button><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${['solo','journey'].includes(mode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
-  ${mode==='online'&&!DUELK.includes(s.omode||'classic')?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
+  ${mode==='online'&&!DUELK.includes(s.omode||'classic')&&!['wd','xo','bingo'].includes(s.omode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${mode==='teams'?teamsSetup():''}
   ${mode==='solo'?`<div class="card"><h3 style="margin-bottom:8px">الحرف</h3><div class="chips"><button class="chip ${P.set.lmode!=='pick'?'on':''}" data-act="lmode" data-arg="wheel">🎡 العجلة العشوائية</button><button class="chip ${P.set.lmode==='pick'?'on':''}" data-act="lmode" data-arg="pick">✋ أختاره بنفسي</button></div></div>`:''}
   ${mode==='bots'?`<div class="card"><h3 style="margin-bottom:8px">عدد المنافسين</h3><div class="chips">${[1,2,3,4].map(n=>`<button class="chip ${s.opp===n?'on':''}" data-act="opp" data-arg="${n}">${n===1?'1 ضد 1':(n+1)+' لاعبين'}</button>`).join('')}</div>
    <h3 style="margin:14px 0 8px">مستوى الكمبيوتر</h3><div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${s.diff===k?'on':''}" data-act="diff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
    <p class="small mute" style="margin:8px 0 0">${{beg:'بيعرف إجابات قليلة وبيغلط كتير.',easy:'بيفوّت خانات كتير وبيغلط أحيانًا.',mid:'منافس عادي، بيعرف أغلب الخانات.',hard:'سريع وقليل الغلط.',legend:'بيعرف تقريبًا كل حاجة، بس زي البني آدم: أحيانًا يتلخبط في الحرف أو يكتب غلط أو ميعرفش.'}[s.diff]||''}</p></div>`:''}
   ${mode==='mix'?`<div class="card"><p style="margin-top:0">خانات عشوائية، وكل خانة بحرف مختلف. الخانات والحروف بتتغير كل جولة.</p><button class="btn b w" style="margin-bottom:10px" data-act="fpick" data-arg="mix">👥 العب أونلاين ضد صاحبك (سباق سريع)</button><h3 style="margin-bottom:8px">عدد الخانات</h3><div class="chips">${[3,5,7,9,12].map(n=>`<button class="chip ${s.rcount===n?'on':''}" data-act="rcount" data-arg="${n}">${n}</button>`).join('')}</div>
-   <h3 style="margin:14px 0 8px">منافسين من الكمبيوتر</h3><div class="chips">${[0,1,2,3,4].map(n=>`<button class="chip ${(s.mixOpp||0)===n?'on':''}" data-act="mixopp" data-arg="${n}">${n?n:'لوحدي'}</button>`).join('')}</div>
-   ${s.mixOpp?`<h3 style="margin:14px 0 8px">مستوى الكمبيوتر</h3><div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${s.diff===k?'on':''}" data-act="diff" data-arg="${k}">${v[0]}</button>`).join('')}</div>`:''}</div>`:`<div class="card"><h3 style="margin-bottom:8px">الخانات</h3>
+   <h3 style="margin:14px 0 8px">مين هيلعب؟</h3><div class="chips"><button class="chip ${!s.mixLoc?'on':''}" data-act="mixloc" data-arg="0">🤖 أنا (ومعايا الكمبيوتر لو عايز)</button><button class="chip ${s.mixLoc?'on':''}" data-act="mixloc" data-arg="1">👥 صحابي على نفس الموبايل</button></div><div ${s.mixLoc?'hidden':''}><h3 style="margin:14px 0 8px">منافسين من الكمبيوتر</h3><div class="chips">${[0,1,2,3,4].map(n=>`<button class="chip ${(s.mixOpp||0)===n?'on':''}" data-act="mixopp" data-arg="${n}">${n?n:'لوحدي'}</button>`).join('')}</div>
+   ${s.mixOpp?`<h3 style="margin:14px 0 8px">مستوى الكمبيوتر</h3><div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${s.diff===k?'on':''}" data-act="diff" data-arg="${k}">${v[0]}</button>`).join('')}</div>`:''}</div></div>`:`<div class="card"><h3 style="margin-bottom:8px">الخانات</h3>
    <div class="chips"><button class="chip ${s.catMode==='manual'?'on':''}" data-act="catmode" data-arg="manual">أختارها بنفسي</button><button class="chip ${s.catMode==='random'?'on':''}" data-act="catmode" data-arg="random">اللعبة تختار عشوائي</button></div>
    ${s.catMode==='manual'?`<div class="chips" style="margin-top:10px">${s.cats.map(c=>`<span class="badge off">${esc(catOf(c).name)}</span>`).join('')||'<span class="mute small">لم تختر خانات بعد</span>'}</div><button class="btn g sm" style="margin-top:10px" data-act="cats" data-arg="setup">اختيار الخانات (${s.cats.length})</button>`
    :`<p class="small mute" style="margin:10px 0 6px">عدد الخانات العشوائية (تتغير كل مباراة):</p><div class="chips">${[3,5,7,9,12,15].map(n=>`<button class="chip ${s.rcount===n?'on':''}" data-act="rcount" data-arg="${n}">${n}</button>`).join('')}</div>`}</div>`}
@@ -1945,10 +1962,11 @@ function newGame(mode,ex={}){
   if(mode==='bots')players=players.concat(makeBots(P.set.opp,P.set.diff));
   if(mode==='journey'&&ex.boss)players=players.concat(makeBots(1,'legend'));
   if(mode==='teams')players=P.teams.map((n,i)=>i===0?{...me,name:n.trim()||P.name}:{name:n.trim()||'لاعب '+(i+1),avatar:['🦊','🐼','🐯','🐧'][i]});
-  if(mode==='mix'&&P.set.mixOpp)players=players.concat(makeBots(P.set.mixOpp,P.set.diff));
+  if(mode==='mix'&&P.set.mixLoc)players=P.locals.map((n,i)=>i===0?{...me,name:n.trim()||P.name}:{name:n.trim()||'لاعب '+(i+1),avatar:AVS[(i+3)%AVS.length]}).filter((p,i)=>i===0||p.name);
+  else if(mode==='mix'&&P.set.mixOpp)players=players.concat(makeBots(P.set.mixOpp,P.set.diff));
   if(mode==='local')players=P.locals.map((n,i)=>i===0?{...me,name:n.trim()||P.name}:{name:n.trim()||'لاعب '+(i+1),avatar:AVS[(i+3)%AVS.length]}).filter((p,i)=>i===0||p.name);
   const rounds=ex.rounds||P.set.rounds;
-  G={uniq:['bots','local','teams','mix'].includes(mode)&&!!P.set.uniq,secretOff:P.set.secret!==true||['train','chal','daily'].includes(mode),tmode:mode==='teams'?(P.set.teamMode||'split'):null,team:mode==='teams'?[0,0,1,1]:null,noWheel:ex.stage!=null||!!ex.chal,mix:mode==='mix'?[]:null,stage:ex.stage,lpick:mode==='solo'&&P.set.lmode==='pick',mode,diff:P.set.diff,players,cats:cs,time:ex.time||resolveTime(cs),rounds,letters:ex.letters||pickLetters(rounds),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,chal:ex.chal||null};
+  G={lmix:mode==='mix'&&!!P.set.mixLoc,uniq:['bots','local','teams','mix'].includes(mode)&&!!P.set.uniq,secretOff:P.set.secret!==true||['train','chal','daily'].includes(mode),tmode:mode==='teams'?(P.set.teamMode||'split'):null,team:mode==='teams'?[0,0,1,1]:null,noWheel:ex.stage!=null||!!ex.chal,mix:mode==='mix'?[]:null,stage:ex.stage,lpick:mode==='solo'&&P.set.lmode==='pick',mode,diff:P.set.diff,players,cats:cs,time:ex.time||resolveTime(cs),rounds,letters:ex.letters||pickLetters(rounds),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,chal:ex.chal||null};
   nextRound();
 }
 function nextRound(){
@@ -2070,7 +2088,7 @@ function sugFor(r,c,L=Lof(r,c)){G.sug=G.sug||{};const k=r+'|'+c+'|'+L;if(k in G.
   return G.sug[k]=w}
 const sugTag=(r,c,i=0)=>{const L=LP(r,i,c),w=sugFor(r,c,L);if(w)nbAdd(w,c,L);return w?`<span class="sug">💡 كان ممكن: <b>${esc(w)}</b></span>`:''};
 
-const LOCM=()=>G&&(G.mode==='local'||G.mode==='teams');
+const LOCM=()=>G&&(G.mode==='local'||G.mode==='teams'||(G.mode==='mix'&&G.players.length>1&&!G.players.some(p=>p.bot)&&G.lmix));
 /* ====== النقاط ====== */
 function rarePrize(){const r=Math.random();if(r<.4){addCoins(100);return'+100 عملة'}if(r<.55){addCoins(200);return'+200 عملة'}if(r<.7){P.keys=(P.keys||0)+1;return'+🔑 مفتاح'}if(r<.85){P.xp+=150;return'+150 XP'}P.cards=P.cards||{};const k=rnd(Object.keys(CARDS));P.cards[k]=(P.cards[k]||0)+1;return'+كارت '+CARDS[k][0]}
 function rareCheck(r){if(!G||G.mode==='train'||!G.res[r])return;const me=G.res[r][G.meI];if(!me)return;G.rareGot=G.rareGot||{};let got=[];
@@ -2267,7 +2285,7 @@ function dropClient(conn){NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=
   else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);checkAll()}}}
 const lobbyMsg=()=>({t:'lobby',players:[{name:P.name,avatar:P.avatar,host:true,id:P.id}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
 const resolveCatsPreview=()=>P.set.catMode==='manual'?P.set.cats.map(c=>catOf(c).name):['عشوائي ('+P.set.rcount+')'];
-function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(gxHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
+function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(gxHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
   if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({id:fidOk(d.id)?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkm]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id))addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
   else if(d.t==='words')mergeWords(d)
   else if(d.t==='deny'){toast(str(d.why,60));NET.inviting=null;dropClient(conn);conn.close()}
@@ -2283,6 +2301,7 @@ function clientBind(conn){if(NET.host){netAll({t:'deny',why:'المضيف قفل
   conn.send({t:'hello',name:P.name,avatar:P.avatar,id:P.id});conn.send(wordsPack());NET.lobby=[];clientLobby()}
 function clientMsg(d){if(!d||typeof d!=='object')return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   if(d.t==='chfin'){const meI=(CH&&CH.par&&CH.par.meI)||1;return chShowFin(d.res||[],meI)}
+  if(wdNet(d))return;
   if(gxNet(d))return;
   if(sbClientMsg(d))return;
   if(d.t==='words')mergeWords(d);
@@ -2328,6 +2347,7 @@ function hostStart(){
   if(!NET.lobby.length)return;
   if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
+  if(P.set.omode==='wd')return wdDuelStart(true);
   if(DUELK.includes(P.set.omode)){NET.inLobby=false;NET.pendSc=rnd(SCN).id;addRecent(NET.lobby);const pl=G0players();NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'sbstart',players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id})),you:i,total:P.set.omode==='rescue'?14:SBN,kind:P.set.omode,sc:NET.pendSc})}catch(e){}});return sbStart(true)}
   const cs=resolveCats(),time=resolveTime(cs),rounds=P.set.rounds,letters=pickLetters(rounds);
   const players=[{name:P.name,avatar:P.avatar,photo:P.photo,me:true}].concat(NET.lobby.map(p=>({...p})));
@@ -2459,6 +2479,7 @@ function grpTabs(name){for(const [g,list] of Object.entries(GRP)){if(!list.some(
   if(name==='help'){const m=$('main');if(m&&!m.querySelector('.hfb'))m.insertAdjacentHTML('beforeend',`<button class="btn g w hfb" style="margin-top:12px" data-act="feedback">📝 ابعت ملاحظة أو اقتراح للمطوّر</button>`)}}
 
 /* ====== كروت القوة ====== */
+const SOLOSVG=`<svg viewBox="0 0 48 48" class="solosvg" aria-hidden="true"><defs><linearGradient id="sog1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="sog2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="none" stroke="url(#sog1)" stroke-width="2.5" stroke-dasharray="4 3" opacity=".55"/><circle cx="24" cy="18" r="7.5" fill="url(#sog1)"/><path d="M10.5 38c1.6-7.2 7-11.5 13.5-11.5S35.9 30.8 37.5 38c-3.6 3-8.3 4.6-13.5 4.6S14.1 41 10.5 38z" fill="url(#sog1)"/><path d="M37 5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="url(#sog2)"/></svg>`;
 const CARDS={freeze:['❄️','تجميد الوقت','الوقت يقف 10 ثواني',40],time:['⏱','وقت إضافي','+20 ثانية',30],swap:['🔄','تبديل الحرف','حرف أو سؤال جديد',60],reveal:['💡','كشف إجابة','يكتبلك إجابة صح',50],double:['✖️2','دبل النقط','نقطك ×2',80]};
 let CUR=null;
 const cardsBar=()=>{const own=Object.keys(CARDS).filter(k=>(P.cards||{})[k]>0);
@@ -2570,11 +2591,11 @@ const SCN=[
 ];
 const NEED=6,LIVES=5;
 let RS=null;
-function rescue(){if(P.kids)return toast('«أنقذه!» مقفول في وضع الصغيرين');const last=P.lastScn;let sc=rnd(SCN.filter(x=>x.id!==last));P.lastScn=sc.id;save();
+function rescue(){if(P.kids)return toast('«أنقذه!» مقفول في نظام الصغيرين');const last=P.lastScn;let sc=rnd(SCN.filter(x=>x.id!==last));P.lastScn=sc.id;save();
   RS={sc,bad:0,good:0,log:[]};
   show(`<div class="card center"><h2>🆘 أنقذه!</h2><div class="scene">${sceneSVG(0,'play')}</div><h3 style="margin-top:8px">${esc(sc.n)}</h3><p class="mute">${esc(sc.s)}</p>
   <p>جاوب <b>${NEED} إجابات صح</b> قبل ما تغلط <b>${LIVES} مرات</b>. كل سؤال خانة وحرف جديد و20 ثانية.</p>
-  ${hubHTML('rescue','rgo','🧍 يلا ننقذه لوحدي!','rsnt')}<p class="small mute" style="margin:8px 0 0">فيه ${SCN.length} نوع خطر مختلف، كل مرة واحد جديد.</p></div>`,'rescue');}
+  ${hubHTML('rescue','rgo',SOLOSVG+' يلا ننقذه لوحدي!','rsnt')}<p class="small mute" style="margin:8px 0 0">فيه ${SCN.length} نوع خطر مختلف، كل مرة واحد جديد.</p></div>`,'rescue');}
 const sceneSVG=(d,st)=>`<svg viewBox="0 0 300 180" class="scn ${st}">${RS.sc.f(st==='saved'?0:d,st)}${st==='saved'?'<text x="150" y="40" text-anchor="middle" font-size="30">🎉</text>':''}</svg>`;
 function rNext(){
   const L=goodLetter(10),cat=pickQ(L);
@@ -2600,7 +2621,7 @@ const ntRow=(key,txt)=>`<button type="button" class="swr ${P.set[key]?'on':''}" 
 const hubHTML=(kind,startAct,startTxt,ntKey)=>{const m=['solo','online','bot'].includes(P.set.hm)?P.set.hm:'solo',d=DIFF[P.set.diff]?P.set.diff:'mid';
   const op=(k,ic,t,sub)=>`<button type="button" class="mopt ${m===k?'on':''}" data-act="hmode" data-arg="${k}"><span class="i">${ic}</span><b>${t}</b><small>${sub}</small></button>`;
   const go=m==='solo'?startTxt:m==='online'?'👥 اختار صاحبك':'🤖 ابدأ ضد الكمبيوتر';
-  return`<div class="mhub"><div class="mlab">طريقة اللعب</div><div class="mopts">${op('solo','🧍','لوحدك','العب براحتك')}${op('online','👥','أونلاين','ضد صاحبك')}${op('bot','🤖','الكمبيوتر','5 مستويات')}</div>
+  return`<div class="mhub"><div class="mlab">طريقة اللعب</div><div class="mopts">${op('solo',SOLOSVG,'لوحدك','العب براحتك')}${op('online','👥','أونلاين','ضد صاحبك')}${op('bot','🤖','الكمبيوتر','5 مستويات')}</div>
   ${m==='bot'?`<div class="mlab">المستوى</div><div class="seg">${Object.entries(DIFF).map(([k,v])=>`<button type="button" class="${d===k?'on':''}" data-act="qdiff" data-arg="${k}">${v[0]}</button>`).join('')}</div>`:''}
   ${m==='online'?`<p class="small mute" style="margin:8px 0 0">${kind==='chain'?'كل واحد بيعمل سلسلته، والأطول يكسب.':kind==='rescue'?'سباق: أول واحد يجاوب 6 صح ينقذ نفسه.':'نفس الأسئلة ليكم انتو الاتنين، والأسرع ياخد النقطة.'}</p>`:''}
   ${ntKey&&m!=='online'?`<div style="margin-top:10px">${ntRow(ntKey)}</div>`:''}
@@ -2608,7 +2629,7 @@ const hubHTML=(kind,startAct,startTxt,ntKey)=>{const m=['solo','online','bot'].i
 function chain(){CH={chain:0,score:0,lives:3,L:goodLetter(10),words:[],cat:null};
   show(`<div class="card center"><h2>🔗 سلسلة الكلمات</h2><p>كل إجابة لازم تبدأ بآخر حرف من الإجابة اللي قبلها، والخانة بتتغير كل مرة.</p>
   <p class="mute">مثال: <b>سمك</b> ← <b>كرسي</b> ← <b>يوسف</b> ← <b>فراولة</b>…</p><p>عندك ❤️❤️❤️ وكل كلمة ليها 15 ثانية. كل ما السلسلة تطول النقط بتزيد.</p>
-  <p class="small mute">أطول سلسلة ليك: ${(P.st||{}).chainBest||0}</p>${hubHTML('chain','chgo','🧍 ابدأ لوحدك','chnt')}</div>`,'chain');}
+  <p class="small mute">أطول سلسلة ليك: ${(P.st||{}).chainBest||0}</p>${hubHTML('chain','chgo',SOLOSVG+'ابدأ لوحدك','chnt')}</div>`,'chain');}
 function chNext(note){
   let cat=pickQ(CH.L,CH.cat);if(!cat){CH.L=goodLetter(8);cat=pickQ(CH.L);note='الحرف صعب، اتغير لـ«'+showL(CH.L)+'»'}CH.cat=cat;
   const top=`<div class="card" style="padding:10px"><div class="row sp"><b>🔗 ${CH.chain}</b><span>${'❤️'.repeat(CH.lives)}${'🖤'.repeat(3-CH.lives)}</span><b>${CH.score} نقطة</b></div>
@@ -2641,7 +2662,7 @@ let LT=null;
 function lightning(){
   show(`<div class="card center"><h2>⚡ سرعة البرق</h2><p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
   <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>
-  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p>${hubHTML('speed','ltgo','🧍 ابدأ لوحدك','')}</div>`,'light');}
+  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p>${hubHTML('speed','ltgo',SOLOSVG+'ابدأ لوحدك','')}</div>`,'light');}
 let ltVs=null;
 function botLightning(diff){const acc=DIFF[diff][1];let t=0,sc=0;while(t<60){const ta=2.5+(1-acc)*14*Math.random()+Math.random()*2;if(t+ta>60)break;t+=ta;if(Math.random()<acc)sc+=10*(ta<4?3:ta<8?2:1)}return sc}
 function ltStart(){bump('lightGames');LT={vs:ltVs,L:goodLetter(14),end:Date.now()+60000,score:0,ok:0,n:0,cats:freshOrder(dictCats(),wC),i:0,last:''};ltNext()}
@@ -2795,14 +2816,14 @@ function settings(){
   show(`<h2>⚙️ الإعدادات</h2><p class="small mute">ظبّط اللعبة على مزاجك</p>
   <div class="updc" id="updc">${updHTML()}</div>
   <div class="sgrp"><div class="sgh">🎮 اللعب</div>
-   ${R('🧸','#f59e0b','وضع الصغيرين','خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!».',T(P.kids,'kids','','وضع الصغيرين'))}
+   ${R('🧸','#f59e0b','نظام الصغيرين','خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!».',T(P.kids,'kids','','نظام الصغيرين'))}
    ${R('🔤','#3b82f6','الحروف الصعبة','ث ذ ض ظ في الجولات العشوائية.',T(P.set.hard,'hardtg','','الحروف الصعبة'))}
    ${R('🤫','#8b5cf6','الكلمة السرية','كلمة مخفية في كل جولة، واللي يكتبها ياخد +50.',`<button class="chip ${P.set.secret===true?'on':''}" data-act="secretset">${P.set.secret===true?'مفتوحة':'مقفولة'}</button>`)}
    ${R('🎤','#ef4444','الإجابة بالصوت','دوس على 🎤 وخليك ضاغط وإنت بتقول الكلمة، وسيبه لما تخلص.',T(P.set.voice,'settg','voice','الإجابة بالصوت'))}</div>
   <div class="sgrp"><div class="sgh">👀 الشكل والقراية</div>
    ${R('🎨','#ec4899','ألوان اللعبة',(PALS.find(x=>x[0]===(P.pal||'auto'))||PALS[0])[1],'','themes')}
    <div class="srw col"><span class="sri" style="--c:#14b8a6">🔠</span><span class="srt"><b>حجم الخط</b><small>بيكبّر اللعبة كلها عشان القراية تبقى أسهل.</small></span><div class="seg">${[['1','عادي'],['2','كبير'],['3','كبير جدًا']].map(([k,t])=>`<button type="button" class="${String(P.set.fs||1)===k?'on':''}" data-act="fsset" data-arg="${k}" style="font-size:${12+(+k)*2}px">${t}</button>`).join('')}</div></div>
-   ${R('📱','#64748b','وضع الشاشات الصغيرة','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',T(P.set.compact,'settg','compact','وضع الشاشات الصغيرة'))}</div>
+   ${R('📱','#64748b','نظام الشاشات الصغيرة','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',T(P.set.compact,'settg','compact','نظام الشاشات الصغيرة'))}</div>
   <div class="sgrp"><div class="sgh">👤 حسابك</div>
    ${R('☁️','#2563eb','النسخة الاحتياطية','احفظ تقدمك وترجّعه على أي موبايل','','backup')}
    ${R('🪪','#0ea5e9','حسابي','إحصائياتك واسمك','','profile')}
@@ -2866,7 +2887,7 @@ function rareGift(){const av=rareAvail();P.rareGot=P.rareGot||[];if(P.rareGot.le
   const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><h3>🎁 حيوان نادر جديد!</h3><span class="av l reveal"><svg viewBox="0 0 100 100">${rareSVG(i)}</svg></span><h2 style="margin:10px 0">${esc(RARES[i][0])}</h2><p class="small mute">بقى الأفاتار بتاعك. ${rareAvail()>P.rareGot.length?'ولسه عندك حيوان تاني مستنيك!':'الجاي بعد '+rareLeft()+' يوم.'}</p><button class="btn y w" id="ky">حلو!</button></div>`;
   document.body.appendChild(d);d.querySelector('#ky').onclick=()=>{d.remove();keep(avatars)}}
 
-/* ====== وضع التدريب ====== */
+/* ====== التدريب ====== */
 function tHint(c){if(!G||G.mode!=='train')return;const i=G.cats.indexOf(c),L=Lof(G.r,c),w=wordsFor(c,L);const box=$('#th'+i);if(!box)return;
   G.hint=G.hint||{};const used=Object.values(G.ans[G.r][0]||{}).map(key);const pick=w.filter(x=>!used.includes(key(x)));
   if(!pick.length){box.innerHTML='<span class="small mute">مفيش اقتراح للخانة دي، أي كلمة بالحرف تنفع</span>';return}
@@ -2899,10 +2920,10 @@ const mk={sign:L=>`<div class="mock center"><div class="sign pop" style="width:1
 const mkx={ui:h=>`<div class="mock">${h}</div>`,chips:a=>`<div class="mock chips" style="justify-content:center">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`,
   list:a=>`<div class="mock"><ul style="margin:0;padding-inline-start:18px;text-align:start">${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`,
   bar:(p,t)=>`<div class="mock"><div class="small">${t}</div><div class="bar" style="margin-top:6px"><i style="width:${p}%"></i></div></div>`,
-  opts:()=>`<div class="mock"><div class="mopts">${[['🧍','لوحدك'],['👥','أونلاين'],['🤖','الكمبيوتر']].map(([i,t],k)=>`<span class="mopt ${k===2?'on':''}" style="pointer-events:none"><span class="i">${i}</span><b>${t}</b></span>`).join('')}</div></div>`,
+  opts:()=>`<div class="mock"><div class="mopts">${[[SOLOSVG,'لوحدك'],['👥','أونلاين'],['🤖','الكمبيوتر']].map(([i,t],k)=>`<span class="mopt ${k===2?'on':''}" style="pointer-events:none"><span class="i">${i}</span><b>${t}</b></span>`).join('')}</div></div>`,
   sw:t=>`<div class="mock"><span class="swr on" style="pointer-events:none"><span><b>${t}</b></span><i class="sw"></i></span></div>`};
 const MODES=[
- {id:'basics',ic:'📖',n:'أساسيات اللعبة',rules:['اللعبة بتختار حرف، وإنت تكتب في كل خانة كلمة تبدأ بالحرف ده قبل ما الوقت يخلص.','صح وفريدة (محدش كتبها غيرك) = 10 نقط. صح ومكررة مع لاعب تاني = 5. غلط أو فاضية = 0.','التصحيح بيعدّي فرق الهمزات والتاء المربوطة والهاء والألف المقصورة و«ال»، وكمان الغلطات الإملائية حتى الشديدة زي «ملوخيا» و«برتؤان».','في خانات الأكل الإجابات المركّبة المنطقية بتتقبل، زي «أرز بالبسلة» و«بيض بالبسطرمة».','لو الكلمة مش في القاموس، اللعبة بتتأكد منها أونلاين بشكل ذكي (محتاج نت).','اعتراض: لو إجابتك اتحسبت غلط وهي صح، اضغط «✋ اعتراض» جنبها (أو في الشريط اللي بيظهر في الأوضاع السريعة) والحكم الذكي يراجعها، ولو اتقبلت بتتحسب صح وبتتحفظ في قاموسك.','لو السؤال ملهوش أي إجابة في القاموس بتاخد الدرجة وبيتكتب «ملهوش إجابة نموذجية».','💎 الإجابة النادرة: لو جاوبت صح على خانة ليها كلمة أو اتنين بس في القاموس بتاخد جايزة عشوائية (عملات، مفتاح، XP، أو كارت).','الخانات اللي عليها نقطة (·) خانات حرة: أي كلمة بالحرف بتتقبل.','لو غلطت أو سبت خانة فاضية بيظهرلك «💡 كان ممكن» وبتتحفظ الكلمة في دفتر كلماتك.','زرار Stop! It\'s Complete بيقفل الجولة على الكل.'],
+ {id:'basics',ic:'📖',n:'أساسيات اللعبة',rules:['اللعبة بتختار حرف، وإنت تكتب في كل خانة كلمة تبدأ بالحرف ده قبل ما الوقت يخلص.','صح وفريدة (محدش كتبها غيرك) = 10 نقط. صح ومكررة مع لاعب تاني = 5. غلط أو فاضية = 0.','التصحيح بيعدّي فرق الهمزات والتاء المربوطة والهاء والألف المقصورة و«ال»، وكمان الغلطات الإملائية حتى الشديدة زي «ملوخيا» و«برتؤان».','في خانات الأكل الإجابات المركّبة المنطقية بتتقبل، زي «أرز بالبسلة» و«بيض بالبسطرمة».','لو الكلمة مش في القاموس، اللعبة بتتأكد منها أونلاين بشكل ذكي (محتاج نت).','اعتراض: لو إجابتك اتحسبت غلط وهي صح، اضغط «✋ اعتراض» جنبها (أو في الشريط اللي بيظهر في الألعاب السريعة) والحكم الذكي يراجعها، ولو اتقبلت بتتحسب صح وبتتحفظ في قاموسك.','لو السؤال ملهوش أي إجابة في القاموس بتاخد الدرجة وبيتكتب «ملهوش إجابة نموذجية».','💎 الإجابة النادرة: لو جاوبت صح على خانة ليها كلمة أو اتنين بس في القاموس بتاخد جايزة عشوائية (عملات، مفتاح، XP، أو كارت).','الخانات اللي عليها نقطة (·) خانات حرة: أي كلمة بالحرف بتتقبل.','لو غلطت أو سبت خانة فاضية بيظهرلك «💡 كان ممكن» وبتتحفظ الكلمة في دفتر كلماتك.','زرار Stop! It\'s Complete بيقفل الجولة على الكل.'],
   steps:[['الحرف','العجلة بتلف وتقف على حرف الجولة. لو الحرف معروف من الأول (زي الرحلة) بيظهر على طول.',()=>mk.sign('س')],['الخانات','كل جولة فيها خانات زي: اسم ولد، بنت، حيوان، نبات، جماد، بلد… وكل خانة لازم كلمة بالحرف.',()=>mkx.chips(['اسم ولد','اسم بنت','حيوان','نبات','جماد','بلد'])],['اكتب في الخانات','الشريط اللي فوق بيوريك إنت بتكتب فين حتى لو الكيبورد غطّى الخانة، وبالأسهم ▲▼ تنقل بين الخانات.',()=>mk.field('حيوان','سنجاب')],['جرّب بنفسك','اكتب أي كلمة وشوف اللعبة هتحكم عليها إزاي.',()=>tryBox('animal','س')],['الإجابات المركّبة','في خانات الأكل تقدر تكتب أكلة مركّبة لو منطقية.',()=>tryBox('food','ا')],['النقط','الإجابة الفريدة أغلى. فكّر في كلمات محدش هيكتبها.',mk.badges],['💎 الإجابة النادرة','لو الخانة ليها كلمة أو اتنين بس في القاموس وجبتها صح، بتاخد جايزة.',()=>`<div class="mock center"><span class="rarep">💎 إجابة نادرة! +100 عملة</span></div>`],['Stop!','لما تخلّص كل الخانات اضغط الزرار وتقفل الجولة على الكل.',()=>mk.btn("Stop! It's Complete")]]},
  {id:'solo',ic:'⏱',n:'مع نفسك ضد الوقت',rules:['بتلعب لوحدك والوقت بيعدّ تنازلي.','تقدر تخلّي العجلة تختار الحرف أو تختاره بنفسك من «الحرف ← أختاره بنفسي».','الخانات: تختارها بنفسك، أو مجموعة جاهزة (زي «ماركات»)، أو عشوائي من 3 لـ15.','الوقت من 20 ثانية لـ5 دقايق، أو «تلقائي»، واللعبة بتقترح وقت مناسب عليه ★.','⏱ «من غير وقت»: لو بتكتب ببطء اقفل العداد، والجولة بتخلص لما تدوس Stop.','كروت القوة شغالة هنا، وأحسن نتيجة ليك بتتسجل.'],
   steps:[['الخانات','اختار الخانات بنفسك أو مجموعة جاهزة.',()=>mkx.chips(['كلاسيكية','متنوعة','ماركات','أكل','عشوائي'])],['الوقت','اختار مدة الجولة. الوقت المقترح عليه ★.',()=>mkx.chips(['30 ث','1 د ★','2 د','تلقائي'])],['من غير وقت','لو الكتابة بطيئة عليك، شغّل «من غير وقت».',()=>mkx.sw('⏱ من غير وقت')],['الحرف','عجلة عشوائية أو تختاره بنفسك من شبكة الحروف.',()=>mk.sign('م')],['جرّب','اكتب أكلة بحرف م.',()=>tryBox('food','م')],['كروت القوة','تحت العداد بتلاقي كروتك: تجميد، وقت زيادة، تبديل الحرف…',()=>`<div class="mock">${Object.values(CARDS).slice(0,4).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`],['النتيجة','بعد كل جولة تصحيح لكل خانة، وفي الآخر مجموعك وXP وعملات، وتقدر تشارك نتيجتك على واتساب.',mk.badges]]},
@@ -2911,14 +2932,14 @@ const MODES=[
  {id:'local',ic:'👥',n:'أصحاب على نفس الموبايل',rules:['من 2 لـ8 لاعبين على موبايل واحد، كل واحد يكتب اسمه.','كل لاعب بيلعب دوره، والحرف والإجابات مخفيين عن الباقيين.','بعد ما الكل يخلص بيظهر التصحيح لكل اللاعبين.','«قبول» و«رفض» تقدروا تغيّروا بيهم حكم اللعبة لو اتفقتوا.','🗳 لو إجابة مش في القاموس، اضغطوا «صوّتوا» وكل لاعب يقول صح ولا غلط، والأغلبية تحكم.'],
   steps:[['الأسماء','كل لاعب يكتب اسمه.',()=>mkx.chips(['أحمد','سارة','محمود','+ لاعب'])],['الدور','الموبايل بيتلف على كل واحد، واضغط «جاهز» لما يبقى دورك.',()=>mk.btn('أنا جاهز','y')],['اكتب','نفس الحرف لكل اللاعبين، وكل واحد مش شايف إجابات التاني.',()=>mk.field('بلد','سوريا')],['التصحيح','بعد الكل ما يخلص تشوفوا الإجابات جنب بعض.',mk.badges],['التصويت','إجابة مش في القاموس؟ اضغطوا «🗳 صوّتوا» وكل لاعب يختار ✅ أو ❌.',()=>`<div class="mock center"><span class="chip">✅</span> <span class="chip">❌</span></div>`]]},
  {id:'teams',ic:'⚔',n:'فرق 2 ضد 2',rules:['4 لاعبين على موبايل واحد في فريقين.','كل فريق بيقسم الخانات بين لاعبينه، أو كل لاعب بحرف مختلف حسب الإعداد.','مجموع نقط الفريق هو اللي بيحدد الفايز.','التصويت على الإجابات متاح زي اللعب المحلي.'],
-  steps:[['الفرق','فريق أحمر وفريق أزرق، كل فريق لاعبين.',()=>mk.big('🔴 ⚔ 🔵')],['تقسيم الخانات','كل لاعب في الفريق بياخد نص الخانات.',()=>mkx.chips(['لاعب 1: 4 خانات','لاعب 2: 4 خانات'])],['حروف مختلفة','في وضع «حروف» كل لاعب بحرف مختلف.',()=>mk.sign('ك')],['المجموع','نقط اللاعبين بتتجمع للفريق.',()=>mk.big('🔴 140 – 120 🔵')]]},
+  steps:[['الفرق','فريق أحمر وفريق أزرق، كل فريق لاعبين.',()=>mk.big('🔴 ⚔ 🔵')],['تقسيم الخانات','كل لاعب في الفريق بياخد نص الخانات.',()=>mkx.chips(['لاعب 1: 4 خانات','لاعب 2: 4 خانات'])],['حروف مختلفة','في نظام «حروف» كل لاعب بحرف مختلف.',()=>mk.sign('ك')],['المجموع','نقط اللاعبين بتتجمع للفريق.',()=>mk.big('🔴 140 – 120 🔵')]]},
  {id:'online',ic:'🌐',n:'أونلاين',rules:['اعمل غرفة وابعت كودها لصحابك، أو ادخل غرفة صاحبك بكوده. محتاج نت.','لحد 8 لاعبين في الغرفة.','المضيف بيختار الخانات والوقت والجولات وأنواع اللعب (كلاسيك، دماغ تانية، سرعة، سلسلة، أنقذه، عشوائي).','في السلسلة الأونلاين الأطول يكسب مش الأسرع، وفي أنقذه أول واحد يجاوب 6 صح.','🗳 أي لاعب يقدر يطلب تصويت على إجابة مش في القاموس، وكل واحد بيصوّت من موبايله.'],
   steps:[['الغرفة','اعمل غرفة وهيظهرلك كودها.',()=>`<div class="mock center"><div class="code">K7Q2</div></div>`],['ادعي صحابك','ابعت الكود، أو ادعي صاحبك من قايمة الأصدقاء مباشرة.',()=>mk.btn('📨 ادعي صاحب','b')],['نوع اللعب','المضيف بيختار: كلاسيك، دماغ تانية، سرعة، سلسلة، أنقذه، أو عشوائي.',()=>mkx.chips(['🛑 كلاسيك','🧠 دماغ تانية','⚡ سرعة','🔗 سلسلة','🆘 أنقذه'])],['التصحيح','المضيف يقدر يقبل أو يرفض، وأي حد يطلب تصويت.',mk.badges],['التصويت','كل لاعب بيجيله سؤال على موبايله: الإجابة دي صح؟',()=>`<div class="mock center"><b>«سمك قرش»</b><div style="margin-top:6px"><span class="chip">✅ صح</span> <span class="chip">❌ غلط</span></div></div>`]]},
- {id:'friends',ic:'🤝',n:'الأصدقاء والتحديات',rules:['ضيف صاحبك بكوده (SC-…) وهو يوافق.','بتشوف صاحبك متصل ولا لا، وآخر ظهور ليه، والأفاتار والإطار بتوعه.','«⚔ تحدي»: اختار أي مود وتلعبه ضده أونلاين، ولو مش فاتح اللعبة بيوصله إشعار.','تبويب «لعبت معاهم» تبعت منه طلب لأي حد لعبت معاه.','بتتسجل نتايجك ضد كل صاحب (فوز/خسارة).'],
-  steps:[['كودك','كودك في «حسابي»، ابعته لصاحبك.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div></div>`],['اطلب صداقة','اكتب كود صاحبك واضغط إضافة.',()=>mk.field('كود صاحبك','SC-…')],['الحالة','🟢 متصل، 🟡 في جيم، ⚪ مش متصل.',()=>mkx.chips(['🟢 متصل','🟡 في جيم','⚪ من ساعة'])],['التحدي','اضغط «⚔ تحدي» واختار المود.',()=>mk.btn('⚔ تحدي','y')]]},
+ {id:'friends',ic:'🤝',n:'الأصدقاء والتحديات',rules:['ضيف صاحبك بكوده (SC-…) وهو يوافق.','بتشوف صاحبك متصل ولا لا، وآخر ظهور ليه، والأفاتار والإطار بتوعه.','«⚔ تحدي»: اختار أي لعبة وتلعبه ضده أونلاين، ولو مش فاتح اللعبة بيوصله إشعار.','تبويب «لعبت معاهم» تبعت منه طلب لأي حد لعبت معاه.','بتتسجل نتايجك ضد كل صاحب (فوز/خسارة).'],
+  steps:[['كودك','كودك في «حسابي»، ابعته لصاحبك.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div></div>`],['اطلب صداقة','اكتب كود صاحبك واضغط إضافة.',()=>mk.field('كود صاحبك','SC-…')],['الحالة','🟢 متصل، 🟡 في جيم، ⚪ مش متصل.',()=>mkx.chips(['🟢 متصل','🟡 في جيم','⚪ من ساعة'])],['التحدي','اضغط «⚔ تحدي» واختار اللعبة.',()=>mk.btn('⚔ تحدي','y')]]},
  {id:'mix',ic:'🎲',n:'الجيم العشوائي',rules:['كل خانة بحرف مختلف، والخانات بتتغير كل جولة.','تقدر تلعبه لوحدك أو ضد الكمبيوتر أو أونلاين.','⏱ «من غير وقت» متاح.'],
   steps:[['حروف مختلفة','كل خانة جنبها حرفها.',()=>mkx.chips(['حيوان: ف','بلد: ت','أكلة: م'])],['جرّب','اكتب بلد بحرف ت.',()=>tryBox('country','ت')],['ضد الكمبيوتر','اختار تلعبه ضد الكمبيوتر بعدد ومستوى.',()=>mk.big('🎲🤖')]]},
- {id:'train',ic:'🎓',n:'وضع التدريب',rules:['جيم عادي من غير وقت.','جنب كل خانة زرار 💡 بيوريك إجابة نموذجية، وتقدر تكتبها أو تطلب غيرها.','مش بيزوّد XP ولا عملات.','كل إجابة نموذجية شفتها بتتحفظ في دفتر كلماتك.'],
+ {id:'train',ic:'🎓',n:'التدريب',rules:['جيم عادي من غير وقت.','جنب كل خانة زرار 💡 بيوريك إجابة نموذجية، وتقدر تكتبها أو تطلب غيرها.','مش بيزوّد XP ولا عملات.','كل إجابة نموذجية شفتها بتتحفظ في دفتر كلماتك.'],
   steps:[['من غير وقت','خد راحتك، العداد مكتوب ∞.',()=>mk.big('∞')],['💡 الإجابة النموذجية','اضغط اللمبة جنب أي خانة.',()=>`<div class="mock"><span class="sug">💡 إجابة نموذجية: <b>سنجاب</b></span></div>`],['استخدمها','اضغط «استخدمها» تتكتب في الخانة.',()=>mk.btn('استخدمها','g')],['الدفتر','كل الكلمات بتتحفظ في 📒 دفترك تراجعها بعدين.',()=>mk.big('📒')]]},
  {id:'journey',ic:'🗺',n:'رحلة الخريطة',rules:['47 مدينة في 6 مناطق عربية، والصعوبة بتزيد.','كل مرحلة بحرف وخانات ثابتة، وكل خانة ليها إجابات في القاموس.','⭐ 40% من النقط · ⭐⭐ 60% · ⭐⭐⭐ 80%. لازم نجمة عشان تفتح اللي بعدها.','آخر مدينة في كل منطقة فيها زعيم (الكمبيوتر الأسطوري) لازم تكسبه في جولتين، وإجاباته مستخبية.','مفيش إجابات نموذجية في الرحلة: الغلط بيتكتب ✗، والفاضي بيتكتب «لا يوجد إجابة».','لو خسرت مرحلة (صفر نجوم) أو خرجت من نصها، الرحلة بتقفل 20 دقيقة.'],
   steps:[['الخريطة','مدن مرحلة ورا مرحلة، والمدينة الجاية بتتفتح بنجمة.',()=>mkx.chips(['🏛 القاهرة ⭐⭐','الجيزة ⭐','🔒 الإسكندرية'])],['المرحلة','كل مرحلة ليها حرف وخانات ووقت ثابتين.',()=>mk.sign('ر')],['النجوم','على حسب نسبة نقطك من الإجمالي.',()=>mk.big('⭐⭐☆')],['الزعيم','آخر كل منطقة: لازم تكسب الكمبيوتر الأسطوري.',()=>mk.big('👑🤖')],['التصحيح','مفيش إجابات نموذجية هنا، عشان محدش يحفظها.',()=>`<div class="mock center"><span class="sug nosug">🚫 لا يوجد إجابة</span></div>`],['لو خسرت','الرحلة بتقفل 20 دقيقة وفيه عدّاد.',()=>`<div class="mock center"><b class="jlt" dir="ltr">19:42</b></div>`]]},
@@ -2932,7 +2953,7 @@ const MODES=[
   steps:[['السلم','15 درجة والجايزة بتكبر.',()=>`<div class="mock"><div class="ladder"><span class="top"><b>15</b>1500 🪙</span><span><b>14</b>500 🪙</span><span><b>13</b>400 🪙</span></div></div>`],['المساعدة','3 وسائل، كل واحدة مرة.',()=>mkx.chips(['💡 تلميح','✂️ حذف','👥 الجمهور'])],['الانسحاب','خايف تغلط؟ انسحب وخد فلوسك.',()=>mk.btn('💰 انسحب','g')]]},
  {id:'daily',ic:'★',n:'التحدي اليومي وسؤال اليوم',rules:['التحدي اليومي: حرف واحد و6 خانات و60 ثانية، نفس التحدي للكل، مرة في اليوم.','سؤال اليوم: خانة وحرف، إجابة واحدة في اليوم.','💡 معلومة اليوم: سؤال صعب في معلومات عامة، ولو مش عارفه بيقولك الإجابة.','كلهم بيتجددوا الساعة 12 بالليل بالوقت الحقيقي.'],
   steps:[['التحدي اليومي','نفس التحدي لكل اللاعبين.',()=>mk.sign('ب')],['سؤال اليوم','جاوب مرة واحدة واكسب عملات.',()=>mk.field('سؤال اليوم','…')],['ساعة اليوم','بعد ما تلعب بيظهر العد التنازلي.',()=>`<div class="mock center"><b style="font-family:Bungee;font-size:28px">⏳ 05:12:33</b></div>`]]},
- {id:'missions',ic:'🎯',n:'المهام اليومية',rules:['كل يوم 3 مهام جديدة، كل واحدة من مود مختلف.','كل مهمة عليها من 60 لـ120 عملة، وزرار «العب» بيوديك للمود.','لما تخلّص التلاتة بتفتح الجايزة الكبيرة: 250 عملة + مفتاح + كارت قوة.','المهام بتتجدد كل يوم الساعة 12 بالليل.'],
+ {id:'missions',ic:'🎯',n:'المهام اليومية',rules:['كل يوم 3 مهام جديدة، كل واحدة من لعبة مختلفة.','كل مهمة عليها من 60 لـ120 عملة، وزرار «العب» بيوديك للعبة.','لما تخلّص التلاتة بتفتح الجايزة الكبيرة: 250 عملة + مفتاح + كارت قوة.','المهام بتتجدد كل يوم الساعة 12 بالليل.'],
   steps:[['مهام النهارده','في الرئيسية كارت «🎯 مهام النهارده».',()=>mkx.list(['🔗 العب سلسلة الكلمات','⚡ اجمع 150 نقطة في البرق','🗺 العب مرحلة في الرحلة'])],['التقدم','الشريط بيتملا كل ما تقرّب.',()=>mkx.bar(60,'اجمع 150 نقطة في البرق · 90/150')],['استلم','لما تخلّص المهمة اضغط «استلم».',()=>mk.btn('استلم','y')],['الجايزة الكبيرة','خلّص التلاتة وافتح الجايزة.',()=>mk.big('🎁')]]},
  {id:'levels',ic:'🛣',n:'طريق المستويات',rules:['اللعبة فيها 100 مستوى، وكل مباراة بتديك XP.','كل مستوى ليه هدية بتكبر كل ما تعلى: عملات، ومفاتيح كل 3 مستويات، وكروت كل 5.','كل 10 مستويات صندوق وأفاتار حصري، وعند 25 و50 و75 و100 جايزة ضخمة.','لو فاتك مستوى تقدر تاخد هديته في أي وقت.','الطريق بيتفتح لما تدوس على خانة الـXP اللي في الرئيسية.'],
   steps:[['الـXP','الخانة اللي جنب صورتك في الرئيسية بتوريك الـXP، والرقم الأحمر يعني عندك هدايا.',()=>mkx.bar(55,'1500 XP / 1800 · 🛣 طريق المستويات')],['الطريق','مستوى ورا مستوى وكل واحد عليه هديته.',()=>mkx.list(['مستوى 9: 220 عملة + 🔑','مستوى 10: 🎁 صندوق + أفاتار «ثعلب النجوم»','مستوى 25: 🏆 جايزة ضخمة'])],['استلم','«استلم كل الهدايا» بيفتحهم مرة واحدة.',()=>mk.btn('🎁 استلم كل الهدايا (3)','y')]]},
@@ -2944,8 +2965,8 @@ const MODES=[
   steps:[['الهدية اليومية','كل يوم هدية أكبر من اللي قبله.',()=>mk.big('🎁')],['الكارت المجهول','كيس مقفول بيتقص من فوق ويطلعلك الجايزة.',()=>mk.big('🃏✂️')],['صندوق الفوز','كل 5 انتصارات صندوق.',()=>mk.big('🎁🏆')],['الإطارات','كل ما تلعب أيام أكتر الإطار بيتطور.',()=>`<div class="mock row" style="justify-content:center">${[0,2,3,9].map(i=>frWrap(`<span class="av">${avIn(P.avatar)}</span>`,i)).join('')}</div>`]]},
  {id:'shop',ic:'🛍',n:'المتجر والكروت والدفتر والجني',rules:['أفاتارات مجانية كتير، ومميزة بالعملات أو بالمستوى.','كروت القوة: تجميد الوقت، وقت إضافي، تبديل الحرف، كشف إجابة، دبل النقط وغيرهم.','📒 دفتر كلماتي بيحفظ كل إجابة نموذجية شفتها.','🧞 جني الحروف: اختار خانة وحرف ويقولك كل الكلمات اللي يعرفها، 10 بحث في اليوم.'],
   steps:[['كروت القوة','بتظهر تحت العداد وإنت بتلعب.',()=>`<div class="mock">${Object.values(CARDS).slice(0,3).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`],['الدفتر','راجع الكلمات بكروت تقلبها.',()=>mk.big('📒')],['الجني','10 بحث في اليوم، ونفس البحث تاني ببلاش.',()=>mkx.bar(70,'🔍 فاضلك 7 من 10 بحث النهارده')]]},
- {id:'settings',ic:'⚙️',n:'الإعدادات المفيدة',rules:['📱 وضع الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة.','🔠 حجم الخط: عادي، كبير، كبير جدًا.','🎤 الإجابة بالصوت: دوس على 🎤 وخليك ضاغط وإنت بتتكلم، وسيبه لما تخلص.','🧸 وضع الصغيرين، 🔤 الحروف الصعبة، 🤫 الكلمة السرية.','كل دول مقفولين تلقائيًا وتفتحهم لو محتاجهم.'],
-  steps:[['الشاشات الصغيرة','لو حاجة خارجة عن الشاشة شغّله.',()=>mkx.sw('📱 وضع الشاشات الصغيرة')],['حجم الخط','اختار الحجم المريح ليك.',()=>`<div class="mock"><div class="seg"><button style="pointer-events:none">عادي</button><button class="on" style="pointer-events:none">كبير</button><button style="pointer-events:none">كبير جدًا</button></div></div>`],['الصوت','زرار 🎤 بيظهر جنب خانة الإجابة. اضغط وخليك ضاغط واتكلم.',()=>mk.big('🎤')]]},
+ {id:'settings',ic:'⚙️',n:'الإعدادات المفيدة',rules:['📱 نظام الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة.','🔠 حجم الخط: عادي، كبير، كبير جدًا.','🎤 الإجابة بالصوت: دوس على 🎤 وخليك ضاغط وإنت بتتكلم، وسيبه لما تخلص.','🧸 نظام الصغيرين، 🔤 الحروف الصعبة، 🤫 الكلمة السرية.','كل دول مقفولين تلقائيًا وتفتحهم لو محتاجهم.'],
+  steps:[['الشاشات الصغيرة','لو حاجة خارجة عن الشاشة شغّله.',()=>mkx.sw('📱 نظام الشاشات الصغيرة')],['حجم الخط','اختار الحجم المريح ليك.',()=>`<div class="mock"><div class="seg"><button style="pointer-events:none">عادي</button><button class="on" style="pointer-events:none">كبير</button><button style="pointer-events:none">كبير جدًا</button></div></div>`],['الصوت','زرار 🎤 بيظهر جنب خانة الإجابة. اضغط وخليك ضاغط واتكلم.',()=>mk.big('🎤')]]},
  {id:'gx',ic:'🔥',n:'صفّها! (إكس أو و بينجو)',rules:['لوحة مربعات، كل مربع فيه خانة وحرف مختلف. إكس أو 3×3، وبينجو 4×4.','كل واحد بدوره يختار المربع اللي عايزه ويكتب كلمة صح عشان المربع ياخد علامته.','الإجابة بتتراجع بالقاموس والبحث الذكي زي باقي اللعبة. لو اتحسبت غلط اضغط «✋ اعتراض» والحكم الذكي يراجعها.','لو غلط فعلًا أو الوقت خلص المحاولة بتروح، والمربع بيفضل فاضي بنفس سؤاله، والدور بيروح لمنافسك.','في إكس أو أول واحد يصفّ 3 ورا بعض يكسب، وفي البينجو 4 ورا بعض (صف أو عمود أو قطري).','تقدر تلعب ضد الكمبيوتر، أو مع صاحبك على نفس الموبايل، أو أونلاين، وبمستوى أسئلة من مبتدئ لأسطوري، وبوقت أو من غير وقت.'],steps:[['اللوحة','كل مربع فيه خانة وحرف مختلف. إكس أو 3×3، وبينجو 4×4.',()=>mkx.ui(`<div class="tgx">${[['ق','حيوان'],['م','بلد'],['س','اسم ولد'],['ف','فاكهة'],['ب','أكلة'],['ر','جماد'],['ك','مهنة'],['ت','نبات'],['ل','لون']].map(([l,c],i)=>`<span class="tgc ${i===4?'sel':''}"><b>${l}</b><small>${c}</small></span>`).join('')}</div>`)],
  ['اختار وجاوب','في دورك اضغط على المربع اللي عايزه واكتب كلمة صح. جرّب هنا: أكلة بحرف «ب».',()=>`<div class="mock"><div class="row" style="flex-wrap:nowrap"><input class="tryin" data-cat="food" data-l="ب" placeholder="أكلة بحرف ب…" style="flex:1"></div><div class="tryout small" style="margin-top:6px"></div></div>`],
  ['علامتك','لو صح المربع بياخد علامتك (X أو O، أو ختم الأفاتار في البينجو). لو غلط تقدر تعترض، ولو غلط فعلًا الدور بيروح لمنافسك والمربع بيفضل فاضي.',()=>mkx.ui(`<div class="tgx">${['x','o','x','','x','o','o','',''].map((m,i)=>`<span class="tgc ${m?'own '+m:''} ${[0,4].includes(i)?'win':''}">${m==='x'?'<i class="tx">✕</i>':m==='o'?'<i class="to">◯</i>':'<b>?</b>'}</span>`).join('')}</div>`)],
@@ -2959,7 +2980,7 @@ const MODES=[
  {id:'share',ic:'🟢',n:'المشاركة والتصويت',rules:['بعد أي نتيجة فيه زرار «🟢 شارك على واتساب» ومعاه رابط تحميل اللعبة.','🗳 في اللعب الجماعي أي إجابة مش في القاموس ممكن تتصوّت عليها، والأغلبية تحكم، والكلمة المقبولة بتتبعت لقاموس اللاعبين.'],
   steps:[['شارك','ابعت نتيجتك لصحابك على واتساب.',()=>mk.btn('🟢 شارك على واتساب','k')],['صوّتوا','الأغلبية تحكم على الإجابة.',()=>`<div class="mock center"><span class="chip">✅ 2</span> <span class="chip">❌ 1</span></div>`]]}
 ];
-const RGRP=[['🎮','أوضاع اللعب',['basics','solo','bots','local','teams','online','friends','arena','mix','train','journey','rescue','chain','lightning','mil','gx','wd']],['🎁','الجوايز والتقدم',['daily','missions','levels','world','cages','rewards']],['🛍','المتجر والعشيرة',['shop','clan']],['⚙️','الحساب والإعدادات',['settings','backup','share']]];
+const RGRP=[['🎮','أنواع اللعب',['basics','solo','bots','local','teams','online','friends','arena','mix','train','journey','rescue','chain','lightning','mil','gx','wd']],['🎁','الجوايز والتقدم',['daily','missions','levels','world','cages','rewards']],['🛍','المتجر والعشيرة',['shop','clan']],['⚙️','الحساب والإعدادات',['settings','backup','share']]];
 let RLG='';
 function rules(){const used=new Set(RGRP.flatMap(g=>g[2]));const G=RGRP.map(g=>[g[0],g[1],g[2].map(id=>MODES.find(m=>m.id===id)).filter(Boolean)]);const rest=MODES.filter(m=>!used.has(m.id));if(rest.length)G[G.length-1][2].push(...rest);
   const nR=MODES.reduce((a,m)=>a+m.rules.length,0),nT=MODES.filter(m=>m.steps&&m.steps.length).length;let hi=0;
@@ -2974,7 +2995,7 @@ function rules(){const used=new Set(RGRP.flatMap(g=>g[2]));const G=RGRP.map(g=>[
    document.querySelectorAll('#rlist .rgrp').forEach(s=>{let k=0;const gOk=!RLG||v||s.dataset.g===RLG;s.querySelectorAll('.rul2').forEach(d=>{const ok=gOk&&(!v||tk.every(t=>d.dataset.q.includes(t)||t.length>=5&&d.dataset.q.includes(t.slice(1))));d.style.display=ok?'':'none';if(ok){k++;n++}d.open=!!v&&ok});s.style.display=k?'':'none'});$('#rlnone').style.display=n?'none':'flex'};
   q.addEventListener('input',apply);document.querySelectorAll('.rgch [data-rg]').forEach(b=>b.addEventListener('click',()=>{RLG=b.dataset.rg;document.querySelectorAll('.rgch button').forEach(x=>x.classList.toggle('on',x===b));q.value='';apply()}));apply()}
 let TUT=null;
-function tutList(){const MS=MODES.filter(m=>m.steps&&m.steps.length);show(`<h2 style="margin-bottom:6px">🎬 الشرح خطوة بخطوة</h2><p class="small mute" style="margin-top:0">اختار الوضع اللي عايز تتعلمه.</p><div class="tiles">${MS.map(m=>`<button class="tile" data-act="tut" data-arg="${m.id}"><span>${m.ic}</span><b>${m.n}</b><small>${(n=>n>10?n+' خطوة':n+' خطوات')(m.vars?m.vars.reduce((a,x)=>a+x.steps.length,0):m.steps.length)}${m.vars?' · '+m.vars.length+' أقسام':''}</small></button>`).join('')}</div>`,'tutlist')}
+function tutList(){const MS=MODES.filter(m=>m.steps&&m.steps.length);show(`<h2 style="margin-bottom:6px">🎬 الشرح خطوة بخطوة</h2><p class="small mute" style="margin-top:0">اختار اللعبة اللي عايز تتعلمه.</p><div class="tiles">${MS.map(m=>`<button class="tile" data-act="tut" data-arg="${m.id}"><span>${m.ic}</span><b>${m.n}</b><small>${(n=>n>10?n+' خطوة':n+' خطوات')(m.vars?m.vars.reduce((a,x)=>a+x.steps.length,0):m.steps.length)}${m.vars?' · '+m.vars.length+' أقسام':''}</small></button>`).join('')}</div>`,'tutlist')}
 function tut(id,i=0,v=0){const m=MODES.find(x=>x.id===id);if(!m||!m.steps||!m.steps.length)return tutList();v=m.vars?Math.max(0,Math.min(m.vars.length-1,+v||0)):0;const SS=m.vars?m.vars[v].steps:m.steps;i=Math.max(0,Math.min(SS.length-1,+i||0));TUT={id,i,v};const st=SS[i];
   show(`<div class="row sp" style="margin-bottom:8px"><h2>${m.ic} ${m.n}</h2><button class="btn g sm" data-act="tutlist">كل الشروحات</button></div>
   ${m.vars?`<div class="tvs">${m.vars.map((x,k)=>`<button type="button" class="${k===v?'on':''}" data-act="tutv" data-arg="${id}|${k}">${x.n}</button>`).join('')}</div>`:''}<div class="card tutc"><div class="dots">${SS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><span class="small mute">خطوة ${i+1} من ${SS.length}${m.vars?' · '+m.vars[v].n:''}</span><h3 style="margin:4px 0 10px">${st[0]}</h3>${st[2]()}<p style="margin:12px 0 0">${st[1]}</p></div>
@@ -2987,7 +3008,7 @@ const TUTGO={gx:()=>gx(),wd:()=>wordle(),basics:()=>setup('solo'),solo:()=>setup
 /* ====== المساعدة الذكية ====== */
 const KB=[
  [['مظلم','دارك','ليلي','اسود','غامق','غامقه','الوان','الألوان','لون','ثيم','نمط','شكل'],'تقدر تغيّر ألوان اللعبة من 🎨 الألوان: فيه 9 أنماط منهم مظلم وليلي أزرق وأسود كامل.',['🎨 افتح الألوان','themes']],
- [['صغيرين','اطفال','طفل','عيال','صغار'],'وضع الصغيرين في ⚙️ الإعدادات: خانات أسهل وخط أكبر ووقت أطول ومن غير حروف صعبة.',['⚙️ الإعدادات','settings']],
+ [['صغيرين','اطفال','طفل','عيال','صغار'],'نظام الصغيرين في ⚙️ الإعدادات: خانات أسهل وخط أكبر ووقت أطول ومن غير حروف صعبة.',['⚙️ الإعدادات','settings']],
  [['اسم','اسمي','تغيير الاسم','يوزر'],'غيّر اسمك من 👤 حسابي. بعد التغيير مش هتقدر تغيّره تاني قبل 14 يوم، وأسمائك القديمة بتتسجل.',['👤 حسابي','profile']],
  [['صوره','صورتي','افتار','افاتار','حيوان','شكلي'],'غيّر الأفاتار أو حط صورتك من القائمة اللي بتفتح لما تضغط على صورتك فوق، أو من 🛍 المتجر.',['🦊 الأفاتارات','avatars']],
  [['اطار','برواز','فضي','ذهبي','الماس','زمرد','ايام'],'الإطارات بتتفتح بعدد الأيام اللي لعبت فيها: فضي من أول يوم، برونزي 30، ذهبي 50، ألماسي 70… لحد ستوبيوم الأسطوري 365 يوم.',['🖼 الإطارات','frames']],
@@ -2999,10 +3020,10 @@ const KB=[
  [['نفس الموبايل','جهاز واحد','دور','لمه'],'«أصحاب على نفس الموبايل»: كل واحد يكتب اسمه ويلعب دوره والحرف مخفي عن الباقيين.',['👥 العب','setup:local']],
  [['فرق','فريق','2 ضد 2','اتنين ضد اتنين'],'«فرق 2 ضد 2»: 4 لاعبين على موبايل واحد، وكل فريق بيقسم الخانات بين لاعبينه.',['⚔ الفرق','setup:teams']],
  [['كمبيوتر','بوت','مستوى','اسطوري','صعب'],'ضد الكمبيوتر فيه 5 مستويات من مبتدئ لأسطوري، والأسطوري ساعات بيغلط زي البني آدم.',['🤖 العب','setup:bots']],
- [['وقت','ثانيه','دقيقه','تايمر','عداد'],'الوقت من 20 ثانية لـ5 دقايق أو «تلقائي». واللعبة بتقترح وقت مناسب لعدد الخانات عليه ★. ولو عايز من غير وقت خالص جرّب وضع التدريب.',null],
+ [['وقت','ثانيه','دقيقه','تايمر','عداد'],'الوقت من 20 ثانية لـ5 دقايق أو «تلقائي». واللعبة بتقترح وقت مناسب لعدد الخانات عليه ★. ولو عايز من غير وقت خالص جرّب التدريب.',null],
  [['حرف','الحرف','عجله','اختار الحرف'],'العجلة بتختار الحرف. في «مع نفسك ضد الوقت» تقدر تختاره بنفسك من «الحرف ← أختاره بنفسي». والحروف الصعبة (ث ذ ض ظ) بتشغّلها من الإعدادات.',null],
  [['خانات','خانه','فئات','اضيف خانه'],'من «الخانات» تختار اللي يعجبك، أو مجموعات جاهزة، أو تضيف خانة من ابتكارك وتحفظ مجموعاتك.',['الخانات','cats']],
- [['تدريب','تمرين','اتعلم'],'وضع التدريب من غير وقت، وجنب كل خانة 💡 بيوريك إجابة نموذجية، ومش بيزوّد XP ولا عملات.',['🎓 التدريب','setup:train']],
+ [['تدريب','تمرين','اتعلم'],'التدريب من غير وقت، وجنب كل خانة 💡 بيوريك إجابة نموذجية، ومش بيزوّد XP ولا عملات.',['🎓 التدريب','setup:train']],
  [['دفتر','كلماتي','كلمات اتعلمتها'],'دفتر كلماتي بيحفظ كل إجابة نموذجية شفتها، وتراجعها بكروت تقلبها.',['📒 الدفتر','notebook']],
  [['مليون','المليون','مساعده','الجمهور'],'«مين هيكسب المليون؟»: 15 سؤال صعوبتهم بتزيد، مرتين في اليوم، وتقدر تنسحب وتاخد فلوسك. لو غلطت بتخرج من غير فلوس. و3 وسائل مساعدة: بدّل وتلميح والجمهور.',['💰 المليون','mil']],
  [['انقذه','انقاذ','مشنقه','خطر'],'«أنقذه!»: جاوب 6 صح قبل ما تغلط 5 مرات، وفيه 22 نوع خطر.',['🆘 أنقذه','rescue']],
@@ -3030,23 +3051,23 @@ const KB=[
  [['سرعه','معركه','دماغ تانيه','مكرر','الكلمه السريه','سريه'],'كلهم في ⚔ الساحة: معركة السرعة، دماغ تانية (المكرر = صفر)، والكلمة السرية (+50).',['⚔ الساحة','arena']],
  [['شكوى','شكوي','اقتراح','ملاحظه','مطور','مشكله'],'اضغط زرار 💬 الصغير اللي تحت على الشمال في أي شاشة، واكتب ملاحظتك وهتوصل للمطور.',['📝 ابعت ملاحظة','feedback']],
  [['طلب صداقه','طلبات','احذف صاحب','حذف'],'من أصدقائي: تبويب «الطلبات» توافق أو ترفض، وتبويب «لعبت معاهم» تبعت طلب لأي حد لعبت معاه، و🗑 تحذف صاحب.',['🤝 الأصدقاء','friends']],
- [['مهام','مهمه','مهمات','يوميه','الجايزه الكبيره'],'🎯 المهام اليومية: كل يوم 3 مهام من مودات مختلفة، كل واحدة بعملات، ولما تخلّص التلاتة تاخد الجايزة الكبيرة (250 عملة + مفتاح + كارت).',['🏠 الرئيسية','home']],
+ [['مهام','مهمه','مهمات','يوميه','الجايزه الكبيره'],'🎯 المهام اليومية: كل يوم 3 مهام من ألعاب مختلفة، كل واحدة بعملات، ولما تخلّص التلاتة تاخد الجايزة الكبيرة (250 عملة + مفتاح + كارت).',['🏠 الرئيسية','home']],
  [['ترتيب','عالمي','العالم','دوري','اسبوعي','اسبوع','الاول'],'🌍 الترتيب العالمي: دوري أسبوعي بين كل اللاعبين بالـXP من السبت للجمعة، وأول 10 بياخدوا جوايز (الأول 3000 عملة + 5 مفاتيح + 3 كروت).',['🌍 الترتيب','board']],
  [['نسخه','احتياطي','احتياطيه','استرجع','ارجع تقدمي','موبايل جديد','كود سري','الكود السري','رقمي'],'☁️ تقدمك بيتحفظ لوحده برقمك (SC-…) وكود سري. هتلاقيهم في الإعدادات ← النسخة الاحتياطية، ومنها ترجّع تقدمك على أي موبايل.',['☁️ النسخة الاحتياطية','backup']],
  [['صوت','ميكروفون','مايك','اتكلم','بالصوت'],'🎤 الإجابة بالصوت: فعّلها من الإعدادات، وهيظهر زرار 🎤 جنب كل خانة. دوس عليه وخليك ضاغط وإنت بتقول الكلمة، وسيبه لما تخلص.',['⚙️ الإعدادات','settings']],
  [['خط','الخط','كبير','تكبير','نظر'],'🔠 حجم الخط من الإعدادات: عادي، كبير، أو كبير جدًا.',['⚙️ الإعدادات','settings']],
- [['شاشه صغيره','خارج الشاشه','مش باين','زراير صغيره'],'📱 وضع الشاشات الصغيرة في الإعدادات بيضغط العناصر ويكبّر الأزرار الصغيرة.',['⚙️ الإعدادات','settings']],
+ [['شاشه صغيره','خارج الشاشه','مش باين','زراير صغيره'],'📱 نظام الشاشات الصغيرة في الإعدادات بيضغط العناصر ويكبّر الأزرار الصغيرة.',['⚙️ الإعدادات','settings']],
  [['تصويت','صوتوا','نصوت','الاغلبيه'],'🗳 في اللعب الجماعي (محلي أو أونلاين)، أي إجابة مش في القاموس جنبها «صوّتوا»، وكل لاعب يقول صح ولا غلط والأغلبية تحكم.',null],
  [['مستويات','طريق','هديه المستوى','100 مستوى'],'🛣 طريق المستويات: 100 مستوى وكل مستوى بهدية. افتحه من خانة الـXP في الرئيسية، ولو فاتك مستوى تاخد هديته في أي وقت.',['🛣 الطريق','road']],
  [['نادره','اجابه نادره','الماس','💎'],'💎 الإجابة النادرة: لو جاوبت صح على خانة ليها كلمة أو اتنين بس في القاموس، بتاخد جايزة عشوائية كل مرة.',null],
  [['واتساب','شارك','مشاركه','رابط اللعبه','تحميل'],'🟢 بعد أي نتيجة فيه زرار «شارك على واتساب» بيبعت نتيجتك ومعاها رابط تحميل اللعبة.',null],
  [['مقفوله','20 دقيقه','الرحله مقفوله'],'لو خسرت مرحلة في رحلة الخريطة أو خرجت من نصها، الرحلة بتقفل 20 دقيقة وفيه عدّاد.',['🗺 الرحلة','journey']],
  [['الجني تعب','بحث','10 بحث'],'🧞 الجني ليه 10 بحث في اليوم، وتكرار نفس البحث في نفس اليوم ببلاش.',['🧞 الجني','genie']],
- [['من غير وقت','بطيء','ببطء','الغي الوقت','كبار'],'⏱ «من غير وقت» موجود في إعدادات كل المودات تقريبًا (مش في المليون): الجولة بتخلص لما تدوس Stop.',null],
+ [['من غير وقت','بطيء','ببطء','الغي الوقت','كبار'],'⏱ «من غير وقت» موجود في إعدادات كل الألعاب تقريبًا (مش في المليون): الجولة بتخلص لما تدوس Stop.',null],
  [['صفها','اكس او','xo','بينجو','مربعات'],'🔥 صفّها!: لوحة مربعات كل واحد فيها خانة وحرف. في دورك اختار مربع وجاوب صح ياخد علامتك، وأول واحد يصفّ 3 ورا بعض (إكس أو) أو 4 (بينجو) يكسب. تلعبها ضد الكمبيوتر أو مع صاحبك جنبك أو أونلاين.',['🔥 صفّها!','gx']],
  [['حزر فزر','وردل','wordle','خمن الكلمه','تخمين'],'🧩 حزّر فزّر: بتشوف الخانة وعدد الحروف وعندك 6 محاولات. 🟩 صح في مكانه، 🟨 موجود في مكان تاني، 🟥 مش موجود. التخمين لازم يكون كلمة حقيقية، والجايزة لحد 120 عملة.',['🧩 حزّر فزّر','wordle']],
  [['جني','كلمات بحرف','اجابات','ساعدني في كلمه'],'🧞 اكتبلي الخانة والحرف، زي «حيوان بحرف ق»، وأنا أدوّرلك في القاموس (من بحث الجني اليومي).',['🧞 الجني','genie']],
- [['شرح','توتوريال','ازاي العب','مش فاهم'],'افتح 🎬 الشرح واختار أي وضع تشوف شرحه خطوة بخطوة.',['🎬 الشرح','tutlist']]];
+ [['شرح','توتوريال','ازاي العب','مش فاهم'],'افتح 🎬 الشرح واختار أي لعبة تشوف شرحه خطوة بخطوة.',['🎬 الشرح','tutlist']]];
 const STOP=new Set(['ازاي','اعمل','عايز','عاوز','ممكن','فين','ايه','هل','في','من','على','ده','دي','انا','اللعبه','لعبه','كيف','ماذا','اريد','عن','يا','لو','مع','و']);
 const toks=q=>norm(q).replace(/[؟?!.,،]/g,' ').split(' ').map(w=>w.startsWith('ال')&&w.length>3?w.slice(2):w).filter(w=>w&&!STOP.has(w));
 const LNAME={'الف':'ا','الالف':'ا','ألف':'ا','باء':'ب','الباء':'ب','تاء':'ت','التاء':'ت','ثاء':'ث','الثاء':'ث','جيم':'ج','الجيم':'ج','حاء':'ح','الحاء':'ح','خاء':'خ','الخاء':'خ','دال':'د','الدال':'د','ذال':'ذ','الذال':'ذ','راء':'ر','الراء':'ر','زاي':'ز','الزاي':'ز','زين':'ز','الزين':'ز','سين':'س','السين':'س','شين':'ش','الشين':'ش','صاد':'ص','الصاد':'ص','ضاد':'ض','الضاد':'ض','طاء':'ط','الطاء':'ط','ظاء':'ظ','الظاء':'ظ','عين':'ع','العين':'ع','غين':'غ','الغين':'غ','فاء':'ف','الفاء':'ف','قاف':'ق','القاف':'ق','كاف':'ك','الكاف':'ك','لام':'ل','اللام':'ل','ميم':'م','الميم':'م','نون':'ن','النون':'ن','هاء':'ه','الهاء':'ه','واو':'و','الواو':'و','ياء':'ي','الياء':'ي'};
@@ -3067,20 +3088,20 @@ function helpWords(w){const c=catOf(w.c),g=gnState(),gk=w.c+'|'+w.L;const ws=wor
 function helpAnswer(q){const nq=norm(q),tq=toks(q);
   const wq=wordQ(q);if(wq){if(wq.c)return helpWords(wq);return{a:`عايز كلمات بحرف «${showL(wq.L)}» في أنهي خانة؟ قولّي مثلًا: «حيوان بحرف ${showL(wq.L)}» أو «اسم بنت بحرف ${showL(wq.L)}».`,act:['🧞 جني الحروف','genie']}}
   const on=/(شغل|فعل|افتح|حط|اعمل)/.test(nq),off=/(اقفل|الغي|طفي|شيل|وقف|بطل)/.test(nq);
-  if((on||off)&&/(مظلم|دارك|ليلي|اسود|غامق)/.test(nq)){P.pal=off?'auto':'dark';save();applyPal();return{a:off?'رجّعت الألوان للكلاسيك ✓':'شغّلت الوضع المظلم ✓ تقدر تختار نمط تاني من الألوان.',act:['🎨 الألوان','themes']}}
-  if((on||off)&&/(صغيرين|اطفال)/.test(nq)){P.kids=!off;save();applyKids();return{a:P.kids?'شغّلت وضع الصغيرين ✓':'قفلت وضع الصغيرين ✓',act:['⚙️ الإعدادات','settings']}}
+  if((on||off)&&/(مظلم|دارك|ليلي|اسود|غامق)/.test(nq)){P.pal=off?'auto':'dark';save();applyPal();return{a:off?'رجّعت الألوان للكلاسيك ✓':'شغّلت الألوان الغامقة ✓ تقدر تختار نمط تاني من الألوان.',act:['🎨 الألوان','themes']}}
+  if((on||off)&&/(صغيرين|اطفال)/.test(nq)){P.kids=!off;save();applyKids();return{a:P.kids?'شغّلت نظام الصغيرين ✓':'قفلت نظام الصغيرين ✓',act:['⚙️ الإعدادات','settings']}}
   if((on||off)&&/(صعبه|ثذضظ)/.test(nq)){P.set.hard=!off;save();return{a:P.set.hard?'شغّلت الحروف الصعبة ✓':'قفلت الحروف الصعبة ✓',act:null}}
   const sc=KB.map(([ks,a,act])=>{let s=0;for(const k of ks){let nk=norm(k);if(!nk.includes(' ')&&nk.startsWith('ال')&&nk.length>3)nk=nk.slice(2);if(nk.includes(' ')){if(nq.includes(nk))s+=3;continue}for(const t of tq){if(t===nk)s+=3;else if(t.length>=3&&(t.startsWith(nk)||nk.startsWith(t)))s+=2;else if(t.length>=4&&lev(t,nk)<=1)s+=1.5}}return{s,a,act}}).sort((x,y)=>y.s-x.s);
   if(sc[0].s<6)return{a:sc[0].s>=3?sc[0].a:'🤷 مش لاقي إجابة للسؤال ده في معلومات اللعبة. جرّب تسأل بطريقة تانية، أو ابعته للمطور من زرار 💬.',act:sc[0].s>=3?sc[0].act:null,more:true};
   return{a:sc[0].a,act:sc[0].act,also:sc.slice(1,3).filter(x=>x.s>=2&&x.s>=sc[0].s*.6).map(x=>x.a)}}
 
 /* ====== أسئلة مقترحة + المساعد الذكي ====== */
-const HSUG=['حيوان بحرف الطاء','إزاي ألعب صفّها؟','إزاي ألعب حزّر فزّر؟','إزاي النقط بتتحسب؟','شغّل الوضع المظلم','إزاي ألعب مع صاحبي أونلاين؟','إيه هي المهام اليومية؟','إزاي أرجّع تقدمي على موبايل تاني؟','فين الكود السري بتاعي؟','إزاي أجاوب بالصوت؟','إزاي أكبّر الخط؟','الترتيب العالمي بيشتغل إزاي؟','إيه جوايز آخر الأسبوع؟','إيه هو طريق المستويات؟','إزاي أحرر حيوان من القفص؟','ليه رحلة الخريطة مقفولة؟','إيه هي الإجابة النادرة؟','إزاي التصويت على الإجابات؟','إزاي أشارك نتيجتي على واتساب؟','إيه الفرق بين المستويات في الكمبيوتر؟','إزاي ألعب من غير وقت؟','الجني بيعمل إيه؟','إزاي أكسب عملات كتير؟','إيه هي الكلمة السرية؟','إزاي أعمل عشيرة؟','اقترحلي حيوان بحرف الظاء','إيه أصعب مود في اللعبة؟'];
+const HSUG=['حيوان بحرف الطاء','إزاي ألعب صفّها؟','إزاي ألعب حزّر فزّر؟','إزاي النقط بتتحسب؟','شغّل الألوان الغامقة','إزاي ألعب مع صاحبي أونلاين؟','إيه هي المهام اليومية؟','إزاي أرجّع تقدمي على موبايل تاني؟','فين الكود السري بتاعي؟','إزاي أجاوب بالصوت؟','إزاي أكبّر الخط؟','الترتيب العالمي بيشتغل إزاي؟','إيه جوايز آخر الأسبوع؟','إيه هو طريق المستويات؟','إزاي أحرر حيوان من القفص؟','ليه رحلة الخريطة مقفولة؟','إيه هي الإجابة النادرة؟','إزاي التصويت على الإجابات؟','إزاي أشارك نتيجتي على واتساب؟','إيه الفرق بين المستويات في الكمبيوتر؟','إزاي ألعب من غير وقت؟','الجني بيعمل إيه؟','إزاي أكسب عملات كتير؟','إيه هي الكلمة السرية؟','إزاي أعمل عشيرة؟','اقترحلي حيوان بحرف الظاء','إيه أصعب مود في اللعبة؟'];
 let HSI=0;function hSugg(){const a=[];for(let k=0;k<6;k++)a.push(HSUG[(HSI+k)%HSUG.length]);return a}
 const aiCtx=()=>'ملحوظة: لو اللاعب سأل عن كلمات بحرف معين في خانة، قوله يكتب «الخانة بحرف كذا» عشان الجني يدوّر في القاموس. ولو مش عارف الإجابة قول «مش عارف» بوضوح ومتألفش.\n\n'+MODES.map(m=>`# ${m.n}\n- `+m.rules.join('\n- ')).join('\n\n')+'\n\n# أسئلة شائعة\n'+KB.map(k=>'- '+k[1]).join('\n');
 async function aiAsk(q){if(!CLOUD_URL)return null;try{const j=await cloudCall({type:'ai',q,name:P.name,id:P.id,ctx:aiCtx().slice(0,14000)});if(j&&j.ok&&j.a)return j.a;return j&&j.err==='limit'?'⚠️ خلصت أسئلتك للمساعد الذكي النهارده، جرّب بكرة.':null}catch(e){return null}}
 let HLOG=[];
-function help(){show(`<div class="hhero"><div class="hbot"><span>🤖</span><i></i></div><div class="hhx"><h2>المساعد</h2><small><b class="hdot"></b>جاهز · اسأل عن قاعدة، إعداد، كلمات بحرف، أو قوله «شغّل الوضع المظلم»</small></div></div>
+function help(){show(`<div class="hhero"><div class="hbot"><span>🤖</span><i></i></div><div class="hhx"><h2>المساعد</h2><small><b class="hdot"></b>جاهز · اسأل عن قاعدة، إعداد، كلمات بحرف، أو قوله «شغّل الألوان الغامقة»</small></div></div>
   <div class="hqk">${[['rules','📜','القواعد'],['tutlist','🎬','الشرح'],['genie','🧞','الجني'],['avatars','🛍','المتجر']].map(([a,i,t])=>`<button data-act="${a}"><span>${i}</span>${t}</button>`).join('')}</div>
   <div class="chat hchat" id="chat">${HLOG.length?HLOG.map(m=>m.html).join(''):`<div class="msg bot">أهلًا ${esc(P.name)} 👋 أنا مساعد اللعبة. اسألني بأي طريقة، أو اختار سؤال من تحت.</div>`}</div>
   <div class="hsug">${hSugg().map(x=>`<button class="chip" data-act="hask" data-arg="${x}">${x}</button>`).join('')}<button class="chip hmo" data-act="hmore">🔄 غيرهم</button></div>
@@ -3220,7 +3241,7 @@ const SBN=10,DUELK=['speed','rescue','mix'];
 function sbQ(kind,prev){if(kind==='chain'&&prev){const L=lastLetter(prev);if(L){for(let t=0;t<30;t++){const c=freshPick(dictCats(),c=>wC(c)*wQ(c,L));if(wordsFor(c,L).length>=4)return{c,L}}}}
   if(kind==='mix'){for(let t=0;t<40;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>wordsFor(c,l).length>=4&&(t>30||!qRecent(c,l)));if(ls.length)return{c,L:freshPick(ls,l=>wL(l)*wQ(c,l))}}}
   for(let t=0;t<40;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=6&&(t>30||!qRecent(c,l)));if(ls.length)return{c,L:freshPick(ls,l=>wL(l)*wQ(c,l))}}return{c:'animal',L:'س'}}
-function arena(){show(`<h2 style="margin-bottom:6px">⚔ الساحة</h2><p class="small mute" style="margin-top:0">أوضاع المنافسة الخاصة في مكان واحد. تلعبها ضد الكمبيوتر هنا، أو أونلاين مع صحابك من «إعدادات الغرفة ← نوع اللعب».</p>
+function arena(){show(`<h2 style="margin-bottom:6px">⚔ الساحة</h2><p class="small mute" style="margin-top:0">ألعاب المنافسة الخاصة في مكان واحد. تلعبها ضد الكمبيوتر هنا، أو أونلاين مع صحابك من «إعدادات الغرفة ← نوع اللعب».</p>
   <div class="card"><h3>⚡ معركة السرعة</h3><p class="small" style="margin:4px 0 10px">${SBN} أسئلة، كل سؤال خانة وحرف، وأول واحد يكتب إجابة صح ياخد النقطة. لو غلطت تقدر تحاول تاني.</p>
    <div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${P.set.diff===k?'on':''}" data-act="sbdiff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
    <p class="small mute" style="margin:10px 0 6px">عدد اللاعبين:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}">${n+1} لاعبين</button>`).join('')}</div></div>
@@ -3599,7 +3620,7 @@ function profile(){
   <div class="stats" style="margin-bottom:14px"><div class="stat"><b>${P.games}</b><span>مباريات</span></div><div class="stat"><b class="w">${P.wins}</b><span>فوز</span></div><div class="stat"><b class="l">${P.losses}</b><span>خسارة</span></div>
    <div class="stat"><b>${wr}%</b><span>نسبة الفوز</span></div><div class="stat"><b>${avg}</b><span>متوسط النقط</span></div><div class="stat"><b>${best}</b><span>أعلى ماتش</span></div>
    <div class="stat"><b>${P.correct}</b><span>إجابة صح</span></div><div class="stat"><b>${uq}</b><span>إجابة فريدة</span></div><div class="stat"><b>${P.best}</b><span>أطول سلسلة فوز</span></div></div>
-  ${fav?`<div class="card small">❤️ أكتر وضع بتلعبه: <b>${esc(MN[fav[0]]||fav[0])}</b> (${fav[1]} مرة)</div>`:''}
+  ${fav?`<div class="card small">❤️ أكتر لعبة بتلعبها: <b>${esc(MN[fav[0]]||fav[0])}</b> (${fav[1]} مرة)</div>`:''}
   <div class="card"><h3 style="margin-bottom:8px">🤖 ضد الكمبيوتر</h3><table><thead><tr><th>المستوى</th><th>فوز</th><th>خسارة</th><th>تعادل</th></tr></thead><tbody>${vs.map(([n,s])=>`<tr><td>${n}</td><td class="w">${s.w}</td><td class="l">${s.l}</td><td>${s.d}</td></tr>`).join('')}</tbody></table></div>
   <div class="grid2c"><div class="card"><h3 style="margin-bottom:8px">💪 أسهل الخانات ليك</h3>${easy.length?bars(easy):'<p class="small mute">العب أكتر (3 مرات لكل خانة)</p>'}</div>
    <div class="card"><h3 style="margin-bottom:8px">😓 أصعب الخانات عليك</h3>${hard.length?bars(hard,1):allOk?'<p class="small mute">👏 مفيش خانة صعبة عليك! كل إجاباتك صح. العب خانات أكتر عشان نعرف أضعف خانة.</p>':'<p class="small mute">العب أكتر (3 مرات لكل خانة)</p>'}</div></div>
@@ -3627,9 +3648,9 @@ const A={
   time:t=>{P.set.time=t==='auto'?'auto':+t;save();keep(()=>setup(MODE))},rounds:r=>{P.set.rounds=+r;save();keep(()=>setup(MODE))},hard:()=>{P.set.hard=!P.set.hard;save();keep(()=>setup(MODE))},
   updchk:()=>updCheck(),updget:()=>updGet(),
   catmode:m=>{P.set.catMode=m;save();keep(()=>setup(MODE))},rcount:n=>{P.set.rcount=+n;save();keep(()=>setup(MODE))},
-  addloc:()=>{syncLoc();P.locals.push('');save();keep(()=>setup('local'))},delloc:i=>{syncLoc();P.locals.splice(+i,1);save();keep(()=>setup('local'))},
+  addloc:()=>{syncLoc();P.locals.push('');save();keep(()=>setup(MODE))},delloc:i=>{syncLoc();P.locals.splice(+i,1);save();keep(()=>setup(MODE))},
   start:()=>{
-    if(MODE==='local'){syncLoc();if(P.locals.filter(n=>n.trim()).length<2)return toast('محتاجين لاعبين اتنين على الأقل')}
+    if(MODE==='local'||(MODE==='mix'&&P.set.mixLoc)){syncLoc();if(P.locals.filter(n=>n.trim()).length<2)return toast('محتاجين لاعبين اتنين على الأقل')}
     if(MODE==='teams'){syncTeams();save();if(P.teams.some(n=>!n.trim()))return toast('اكتبوا أسامي الأربعة')}
     if(MODE==='online')return NET.host&&NET.inLobby?lobby():createRoom();
     newGame(MODE)},
@@ -3688,7 +3709,7 @@ const A={
   gift:()=>claimGift(),backgift:()=>claimBack(),sclaim:i=>sClaim(i),
   milgo:()=>milStart2(),milquit:()=>{if(!ML)return;ask('تنسحب؟',`هتاخد ${ML.bank} عملة وتخرج.`,()=>{stopTimers();QQ=null;milEnd2('quit')},'انسحب','كمّل')},
   cages,genie,buykey:n=>buyKey(n),opencage:i=>openCage(i),myst:()=>openMyst(),gql:l=>{GQ.L=l;keep(genie)},gqsave:w=>{nbAdd(w,GQ.c,GQ.L);toast('📒 اتحفظت في دفترك')},mlife:k=>milLife(k),mpick:w=>{const i=$('#qi');if(i){i.value=w;i.focus()}},
-  kids:()=>{P.kids=!P.kids;save();applyKids();settings();toast(P.kids?'🧸 وضع الصغيرين اشتغل':'وضع الصغيرين اتقفل')},hardtg:()=>{P.set.hard=!P.set.hard;save();settings()},
+  kids:()=>{P.kids=!P.kids;save();applyKids();settings();toast(P.kids?'🧸 نظام الصغيرين اشتغل':'نظام الصغيرين اتقفل')},hardtg:()=>{P.set.hard=!P.set.hard;save();settings()},
   avatars,achs,themes,menu,journey,rescue,chain,lightning,
   setpal:id=>{P.pal=id;save();applyPal();themes()},
   usecard:k=>useCard(k),buycard:k=>buyCard(k),
@@ -3747,7 +3768,7 @@ function rights(){const C=`<svg class="dcor" viewBox="0 0 80 80" aria-hidden="tr
 
 /* ====== الأصدقاء: متصل / أفاتار / تحدي ====== */
 const FPRES={};
-const MODEN={xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🎲 عشوائي سريع'};
+const MODEN={wd:'🧩 مبارزة حزّر فزّر',xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🎲 عشوائي سريع'};
 const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkm]:\d{1,2}$/.test(a));
 function ago(t){if(!t)return'';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return`من ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return`من ${h} ساعة`;const d=Math.round(h/24);return d===1?'امبارح':`من ${d} يوم`}
 function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst off"><i></i>آخر ظهور ${ago(f.seen)}</span>`:`<span class="pst unk"><i></i>بيتأكد…</span>`;
@@ -3960,7 +3981,7 @@ const MPOOL=[
  {k:'rescueGames',n:1,t:'العب «أنقذه»',ic:'🆘',go:'rescue',g:'rs'},{k:'rescues',n:1,t:'أنقذ الشخص في «أنقذه»',ic:'🆘',go:'rescue',g:'rs'},
  {k:'lightGames',n:1,t:'العب سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},{k:'lightPts',n:150,t:'اجمع 150 نقطة في سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},
  {k:'milGames',n:1,t:'العب «من سيربح المليون»',ic:'💰',go:'mil',g:'ml'},{k:'jPlays',n:1,t:'العب مرحلة في رحلة الخريطة',ic:'🗺',go:'journey',g:'jr'},{k:'jWins',n:1,t:'اكسب نجمة في رحلة الخريطة',ic:'⭐',go:'journey',g:'jr'},
- {k:'sbGames',n:1,t:'العب تحدي السرعة',ic:'🏁',go:'arena',g:'sb'},{k:'okAns',n:15,t:'جاوب 15 إجابة صح في المودات السريعة',ic:'✅',go:'chain',g:'ok'},{k:'facts',n:1,t:'جاوب «معلومة اليوم»',ic:'💡',go:'home',g:'fa'},
+ {k:'sbGames',n:1,t:'العب تحدي السرعة',ic:'🏁',go:'arena',g:'sb'},{k:'okAns',n:15,t:'جاوب 15 إجابة صح في الألعاب السريعة',ic:'✅',go:'chain',g:'ok'},{k:'facts',n:1,t:'جاوب «معلومة اليوم»',ic:'💡',go:'home',g:'fa'},
  {k:'mixGames',n:1,t:'العب العشوائي السريع',ic:'🎲',go:'setup:mix',g:'mx'},{k:'cardsUsed',n:1,t:'استخدم كارت قوة',ic:'🃏',go:'setup:bots',g:'cd'}];
 const mVal=k=>k==='games'?(P.games||0):k==='wins'?(P.wins||0):((P.st||{})[k]||0);
 function msPick(dn,avoid){const r=mulberry(dn*7+13),pick=[],gs=[];let g=0;while(pick.length<3&&g++<400){const m=MPOOL[Math.floor(r()*MPOOL.length)];if(gs.includes(m.g)||(g<300&&avoid.includes(m.g)))continue;gs.push(m.g);pick.push(MPOOL.indexOf(m))}return pick}
@@ -4249,7 +4270,7 @@ function wdPick(){const used=new Set(P.wdu||[]);const pool=dictCats().filter(c=>
     if(!ok.length)continue;const w=ok[Math.floor(Math.random()**1.4*Math.min(ok.length,90))];useMark(c,null);return{c,w,ans:wdLetters(w)}}
   P.wdu=[];return wdPick()}
 function wordle(){if(!WD||WD.done)wdNew();else wdDraw()}
-function wdNew(){const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};
+function wdNew(){WDD=null;const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};
   P.wdu=(P.wdu||[]).concat(q.c+'|'+wdNorm(q.w)).slice(-3000);save();wdDraw(true)}
 const wdEq=c=>({'ة':'ه','ى':'ي','ئ':'ي','ؤ':'و','أ':'ا','إ':'ا','آ':'ا'}[c]||c);
 function wdEval(g0,a0){const g=g0.map(wdEq),ans=a0.map(wdEq),n=ans.length,res=Array(n).fill('r'),left={};
@@ -4259,18 +4280,19 @@ function wdDraw(first){if(!WD)return;const n=WD.n,rows=[];
   for(let r=0;r<WD.max;r++){const done=WD.rows[r],cur=r===WD.rows.length&&!WD.done;let cells='';
     for(let i=0;i<n;i++){const ch=done?(done.r[i]==='g'?WD.ans[i]:done.g[i]):cur?(WD.cur[i]||(WD.rev[i]?'':'')):'';const cls=done?done.r[i]:'';const hint=cur&&!WD.cur[i]&&WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'';
       cells+=`<span class="wdt ${done?(r===WD.just?'fl ':'dn ')+cls:''} ${cur&&WD.cur[i]?'in':''} ${cur&&WD.pos===i?'cur':''}" style="--k:${i}" ${cur?`data-act="wdpos" data-arg="${i}"`:''}>${done?`<b class="wdf"></b><b class="wdb">${ch}</b>`:`<b class="wdf">${ch||''}${hint}</b>`}</span>`}
-    rows.push(`<div class="wdr ${cur?'cur':''} ${done&&done.r.every(x=>x==='g')?'win':''}" id="wdr${r}">${cells}</div>`)}
+    rows.push(`<div class="wdr ${cur?'cur':''} ${done&&done.r.every(x=>x==='g')?'win':''} ${WD.duel?(done?'dp'+done.p:cur?'tp'+WD.turn:''):''}" id="wdr${r}">${cells}</div>`)}
   const key=k=>`<button type="button" class="wdk ${WD.keys[k]||''} ${WDLP[k]?'lp':''}" data-act="wdkey" data-arg="${k}">${k}${WDLP[k]?`<i class="lpd">${WDLP[k][0]}</i>`:''}</button>`;
-  show(`<div class="wdwrap"><div class="wdhd"><div class="wdlogo">${wdLogo()}</div><div style="flex:1"><h2>${WDN}</h2><small class="mute">🔥 ${(P.st||{}).wdStreak||0} ورا بعض · ${(P.st||{}).wdWins||0} كلمة · مفتوحة طول اليوم</small></div></div>
+  show(`<div class="wdwrap"><div class="wdhd"><div class="wdlogo">${wdLogo()}</div><div style="flex:1"><h2>${WDN}</h2><small class="mute">${WD.duel?'👥 مبارزة '+(WDD&&WDD.online?'أونلاين':'على نفس الموبايل'):`🔥 ${(P.st||{}).wdStreak||0} ورا بعض · ${(P.st||{}).wdWins||0} كلمة · مفتوحة طول اليوم`}</small></div></div>
+   ${WD.duel&&WDD?wdDuelBar():`<div class="wdmodes"><button type="button" data-act="wdduel">👥 ضد صاحبك هنا</button><button type="button" data-act="wdonl">🌐 ضد صاحبك أونلاين</button></div>`}
    <div class="wdcat"><small>الخانة</small><b>${esc(catOf(WD.c).name)}</b><span>${n} حروف</span></div>
    <div class="wdgrid ${first?'intro':''}" style="--n:${n}">${rows.join('')}</div>
-   ${WD.done?`<div class="wdend ${WD.win?'w':'l'}"><b>${WD.win?['🤯 عبقري!','🔥 جامد!','👏 حلو!','👍 كويس!','😅 لحقت!','😮‍💨 في آخر لحظة!','😮‍💨 في آخر لحظة!'][WD.rows.length-1]:'الكلمة كانت'}</b>${WD.win?`<span>+${WD.prize} عملة</span>`:`<span class="wdans">${esc(WD.w)}</span>`}<div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div><button class="btn y w" data-act="wdnext" style="margin-top:10px">🧩 كلمة جديدة</button></div>`
-   :`<div class="wdbot"><div class="wdhelps">${Object.entries(WDH).map(([k,v])=>`<button type="button" class="wdhb" data-act="wdhelp" data-arg="${k}" ${k==='more'&&WD.more?'disabled':''}><span>${v[0]}</span><i><b>${{rev:'اكشف حرف',kill:'امسح 6 حروف',more:'محاولة +1'}[k]}</b><small>🪙 ${v[3]}</small></i></button>`).join('')}</div>
+   ${WD.done&&WD.duel&&WDD?wdDuelEndHTML():WD.done?`<div class="wdend ${WD.win?'w':'l'}"><b>${WD.win?['🤯 عبقري!','🔥 جامد!','👏 حلو!','👍 كويس!','😅 لحقت!','😮‍💨 في آخر لحظة!','😮‍💨 في آخر لحظة!'][WD.rows.length-1]:'الكلمة كانت'}</b>${WD.win?`<span>+${WD.prize} عملة</span>`:`<span class="wdans">${esc(WD.w)}</span>`}<div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div><button class="btn y w" data-act="wdnext" style="margin-top:10px">🧩 كلمة جديدة</button></div>`
+   :`<div class="wdbot"><div class="wdhelps" ${WD.duel?'hidden':''}>${Object.entries(WDH).map(([k,v])=>`<button type="button" class="wdhb" data-act="wdhelp" data-arg="${k}" ${k==='more'&&WD.more?'disabled':''}><span>${v[0]}</span><i><b>${{rev:'اكشف حرف',kill:'امسح 6 حروف',more:'محاولة +1'}[k]}</b><small>🪙 ${v[3]}</small></i></button>`).join('')}</div>
    <div class="wdkb ${P.eq&&P.eq.kb&&P.eq.kb!=='classic'?'kbs':''}" style="${(k=>`--ka:${k.a};--kb2:${k.b};--ks:${k.s};--kf:${k.f}`)(eqd('kb'))}">${WDK.map((r,i)=>`<div class="wdkr">${r.map(key).join('')}${i===2?'<button type="button" class="wdk bk" data-act="wdkey" data-arg="del" aria-label="مسح">⌫</button>':''}</div>`).join('')}<div class="wdkr"><button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok">إدخال ✓</button></div></div></div>`}
    <p class="small mute center" style="margin:10px 0 0">🟩 صح في مكانه · 🟨 موجود في مكان تاني · 🟥 مش في الكلمة</p></div>`,'wordle')}
 const wdLogo=()=>`<svg viewBox="0 0 64 64" class="wdlg"><rect x="2" y="6" width="60" height="56" rx="14" fill="#123"/><rect x="2" y="2" width="60" height="56" rx="14" fill="#1f2a44"/>${[['#22c55e','ح'],['#f5b301','ز'],['#ef4444','ر']].map(([c,l],i)=>`<g transform="translate(${44-i*17} 18)"><rect x="-7" y="-1" width="15" height="17" rx="4" fill="#0b1220" opacity=".5"/><rect x="-7.5" y="-3" width="15" height="17" rx="4" fill="${c}"/><text x="0" y="9.5" text-anchor="middle" font-family="Lalezar,LalezarL" font-size="12" fill="#fff">${l}</text></g>`).join('')}<rect x="10" y="40" width="44" height="8" rx="4" fill="#2f3b5c"/><rect x="10" y="40" width="26" height="8" rx="4" fill="#22c55e"/></svg>`;
 function wdNextPos(from){const n=WD.n;for(let d=1;d<=n;d++){const j=(from+d)%n;if(!WD.cur[j])return j}return Math.min(from+1,n-1)}
-function wdType(k){if(!WD||WD.done||WD.busy)return;if(WD.cur.length!==WD.n)WD.cur=Array.from({length:WD.n},(_,i)=>WD.cur[i]||'');
+function wdType(k){if(!WD||WD.done||WD.busy)return;if(WD.duel&&WDD&&WDD.online&&WD.turn!==WDD.meI)return toast('⏳ استنى دورك');if(WD.cur.length!==WD.n)WD.cur=Array.from({length:WD.n},(_,i)=>WD.cur[i]||'');
   if(k==='del'){if(WD.cur[WD.pos])WD.cur[WD.pos]='';else{const p=Math.max(0,WD.pos-1);WD.cur[p]='';WD.pos=p}return wdRowRedraw()}
   if(k==='ok'){if(WD.cur.some(x=>!x)){WD.pos=WD.cur.findIndex(x=>!x);const r=$('#wdr'+WD.rows.length);if(r){r.classList.remove('shk');void r.offsetWidth;r.classList.add('shk')}return toast(`الكلمة ${WD.n} حروف`)}return wdCheck()}
   const at=WD.pos;WD.cur[at]=k;WD.popAt=at;WD.pos=WD.cur.every(x=>x)?Math.min(at+1,WD.n-1):wdNextPos(at);wdRowRedraw()}
@@ -4306,10 +4328,11 @@ async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);if(g.som
   const ok=await wdReal(g);WD.busy=0;if(row)row.classList.remove('chk');
   if(ok!==true){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast(ok===false?'🤔 «'+g.join('')+'» مش كلمة معروفة، جرّب كلمة حقيقية':'📡 مش لاقيينها في القاموس ومحتاجين نت نتأكد منها')}
   wdSubmit()}
-function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans);WD.rows.push({g,r});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
+function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans),who=WD.duel?WD.turn:0;if(WD.duel&&WDD&&WDD.online&&!WD.remote&&who===WDD.meI)gxSend({t:'wdg',g});WD.rows.push({g,r,p:who});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]];[x].concat({'ه':['ة'],'ة':['ه'],'ي':['ى'],'ى':['ي']}[x]||[]).forEach(k=>{const cur={g:3,y:2,r:1}[WD.keys[k]]||0;if(o>cur&&!(o===1&&WD.ans.map(wdEq).includes(wdEq(k))))WD.keys[k]=r[i]})});
   const win=r.every(x=>x==='g'),out=WD.rows.length>=WD.max;
-  if(win||out){WD.done=true;WD.win=win;P.st=P.st||{};
+  if(WD.duel&&WDD){if(win||out){WD.done=true;WD.win=win;WD.rw=win?who:-1;if(win)WDD.sc[who]++;const need=Math.floor(WDD.R/2)+1;WDD.over=WDD.rnd>=WDD.R||WDD.sc.some(x=>x>=need);if(WDD.over)wdDuelAward()}else{WD.turn=1-who;setTimeout(()=>toast('🔁 الدور على '+(WDD.online&&WD.turn===WDD.meI?'إنت':WDD.pl[WD.turn].name)),WD.n*260+150)}}
+  else if(win||out){WD.done=true;WD.win=win;P.st=P.st||{};
     if(win){WD.prize=[120,90,70,50,35,25,20][WD.rows.length-1]||20;addCoins(WD.prize);P.xp+=30+(7-WD.rows.length)*10;bump('wdWins');P.st.wdStreak=(P.st.wdStreak||0)+1;maxSt('wdBest',P.st.wdStreak)}
     else P.st.wdStreak=0;save();drawMe();checkAch()}
   wdDraw();WD.just=-1;if(WD.done)wiLoad(WD.w,WD.c,'#wdinfo');
@@ -4331,7 +4354,7 @@ document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('.wdk.lp'))clearTimeout(WDLPT)},{passive:true}));
 document.addEventListener('pointerup',e=>{const pp=document.querySelector('.wdlpop');if(!pp)return;const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('.wdlpop [data-o]');if(b){wdType(b.dataset.o);pp.remove()}},{passive:true});
 document.addEventListener('keydown',e=>{if(SCR!=='wordle'||!WD||WD.done)return;if(e.key==='Enter')wdType('ok');else if(e.key==='Backspace')wdType('del');else if(/^[ء-ي]$/.test(e.key))wdType(e.key)});
-Object.assign(A,{nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<1500){WDLPK='';return}wdType(k)},wdnext:()=>wdNew(),wdhelp:k=>wdHelp(k)});
+Object.assign(A,{nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<1500){WDLPK='';return}wdType(k)},wdnext:()=>WD&&WD.duel&&WDD&&!WDD.over?wdDuelRound():wdNew(),wdduel:()=>wdDuelOpen(),wdonl:()=>friendPick('wd'),wdagain:()=>wdDuelStart(!!(WDD&&WDD.online)),wdsolo:()=>wdNew(),lochub:()=>locHub(),locmix:()=>{P.set.mixLoc=true;if(P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();setup('mix')},locgx:()=>{P.set.gxm='local';save();gx()},mixloc:v=>{syncLoc();P.set.mixLoc=v==='1';if(P.set.mixLoc&&P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();keep(()=>setup('mix'))},wdhelp:k=>wdHelp(k)});
 
 
 /* ====== شروحات إضافية + شروحات بأكتر من طريقة لعب (سويتش فوق الشرح) ====== */
@@ -4401,7 +4424,7 @@ const TX={
    ['لاعبين بس','إكس أو أو بينجو أونلاين بين لاعبين، كل واحد من موبايله.',TXGRID(3,{0:'x',4:'o'})],
    ['الدور','كل واحد بدوره يختار مربع ويجاوب، والتاني بيتفرج وهو بيكتب.',TXC(['👆 دورك','🤔 بيجاوب…'])]]}]},
  friends:{more:[
-  ['التحدي','من قايمة صحابك دوس «⚔ تحدي» واختار المود، ولو مش فاتح بيوصله إشعار.',TXC(['⚔ تحدي','🔥 صفّها','🔗 سلسلة'])],
+  ['التحدي','من قايمة صحابك دوس «⚔ تحدي» واختار اللعبة، ولو مش فاتح بيوصله إشعار.',TXC(['⚔ تحدي','🔥 صفّها','🔗 سلسلة'])],
   ['تاريخكم','بتشوف كام مرة كسبت وخسرت قدام كل صاحب.',TXC(['✓ 5','✕ 3'])]]},
  mix:{more:[
   ['حرف لكل خانة','جنب كل خانة الحرف بتاعها، ومفيش حرفين زي بعض في نفس الجولة.',TXL(['حيوان: ق','بلد: م','أكلة: ب'])],
@@ -4415,7 +4438,7 @@ const TX={
   ['الزعيم','آخر مدينة في كل منطقة فيها زعيم أسطوري لازم تكسبه في جولتين، وإجاباته مستخبية.',TXC(['👑 زعيم الصعيد'])],
   ['القفل','لو خسرت مرحلة أو خرجت من نصها الرحلة بتقفل 20 دقيقة.',TXC(['🔒 20:00'])]]},
  rescue:{vars:[
-  {n:'🧍 لوحدك',steps:[
+  {n:SOLOSVG+' لوحدك',steps:[
    ['الخطر','شخص في خطر، و22 نوع خطر بيتغيروا كل مرة.',TXC(['🦈','🔥','🌋','🌊'])],
    ['الأسئلة','كل سؤال خانة وحرف و20 ثانية، أو من غير وقت.',TXTRY('fruit','ت','فاكهة بحرف ت…')],
    ['أنقذته','6 إجابات صح = أنقذته (+50 عملة)، و5 غلطات = ملحقتوش.',TXB(66,'🟢🟢🟢🟢⚪⚪')],
@@ -4427,7 +4450,7 @@ const TX={
    ['الدعوة','من «صاحبك أونلاين» اختار صاحبك وهيوصله دعوة.',TXC(['👥 اختار صاحبك'])],
    ['السباق','أول واحد يجاوب 6 صح يكسب، وكل إجابة منك بتقرّب الخطر من صاحبك.',TXB(60,'🆘 سباق')]]}]},
  chain:{vars:[
-  {n:'🧍 لوحدك',steps:[
+  {n:SOLOSVG+' لوحدك',steps:[
    ['الفكرة','كل كلمة لازم تبدأ بآخر حرف من الكلمة اللي قبلها، والخانة بتتغير كل مرة.',TXC(['سمك','←','كرسي','←','يوسف'])],
    ['الأرواح','عندك 3 أرواح و15 ثانية لكل كلمة، أو من غير وقت.',TXC(['❤️❤️❤️','⏱ 15'])],
    ['النقط','كل ما السلسلة تطول النقط بتزيد، وأطول سلسلة ليك بتتسجل.',TXB(80,'🔗 12')],
@@ -4439,7 +4462,7 @@ const TX={
    ['نفس الحرف','الكل بيبدأ بنفس الحرف، وكل واحد بيعمل سلسلته.',TXC(['حرف البداية: م'])],
    ['النتيجة','في الآخر بتشوفوا سلاسلكم جنب بعض، والأطول يكسب.',TXB(70,'🏆 الأطول')]]}]},
  lightning:{vars:[
-  {n:'🧍 لوحدك',steps:[
+  {n:SOLOSVG+' لوحدك',steps:[
    ['دقيقة واحدة','حرف واحد، والخانات بتنزل ورا بعض لمدة دقيقة.',TXB(90,'⏱ 60 ثانية')],
    ['المضاعف','أقل من 4 ثواني = ×3، أقل من 8 = ×2، غير كده ×1.',TXC(['⚡×3','×2','×1'])],
    ['عدّي','أي خانة صعبة تقدر تعدّيها من غير خسارة.',TXC(['⏭ اللي بعده'])]]},
@@ -4454,11 +4477,11 @@ const TX={
   ['🏳 انسحب','في أي وقت تقدر تنسحب وتاخد فلوس آخر درجة، لكن لو غلطت بتخرج من غير حاجة.',TXC(['🏳 انسحب وخد 1000'])]]},
  daily:{more:[
   ['💡 معلومة اليوم','سؤال صعب في المعلومات العامة، ولو مش عارفه بيقولك الإجابة.',TXC(['💡 معلومة اليوم'])]]},
- missions:{more:[['المهمة','كل مهمة فيها زرار «العب» يوديك للمود بتاعها على طول.',TXB(66,'🎯 2 من 3')]]},
+ missions:{more:[['المهمة','كل مهمة فيها زرار «العب» يوديك للعبة بتاعتها على طول.',TXB(66,'🎯 2 من 3')]]},
  levels:{more:[['الهدايا','عملات كل مستوى، ومفاتيح كل 3، وكروت كل 5، وصندوق وأفاتار حصري كل 10.',TXC(['🪙','🔑','🎴','🎁'])]]},
  cages:{more:[['فتح القفص','اختار الحيوان وادفع المفاتيح، والمفتاح بيدخل القفل ويلف والحيوان بيخرج.',TXC(['🔑 ×3','🔓'])]]},
  shop:{more:[['🧞 الجني','اختار خانة وحرف ويقولك الكلمات اللي يعرفها، أو اسأل المساعد «حيوان بحرف ق».',TXC(['🧞 حيوان بحرف ق'])]]},
- settings:{more:[['🔠 حجم الخط','3 أحجام: عادي وكبير وكبير جدًا.',TXC(['A','A+','A++'])],['🧸 وضع الصغيرين','خانات أسهل، خط أكبر، ووقت أطول بنص المدة.',TXS('🧸 وضع الصغيرين')]]},
+ settings:{more:[['🔠 حجم الخط','3 أحجام: عادي وكبير وكبير جدًا.',TXC(['A','A+','A++'])],['🧸 نظام الصغيرين','خانات أسهل، خط أكبر، ووقت أطول بنص المدة.',TXS('🧸 نظام الصغيرين')]]},
  gx:{vars:[
   {n:'❌⭕ إكس أو 3×3',steps:[
    ['اللوحة','9 مربعات، كل مربع فيه خانة وحرف مختلف.',TXGRID(3)],
@@ -4612,7 +4635,7 @@ function buyBoost(k,silent){const b=BOOST[k];if(!b)return;if(P.coins<b[3])return
   else P.inv[k]=(P.inv[k]||0)+1;
   bump('boostsBought');save();drawMe();toast(`${b[0]} ${b[1]} ✓`);if(!silent)keep(()=>shop(SHOPT))}
 function buyCat(id){shopInit();const p=CPACK[id];if(!p)return;if(P.own.cat.includes(id))return toast('الخانة دي مفتوحة عندك ✓');if(P.coins<p[2])return toast(`محتاج ${p[2]} عملة`);
-  ask(`تفتح خانة «${p[1]}»؟`,`${p[2]} عملة · بقاموس خاص بيها وبتشتغل في كل الأوضاع`,()=>{P.coins-=p[2];P.own.cat.push(id);if(!P.set.cats.includes(id))P.set.cats.push(id);bump('catsBought');save();drawMe();toast('🔓 اتفتحت خانة «'+p[1]+'»');keep(()=>shop(SHOPT))},'افتحها','لأ')}
+  ask(`تفتح خانة «${p[1]}»؟`,`${p[2]} عملة · بقاموس خاص بيها وبتشتغل في كل الألعاب`,()=>{P.coins-=p[2];P.own.cat.push(id);if(!P.set.cats.includes(id))P.set.cats.push(id);bump('catsBought');save();drawMe();toast('🔓 اتفتحت خانة «'+p[1]+'»');keep(()=>shop(SHOPT))},'افتحها','لأ')}
 /* ---- رسومات المعاينة ---- */
 const wheelMini=s=>`<svg viewBox="-50 -50 100 100" class="pvw ${s.cls||''}"><circle r="48" fill="${s.rim[1]}"/><circle r="44" fill="${s.rim[2]}"/>${[...Array(12)].map((_,i)=>{const a0=(i*30-90)*Math.PI/180,a1=((i+1)*30-90)*Math.PI/180;return`<path d="M0 0L${(Math.cos(a0)*42).toFixed(1)} ${(Math.sin(a0)*42).toFixed(1)}A42 42 0 0 1 ${(Math.cos(a1)*42).toFixed(1)} ${(Math.sin(a1)*42).toFixed(1)}Z" fill="${s.seg[i%4]}"/>`}).join('')}${[...Array(12)].map((_,i)=>{const a=(i*30-75)*Math.PI/180;return`<circle cx="${(Math.cos(a)*46).toFixed(1)}" cy="${(Math.sin(a)*46).toFixed(1)}" r="1.8" fill="${s.bulb}"/>`}).join('')}<circle r="12" fill="${s.hub[1]}" stroke="${s.hub[2]}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" font-family="Lalezar,LalezarL" fill="${s.hub[2]}">ق</text></svg>`;
 const boxMini=(s,pack)=>pack?`<div class="pvpk" style="--a:${s.a};--b:${s.b};--r:${s.r}"><i></i><b>?</b></div>`:`<div class="pvbx" style="--a:${s.a};--b:${s.b};--r:${s.r}"><i class="l"></i><i class="f"></i><i class="s"></i></div>`;
@@ -4635,8 +4658,8 @@ function shop(t){shopInit();SHOPT=SHOPTABS.some(x=>x[0]===t)?t:SHOPT||'hot';cons
   const pcards=`<div class="pwgrid">${Object.entries(CARDS).map(([k,c],i)=>{const n=(P.cards||{})[k]||0,cl=PWC[k]||['#e9d5ff','#4c1d95'];return`<button type="button" class="pwc" data-act="buycard" data-arg="${k}" style="--c1:${cl[0]};--c2:${cl[1]};--d:${i*.37}s"><i class="pwfoil"></i><span class="pwno">${String(i+1).padStart(2,'0')}</span>${n?`<span class="pwcnt">×${n}</span>`:''}<span class="pwart"><i class="pwring"></i><b dir="ltr">${c[0]}</b></span><span class="pwname">${c[1]}</span><small class="pwdesc">${c[2]}</small><span class="sbtn"><i class="gem"></i>${c[3]}</span></button>`}).join('')}</div>`;
   const catsH=`<div class="slist">${Object.entries(CPACK).map(([id,p])=>{const own=P.own.cat.includes(id),ws=(D[id]||'').split('،');return`<div class="srow cat ${own?'own':''}"><span class="sric">${p[0]}</span><div class="srtx"><b>${p[1]}</b><small>${ws.length} كلمة · مثلًا: ${esc(shuffle(ws.slice(0,40)).slice(0,3).join('، '))}</small>${own?'<em>✓ مفتوحة وموجودة في اختيار الخانات</em>':''}</div>${own?'<span class="sok">🔓</span>':`<button type="button" class="sbtn" data-act="buycat" data-arg="${id}"><i class="gem"></i>${p[2]}</button>`}</div>`}).join('')}</div>`;
   const hot=shopSec('🎁 الصناديق','جوايز وسكنات نادرة',boxes)+shopSec('⚡ مساعدات سريعة','',`<div class="slist">${['dxp','shield','pick'].map(k=>{const b=BOOST[k];return`<div class="srow"><span class="sric">${b[0]}</span><div class="srtx"><b>${b[1]}</b><small>${b[2]}</small></div><button type="button" class="sbtn" data-act="sboost" data-arg="${k}"><i class="gem"></i>${b[3]}</button></div>`}).join('')}</div>`)+shopSec('🌌 الأغلى في المتجر','',`<div class="sgrid">${[['wheel','nebula'],['fx','nova'],['box','nebula'],['clan','sun']].map(([k,id])=>skinCard(k,id)).join('')}</div>`);
-  const body=T==='hot'?hot:T==='boxes'?shopSec('🎁 الصناديق','كل ما الصندوق أغلى الجوايز أضخم',boxes):T==='boost'?shopSec('⚡ المساعدات','',boost)+shopSec('🃏 كروت القوة','بتستخدمها وإنت بتلعب · دوس على الكارت عشان تشتريه',pcards):T==='wheel'?shopSec('🎡 سكنات عجلة الحروف','شكل العجلة اللي بتلف وتختار الحرف',grid('wheel')):T==='fx'?shopSec('✨ تأثيرات الإجابة الصح','بتظهر لما تجاوب صح في الأوضاع السريعة وصفّها وحزّر فزّر',grid('fx')):
-   T==='box'?shopSec('📦 شكل صندوق الهدايا','',grid('box'))+shopSec('🎴 شكل كيس الكارت','',grid('pack')):T==='xo'?shopSec('❌⭕ علامات صفّها','بدل X وO',grid('xo')):T==='kb'?shopSec('⌨️ ألوان كيبورد حزّر فزّر','',grid('kb')):T==='clan'?shopSec('🛡 شعارات العشيرة',P.clan?'الشعار بيظهر جنب اسم عشيرتك':'اعمل عشيرة عشان تستخدم الشعار',grid('clan')):T==='cats'?shopSec('🗂 خانات جديدة','كل خانة بقاموس خاص بيها وبتشتغل في كل الأوضاع',catsH):'<div class="avtab">'+avatarsHTML()+'</div>';
+  const body=T==='hot'?hot:T==='boxes'?shopSec('🎁 الصناديق','كل ما الصندوق أغلى الجوايز أضخم',boxes):T==='boost'?shopSec('⚡ المساعدات','',boost)+shopSec('🃏 كروت القوة','بتستخدمها وإنت بتلعب · دوس على الكارت عشان تشتريه',pcards):T==='wheel'?shopSec('🎡 سكنات عجلة الحروف','شكل العجلة اللي بتلف وتختار الحرف',grid('wheel')):T==='fx'?shopSec('✨ تأثيرات الإجابة الصح','بتظهر لما تجاوب صح في الألعاب السريعة وصفّها وحزّر فزّر',grid('fx')):
+   T==='box'?shopSec('📦 شكل صندوق الهدايا','',grid('box'))+shopSec('🎴 شكل كيس الكارت','',grid('pack')):T==='xo'?shopSec('❌⭕ علامات صفّها','بدل X وO',grid('xo')):T==='kb'?shopSec('⌨️ ألوان كيبورد حزّر فزّر','',grid('kb')):T==='clan'?shopSec('🛡 شعارات العشيرة',P.clan?'الشعار بيظهر جنب اسم عشيرتك':'اعمل عشيرة عشان تستخدم الشعار',grid('clan')):T==='cats'?shopSec('🗂 خانات جديدة','كل خانة بقاموس خاص بيها وبتشتغل في كل الألعاب',catsH):'<div class="avtab">'+avatarsHTML()+'</div>';
   show(`<div class="shopw"><div class="shead"><div><h2>🛍 المتجر</h2><small>${dxpOn()?'<span class="dxpb">⚡×2 XP شغّال</span>':'اصرف عملاتك على حاجات جامدة'}</small></div><div class="swal"><i class="gem"></i><b>${P.coins.toLocaleString('en')}</b></div></div>
    <div class="stabs">${SHOPTABS.map(([k,ic,n])=>`<button type="button" class="${T===k?'on':''}" data-act="shopt" data-arg="${k}"><span>${ic}</span>${n}</button>`).join('')}</div><div class="sbody">${body}</div></div>`,'avatars');
   try{const o=document.querySelector('.stabs .on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
@@ -4648,7 +4671,7 @@ Object.assign(A,{shopt:t=>{SHOPT=t;shop(t);window.scrollTo(0,0)},buyskin:a=>{con
 /* ====== 📜 قواعد + شرح + أسئلة الإضافات الجديدة ====== */
 (function(){try{
  const M=id=>MODES.find(m=>m.id===id),add=(id,a)=>{const m=M(id);if(m)a.forEach(r=>{if(!m.rules.includes(r))m.rules.push(r)})};
- add('basics',['✋ كارت «اختار الحرف»: بدل ما العجلة تختار، إنت تختار الحرف بنفسك. بيشتغل لوحدك وضد الكمبيوتر وفي التدريب.','✨ لو اشتريت تأثير للإجابة الصح من المتجر، بيظهر كل ما تجاوب صح في أي مود.']);
+ add('basics',['✋ كارت «اختار الحرف»: بدل ما العجلة تختار، إنت تختار الحرف بنفسك. بيشتغل لوحدك وضد الكمبيوتر وفي التدريب.','✨ لو اشتريت تأثير للإجابة الصح من المتجر، بيظهر كل ما تجاوب صح في أي لعبة.']);
  add('mil',['💰 لو محاولات النهارده خلصت، تقدر تشتري محاولة زيادة بـ800 عملة من الزرار اللي تحت العداد أو من المتجر.']);
  add('journey',['🔓 لو الرحلة مقفولة تقدر تفكّها على طول بـ250 عملة من الزرار اللي تحت العداد.']);
  add('chain',['🛡 درع السلسلة: لو معاك درع وغلطت، بيحميك مرة واحدة في السلسلة ومبتخسرش روح. بيتشترى من المتجر بـ300.']);
@@ -4661,7 +4684,7 @@ Object.assign(A,{shopt:t=>{SHOPT=t;shop(t);window.scrollTo(0,0)},buyskin:a=>{con
   '🛍 المتجر فيه 11 قسم: مميز، صناديق، مساعدات، العجلات، التأثيرات، الصناديق والكروت، صفّها، الكيبورد، العشيرة، الخانات، والأفاتارات.',
   '💎 كل سكن ليه ندرة: عادي ← نادر ← ملحمي ← أسطوري ← خرافي ← كوني. كل ما الندرة تعلى الشكل يبقى أجمد والسعر أغلى.',
   '🎡 سكنات عجلة الحروف بتغيّر شكل العجلة اللي بتلف وتختار الحرف، من «نحاس عتيق» 300 لحد «سديم كوني» 12000.',
-  '✨ تأثيرات الإجابة الصح: شرارات، كونفيتي، لهب، برق، زمرد، ونوفا 10000. بتظهر في كل المودات.',
+  '✨ تأثيرات الإجابة الصح: شرارات، كونفيتي، لهب، برق، زمرد، ونوفا 10000. بتظهر في كل الألعاب.',
   '📦 شكل صندوق الهدايا وكيس الكارت بيتغيّر في كل مرة تفتح صندوق أو كارت.',
   '🔁 أي سكن اشتريته بيفضل بتاعك على طول، وتقدر ترجع لأي واحد منهم بزرار «استخدم».',
   '🎁 صندوق الحظ (300): غالبًا جوايز عادية، وأحيانًا جوايز ضخمة جدًا. الأسطوري (2000) فيه سكن نادر مضمون، والكوني (6000) فيه سكن ملحمي أو أعلى مضمون.',
@@ -4692,7 +4715,7 @@ Object.assign(A,{shopt:t=>{SHOPT=t;shop(t);window.scrollTo(0,0)},buyskin:a=>{con
  TUTGO.shop=()=>shop('hot');
  KB.unshift(
   [['سكن','سكنات','شكل العجله','عجله الحروف','لون العجله'],'🎡 سكنات عجلة الحروف في 🛍 المتجر ← «العجلات»: من «نحاس عتيق» 300 لحد «سديم كوني» 12000، وكل واحدة أجمد من اللي قبلها.',['🎡 سكنات العجلة','shopt:wheel']],
-  [['تاثير','تاثيرات','احتفال','الاجابه الصح','شرارات','كونفيتي'],'✨ تأثيرات الإجابة الصح في المتجر ← «تأثيرات»: بتطلع حوالين إجابتك كل ما تجاوب صح في أي مود.',['✨ التأثيرات','shopt:fx']],
+  [['تاثير','تاثيرات','احتفال','الاجابه الصح','شرارات','كونفيتي'],'✨ تأثيرات الإجابة الصح في المتجر ← «تأثيرات»: بتطلع حوالين إجابتك كل ما تجاوب صح في أي لعبة.',['✨ التأثيرات','shopt:fx']],
   [['شكل الصندوق','شكل الكارت','كيس الكارت','شكل الكيس'],'📦 شكل صندوق الهدايا وكيس الكارت بيتغيّروا من المتجر ← «صناديق وكروت»، وبيظهروا كل مرة تفتح صندوق أو كارت.',['📦 الأشكال','shopt:box']],
   [['علامات','اكس او','ايموجي','علامه صفها'],'❌⭕ علامات صفّها بتتغيّر من المتجر ← «صفّها»: نار وميه، نجمة وقمر، برق وتلج، تاج وجوهرة، وكوكب ومذنّب.',['❌⭕ العلامات','shopt:xo']],
   [['كيبورد','لوحه المفاتيح','الوان الكيبورد'],'⌨️ ألوان كيبورد حزّر فزّر من المتجر ← «الكيبورد»، وألوان الأخضر والأصفر والأحمر بتفضل زي ما هي.',['⌨️ الكيبورد','shopt:kb']],
@@ -4712,6 +4735,57 @@ Object.assign(A,{shopt:t=>{SHOPT=t;shop(t);window.scrollTo(0,0)},buyskin:a=>{con
  const og=A.hgo;A.hgo=x=>{if(String(x).startsWith('shopt:'))return shop(x.slice(6));return og(x)};
 }catch(e){console.error(e)}})();
 
+/* ====== 🧩 مبارزة حزّر فزّر (على نفس الموبايل أو أونلاين) ====== */
+let WDD=null;
+function wdDuelOpen(){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover askc';
+  d.innerHTML=`<div class="card"><h3>👥 مبارزة على نفس الموبايل</h3><p class="small mute" style="margin:4px 0 10px">نفس الكلمة ليكم انتو الاتنين، وكل واحد يخمّن في دوره على نفس اللوحة. اللي يحلّها الأول ياخد الجولة.</p>
+  <input type="text" id="wdp2" maxlength="16" placeholder="اسم صاحبك" value="${esc(P.set.gxp2||'')}"><div class="seg" style="margin:10px 0">${[3,5].map(n=>`<button type="button" data-wr="${n}" class="${(P.set.wdr||3)===n?'on':''}">${n} جولات</button>`).join('')}</div>
+  <div class="grid2"><button class="btn y" data-wgo="1">يلا نبدأ</button><button class="btn g" data-wx="1">إلغاء</button></div></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{const r=e.target.closest('[data-wr]');if(r){P.set.wdr=+r.dataset.wr;d.querySelectorAll('[data-wr]').forEach(b=>b.classList.toggle('on',b===r));return}
+    if(e.target===d||e.target.closest('[data-wx]')){d.remove();return}
+    if(e.target.closest('[data-wgo]')){P.set.gxp2=str(($('#wdp2')||{}).value||'',16).trim();save();d.remove();wdDuelStart(false)}})}
+function wdDuelStart(online,ex){const me={name:P.name,avatar:P.avatar};let pl,meI=0;
+  if(ex){pl=ex.players;meI=ex.you}
+  else if(online){const o=G0players()[1]||{name:'صاحبك',avatar:'🙂'};pl=[me,{name:o.name,avatar:o.avatar,cid:o.cid}];NET.inLobby=false;addRecent(NET.lobby)}
+  else pl=[me,{name:P.set.gxp2||'صاحبك',avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂'}];
+  WDD={online:!!online,host:online?!!NET.host:true,pl,meI,R:ex?ex.R:(P.set.wdr||3),rnd:0,sc:[0,0],first:Math.random()<.5?0:1,over:false};bump('wdDuels');save();
+  wdDuelRound(ex)}
+function wdDuelRound(ex){if(!WDD)return;
+  if(ex){WDD.rnd=ex.rnd;WDD.sc=ex.sc;WDD.first=ex.first;WDD.over=false}else{WDD.rnd++;if(WDD.rnd>1)WDD.first=1-WDD.first}
+  const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick();
+  WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:8,keys:{},done:false,win:false,rev:{},more:true,duel:1,turn:WDD.first};
+  if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map(p=>({name:p.name,avatar:p.avatar}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
+  wdDraw(true);setTimeout(()=>toast('🎯 الجولة '+WDD.rnd+' · الدور على '+(WDD.online&&WD.turn===WDD.meI?'إنت':WDD.pl[WD.turn].name)),350)}
+function wdDuelBar(){const P2=WDD.pl;return`<div class="wddb">${P2.map((p,i)=>`<div class="wddp p${i} ${!WD.done&&WD.turn===i?'on':''}"><span class="av s">${avIn(p.avatar)}</span><b>${esc(WDD.online&&i===WDD.meI?p.name+' (إنت)':p.name)}</b><em>${WDD.sc[i]}</em></div>`).join('<span class="wddv">VS</span>')}</div>
+  <div class="wddr">الجولة ${WDD.rnd} من ${WDD.R}${!WD.done?` · ${WDD.online&&WD.turn!==WDD.meI?'⏳ دور '+esc(P2[WD.turn].name):'✍️ الدور على '+esc(WDD.online?'إنت':P2[WD.turn].name)}`:''}</div>`}
+function wdDuelEndHTML(){const s=WDD.sc,w=s[0]===s[1]?-1:s[0]>s[1]?0:1;
+  const t=WD.rw>=0?'🏆 '+esc(WDD.online&&WD.rw===WDD.meI?'إنت':WDD.pl[WD.rw].name)+' حلّها!':'محدش حلّها 😅';
+  return`<div class="wdend ${WD.rw>=0?'w':'l'}"><b>${t}</b><span class="wdans">${esc(WD.w)}</span><div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div>
+   ${WDD.over?`<div class="wddfin"><b>${w<0?'🤝 تعادل':'👑 '+esc(WDD.online&&w===WDD.meI?'إنت كسبت المبارزة!':WDD.pl[w].name+' كسب المبارزة!')}</b><span>${s[0]} - ${s[1]}</span></div>
+     ${!WDD.online||WDD.host?`<button class="btn y w" data-act="wdagain" style="margin-top:10px">🔁 مبارزة تانية</button>`:''}<button class="btn g w" data-act="wdsolo" style="margin-top:8px">🧩 العب لوحدك</button>`
+   :WDD.online&&!WDD.host?`<p class="small mute" style="margin:10px 0 0">⏳ مستنيين المضيف يبدأ الجولة الجاية…</p>`:`<button class="btn y w" data-act="wdnext" style="margin-top:10px">▶ الجولة الجاية</button>`}</div>`}
+function wdDuelAward(){const s=WDD.sc,mine=WDD.online?WDD.meI:0,won=s[mine]>s[1-mine],draw=s[0]===s[1];
+  const c=WDD.online?(won?60:draw?20:10):25;addCoins(c);P.xp+=WDD.online?(won?80:30):30;if(WDD.online&&won){P.wins++;bump('wdDuelWins')}save();drawMe();checkAch();setTimeout(()=>toast('🪙 +'+c+' عملة'),900)}
+function wdNet(d){if(!d||typeof d!=='object'||!String(d.t||'').startsWith('wd'))return false;
+  if(d.t==='wdstart'){const c=str(d.c,30),w=str(d.w,30);if(!CATS.some(x=>x.id===c)||!w)return true;const ex={c,w,first:+d.first?1:0,rnd:Math.max(1,+d.rnd||1),R:[3,5].includes(+d.R)?+d.R:3,sc:[+(d.sc||[])[0]||0,+(d.sc||[])[1]||0],you:1,players:(d.players||[]).slice(0,2).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8)}))};
+    if(ex.players.length<2)return true;if(!WDD||!WDD.online||ex.rnd===1)wdDuelStart(true,ex);else wdDuelRound(ex);return true}
+  if(d.t==='wdg'){if(!WD||!WD.duel||!WDD||!WDD.online||WD.done||WD.turn===WDD.meI)return true;const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length!==WD.n)return true;WD.cur=g;WD.remote=1;wdSubmit();WD.remote=0;return true}
+  return true}
+function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
+  show(`<h2>👥 صحابك على نفس الموبايل</h2><p class="small mute">كل الألعاب اللي ينفع تلعبوها سوا على موبايل واحد</p>
+  <div class="ggrid">${G2('setup','local','🚌','أتوبيس كومبليت','من 2 لـ8 لاعبين، والحرف مخفي','#3b82f6')}${G2('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
+  ${G2('locmix','','🎲','الجيم العشوائي','كل خانة بحرف مختلف','#f97316')}${G2('locgx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}
+  ${G2('wdduel','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','مبارزة على نفس اللوحة','#6366f1')}</div>`,'lochub')}
+
+(function(){try{const M=id=>MODES.find(m=>m.id===id),ad=(id,a)=>{const m=M(id);if(m)a.forEach(r=>{if(!m.rules.includes(r))m.rules.push(r)})};
+ ad('wd',['👥 مبارزة: تقدر تلعب ضد صاحبك على نفس الموبايل أو أونلاين. نفس الكلمة ليكم، وكل واحد يخمّن في دوره على نفس اللوحة (8 محاولات)، واللي يحلّها الأول ياخد الجولة. المبارزة 3 أو 5 جولات، ومن غير أدوات مساعدة.']);
+ ad('local',['🎮 من «العب ← على نفس الموبايل» تلاقي كل الألعاب اللي ينفع تلعبوها سوا: أتوبيس كومبليت، فرق 2 ضد 2، الجيم العشوائي، صفّها!، ومبارزة حزّر فزّر.']);
+ ad('mix',['👥 تقدر تلعب الجيم العشوائي مع صحابك على نفس الموبايل: اختار «صحابي على نفس الموبايل» واكتبوا أساميكم.']);
+ KB.unshift([['مبارزه','حزر فزر صاحبي','حزر فزر اونلاين','ضد صاحبي'],'🧩 في حزّر فزّر دوس «ضد صاحبك هنا» تلعبوا على نفس الموبايل، أو «ضد صاحبك أونلاين». نفس الكلمة ليكم وكل واحد يخمّن في دوره، واللي يحلّها الأول ياخد الجولة.',['🧩 حزّر فزّر','wordle']],
+  [['نفس الموبايل','موبايل واحد','صحابي هنا'],'👥 من «العب ← على نفس الموبايل» تلاقي كل الألعاب اللي تتلعب سوا على موبايل واحد: أتوبيس كومبليت، الفرق، الجيم العشوائي، صفّها!، وحزّر فزّر.',['👥 نفس الموبايل','lochub']],
+  [['مجموعتي','مجموعاتي','اقفاصي','اطاراتي'],'🎒 «مجموعتي» في الشريط اللي تحت على طول: فيها الأقفاص والصناديق والإطارات.',['🎒 مجموعتي','cages']]);
+ HSUG.push('إزاي ألعب حزّر فزّر ضد صاحبي؟','إيه الألعاب اللي تتلعب على نفس الموبايل؟')}catch(e){}})();
 /* ====== 🪧 هيدر موحّد لكل الصفحات ====== */
 const PGNO=new Set(['home','playhub','avatars','rules','help','play','quick','sb','chwait','wordle','gxplay','mil','milend','tut','rights','profile','friends','road','spin']);
 const PGIC={settings:'⚙️',board:'🌍',achs:'🏅',themes:'🎨',nb:'📒',cages:'🔒',boxes:'🎁',season:'🏆',tutlist:'🎬',backup:'☁️',clan:'🛡',online:'🌐',arena:'⚔',journey:'🗺',cats:'🗂',setup:'🎮',genie:'🧞'};
@@ -4726,8 +4800,8 @@ function pgHead(name){try{if(PGNO.has(name))return;const m=app();let el=m.firstE
   el.replaceWith(d);if(sub)sub.remove()}catch(e){}}
 
 /* ====== 🧭 الشريط السفلي ====== */
-const BNAV=[['home','🏠','الرئيسية',['home']],['playhub','🎮','العب',['playhub']],['avatars','🛍','المتجر',['avatars']],['clan','🛡','العشيرة',['clan']],['profile','👤','حسابي',['l','profile']]];
-const BNSHOW=new Set(['home','playhub','avatars','clan','l','profile','s','board','achs','settings','themes','nb','cages','boxes','season','genie','rules','help','tutlist','friends','road','backup','rights']);
+const BNAV=[['home','🏠','الرئيسية',['home']],['playhub','🎮','العب',['playhub','lochub']],['cages','🎒','مجموعتي',['cages','boxes','frames']],['avatars','🛍','المتجر',['avatars']],['clan','🛡','العشيرة',['clan']],['profile','👤','حسابي',['l','profile']]];
+const BNSHOW=new Set(['home','playhub','avatars','clan','l','profile','s','board','achs','settings','themes','nb','cages','boxes','season','genie','rules','help','tutlist','friends','road','backup','rights','frames','lochub']);
 function bnavDraw(){let n=document.getElementById('bnav');if(!n){n=document.createElement('nav');n.id='bnav';n.setAttribute('aria-label','التنقل');document.body.appendChild(n)}
   const on=!!P.name&&BNSHOW.has(SCR);document.body.classList.toggle('hasnav',on);n.hidden=!on;if(!on)return;
   n.innerHTML=BNAV.map(([a,ic,t,s])=>`<button type="button" data-act="${a}" class="${s.includes(SCR)?'on':''}"><span>${ic}</span><b>${t}</b>${a==='home'&&(P.gift&&P.gift.last!==today()||!mystLeft())?'<i></i>':''}</button>`).join('')}
