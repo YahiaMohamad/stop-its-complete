@@ -102,6 +102,7 @@ function onOpen() {
 function doPost(e) {
   let d0 = {}; try { d0 = JSON.parse(e.postData.contents || '{}'); } catch (x) {}
   if (d0.type === 'ai') return json_(askAI_(d0));
+  if (d0.type === 'judge') return json_(judge_(d0));
   const lock = LockService.getScriptLock(); lock.tryLock(15000);
   try {
     setupAll();
@@ -216,6 +217,43 @@ function doGet(e) {
     });
   }
   return json_({ words: out, at: new Date() });
+}
+
+/* حكم ذكي: بيقرر لو الإجابة منطقية للخانة (للإجابات اللي مش في القاموس) */
+function judge_(d) {
+  const key = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY');
+  if (!key) return { ok: false, err: 'nokey' };
+  const cat = clip_(d.cat, 40).trim(), w = clip_(d.w, 40).trim(), L = clip_(d.L, 4).trim(), id = clip_(d.id, 12);
+  if (!cat || !w) return { ok: false, err: 'empty' };
+  const cache = CacheService.getScriptCache(), ck = 'jd_' + Utilities.base64EncodeWebSafe(cat + '|' + w).slice(0, 200);
+  const hit = cache.get(ck); if (hit) return { ok: true, v: hit === '1' };
+  if (!rl_('jd_' + id + day_(), 200) || !rl_('jd_all' + day_(), 9000)) return { ok: false, err: 'limit' };
+  const sys = 'إنت حكم عادل في لعبة الكلمات المصرية «أتوبيس كومبليت». هتاخد اسم خانة وحرف وإجابة لاعب. ' +
+    'قرر لو الإجابة حاجة حقيقية ومنطقية ينفع تتحسب صح في الخانة دي. اقبل: الكتابة بالعامية المصرية أو الفصحى، الأخطاء الإملائية البسيطة، ' +
+    'والإجابات المركبة المنطقية (زي «ارنب مشوي» أو «كركم بلبن» في الأكل والمشروبات، أو «قرد افريقي» في الحيوانات)، والأسماء الحقيقية المعروفة. ' +
+    'ارفض: الكلام العشوائي أو المتألف، والحاجات اللي مش من نوع الخانة، والتركيبات اللي ملهاش معنى (زي «بطاطس بلبن»)، والإجابة اللي مش بتبدأ بالحرف المطلوب (ال التعريف مش بتتحسب). ' +
+    'رد بـ JSON بس بالشكل ده: {"ok":true} أو {"ok":false}';
+  const q = 'الخانة: «' + cat + '»\nالحرف: «' + L + '»\nالإجابة: «' + w + '»';
+  const models = [PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'].filter(Boolean);
+  let v = null, last = '';
+  for (const m of models) {
+    try {
+      const gc = { maxOutputTokens: 40, temperature: 0, responseMimeType: 'application/json' };
+      if (/2\.5/.test(m)) gc.thinkingConfig = { thinkingBudget: 0 };
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + key, {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: q }] }], generationConfig: gc })
+      });
+      last = r.getResponseCode() + '';
+      if (r.getResponseCode() !== 200) continue;
+      const j = JSON.parse(r.getContentText());
+      const t = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(x => x.text || '').join('');
+      const mm = t.match(/"ok"\s*:\s*(true|false)/); if (mm) { v = mm[1] === 'true'; break; }
+    } catch (x) { last = String(x); }
+  }
+  if (v === null) return { ok: false, err: 'ai', detail: last };
+  cache.put(ck, v ? '1' : '0', 21600);
+  return { ok: true, v: v };
 }
 
 function askAI_(d) {

@@ -586,6 +586,12 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 @keyframes pinsh{to{background-position:-120% 0}}
 .pack.gone .pzin{opacity:0;transition:opacity .35s}
 .pack.rise .plight{height:300px}
+
+/* مركز الجوايز على مركز النور بالظبط */
+.pits,.cer.pk .pits{top:0!important;bottom:0;left:-30px;right:-30px;align-items:center;align-content:center;row-gap:30px;column-gap:10px}
+.pit{position:relative}
+.pit small{position:absolute;top:100%;left:50%;width:96px;margin-left:-48px;margin-top:6px}
+.pits.sm{row-gap:28px}
 </style>
 </head>
 <body>
@@ -769,12 +775,16 @@ function phon(w,q){const raw=String(w||'').trim(),n=key(raw);let o=n[0]||'';for(
 const PQ={};function pqidx(d){if(PQ[d])return PQ[d];const m=new Map();D[d].split('،').forEach(w=>{const p=phon(w,1);if(p.length>=3&&!m.has(p))m.set(p,w.trim())});return PQ[d]=m}
 const PIDX={};function pidx(d){if(PIDX[d])return PIDX[d];const m=new Map();D[d].split('،').forEach(w=>{const p=phon(w);if(p.length>=2&&!m.has(p))m.set(p,w.trim())});return PIDX[d]=m}
 const FOODC=['food','breakfast','sweet','bakery','juice','drink','popular','cheese'];
-const CHEADS={food:['food','veg','breakfast','bakery','cheese'],breakfast:['breakfast','food','bakery','cheese','sweet','drink'],sweet:['sweet','bakery','fruit','breakfast'],bakery:['bakery','sweet','breakfast'],juice:['juice','drink','fruit','spice'],drink:['drink','juice','fruit','spice'],cheese:['cheese'],popular:['food','popular']};
+const CHEADS={food:['food','veg','breakfast','bakery','cheese','popular'],breakfast:['breakfast','food','bakery','cheese','sweet','drink'],sweet:['sweet','bakery','fruit','breakfast'],bakery:['bakery','sweet','breakfast'],juice:['juice','drink','fruit','spice'],drink:['drink','juice','fruit','spice'],cheese:['cheese','breakfast'],popular:['food','popular','breakfast','bakery','sweet','veg']};
 const FOODD=['veg','fruit','food','spice','cheese','sweet','drink','juice','bakery','breakfast'];
-const FX_EXTRA=new Set(['ثلج','ساقع','سخن','دافي','مثلج','فريش','طبيعي','صودا','فوار','مياه','ميه','ماء','شاي','قهوه','حليب','لبن','نعناع','ليمون','عسل','كريمه','فانيليا','شوكولاته','كاكاو','قرفه','زنجبيل','حبهان','هيل','مستكه','ورد','جوز الهند','لحمه','لحم','فراخ','دجاج','سمك','جمبري','زيت','سمن','زبده','صلصه','بيض','لبن','حليب','سكر','عسل','شوكولاته','شيكولاته','كريمه','قشطه','مكسرات','لوز','فستق','بندق','جوز','صوص','كاتشب','مايونيز','خل','ثوم','بصل','كبده','سجق','بسطرمه','لانشون','تونه','جبن','جبنه','رز','ارز','عيش','خبز','مكرونه','شعريه','خضار','خضروات','فواكه','نعناع','ليمون','تمر','زبيب','كريم','قرفه','فانيليا','كراميل','بطاطس','طحينه','حمص','فول','بسله','لحمه مفرومه','مفروم','فراخ مشويه','مشوي','مشويه','مقلي','مقليه','محشي','حار','حاره','بلدي','فرن','صوابع','شرائح','مكعبات','كفته','كباب']);
+const FX_EXTRA=new Set(['ثلج','ساقع','سخن','دافي','مثلج','فريش','طبيعي','صودا','فوار','مياه','ميه','ماء','شاي','قهوه','حليب','لبن','نعناع','ليمون','عسل','كريمه','فانيليا','شوكولاته','كاكاو','قرفه','زنجبيل','حبهان','هيل','مستكه','ورد','جوز الهند','لحمه','لحم','فراخ','دجاج','سمك','جمبري','زيت','سمن','زبده','صلصه','بيض','لبن','حليب','سكر','عسل','شوكولاته','شيكولاته','كريمه','قشطه','مكسرات','لوز','فستق','بندق','جوز','صوص','كاتشب','مايونيز','خل','ثوم','بصل','كبده','سجق','بسطرمه','لانشون','تونه','جبن','جبنه','رز','ارز','عيش','خبز','مكرونه','شعريه','خضار','خضروات','فواكه','نعناع','ليمون','تمر','زبيب','كريم','قرفه','فانيليا','كراميل','بطاطس','طحينه','حمص','فول','بسله','لحمه مفرومه','مفروم','فراخ مشويه','مشوي','مشويه','مقلي','مقليه','محشي','حار','حاره','بلدي','فرن','صوابع','شرائح','مكعبات','كفته','كباب','محمر','محمره','مسلوق','مسلوقه','مدخن','مدخنه','مخلل','مخلله','متبل','متبله','مقرمش','مقرمشه','كريسبي','بانيه','استربس','صينيه','طاجن','فته','خلطه','بشاميل','سوتيه','روستو','ستيك','مندي','مضغوط','زربيان','مطبوخ','مطبوخه','مسبك','مسبكه','مفروم','مفرومه','شاورما','برجر','فاهيتا','تكا','تندوري','كاري','مكشن','بلحمه','بالفراخ','مشكل','مشكله','مخلي','بالعظم','ضاني','بتلو','كندوز','بقري','جملي','بري','بلدي','فلاحي','اسكندراني','صعيدي','شامي','سوري','لبناني','مغربي','تركي','يوناني','ايطالي','هندي','صيني','حراق','سبايسي','بالدقه','دقه','شطه','فلفل','كمون','بقدونس','شبت','كزبره','ملوخيه','بامیه','باميه','فاصوليا','بطاطا','قلقاس','كرنب','كوسه','باذنجان','طماطم','جزر','عدس','فريك','برغل','كسكسي','عسل اسود','دبس','مربى','قشطه','زبادي','نوتيلا','لوتس','بستاشيو','فستق حلبي','جوز هند','موز','فراوله','مانجو','تفاح','برتقال','ليمون نعناع','قصب','سوداني','بسبوسه','كنافه','ايس كريم','ايسكريم','مكسرات','زعتر','سماق','دقيق','سمسم','طحينه','حلاوه','جبنه رومي','جبنه بيضا','موتزاريلا','شيدر','بيكون','هوت دوج','نقانق','بطاطس محمره','ميكس','سادة','ساده','صغير','كبير','وسط','عائلي'])
+const MEATH=new Set(['ارنب','ارانب','حمام','حمامه','بط','بطه','وز','وزه','فراخ','فرخه','دجاج','دجاجه','ديك','ديك رومي','رومي','سمان','جمل','عجل','عجول','خروف','خرفان','ماعز','معزه','بقر','بقره','جاموس','جاموسه','سمك','سمكه','جمبري','كابوريا','استاكوزا','سبيط','كاليماري','بلطي','بوري','قراميط','مكرونه','فسيخ','رنجه','سردين','تونه','بربون','دنيس','قاروص','موسى','ثعبان بحر','حنشان','كبده','كلاوي','ممبار','كوارع','لسان','مخ','حلويات','طرب','فشه','لحمه','لحم','ضاني','بتلو','نعام','غزال','حمار وحشي','ديك بلدي','كتكوت','سلطعون','محار','بلح بحر','قواقع','حلزون','ضفادع','ارنب بري']);
+const QUAL=new Set(['بري','بحري','نهري','افريقي','اسيوي','امريكي','اوروبي','استرالي','هندي','صيني','مصري','عربي','بلدي','رومي','قزم','عملاق','كبير','صغير','ابيض','اسود','احمر','اخضر','اصفر','ازرق','بني','رمادي','مرقط','مخطط','ذهبي','فضي','جبلي','صحراوي','قطبي','استوائي','الوان','ملون','زينه','بيتي','منزلي','مستأنس','وحشي','بنغالي','سيامي','شيرازي','هيمالايا','الماني','فرنسي','انجليزي','ايطالي','ياباني','كوري','تركي','روسي','برازيلي','كندي','عادي','طويل','قصير','شوكي','مائي','ليلي','نهاري','زاحف','طائر','بلدي','شمالي','جنوبي','شرقي','غربي','قديم','جديد','الكبير','الصغير','الكبرى','الصغرى','الجديده','القديمه','كبري','جديده','قديمه','بحريه','بريه']);
+function qualOk(a,d){const tk=norm(a).split(' ').filter(Boolean);if(tk.length<2||tk.length>4||!IDX[d])return false;
+  for(let h=Math.min(3,tk.length-1);h>=1;h--){if(!IDX[d].has(key(tk.slice(0,h).join(' '))))continue;if(tk.slice(h).every(t=>QUAL.has(key(t))||QUAL.has(key(t.replace(/^ال(?=..)/,'')))))return true}return false}
 const _inD=(t,ds)=>{const k=key(t);if(!k||k.length<2)return false;return ds.some(d=>IDX[d]&&(IDX[d].has(k)))||FX_EXTRA.has(k)};
 function compoundOk(a,heads){const tk=norm(a).split(' ').filter(Boolean);if(tk.length<2||tk.length>6)return false;
-  for(let h=Math.min(3,tk.length-1);h>=1;h--){const head=tk.slice(0,h).join(' ');if(!heads.some(d=>IDX[d]&&IDX[d].has(key(head))))continue;
+  for(let h=Math.min(3,tk.length-1);h>=1;h--){const head=tk.slice(0,h).join(' ');if(!heads.some(d=>IDX[d]&&IDX[d].has(key(head)))&&!(heads.includes('food')&&MEATH.has(key(head))))continue;
     const rest=tk.slice(h);let ok=true;for(let t of rest){if(['مع','علي','في','و','ب','بال','من','على'].includes(t))continue;let x=t.replace(/^و(?=..)/,'');x=x.replace(/^(بال|لل|ال|ب)(?=..)/,'');if(!(_inD(x,FOODD)||_inD(t,FOODD))){ok=false;break}}
     if(ok)return true}return false}
 function validate(cid,ans,L){
@@ -800,6 +810,7 @@ function validate(cid,ans,L){
     return null};
   let w=tryDict(c.d);
   if(w&&key(w)===k)return{s:'ok',canon:w,k};
+  if(/\s/.test(a)&&!FOODC.includes(c.id)&&qualOk(a,c.d))return{s:'ok',canon:a,k,note:'✅ إجابة مركّبة منطقية'};
   if(FOODC.includes(c.id)&&/\s/.test(a)&&compoundOk(a,CHEADS[c.id]||[c.d]))return{s:'ok',canon:a,k,note:'🍽 إجابة مركّبة مقبولة'};
   if(w)return{s:'ok',canon:w,k:key(w),note:key(w)!==k?'صُححت إلى «'+w+'»':''};
   if(c.id==='country'){w=tryDict('city');if(w)return{s:'ok',canon:w,k:key(w),note:'مقبولة كمدينة'}}
@@ -838,12 +849,19 @@ async function webCheck(d,word){
 }
 async function verifyRound(r){
   const L=G.letters[r],todo=[];
-  G.players.forEach((p,i)=>G.cats.forEach(c=>{const a=G.ans[r][i][c];const v=validate(c,a,LP(r,i,c));const d=catOf(c).d;if(v.s==='no'&&v.obj&&d)todo.push([d,a,i,c])}));
+  G.players.forEach((p,i)=>G.cats.forEach(c=>{const a=G.ans[r][i][c];const v=validate(c,a,LP(r,i,c));const d=catOf(c).d;if(v.s==='no'&&v.obj&&d)todo.push([d,a,i,c,LP(r,i,c)])}));
   if(!todo.length)return;
   show(`<div class="card center" style="margin-top:20px"><div class="sign spin" style="font-size:70px">🔎</div><h2>بندوّر على الإجابات</h2><p class="mute">${todo.length} إجابة مش في القاموس، بنتأكد منها بالبحث…</p></div>`,'verify');
-  const res=await Promise.race([Promise.all(todo.map(([d,a])=>webCheck(d,a))),new Promise(r=>setTimeout(()=>r(null),9000))]);
+  const res=await Promise.race([Promise.all(todo.map(([d,a,i,c,LL])=>smartCheck(c,a,LL))),new Promise(r=>setTimeout(()=>r(null),12000))]);
   if(res)todo.forEach(([d,a,i,c],j)=>{if(res[j]){shareWord(c,a,'search');if(i===G.meI)bump('webFinds')}});
 }
+/* حكم ذكي: لو الكلمة مش في القاموس ولا لقيناها بالبحث، بنسأل الذكاء الاصطناعي */
+async function aiJudge(cid,word,L){if(!CLOUD_URL||!navigator.onLine)return null;P.web=P.web||{};const c=catOf(cid),d=c.d,k=key(word),id=d+':'+k,nid='ai:'+cid+':'+k;
+  if(P.web[id]===true)return true;if(P.web[nid]===false)return false;
+  try{const j=await cloudCall({type:'judge',cat:c.name||String(cid),w:String(word).trim().slice(0,40),L:showL(L),id:P.id});
+    if(j&&j.ok){if(j.v){P.web[id]=true;delete P.web[nid];shareWord(cid,word,'ai')}else P.web[nid]=false;const ks=Object.keys(P.web);if(ks.length>800)delete P.web[ks[0]];save();return!!j.v}}catch(e){}return null}
+async function smartCheck(cid,word,L){const d=catOf(cid).d;let ok=null;try{ok=await Promise.race([webCheck(d,word),new Promise(r=>setTimeout(()=>r(null),5000))])}catch(e){}if(ok)return true;
+  const j=await aiJudge(cid,word,L);return j===true?true:ok}
 const afterRound=fn=>{const r=G.r;verifyRound(r).catch(()=>{}).finally(()=>{if(G&&G.r===r)fn()})};
 
 /* ====== الكمبيوتر ====== */
@@ -1219,7 +1237,7 @@ async function answerQotd(){
   const q=qotdToday(),a=($('#qa')||{}).value||'';if(!a.trim())return toast('اكتب إجابتك');
   if((P.qotd||{})[today()])return;
   let v=validate(q.c,a,q.L);const d=catOf(q.c).d;
-  if(v.s==='no'&&v.obj&&d){toast('🔎 بندوّر على إجابتك…');const ok=await webCheck(d,a);if(ok)v=validate(q.c,a,q.L)}
+  if(v.s==='no'&&v.obj&&d){toast('🔎 بنتأكد من إجابتك…');const ok=await smartCheck(q.c,a,q.L);if(ok)v=validate(q.c,a,q.L)}
   P.qotd=P.qotd||{};P.qotd[today()]={a:a.trim(),ok:v.s==='ok'};
   if(v.s==='ok'){addCoins(40);P.xp+=60;toast('صح! +40 عملة و60 XP')}else toast(v.why||'إجابة غلط');
   save();checkAch();home();
@@ -1256,7 +1274,7 @@ function ensurePeer(){
   return NET.starting;
 }
 function netUI(){const e=$('#netst');if(!e)return;const s=NET.status;
-  e.innerHTML=s==='on'?`<span class="dot on"></span> متصل بخادم اللعب المجاني · كودك <b dir="ltr">${shortId()}</b>`:s==='wait'?`<span class="dot"></span> جاري الاتصال…`:s==='fail'?`<span class="dot fail"></span> تعذّر الاتصال (${esc(NET.err)}). اتأكد من الإنترنت. <button class="lnk" data-act="retry">حاول تاني</button>`:`<span class="dot"></span> غير متصل`}
+  e.innerHTML=s==='on'?`<span class="dot on"></span> متصل · كودك <b dir="ltr">${shortId()}</b>`:s==='wait'?`<span class="dot"></span> جاري الاتصال…`:s==='fail'?`<span class="dot fail"></span> تعذّر الاتصال (${esc(NET.err)}). اتأكد من الإنترنت. <button class="lnk" data-act="retry">حاول تاني</button>`:`<span class="dot"></span> غير متصل`}
 function onPeerErr(err){
   if(err.type==='peer-unavailable'){if(NET.inviting){toast('صاحبك مش متصل دلوقتي');queueNote(NET.invF);NET.invF=null;NET.inviting=null}else if(NET.joining){NET.joining=null;toast('مفيش غرفة بالكود ده أو المضيف قفل');online()}}
   else if(err.type==='unavailable-id'){toast('حسابك مفتوح على جهاز تاني')}
@@ -1313,14 +1331,14 @@ function clientMsg(d){if(!d||typeof d!=='object')return;if(d.t==='vote'){votePro
   else if(d.t==='lobbyBack'){G=null;clientLobby()}
 }
 function online(){
-  show(`<h2 style="margin-bottom:6px">أونلاين</h2><p class="small mute" style="margin-top:0">اللعب بيتم مباشرة بين الموبايلات (WebRTC) عن طريق PeerJS المجاني ومفتوح المصدر، من غير سيرفر تدفع عليه.</p>
+  show(`<h2 style="margin-bottom:6px">أونلاين</h2><p class="small mute" style="margin-top:0">العب مع صحابك مباشرة من موبايلاتكم في أي مكان.</p>
   <div class="card small" id="netst"></div>
   <div class="card"><h3 style="margin-bottom:8px">اعمل غرفة</h3><p class="small mute" style="margin-top:0">إنت المضيف: بتختار الخانات والوقت، وأصحابك يدخلوا بكود غرفتك.</p><button class="btn w y" data-act="setup" data-arg="online">إنشاء غرفة</button></div>
   <div class="card"><h3 style="margin-bottom:8px">ادخل غرفة صاحبك</h3><div class="row" style="flex-wrap:nowrap"><input type="text" id="jc" placeholder="كود الغرفة" maxlength="12" dir="ltr" style="flex:1;text-transform:uppercase"><button class="btn b" data-act="join">ادخل</button></div></div>`,'online');
   netUI();ensurePeer().catch(()=>{});
 }
 async function createRoom(){
-  try{await ensurePeer()}catch(e){return toast('مفيش اتصال بالإنترنت أو الخادم المجاني مش متاح')}
+  try{await ensurePeer()}catch(e){return toast('مفيش اتصال بالإنترنت، جرّب تاني')}
   if(!NET.host||!NET.inLobby){NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}
   NET.host=true;NET.inLobby=true;NET.hostConn=null;lobby();
 }
@@ -1359,7 +1377,7 @@ function clientLobby(){
 async function joinRoom(code){
   code=String(code||'').trim().toUpperCase().replace(/^SC-/,'');if(code.length<4)return toast('اكتب كود الغرفة');
   if(code===shortId())return toast('ده كودك إنت');
-  try{await ensurePeer()}catch(e){return toast('مفيش اتصال بالإنترنت أو الخادم المجاني مش متاح')}
+  try{await ensurePeer()}catch(e){return toast('مفيش اتصال بالإنترنت، جرّب تاني')}
   show(`<div class="card center" style="margin-top:20px"><div class="sign spin" style="font-size:80px">…</div><h2>بندخلك الغرفة…</h2></div>`,'joining');
   const c=NET.peer.connect(PFX+code.toLowerCase(),{metadata:{kind:'join'},reliable:true});NET.joining=c;NET.joinCode=code;
   c.on('open',()=>{NET.joining=null;clientBind(c)});
@@ -1499,7 +1517,7 @@ function quickQ(o){
     $('.qq').classList.toggle('warn',left<4000);if(left<=0){stopTimers();QQ=null;qStat(o.cat,false,0);o.done({ok:false,timeout:true,sug:qSug(o)})}},120);
   $('#qf').addEventListener('submit',async e=>{e.preventDefault();const a=$('#qi').value.trim();if(!a)return;stopTimers();const ms=Date.now()-o.t0;$('#qi').readOnly=true;
     let v=validate(o.cat,a,o.L);const d=catOf(o.cat).d;
-    if(v.s==='no'&&v.obj&&d){const c=$('#qclk');if(c)c.textContent='🔎';const ok=await Promise.race([webCheck(d,a),new Promise(r=>setTimeout(()=>r(null),4500))]);if(ok){v=validate(o.cat,a,o.L);bump('webFinds')}}
+    if(v.s==='no'&&v.obj&&d){const c=$('#qclk');if(c)c.textContent='🔎';const ok=await Promise.race([smartCheck(o.cat,a,o.L),new Promise(r=>setTimeout(()=>r(null),9000))]);if(ok){v=validate(o.cat,a,o.L);bump('webFinds')}}
     if(QQ!==o)return;QQ=null;qStat(o.cat,v.s==='ok',ms);if(v.s==='ok'&&catOf(o.cat).d){const n=wordsFor(o.cat,o.L).length;if(n>=1&&n<=2){const pz=rarePrize();bump('rareAns');save();setTimeout(()=>toast('💎 إجابة نادرة! '+pz),300)}}const qe=$('.qq');if(qe)qe.classList.add(v.s==='ok'?'okf':'badf');o.done({ok:v.s==='ok',v,a,ms,dbl:o.dbl,sug:v.s==='ok'?'':qSug(o)})});
   CUR={rewind:()=>{o.dl=Date.now()+(o.time?o.time*1000:20000)},time:()=>{o.dl+=20000},freeze:()=>{o.frz=Date.now()+10000},double:()=>{o.dbl=true},
     reveal:()=>{const w=wordsFor(o.cat,o.L);if(!w.length)return false;$('#qi').value=rnd(w.slice(0,30))},
@@ -1865,7 +1883,7 @@ const mkx={ui:h=>`<div class="mock">${h}</div>`,chips:a=>`<div class="mock chips
   opts:()=>`<div class="mock"><div class="mopts">${[['🧍','لوحدك'],['👥','أونلاين'],['🤖','الكمبيوتر']].map(([i,t],k)=>`<span class="mopt ${k===2?'on':''}" style="pointer-events:none"><span class="i">${i}</span><b>${t}</b></span>`).join('')}</div></div>`,
   sw:t=>`<div class="mock"><span class="swr on" style="pointer-events:none"><span><b>${t}</b></span><i class="sw"></i></span></div>`};
 const MODES=[
- {id:'basics',ic:'📖',n:'أساسيات اللعبة',rules:['اللعبة بتختار حرف، وإنت تكتب في كل خانة كلمة تبدأ بالحرف ده قبل ما الوقت يخلص.','صح وفريدة (محدش كتبها غيرك) = 10 نقط. صح ومكررة مع لاعب تاني = 5. غلط أو فاضية = 0.','التصحيح بيعدّي فرق الهمزات والتاء المربوطة والهاء والألف المقصورة و«ال»، وكمان الغلطات الإملائية حتى الشديدة زي «ملوخيا» و«برتؤان».','في خانات الأكل الإجابات المركّبة المنطقية بتتقبل، زي «أرز بالبسلة» و«بيض بالبسطرمة».','لو الكلمة مش في القاموس، اللعبة بتدوّر عليها في ويكيبيديا وويكي بيانات وويكاموس (محتاج نت).','لو السؤال ملهوش أي إجابة في القاموس بتاخد الدرجة وبيتكتب «ملهوش إجابة نموذجية».','💎 الإجابة النادرة: لو جاوبت صح على خانة ليها كلمة أو اتنين بس في القاموس بتاخد جايزة عشوائية (عملات، مفتاح، XP، أو كارت).','الخانات اللي عليها نقطة (·) خانات حرة: أي كلمة بالحرف بتتقبل.','لو غلطت أو سبت خانة فاضية بيظهرلك «💡 كان ممكن» وبتتحفظ الكلمة في دفتر كلماتك.','زرار Stop! It\'s Complete بيقفل الجولة على الكل.'],
+ {id:'basics',ic:'📖',n:'أساسيات اللعبة',rules:['اللعبة بتختار حرف، وإنت تكتب في كل خانة كلمة تبدأ بالحرف ده قبل ما الوقت يخلص.','صح وفريدة (محدش كتبها غيرك) = 10 نقط. صح ومكررة مع لاعب تاني = 5. غلط أو فاضية = 0.','التصحيح بيعدّي فرق الهمزات والتاء المربوطة والهاء والألف المقصورة و«ال»، وكمان الغلطات الإملائية حتى الشديدة زي «ملوخيا» و«برتؤان».','في خانات الأكل الإجابات المركّبة المنطقية بتتقبل، زي «أرز بالبسلة» و«بيض بالبسطرمة».','لو الكلمة مش في القاموس، اللعبة بتتأكد منها أونلاين بشكل ذكي (محتاج نت).','لو السؤال ملهوش أي إجابة في القاموس بتاخد الدرجة وبيتكتب «ملهوش إجابة نموذجية».','💎 الإجابة النادرة: لو جاوبت صح على خانة ليها كلمة أو اتنين بس في القاموس بتاخد جايزة عشوائية (عملات، مفتاح، XP، أو كارت).','الخانات اللي عليها نقطة (·) خانات حرة: أي كلمة بالحرف بتتقبل.','لو غلطت أو سبت خانة فاضية بيظهرلك «💡 كان ممكن» وبتتحفظ الكلمة في دفتر كلماتك.','زرار Stop! It\'s Complete بيقفل الجولة على الكل.'],
   steps:[['الحرف','العجلة بتلف وتقف على حرف الجولة. لو الحرف معروف من الأول (زي الرحلة) بيظهر على طول.',()=>mk.sign('س')],['الخانات','كل جولة فيها خانات زي: اسم ولد، بنت، حيوان، نبات، جماد، بلد… وكل خانة لازم كلمة بالحرف.',()=>mkx.chips(['اسم ولد','اسم بنت','حيوان','نبات','جماد','بلد'])],['اكتب في الخانات','الشريط اللي فوق بيوريك إنت بتكتب فين حتى لو الكيبورد غطّى الخانة، وبالأسهم ▲▼ تنقل بين الخانات.',()=>mk.field('حيوان','سنجاب')],['جرّب بنفسك','اكتب أي كلمة وشوف اللعبة هتحكم عليها إزاي.',()=>tryBox('animal','س')],['الإجابات المركّبة','في خانات الأكل تقدر تكتب أكلة مركّبة لو منطقية.',()=>tryBox('food','ا')],['النقط','الإجابة الفريدة أغلى. فكّر في كلمات محدش هيكتبها.',mk.badges],['💎 الإجابة النادرة','لو الخانة ليها كلمة أو اتنين بس في القاموس وجبتها صح، بتاخد جايزة.',()=>`<div class="mock center"><span class="rarep">💎 إجابة نادرة! +100 عملة</span></div>`],['Stop!','لما تخلّص كل الخانات اضغط الزرار وتقفل الجولة على الكل.',()=>mk.btn("Stop! It's Complete")]]},
  {id:'solo',ic:'⏱',n:'مع نفسك ضد الوقت',rules:['بتلعب لوحدك والوقت بيعدّ تنازلي.','تقدر تخلّي العجلة تختار الحرف أو تختاره بنفسك من «الحرف ← أختاره بنفسي».','الخانات: تختارها بنفسك، أو مجموعة جاهزة (زي «ماركات»)، أو عشوائي من 3 لـ15.','الوقت من 20 ثانية لـ5 دقايق، أو «تلقائي»، واللعبة بتقترح وقت مناسب عليه ★.','⏱ «من غير وقت»: لو بتكتب ببطء اقفل العداد، والجولة بتخلص لما تدوس Stop.','كروت القوة شغالة هنا، وأحسن نتيجة ليك بتتسجل.'],
   steps:[['الخانات','اختار الخانات بنفسك أو مجموعة جاهزة.',()=>mkx.chips(['كلاسيكية','متنوعة','ماركات','أكل','عشوائي'])],['الوقت','اختار مدة الجولة. الوقت المقترح عليه ★.',()=>mkx.chips(['30 ث','1 د ★','2 د','تلقائي'])],['من غير وقت','لو الكتابة بطيئة عليك، شغّل «من غير وقت».',()=>mkx.sw('⏱ من غير وقت')],['الحرف','عجلة عشوائية أو تختاره بنفسك من شبكة الحروف.',()=>mk.sign('م')],['جرّب','اكتب أكلة بحرف م.',()=>tryBox('food','م')],['كروت القوة','تحت العداد بتلاقي كروتك: تجميد، وقت زيادة، تبديل الحرف…',()=>`<div class="mock">${Object.values(CARDS).slice(0,4).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`],['النتيجة','بعد كل جولة تصحيح لكل خانة، وفي الآخر مجموعك وXP وعملات، وتقدر تشارك نتيجتك على واتساب.',mk.badges]]},
@@ -1909,7 +1927,7 @@ const MODES=[
   steps:[['كروت القوة','بتظهر تحت العداد وإنت بتلعب.',()=>`<div class="mock">${Object.values(CARDS).slice(0,3).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`],['الدفتر','راجع الكلمات بكروت تقلبها.',()=>mk.big('📒')],['الجني','10 بحث في اليوم، ونفس البحث تاني ببلاش.',()=>mkx.bar(70,'🔍 فاضلك 7 من 10 بحث النهارده')]]},
  {id:'settings',ic:'⚙️',n:'الإعدادات المفيدة',rules:['📱 وضع الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة.','🔠 حجم الخط: عادي، كبير، كبير جدًا.','🎤 الإجابة بالصوت: دوس على 🎤 وخليك ضاغط وإنت بتتكلم، وسيبه لما تخلص.','🧸 وضع الصغيرين، 🔤 الحروف الصعبة، 🤫 الكلمة السرية.','كل دول مقفولين تلقائيًا وتفتحهم لو محتاجهم.'],
   steps:[['الشاشات الصغيرة','لو حاجة خارجة عن الشاشة شغّله.',()=>mkx.sw('📱 وضع الشاشات الصغيرة')],['حجم الخط','اختار الحجم المريح ليك.',()=>`<div class="mock"><div class="seg"><button style="pointer-events:none">عادي</button><button class="on" style="pointer-events:none">كبير</button><button style="pointer-events:none">كبير جدًا</button></div></div>`],['الصوت','زرار 🎤 بيظهر جنب خانة الإجابة. اضغط وخليك ضاغط واتكلم.',()=>mk.big('🎤')]]},
- {id:'backup',ic:'☁️',n:'حسابك ونسختك الاحتياطية',rules:['تقدمك بيتحفظ تلقائيًا على السيرفر برقمك (SC-…) وكود سري بيتعمل لوحده.','الرقم والكود السري موجودين في «☁️ النسخة الاحتياطية» في الإعدادات، احفظهم.','لو غيّرت موبايلك أو مسحت اللعبة: اكتب رقمك والكود السري وترجّع كل حاجة.','تقدر كمان تحفظ نسخة باسم من اختيارك وكود من اختيارك.'],
+ {id:'backup',ic:'☁️',n:'حسابك ونسختك الاحتياطية',rules:['تقدمك بيتحفظ تلقائيًا أونلاين برقمك (SC-…) وكود سري بيتعمل لوحده.','الرقم والكود السري موجودين في «☁️ النسخة الاحتياطية» في الإعدادات، احفظهم.','لو غيّرت موبايلك أو مسحت اللعبة: اكتب رقمك والكود السري وترجّع كل حاجة.','تقدر كمان تحفظ نسخة باسم من اختيارك وكود من اختيارك.'],
   steps:[['رقمك وكودك','بيظهروا في صفحة النسخة الاحتياطية.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div><div>🔑 482913</div></div>`],['الاسترجاع','اكتب الرقم والكود ودوس «رجّع».',()=>mk.btn('📥 رجّع نسختي','b')]]},
  {id:'share',ic:'🟢',n:'المشاركة والتصويت',rules:['بعد أي نتيجة فيه زرار «🟢 شارك على واتساب» ومعاه رابط تحميل اللعبة.','🗳 في اللعب الجماعي أي إجابة مش في القاموس ممكن تتصوّت عليها، والأغلبية تحكم، والكلمة المقبولة بتتبعت لقاموس اللاعبين.'],
   steps:[['شارك','ابعت نتيجتك لصحابك على واتساب.',()=>mk.btn('🟢 شارك على واتساب','k')],['صوّتوا','الأغلبية تحكم على الإجابة.',()=>`<div class="mock center"><span class="chip">✅ 2</span> <span class="chip">❌ 1</span></div>`]]}
@@ -1937,7 +1955,7 @@ const KB=[
  [['صوره','صورتي','افتار','افاتار','حيوان','شكلي'],'غيّر الأفاتار أو حط صورتك من القائمة اللي بتفتح لما تضغط على صورتك فوق، أو من 🛍 المتجر.',['🦊 الأفاتارات','avatars']],
  [['اطار','برواز','فضي','ذهبي','الماس','زمرد','ايام'],'الإطارات بتتفتح بعدد الأيام اللي لعبت فيها: فضي من أول يوم، برونزي 30، ذهبي 50، ألماسي 70… لحد ستوبيوم الأسطوري 365 يوم.',['🖼 الإطارات','frames']],
  [['نقط','نقاط','تتحسب','فريده','مكرره','سكور'],'الإجابة الصح الفريدة بـ10، والمكررة مع لاعب تاني بـ5، والغلط أو الفاضية بصفر.',null],
- [['اعتراض','رفض','مقبول','قاموس','غلط','صح'],'لو اللعبة رفضت كلمة صح اضغط «اعتراض». وكمان اللعبة بتدوّر على أي كلمة مش في القاموس في ويكيبيديا وويكي بيانات وويكاموس لو عندك نت.',null],
+ [['اعتراض','رفض','مقبول','قاموس','غلط','صح'],'لو اللعبة رفضت كلمة صح اضغط «اعتراض». وكمان اللعبة بتدوّر على أي كلمة مش في القاموس وبتتأكد منها أونلاين لو عندك نت.',null],
  [['املاء','املائي','غلطه','همزه','تاء'],'اللعبة بتفهم الغلطات الإملائية حتى الشديدة زي «ملوخيا» و«مكارونه»، وبتعدّي الهمزات والتاء المربوطة و«ال».',null],
  [['اونلاين','غرفه','كود الغرفه','نت','انترنت','بعيد'],'من 🌐 أونلاين اعمل غرفة وابعت كودها، أو ادخل غرفة صاحبك بكوده. محتاج نت.',['🌐 أونلاين','online']],
  [['صاحب','صحاب','اصدقاء','اضيف','تحدي','كود'],'من 🤝 أصدقائي والتحديات: ضيف صاحبك بكوده (SC-…)، واتحداه مباشر أو بكود يلعبه وقت ما يفضى.',['🤝 الأصدقاء','friends']],
@@ -2039,7 +2057,7 @@ function mergeWords(d){if(!d||typeof d.learned!=='object')return;let n=0;for(con
 
 /* ====== الملاحظات والشكاوى ====== */
 function feedback(){const q=P.fbq||[];const d=document.createElement('div');d.className='cover';
-  d.innerHTML=`<div class="card"><h3>💬 ملاحظتك للمطور</h3><p class="small mute" style="margin:4px 0 10px">شكوى، اقتراح، مشكلة، أو كلمة اترفضت غلط. بتوصل للمطور في شيت.</p>
+  d.innerHTML=`<div class="card"><h3>💬 ملاحظتك للمطور</h3><p class="small mute" style="margin:4px 0 10px">شكوى، اقتراح، مشكلة، أو كلمة اترفضت غلط. بتوصل للمطور على طول.</p>
   <div class="chips" id="fbk">${['اقتراح','شكوى','مشكلة تقنية','كلمة اترفضت غلط','تانية'].map((k,i)=>`<button class="chip ${i?'':'on'}" data-k="${k}">${k}</button>`).join('')}</div>
   <textarea id="fbt" maxlength="800" placeholder="اكتب ملاحظتك هنا…" style="direction:rtl;margin-top:10px;font-size:16px"></textarea>
   <input type="text" id="fbc" maxlength="60" placeholder="رقمك أو إيميلك لو عايز رد (اختياري)" style="margin-top:8px">
@@ -2620,7 +2638,7 @@ function welcomeGift(){const d=document.createElement('div');d.className='cover'
 
 /* ====== حقوق الملكية (وثيقة قديمة) ====== */
 function rights(){const C=`<svg class="dcor" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V20Q4 4 20 4h56" fill="none" stroke="#b8933f" stroke-width="2"/><path d="M12 76V26Q12 12 26 12h50" fill="none" stroke="#b8933f" stroke-width="1"/><path d="M20 20q14-2 20 8t20 4M20 20q-2 14 8 20t4 20" fill="none" stroke="#b8933f" stroke-width="1.4"/><circle cx="20" cy="20" r="4" fill="#b8933f"/><path d="M20 12l3 8-3 8-3-8z" fill="#d9b765" transform="rotate(45 20 20)"/></svg>`;
-  const arts=[['النسخ والنشر','لا يجوز نسخُ اللعبة أو أيِّ جزءٍ منها، ولا إعادةُ نشرها أو بيعها أو تعديلها، إلا بإذنٍ كتابيٍّ صريحٍ من صاحب الحقوق.'],['الاستخدام الشخصي','اللعبةُ مُعدّةٌ للتسلية والترفيه، ويحقّ لكلِّ لاعبٍ أن يستمتع بها منفردًا أو مع أصدقائه دون قيد.'],['بيانات اللاعبين','أسماءُ اللاعبين وتقدّمُهم وإنجازاتُهم تُحفظ على أجهزتهم، وتبقى حقًّا خالصًا لأصحابها.'],['المصادر المفتوحة','تستعين اللعبة بمعارفَ عامةٍ من مصادرَ مفتوحةٍ كويكيبيديا وويكي بيانات وويكاموس، مع وافر الشكر لأصحابها.'],['الملاحظات والتواصل','تُستقبَل الملاحظاتُ والاقتراحاتُ من داخل اللعبة عبر زرّ «ابعت ملاحظة»، وهي محلُّ ترحيبٍ وتقديرٍ دائمَين.']];
+  const arts=[['النسخ والنشر','لا يجوز نسخُ اللعبة أو أيِّ جزءٍ منها، ولا إعادةُ نشرها أو بيعها أو تعديلها، إلا بإذنٍ كتابيٍّ صريحٍ من صاحب الحقوق.'],['الاستخدام الشخصي','اللعبةُ مُعدّةٌ للتسلية والترفيه، ويحقّ لكلِّ لاعبٍ أن يستمتع بها منفردًا أو مع أصدقائه دون قيد.'],['بيانات اللاعبين','أسماءُ اللاعبين وتقدّمُهم وإنجازاتُهم تُحفظ على أجهزتهم، وتبقى حقًّا خالصًا لأصحابها.'],['المصادر المفتوحة','تستعين اللعبة بمعارفَ عامةٍ من مصادرَ مفتوحةٍ متاحةٍ للجميع، مع وافر الشكر لأصحابها.'],['الملاحظات والتواصل','تُستقبَل الملاحظاتُ والاقتراحاتُ من داخل اللعبة عبر زرّ «ابعت ملاحظة»، وهي محلُّ ترحيبٍ وتقديرٍ دائمَين.']];
   const AN=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   show(`<div class="deed"><div class="dpaper">${C}${C}${C}${C}
    <header class="dhead"><svg class="dcrest" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="dgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc94"/><stop offset=".5" stop-color="#b8933f"/><stop offset="1" stop-color="#7d5f1e"/></linearGradient></defs>
