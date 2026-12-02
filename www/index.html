@@ -624,6 +624,71 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 @keyframes updsp{to{transform:rotate(360deg)}}
 @keyframes updgl{50%{transform:scale(1.1);box-shadow:0 0 22px rgba(255,200,80,.7)}}
 @keyframes updsh{0%{left:-60%}60%,100%{left:130%}}
+
+/* ====== كيس الكارت 3D: الجايزة بتطلع من جوه الكيس ====== */
+.pk .stg{perspective:900px}
+.p3w{position:absolute;left:50%;top:50%;width:150px;height:214px;margin:-100px 0 0 -75px;z-index:3;animation:p3fly .9s cubic-bezier(.2,.9,.3,1) both;perspective:700px}
+.p3{position:absolute;inset:0;perspective:520px;animation:p3idle 3.2s ease-in-out .9s infinite}
+.p3.shk{animation:p3shk .28s ease-in-out infinite}
+.p3.open,.p3.rise{animation:none;transform:rotateX(8deg)}
+@keyframes p3fly{0%{transform:translateY(-420px) rotate(-30deg) rotateY(60deg) scale(.4);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes p3idle{0%,100%{transform:rotateY(-10deg) rotateX(4deg)}50%{transform:rotateY(10deg) rotateX(-2deg)}}
+@keyframes p3shk{25%{transform:rotate(-5deg) rotateY(-12deg)}75%{transform:rotate(5deg) rotateY(12deg)}}
+/* الفويل: لون أساسي + لمعة معدنية + انتفاخ الكيس */
+.p3front,.p3top,.p3back{position:absolute;left:0;right:0}
+.p3front,.p3top{background:linear-gradient(115deg,#3b1580 0%,#7b4bd6 30%,#c2185b 68%,#e0392b 100%)}
+.p3.rare .p3front,.p3.rare .p3top{background:linear-gradient(115deg,#7a4d00,#e8b923 35%,#fff3b0 52%,#d9a300 75%,#7a4d00)}
+.p3front{top:36px;bottom:0;z-index:5;border-radius:0 0 18px 18px;display:grid;place-items:center;overflow:hidden;
+ box-shadow:inset 0 0 0 3px rgba(255,213,79,.85),inset 14px 0 22px rgba(255,255,255,.18),inset -18px 0 26px rgba(0,0,0,.35),inset 0 -20px 26px rgba(0,0,0,.3);
+ clip-path:polygon(0 0,100% 0,100% 94%,95% 100%,90% 94%,85% 100%,80% 94%,75% 100%,70% 94%,65% 100%,60% 94%,55% 100%,50% 94%,45% 100%,40% 94%,35% 100%,30% 94%,25% 100%,20% 94%,15% 100%,10% 94%,5% 100%,0 94%);transition:border-radius .35s}
+.p3front::before{content:'';position:absolute;inset:16px 14px 22px;border:2px dashed rgba(255,236,170,.55);border-radius:12px}
+.p3foil{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.08) 55%,transparent 70%);background-size:260% 100%;animation:p3foil 3.2s ease-in-out infinite;mix-blend-mode:overlay;pointer-events:none}
+@keyframes p3foil{0%{background-position:130% 0}100%{background-position:-130% 0}}
+.p3logo{position:relative;font-family:Lalezar,LalezarL;font-size:84px;color:#ffd54f;text-shadow:0 4px 0 rgba(0,0,0,.3),0 0 22px rgba(255,213,79,.6);transition:transform .5s,opacity .5s}
+.p3.rare .p3logo{color:#fff;text-shadow:0 3px 0 #8a5a00}
+.p3lip{position:absolute;left:-2px;right:-2px;top:-1px;height:16px;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));opacity:0;transition:opacity .3s}
+.p3top{top:0;height:40px;z-index:6;border-radius:16px 16px 0 0;transform-origin:100% 100%;box-shadow:inset 0 0 0 3px rgba(255,213,79,.85);overflow:hidden;
+ clip-path:polygon(0 0,5% 6px,10% 0,15% 6px,20% 0,25% 6px,30% 0,35% 6px,40% 0,45% 6px,50% 0,55% 6px,60% 0,65% 6px,70% 0,75% 6px,80% 0,85% 6px,90% 0,95% 6px,100% 0,100% 100%,0 100%)}
+.p3back{top:36px;bottom:6px;left:5px;right:5px;z-index:1;border-radius:14px 14px 16px 16px;background:linear-gradient(#1c0838,#3b1580 60%,#2a0f4f);box-shadow:inset 0 14px 22px rgba(0,0,0,.65);transition:top .45s cubic-bezier(.2,.9,.3,1.3)}
+.p3.rare .p3back{background:linear-gradient(#3d2600,#7a4d00 60%,#4f3200)}
+.p3edge{position:absolute;left:0;right:0;top:-5px;height:8px;background:inherit;clip-path:polygon(0 100%,5% 0,10% 100%,15% 0,20% 100%,25% 0,30% 100%,35% 0,40% 100%,45% 0,50% 100%,55% 0,60% 100%,65% 0,70% 100%,75% 0,80% 100%,85% 0,90% 100%,95% 0,100% 100%);filter:brightness(1.6)}
+.p3mouth{position:absolute;left:8px;right:8px;top:30px;height:22px;z-index:2;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,#000 0%,#14052a 55%,rgba(20,5,42,0) 75%);opacity:0;transform:scaleY(.2);transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.p3glow{position:absolute;left:50%;top:38px;width:10px;height:10px;margin-left:-5px;z-index:3;border-radius:50%;background:radial-gradient(circle,#fff8d0,rgba(255,213,79,.9) 30%,rgba(255,213,79,0) 70%);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1),opacity .4s}
+.p3shadow{position:absolute;left:12%;right:12%;bottom:-16px;height:16px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);z-index:0;transform:translateZ(-1px)}
+/* الكارت جوه الكيس: سُمك حقيقي + لمعة + ظل */
+.p3prize{position:absolute;left:20px;right:20px;top:48px;height:148px;z-index:4;transform:translateY(0) rotateX(0);opacity:0}
+.p3card{position:absolute;inset:0;border-radius:14px;background:radial-gradient(circle at 50% 30%,#fff,#ffe9b8 60%,#f6c860);border:3px solid #ffd54f;display:grid;place-items:center;transform-style:preserve-3d;
+ box-shadow:0 1px 0 #e0a800,0 2px 0 #d39b00,0 3px 0 #c58f00,0 4px 0 #b58300,0 5px 0 #a57600,0 14px 22px rgba(0,0,0,.45),0 0 26px rgba(255,213,79,.7)}
+.p3.rare .p3card{background:radial-gradient(circle at 50% 30%,#fffdf0,#fff1a8 55%,#f2c230)}
+.p3card::after{content:'';position:absolute;inset:6px;border-radius:10px;border:1.5px solid rgba(201,138,0,.35)}
+.p3ic{font-style:normal;font-size:60px;line-height:1;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3));transform:translateZ(18px)}
+.p3ic .av{width:80px;height:80px;border:0}
+.p3sh{position:absolute;inset:0;border-radius:11px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);background-size:260% 100%;background-position:130% 0}
+/* القص */
+.p3cut{position:absolute;top:36px;right:0;left:0;height:4px;z-index:7;pointer-events:none}
+.p3cut b{position:absolute;right:0;top:0;height:4px;width:0;background:#fff;border-radius:4px;box-shadow:0 0 10px #fff,0 0 22px #ffd54f}
+.p3cut span{position:absolute;right:-14px;top:-15px;font-size:28px;opacity:0;transform:scaleX(-1)}
+.p3.cut .p3cut b{animation:cutw .6s cubic-bezier(.4,0,.6,1) forwards}
+.p3.cut .p3cut span{animation:cuts .6s cubic-bezier(.4,0,.6,1) forwards}
+/* الفتح: الطرف بيطير، والكيس بيتفتح ويبان جواه */
+.p3.open .p3top{animation:p3topf .8s cubic-bezier(.2,.8,.3,1) forwards}
+.p3.open .p3cut{opacity:0;transition:opacity .2s}
+.p3.open .p3back{top:22px}
+.p3.open .p3mouth{opacity:1;transform:scaleY(1)}
+.p3.open .p3lip{opacity:1}
+.p3.open .p3front{border-radius:50% 50% 18px 18px/12px 12px 18px 18px}
+.p3.open .p3glow{opacity:1;transform:scale(12,4)}
+.p3.open .p3prize{opacity:1}
+@keyframes p3topf{0%{transform:none}30%{transform:translate(-10px,-30px) rotate(-12deg) rotateY(30deg)}100%{transform:translate(-110px,-170px) rotate(-70deg) rotateY(180deg);opacity:0}}
+/* الطلوع: الكارت بيتزق من جوه الكيس لفوق وبيلف ثلاثي الأبعاد */
+.p3.rise .p3prize{animation:p3rise 1.25s cubic-bezier(.22,.9,.28,1.12) forwards}
+.p3.rise .p3sh{animation:pinsh 1s .8s ease-out}
+.p3.rise .p3logo{transform:translateY(16px) scale(.85);opacity:.35}
+.p3.rise .p3glow{transform:scale(16,9);opacity:.85}
+@keyframes p3rise{0%{transform:translateY(0) rotateX(0)}12%{transform:translateY(8px) rotateX(-6deg) scale(.98)}45%{transform:translateY(-95px) rotateX(18deg) rotateY(-16deg)}72%{transform:translateY(-150px) rotateX(-6deg) rotateY(12deg) scale(1.08)}86%{transform:translateY(-138px) rotateX(3deg) rotateY(-5deg) scale(1.04)}100%{transform:translateY(-142px) rotateX(0) rotateY(0) scale(1.06)}}
+.p3w:has(.p3.gone){transition:transform .6s cubic-bezier(.5,0,.7,.4),opacity .6s;transform:translateY(120px) scale(.85);opacity:0}
+.p3.gone .p3prize{opacity:0;transition:opacity .35s}
+.p3.gone{transition:opacity .6s;opacity:0}
 </style>
 </head>
 <body>
@@ -2398,12 +2463,21 @@ function boxFX(o){const d=fxShell('bx'+(o.big?' big':'')+(o.small?' sm':''));con
     fxAt(250,()=>burst(st,25,{r:120}));fxAt(420,()=>{bx.classList.add('gone');pz.classList.add('in');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'))});fxAt(900+(o.items||[]).length*120,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
   fxAt(550,()=>bx.classList.add('s1'));fxAt(1300,()=>bx.classList.add('s2'));fxAt(2000,open);d.addEventListener('click',open)}
 function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));const st=d.querySelector('.stg');
-  const it0=(o.items||[])[0]||{};st.insertAdjacentHTML('beforeend',`<div class="pack ${o.rare?'rare':''}"><div class="pback"></div><div class="pzin"><i>${it0.av?`<span class="av t-legend">${avIn(it0.av)}</span>`:(it0.ic||'🎁')}</i><b></b></div><div class="pbody"><span class="plogo">?</span><i class="gsh"></i></div><div class="ptop"><i class="gsh"></i></div><div class="pcut"><b></b><span>✂️</span></div><div class="plight"></div></div>${pitsHTML(o.items)}`);
-  const pk=st.querySelector('.pack');let done=false;
-  const fin=()=>{pk.classList.add('cut','open','rise','gone');d.classList.add('lit');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));burst(st,o.rare?70:40,{r:o.rare?220:160});fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))};
+  const it0=(o.items||[])[0]||{};const icon=it0.av?`<span class="av t-legend">${avIn(it0.av)}</span>`:(it0.ic||'🎁');
+  st.insertAdjacentHTML('beforeend',`<div class="p3w"><div class="p3 ${o.rare?'rare':''}">
+    <div class="p3back"><i class="p3edge"></i></div><div class="p3mouth"></div><div class="p3glow"></div>
+    <div class="p3prize"><div class="p3card"><i class="p3ic">${icon}</i><b class="p3sh"></b></div></div>
+    <div class="p3front"><span class="p3logo">?</span><i class="p3foil"></i><i class="p3lip"></i></div>
+    <div class="p3top"><i class="p3foil"></i></div><div class="p3cut"><b></b><span>✂️</span></div><div class="p3shadow"></div>
+  </div></div>${pitsHTML(o.items)}`);
+  const pk=st.querySelector('.p3');let done=false;
+  const out=()=>fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note));
+  const fin=()=>{pk.classList.add('cut','open','rise','gone');d.classList.add('lit');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));burst(st,o.rare?70:40,{r:o.rare?220:160});out()};
   const skip=()=>{if(done)return;done=true;fxClear();fin()};
-  fxAt(900,()=>pk.classList.add('shk'));fxAt(1300,()=>{pk.classList.remove('shk');pk.classList.add('cut')});fxAt(1950,()=>pk.classList.add('open'));fxAt(2250,()=>pk.classList.add('rise'));fxAt(2900,()=>{d.classList.add('lit');burst(st,o.rare?60:34,{r:o.rare?200:150})});
-  fxAt(3500,()=>{if(done)return;done=true;pk.classList.add('gone');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));fxAt(900,()=>fxOut(d,o.title,`<p style="font-size:18px;margin:0">${o.txt}</p>`,o.btns,o.note))});
+  fxAt(950,()=>pk.classList.add('shk'));fxAt(1400,()=>{pk.classList.remove('shk');pk.classList.add('cut')});
+  fxAt(2000,()=>pk.classList.add('open'));fxAt(2350,()=>pk.classList.add('rise'));
+  fxAt(3050,()=>{d.classList.add('lit');burst(st,o.rare?60:34,{r:o.rare?200:150})});
+  fxAt(3800,()=>{if(done)return;done=true;pk.classList.add('gone');st.querySelectorAll('.pit').forEach(e=>e.classList.add('in'));out()});
   d.addEventListener('click',skip)}
 function cageBox(i,ok,big){return`<div class="cgw ${ok?'free':''} ${big?'big':''}"><span class="av l t-${TIER['k:'+i]}">${avIn('k:'+i)}</span>${ok?'<span class="cok">✓</span>':cageSVG(big)}</div>`}
 function cageSVG(big){const bars=Array.from({length:9},(_,k)=>{const x=10+k*11.25;return`<path d="M${x.toFixed(1)} 36V118" />`}).join(''),dome=Array.from({length:7},(_,k)=>{const x=16.5+k*12.8;return`<path d="M55 9Q${x.toFixed(1)} 14 ${x.toFixed(1)} 36" />`}).join('');
