@@ -1371,6 +1371,46 @@ body.hasnav #toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 #toast:not(.on){transform:translateY(calc(100% + 140px));opacity:0;pointer-events:none}
 .lbxp .xpdot{top:-24px;inset-inline-end:0}
 .btn.b{color:#fff!important}
+/* 🪧 هيدر الصفحات الموحّد */
+.pgh{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:14px;border-radius:24px;background:linear-gradient(140deg,var(--tint),var(--card) 70%);box-shadow:inset 0 0 0 1.5px var(--line),var(--sh1);position:relative;overflow:hidden}
+.pgh::after{content:'';position:absolute;inset-inline-end:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--red) 14%,transparent),transparent 70%);pointer-events:none}
+.pgi{width:54px;height:54px;flex:none;display:grid;place-items:center;font-size:28px;border-radius:18px;background:var(--heroG);box-shadow:0 4px 0 var(--redd),0 6px 14px color-mix(in srgb,var(--red) 30%,transparent)}
+.pgi svg{width:36px;height:36px}
+.pgt{flex:1;min-width:0;position:relative;z-index:1}.pgt h2{font-size:clamp(24px,6vw,32px);margin:0}.pgt small{display:block;color:var(--mute);font-size:13px;line-height:1.5;margin-top:2px}
+.pgx{display:flex;gap:6px;align-items:center;position:relative;z-index:1}
+/* الإعدادات */
+.sgrp{margin-bottom:14px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line),var(--sh1);overflow:hidden}
+.sgh{padding:12px 16px 4px;font-weight:900;font-size:13px;color:var(--mute)}
+.srw{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}
+div.srw{cursor:default}
+.srw+.srw{border-top:1.5px solid color-mix(in srgb,var(--line) 70%,transparent)}
+button.srw:active{background:var(--tint)}
+.srw.col{flex-wrap:wrap}.srw.col .seg{flex-basis:100%;margin-top:4px}
+.sri{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:20px;border-radius:13px;background:color-mix(in srgb,var(--c) 16%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 30%,transparent)}
+.srt{flex:1;min-width:0}.srt b{display:block;font-size:15.5px}.srt small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45}
+.srch{font-style:normal;font-size:22px;color:var(--mute)}
+/* تبويبات المجموعات */
+.gtabs{background:color-mix(in srgb,var(--card) 85%,transparent);box-shadow:inset 0 0 0 1.5px var(--line),var(--sh1);border:0}
+.gtb.on{background:var(--heroG);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--red) 30%,transparent)}
+/* اختصارات الرئيسية */
+.qnav{gap:8px}.qnav button{border:0;border-radius:18px;padding:10px 2px 8px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line),var(--sh1)}
+.qnav button span{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--tint);font-size:20px;margin-bottom:2px}
+.qnav button span svg{width:28px;height:28px}
+.frsvg{width:1em;height:1em;vertical-align:middle}
+.gic .frsvg{width:30px;height:30px}
+/* المليون بنسخة فاتحة شيك (ستوديو أزرق ودهبي فاتح) */
+body.milth{background:radial-gradient(ellipse at 50% -10%,#dfe6ff 0%,#eef1ff 45%,#f7f8ff 100%) fixed;color:#1e1b4b}
+body.milth .top{background:linear-gradient(90deg,#4338ca,#6366f1);box-shadow:0 3px 0 #c9a227}
+body.milth .card{background:linear-gradient(180deg,#ffffff,#f1f3ff);border:2px solid #e2c15a;color:#1e1b4b;box-shadow:0 6px 18px rgba(67,56,202,.10)}
+body.milth .mute,body.milth .small.mute{color:#5b5fa8}
+body.milth .btn.g{background:#e0e7ff;color:#1e1b4b;box-shadow:0 4px 0 #a5b4fc}body.milth .btn.b{background:#4f46e5}
+body.milth .qq{background:linear-gradient(180deg,#5b5ff0,#3730a3);color:#fff}
+body.milth input[type=text]{background:#fff;color:#1e1b4b;border-color:#e2c15a}body.milth .tbar{background:#e0e7ff}
+.mtitle{color:#b7860b;text-shadow:none}.mgold{color:#b7860b}.mlogo{filter:drop-shadow(0 6px 10px rgba(183,134,11,.35))}
+.mrules span{background:#eef1ff;border-color:#c7d2fe;color:#1e1b4b}
+.mlad span{background:#eef1ff;border-color:#c7d2fe;color:#3730a3}.mlad span.safe{border-color:#e2c15a;color:#1e1b4b;background:#fff8e1}
+.genie{background:linear-gradient(135deg,color-mix(in srgb,#a855f7 22%,var(--card)),color-mix(in srgb,#6366f1 16%,var(--card)));color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#a855f7 35%,var(--line)),var(--sh1)}.genie h2{color:#7c3aed}
+.genie .gnl{background:color-mix(in srgb,#7c3aed 9%,transparent)}.genie .gnl b{color:#7c3aed}
 </style>
 </head>
 <body>
@@ -1796,7 +1836,7 @@ function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HAR
 let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
-function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;SCR=name;const mn=app();mn.innerHTML=html;mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{bnavDraw()}catch(e){}window.scrollTo(0,0)}
+function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;SCR=name;const mn=app();mn.innerHTML=html;mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}window.scrollTo(0,0)}
 
 let TDT='';
 function home(){
@@ -1804,7 +1844,7 @@ function home(){
   const L=lvl(P.xp),gc=giftCard(),ms=msInit(),msOk=ms.ids.some((id,j)=>!ms.got[j]&&mProg(j)>=MPOOL[id].n)||(ms.got.every(Boolean)&&!ms.bonus);
   const T=[['gift','🎁','الهدية',gc,P.gift&&P.gift.last!==today()],['myst','🃏','الكارت',mystCard(),!mystLeft()],['msn','🎯','المهام',missionCard(),msOk],['q','❓','السؤال',qotdCard(),!(P.qotd||{})[today()]],['f','💡','المعلومة',factCard(),!(P.fact||{})[today()]]];
   const act=T.some(t=>t[0]===TDT)?TDT:(T.find(t=>t[4])||T[0])[0],nReady=T.filter(t=>t[4]).length;
-  const F=[['setup','bots','🤖','ضد الكمبيوتر','5 مستويات','#ff6b5b','#e0392b'],['online','','🌐','أونلاين','العب مع صحابك','#2ec4b6','#0f8a7e'],['gx','',gxLogo().replace('class="gxlg"','class="fic"'),'صفّها!','إكس أو وبينجو','#ffb547','#f07b14'],['wordle','',wdLogo().replace('class="wdlg"','class="fic"'),'حزّر فزّر','خمّن الكلمة','#8b7bff','#5b45e0']];
+  const F=[['setup','bots','🤖','ضد الكمبيوتر','5 مستويات','#ff6b5b','#e0392b'],['online','','🌐','أونلاين','العب مع صحابك','#2ec4b6','#0f8a7e'],['gx','',gxLogo().replace('class="gxlg"','class="fic"'),'صفّها!','إكس أو و بينجو','#ffb547','#f07b14'],['wordle','',wdLogo().replace('class="wdlg"','class="fic"'),'حزّر فزّر','خمّن الكلمة','#8b7bff','#5b45e0']];
   show(`${boxAvail()>0?`<div class="alertb"><span>🎁</span><div><b>صندوق فوز جاهز!</b><small>كسبت ${P.wins} ماتش</small></div><button class="btn y sm" data-act="boxes">افتحه</button></div>`:''}
   ${P.scodeNew?`<div class="alertb"><span>🔑</span><div><b>الكود السري بتاعك اتغيّر</b><small>اضغط تشوف الكود الجديد</small></div><button class="btn y sm" data-act="backup">شوفه</button></div>`:''}${chalBanner()}
   <section class="lobby">
@@ -1813,25 +1853,25 @@ function home(){
     <button type="button" class="lbxp" data-act="road" aria-label="طريق المستويات">${lvCan().length?`<span class="xpdot">${lvCan().length}</span>`:''}<span class="lbbar"><i style="width:${L.pct}%"></i></span><small>${P.xp} XP${L.nx?' / '+L.nx:''} · 🛣 الطريق</small></button>
     <div class="lbst"><span>🔑 ${P.keys||0}</span><span>🏆 ${P.wins||0} فوز</span>${dxpOn()?'<span class="dxpm">⚡×2 XP</span>':''}</div></div>
   </section>
-  <button type="button" class="playbig" data-act="playhub"><span class="pbic">▶</span><span class="pbtx"><b>العب</b><small>اختار من كل الأوضاع</small></span><span class="pbsp" aria-hidden="true">✦</span></button>
+  <button type="button" class="playbig" data-act="playhub"><span class="pbic">▶</span><span class="pbtx"><b>العب</b><small>يلا بينا، كل الألعاب مستنياك</small></span></button>
   <div class="feat">${F.map(f=>`<button type="button" class="fcard" data-act="${f[0]}" ${f[1]?`data-arg="${f[1]}"`:''} style="--a:${f[5]};--b:${f[6]}"><span class="fico">${f[2]}</span><b>${f[3]}</b><small>${f[4]}</small></button>`).join('')}</div>
   <div class="shh"><h3>☀️ النهارده</h3>${nReady?`<span class="shb">${nReady} جاهز</span>`:''}</div>
   <div class="today"><div class="tdtabs" role="tablist">${T.map(t=>`<button type="button" role="tab" class="${t[0]===act?'on':''}" data-act="tdt" data-arg="${t[0]}"><span>${t[1]}</span>${t[2]}${t[4]?'<i class="tdd"></i>':''}</button>`).join('')}</div>
    ${T.map(t=>`<div class="tdp" data-tp="${t[0]}" ${t[0]===act?'':'hidden'}>${t[3]}</div>`).join('')}</div>
   <div class="shh"><h3>🧭 اكتشف</h3></div>
   <div class="disc">${[['avatars','','🛍','المتجر','سكنات وصناديق'],['clan','',P.clan&&P.clan.logo&&CLK[P.clan.logo]?clanEmb(P.clan.logo,34):P.clan?esc(P.clan.em):'🛡',P.clan?esc(P.clan.name):'العشيرة',P.clan?P.clan.members.length+' أعضاء':(P.cinv||[]).length?'🔔 دعوة':'جروب صحابك'],['cages','','🔒','الأقفاص','🔑 '+(P.keys||0)],['genie','','🧞','الجني','كلمات بأي حرف'],['boxes','','🎁','صناديق الفوز',boxAvail()>0?'🔔 جاهز':'فاضل '+(5-P.wins%5)+' فوز'],['season','','🏆','الموسم',(()=>{try{seasonInit();return sPts()+'/100'}catch(e){return''}})()],['notebook','','📒','الدفتر',(P.nb||[]).length+' كلمة'],['board','','🌍','الترتيب','دوري الأسبوع'],['achs','','🏅','الإنجازات','اكسب عملات']].map(d=>`<button type="button" class="dtile" data-act="${d[0]}"${d[1]?` data-arg="${d[1]}"`:''}><span class="dic">${d[2]}</span><b>${d[3]}</b><small>${d[4]}</small></button>`).join('')}</div>
-  <div class="qnav"><button data-act="frames"><span>🖼</span><b>الإطارات</b></button><button data-act="themes"><span>🎨</span><b>الألوان</b></button><button data-act="cats" data-arg="home"><span>🗂</span><b>الخانات</b></button><button data-act="rules"><span>📜</span><b>القواعد</b></button><button data-act="tutlist"><span>🎬</span><b>الشرح</b></button><button data-act="help"><span>💬</span><b>المساعد</b></button><button data-act="friends"><span>🤝</span><b>أصدقائي</b></button><button data-act="settings"><span>⚙️</span><b>الإعدادات</b></button></div>`,'home');
+  <div class="qnav"><button data-act="frames"><span>🖼</span><b>الإطارات</b></button><button data-act="themes"><span>🎨</span><b>الألوان</b></button><button data-act="cats" data-arg="home"><span>🗂</span><b>الخانات</b></button><button data-act="rules"><span>📜</span><b>القواعد</b></button><button data-act="tutlist"><span>🎬</span><b>الشرح</b></button><button data-act="help"><span>💬</span><b>المساعد</b></button><button data-act="friends"><span>${FRSVG}</span><b>أصدقائي</b></button><button data-act="settings"><span>⚙️</span><b>الإعدادات</b></button></div>`,'home');
 }
 function playHub(){const dd=P.daily[today()];
   const G=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
-  show(`<div class="phead"><h2>🎮 العب</h2><small>اختار الوضع اللي على مزاجك</small></div>
+  show(`<div class="phead"><h2>🎮 العب</h2><small>اختار اللعبة اللي على مزاجك</small></div>
   <div class="shh"><h3>🚌 أتوبيس كومبليت</h3></div><div class="ggrid">
    ${G('setup','solo','⏱','مع نفسك','حطّم رقمك ('+P.soloBest+')','#8b5cf6')}${G('setup','bots','🤖','ضد الكمبيوتر','5 مستويات','#ef4444')}
    ${G('setup','local','👥','على نفس الموبايل','الحرف مخفي','#3b82f6')}${G('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
-   ${G('online','','🌐','أونلاين','غرفة بكود','#14b8a6')}${G('friends','','🤝','أصدقائي',((P.freq||[]).length?'🔔 '+P.freq.length+' طلب · ':'')+P.fr.length+' أصدقاء','#84cc16')}
+   ${G('online','','🌐','أونلاين','غرفة بكود','#14b8a6')}${G('friends','',FRSVG,'أصدقائي',((P.freq||[]).length?'🔔 '+P.freq.length+' طلب · ':'')+P.fr.length+' أصدقاء','#84cc16')}
    ${G('setup','train','🎓','التدريب','من غير وقت','#0ea5e9')}${G('setup','mix','🎲','الجيم العشوائي','كل خانة بحرف','#f97316')}</div>
   <div class="shh"><h3>🔥 ألعاب سريعة</h3></div><div class="ggrid">
-   ${G('gx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو وبينجو','#f59e0b')}${G('wordle','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','خمّن الكلمة','#6366f1')}
+   ${G('gx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}${G('wordle','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','خمّن الكلمة','#6366f1')}
    ${G('chain','','🔗','السلسلة','أطول '+((P.st||{}).chainBest||0),'#10b981')}${G('lightning','','⚡','سرعة البرق','أعلى '+((P.st||{}).lightBest||0),'#eab308')}
    ${G('arena','','⚔','الساحة','معارك السرعة','#e11d48')}${P.kids?'':G('rescue','','🆘','أنقذه!',SCN.length+' نوع خطر','#f43f5e')}</div>
   <div class="shh"><h3>🏆 تحديات وجوايز</h3></div><div class="ggrid">
@@ -2750,16 +2790,27 @@ async function updCheck(){UPD={st:'busy'};updDraw();
   updDraw()}
 function updGet(){try{const w=window.open(APK_URL,'_blank');if(!w)location.href=APK_URL}catch(e){location.href=APK_URL}toast('⬇️ بدأ التحميل… افتح الملف لما يخلص')}
 function settings(){
-  show(`<h2 style="margin-bottom:12px">⚙️ الإعدادات</h2>
+  const R=(ic,c,t,d,ctl,act,arg)=>`<${act?`button type="button" data-act="${act}"${arg?` data-arg="${arg}"`:''}`:'div'} class="srw"><span class="sri" style="--c:${c}">${ic}</span><span class="srt"><b>${t}</b>${d?`<small>${d}</small>`:''}</span>${ctl||'<i class="srch">‹</i>'}</${act?'button':'div'}>`;
+  const T=(on,act,arg,lbl)=>`<button class="tgl ${on?'on':''}" data-act="${act}"${arg?` data-arg="${arg}"`:''} aria-pressed="${!!on}" aria-label="${lbl}"><i></i></button>`;
+  show(`<h2>⚙️ الإعدادات</h2><p class="small mute">ظبّط اللعبة على مزاجك</p>
   <div class="updc" id="updc">${updHTML()}</div>
-  <div class="card"><div class="row sp"><div style="flex:1"><h3>🧸 وضع الصغيرين</h3><p class="small mute" style="margin:4px 0 0">خانات أسهل، خط أكبر، وقت أطول بنص المدة، من غير الحروف الصعبة ومن غير «أنقذه!».</p></div><button class="tgl ${P.kids?'on':''}" data-act="kids" aria-pressed="${!!P.kids}"><i></i></button></div></div>
-  <div class="card"><div class="row sp"><div style="flex:1"><h3>🔤 الحروف الصعبة</h3><p class="small mute" style="margin:4px 0 0">ث ذ ض ظ في الجولات العشوائية.</p></div><button class="tgl ${P.set.hard?'on':''}" data-act="hardtg" aria-pressed="${!!P.set.hard}"><i></i></button></div></div>
-  <button class="btn b w" style="margin-bottom:12px" data-act="backup">☁️ النسخة الاحتياطية (احفظ تقدمك)</button>
-  <div class="grid2"><button class="btn g" data-act="themes">🎨 الألوان</button><button class="btn g" data-act="avatars">🦊 الأفاتار</button><button class="btn g" data-act="profile">👤 حسابي</button><button class="btn g" data-act="rules">📜 القواعد</button><button class="btn g" data-act="tutlist">🎬 الشرح</button><button class="btn g" data-act="help">💬 المساعدة</button><button class="btn g" data-act="feedback">📝 شكوى أو اقتراح</button></div>
-  <div class="card"><div class="row sp"><div style="flex:1"><h3>🤫 الكلمة السرية</h3><p class="small mute" style="margin:4px 0 0">كلمة مخفية في كل جولة، واللي يكتبها ياخد +50. مقفولة تلقائيًا.</p></div><button class="chip ${P.set.secret===true?'on':''}" data-act="secretset">${P.set.secret===true?'مفتوحة':'مقفولة'}</button></div></div><div class="card"><div class="row sp"><div style="flex:1"><h3>📱 وضع الشاشات الصغيرة</h3><p class="small mute" style="margin:4px 0 0">لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك: بيضغط العناصر ويكبّر الأزرار الصغيرة. مقفول تلقائيًا.</p></div><button class="tgl ${P.set.compact?'on':''}" data-act="settg" data-arg="compact" aria-label="وضع الشاشات الصغيرة"><i></i></button></div></div>
-  <div class="card"><h3>🔠 حجم الخط</h3><p class="small mute" style="margin:4px 0 8px">بيكبّر اللعبة كلها عشان القراية تبقى أسهل.</p><div class="seg">${[['1','عادي'],['2','كبير'],['3','كبير جدًا']].map(([k,t])=>`<button type="button" class="${String(P.set.fs||1)===k?'on':''}" data-act="fsset" data-arg="${k}" style="font-size:${12+(+k)*2}px">${t}</button>`).join('')}</div></div>
-  <div class="card"><div class="row sp"><div style="flex:1"><h3>🎤 الإجابة بالصوت</h3><p class="small mute" style="margin:4px 0 0">بيظهر زرار 🎤 جنب خانة الإجابة: دوس عليه وخليك ضاغط وإنت بتقول الكلمة، وسيبه لما تخلص. اللعبة مش بتسمع غير وإنت ضاغط. مقفولة تلقائيًا.</p></div><button class="tgl ${P.set.voice?'on':''}" data-act="settg" data-arg="voice" aria-label="الإجابة بالصوت"><i></i></button></div></div>
-  <button class="btn g w" style="margin-top:12px" data-act="rights">📜 حقوق الملكية</button><p class="small mute center" style="margin-top:16px">اللعبة من غير أي أصوات أو موسيقى.</p>`,'settings');}
+  <div class="sgrp"><div class="sgh">🎮 اللعب</div>
+   ${R('🧸','#f59e0b','وضع الصغيرين','خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!».',T(P.kids,'kids','','وضع الصغيرين'))}
+   ${R('🔤','#3b82f6','الحروف الصعبة','ث ذ ض ظ في الجولات العشوائية.',T(P.set.hard,'hardtg','','الحروف الصعبة'))}
+   ${R('🤫','#8b5cf6','الكلمة السرية','كلمة مخفية في كل جولة، واللي يكتبها ياخد +50.',`<button class="chip ${P.set.secret===true?'on':''}" data-act="secretset">${P.set.secret===true?'مفتوحة':'مقفولة'}</button>`)}
+   ${R('🎤','#ef4444','الإجابة بالصوت','دوس على 🎤 وخليك ضاغط وإنت بتقول الكلمة، وسيبه لما تخلص.',T(P.set.voice,'settg','voice','الإجابة بالصوت'))}</div>
+  <div class="sgrp"><div class="sgh">👀 الشكل والقراية</div>
+   ${R('🎨','#ec4899','ألوان اللعبة',(PALS.find(x=>x[0]===(P.pal||'auto'))||PALS[0])[1],'','themes')}
+   <div class="srw col"><span class="sri" style="--c:#14b8a6">🔠</span><span class="srt"><b>حجم الخط</b><small>بيكبّر اللعبة كلها عشان القراية تبقى أسهل.</small></span><div class="seg">${[['1','عادي'],['2','كبير'],['3','كبير جدًا']].map(([k,t])=>`<button type="button" class="${String(P.set.fs||1)===k?'on':''}" data-act="fsset" data-arg="${k}" style="font-size:${12+(+k)*2}px">${t}</button>`).join('')}</div></div>
+   ${R('📱','#64748b','وضع الشاشات الصغيرة','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',T(P.set.compact,'settg','compact','وضع الشاشات الصغيرة'))}</div>
+  <div class="sgrp"><div class="sgh">👤 حسابك</div>
+   ${R('☁️','#2563eb','النسخة الاحتياطية','احفظ تقدمك وترجّعه على أي موبايل','','backup')}
+   ${R('🪪','#0ea5e9','حسابي','إحصائياتك واسمك','','profile')}
+   ${R('🦊','#f97316','الأفاتار','غيّر شكلك أو حط صورتك','','avatars')}</div>
+  <div class="sgrp"><div class="sgh">💡 مساعدة</div>
+   ${R('📜','#e11d48','القواعد','','','rules')}${R('🎬','#a855f7','الشرح خطوة بخطوة','','','tutlist')}${R('💬','#06b6d4','اسأل المساعد','','','help')}${R('📝','#84cc16','شكوى أو اقتراح','ابعت للمطوّر','','feedback')}</div>
+  <div class="sgrp">${R('©️','#78716c','حقوق الملكية','','','rights')}</div>
+  <p class="small mute center" style="margin-top:12px">اللعبة من غير أي أصوات أو موسيقى.</p>`,'settings');}
 
 /* ====== الحيوانات النادرة (رسومات خاصة) ====== */
 const RARES=[
@@ -2895,7 +2946,7 @@ const MODES=[
   steps:[['كروت القوة','بتظهر تحت العداد وإنت بتلعب.',()=>`<div class="mock">${Object.values(CARDS).slice(0,3).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`],['الدفتر','راجع الكلمات بكروت تقلبها.',()=>mk.big('📒')],['الجني','10 بحث في اليوم، ونفس البحث تاني ببلاش.',()=>mkx.bar(70,'🔍 فاضلك 7 من 10 بحث النهارده')]]},
  {id:'settings',ic:'⚙️',n:'الإعدادات المفيدة',rules:['📱 وضع الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة.','🔠 حجم الخط: عادي، كبير، كبير جدًا.','🎤 الإجابة بالصوت: دوس على 🎤 وخليك ضاغط وإنت بتتكلم، وسيبه لما تخلص.','🧸 وضع الصغيرين، 🔤 الحروف الصعبة، 🤫 الكلمة السرية.','كل دول مقفولين تلقائيًا وتفتحهم لو محتاجهم.'],
   steps:[['الشاشات الصغيرة','لو حاجة خارجة عن الشاشة شغّله.',()=>mkx.sw('📱 وضع الشاشات الصغيرة')],['حجم الخط','اختار الحجم المريح ليك.',()=>`<div class="mock"><div class="seg"><button style="pointer-events:none">عادي</button><button class="on" style="pointer-events:none">كبير</button><button style="pointer-events:none">كبير جدًا</button></div></div>`],['الصوت','زرار 🎤 بيظهر جنب خانة الإجابة. اضغط وخليك ضاغط واتكلم.',()=>mk.big('🎤')]]},
- {id:'gx',ic:'🔥',n:'صفّها! (إكس أو وبينجو)',rules:['لوحة مربعات، كل مربع فيه خانة وحرف مختلف. إكس أو 3×3، وبينجو 4×4.','كل واحد بدوره يختار المربع اللي عايزه ويكتب كلمة صح عشان المربع ياخد علامته.','الإجابة بتتراجع بالقاموس والبحث الذكي زي باقي اللعبة. لو اتحسبت غلط اضغط «✋ اعتراض» والحكم الذكي يراجعها.','لو غلط فعلًا أو الوقت خلص المحاولة بتروح، والمربع بيفضل فاضي بنفس سؤاله، والدور بيروح لمنافسك.','في إكس أو أول واحد يصفّ 3 ورا بعض يكسب، وفي البينجو 4 ورا بعض (صف أو عمود أو قطري).','تقدر تلعب ضد الكمبيوتر، أو مع صاحبك على نفس الموبايل، أو أونلاين، وبمستوى أسئلة من مبتدئ لأسطوري، وبوقت أو من غير وقت.'],steps:[['اللوحة','كل مربع فيه خانة وحرف مختلف. إكس أو 3×3، وبينجو 4×4.',()=>mkx.ui(`<div class="tgx">${[['ق','حيوان'],['م','بلد'],['س','اسم ولد'],['ف','فاكهة'],['ب','أكلة'],['ر','جماد'],['ك','مهنة'],['ت','نبات'],['ل','لون']].map(([l,c],i)=>`<span class="tgc ${i===4?'sel':''}"><b>${l}</b><small>${c}</small></span>`).join('')}</div>`)],
+ {id:'gx',ic:'🔥',n:'صفّها! (إكس أو و بينجو)',rules:['لوحة مربعات، كل مربع فيه خانة وحرف مختلف. إكس أو 3×3، وبينجو 4×4.','كل واحد بدوره يختار المربع اللي عايزه ويكتب كلمة صح عشان المربع ياخد علامته.','الإجابة بتتراجع بالقاموس والبحث الذكي زي باقي اللعبة. لو اتحسبت غلط اضغط «✋ اعتراض» والحكم الذكي يراجعها.','لو غلط فعلًا أو الوقت خلص المحاولة بتروح، والمربع بيفضل فاضي بنفس سؤاله، والدور بيروح لمنافسك.','في إكس أو أول واحد يصفّ 3 ورا بعض يكسب، وفي البينجو 4 ورا بعض (صف أو عمود أو قطري).','تقدر تلعب ضد الكمبيوتر، أو مع صاحبك على نفس الموبايل، أو أونلاين، وبمستوى أسئلة من مبتدئ لأسطوري، وبوقت أو من غير وقت.'],steps:[['اللوحة','كل مربع فيه خانة وحرف مختلف. إكس أو 3×3، وبينجو 4×4.',()=>mkx.ui(`<div class="tgx">${[['ق','حيوان'],['م','بلد'],['س','اسم ولد'],['ف','فاكهة'],['ب','أكلة'],['ر','جماد'],['ك','مهنة'],['ت','نبات'],['ل','لون']].map(([l,c],i)=>`<span class="tgc ${i===4?'sel':''}"><b>${l}</b><small>${c}</small></span>`).join('')}</div>`)],
  ['اختار وجاوب','في دورك اضغط على المربع اللي عايزه واكتب كلمة صح. جرّب هنا: أكلة بحرف «ب».',()=>`<div class="mock"><div class="row" style="flex-wrap:nowrap"><input class="tryin" data-cat="food" data-l="ب" placeholder="أكلة بحرف ب…" style="flex:1"></div><div class="tryout small" style="margin-top:6px"></div></div>`],
  ['علامتك','لو صح المربع بياخد علامتك (X أو O، أو ختم الأفاتار في البينجو). لو غلط تقدر تعترض، ولو غلط فعلًا الدور بيروح لمنافسك والمربع بيفضل فاضي.',()=>mkx.ui(`<div class="tgx">${['x','o','x','','x','o','o','',''].map((m,i)=>`<span class="tgc ${m?'own '+m:''} ${[0,4].includes(i)?'win':''}">${m==='x'?'<i class="tx">✕</i>':m==='o'?'<i class="to">◯</i>':'<b>?</b>'}</span>`).join('')}</div>`)],
  ['صفّها!','أول واحد يصفّ 3 ورا بعض في إكس أو (أو 4 في البينجو) يكسب. ضد الكمبيوتر، أو صاحبك جنبك، أو أونلاين، وبمستوى الأسئلة اللي تختاره.',()=>mkx.opts()]]},
@@ -3103,7 +3154,7 @@ function friends(){
   const share=`ضيفني في Stop! It's Complete 🛑✅ كودي: ${P.id}`,rq=(P.freq||[]),out=(P.fout||[]),rc=(P.recent||[]);
   const tabs=[['list','أصدقائي',P.fr.length],['req','الطلبات',rq.length],['recent','لعبت معاهم',rc.length],['add','إضافة',0],['chal','التحديات',0]];
   let body='';
-  if(FTAB==='list')body=P.fr.length?`<div class="fgrid">${P.fr.map(friendCard).join('')}</div><p class="small mute">اضغط «تحدي» واختار نوع اللعب، وصاحبك بتوصله دعوة فورًا لو متصل.</p>`:`<div class="card center"><div style="font-size:48px">🤝</div><p>لسه مفيش أصدقاء.</p><button class="btn y" data-act="ftab" data-arg="add">ضيف صاحب</button></div>`;
+  if(FTAB==='list')body=P.fr.length?`<div class="fgrid">${P.fr.map(friendCard).join('')}</div><p class="small mute">اضغط «تحدي» واختار نوع اللعب، وصاحبك بتوصله دعوة فورًا لو متصل.</p>`:`<div class="card center"><div style="font-size:48px">${FRSVG}</div><p>لسه مفيش أصدقاء.</p><button class="btn y" data-act="ftab" data-arg="add">ضيف صاحب</button></div>`;
   if(FTAB==='req')body=`${rq.length?rq.map(r=>`<div class="fcard"><span class="av l">${r.av?avIn(r.av):'🙂'}</span><div class="fmain"><b>${esc(r.name)}</b><span class="small mute" dir="ltr">${esc(r.id)}</span><span class="small">عايز يبقى صاحبك</span></div><div class="fact"><button class="btn k sm" data-act="facc" data-arg="${esc(r.id)}">✓ قبول</button><button class="btn g sm" data-act="frej" data-arg="${esc(r.id)}">✕ رفض</button></div></div>`).join(''):'<div class="card center mute">مفيش طلبات جديدة</div>'}
    ${out.length?`<h3 class="sec">طلبات إنت بعتها</h3>${out.map(o=>`<div class="fcard sm"><div class="fmain"><b>${esc(o.name||o.id)}</b><span class="small mute">${o.sent?'وصل، مستني يوافق':'هيتبعت أول ما يفتح اللعبة'}</span></div><button class="btn g sm" data-act="fcancel" data-arg="${esc(o.id)}">إلغاء</button></div>`).join('')}`:''}`;
   if(FTAB==='recent')body=rc.length?rc.map(p=>{const fr=P.fr.some(f=>f.id===p.id),pend=out.some(o=>o.id===p.id);return`<div class="fcard"><span class="av l">${p.av?avIn(p.av):'🙂'}</span><div class="fmain"><b>${esc(p.name)}</b><span class="small mute">لعبتوا مع بعض ${esc(p.d)}</span><span class="small">${h2hTxt(p.id)}</span></div><div class="fact">${fr?'<span class="badge k">صاحبك ✓</span>':pend?'<span class="badge off">الطلب اتبعت</span>':`<button class="btn y sm" data-act="freqto" data-arg="${esc(p.id)}|${esc(p.name)}">➕ طلب صداقة</button>`}</div></div>`}).join(''):'<div class="card center mute">لما تلعب أونلاين مع حد هيظهر هنا</div>';
@@ -4660,6 +4711,19 @@ Object.assign(A,{shopt:t=>{SHOPT=t;shop(t);window.scrollTo(0,0)},buyskin:a=>{con
  HSUG.push('إزاي أغيّر شكل العجلة؟','إيه اللي في صندوق الحظ؟','دبل XP بيعمل إيه؟','إزاي أفتح خانة مقفولة؟','إزاي أحط شعار للعشيرة؟','إيه هو درع السلسلة؟','المليون خلص أعمل إيه؟','إيه الفرق بين نادر وأسطوري؟');
  const og=A.hgo;A.hgo=x=>{if(String(x).startsWith('shopt:'))return shop(x.slice(6));return og(x)};
 }catch(e){console.error(e)}})();
+
+/* ====== 🪧 هيدر موحّد لكل الصفحات ====== */
+const PGNO=new Set(['home','playhub','avatars','rules','help','play','quick','sb','chwait','wordle','gxplay','mil','milend','tut','rights','profile','friends','road','spin']);
+const PGIC={settings:'⚙️',board:'🌍',achs:'🏅',themes:'🎨',nb:'📒',cages:'🔒',boxes:'🎁',season:'🏆',tutlist:'🎬',backup:'☁️',clan:'🛡',online:'🌐',arena:'⚔',journey:'🗺',cats:'🗂',setup:'🎮',genie:'🧞'};
+const FRSVG=`<svg viewBox="0 0 48 48" class="frsvg" aria-hidden="true"><defs><linearGradient id="frg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="frg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs><circle cx="17" cy="15" r="7" fill="url(#frg1)"/><path d="M4 40c0-8 6-14 13-14s13 6 13 14z" fill="url(#frg1)"/><circle cx="32" cy="17" r="6.5" fill="url(#frg2)"/><path d="M20 42c0-7 5.5-12.5 12-12.5S44 35 44 42z" fill="url(#frg2)"/><path d="M24 7l1.4 2.8 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z" fill="#fbbf24"/></svg>`;
+function pgHead(name){try{if(PGNO.has(name))return;const m=app();let el=m.firstElementChild;while(el&&(el.classList.contains('gtabs')||el.classList.contains('alertb')))el=el.nextElementSibling;if(!el)return;
+  let h2=null,extra=[];if(el.tagName==='H2')h2=el;else if(el.classList.contains('row')&&el.firstElementChild&&el.firstElementChild.tagName==='H2'){h2=el.firstElementChild;extra=[...el.children].slice(1)}
+  if(!h2)return;let html=h2.innerHTML.trim(),ic='';const re=/^(\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*)\s*/u,re2=/\s*(\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*)$/u;
+  let k=html.match(re);if(k){ic=k[1];html=html.slice(k[0].length)}else{k=html.match(re2);if(k){ic=k[1];html=html.slice(0,-k[0].length)}}
+  if(!ic)ic=PGIC[name]||'✨';const nx=el.nextElementSibling,sub=nx&&nx.tagName==='P'&&nx.classList.contains('mute')?nx:null;
+  const d=document.createElement('div');d.className='pgh';d.innerHTML=`<span class="pgi">${ic}</span><div class="pgt"><h2>${html}</h2>${sub?`<small>${sub.innerHTML}</small>`:''}</div>`;
+  if(extra.length){const x=document.createElement('div');x.className='pgx';extra.forEach(e=>x.appendChild(e));d.appendChild(x)}
+  el.replaceWith(d);if(sub)sub.remove()}catch(e){}}
 
 /* ====== 🧭 الشريط السفلي ====== */
 const BNAV=[['home','🏠','الرئيسية',['home']],['playhub','🎮','العب',['playhub']],['avatars','🛍','المتجر',['avatars']],['clan','🛡','العشيرة',['clan']],['profile','👤','حسابي',['l','profile']]];
