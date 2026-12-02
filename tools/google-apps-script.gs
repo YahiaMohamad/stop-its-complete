@@ -16,7 +16,7 @@
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 4; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 5; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
@@ -255,6 +255,8 @@ function judge_(d) {
       const mm = t.match(/"ok"\s*:\s*(true|false)/); if (mm) { v = mm[1] === 'true'; break; }
     } catch (x) { last = String(x); }
   }
+  // لو الحكم رفضها أو معرفش: نتأكد ببحث جوجل قبل ما نقول لأ
+  if (v !== true) { const g = grounded_(key, cat, L, w); if (g !== null) v = g; }
   if (v === null) return { ok: false, err: 'ai', detail: last };
   cache.put(ck, v ? '1' : '0', 21600);
   return { ok: true, v: v };
@@ -399,6 +401,29 @@ function aiBatch_(key, items) {
       const mm = t.match(/\[[\s\S]*\]/); if (!mm) continue;
       const a = JSON.parse(mm[0]);
       if (Array.isArray(a) && a.length === items.length) return a.map(v => v === true || v === 'true');
+    } catch (x) {}
+  }
+  return null;
+}
+
+
+/* حكم ببحث جوجل (Grounding): بيدوّر على الإنترنت فعلًا قبل ما يقرر */
+function grounded_(key, cat, L, w) {
+  if (!rl_('gr_all' + day_(), 1200)) return null;
+  const q = 'في لعبة أتوبيس كومبليت المصرية، الخانة «' + cat + '» والحرف «' + L + '». هل «' + w + '» إجابة حقيقية ومقبولة للخانة دي؟ ' +
+    'دوّر على الإنترنت للتأكد (اقبل العامية المصرية والأسماء والأكلات والماركات الحقيقية والإجابات المركبة المنطقية). رد بكلمة واحدة بس: نعم أو لا.';
+  const models = [PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean);
+  for (const m of models) {
+    try {
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + key, {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: q }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0, maxOutputTokens: 300 } })
+      });
+      if (r.getResponseCode() !== 200) continue;
+      const j = JSON.parse(r.getContentText());
+      const t = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(x => x.text || '').join('').trim();
+      if (/^\W*(نعم|أيوه|ايوه|yes)/i.test(t)) return true;
+      if (/^\W*(لا|no)\b/i.test(t) || /^\W*لا/.test(t)) return false;
     } catch (x) {}
   }
   return null;

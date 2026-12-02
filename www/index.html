@@ -806,6 +806,7 @@ const PHM={'ث':'س','ذ':'ز','ظ':'ز','ص':'س','ط':'ت','ض':'د','ق':'ك'
 function phon(w,q){const raw=String(w||'').trim(),n=key(raw);let o=n[0]||'';for(let i=1;i<n.length;i++){if(q&&'ق'.includes(n[i]))continue;let c=PHM[n[i]]||n[i];if('اويهء'.includes(c))continue;if(c!==o[o.length-1])o+=c}return o}
 const PQ={};function pqidx(d){if(PQ[d])return PQ[d];const m=new Map();D[d].split('،').forEach(w=>{const p=phon(w,1);if(p.length>=3&&!m.has(p))m.set(p,w.trim())});return PQ[d]=m}
 const PIDX={};function pidx(d){if(PIDX[d])return PIDX[d];const m=new Map();D[d].split('،').forEach(w=>{const p=phon(w);if(p.length>=2&&!m.has(p))m.set(p,w.trim())});return PIDX[d]=m}
+const ALSO={food:['sweet','bakery','breakfast','cheese','popular'],popular:['food','bakery','breakfast'],breakfast:['food','bakery','cheese','sweet'],sweet:['bakery'],bakery:['sweet'],drink:['juice'],juice:['drink'],plant:['fruit','veg','spice'],fruit:[],veg:['spice'],city:['gov','region'],gov:['region'],country:[],celeb:['actor','singer','player'],actor:[],singer:[],brand:['carbrand','techbrand','fashbrand','foodbrand'],object:['kitchen','school','house','daily']};
 const FOODC=['food','breakfast','sweet','bakery','juice','drink','popular','cheese'];
 const CHEADS={food:['food','veg','breakfast','bakery','cheese','popular'],breakfast:['breakfast','food','bakery','cheese','sweet','drink'],sweet:['sweet','bakery','fruit','breakfast'],bakery:['bakery','sweet','breakfast'],juice:['juice','drink','fruit','spice'],drink:['drink','juice','fruit','spice'],cheese:['cheese','breakfast'],popular:['food','popular','breakfast','bakery','sweet','veg']};
 const FOODD=['veg','fruit','food','spice','cheese','sweet','drink','juice','bakery','breakfast'];
@@ -836,11 +837,14 @@ function validate(cid,ans,L){
     const names=['boy','girl','player'].includes(d),min=names?6:5;
     if(k.length>=min){let best=null,bd=9;for(const [kk,w] of m){if(kk[0]!==k[0]||Math.abs(kk.length-k.length)>2)continue;const dd=lev(k,kk);if(dd<bd){bd=dd;best=w}}
       if(best&&(bd<=1||(bd<=2&&k.length>=8)))return best}
-    const ph=phon(k),pm=pidx(d);if(ph.length>=3&&pm.has(ph)){const w=pm.get(ph);if(key(w)[0]===k[0]||phon(w)[0]===ph[0])return w}
-    if(!names&&ph.length>=4){let best=null,bd=9;for(const [pp,w] of pm){if(pp[0]!==ph[0]||Math.abs(pp.length-ph.length)>1)continue;const dd=lev(ph,pp);if(dd<bd){bd=dd;best=w}}if(best&&bd<=1)return best}
-    if(!names){const pq=phon(k,1),qm=pqidx(d);if(pq.length>=3&&qm.has(pq))return qm.get(pq);if(pq.length>=4){let best=null,bd=9;for(const [pp,w] of qm){if(pp[0]!==pq[0]||Math.abs(pp.length-pq.length)>1)continue;const dd=lev(pq,pp);if(dd<bd){bd=dd;best=w}}if(best&&bd<=1)return best}}
+    const near=w=>Math.abs(key(w).length-k.length)<=1;const ph=phon(k),pm=pidx(d);if(ph.length>=3&&pm.has(ph)){const w=pm.get(ph);if((key(w)[0]===k[0]||phon(w)[0]===ph[0])&&near(w))return w}
+    if(!names&&ph.length>=4){let best=null,bd=9;for(const [pp,w] of pm){if(pp[0]!==ph[0]||Math.abs(pp.length-ph.length)>1||!near(w))continue;const dd=lev(ph,pp);if(dd<bd){bd=dd;best=w}}if(best&&bd<=1)return best}
+    if(!names){const pq=phon(k,1),qm=pqidx(d);if(pq.length>=3&&qm.has(pq)&&near(qm.get(pq)))return qm.get(pq);if(pq.length>=4){let best=null,bd=9;for(const [pp,w] of qm){if(pp[0]!==pq[0]||Math.abs(pp.length-pq.length)>1||!near(w))continue;const dd=lev(pq,pp);if(dd<bd){bd=dd;best=w}}if(best&&bd<=1)return best}}
     return null};
-  let w=tryDict(c.d);
+  if(IDX[c.d].has(k))return{s:'ok',canon:IDX[c.d].get(k),k};
+  for(const d2 of (ALSO[c.id]||[]))if(IDX[d2]&&IDX[d2].has(k))return{s:'ok',canon:IDX[d2].get(k),k};
+  const elsewhere=Object.keys(IDX).some(d2=>d2!==c.d&&IDX[d2].has(k));
+  let w=elsewhere?null:tryDict(c.d);
   if(w&&key(w)===k)return{s:'ok',canon:w,k};
   if(/\s/.test(a)&&!FOODC.includes(c.id)&&qualOk(a,c.d))return{s:'ok',canon:a,k,note:'✅ إجابة مركّبة منطقية'};
   if(FOODC.includes(c.id)&&/\s/.test(a)&&compoundOk(a,CHEADS[c.id]||[c.d]))return{s:'ok',canon:a,k,note:'🍽 إجابة مركّبة مقبولة'};
@@ -874,9 +878,20 @@ async function webCheck(d,word){
     return(j.search||[]).some(x=>key(x.label||'')===k&&hasHint(x.description||''))};
   const wk=async()=>{const j=await wiki('action=query&redirects=1&prop=categories&cllimit=50&titles='+encodeURIComponent(vars.join('|')),5000,'ar.wiktionary.org');
     return Object.values((j.query||{}).pages||{}).some(pg=>!('missing' in pg)&&(pg.categories||[]).some(c=>hasHint(c.title)))};
-  const rs=await Promise.allSettled([wp(),wd(),wk()]);
-  if(rs.every(r=>r.status==='rejected'))return null;
-  const ok=rs.some(r=>r.status==='fulfilled'&&r.value===true);
+  // مصادر إضافية: ويكيبيديا المصرية، ويكي بيانات بالمصري وبالأسماء البديلة، بحث النصوص، وبحث القاموس
+  const arz=async()=>{const j=await wiki('action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exchars=700&titles='+encodeURIComponent(vars.join('|')),5000,'arz.wikipedia.org');
+    return Object.values((j.query||{}).pages||{}).some(pg=>!('missing' in pg)&&hasHint(pg.extract))};
+  const wdz=async()=>{const j=await wiki('action=wbsearchentities&language=arz&uselang=ar&limit=8&search='+encodeURIComponent(w),5000,'www.wikidata.org');
+    return(j.search||[]).some(x=>(key(x.label||'')===k||key((x.match||{}).text||'')===k)&&hasHint(x.description||''))};
+  const wda=async()=>{const j=await wiki('action=wbsearchentities&language=ar&strictlanguage=false&uselang=ar&type=item&limit=12&search='+encodeURIComponent(w),5000,'www.wikidata.org');
+    return(j.search||[]).some(x=>key((x.match||{}).text||'')===k&&hasHint(x.description||''))};
+  const srs=async()=>{const j=await wiki('action=query&list=search&srlimit=8&srprop=snippet&srsearch='+encodeURIComponent('"'+w+'"'));
+    return((j.query||{}).search||[]).filter(x=>{const sn=norm(String(x.snippet||'').replace(/<[^>]+>/g,''));return sn.includes(norm(w))&&hasHint(sn)}).length>=2};
+  const wks=async()=>{const j=await wiki('action=query&generator=search&gsrlimit=5&prop=categories&cllimit=50&gsrsearch='+encodeURIComponent(w),5000,'ar.wiktionary.org');
+    return Object.values((j.query||{}).pages||{}).some(pg=>key(pg.title)===k&&(pg.categories||[]).some(c=>hasHint(c.title)))};
+  const rs=await anyTrue([wp(),wd(),wk(),arz(),wdz(),wda(),srs(),wks()]);
+  if(rs===null)return null;
+  const ok=rs===true;
   P.web[id]=ok;const ks=Object.keys(P.web);if(ks.length>800)delete P.web[ks[0]];save();return ok;
 }
 async function verifyRound(r){
@@ -892,8 +907,14 @@ async function aiJudge(cid,word,L,force){if(!CLOUD_URL||!navigator.onLine)return
   if(P.web[id]===true)return true;if(P.web[nid]===false&&!force)return false;
   try{const j=await cloudCall({type:'judge',cat:c.name||String(cid),w:String(word).trim().slice(0,40),L:showL(L),id:P.id});
     if(j&&j.ok){if(j.v){P.web[id]=true;delete P.web[nid];shareWord(cid,word,'ai')}else P.web[nid]=false;const ks=Object.keys(P.web);if(ks.length>800)delete P.web[ks[0]];save();return!!j.v}}catch(e){}return null}
-async function smartCheck(cid,word,L){const d=catOf(cid).d;let ok=null;try{ok=await Promise.race([webCheck(d,word),new Promise(r=>setTimeout(()=>r(null),5000))])}catch(e){}if(ok)return true;
-  const j=await aiJudge(cid,word,L);return j===true?true:ok}
+/* بيرجع true أول ما أي مصدر يأكد، false لو كلهم ردوا ومحدش أكد، null لو كلهم فشلوا */
+function anyTrue(ps){return new Promise(res=>{let left=ps.length,anyOk=false;if(!left)return res(null);ps.forEach(p=>Promise.resolve(p).then(v=>{anyOk=true;if(v===true)res(true)},()=>{}).finally(()=>{if(--left===0)res(anyOk?false:null)}))})}
+/* البحث الذكي: كل المصادر (8 مصادر معرفة + حكم ذكي + حكم ذكي ببحث جوجل) بيشتغلوا مع بعض في نفس الوقت */
+async function smartCheck(cid,word,L){const d=catOf(cid).d;
+  const web=Promise.race([webCheck(d,word),new Promise(r=>setTimeout(()=>r(null),7000))]).catch(()=>null);
+  const r=await anyTrue([web.then(v=>v===true?true:Promise.reject()),aiJudge(cid,word,L).then(v=>v===true?true:Promise.reject())]);
+  if(r===true){P.web=P.web||{};P.web[d+':'+key(word)]=true;save();return true}
+  return(await web)===false?false:null}
 const afterRound=fn=>{const r=G.r;verifyRound(r).catch(()=>{}).finally(()=>{if(G&&G.r===r)fn()})};
 
 /* ====== الكمبيوتر ====== */
@@ -1183,13 +1204,13 @@ function objection(c){
   const r=G.r,a=G.ans[r][G.meI][c],L=LP(r,G.meI,c);if(G.objBusy)return;G.objBusy=1;
   const fb=()=>{ // من غير نت: الكمبيوتر بيصوّت، وفي اللعب لوحدك إنت الحكم (ماعدا الرحلة والتحديات)
     if(['bots','mix'].includes(G.mode)){const bots=G.players.filter(p=>p.bot);let yes=0;bots.forEach(()=>{if(Math.random()<.55)yes++});
-      if(bots.length&&yes*2>bots.length){acceptObj(c,a);toast(`✅ الاعتراض اتقبل (${yes} من ${bots.length} وافقوا)`)}else{G.ov[r][G.meI][c]=false;reportWord(c,a);toast('❌ الاعتراض اترفض، واتبعتت للمطور يراجعها')}return review()}
-    if(['journey','daily','chal'].includes(G.mode)){reportWord(c,a);toast('مقدرناش نحكّم دلوقتي، اتبعتت للمطور يراجعها');return}
+      if(bots.length&&yes*2>bots.length){acceptObj(c,a);toast(`✅ الاعتراض اتقبل (${yes} من ${bots.length} وافقوا)`)}else{G.ov[r][G.meI][c]=false;reportWord(c,a);toast('❌ الاعتراض اترفض')}return review()}
+    if(['journey','daily','chal'].includes(G.mode)){reportWord(c,a);toast('📡 محتاج نت عشان نتأكد منها');return}
     ask(`اعتراض على «${a}»`,'إنت الحكم هنا. الإجابة صح فعلًا لخانة «'+catOf(c).name+'»؟ هتتحفظ للمرات الجاية.',()=>{acceptObj(c,a);review()})};
   toast('⚖️ الحكم الذكي بيراجع اعتراضك…');
   Promise.race([aiJudge(c,a,L,true),new Promise(x=>setTimeout(()=>x(null),10000))]).then(j=>{G.objBusy=0;
     if(j===true){acceptObj(c,a);toast('✅ الاعتراض اتقبل! الإجابة اتحسبت صح');review()}
-    else if(j===false){G.ov[r][G.meI][c]=false;reportWord(c,a);toast('❌ الحكم شايفها غلط، واتبعتت للمطور يراجعها');review()}
+    else if(j===false){G.ov[r][G.meI][c]=false;reportWord(c,a);toast('❌ دوّرنا في كل المصادر ومش لاقيينها صح للخانة دي');review()}
     else fb()});
 }
 function acceptObj(c,a){bump('objections');shareWord(c,a,'objection');G.ov[G.r][G.meI][c]=true;save()}
@@ -1566,7 +1587,7 @@ function quickQ(o){
       bar.querySelector('#qobj').onclick=async e=>{clearTimeout(tm);bar.classList.add('busy');e.currentTarget.textContent='⚖️ بنحكّم…';bar.querySelector('#qgo').disabled=true;
         const j=await Promise.race([aiJudge(o.cat,a,o.L,true),new Promise(x=>setTimeout(()=>x(null),10000))]);
         if(j===true){bump('objections');toast('✅ الاعتراض اتقبل!');const v2=validate(o.cat,a,o.L);go(v2.s==='ok'?v2:{s:'ok',canon:a,k:key(a)})}
-        else{reportWord(o.cat,a);toast(j===false?'❌ الحكم شايفها غلط، واتبعتت للمطور يراجعها':'مقدرناش نحكّم دلوقتي، اتبعتت للمطور يراجعها');go(v)}};
+        else{reportWord(o.cat,a);toast(j===false?'❌ دوّرنا في كل المصادر ومش لاقيينها صح للخانة دي':'📡 محتاج نت عشان نتأكد منها');go(v)}};
       return}
     fin(v)});
   CUR={rewind:()=>{o.dl=Date.now()+(o.time?o.time*1000:20000)},time:()=>{o.dl+=20000},freeze:()=>{o.frz=Date.now()+10000},double:()=>{o.dbl=true},
