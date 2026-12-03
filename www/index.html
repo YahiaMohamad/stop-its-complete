@@ -3034,7 +3034,7 @@ function updGet(){try{const w=window.open(APK_URL,'_blank');if(!w)location.href=
 function settings(){
   const R=(ic,c,t,d,ctl,act,arg)=>`<${act?`button type="button" data-act="${act}"${arg?` data-arg="${arg}"`:''}`:'div'} class="srw"><span class="sri" style="--c:${c}">${ic}</span><span class="srt"><b>${t}</b>${d?`<small>${d}</small>`:''}</span>${ctl||'<i class="srch">‹</i>'}</${act?'button':'div'}>`;
   const T=(on,act,arg,lbl)=>`<button class="tgl ${on?'on':''}" data-act="${act}"${arg?` data-arg="${arg}"`:''} aria-pressed="${!!on}" aria-label="${lbl}"><i></i></button>`;
-  show(`<h2>⚙️ الإعدادات</h2><p class="small mute">ظبّط اللعبة على مزاجك</p>
+  show(`<h2>⚙️ الإعدادات</h2><p class="small mute">ظبّط اللعبة على مزاجك ✨</p>
   <div class="updc" id="updc">${updHTML()}</div>
   <div class="sgrp"><div class="sgh">🎮 اللعب</div>
    ${R('🧸','#f59e0b','نظام الصغيرين','خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!».',T(P.kids,'kids','','نظام الصغيرين'))}
