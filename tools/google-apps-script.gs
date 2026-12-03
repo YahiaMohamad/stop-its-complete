@@ -10,13 +10,13 @@
  * 4) Deploy > Manage deployments > ✏️ > Version: New version > Deploy   (الرابط بيفضل زي ما هو)
  *
  * التحديث التلقائي (بيتعمل مرة واحدة): شوف الخطوات في tools/AUTO-UPDATE.md
- * بعدها السكريبت بيشيك على GitHub كل ساعة، ولو فيه نسخة أحدث بيحدّث نفسه ويعمل New version لوحده.
+ * بعدها السكريبت بيشيك على GitHub كل 10 دقايق، ولو فيه نسخة أحدث بيحدّث نفسه ويعمل New version لوحده.
  *
  * في «الكلمات»: الكلمة بتتعتمد لوحدها بس لما لاعبين حقيقيين يقبلوها بنفسهم (تصويت أو قبول في لعب جماعي)
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 8; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 9; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
@@ -320,15 +320,24 @@ const AU_DEPLOY = 'AKfycby38iuBVsC4xpjyaZYuJVR_C0ZaF1B-eXteV_3Jp6o-t5Piu9Mb_WE7a
 /** شغّل الدالة دي مرة واحدة بس من المحرر (▶ Run) عشان تفعّل التحديث التلقائي */
 function setupAutoUpdate() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'autoUpdate').forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('autoUpdate').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('autoUpdate').timeBased().everyMinutes(10).create();
+  PropertiesService.getScriptProperties().setProperty('au_every', '10');
   const r = autoUpdate();
   Logger.log('✅ التحديث التلقائي اتفعّل. ' + r);
   return r;
 }
 
 /** بيشيك على GitHub ولو فيه نسخة أحدث بيحدّث نفسه (تقدر تشغّلها بإيدك للتحديث الفوري) */
+/* التحديث بقى كل 10 دقايق: السكريبت بيغيّر التريجر بتاعه بنفسه أول مرة يشتغل بالنسخة دي */
+function ensureEvery10_() {
+  const pr = PropertiesService.getScriptProperties(); if (pr.getProperty('au_every') === '10') return;
+  ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'autoUpdate') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('autoUpdate').timeBased().everyMinutes(10).create(); pr.setProperty('au_every', '10');
+}
 function autoUpdate() {
-  try { autoReviewWords(); } catch (x) { Logger.log('مراجعة الكلمات: ' + x); }
+  try { ensureEvery10_(); } catch (x) { Logger.log('التريجر: ' + x); }
+  // مراجعة كلمات الشيت بالذكاء الاصطناعي تفضل كل ساعة (عشان حصة جيميناي)
+  try { const pr = PropertiesService.getScriptProperties(), last = Number(pr.getProperty('rv_at') || 0); if (Date.now() - last > 55 * 60000) { pr.setProperty('rv_at', String(Date.now())); autoReviewWords(); } } catch (x) { Logger.log('مراجعة الكلمات: ' + x); }
   const get = f => { const r = UrlFetchApp.fetch(AU_REPO + f + '?t=' + Date.now(), { muteHttpExceptions: true, headers: { 'Cache-Control': 'no-cache' } }); if (r.getResponseCode() !== 200) throw new Error('GitHub ' + r.getResponseCode() + ' ' + f); return r.getContentText(); };
   const code = get('google-apps-script.gs'), m = code.match(/const SCRIPT_VER = (\d+)/);
   if (!m) return 'مفيش رقم نسخة في الملف';
