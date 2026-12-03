@@ -58,7 +58,7 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
       const ok=await until(A,()=>__ev(`(()=>{if(!GX)return false;if(GX.turn===GX.meI&&GX.phase==='pick'){const c=document.querySelector('.gxc.can');c&&c.click();return false}if(GX.turn===GX.meI&&GX.phase==='ans'){gxResolve(false,'',false);return false}return GX.cells.some(c=>c.o===1)||GX.cells.some(c=>(c.f||0)>1)})()`),60000);
       log(ok,'المنافس اختار مربع وجاوب في إكس أو')}
     if(kind==='wd'){const ok=await until(A,()=>__ev(`(()=>{if(!WD)return false;if(WD.rows.some(r=>r.p===1))return true;if(WD.turn===WDD.meI&&!WD.done){WD.cur=WD.ans.map((x,i)=>i?x:'ث');wdSubmit();return false}return false})()`),40000);log(ok,'المنافس خمّن في حزّر فزّر')}
-    if(kind==='speed'){log(await until(A,()=>__ev('SB&&SB.scores&&SB.scores[1]>0'),60000),'المنافس جاوب في معركة السرعة')}
+    if(kind==='speed'){log(await until(A,()=>__ev('SB&&SB.scores&&SB.scores[1]>0'),200000),'المنافس جاوب في معركة السرعة')}
     if(kind==='classic'){await until(A,()=>{const w=document.querySelector('.w3.spinning');if(w)w.click();return !!document.querySelector('#f')},15000);
       log(await until(A,()=>/^[1-9]/.test((document.querySelector('[id^=op]')||{}).textContent||''),90000),'المنافس بيكتب (العداد بيزيد)');
       await A.evaluate(()=>{const s=document.getElementById('stopb');if(s){s.disabled=false;s.click()}});

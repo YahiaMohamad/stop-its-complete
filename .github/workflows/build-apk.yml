@@ -136,7 +136,9 @@ jobs:
           PY
 
       - name: Stamp app version
-        run: sed -i "s/APPVER='1.0';/APPVER='1.0.${{ github.run_number }}';/" www/index.html
+        run: |
+          sed -i "s/APPVER='1.0';/APPVER='1.0.${{ github.run_number }}';/" www/index.html
+          sed -i '/window.__ev=s=>eval(s)/d' www/index.html
 
       - name: Protect game code (minify)
         run: |
