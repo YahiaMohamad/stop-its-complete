@@ -119,11 +119,12 @@ th{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;background:#17111d;display:grid;place-items:center;transition:opacity .4s;cursor:pointer}
 #splash.out{opacity:0;pointer-events:none}
-#splash svg{width:min(80vw,360px,90vh);height:auto;max-height:80vh}
-#splash .oct{transform-origin:0 0;animation:octIn .55s cubic-bezier(.3,1.6,.5,1) both}
-#splash .chk{transform-origin:62px 58px;animation:pop2 .35s .5s cubic-bezier(.3,1.8,.5,1) both}
-#splash .wm{animation:slide .4s .75s ease-out both}
-@keyframes octIn{from{transform:scale(0) rotate(-120deg)}to{transform:scale(1) rotate(0)}}
+#splash .sp{position:relative;width:min(80vw,360px,90vh);aspect-ratio:320/250;max-height:80vh}
+#splash .sp svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity;backface-visibility:hidden}
+#splash .oct{transform-origin:50% 40%;animation:octIn .6s .05s cubic-bezier(.3,1.5,.5,1) both}
+#splash .chk{transform-origin:69.4% 63.2%;animation:pop2 .35s .55s cubic-bezier(.3,1.8,.5,1) both}
+#splash .wm{animation:slide .4s .8s ease-out both}
+@keyframes octIn{from{transform:scale(.3) rotate(-25deg);opacity:.6}to{transform:scale(1) rotate(0);opacity:1}}
 @keyframes pop2{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes slide{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 svg text{direction:ltr}
@@ -1638,18 +1639,13 @@ html.fs2 .lgrid,html.fs3 .lgrid{grid-template-columns:repeat(6,minmax(0,1fr))}ht
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true">
-<svg viewBox="-160 -100 320 250" role="img" aria-label="شعار Stop! It's Complete">
- <defs><linearGradient id="sr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4b4b"/><stop offset="1" stop-color="#d1121f"/></linearGradient></defs>
- <g transform="rotate(-8)"><g class="oct">
-  <polygon points="32,-78 78,-32 78,32 32,78 -32,78 -78,32 -78,-32 -32,-78" fill="#fff"/>
-  <polygon points="27,-66 66,-27 66,27 27,66 -27,66 -66,27 -66,-27 -27,-66" fill="url(#sr)"/>
-  <text x="0" y="12" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="34" fill="#fff">STOP!</text>
- </g></g>
- <g class="chk"><circle cx="62" cy="58" r="30" fill="#c6ff3d" stroke="#17111d" stroke-width="5"/><path d="M48 59 l10 10 l19 -21" fill="none" stroke="#17111d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
- <g class="wm"><g transform="rotate(-3 0 120)"><rect x="-140" y="100" width="280" height="42" rx="6" fill="#ffc233"/><text x="0" y="130" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="24" fill="#17111d">IT'S COMPLETE</text></g></g>
-</svg>
-</div>
+<div id="splash" aria-hidden="true"><div class="sp" role="img" aria-label="شعار Stop! It's Complete">
+ <svg class="oct" viewBox="-160 -100 320 250"><defs><linearGradient id="sr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4b4b"/><stop offset="1" stop-color="#d1121f"/></linearGradient></defs><g transform="rotate(-8)">
+  <polygon points="32,-78 78,-32 78,32 32,78 -32,78 -78,32 -78,-32 -32,-78" fill="#fff"/><polygon points="27,-66 66,-27 66,27 27,66 -27,66 -66,27 -66,-27 -27,-66" fill="url(#sr)"/>
+  <text x="0" y="12" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="34" fill="#fff">STOP!</text></g></svg>
+ <svg class="chk" viewBox="-160 -100 320 250"><circle cx="62" cy="58" r="30" fill="#c6ff3d" stroke="#17111d" stroke-width="5"/><path d="M48 59 l10 10 l19 -21" fill="none" stroke="#17111d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <svg class="wm" viewBox="-160 -100 320 250"><g transform="rotate(-3 0 120)"><rect x="-140" y="100" width="280" height="42" rx="6" fill="#ffc233"/><text x="0" y="130" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="24" fill="#17111d">IT'S COMPLETE</text></g></svg>
+</div></div>
 <header class="top">
   <button class="logo" data-act="home" aria-label="الرئيسية"><svg viewBox="-80 -80 160 160" aria-hidden="true"><polygon points="32,-78 78,-32 78,32 32,78 -32,78 -78,32 -78,-32 -32,-78" fill="#fff"/><polygon points="27,-66 66,-27 66,27 27,66 -27,66 -66,27 -66,-27 -27,-66" fill="#e0392b"/><path d="M-30 2 l20 20 l40 -44" fill="none" stroke="#c6ff3d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><b>STOP! IT'S COMPLETE</b></button>
   <button class="chip-me" data-act="menu" id="me" aria-label="القائمة: الأفاتار والألوان وحسابي"></button>
@@ -1851,7 +1847,8 @@ const keyFull=s=>norm(s).replace(/ /g,'');
 const starts=(a,L)=>{const n=norm(a),l=norm(L);return isArt(a)?n[2]===l:n[0]===l};
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 CATS.forEach(c=>{if(!c.d&&D[c.id])c.b=c.id});
-const IDX={};for(const k in D){const m=new Map();D[k].split('،').forEach(w=>m.set(key(w),w.trim()));IDX[k]=m}
+/* الفهارس بتتبني وقت ما تتطلب بس (بدل ما كلها تتبني مع فتح اللعبة) */
+const IDX=new Proxy({},{get(t,k){if(typeof k!=='string')return t[k];if(!(k in t)&&D[k]){const m=new Map();D[k].split('،').forEach(w=>m.set(key(w),w.trim()));t[k]=m}return t[k]}});
 const catOf=id=>CATS.find(c=>c.id===id)||P.customCats.find(c=>c.id===id)||(typeof NET!=='undefined'&&NET.tmpCats.find(c=>c.id===id))||{id,name:String(id),group:G6};
 /* الإشعارات بقت طابور: كل إشعار بياخد وقته، والجديد مبيمسحش القديم */
 const TQ=[];let tOn=false;
@@ -1875,7 +1872,7 @@ function cdRing(label,big){const R=50,C=2*Math.PI*R;return`<div class="cdw ${big
   <g class="orb"><circle r="9" class="orbbg"/><text text-anchor="middle" dominant-baseline="central" font-size="12" class="orbi">☀️</text></g></svg>
   <div class="cdt"><span class="small">⏳ بيتفتح كمان</span><b data-cd>${hms(msLeft())}</b><small>${label}</small></div></div>`}
 const cdInline=()=>`<span class="cdin">⏳ <b data-cd>${hms(msLeft())}</b></span>`;
-function cdTick(){document.querySelectorAll('[data-cd12]').forEach(e=>{const l=typeof mystLeft==='function'?mystLeft():0;e.textContent=hms(l);if(!l&&SCR==='home'&&!cdTick.m12){cdTick.m12=1;setTimeout(()=>{cdTick.m12=0;if(SCR==='home')home()},800)}});const left=msLeft(),frac=1-left/864e5,now=new Date(),h=now.getHours()+now.getMinutes()/60;
+function cdTick(){if(document.hidden)return;document.querySelectorAll('[data-cd12]').forEach(e=>{const l=typeof mystLeft==='function'?mystLeft():0;e.textContent=hms(l);if(!l&&SCR==='home'&&!cdTick.m12){cdTick.m12=1;setTimeout(()=>{cdTick.m12=0;if(SCR==='home')home()},800)}});const left=msLeft(),frac=1-left/864e5,now=new Date(),h=now.getHours()+now.getMinutes()/60;
   document.querySelectorAll('[data-cd]').forEach(e=>e.textContent=hms(left));
   document.querySelectorAll('.cdw').forEach(w=>{const a=w.querySelector('.arc'),o=w.querySelector('.orb'),i=w.querySelector('.orbi');if(!a)return;const C=2*Math.PI*50;
     a.style.strokeDashoffset=(C*(1-frac)).toFixed(1);const ang=(frac*360-90)*Math.PI/180;o.setAttribute('transform',`translate(${(60+50*Math.cos(ang)).toFixed(1)} ${(60+50*Math.sin(ang)).toFixed(1)})`);
@@ -1957,7 +1954,7 @@ function validate(cid,ans,L){
     return null};
   if(IDX[c.d].has(k))return{s:'ok',canon:IDX[c.d].get(k),k};
   for(const d2 of (ALSO[c.id]||[]))if(IDX[d2]&&IDX[d2].has(k))return{s:'ok',canon:IDX[d2].get(k),k};
-  const elsewhere=Object.keys(IDX).some(d2=>d2!==c.d&&IDX[d2].has(k));
+  const elsewhere=Object.keys(D).some(d2=>d2!==c.d&&IDX[d2].has(k));
   let w=elsewhere?null:tryDict(c.d);
   if(w&&key(w)===k)return{s:'ok',canon:w,k};
   if(/\s/.test(a)&&!FOODC.includes(c.id)&&qualOk(a,c.d))return{s:'ok',canon:a,k,note:'✅ إجابة مركّبة منطقية'};
@@ -2706,7 +2703,7 @@ function useCard(k){if(!CUR||!((P.cards||{})[k]>0))return;if(!CUR[k])return toas
   if(CUR[k]()===false)return;P.cards[k]--;bump('cardsUsed');save();checkAch();const b=$('#cbar');if(b)b.outerHTML=cardsBar();toast(CARDS[k][0]+' '+CARDS[k][1])}
 function buyCard(k){const c=CARDS[k];if(P.coins<c[3])return toast('محتاج '+c[3]+' عملة');P.coins-=c[3];P.cards=P.cards||{};P.cards[k]=(P.cards[k]||0)+1;save();keep(avatars);toast('اشتريت '+c[1])}
 const dictCats=()=>CATS.filter(c=>c.d&&catOn(c)).map(c=>c.id);
-const wordsFor=(c,L)=>{const d=catOf(c).d||catOf(c).b;return d&&D[d]?D[d].split('،').filter(w=>starts(w,L)):[]};
+const WFC=new Map();const wordsFor=(c,L)=>{const d=catOf(c).d||catOf(c).b;if(!d||!D[d])return[];const k=d+'|'+L+'|'+D[d].length;let r=WFC.get(k);if(!r){r=D[d].split('،').filter(w=>starts(w,L));WFC.set(k,r)}return r.slice()};
 function pickQ(L,avoid){let cs=dictCats().filter(c=>c!==avoid&&wordsFor(c,L).length>=3);if(!cs.length)return null;const nr=cs.filter(c=>!qRecent(c,L));return freshPick(nr.length?nr:cs,c=>wC(c)*wQ(c,L))}
 function goodLetter(min=12){const ok=LETTERS.filter(l=>!HARD.includes(l)&&dictCats().filter(c=>wordsFor(c,l).length>=2).length>=min);return freshPick(ok.length?ok:LETTERS.filter(l=>!HARD.includes(l)),wL)}
 
@@ -3044,7 +3041,8 @@ function settings(){
   <div class="sgrp"><div class="sgh">👀 الشكل والقراية</div>
    ${R('🎨','#ec4899','ألوان اللعبة',(PALS.find(x=>x[0]===(P.pal||'auto'))||PALS[0])[1],'','themes')}
    <div class="srw col"><span class="sri" style="--c:#14b8a6">🔠</span><span class="srt"><b>حجم الخط</b><small>بيكبّر اللعبة كلها عشان القراية تبقى أسهل.</small></span><div class="seg">${[['1','عادي'],['2','كبير'],['3','كبير جدًا']].map(([k,t])=>`<button type="button" class="${String(P.set.fs||1)===k?'on':''}" data-act="fsset" data-arg="${k}" style="font-size:${12+(+k)*2}px">${t}</button>`).join('')}</div></div>
-   ${R('📱','#64748b','نظام الشاشات الصغيرة','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',T(P.set.compact,'settg','compact','نظام الشاشات الصغيرة'))}</div>
+   ${R('📱','#64748b','نظام الشاشات الصغيرة','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',T(P.set.compact,'settg','compact','نظام الشاشات الصغيرة'))}
+   <div class="srw col"><span class="sri" style="--c:#16a34a">🔋</span><span class="srt"><b>توفير البطارية</b><small>بيشيل الحركات والتأثيرات التقيلة. «تلقائي» بيشتغل لوحده على الموبايلات الضعيفة ولما البطارية تقل عن 20%.</small></span><div class="seg">${[['auto','تلقائي'],['on','شغّال'],['off','مقفول']].map(([k,t])=>`<button type="button" class="${(P.set.pw||'auto')===k?'on':''}" data-act="pwset" data-arg="${k}">${t}</button>`).join('')}</div></div></div>
   <div class="sgrp"><div class="sgh">👤 حسابك</div>
    ${R('☁️','#2563eb','النسخة الاحتياطية','احفظ تقدمك وترجّعه على أي موبايل','','backup')}
    ${R('🪪','#0ea5e9','حسابي','إحصائياتك واسمك','','profile')}
@@ -3617,7 +3615,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});
 
 /* ====== أنيميشن الفتح ====== */
 let FXT=[];const fxClear=()=>{FXT.forEach(clearTimeout);FXT=[]};const fxAt=(t,f)=>FXT.push(setTimeout(f,t));
-const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('lowfx');
 function burst(host,n=40,o={}){if(RM())n=Math.min(n,8);const cs=o.colors||['#ffc233','#e0392b','#c6ff3d','#40c4ff','#ff4fd8','#ffffff'];for(let k=0;k<n;k++){const e=document.createElement('i');const a=Math.random()*Math.PI*2,d=70+Math.random()*(o.r||170);e.className='cf'+(o.coins&&k%3===0?' co':k%5===0?' st':'');
   e.style.cssText=`--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d-50).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;--c:${cs[k%cs.length]};--t:${(.9+Math.random()*.8).toFixed(2)}s;--w:${(5+Math.random()*7).toFixed(1)}px`;host.appendChild(e);setTimeout(()=>e.remove(),1900)}}
 function fxShell(cls){fxClear();const d=document.createElement('div');d.className='cover cer '+cls;d.innerHTML=`<div class="stg"><div class="rays"></div></div><div class="cerout"></div><p class="small tapsk">اضغط عشان تكمّل</p>`;document.body.appendChild(d);return d}
@@ -3990,6 +3988,14 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
 
 /* ====== البداية ====== */
 applyPal();applyKids();giftInit();seasonInit();daysInit();
+/* 🔋 توفير البطارية: الموبايلات الضعيفة أو البطارية الواطية بتشيل التأثيرات التقيلة، والحركات الديكور المتكررة بتقف بعد شوية عند الكل */
+function lowfxApply(){const m=P.set.pw||'auto';let on=m==='on';if(m==='auto'){const dm=navigator.deviceMemory,hc=navigator.hardwareConcurrency;on=(dm&&dm<=3)||(hc&&hc<=4)||!!window.__lowBatt}document.body.classList.toggle('lowfx',!!on)}
+lowfxApply();try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{window.__lowBatt=b.level<=.2&&!b.charging;lowfxApply()};f();b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)})}catch(e){}
+setTimeout(()=>{try{const keep=/rmx|rmreel|rmscan|rmrad|btbig|spin|pload|typing|gxty|load|wait|sign|clk|warn|ring|tdd|xpdot/;const out=[];
+  for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(!r.style||!r.selectorText)continue;const a=r.style.animation||'',ic=r.style.animationIterationCount||'';if(!/infinite/.test(a+' '+ic))continue;
+    const sel=r.selectorText.split(',').map(x=>x.trim()).filter(x=>x&&!keep.test(x));if(sel.length)out.push(sel.map(x=>'body '+x).join(',')+'{animation-iteration-count:4!important}',sel.map(x=>'body.lowfx '+x).join(',')+'{animation:none!important}')}}
+  out.push('body.lowfx *,body.lowfx *::before,body.lowfx *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}');
+  const st=document.createElement('style');st.id='fxcap';st.textContent=out.join('\n');document.head.appendChild(st)}catch(e){}},2500);
 const sp=$('#splash');const hideSplash=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)};
 sp.addEventListener('click',hideSplash);setTimeout(hideSplash,matchMedia('(prefers-reduced-motion:reduce)').matches?300:2100);
 /* ====== هدية الترحيب ====== */
@@ -4792,6 +4798,7 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
   {n:'🎤 الإجابة بالصوت',steps:[['شغّلها','دوس على المفتاح عشان زرار 🎤 يظهر جنب الخانات.',SWD('🎤 الإجابة بالصوت','مفتوحة: هيظهر 🎤 جنب كل خانة','مقفولة: الكتابة بس')],['اتكلم','دوس على 🎤 وخليك ضاغط وإنت بتقول الكلمة، وسيبه لما تخلص. الكلمة بتتكتب لوحدها.',()=>mk.big('🎤')],['الإذن','أول مرة الموبايل هيسألك على إذن المايك، وافق عليه.',TC(['🎙 السماح بالمايك'])]]},
   {n:'🎨 ألوان اللعبة',steps:[['جرّب الألوان','دوس على أي لون وشوف الشكل بيتغير إزاي.',PAL],['كل الصفحات','اللون اللي تختاره بيغيّر كل الصفحات: الرئيسية والألعاب والبلوتوث والقواعد. «تلقائي» بيمشي مع وضع موبايلك (فاتح أو غامق).',TC(['☀️ فاتح','🌙 غامق','🤖 تلقائي'])]]},
   {n:'🔠 حجم الخط',steps:[['جرّب الحجم','دوس على الحجم وشوف الكلام بيكبر.',FONT],['اللعبة كلها','الحجم بيكبّر الكلام والأزرار في اللعبة كلها عشان القراية تبقى أريح.',TC(['عادي','كبير','كبير جدًا'])]]},
+  {n:'🔋 توفير البطارية',steps:[['جرّب','دوس على المفتاح.',SWD('🔋 توفير البطارية','شغّال: الحركات التقيلة بتقف والبطارية بتعيش أكتر','مقفول: كل الحركات شغالة')],['تلقائي','على «تلقائي» بيشتغل لوحده على الموبايلات الضعيفة ولما البطارية تقل عن 20%.',TC(['تلقائي','شغّال','مقفول'])]]},
   {n:'📱 الشاشات الصغيرة',steps:[['جرّب المفتاح','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',SWD('📱 نظام الشاشات الصغيرة','مفتوح: العناصر بتتضغط والأزرار الصغيرة بتكبر','مقفول: الشكل العادي')]]},
   {n:'☁️ النسخة الاحتياطية',steps:[['احفظ','اكتب اسم وكود سري، وكل تقدمك (المستوى والعملات والأفاتارات والإنجازات) بيتحفظ.',()=>mk.field('الاسم والكود السري','يحيى · ••••')],['رجّع','على أي موبايل تاني افتح «النسخة الاحتياطية» واكتب نفس الاسم والكود.',TC(['📲 موبايل جديد','☁️ رجّع تقدمي'])]]},
   {n:'🪪 حسابك وشكلك',steps:[['حسابي','إحصائياتك وكودك (SC-…) واسمك. الاسم يتغير مرة كل 14 يوم.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div></div>`],['الأفاتار','غيّر شكلك من الأفاتارات المجانية أو المتجر، أو حط صورتك.',TC(['🦊','🐼','🐯','📷 صورتي'])]]},
@@ -4806,6 +4813,7 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
    '🎨 ألوان اللعبة: أكتر من نمط ألوان فاتح وغامق، واللون بيغيّر كل الصفحات. «تلقائي» بيمشي مع وضع الموبايل.',
    '🔠 حجم الخط: عادي أو كبير أو كبير جدًا، وبيكبّر اللعبة كلها.',
    '📱 نظام الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة لو حاجة خارجة عن الشاشة.',
+   '🔋 توفير البطارية: بيشيل الحركات والتأثيرات التقيلة عشان البطارية تعيش أكتر واللعبة تبقى أسلس. «تلقائي» بيشتغل لوحده على الموبايلات الضعيفة ولما البطارية تقل عن 20% ومش بتشحن.',
    '☁️ النسخة الاحتياطية: احفظ تقدمك باسم وكود سري وترجّعه على أي موبايل.',
    '🪪 حسابي والأفاتار: إحصائياتك وكودك واسمك (يتغير مرة كل 14 يوم)، وشكلك من الأفاتارات أو صورتك.',
    '💡 المساعدة: القواعد، الشرح خطوة بخطوة، المساعد، وشكوى أو اقتراح للمطوّر.',
@@ -4852,6 +4860,7 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
   [['منافس عشوائي','لاعب عشوائي','حد عشوائي','العب مع اي حد','ماتش عشوائي','حد غريب','مفيش اصحاب','مين يلعب معايا'],'🎲 «منافس عشوائي» بيجيبلك منافس أونلاين يواجهك دلوقتي في أي لعبة ليها أونلاين، من غير كود ولا صاحب. تلاقيه في «العب» و«أونلاين»، ولما تختار «أونلاين» في أي لعبة.',['🎲 منافس عشوائي','rmpick']],
   [['الاعدادات','اعدادات','كل اعداد','شرح الاعدادات','الضبط'],'⚙️ الإعدادات فيها: التحديث، نظام الصغيرين، الحروف الصعبة، الكلمة السرية، الإجابة بالصوت، ألوان اللعبة، حجم الخط، الشاشات الصغيرة، النسخة الاحتياطية، وحسابك. كل إعداد ليه شرح في 📜 القواعد وشرح تفاعلي تجرّب فيه المفاتيح بنفسك.',['🎬 شرح الإعدادات','tut:settings']],
   [['تحديث','نسخه','اخر نسخه','ابديت','update'],'🔄 لما يبقى فيه تحديث جديد اللعبة بتقولك. من أول كارت في ⚙️ الإعدادات دوس «⚡ حدّث اللعبة» وبعدين اقفل اللعبة وافتحها، من غير تنزيل ولا تثبيت، ومحدش بيتحدّث غصب عنه. ولو تحديث محتاج نسخة تطبيق جديدة، أول كارت في ⚙️ الإعدادات بيظهرلك زرار التنزيل. كل التحديثات بتحافظ على تقدمك.',['⚙️ الإعدادات','settings']],
+  [['بطاريه','البطاريه','بيسخن','سخونيه','تقيله','بطيئه','بتهنج','بيهنج','بتعلق','تهنيج','توفير'],'🔋 من ⚙️ الإعدادات شغّل «توفير البطارية»: بيشيل الحركات والتأثيرات التقيلة، فاللعبة تبقى أسلس والبطارية تعيش أكتر. وعلى «تلقائي» بيشتغل لوحده على الموبايلات الضعيفة ولما البطارية تقل عن 20%.',['⚙️ الإعدادات','settings']],
   [['شاشه صغيره','الشاشات الصغيره','خارج الشاشه','الزراير صغيره','الازرار صغيره'],'📱 «نظام الشاشات الصغيرة» في ⚙️ الإعدادات بيضغط العناصر ويكبّر الأزرار الصغيرة لو حاجة خارجة عن الشاشة.',['⚙️ الإعدادات','settings']]);
  HSUG.splice(0,0,'إزاي ألعب بلوتوث من غير نت؟','إيه هو المنافس العشوائي؟','البلوتوث كام لاعب؟','موبايل صاحبي مش ظاهر في البلوتوث','اشرحلي كل الإعدادات','إيه هو نظام الشاشات الصغيرة؟');
  const i=HSUG.indexOf('إيه أصعب مود في اللعبة؟');if(i>=0)HSUG[i]='إيه أصعب تحدي في اللعبة؟';
@@ -5675,7 +5684,7 @@ function rmPick(){document.querySelectorAll('.cover.askc').forEach(c=>c.remove()
   d.innerHTML=`<div class="card"><h3>🎲 منافس عشوائي أونلاين</h3><p class="small mute" style="margin:4px 0 10px">اختار اللعبة، وإحنا نجيبلك لاعب يواجهك دلوقتي</p>
   <div class="rmpk">${Object.entries(MODEN).map(([k,v])=>`<button type="button" class="btn g" data-rk="${k}">${v}</button>`).join('')}</div><button class="btn g w" data-rk="x" style="margin-top:10px">إلغاء</button></div>`;
   document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-rk]');if(!b)return;d.remove();if(b.dataset.rk!=='x')rmOpen(b.dataset.rk)})}
-Object.assign(A,{rmgo:k=>rmOpen(k),rmpick:()=>rmPick()});
+Object.assign(A,{pwset:k=>{if(!['auto','on','off'].includes(k))return;P.set.pw=k;save();lowfxApply();keep(settings)},rmgo:k=>rmOpen(k),rmpick:()=>rmPick()});
 
 /* ====== 🪧 هيدر موحّد لكل الصفحات ====== */
 const PGNO=new Set(['home','playhub','avatars','rules','help','play','quick','sb','chwait','wordle','gxplay','mil','milend','tut','rights','profile','friends','road','spin']);
