@@ -25,3 +25,6 @@ jobs:
       - name: Smoke test (all screens)
         run: NODE_PATH=/tmp/pw/node_modules node tests/smoke.js
         continue-on-error: true
+      - name: Layout check (cut text, overlaps, overflow) on 360/390px + big font
+        run: NODE_PATH=/tmp/pw/node_modules node tests/layout.js
+        continue-on-error: true

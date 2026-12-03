@@ -16,7 +16,7 @@
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 7; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 8; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
@@ -193,6 +193,15 @@ function doGet(e) {
     const v = s.getRange(r, 1, 1, H_BK.length).getValues()[0];
     if (String(v[1]) !== String(p.h || '')) return json_({ ok: false, err: 'code' });
     return json_({ ok: true, at: v[2], data: v.slice(5).join('') });
+  }
+  if (p.player) {
+    const id = clip_(p.player, 12).toUpperCase(); if (!/^SC-[A-Z0-9]{4,8}$/.test(id)) return json_({ ok: false, err: 'id' });
+    if (!rl_('pl_' + day_(), 20000)) return json_({ ok: false, err: 'limit' });
+    const s = ss_().getSheetByName(T_PR); if (!s) return json_({ ok: false, err: 'none' });
+    const r = findRow_(s, 1, id); if (!r) return json_({ ok: false, err: 'none' });
+    const v = s.getRange(r, 1, 1, 23).getValues()[0], wk = weekNow_();
+    return json_({ ok: true, id: id, name: String(v[1]), avatar: String(v[2]), lv: num_(v[3]), xp: num_(v[4]), wins: num_(v[6]), games: num_(v[7]), chainBest: num_(v[8]), seen: v[9] ? new Date(v[9]).getTime() : 0,
+      wxp: num_(v[11]) === wk ? num_(v[12]) : 0, plays: { chain: num_(v[15]), rescue: num_(v[16]), light: num_(v[17]), mil: num_(v[18]), journey: num_(v[19]), speed: num_(v[20]), online: num_(v[21]), mix: num_(v[22]) } });
   }
   if (p.board) {
     const wk = weekNow_(), s = ss_().getSheetByName(T_PR), cur = [], last = [];
