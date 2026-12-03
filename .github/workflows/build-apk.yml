@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Native key (changes only when the native part changes)
+        run: echo "NK=$(cat package.json capacitor.config.json tools/native/* .github/workflows/build-apk.yml | sha256sum | cut -c1-12)" >> "$GITHUB_ENV"
+
       - name: Check password
         run: |
           if [ ${#KS_PASS} -lt 6 ]; then
@@ -139,6 +142,8 @@ jobs:
         run: |
           sed -i "s/APPVER='1.0';/APPVER='1.0.${{ github.run_number }}';/" www/index.html
           sed -i '/window.__ev=s=>eval(s)/d' www/index.html
+          sed -i "s/const NATIVEKEY='dev';/const NATIVEKEY='$NK';/" www/index.html
+          grep -c "NATIVEKEY='$NK'" www/index.html
 
       - name: Protect game code (minify)
         run: |
@@ -154,6 +159,10 @@ jobs:
           done
           ls -la "$GITHUB_WORKSPACE/www/fonts"
         continue-on-error: true
+
+      - name: Live update bundle (game code only, no APK needed)
+        run: |
+          cd www && zip -qr "../web-$NK.zip" . -x '.*' -x '*/.*' && cd .. && ls -la "web-$NK.zip"
 
       - name: Sync
         run: npx cap sync android
@@ -180,5 +189,7 @@ jobs:
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Stop! It's Complete 1.0.${{ github.run_number }}
-          files: stop-its-complete.apk
+          files: |
+            stop-its-complete.apk
+            web-*.zip
           make_latest: true

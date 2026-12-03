@@ -2988,13 +2988,15 @@ const verGt=(a,b)=>{const x=verN(a),y=verN(b);for(let i=0;i<Math.max(x.length,y.
 function updHTML(){const st=UPD.st,cur=APPVER;
   const body=st==='busy'?`<div class="updic spin">🔄</div><div class="updtx"><b>بندوّر على تحديث…</b><small>ثواني بس</small></div>`
    :st==='new'?`<div class="updic glow">🌟</div><div class="updtx"><b>متاح تحديث جديد!</b><small>النسخة ${esc(UPD.v)} · إنت على ${esc(cur)}</small></div>`
+   :st==='live'?`<div class="updic glow">✨</div><div class="updtx"><b>التحديث ${esc(UPD.v)} جاهز!</b><small>اتنزّل لوحده، وهيشتغل أول ما تقفل اللعبة وتفتحها</small></div>`
    :st==='ok'?`<div class="updic">✅</div><div class="updtx"><b>إنت على آخر نسخة</b><small>النسخة ${esc(cur)}</small></div>`
    :st==='err'?`<div class="updic">📡</div><div class="updtx"><b>مقدرناش نشيك دلوقتي</b><small>اتأكد من النت وجرّب تاني</small></div>`
    :`<div class="updic">📲</div><div class="updtx"><b>التحديثات</b><small>نسختك ${esc(cur)}</small></div>`;
-  const btn=st==='new'?`<button class="updbtn hot" data-act="updget">⬇️ حمّل التحديث الآن</button>`:st==='busy'?'':`<button class="updbtn" data-act="updchk">${st==='idle'?'شوف في تحديث؟':'شيك تاني'}</button>`;
+  const btn=st==='live'?`<button class="updbtn hot" data-act="liveapply">✨ شغّله دلوقتي</button>`:st==='new'?`<button class="updbtn hot" data-act="updget">⬇️ حمّل التحديث الآن</button>`:st==='busy'?'':`<button class="updbtn" data-act="updchk">${st==='idle'?'شوف في تحديث؟':'شيك تاني'}</button>`;
   return`<div class="updrow">${body}</div>${btn}${st==='new'?`<p class="updnote">هيتحمّل ملف اللعبة، افتحه واضغط «تحديث». تقدمك كله هيفضل زي ما هو.</p>`:''}`}
 const updDraw=()=>{const e=$('#updc');if(e){e.innerHTML=updHTML();e.className='updc'+(UPD.st==='new'?' isnew':'')}};
 async function updCheck(){UPD={st:'busy'};updDraw();
+  try{const L=await liveCheck(true);if(L&&L.st==='live'){UPD={st:'live',v:L.v};return updDraw()}if(L&&L.st==='ok'){UPD={st:'ok'};return updDraw()}}catch(e){}
   try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
     const r=await fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest',{signal:ctl.signal,headers:{Accept:'application/vnd.github+json'}});clearTimeout(t);
     const j=await r.json();const v=String(j.tag_name||'').replace(/^v/,'');if(!v)throw 0;
@@ -4766,7 +4768,7 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
   {n:'💡 المساعدة',steps:[['القواعد','كل قواعد اللعبة مقسّمة وفيها بحث.',TC(['📜 القواعد','🔍 دوّر'])],['الشرح خطوة بخطوة','شرح تفاعلي لكل لعبة وكل إعداد.',TC(['🎬 الشرح'])],['المساعد والشكوى','اسأل المساعد أي سؤال، أو ابعت شكوى أو اقتراح للمطوّر.',TC(['💬 المساعد','📝 شكوى أو اقتراح'])]]},
   {n:'🎮 إعدادات الجيم',steps:[['الخانات','قبل كل جيم: اختار الخانات بنفسك أو مجموعة جاهزة أو عشوائي من 3 لـ15.',PICK([['بنفسي','بتختار كل خانة إنت'],['جاهزة','مجموعات زي «كلاسيكية» و«ماركات»'],['عشوائي','اللعبة بتختار عدد الخانات اللي تحدده']])],['الوقت','اختار مدة الجولة، أو «تلقائي» = 10 ثواني لكل خانة. المقترح عليه ★.',PICK([['30 ث','سريعة ومحتاجة تركيز'],['1 د ★','مناسبة لـ5 أو 6 خانات'],['تلقائي','10 ثواني لكل خانة']])],['من غير وقت','الجولة بتخلص لما حد يدوس Stop.',SWD('⏱ من غير وقت','مفتوح: مفيش عدّاد، الجولة بتخلص بـStop','مقفول: فيه عدّاد وقت')],['الجولات','من 1 لـ7 جولات، وكل جولة بحرف جديد.',TC(['1','3','5','7'])]]}];
  const st=MODES.find(m=>m.id==='settings');if(st){st.n='الإعدادات (كل إعداد بالتفصيل)';
-  st.rules=['🔄 التحديث: أول كارت بيقولك نسختك، ولو فيه تحديث بيظهر زرار تنزيله، والتحديث بيحافظ على تقدمك.',
+  st.rules=['🔄 التحديث: أغلب التحديثات بتنزل لوحدها في الخلفية وتشتغل أول ما تقفل اللعبة وتفتحها (أو «شغّله دلوقتي»)، من غير تنزيل ولا تثبيت. ولو تحديث محتاج نسخة جديدة من التطبيق بيظهر زرار التنزيل العادي. أول كارت في الإعدادات بيقولك نسختك، وكل التحديثات بتحافظ على تقدمك.',
    '🧸 نظام الصغيرين: خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!». مقفول تلقائيًا.',
    '🔤 الحروف الصعبة: لو مفتوحة العجلة ممكن تقف على ث ذ ض ظ في الجولات العشوائية. مقفولة تلقائيًا.',
    '🤫 الكلمة السرية: كلمة مخفية في خانة من خانات كل جولة، واللي يكتبها بالظبط ياخد +50. تتفتح من الإعدادات أو إعدادات أي جيم.',
@@ -4819,7 +4821,7 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
   [['كام لاعب بلوتوث','عدد البلوتوث','5 لاعبين','خمس لاعبين'],'📶 البلوتوث من 2 لـ5 لاعبين (المضيف و4 صحاب). إكس أو وبينجو وحزّر فزّر لاعبين بس.',['📶 البلوتوث','btgo']],
   [['منافس عشوائي','لاعب عشوائي','حد عشوائي','العب مع اي حد','ماتش عشوائي','حد غريب','مفيش اصحاب','مين يلعب معايا'],'🎲 «منافس عشوائي» بيجيبلك منافس أونلاين يواجهك دلوقتي في أي لعبة ليها أونلاين، من غير كود ولا صاحب. تلاقيه في «العب» و«أونلاين»، ولما تختار «أونلاين» في أي لعبة.',['🎲 منافس عشوائي','rmpick']],
   [['الاعدادات','اعدادات','كل اعداد','شرح الاعدادات','الضبط'],'⚙️ الإعدادات فيها: التحديث، نظام الصغيرين، الحروف الصعبة، الكلمة السرية، الإجابة بالصوت، ألوان اللعبة، حجم الخط، الشاشات الصغيرة، النسخة الاحتياطية، وحسابك. كل إعداد ليه شرح في 📜 القواعد وشرح تفاعلي تجرّب فيه المفاتيح بنفسك.',['🎬 شرح الإعدادات','tut:settings']],
-  [['تحديث','نسخه','اخر نسخه','ابديت','update'],'🔄 أول كارت في ⚙️ الإعدادات بيقولك إنت على نسخة كام، ولو فيه تحديث جديد بيظهر 🌟 وزرار التنزيل. التحديث بيحافظ على كل تقدمك.',['⚙️ الإعدادات','settings']],
+  [['تحديث','نسخه','اخر نسخه','ابديت','update'],'🔄 أغلب التحديثات بتنزل لوحدها في الخلفية وتشتغل أول ما تقفل اللعبة وتفتحها، من غير ما تنزّل أو تثبّت حاجة. ولو تحديث محتاج نسخة تطبيق جديدة، أول كارت في ⚙️ الإعدادات بيظهرلك زرار التنزيل. كل التحديثات بتحافظ على تقدمك.',['⚙️ الإعدادات','settings']],
   [['شاشه صغيره','الشاشات الصغيره','خارج الشاشه','الزراير صغيره','الازرار صغيره'],'📱 «نظام الشاشات الصغيرة» في ⚙️ الإعدادات بيضغط العناصر ويكبّر الأزرار الصغيرة لو حاجة خارجة عن الشاشة.',['⚙️ الإعدادات','settings']]);
  HSUG.splice(0,0,'إزاي ألعب بلوتوث من غير نت؟','إيه هو المنافس العشوائي؟','البلوتوث كام لاعب؟','موبايل صاحبي مش ظاهر في البلوتوث','اشرحلي كل الإعدادات','إيه هو نظام الشاشات الصغيرة؟');
  const i=HSUG.indexOf('إيه أصعب مود في اللعبة؟');if(i>=0)HSUG[i]='إيه أصعب تحدي في اللعبة؟';
@@ -5159,6 +5161,36 @@ function pinfo(arg){let b;const me=arg==='me';
   if(!isMe&&!PINF[b.id])pFetch(b.id).then(x=>{const e=d.querySelector('#pcb');if(e&&d.isConnected)e.innerHTML=x?body(x):`<p class="small mute center">مقدرناش نجيب تفاصيل أكتر دلوقتي</p>`})}
 const pAgo=t=>{const s=(Date.now()-t)/1000;return s<300?'كان متصل من شوية':s<3600?'آخر ظهور من '+Math.round(s/60)+' دقيقة':s<86400?'آخر ظهور من '+Math.round(s/3600)+' ساعة':'آخر ظهور من '+Math.round(s/86400)+' يوم'};
 Object.assign(A,{pinfo:a=>pinfo(a)});
+/* ====== ⚡ التحديث الحي (Capgo capacitor-updater، مستضاف عندنا على GitHub) ======
+   كل تحديث فيه ملف web-<مفتاح>.zip بكود اللعبة. لو مفتاح الجزء الأصلي (البلجنات والأذونات) زي اللي في التطبيق،
+   اللعبة بتنزّل الكود الجديد في الخلفية وتشغّله أول ما تتفتح تاني. لو اتغير، بيبقى محتاج APK جديد بالطريقة العادية. */
+const NATIVEKEY='dev';
+const LU=()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.CapacitorUpdater||null}catch(e){return null}};
+const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const luSafe=()=>!(G&&G.playing)&&!(NET&&(NET.hostConn||NET.conns&&NET.conns.length||NET.inLobby))&&!['play','sb','gxplay','wordle','turn','wait','review','mil','quick','light','chain','rescue','boss'].includes(SCR);
+try{const U=LU();if(U)U.notifyAppReady().catch(()=>{})}catch(e){}
+async function luApply(){const U=LU(),id=LS.g('sic_lu_pend');if(!U||!id)return false;LS.s('sic_lu_try',id);try{await U.set({id});return true}catch(e){LS.d('sic_lu_pend');LS.d('sic_lu_ready');return false}}
+async function liveBoot(){const U=LU();if(!U)return;let cur;try{cur=await U.current()}catch(e){return}
+  const nat=String(cur&&cur.native||''),bid=String(cur&&cur.bundle&&cur.bundle.id||'builtin');if(bid==='builtin')LS.s('sic_nk_'+nat,NATIVEKEY);
+  const pend=LS.g('sic_lu_pend'),tried=LS.g('sic_lu_try');
+  if(pend){if(bid===pend){LS.d('sic_lu_pend');LS.d('sic_lu_try');LS.d('sic_lu_ready');setTimeout(()=>toast('✨ اللعبة اتحدّثت لآخر نسخة ('+APPVER+')'),2600)}
+    else if(tried===pend){LS.s('sic_lu_bad',LS.g('sic_lu_ready')||'');LS.d('sic_lu_pend');LS.d('sic_lu_try');LS.d('sic_lu_ready')}
+    else if(luSafe()&&await luApply())return}
+  setTimeout(()=>liveCheck(),5000);setInterval(()=>liveCheck(),30*60e3)}
+let LUBUSY=0;
+async function liveCheck(force){const U=LU();if(!U||LUBUSY||!navigator.onLine)return null;const last=+(LS.g('sic_lu_at')||0);if(!force&&Date.now()-last<20*60e3)return null;LUBUSY=1;LS.s('sic_lu_at',String(Date.now()));
+  try{const cur=await U.current(),myNK=LS.g('sic_nk_'+String(cur&&cur.native||''));
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);const r=await fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest',{signal:ctl.signal,headers:{Accept:'application/vnd.github+json'}});clearTimeout(t);
+    const j=await r.json(),v=String(j.tag_name||'').replace(/^v/,'');if(!v)return null;if(!verGt(v,APPVER))return{st:'ok'};
+    const a=(j.assets||[]).find(x=>/^web-[a-f0-9]{6,40}\.zip$/.test(x.name||''));if(!a||!myNK||a.name.slice(4,-4)!==myNK||LS.g('sic_lu_bad')===v)return{st:'apk',v};
+    if(LS.g('sic_lu_ready')===v&&LS.g('sic_lu_pend'))return{st:'live',v};
+    const b=await U.download({url:a.browser_download_url,version:v});if(!b||!b.id)return{st:'apk',v};
+    LS.s('sic_lu_pend',b.id);LS.s('sic_lu_ready',v);LS.d('sic_lu_try');if(!force)toast('✨ نزل تحديث جديد، هيشتغل أول ما تفتح اللعبة تاني');return{st:'live',v}}
+  catch(e){return null}finally{LUBUSY=0}}
+let LUHID=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){LUHID=Date.now();return}if(LUHID&&Date.now()-LUHID>10*60e3&&LS.g('sic_lu_pend')&&luSafe())luApply();LUHID=0});
+Object.assign(A,{liveapply:()=>{if(!luSafe())return toast('خلّص اللي بتعمله الأول');luApply()}});
+setTimeout(()=>{try{liveBoot()}catch(e){}},300);
+
 /* ====== 👹 وحش الأسبوع ======
    كل أسبوع وحش جديد شكله مختلف. كل XP بتكسبه في أي لعبة = ضربة فيه.
    لوحدك: صحته على قدك. في عشيرة: صحته بتكبر على قد عدد الأعضاء، وكل الأعضاء بيضربوا نفس الوحش. */
