@@ -17,7 +17,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Native key (changes only when the native part changes)
-        run: echo "NK=$(cat package.json capacitor.config.json tools/native/* .github/workflows/build-apk.yml | sha256sum | cut -c1-12)" >> "$GITHUB_ENV"
+        # المفتاح ثابت في tools/native-key.txt، ويتغير يدويًا بس لما الجزء الأصلي (البلجنات/الأذونات) يتغير
+        run: echo "NK=$(tr -d ' \n' < tools/native-key.txt)" >> "$GITHUB_ENV"
 
       - name: Check password
         run: |
