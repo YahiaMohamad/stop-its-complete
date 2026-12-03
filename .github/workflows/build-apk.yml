@@ -164,6 +164,13 @@ jobs:
         run: |
           cd www && zip -qr "../web-$NK.zip" . -x '.*' -x '*/.*' && cd .. && ls -la "web-$NK.zip"
 
+      - name: Live update mirror (direct link, no redirects)
+        run: |
+          mkdir -p /tmp/lv && cp "web-$NK.zip" /tmp/lv/ && cd /tmp/lv && echo "v1.0.${{ github.run_number }}" > version.txt
+          git init -q && git checkout -q -b live && git add . && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "live bundle 1.0.${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live
+        continue-on-error: true
+
       - name: Sync
         run: npx cap sync android
 

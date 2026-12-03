@@ -3020,9 +3020,10 @@ function updHTML(){const st=UPD.st,cur=APPVER;
    :st==='liveav'?`<div class="updic glow">🌟</div><div class="updtx"><b>متاح تحديث جديد!</b><small>النسخة ${esc(UPD.v)} · إنت على ${esc(cur)} · من غير تنزيل ولا تثبيت</small></div>`
    :st==='live'?`<div class="updic glow">✨</div><div class="updtx"><b>التحديث ${esc(UPD.v)} جاهز!</b><small>اقفل اللعبة وافتحها عشان يشتغل</small></div>`
    :st==='ok'?`<div class="updic">✅</div><div class="updtx"><b>إنت على آخر نسخة</b><small>النسخة ${esc(cur)}</small></div>`
+   :st==='dlerr'?`<div class="updic">⚠️</div><div class="updtx"><b>التحديث متنزّلش</b><small>جرّب تاني، ولو فضل كده ابعت صورة الشاشة دي · ${esc(String(UPD.why||'').slice(0,90))}</small></div>`
    :st==='err'?`<div class="updic">📡</div><div class="updtx"><b>مقدرناش نشيك دلوقتي</b><small>اتأكد من النت وجرّب تاني</small></div>`
    :`<div class="updic">📲</div><div class="updtx"><b>التحديثات</b><small>نسختك ${esc(cur)}</small></div>`;
-  const btn=st==='liveav'?`<button class="updbtn hot" data-act="liveget">⚡ حدّث اللعبة</button>`:st==='live'?`<button class="updbtn" data-act="liveapply">أو شغّله دلوقتي</button>`:st==='new'?`<button class="updbtn hot" data-act="updget">⬇️ حمّل التحديث الآن</button>`:st==='busy'?'':`<button class="updbtn" data-act="updchk">${st==='idle'?'شوف في تحديث؟':'شيك تاني'}</button>`;
+  const btn=st==='dlerr'?`<button class="updbtn hot" data-act="liveget">🔁 جرّب تاني</button><button class="updbtn" data-act="updget" style="margin-top:8px">⬇️ أو نزّل النسخة كاملة</button>`:st==='liveav'?`<button class="updbtn hot" data-act="liveget">⚡ حدّث اللعبة</button>`:st==='live'?`<button class="updbtn" data-act="liveapply">أو شغّله دلوقتي</button>`:st==='new'?`<button class="updbtn hot" data-act="updget">⬇️ حمّل التحديث الآن</button>`:st==='busy'?'':`<button class="updbtn" data-act="updchk">${st==='idle'?'شوف في تحديث؟':'شيك تاني'}</button>`;
   return`<div class="updrow">${body}</div>${btn}${st==='new'?`<p class="updnote">هيتحمّل ملف اللعبة، افتحه واضغط «تحديث». تقدمك كله هيفضل زي ما هو.</p>`:''}`}
 const updDraw=()=>{const e=$('#updc');if(e){e.innerHTML=updHTML();e.className='updc'+(UPD.st==='new'||UPD.st==='liveav'?' isnew':'')}};
 async function updCheck(){UPD={st:'busy'};updDraw();
@@ -5359,10 +5360,12 @@ async function liveCheck(force,dl){const U=LU();if(!U||LUBUSY||!navigator.onLine
     const a=(j.assets||[]).find(x=>/^web-[a-f0-9]{6,40}\.zip$/.test(x.name||''));if(!a||!myNK||a.name.slice(4,-4)!==myNK||LS.g('sic_lu_bad')===v)return{st:'apk',v};
     if(LS.g('sic_lu_ready')===v&&LS.g('sic_lu_pend'))return{st:'live',v};
     if(!dl){if(!force&&LS.g('sic_lu_told')!==v){LS.s('sic_lu_told',v);toast('🌟 فيه تحديث جديد للعبة، حدّثها من ⚙️ الإعدادات وقت ما تحب')}return{st:'liveav',v}}
-    const b=await U.download({url:a.browser_download_url,version:v});if(!b||!b.id)return{st:'apk',v};
+    const urls=[...new Set(['https://raw.githubusercontent.com/YahiaMohamad/stop-its-complete/live/'+a.name,a.browser_download_url,a.gh].filter(Boolean))];let b=null,why=[];
+    for(const url of urls){try{b=await Promise.race([U.download({url,version:v}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),90000))]);if(b&&b.id)break}catch(e){why.push(String(e&&e.message||e).slice(0,120))}b=null}
+    if(!b||!b.id){LS.s('sic_lu_err',why.join(' | ')||'?');return{st:'dlerr',v,why:why.join(' | ')}}LS.d('sic_lu_err');
     LS.s('sic_lu_pend',b.id);LS.s('sic_lu_ready',v);LS.d('sic_lu_try');return{st:'live',v}}
-  catch(e){return null}finally{LUBUSY=0}}
-async function liveGet(){if(!LU())return updGet();UPD={st:'busy',dl:1};updDraw();const L=await liveCheck(true,true);UPD=L&&L.st==='live'?{st:'live',v:L.v}:L&&L.st==='apk'?{st:'new',v:L.v}:{st:'err'};updDraw();if(UPD.st==='live')toast('✅ التحديث نزل، اقفل اللعبة وافتحها عشان يشتغل')}
+  catch(e){LS.s('sic_lu_err',String(e&&e.message||e).slice(0,160));return{st:'dlerr',why:String(e&&e.message||e).slice(0,160)}}finally{LUBUSY=0}}
+async function liveGet(){if(!LU())return updGet();UPD={st:'busy',dl:1};updDraw();const L=await liveCheck(true,true);UPD=L&&L.st==='live'?{st:'live',v:L.v}:L&&L.st==='apk'?{st:'new',v:L.v}:L&&L.st==='dlerr'?{st:'dlerr',v:L.v,why:L.why}:LUBUSY?{st:'liveav',v:UPD.v}:{st:'err'};if(UPD.st==='dlerr')try{cloudPost({type:'feedback',kind:'⚠️ تحديث حي فشل',text:String(UPD.why||'').slice(0,900),name:P.name,id:P.id,scr:'settings',ver:APPVER,ua:navigator.userAgent.slice(0,120)})}catch(e){}updDraw();if(UPD.st==='live')toast('✅ التحديث نزل، اقفل اللعبة وافتحها عشان يشتغل')}
 Object.assign(A,{liveapply:()=>{if(!luSafe())return toast('خلّص اللي بتعمله الأول');luApply()},liveget:()=>liveGet()});
 setTimeout(()=>{try{liveBoot()}catch(e){}},300);
 

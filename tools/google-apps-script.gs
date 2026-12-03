@@ -16,7 +16,7 @@
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 11; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 12; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
@@ -541,7 +541,7 @@ function verInfo_() {
   try {
     const r = UrlFetchApp.fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest', { muteHttpExceptions: true, headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'stop-its-complete' } });
     if (r.getResponseCode() !== 200) return { ok: false, code: r.getResponseCode() };
-    const j = JSON.parse(r.getContentText()), out = { ok: true, tag_name: j.tag_name, assets: (j.assets || []).map(a => ({ name: a.name, browser_download_url: a.browser_download_url })) };
+    const j = JSON.parse(r.getContentText()), out = { ok: true, tag_name: j.tag_name, assets: (j.assets || []).map(a => ({ name: a.name, browser_download_url: /^web-[a-f0-9]{6,40}\.zip$/.test(a.name) ? 'https://raw.githubusercontent.com/YahiaMohamad/stop-its-complete/live/' + a.name : a.browser_download_url, gh: a.browser_download_url })) };
     c.put('verinfo', JSON.stringify(out), 300); return out;
   } catch (e) { return { ok: false }; }
 }
