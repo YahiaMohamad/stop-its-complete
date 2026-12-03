@@ -19,8 +19,10 @@ const FAKE=`(()=>{const st=JSON.parse(localStorage.getItem('__cu')||'{"bundle":"
  await p.evaluate(()=>{localStorage.removeItem('sic_lu_at');localStorage.setItem('sic_nk_1.0.71','abcdef123456')});nk='abcdef123456';
  await p.evaluate(()=>{const b=document.createElement('button');b.dataset.act='settings';document.body.appendChild(b);b.click()});await p.waitForTimeout(300);
  await p.evaluate(()=>{const b=document.createElement('button');b.dataset.act='updchk';document.body.appendChild(b);b.click()});await p.waitForTimeout(1500);
- log((await p.evaluate(()=>__cuLog)).includes('dl:9.9.9'),'نفس المفتاح ← التحديث نزل لوحده');
- log(/جاهز/.test(await p.evaluate(()=>document.getElementById('updc').innerText)),'الإعدادات بتقول «التحديث جاهز» وفيه «شغّله دلوقتي»');
+ log(!(await p.evaluate(()=>__cuLog)).some(x=>x.startsWith('dl:'))&&/حدّث اللعبة/.test(await p.evaluate(()=>document.getElementById('updc').innerText)),'نفس المفتاح ← بيقول «متاح تحديث» ومبينزّلش غصب عن اللاعب');
+ await p.evaluate(()=>{const b=document.createElement('button');b.dataset.act='liveget';document.body.appendChild(b);b.click()});await p.waitForTimeout(1500);
+ log((await p.evaluate(()=>__cuLog)).includes('dl:9.9.9'),'دوس «حدّث اللعبة» ← التحديث نزل');
+ log(/اقفل اللعبة وافتحها/.test(await p.evaluate(()=>document.getElementById('updc').innerText)),'بيقوله يقفل اللعبة ويفتحها');
  await p.reload();await p.waitForTimeout(4000);
  const cu=await p.evaluate(()=>JSON.parse(localStorage.getItem('__cu')));log(cu.bundle==='b9.9.9','أول ما اللعبة اتفتحت تاني اشتغلت على النسخة الجديدة');
  log(!(await p.evaluate(()=>localStorage.getItem('sic_lu_pend'))),'مفيش تحديث معلّق بعد التشغيل');

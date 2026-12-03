@@ -70,7 +70,12 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
   log(names.size>=6,'أسامي مختلفة كل مرة',[...names].join(' · '));
   const sample=await A.evaluate(()=>__ev("Array.from({length:30},()=>fakeOpp()).map(o=>o.name+' (م'+o.lv+')')"));console.log('   عينة أسامي: '+sample.join(' · '));
   log(await A.evaluate(()=>__ev('Array.from({length:300},()=>fakeOpp()).every(o=>!/[a-zA-Z]/.test(o.name)&&[...o.name].length<=16&&avOk(o.avatar))')),'كل الأسامي عربي ومقاسها مظبوط والأفاتار سليم');
-  log((await st(A,'fr')||[]).length===0&&(await st(A,'recent')||[]).length===0,'المنافس العشوائي مش بيتضاف للأصدقاء ولا للي لعبت معاهم');
+  log((await st(A,'fr')||[]).length===0,'المنافس العشوائي مش بيتضاف للأصدقاء لوحده');
+  const rec=await st(A,'recent')||[];log(rec.length>=6&&rec.length<=10,'المنافسين بيظهروا في «لعبت معاهم» (آخر 10 بس)',String(rec.length));
+  await act(A,'friends');await act(A,'ftab','recent');await A.evaluate(()=>document.querySelector('.rcav').click());await A.waitForTimeout(400);
+  log(await A.evaluate(()=>{const c=document.querySelector('.cover.pinf');return !!c&&/المستوى/.test(c.innerText)&&/ماتش/.test(c.innerText)&&!!c.querySelector('[data-pf=add]')}),'الضغط على المنافس بيفتح بياناته وزرار طلب صداقة');
+  await A.evaluate(()=>document.querySelector('.cover.pinf [data-pf=add]').click());await A.waitForTimeout(800);
+  log((await st(A,'fout')||[]).length===1,'طلب الصداقة اتبعت عادي');await act(A,'home');
   /* 2) لاعبين حقيقيين بيدوّروا في نفس اللحظة */
   const B=await player(b,'بسمة','SC-BBBB22');
   await A.evaluate(()=>__ev("rmOpen('xo')"));await A.waitForTimeout(700);await B.evaluate(()=>__ev("rmOpen('xo')"));

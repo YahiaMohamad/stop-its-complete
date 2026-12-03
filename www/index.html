@@ -234,7 +234,7 @@ body.kids{font-size:18px}body.kids .field input,body.kids #qi{font-size:21px;min
 .lb2{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--yel);color:#17111d;font-family:Lalezar,LalezarL;font-size:18px;padding:0 4px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:20px;border:2px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--line);cursor:pointer;text-align:center}
-.tile span{font-size:34px;line-height:1.1}.tile b{font-size:17px}.tile small{color:var(--mute);font-size:13px}
+.tile span{font-size:34px;line-height:1.1;flex:none;min-width:1.25em;text-align:center;overflow:visible}.tile b{font-size:17px}.tile small{color:var(--mute);font-size:13px}
 .pals{display:grid;gap:10px}.pal{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:start}
 .pal.on{border-color:var(--red)}.pal b{flex:1}.sw{display:flex;border-radius:12px;overflow:hidden;border:2px solid rgba(0,0,0,.15);flex:none}.sw i{width:22px;height:36px}
 .cards{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pcard{position:relative;display:flex;align-items:center;gap:4px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:4px 8px;min-height:40px;cursor:pointer}
@@ -1609,6 +1609,7 @@ html.fs2 .lgrid,html.fs3 .lgrid{grid-template-columns:repeat(6,minmax(0,1fr))}ht
 .refc{display:flex;align-items:center;gap:10px;padding:12px;margin:0 0 14px;border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc2,#f59e0b) 18%,var(--card)),var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc2,#f59e0b) 40%,transparent)}
 .rfi{font-size:30px;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc2,#f59e0b) 20%,transparent);flex:none}.rft{flex:1;min-width:0}.rft b{display:block}.rft small{color:var(--mute);font-size:12px}
 .rfin{margin-top:12px;text-align:start}.rfin small{display:block;margin-top:4px;color:var(--ok,#16a34a);min-height:16px}
+.rcav{border:0;padding:0;cursor:pointer;font:inherit;color:inherit}.rcnm{padding:0;text-align:start;color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
@@ -2472,10 +2473,10 @@ function hostBind(conn){if(!NET.conns.includes(conn))NET.conns.push(conn);conn.o
 function dropClient(conn){NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=='undefined'&&CH&&CH.par&&CH.par.host)setTimeout(chCheck,150);const gone=NET.lobby.find(p=>p.cid===conn.peer);NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);
   if(gone)toast(gone.name+' خرج');if(NET.inLobby){netAll(lobbyMsg());if(SCR==='lobby')lobby()}
   else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);checkAll()}}}
-const lobbyMsg=()=>({t:'lobby',players:[{name:P.name,avatar:P.avatar,host:true,id:NET.rm?'':P.id}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
+const lobbyMsg=()=>({t:'lobby',players:[{name:P.name,avatar:P.avatar,host:true,id:P.id}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
 const resolveCatsPreview=()=>P.set.catMode==='manual'?P.set.cats.map(c=>catOf(c).name):['عشوائي ('+P.set.rcount+')'];
 function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(gxHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
-  if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({id:fidOk(d.id)&&!NET.rm?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkmlx]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id)&&!NET.rm)addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(NET.rm){rmMaybeBegin();return}if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
+  if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({id:fidOk(d.id)&&d.id!==P.id?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkmlx]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id)&&!NET.rm)addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(NET.rm){rmMaybeBegin();return}if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
   else if(d.t==='words')mergeWords(d)
   else if(d.t==='deny'){toast(str(d.why,60));NET.inviting=null;dropClient(conn);conn.close()}
   else if(d.t==='ans'&&G&&G.mode==='online'&&d.r===G.r){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i<1||G.res[G.r])return;const a={};G.cats.forEach(c=>a[c]=str(d.a&&d.a[c],40));G.ans[G.r][i]=a;G.got[G.r].add(i);if(SCR==='wait')waitScreen();checkAll()}
@@ -2545,7 +2546,7 @@ function hostStart(){
   NET.inLobby=false;addRecent(NET.lobby);
   G={mode:'online',uniq:P.set.omode==='uniq',secretOff:P.set.secret!==true,players,cats:cs,time,rounds,letters,r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,nt:!!P.set.notime};
   const custom=cs.filter(c=>P.customCats.some(x=>x.id===c)).map(c=>({id:c,name:catOf(c).name}));
-  NET.conns.forEach(c=>{const i=players.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'start',players:players.map((p,j)=>({name:p.name,avatar:p.avatar,id:j?p.id:(NET.rm?'':P.id)})),cats:cs,custom,time,rounds,letters,you:i,uniq:G.uniq,nt:G.nt})}catch(e){}});
+  NET.conns.forEach(c=>{const i=players.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'start',players:players.map((p,j)=>({name:p.name,avatar:p.avatar,id:j?p.id:P.id})),cats:cs,custom,time,rounds,letters,you:i,uniq:G.uniq,nt:G.nt})}catch(e){}});
   nextRound();
 }
 function clientLobby(){
@@ -2986,17 +2987,18 @@ let UPD={st:'idle'};
 const verN=v=>String(v||'').replace(/^v/,'').split('.').map(x=>+x||0);
 const verGt=(a,b)=>{const x=verN(a),y=verN(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 function updHTML(){const st=UPD.st,cur=APPVER;
-  const body=st==='busy'?`<div class="updic spin">🔄</div><div class="updtx"><b>بندوّر على تحديث…</b><small>ثواني بس</small></div>`
+  const body=st==='busy'?`<div class="updic spin">🔄</div><div class="updtx"><b>${UPD.dl?'بننزّل التحديث…':'بندوّر على تحديث…'}</b><small>ثواني بس</small></div>`
    :st==='new'?`<div class="updic glow">🌟</div><div class="updtx"><b>متاح تحديث جديد!</b><small>النسخة ${esc(UPD.v)} · إنت على ${esc(cur)}</small></div>`
-   :st==='live'?`<div class="updic glow">✨</div><div class="updtx"><b>التحديث ${esc(UPD.v)} جاهز!</b><small>اتنزّل لوحده، وهيشتغل أول ما تقفل اللعبة وتفتحها</small></div>`
+   :st==='liveav'?`<div class="updic glow">🌟</div><div class="updtx"><b>متاح تحديث جديد!</b><small>النسخة ${esc(UPD.v)} · إنت على ${esc(cur)} · من غير تنزيل ولا تثبيت</small></div>`
+   :st==='live'?`<div class="updic glow">✨</div><div class="updtx"><b>التحديث ${esc(UPD.v)} جاهز!</b><small>اقفل اللعبة وافتحها عشان يشتغل</small></div>`
    :st==='ok'?`<div class="updic">✅</div><div class="updtx"><b>إنت على آخر نسخة</b><small>النسخة ${esc(cur)}</small></div>`
    :st==='err'?`<div class="updic">📡</div><div class="updtx"><b>مقدرناش نشيك دلوقتي</b><small>اتأكد من النت وجرّب تاني</small></div>`
    :`<div class="updic">📲</div><div class="updtx"><b>التحديثات</b><small>نسختك ${esc(cur)}</small></div>`;
-  const btn=st==='live'?`<button class="updbtn hot" data-act="liveapply">✨ شغّله دلوقتي</button>`:st==='new'?`<button class="updbtn hot" data-act="updget">⬇️ حمّل التحديث الآن</button>`:st==='busy'?'':`<button class="updbtn" data-act="updchk">${st==='idle'?'شوف في تحديث؟':'شيك تاني'}</button>`;
+  const btn=st==='liveav'?`<button class="updbtn hot" data-act="liveget">⚡ حدّث اللعبة</button>`:st==='live'?`<button class="updbtn" data-act="liveapply">أو شغّله دلوقتي</button>`:st==='new'?`<button class="updbtn hot" data-act="updget">⬇️ حمّل التحديث الآن</button>`:st==='busy'?'':`<button class="updbtn" data-act="updchk">${st==='idle'?'شوف في تحديث؟':'شيك تاني'}</button>`;
   return`<div class="updrow">${body}</div>${btn}${st==='new'?`<p class="updnote">هيتحمّل ملف اللعبة، افتحه واضغط «تحديث». تقدمك كله هيفضل زي ما هو.</p>`:''}`}
-const updDraw=()=>{const e=$('#updc');if(e){e.innerHTML=updHTML();e.className='updc'+(UPD.st==='new'?' isnew':'')}};
+const updDraw=()=>{const e=$('#updc');if(e){e.innerHTML=updHTML();e.className='updc'+(UPD.st==='new'||UPD.st==='liveav'?' isnew':'')}};
 async function updCheck(){UPD={st:'busy'};updDraw();
-  try{const L=await liveCheck(true);if(L&&L.st==='live'){UPD={st:'live',v:L.v};return updDraw()}if(L&&L.st==='ok'){UPD={st:'ok'};return updDraw()}}catch(e){}
+  try{const L=await liveCheck(true);if(L&&(L.st==='live'||L.st==='liveav')){UPD={st:L.st,v:L.v};return updDraw()}if(L&&L.st==='ok'){UPD={st:'ok'};return updDraw()}}catch(e){}
   try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
     const r=await fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest',{signal:ctl.signal,headers:{Accept:'application/vnd.github+json'}});clearTimeout(t);
     const j=await r.json();const v=String(j.tag_name||'').replace(/^v/,'');if(!v)throw 0;
@@ -3347,7 +3349,7 @@ function feedback(){const q=P.fbq||[];const d=document.createElement('div');d.cl
 const fidOk=id=>/^SC-[A-Z0-9]{4,8}$/.test(id||'');
 function addFriendAuto(name,id,avatar,why){if(!fidOk(id)||id===P.id)return false;const f=P.fr.find(x=>x.id===id);if(f){f.name=str(name,18)||f.name;if(avatar)f.av=str(avatar,8);save();return false}
   P.fr.push({name:str(name,18)||'صاحب',id,av:str(avatar||'',8),since:today()});P.freq=(P.freq||[]).filter(x=>x.id!==id);P.fout=(P.fout||[]).filter(x=>x.id!==id);save();checkAch();if(why)toast(`🤝 ${str(name,18)} ${why}`);return true}
-function addRecent(list){P.recent=P.recent||[];list.forEach(p=>{if(!fidOk(p.id)||p.id===P.id)return;P.recent=P.recent.filter(x=>x.id!==p.id);P.recent.unshift({name:str(p.name,18),id:p.id,av:str(p.avatar||'',8),d:today()})});P.recent=P.recent.slice(0,30);save()}
+function addRecent(list){P.recent=P.recent||[];list.forEach(p=>{if(!fidOk(p.id)||p.id===P.id)return;P.recent=P.recent.filter(x=>x.id!==p.id);P.recent.unshift({name:str(p.name,18),id:p.id,av:str(p.avatar||'',8),d:today()})});P.recent=P.recent.slice(0,10);if(P.fakes)Object.keys(P.fakes).forEach(k=>{if(!P.recent.some(x=>x.id===k))delete P.fakes[k]});save()}
 async function sendSocial(id,meta){let ok=false;if(meta.kind!=='clan_stat'&&navigator.onLine&&await fbSend(id,meta))return true;
   try{await ensurePeer();ok=await new Promise(res=>{let done=false;const c=NET.peer.connect(PFX+id.replace('SC-','').toLowerCase(),{metadata:{...meta,name:P.name,id:P.id,avatar:P.avatar},reliable:true});
     c.on('open',()=>{done=true;setTimeout(()=>{try{c.close()}catch(e){}},1500);res(true)});c.on('error',()=>{});setTimeout(()=>{if(!done){try{c.close()}catch(e){}res(false)}},7000)})}catch(e){}
@@ -3393,7 +3395,7 @@ function friends(){
   if(FTAB==='list')body=P.fr.length?`<div class="fgrid">${P.fr.map(friendCard).join('')}</div><p class="small mute">اضغط «تحدي» واختار نوع اللعب، وصاحبك بتوصله دعوة فورًا لو متصل.</p>`:`<div class="card center"><div style="font-size:48px">${FRSVG}</div><p>لسه مفيش أصدقاء.</p><button class="btn y" data-act="ftab" data-arg="add">ضيف صاحب</button></div>`;
   if(FTAB==='req')body=`${rq.length?rq.map(r=>`<div class="fcard"><span class="av l">${r.av?avIn(r.av):'🙂'}</span><div class="fmain"><b>${esc(r.name)}</b><span class="small mute" dir="ltr">${esc(r.id)}</span><span class="small">عايز يبقى صاحبك</span></div><div class="fact"><button class="btn k sm" data-act="facc" data-arg="${esc(r.id)}">✓ قبول</button><button class="btn g sm" data-act="frej" data-arg="${esc(r.id)}">✕ رفض</button></div></div>`).join(''):'<div class="card center mute">مفيش طلبات جديدة</div>'}
    ${out.length?`<h3 class="sec">طلبات إنت بعتها</h3>${out.map(o=>`<div class="fcard sm"><div class="fmain"><b>${esc(o.name||o.id)}</b><span class="small mute">${o.sent?'وصل، مستني يوافق':'هيتبعت أول ما يفتح اللعبة'}</span></div><button class="btn g sm" data-act="fcancel" data-arg="${esc(o.id)}">إلغاء</button></div>`).join('')}`:''}`;
-  if(FTAB==='recent')body=rc.length?rc.map(p=>{const fr=P.fr.some(f=>f.id===p.id),pend=out.some(o=>o.id===p.id);return`<div class="fcard"><span class="av l">${p.av?avIn(p.av):'🙂'}</span><div class="fmain"><b>${esc(p.name)}</b><span class="small mute">لعبتوا مع بعض ${esc(p.d)}</span><span class="small">${h2hTxt(p.id)}</span></div><div class="fact">${fr?'<span class="badge k">صاحبك ✓</span>':pend?'<span class="badge off">الطلب اتبعت</span>':`<button class="btn y sm" data-act="freqto" data-arg="${esc(p.id)}|${esc(p.name)}">➕ طلب صداقة</button>`}</div></div>`}).join(''):'<div class="card center mute">لما تلعب أونلاين مع حد هيظهر هنا</div>';
+  if(FTAB==='recent')body=rc.length?rc.map(p=>{const fr=P.fr.some(f=>f.id===p.id),pend=out.some(o=>o.id===p.id);return`<div class="fcard"><button type="button" class="av l rcav" data-act="pinfo" data-arg="r:${esc(p.id)}" aria-label="بيانات ${esc(p.name)}">${p.av?avIn(p.av):'🙂'}</button><div class="fmain"><button type="button" class="lnk rcnm" data-act="pinfo" data-arg="r:${esc(p.id)}"><b>${esc(p.name)}</b></button><span class="small mute">لعبتوا مع بعض ${esc(p.d)}</span><span class="small">${h2hTxt(p.id)}</span></div><div class="fact">${fr?'<span class="badge k">صاحبك ✓</span>':pend?'<span class="badge off">الطلب اتبعت</span>':`<button class="btn y sm" data-act="freqto" data-arg="${esc(p.id)}|${esc(p.name)}">➕ طلب صداقة</button>`}</div></div>`}).join(''):'<div class="card center mute">لما تلعب أونلاين مع حد هيظهر هنا</div>';
   if(FTAB==='add')body=`<div class="card"><h3 style="margin-bottom:8px">➕ ابعت طلب صداقة</h3><div class="grid2"><input type="text" id="fn" placeholder="اسمه (اختياري)" maxlength="18"><input type="text" id="fi" placeholder="كوده SC-XXXXXX أو الرسالة كلها" maxlength="80" dir="ltr" style="text-transform:uppercase"></div><button class="btn y w" style="margin-top:10px" data-act="addfriend">ابعت الطلب</button>
    <p class="small mute" style="margin:8px 0 0">صاحبك هيوصله الطلب ويوافق عليه. ولو دخلت غرفة أونلاين بكوده، بتبقوا أصحاب على طول.</p></div>`;
   if(FTAB==='chal')body=`<div class="card"><h3 style="margin-bottom:6px">اتحدّى أي حد في أي وقت</h3><p class="small mute" style="margin-top:0">العب وخد كود تبعته على واتساب، وصاحبك يلعب نفس الحروف والخانات وقت ما يفضى.</p><button class="btn k w" data-act="setup" data-arg="chal">اعمل تحدي بكود</button></div>
@@ -3468,7 +3470,7 @@ function arena(){show(`<h2 style="margin-bottom:6px">⚔ الساحة</h2><p cla
   <div class="card"><h3>🤫 الكلمة السرية</h3><p class="small" style="margin:4px 0 0">مقفولة تلقائيًا. لو فتحتها من الإعدادات (أو من إعدادات أي جيم) كل جولة فيها كلمة سرية في خانة منهم، واللي يكتبها بالظبط ياخد <b>+50</b>.</p></div>`,'arena')}
 function sbStart(online,ka){const kd=online?(DUELK.includes(P.set.omode)?P.set.omode:'speed'):(DUELK.includes(ka)?ka:'speed');SB={nt:!online&&kd==='rescue'&&!!P.set.rsnt,n:-1,total:kd==='rescue'?14:SBN,kind:kd,sc:(online&&NET.pendSc)||rnd(SCN).id,online,host:online?NET.host:true,scores:[],log:[],players:online?G0players():[{name:P.name,avatar:P.avatar,me:true}].concat(makeBots(+P.set.sbOpp||1,P.set.diff)),meI:0};
   SB.scores=SB.players.map(()=>0);if(!online||NET.host)sbNext()}
-const G0players=()=>[{name:P.name,avatar:P.avatar,id:NET.rm?'':P.id,me:true}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,cid:p.cid})));
+const G0players=()=>[{name:P.name,avatar:P.avatar,id:P.id,me:true}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,cid:p.cid})));
 function sbNext(){clearTimeout(SB.tm);SB.n++;if(SB.n>=SB.total||SB.fin)return sbEnd();const q=sbQ(SB.kind,SB.prevW);SB.q=q;SB.win=null;SB.wrong={};
   if(SB.online)netAll({t:'sbq',n:SB.n,c:q.c,L:q.L});sbShow();SB.tm=SB.nt?0:setTimeout(()=>sbResolve(-1,''),20000);
   if(!SB.online)SB.players.forEach((p,i)=>{if(!p.bot)return;const know=Math.random()<p.acc;if(!know)return;const t=(1-p.acc)*14000+2500+Math.random()*5000;const ws=wordsFor(q.c,q.L);
@@ -4346,7 +4348,7 @@ const gxMini=k=>k==='xo'?`<svg viewBox="0 0 30 30" class="gxmi"><path d="M10 0V3
 
 /* ---------- بداية اللعبة ---------- */
 function gxStart(online,ex){const kind=ex?ex.kind:(P.set.gxk||'xo'),diff=ex?ex.diff:(DIFF[P.set.diff]?P.set.diff:'mid'),T=ex?ex.T:(GXT.includes(P.set.gxt)?P.set.gxt:20);
-  const me={name:P.name,avatar:P.avatar,photo:P.photo,id:online&&NET.rm?'':P.id};let players,meI=0,local=false;
+  const me={name:P.name,avatar:P.avatar,photo:P.photo,id:P.id};let players,meI=0,local=false;
   if(ex){players=ex.players;meI=ex.you}else if(online){const o=G0players()[1]||{name:'صاحبك',avatar:'🙂'};players=[me,{name:o.name,avatar:o.avatar,id:o.id,cid:o.cid}]}
   else if(P.set.gxm==='local'){local=true;const n2=str(P.set.gxp2||'',16)||'صاحبك';players=[me,{name:n2,avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂',local:true}]}
   else{const b=makeBots(1,diff)[0];players=[me,{name:b.name,avatar:b.avatar,bot:true,acc:b.acc}]}
@@ -4768,7 +4770,7 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
   {n:'💡 المساعدة',steps:[['القواعد','كل قواعد اللعبة مقسّمة وفيها بحث.',TC(['📜 القواعد','🔍 دوّر'])],['الشرح خطوة بخطوة','شرح تفاعلي لكل لعبة وكل إعداد.',TC(['🎬 الشرح'])],['المساعد والشكوى','اسأل المساعد أي سؤال، أو ابعت شكوى أو اقتراح للمطوّر.',TC(['💬 المساعد','📝 شكوى أو اقتراح'])]]},
   {n:'🎮 إعدادات الجيم',steps:[['الخانات','قبل كل جيم: اختار الخانات بنفسك أو مجموعة جاهزة أو عشوائي من 3 لـ15.',PICK([['بنفسي','بتختار كل خانة إنت'],['جاهزة','مجموعات زي «كلاسيكية» و«ماركات»'],['عشوائي','اللعبة بتختار عدد الخانات اللي تحدده']])],['الوقت','اختار مدة الجولة، أو «تلقائي» = 10 ثواني لكل خانة. المقترح عليه ★.',PICK([['30 ث','سريعة ومحتاجة تركيز'],['1 د ★','مناسبة لـ5 أو 6 خانات'],['تلقائي','10 ثواني لكل خانة']])],['من غير وقت','الجولة بتخلص لما حد يدوس Stop.',SWD('⏱ من غير وقت','مفتوح: مفيش عدّاد، الجولة بتخلص بـStop','مقفول: فيه عدّاد وقت')],['الجولات','من 1 لـ7 جولات، وكل جولة بحرف جديد.',TC(['1','3','5','7'])]]}];
  const st=MODES.find(m=>m.id==='settings');if(st){st.n='الإعدادات (كل إعداد بالتفصيل)';
-  st.rules=['🔄 التحديث: أغلب التحديثات بتنزل لوحدها في الخلفية وتشتغل أول ما تقفل اللعبة وتفتحها (أو «شغّله دلوقتي»)، من غير تنزيل ولا تثبيت. ولو تحديث محتاج نسخة جديدة من التطبيق بيظهر زرار التنزيل العادي. أول كارت في الإعدادات بيقولك نسختك، وكل التحديثات بتحافظ على تقدمك.',
+  st.rules=['🔄 التحديث: لما يبقى فيه تحديث جديد اللعبة بتقولك، وإنت اللي بتقرر: من أول كارت في الإعدادات دوس «⚡ حدّث اللعبة»، وبعدين اقفل اللعبة وافتحها، من غير تنزيل ولا تثبيت. محدش بيتحدّث غصب عنه. ولو تحديث محتاج نسخة جديدة من التطبيق بيظهر زرار التنزيل العادي. أول كارت في الإعدادات بيقولك نسختك، وكل التحديثات بتحافظ على تقدمك.',
    '🧸 نظام الصغيرين: خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!». مقفول تلقائيًا.',
    '🔤 الحروف الصعبة: لو مفتوحة العجلة ممكن تقف على ث ذ ض ظ في الجولات العشوائية. مقفولة تلقائيًا.',
    '🤫 الكلمة السرية: كلمة مخفية في خانة من خانات كل جولة، واللي يكتبها بالظبط ياخد +50. تتفتح من الإعدادات أو إعدادات أي جيم.',
@@ -4821,7 +4823,7 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
   [['كام لاعب بلوتوث','عدد البلوتوث','5 لاعبين','خمس لاعبين'],'📶 البلوتوث من 2 لـ5 لاعبين (المضيف و4 صحاب). إكس أو وبينجو وحزّر فزّر لاعبين بس.',['📶 البلوتوث','btgo']],
   [['منافس عشوائي','لاعب عشوائي','حد عشوائي','العب مع اي حد','ماتش عشوائي','حد غريب','مفيش اصحاب','مين يلعب معايا'],'🎲 «منافس عشوائي» بيجيبلك منافس أونلاين يواجهك دلوقتي في أي لعبة ليها أونلاين، من غير كود ولا صاحب. تلاقيه في «العب» و«أونلاين»، ولما تختار «أونلاين» في أي لعبة.',['🎲 منافس عشوائي','rmpick']],
   [['الاعدادات','اعدادات','كل اعداد','شرح الاعدادات','الضبط'],'⚙️ الإعدادات فيها: التحديث، نظام الصغيرين، الحروف الصعبة، الكلمة السرية، الإجابة بالصوت، ألوان اللعبة، حجم الخط، الشاشات الصغيرة، النسخة الاحتياطية، وحسابك. كل إعداد ليه شرح في 📜 القواعد وشرح تفاعلي تجرّب فيه المفاتيح بنفسك.',['🎬 شرح الإعدادات','tut:settings']],
-  [['تحديث','نسخه','اخر نسخه','ابديت','update'],'🔄 أغلب التحديثات بتنزل لوحدها في الخلفية وتشتغل أول ما تقفل اللعبة وتفتحها، من غير ما تنزّل أو تثبّت حاجة. ولو تحديث محتاج نسخة تطبيق جديدة، أول كارت في ⚙️ الإعدادات بيظهرلك زرار التنزيل. كل التحديثات بتحافظ على تقدمك.',['⚙️ الإعدادات','settings']],
+  [['تحديث','نسخه','اخر نسخه','ابديت','update'],'🔄 لما يبقى فيه تحديث جديد اللعبة بتقولك. من أول كارت في ⚙️ الإعدادات دوس «⚡ حدّث اللعبة» وبعدين اقفل اللعبة وافتحها، من غير تنزيل ولا تثبيت، ومحدش بيتحدّث غصب عنه. ولو تحديث محتاج نسخة تطبيق جديدة، أول كارت في ⚙️ الإعدادات بيظهرلك زرار التنزيل. كل التحديثات بتحافظ على تقدمك.',['⚙️ الإعدادات','settings']],
   [['شاشه صغيره','الشاشات الصغيره','خارج الشاشه','الزراير صغيره','الازرار صغيره'],'📱 «نظام الشاشات الصغيرة» في ⚙️ الإعدادات بيضغط العناصر ويكبّر الأزرار الصغيرة لو حاجة خارجة عن الشاشة.',['⚙️ الإعدادات','settings']]);
  HSUG.splice(0,0,'إزاي ألعب بلوتوث من غير نت؟','إيه هو المنافس العشوائي؟','البلوتوث كام لاعب؟','موبايل صاحبي مش ظاهر في البلوتوث','اشرحلي كل الإعدادات','إيه هو نظام الشاشات الصغيرة؟');
  const i=HSUG.indexOf('إيه أصعب مود في اللعبة؟');if(i>=0)HSUG[i]='إيه أصعب تحدي في اللعبة؟';
@@ -5143,7 +5145,7 @@ function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" 
 const PINF={};
 async function pFetch(id){if(PINF[id]&&Date.now()-PINF[id].at<300000)return PINF[id];if(!CLOUD_URL||!navigator.onLine)return null;try{const r=await fetch(CLOUD_URL+'?player='+encodeURIComponent(id),{cache:'no-store'});const j=await r.json();if(j&&j.ok){j.at=Date.now();PINF[id]=j;return j}}catch(e){}return null}
 function pinfo(arg){let b;const me=arg==='me';
-  if(me)b=Object.assign({v:wkTrack()},((WB&&WB.top)||[]).find(x=>x.id===P.id)||{},{id:P.id,name:P.name,avatar:P.avatar,lv:lvl(P.xp).n});else{const L=(WB&&WB.top)||[];b=L[+arg];if(!b)return}
+  if(me)b=Object.assign({v:wkTrack()},((WB&&WB.top)||[]).find(x=>x.id===P.id)||{},{id:P.id,name:P.name,avatar:P.avatar,lv:lvl(P.xp).n});else if(String(arg).startsWith('r:')){const id=String(arg).slice(2),r=(P.recent||[]).find(x=>x.id===id);if(!r)return;b={id,name:r.name,avatar:r.av};if(P.fakes&&P.fakes[id])PINF[id]=Object.assign({},P.fakes[id],{at:Date.now()})}else{const L=(WB&&WB.top)||[];b=L[+arg];if(!b)return}
   const isMe=me||b.id===P.id,fr=!isMe&&(P.fr||[]).some(f=>f.id===b.id),pend=!isMe&&(P.fout||[]).some(o=>o.id===b.id),rank=WB&&WB.top?WB.top.findIndex(x=>x.id===b.id)+1:0;
   document.querySelectorAll('.cover.pinf').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover pinf';
   const stat=(ic,v,t)=>`<div class="pcst"><span>${ic}</span><b>${v}</b><small>${t}</small></div>`;
@@ -5153,7 +5155,7 @@ function pinfo(arg){let b;const me=arg==='me';
       ${seen?`<p class="small mute center" style="margin:8px 0 0">🕒 ${esc(seen)}</p>`:''}`:`<div class="pload"><i></i><i></i><i></i></div>`}</div>`};
   const btn=isMe?`<button class="btn g w" disabled>👤 ده إنت</button>`:fr?`<button class="btn g w" disabled>🤝 صاحبك أصلًا</button>`:pend?`<button class="btn g w" disabled>📨 الطلب اتبعت</button>`:`<button class="btn y w" data-pf="add">➕ ابعت طلب صداقة</button>`;
   d.innerHTML=`<div class="card pcard2"><button class="pcx" data-pf="x" aria-label="قفل">✕</button><div class="pchead"><span class="pcav">${avOk(b.avatar)||isMe?(isMe?avHTML(P,'l'):`<span class="av l">${avIn(b.avatar)}</span>`):'<span class="av l">🙂</span>'}</span>
-    <h3>${esc(str(b.name,18))}</h3><span class="small mute" dir="ltr">${esc(b.id||'')}</span>${rank?`<span class="pcrank">${rank<=3?['🥇','🥈','🥉'][rank-1]:'#'+rank} هذا الأسبوع · ${(b.v||0)} XP</span>`:''}</div>
+    <h3>${esc(str(b.name,18))}</h3><span class="small mute" dir="ltr">${esc(b.id||'')}</span>${rank?`<span class="pcrank">${rank<=3?['🥇','🥈','🥉'][rank-1]:'#'+rank} الأسبوع ده · ${(b.v||0)} XP</span>`:''}</div>
     <div id="pcb">${body(isMe?P:PINF[b.id]||null)}</div><div class="pcact">${btn}</div></div>`;
   document.body.appendChild(d);
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-pf="x"]')){d.remove();return}
@@ -5176,19 +5178,20 @@ async function liveBoot(){const U=LU();if(!U)return;let cur;try{cur=await U.curr
   if(pend){if(bid===pend){LS.d('sic_lu_pend');LS.d('sic_lu_try');LS.d('sic_lu_ready');setTimeout(()=>toast('✨ اللعبة اتحدّثت لآخر نسخة ('+APPVER+')'),2600)}
     else if(tried===pend){LS.s('sic_lu_bad',LS.g('sic_lu_ready')||'');LS.d('sic_lu_pend');LS.d('sic_lu_try');LS.d('sic_lu_ready')}
     else if(luSafe()&&await luApply())return}
-  setTimeout(()=>liveCheck(),5000);setInterval(()=>liveCheck(),30*60e3)}
+  const bg=()=>liveCheck().then(L=>{if(L&&(L.st==='liveav'||L.st==='live')&&['idle','ok','err'].includes(UPD.st)){UPD={st:L.st,v:L.v};updDraw()}}).catch(()=>{});setTimeout(bg,5000);setInterval(bg,30*60e3)}
 let LUBUSY=0;
-async function liveCheck(force){const U=LU();if(!U||LUBUSY||!navigator.onLine)return null;const last=+(LS.g('sic_lu_at')||0);if(!force&&Date.now()-last<20*60e3)return null;LUBUSY=1;LS.s('sic_lu_at',String(Date.now()));
+async function liveCheck(force,dl){const U=LU();if(!U||LUBUSY||!navigator.onLine)return null;const last=+(LS.g('sic_lu_at')||0);if(!force&&Date.now()-last<20*60e3)return null;LUBUSY=1;LS.s('sic_lu_at',String(Date.now()));
   try{const cur=await U.current(),myNK=LS.g('sic_nk_'+String(cur&&cur.native||''));
     const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);const r=await fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest',{signal:ctl.signal,headers:{Accept:'application/vnd.github+json'}});clearTimeout(t);
     const j=await r.json(),v=String(j.tag_name||'').replace(/^v/,'');if(!v)return null;if(!verGt(v,APPVER))return{st:'ok'};
     const a=(j.assets||[]).find(x=>/^web-[a-f0-9]{6,40}\.zip$/.test(x.name||''));if(!a||!myNK||a.name.slice(4,-4)!==myNK||LS.g('sic_lu_bad')===v)return{st:'apk',v};
     if(LS.g('sic_lu_ready')===v&&LS.g('sic_lu_pend'))return{st:'live',v};
+    if(!dl){if(!force&&LS.g('sic_lu_told')!==v){LS.s('sic_lu_told',v);toast('🌟 فيه تحديث جديد للعبة، حدّثها من ⚙️ الإعدادات وقت ما تحب')}return{st:'liveav',v}}
     const b=await U.download({url:a.browser_download_url,version:v});if(!b||!b.id)return{st:'apk',v};
-    LS.s('sic_lu_pend',b.id);LS.s('sic_lu_ready',v);LS.d('sic_lu_try');if(!force)toast('✨ نزل تحديث جديد، هيشتغل أول ما تفتح اللعبة تاني');return{st:'live',v}}
+    LS.s('sic_lu_pend',b.id);LS.s('sic_lu_ready',v);LS.d('sic_lu_try');return{st:'live',v}}
   catch(e){return null}finally{LUBUSY=0}}
-let LUHID=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){LUHID=Date.now();return}if(LUHID&&Date.now()-LUHID>10*60e3&&LS.g('sic_lu_pend')&&luSafe())luApply();LUHID=0});
-Object.assign(A,{liveapply:()=>{if(!luSafe())return toast('خلّص اللي بتعمله الأول');luApply()}});
+async function liveGet(){if(!LU())return updGet();UPD={st:'busy',dl:1};updDraw();const L=await liveCheck(true,true);UPD=L&&L.st==='live'?{st:'live',v:L.v}:L&&L.st==='apk'?{st:'new',v:L.v}:{st:'err'};updDraw();if(UPD.st==='live')toast('✅ التحديث نزل، اقفل اللعبة وافتحها عشان يشتغل')}
+Object.assign(A,{liveapply:()=>{if(!luSafe())return toast('خلّص اللي بتعمله الأول');luApply()},liveget:()=>liveGet()});
 setTimeout(()=>{try{liveBoot()}catch(e){}},300);
 
 /* ====== 👹 وحش الأسبوع ======
@@ -5381,7 +5384,7 @@ function rmLevel(){const me=lvl(P.xp).n;if(Math.random()<.35)return Math.max(1,m
 const RMPER={fast:{spd:.72,stopP:.85,err:.05},calm:{spd:1.3,stopP:.2,err:-.02},pro:{spd:.82,stopP:.65,err:-.04},casual:{spd:1.12,stopP:.4,err:.04},nervous:{spd:.92,stopP:.7,err:.1},slow:{spd:1.55,stopP:.12,err:0}};
 function fakeOpp(){const lv=rmLevel(),pk=rnd(lv>15?['fast','calm','pro','pro','casual','nervous']:['fast','calm','casual','casual','nervous','slow']),pp=RMPER[pk];
   const acc=Math.max(.28,Math.min(.94,.36+Math.min(lv,60)*.0095+(Math.random()-.5)*.16)),err=Math.max(.02,Math.min(.25,.13-lv*.0018+pp.err+(Math.random()-.5)*.06));
-  let nm=rmName();for(let k=0;k<6&&(nm===P.name||nm.includes(P.name));k++)nm=rmName();return{name:nm,avatar:rmAvatar(lv),lv,acc,err,spd:pp.spd*(.85+Math.random()*.3),stopP:pp.stopP,dk:acc<.42?'beg':acc<.55?'easy':acc<.7?'mid':acc<.84?'hard':'legend',leaveP:.25+Math.random()*.45}}
+  let nm=rmName();for(let k=0;k<6&&(nm===P.name||nm.includes(P.name));k++)nm=rmName();const id='SC-'+Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');return{id,name:nm,avatar:rmAvatar(lv),lv,acc,err,spd:pp.spd*(.85+Math.random()*.3),stopP:pp.stopP,dk:acc<.42?'beg':acc<.55?'easy':acc<.7?'mid':acc<.84?'hard':'legend',leaveP:.25+Math.random()*.45}}
 
 /* ---------- المنافس: بيتكلم مع المضيف بنفس رسايل الأونلاين ---------- */
 function rmVConn(o){const h={};let bot=null;const vc={peer:'stopic-'+Math.random().toString(36).slice(2,8),open:true,metadata:{kind:'join'},reliable:true,
@@ -5490,8 +5493,11 @@ async function rmSeek(R){const lid=PFX+'mm-'+R.kind;
     if(h==='held'){R.ft=setTimeout(()=>{if(RMQ===R&&R.live&&!R.found){try{R.hold.destroy()}catch(e){}R.hold=null;rmBotGo(R)}},Math.max(300,R.fallAt-Date.now()));return}
     await new Promise(r=>setTimeout(r,250+Math.random()*450))}
   if(RMQ===R&&R.live&&!R.found)rmBotGo(R)}
-function rmBotGo(R){R.found=true;const o=fakeOpp();rmReveal(R,o,()=>{NET.conns.forEach(x=>{try{x.close()}catch(e){}});NET.conns=[];NET.lobby=[];NET.hostConn=null;NET.host=true;NET.inLobby=true;NET.rm={kind:R.kind,host:true,ready:true,t:Date.now()};
-  const vc=rmVConn(o);hostBind(vc);setTimeout(()=>{if(vc.open)hostMsg(vc,{t:'hello',name:o.name,avatar:o.avatar,id:''})},120+Math.random()*300)})}
+function rmFakeSave(o){try{const L=LV[Math.max(0,Math.min(LV.length-1,o.lv-1))],nx=LV[Math.min(LV.length-1,o.lv)],xp=Math.round(L[0]+Math.random()*Math.max(50,(nx[0]-L[0])*.9)),games=Math.round(o.lv*(5+Math.random()*9)+3),r=()=>Math.random();
+  P.fakes=P.fakes||{};P.fakes[o.id]={name:o.name,avatar:o.avatar,lv:o.lv,xp,games,wins:Math.round(games*(.28+o.acc*.4)),chainBest:Math.round(3+o.lv*(.4+r()*.5)),seen:Date.now(),plays:{online:Math.round(games*(.15+r()*.3)),chain:Math.round(games*r()*.25),speed:Math.round(games*r()*.2),journey:Math.round(o.lv*r()*1.5),mil:Math.round(games*r()*.1),mix:Math.round(games*r()*.15)}};
+  const keep=new Set((P.recent||[]).map(x=>x.id).concat(o.id));Object.keys(P.fakes).forEach(k=>{if(!keep.has(k))delete P.fakes[k]});save()}catch(e){}}
+function rmBotGo(R){R.found=true;const o=fakeOpp();rmFakeSave(o);rmReveal(R,o,()=>{NET.conns.forEach(x=>{try{x.close()}catch(e){}});NET.conns=[];NET.lobby=[];NET.hostConn=null;NET.host=true;NET.inLobby=true;NET.rm={kind:R.kind,host:true,ready:true,t:Date.now()};
+  const vc=rmVConn(o);hostBind(vc);setTimeout(()=>{if(vc.open)hostMsg(vc,{t:'hello',name:o.name,avatar:o.avatar,id:o.id})},120+Math.random()*300)})}
 function rmReveal(R,o,next){const d=R.el;if(!d||!d.isConnected)return next();const s=d.querySelector('.rmslot'),m=$('#rmmsg');clearInterval(R.ck);
   if(s){s.classList.add('stop');setTimeout(()=>{s.innerHTML=`<div class="rmcard"><span class="av l">${avIn(o.avatar)}</span></div>`;s.classList.add('got')},380)}
   setTimeout(()=>{const n=d.querySelector('.rmon'),l=d.querySelector('.rmol');if(n)n.textContent=o.name;if(l)l.textContent='⭐ مستوى '+o.lv;d.classList.add('found')},520);

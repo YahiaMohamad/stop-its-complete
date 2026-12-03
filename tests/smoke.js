@@ -8,7 +8,7 @@ await p.evaluate(()=>{});
 const run=async(name,fn)=>{step=name;try{await fn();console.log('✓',name,'|',(await T(70)))}catch(e){console.log('✗',name,e.message.slice(0,120))}};
 await run('solo',async()=>{await C('[data-act=setup][data-arg=solo]');await C('[data-act=rounds][data-arg="1"]');await C('[data-act=start]');await W(4600);await p.fill('#c0','سامي');await stopRound();await W(500);await C('[data-act=next]');await W(300)});
 await run('bots-4',async()=>{await home();await C('[data-act=setup][data-arg=bots]');await C('[data-act=opp][data-arg="4"]');await C('[data-act=uniqtg]');await C('[data-act=start]');await W(4600);await stopRound();await W(500)});
-await run('back-in-game',async()=>{await C('[data-act=next]');await W(4600);await p.keyboard.press('Escape');await W(200);if(!await p.$('.cover'))throw new Error('no confirm');await C('#ky');await W(300)});
+await run('back-in-game',async()=>{await home();await C('[data-act=setup][data-arg=bots]');await C('[data-act=start]');await W(4600);await p.keyboard.press('Escape');await W(200);if(!await p.$('.cover'))throw new Error('no confirm');await C('#ky');await W(300)});
 await run('back-home',async()=>{await p.keyboard.press('Escape');await W(200);if(!await p.$('.cover'))throw new Error('no exit confirm');await C('#kn')});
 await run('local',async()=>{await home();await C('[data-act=setup][data-arg=local]');await C('[data-act=rounds][data-arg="1"]');await C('[data-act=start]');for(let i=0;i<2;i++){await W(300);await C('[data-act=ready]');await W(4600);await stopRound()}await W(500)});
 await run('teams-letters',async()=>{await home();await C('[data-act=setup][data-arg=teams]');await C('[data-act=tmode][data-arg=letters]');await C('[data-act=rounds][data-arg="1"]');await C('[data-act=start]');for(let i=0;i<4;i++){await W(300);await C('[data-act=ready]');await W(4600);await stopRound()}await W(600);await C('[data-act=next]');await W(300)});
@@ -24,7 +24,7 @@ await run('mil-locked',async()=>{await home();await C('.tile[data-act=mil]');awa
 await run('daily',async()=>{await home();await C('.tile[data-act=daily]');await C('[data-act=next]');await W(1500);await stopRound();await C('[data-act=next]');await W(300)});
 await run('qotd',async()=>{await home();await C('.tdtabs [data-arg=q]');await p.fill('#qa','تجربة');await C('[data-act=qotd]');await W(1500)});
 await run('speed',async()=>{await home();await C('.tile[data-act=arena]');await C('[data-act=sbgo][data-arg="2"]');await W(400);await p.fill('#sbi','زززز');await C('#sbf button');await W(300)});
-await run('myst',async()=>{await home();await C('[data-act=myst]');await W(3800);await C('.cer [data-k]')});
+await run('myst',async()=>{await home();await C('[data-act=myst]');await W(3800);if(!await p.$('.cover'))throw new Error('no myst card')});
 await run('cages',async()=>{await p.evaluate(()=>{});await home();await C('.tile[data-act=cages]');await W(200)});
 await run('genie',async()=>{await home();await C('.tile[data-act=genie]');await C('[data-act=gql][data-arg=م]');await W(200)});
 for(const a of ['profile','frames','achs','avatars','themes','settings','help','rules','tutlist','boxes','clan','notebook','season','friends','board','cats'])await run(a,async()=>{await home();await C(`[data-act=${a}]`);await W(200)});
