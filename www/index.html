@@ -1586,6 +1586,29 @@ html.fs2 .lgrid,html.fs3 .lgrid{grid-template-columns:repeat(6,minmax(0,1fr))}ht
 .banx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.banx .rmban{margin:0;flex-direction:column;align-items:flex-start;gap:6px;padding:14px}.banx .rmban .rmlive{margin:0}
 .rmban.btb{background:linear-gradient(130deg,var(--acc2,#2563eb),var(--acc2d,#1e3a8a));box-shadow:0 8px 22px color-mix(in srgb,var(--acc2,#2563eb) 35%,transparent)}.rmban.btb .rmbi{font-size:26px}
 .btoff{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+/* 👹 وحش الأسبوع + 👋 الرجوع + 🎁 الدعوة */
+.bsvg{width:100%;height:100%;display:block;overflow:visible}.bsvg .bsbd{transform-origin:100px 190px;animation:bsbr 3.2s ease-in-out infinite}.bsvg .bsgl{animation:bsgl 2.2s ease-in-out infinite}
+.bsvg.dead{filter:grayscale(.85) brightness(.75)}.bsvg.dead .bsbd{animation:none;transform:rotate(-6deg) translateY(6px)}
+@keyframes bsbr{50%{transform:scale(1.025,.975)}}@keyframes bsgl{50%{opacity:.55}}
+.bossb{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 14px 10px 10px;border:0;border-radius:22px;cursor:pointer;font:inherit;text-align:start;color:#fff;background:radial-gradient(120% 140% at 15% 20%,var(--c1),var(--c2) 70%);box-shadow:0 8px 24px color-mix(in srgb,var(--g) 30%,transparent),inset 0 0 0 1.5px color-mix(in srgb,var(--g) 45%,transparent)}
+.bossb.rdy{animation:bsrdy 1.4s ease-in-out infinite}@keyframes bsrdy{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 55%,transparent),0 8px 28px color-mix(in srgb,var(--g) 50%,transparent)}}
+.bbm{width:78px;height:78px;flex:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--g) 55%,transparent))}
+.bbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.bbt small{opacity:.8;font-size:12px}.bbt b{font-size:17px;line-height:1.25}.bbt em{font-style:normal;font-size:12px;opacity:.9}
+.bbhp{height:9px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden}.bbhp i,.bshp i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff2d2d,#ff9a3b);box-shadow:0 0 10px #ff4d4d;transition:width .6s}
+.bossar{position:relative;overflow:hidden;border-radius:26px;padding:16px 16px 14px;text-align:center;color:#fff;background:radial-gradient(110% 80% at 50% 30%,var(--c1),var(--c2) 75%,#000);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--g) 40%,transparent)}
+.bossar h2{color:#fff;margin:2px 0 0;text-shadow:0 0 16px var(--g)}.bstg{opacity:.8}
+.bsfog{position:absolute;inset:auto -20% -30% -20%;height:60%;background:radial-gradient(closest-side,color-mix(in srgb,var(--g) 30%,transparent),transparent);animation:bsfog 6s ease-in-out infinite;pointer-events:none}
+@keyframes bsfog{50%{transform:translateX(8%) scale(1.1)}}
+.bsst{position:relative;width:min(240px,70vw);height:min(240px,70vw);margin:6px auto 4px;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--g) 55%,transparent))}
+.bsst.hit .bsvg{animation:bshit .5s 3 ease}@keyframes bshit{25%{transform:translateX(-6px) rotate(-2deg);filter:brightness(1.6) sepia(1) hue-rotate(-30deg) saturate(4)}75%{transform:translateX(6px) rotate(2deg)}}
+.bsdmg{position:absolute;top:18%;left:50%;transform:translateX(-50%);font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 10px #ff2d2d,0 2px 0 #7f1d1d;animation:bsdm 1.6s ease-out forwards}@keyframes bsdm{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-40px)}}
+.bshp{position:relative;height:22px;border-radius:12px;background:rgba(0,0,0,.5);overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.15)}.bshp span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:800;text-shadow:0 1px 2px #000}
+.bsin{margin:8px 0 0;font-size:14px;opacity:.9}
+.cbk .card{overflow:hidden}.cbw{font-size:60px;display:inline-block;animation:cbw 1s ease-in-out 3;transform-origin:70% 80%}@keyframes cbw{25%{transform:rotate(18deg)}75%{transform:rotate(-12deg)}}
+.cbg{display:flex;gap:8px;justify-content:center;margin:12px 0 14px;flex-wrap:wrap}.cbg span{flex:1;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;background:var(--soft);font-size:24px}.cbg b{font-size:17px}.cbg small{font-size:11px;color:var(--mute)}
+.refc{display:flex;align-items:center;gap:10px;padding:12px;margin:0 0 14px;border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc2,#f59e0b) 18%,var(--card)),var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc2,#f59e0b) 40%,transparent)}
+.rfi{font-size:30px;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc2,#f59e0b) 20%,transparent);flex:none}.rft{flex:1;min-width:0}.rft b{display:block}.rft small{color:var(--mute);font-size:12px}
+.rfin{margin-top:12px;text-align:start}.rfin small{display:block;margin-top:4px;color:var(--ok,#16a34a);min-height:16px}
 </style>
 </head>
 <body>
@@ -2027,10 +2050,11 @@ function home(){
    <button type="button" class="lbav" data-act="profile" aria-label="حسابي">${avHTML(P,'l')}<span class="lblv">${L.n}</span></button>
    <div class="lbin"><button type="button" class="lbname" data-act="profile"><b>${esc(P.name)}</b><small>${esc(L.t)} ›</small></button>
     <button type="button" class="lbxp" data-act="road" aria-label="طريق المستويات">${lvCan().length?`<span class="xpdot">${lvCan().length}</span>`:''}<span class="lbbar"><i style="width:${L.pct}%"></i></span><small>${P.xp} XP${L.nx?' / '+L.nx:''} · 🛣 الطريق</small></button>
-    <div class="lbst"><span>🔑 ${P.keys||0}</span><span>🏆 ${P.wins||0} فوز</span>${dxpOn()?'<span class="dxpm">⚡×2 XP</span>':''}</div></div>
+    <div class="lbst"><span>🔑 ${P.keys||0}</span><span>🏆 ${P.wins||0} فوز</span>${dxpOn()||P.rxp>0?'<span class="dxpm">⚡×2 XP</span>':''}</div></div>
   </section>
   <button type="button" class="playbig" data-act="playhub"><span class="pbic">▶</span><span class="pbtx"><b>العب</b><small>يلا بينا، كل الألعاب مستنياك</small></span></button>
   <div class="feat">${F.map(f=>`<button type="button" class="fcard" data-act="${f[0]}" ${f[1]?`data-arg="${f[1]}"`:''} style="--a:${f[5]};--b:${f[6]}"><span class="fico">${f[2]}</span><b>${f[3]}</b><small>${f[4]}</small></button>`).join('')}</div>
+  ${bossMini()}${refCard()}
   <div class="shh"><h3>☀️ النهارده</h3>${nReady?`<span class="shb">${nReady} جاهز</span>`:''}</div>
   <div class="today"><div class="tdtabs" role="tablist">${T.map(t=>`<button type="button" role="tab" class="${t[0]===act?'on':''}" data-act="tdt" data-arg="${t[0]}"><span>${t[1]}</span>${t[2]}${t[4]?'<i class="tdd"></i>':''}</button>`).join('')}</div>
    ${T.map(t=>`<div class="tdp" data-tp="${t[0]}" ${t[0]===act?'':'hidden'}>${t[3]}</div>`).join('')}</div>
@@ -2061,7 +2085,8 @@ function onboard(){
   <input type="text" id="nm" maxlength="18" placeholder="اسم المستخدم" autocomplete="off">
   <h3 style="margin:16px 0 8px">الأفاتار</h3><div class="avs">${AVS.map(a=>`<button data-act="pickav0" data-arg="${a}" class="${a===P.avatar?'on':''}">${a}</button>`).join('')}</div>
   <p class="small mute" style="margin:12px 0 6px">أو حط صورتك:</p><label class="btn g sm" for="up0">📷 صورة من الموبايل</label><input type="file" id="up0" accept="image/*" hidden><span id="upok" class="small"></span>
-  <button class="btn w" style="margin-top:16px" data-act="create">يلا نلعب</button></div>`);
+  <div class="rfin"><input type="text" id="rfc" maxlength="40" placeholder="كود صاحبك اللي دعاك (اختياري) SC-…" dir="ltr" value="${esc(P.refHint||'')}"><small id="rfh"></small></div>
+  <button class="btn w" style="margin-top:16px" data-act="create">يلا نلعب</button></div>`);refPrefill();
   $('#up0').addEventListener('change',e=>loadPhoto(e.target.files[0],()=>{$('#upok').textContent=' ✓ اتحطت'}));
 }
 
@@ -3344,7 +3369,7 @@ async function fbSend(id,meta){try{const f=await Promise.race([fbInit(),new Prom
 async function mailSend(id,meta){if(!CLOUD_URL||!navigator.onLine)return false;try{const j=await cloudCall({type:'mail',to:id,from:P.id,name:P.name,avatar:P.avatar,kind:meta.kind,data:meta});return !!(j&&j.ok)}catch(e){return false}}
 let MBBUSY=0;async function inboxPull(){if(!CLOUD_URL||!P.name||!P.id||MBBUSY||!navigator.onLine)return;MBBUSY=1;try{const j=await cloudCall({type:'inbox',id:P.id,since:P.mbAt||0});
   if(j&&j.ok){(j.msgs||[]).forEach(x=>{try{const m={...(x.data||{}),kind:x.kind,id:x.from,name:x.name,avatar:x.avatar};
-    if(m.kind==='freq'||m.kind==='facc')onSocial(null,m);else if(String(m.kind).startsWith('clan_'))onClan(m);else if(m.kind==='chalnote')onChalNote(m)}catch(e){}
+    if(m.kind==='freq'||m.kind==='facc')onSocial(null,m);else if(String(m.kind).startsWith('clan_'))onClan(m);else if(m.kind==='chalnote')onChalNote(m);else if(m.kind==='refbonus')onRefBonus(m)}catch(e){}
     P.mbAt=Math.max(P.mbAt||0,x.t||0)});save()}}catch(e){}MBBUSY=0}
 async function requestFriend(id,name){const up=String(id||'').toUpperCase().replace(/\s/g,''),mm=up.match(/SC-([A-Z0-9]{4,8})(?![A-Z0-9])/)||up.match(/^(?:SC)?([A-Z0-9]{4,8})$/);id=mm?'SC-'+mm[1]:up;if(!fidOk(id))return toast('الكود شكله SC-XXXXXX');if(id===P.id)return toast('ده كودك إنت');
   if(P.fr.some(f=>f.id===id))return toast('ده صاحبك أصلًا');P.fout=P.fout||[];if(!P.fout.some(x=>x.id===id))P.fout.push({id,name:str(name,18)||'',d:today()});save();FTAB='req';friends();toast('⏳ بنبعت الطلب…');
@@ -3374,6 +3399,7 @@ function friends(){
    ${P.ch.length?`<div class="card"><h3 style="margin-bottom:8px">سجل التحديات</h3><ul class="hist">${P.ch.slice(0,15).map(c=>`<li><span>${esc(c.vs)}<br><span class="small mute">إنت ${c.mine}${c.theirs!=null?' · هو '+c.theirs:''}</span></span><span class="${c.o==='win'?'w':c.o==='loss'?'l':'mute'}">${{win:'فوز',loss:'خسارة',draw:'تعادل',wait:'مستني'}[c.o]}</span></li>`).join('')}</ul></div>`:''}`;
   show(`<div class="fhead"><div class="row" style="flex-wrap:nowrap">${avHTML(P,'l')}<div style="flex:1"><h2>أصدقائي</h2><div class="code" style="font-size:20px">${P.id}</div></div></div>
    <div class="row" style="margin-top:10px"><button class="btn g sm" data-act="copypid">📋 نسخ كودي</button><a class="btn k sm" href="${esc(wa(share))}" target="_blank" rel="noopener">واتساب</a><span class="small" id="netst"></span></div></div>
+   ${refCard()}
   <div class="ftabs">${tabs.map(([k,n,c])=>`<button class="ftab ${FTAB===k?'on':''}" data-act="ftab" data-arg="${k}">${n}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>${body}`,'friends');
   netUI();ensurePeer().then(socialRetry).catch(()=>{});setTimeout(refreshPres,150);
 }
@@ -3511,6 +3537,7 @@ function onClan(m){const id=String(m.id||''),name=str(m.name,18);if(!fidOk(id))r
   if(m.kind==='clan_sync'&&cl){const c=clean(cl);if(c.members.some(x=>x.id===P.id)&&(!P.clan||P.clan.id===c.id&&c.v>=(P.clan.v||0)||P.cpend===c.id)){P.clan=c;P.cpend=null;P.cinv=(P.cinv||[]).filter(x=>x.clan.id!==c.id);save()}else if(P.clan&&P.clan.id===c.id&&!c.members.some(x=>x.id===P.id)){P.clan=null;save();toast('🛡 خرجت من العشيرة')}}
   if(m.kind==='clan_stat'&&P.clan&&m.cid===P.clan.id&&m.st&&typeof m.st==='object'){P.cst=P.cst||{};P.cst[id]={m:str(m.st.m,7),pts:+m.st.pts||0,w:+m.st.w||0,g:+m.st.g||0};save()}
   if(m.kind==='clan_leave'&&P.clan&&P.clan.owner===P.id){P.clan.members=P.clan.members.filter(x=>x.id!==id);clanSync()}
+  if(m.kind==='clan_boss'&&P.clan&&m.cid===P.clan.id&&typeof m.wk==='string'){try{const s=bossState();if(m.wk===s.B.wk){const w=s.dead;s.B.cd[id]={wk:m.wk,d:Math.max(0,Math.min(1e7,+m.d||0))};save();if(!w&&bossState().dead&&!s.B.got)toast('👹 العشيرة هزمت الوحش! خد جايزتك');if(SCR==='boss')bossScreen()}}catch(e){}}
   if(SCR==='clan')clanScreen()}
 
 /* ====== مين هيكسب المليون (نسخة جديدة) ====== */
@@ -3837,7 +3864,7 @@ const A={
   home,profile,board,rules,daily,final,friends,online,reviewall:reviewAll,next:nextAct,
   retry:()=>{NET.status='off';ensurePeer().catch(()=>{})},
   pickav0:a=>{P.avatar=a;document.querySelectorAll('.avs button').forEach(b=>b.classList.toggle('on',b.dataset.arg===a))},
-  create:()=>{const n=$('#nm').value.trim();if(n.length<2)return toast('اكتب اسم من حرفين على الأقل');P.name=n;if(!P.id)P.id='SC-'+Math.random().toString(36).slice(2,8).toUpperCase();const first=!P.welcomed;if(first){P.welcomed=1;addCoins(500)}save();home();if(first)welcomeGift()},
+  create:()=>{const n=$('#nm').value.trim();if(n.length<2)return toast('اكتب اسم من حرفين على الأقل');P.name=n;if(!P.id)P.id='SC-'+Math.random().toString(36).slice(2,8).toUpperCase();{const rf=(String(($('#rfc')||{}).value||'').toUpperCase().match(/SC-[A-Z0-9]{4,8}/)||[])[0];if(rf&&rf!==P.id&&!P.refBy&&!(P.games>0))P.refBy=rf}const first=!P.welcomed;if(first){P.welcomed=1;addCoins(500)}save();home();if(first)welcomeGift()},
   setup:m=>setup(m),
   opp:n=>{P.set.opp=+n;save();keep(()=>setup(MODE))},diff:k=>{P.set.diff=k;save();keep(()=>setup(MODE))},
   time:t=>{P.set.time=t==='auto'?'auto':+t;save();keep(()=>setup(MODE))},rounds:r=>{P.set.rounds=+r;save();keep(()=>setup(MODE))},hard:()=>{P.set.hard=!P.set.hard;save();keep(()=>setup(MODE))},
@@ -4798,6 +4825,45 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
  const i=HSUG.indexOf('إيه أصعب مود في اللعبة؟');if(i>=0)HSUG[i]='إيه أصعب تحدي في اللعبة؟';
 }catch(e){console.error(e)}})();
 
+/* ====== 📜 قواعد: وحش الأسبوع + مكافأة الرجوع + رابط الدعوة ====== */
+(function(){try{
+ const TC=a=>()=>mkx.chips(a),TU=h=>()=>mkx.ui(h);
+ const demo=()=>{const b=bossInfo();return mkx.ui(`<div class="bossb" style="--g:${b.pal[2]};--c1:${b.pal[0]};--c2:${b.pal[1]};margin:0;pointer-events:none"><span class="bbm">${bossSVG(b)}</span><span class="bbt"><small>👹 وحش الأسبوع</small><b>${esc(b.name)}</b><span class="bbhp"><i style="width:64%"></i></span></span></div>`)};
+ const hit=()=>mkx.ui(`<div class="center"><button type="button" class="btn y" onclick="const m=this.closest('.mock'),i=m.querySelector('.bbhp i'),w=Math.max(0,parseFloat(i.style.width)-12);i.style.width=w+'%';m.querySelector('.tdg').textContent=w?'−'+(80+Math.floor(Math.random()*90))+' XP = ضربة!':'💀 الوحش وقع! 🎁'">⚔️ العب ماتش</button><div class="bbhp" style="margin:10px 0 6px;background:#0003"><i style="width:100%"></i></div><b class="tdg small">اضغط وشوف الصحة بتقل</b></div>`);
+ const NEW=[{id:'boss',ic:'👹',n:'وحش الأسبوع',rules:[
+   'كل أسبوع (من الاتنين لآخر يوم الأحد) فيه وحش جديد بشكل واسم جديدين.',
+   'كل XP بتكسبه في أي لعبة = ضربة في الوحش بنفس الرقم. يعني كل ما تلعب أكتر وأحسن، الوحش بيقع أسرع.',
+   'لو إنت مش في عشيرة: الوحش ليك إنت بس، وصحته على قد لاعب واحد.',
+   'لو إنت في عشيرة: الوحش واحد للعشيرة كلها، وصحته بتكبر على قد عدد الأعضاء، وضربات كل الأعضاء بتتجمع. بتشوف مين ضرب كام في صفحة الوحش.',
+   'لو هزمته قبل ما الأسبوع يخلص بتاخد جايزة: عملات (بتزيد مع عدد العشيرة) ومفتاحين وكارتين قوة عشوائيين. كل عضو بياخد جايزته.',
+   'لو الأسبوع خلص والوحش لسه عايش بيمشي، ويجي وحش جديد بصحة كاملة.',
+   'الـXP المضاعف (من المتجر أو مكافأة الرجوع) بيضاعف ضرباتك كمان.',
+   'تلاقيه في الصفحة الرئيسية فوق «النهارده».'],
+  steps:[['الوحش','كل أسبوع شكل جديد واسم جديد.',demo],['اضربه','كل XP بتكسبه في أي لعبة بينقص من صحته. جرّب:',hit],['العشيرة','في العشيرة الوحش أكبر، وكلكم بتضربوه سوا.',TC(['🛡 أحمد 1,240','🛡 سارة 980','🛡 إنت 1,560'])],['الجايزة','لو وقع قبل الأحد: عملات ومفاتيح وكروت قوة.',TC(['🪙 700+','🔑 2','🃏 2 كارت'])]]},
+  {id:'comeback',ic:'👋',n:'مكافأة الرجوع',rules:[
+   'لو غبت عن اللعبة 3 أيام أو أكتر، أول ما ترجع بتلاقي هدية رجوع.',
+   'من 3 لـ6 أيام: 200 عملة و XP مضاعف لأول 3 ماتشات.',
+   'من 7 لـ13 يوم: 400 عملة ومفتاح و XP مضاعف لأول 5 ماتشات.',
+   '14 يوم أو أكتر: 700 عملة ومفتاحين و XP مضاعف لأول 5 ماتشات.',
+   'وإنت معاك XP مضاعف بيظهر «⚡×2 XP» في الصفحة الرئيسية، وبعد كل ماتش بيقولك فاضل كام.'],
+  steps:[['غبت؟','لو غبت 3 أيام أو أكتر وفتحت اللعبة.',TC(['📅 3+ أيام'])],['الهدية','بتلاقي عملات ومفاتيح و XP مضاعف.',TU(`<div class="cbg" style="margin:0"><span>🪙<b>+400</b><small>عملة</small></span><span>🔑<b>+1</b><small>مفتاح</small></span><span>⚡<b>×2</b><small>XP لأول 5 ماتشات</small></span></div>`)]]},
+  {id:'invite',ic:'🎁',n:'ادعي صاحبك (رابط الدعوة)',rules:[
+   'عندك رابط دعوة خاص بيك في الصفحة الرئيسية وفي «أصدقائي»: دوس «ابعت الرابط».',
+   'كل واحد جديد ينزّل اللعبة من رابطك ويلعب أول ماتش = 500 عملة ليك.',
+   'اللعبة بتعرف إنه جه من رابطك لوحدها. ولو ماعرفتش، بيقدر يكتب كودك (SC-…) في خانة «كود صاحبك اللي دعاك» أول ما يفتح اللعبة.',
+   'لازم يكون لاعب جديد، والـ500 بتتحسب مرة واحدة لكل لاعب.',
+   'الـ500 بتوصلك حتى لو إنت قافل اللعبة، وبتظهرلك أول ما تفتحها.'],
+  steps:[['ابعت الرابط','دوس «ابعت الرابط» وابعته واتساب لصحابك.',TU(`<div class="refc" style="margin:0"><span class="rfi">🎁</span><div class="rft"><b>ادعي صاحبك وخد 500 عملة</b></div><span class="btn y sm" style="pointer-events:none">ابعت الرابط</span></div>`)],['صاحبك ينزّل','بينزّل اللعبة من الرابط ويعمل اسمه.',TC(['⬇️ نزّل','✍️ اسمه'])],['أول ماتش','أول ما يلعب أول ماتش، بيوصلك 🪙 500.',()=>mk.big('🎉 +500')]]}];
+ NEW.forEach(m=>{if(!MODES.some(x=>x.id===m.id))MODES.push(m)});
+ const g=RGRP[1][2];['boss','comeback','invite'].forEach(id=>{if(!g.includes(id))g.push(id)});
+ TUTGO.boss=()=>bossScreen();TUTGO.invite=()=>refShare();
+ KB.unshift(
+  [['وحش','الوحش','وحش الاسبوع','بوس','boss','اضرب الوحش','اهزم الوحش'],'👹 وحش الأسبوع: كل XP بتكسبه في أي لعبة = ضربة فيه. لو هزمته قبل آخر الأحد تاخد عملات ومفتاحين وكارتين قوة. لوحدك صحته على قدك، ولو في عشيرة بيبقى وحش واحد للعشيرة كلها وصحته على قد عددكم. كل أسبوع شكل جديد.',['👹 الوحش','boss']],
+  [['هديه الرجوع','مكافاه الرجوع','غبت','رجعت','وحشتنا','xp مضاعف'],'👋 لو غبت 3 أيام أو أكتر بتلاقي هدية رجوع: عملات (لحد 700) ومفاتيح و XP مضاعف لأول 3 أو 5 ماتشات حسب غيابك.',null],
+  [['دعوه','ادعي','رابط','لينك','عزم','500 عمله','ادعي صاحبي','كود الدعوه'],'🎁 ابعت رابط الدعوة بتاعك من الصفحة الرئيسية أو «أصدقائي». كل واحد جديد ينزّل اللعبة منه ويلعب أول ماتش = 500 عملة ليك. ولو اللعبة ماعرفتش إنه جه منك، يكتب كودك في خانة «كود صاحبك اللي دعاك».',['🎁 ابعت الرابط','refshare']]);
+ HSUG.splice(0,0,'إزاي أهزم وحش الأسبوع؟','إزاي آخد 500 عملة من دعوة صحابي؟','إيه هي مكافأة الرجوع؟');
+}catch(e){console.error(e)}})();
+
 /* ====== 🛍 المتجر الجديد: سكنات + صناديق + مساعدات + شعارات + باكات خانات ====== */
 const TIERS={c:['عادي','#9aa5b4'],r:['نادر','#3b82f6'],e:['ملحمي','#a855f7'],l:['أسطوري','#f59e0b'],m:['خرافي','#ef4444'],x:['كوني','#22d3ee']};
 /* عجلة الحروف: ألوان الشرايح + الإطار + اللمبات + النص */
@@ -4884,7 +4950,8 @@ function catOn(c){return !c.lock||(((typeof P!=='undefined'&&P.own)||{}).cat||[]
 function invN(k){return (P.inv||{})[k]||0}
 /* ---- XP مضاعف (بيتطبق على أي XP بيتكسب وإنت شغّال الدبل) ---- */
 const dxpOn=()=>(P.dxpU||0)>tnow();
-function dxpHook(){if(P._lx==null){P._lx=P.xp;return}if(P.xp>P._lx&&dxpOn()){const d=P.xp-P._lx;P.xp+=Math.min(d,5000)}P._lx=P.xp}
+function dxpHook(){if(P._lx==null){P._lx=P.xp;P._rg=P.games||0;return}if(P.xp>P._lx){const d=P.xp-P._lx;let x=0;if(dxpOn()||P.rxp>0)x=Math.min(d,5000);P.xp+=x;try{bossDmg(d+x)}catch(e){}}P._lx=P.xp;
+  if(P._rg==null)P._rg=P.games||0;const g=(P.games||0)-P._rg;if(g>0&&P.rxp>0){P.rxp=Math.max(0,P.rxp-g);const r=P.rxp;setTimeout(()=>toast(r?'⚡ XP مضاعف · فاضل '+r+(r>2?' ماتشات':' ماتش'):'⚡ خلصت ماتشات الـXP المضاعف'),1400)}P._rg=P.games||0}
 /* ---- تأثيرات الإجابة الصح ---- */
 function okFX(el){try{const f=eqd('fx');if(!f.parts||!f.parts.length||!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   if(f.flash){const fl=document.createElement('div');fl.className='okflash';fl.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--fc:${f.flash}`;document.body.appendChild(fl);setTimeout(()=>fl.remove(),600)}
@@ -5092,6 +5159,101 @@ function pinfo(arg){let b;const me=arg==='me';
   if(!isMe&&!PINF[b.id])pFetch(b.id).then(x=>{const e=d.querySelector('#pcb');if(e&&d.isConnected)e.innerHTML=x?body(x):`<p class="small mute center">مقدرناش نجيب تفاصيل أكتر دلوقتي</p>`})}
 const pAgo=t=>{const s=(Date.now()-t)/1000;return s<300?'كان متصل من شوية':s<3600?'آخر ظهور من '+Math.round(s/60)+' دقيقة':s<86400?'آخر ظهور من '+Math.round(s/3600)+' ساعة':'آخر ظهور من '+Math.round(s/86400)+' يوم'};
 Object.assign(A,{pinfo:a=>pinfo(a)});
+/* ====== 👹 وحش الأسبوع ======
+   كل أسبوع وحش جديد شكله مختلف. كل XP بتكسبه في أي لعبة = ضربة فيه.
+   لوحدك: صحته على قدك. في عشيرة: صحته بتكبر على قد عدد الأعضاء، وكل الأعضاء بيضربوا نفس الوحش. */
+const BOSS_HP=2200;
+function bossWk(){const d=new Date(tnow());const g=(d.getDay()+6)%7;const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-g);return m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-'+String(m.getDate()).padStart(2,'0')}
+function bossEnd(){const [y,m,dd]=bossWk().split('-').map(Number);return new Date(y,m-1,dd+7).getTime()}
+const bossHash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const bossRng=seed=>{let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const BOSSC=[['#8b1d1d','#2a0606','#ff3b3b','#ffd0c4'],['#166534','#031a0b','#b6ff3b','#d9ffc4'],['#4c1d95','#13042b','#e15bff','#ecd4ff'],['#0e5a80','#031421','#3be8ff','#c9f6ff'],['#8a3510','#200b02','#ffb020','#ffe2b0'],['#2b2b31','#08080a','#ff2d55','#e4e4e7'],['#1e1b5e','#05041a','#7cf7ff','#d4d2ff'],['#5c1037','#1a0310','#ff4fa3','#ffd1e6']];
+const BOSSN1=['غول','عفريت','تنين','كابوس','وحش','شبح','حارس','ملك','سيد','مارد'],BOSSN2=['الحروف المحروقة','الخانات المنسية','الظلام','الكلمات الضايعة','الوقت المسروق','السكون','الحبر الأسود','العجلة المكسورة','الصدى','الجليد الأسود','البركان','المتاهة','العاصفة','الأتوبيس الأخير'];
+function bossInfo(){const wk=bossWk(),cid=P.clan&&P.clan.id||'',r=bossRng(bossHash(wk+'|'+cid));const pick=a=>a[Math.floor(r()*a.length)];
+  return{wk,seed:bossHash(wk+'|'+cid),name:pick(BOSSN1)+' '+pick(BOSSN2),pal:pick(BOSSC),body:Math.floor(r()*4),eyes:pick([2,2,3,4,4,6]),mouth:Math.floor(r()*3),horn:Math.floor(r()*4),extra:Math.floor(r()*3),scar:r()<.4}}
+function bossSVG(b,dead){const [c1,c2,gl,lt]=b.pal,id='bs'+(b.seed%99999);const mir=s=>s+`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
+  const bodies=['M100 40C152 40 178 82 174 128C170 170 140 184 100 184C60 184 30 170 26 128C22 82 48 40 100 40Z',
+   'M64 74C62 44 138 44 136 74L170 96C184 140 172 184 100 186C28 184 16 140 30 96Z',
+   (()=>{let p='';for(let k=0;k<18;k++){const a=k/18*Math.PI*2-Math.PI/2,R=k%2?62:80;p+=(k?'L':'M')+(100+Math.cos(a)*R).toFixed(1)+' '+(116+Math.sin(a)*R).toFixed(1)}return p+'Z'})(),
+   'M100 32C148 36 172 72 170 114C168 152 148 178 122 188L78 188C52 178 32 152 30 114C28 72 52 36 100 32Z'];
+  const horns=[mir('<path d="M70 62C48 46 38 22 52 6C54 28 66 40 86 52Z" fill="url(#'+id+'h)"/>'),mir('<path d="M62 70L50 22L82 58Z" fill="url(#'+id+'h)"/><path d="M84 52L82 14L98 48Z" fill="url(#'+id+'h)"/>'),
+   mir('<path d="M74 58C60 40 34 40 22 54C40 50 54 56 64 70Z" fill="url(#'+id+'h)"/><path d="M40 46L30 30L48 42Z" fill="url(#'+id+'h)"/>'),mir('<path d="M78 50L66 16L90 44Z" fill="url(#'+id+'h)"/>')];
+  const EP={2:[[74,94,13],[126,94,13]],3:[[68,98,11],[100,84,11],[132,98,11]],4:[[70,88,10],[130,88,10],[82,110,8],[118,110,8]],6:[[66,86,8],[100,80,8],[134,86,8],[76,106,7],[100,102,7],[124,106,7]]}[b.eyes]||[[74,94,13],[126,94,13]];
+  const eye=([x,y,r])=>{const s=x<100?1:x>100?-1:0;return dead?`<g stroke="${lt}" stroke-width="3" stroke-linecap="round"><path d="M${x-r*.6} ${y-r*.6}L${x+r*.6} ${y+r*.6}M${x+r*.6} ${y-r*.6}L${x-r*.6} ${y+r*.6}"/></g>`
+    :`<ellipse cx="${x}" cy="${y}" rx="${r*1.15}" ry="${r*.95}" fill="${c2}"/><ellipse class="bsgl" cx="${x}" cy="${y+1}" rx="${r*.82}" ry="${r*.7}" fill="${gl}" filter="url(#${id}g)"/><ellipse cx="${x}" cy="${y+1}" rx="${r*.2}" ry="${r*.6}" fill="#000"/><circle cx="${x-r*.3}" cy="${y-r*.25}" r="${r*.16}" fill="#fff" opacity=".85"/>
+     <path d="M${x-r*1.3} ${y-r*1.05+(s>0?-r*.35:s<0?r*.25:0)}L${x+r*1.3} ${y-r*1.05+(s>0?r*.25:s<0?-r*.35:0)}" stroke="${c2}" stroke-width="${Math.max(3,r*.45)}" stroke-linecap="round"/>`};
+  const teeth=(x0,x1,y,h,up)=>{let s='';const n=Math.max(4,Math.round((x1-x0)/9));for(let k=0;k<n;k++){const a=x0+(x1-x0)*k/n,bb=x0+(x1-x0)*(k+1)/n,m=(a+bb)/2;s+=`<path d="M${a.toFixed(1)} ${y}L${m.toFixed(1)} ${up?y-h:y+h}L${bb.toFixed(1)} ${y}Z" fill="${lt}"/>`}return s};
+  const mouths=[`<path d="M56 134Q100 176 144 134Q100 152 56 134Z" fill="#120207"/>${teeth(62,138,138,9,false)}`,
+   `<ellipse cx="100" cy="146" rx="30" ry="${dead?6:20}" fill="#120207"/>${dead?'':teeth(76,124,130,10,false)+teeth(80,120,162,8,true)}<path d="M76 132L70 150L82 138Z" fill="${lt}"/><path d="M124 132L130 150L118 138Z" fill="${lt}"/>`,
+   `<path d="M54 140L66 132L78 142L90 132L100 142L110 132L122 142L134 132L146 140L134 152L122 146L110 154L100 146L90 154L78 146L66 152Z" fill="#120207" stroke="${lt}" stroke-width="2"/>`];
+  const extras=[mir(`<path d="M30 160L14 186L40 172Z" fill="${lt}"/><path d="M40 170L32 192L52 178Z" fill="${lt}"/>`),mir(`<path d="M32 110C6 92 4 60 16 44C20 70 28 84 44 96Z" fill="${c2}" opacity=".9"/>`),mir(`<path d="M44 176C36 192 46 198 56 188C50 194 44 188 52 178Z" fill="${c1}"/><path d="M66 182C62 196 74 198 78 188Z" fill="${c1}"/>`)];
+  return`<svg viewBox="0 0 200 200" class="bsvg ${dead?'dead':''}" aria-hidden="true"><defs><radialGradient id="${id}b" cx=".45" cy=".3" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset=".7" stop-color="${c1}" stop-opacity=".95"/><stop offset="1" stop-color="${c2}"/></radialGradient>
+   <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset="1" stop-color="${c2}"/></linearGradient><filter id="${id}g" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <ellipse cx="100" cy="192" rx="66" ry="7" fill="#000" opacity=".35"/><g class="bsbd">${extras[b.extra]}${horns[b.horn]}<path d="${bodies[b.body]}" fill="url(#${id}b)" stroke="${c2}" stroke-width="3"/>
+   <ellipse cx="100" cy="150" rx="44" ry="26" fill="${lt}" opacity=".08"/>${EP.map(eye).join('')}${b.scar?`<path d="M${EP[0][0]-18} ${EP[0][1]-20}L${EP[0][0]+12} ${EP[0][1]+22}" stroke="${lt}" stroke-width="3" opacity=".55" stroke-linecap="round"/>`:''}${mouths[b.mouth]}</g></svg>`}
+function bossMax(){const n=P.clan&&P.clan.members?Math.max(1,P.clan.members.length):1;return Math.round(BOSS_HP*(n<2?1:n*.85)/10)*10}
+function bossState(){const wk=bossWk();if(!P.boss||P.boss.wk!==wk){const old=P.boss;P.boss={wk,d:0,cd:{},got:0,seen:0,cid:P.clan&&P.clan.id||''};if(old&&old.wk&&old.kill)P.boss.prev=1}
+  if((P.clan&&P.clan.id||'')!==P.boss.cid){P.boss.cid=P.clan&&P.clan.id||'';P.boss.cd={};P.boss.got=0}const B=P.boss;
+  const ids=P.clan?P.clan.members.map(m=>m.id).filter(id=>id!==P.id):[],other=ids.reduce((a,id)=>a+((B.cd[id]&&B.cd[id].wk===wk)?B.cd[id].d:0),0);
+  const max=bossMax(),tot=Math.min(max,B.d+other);return{B,max,tot,left:Math.max(0,max-tot),dead:tot>=max,other}}
+function bossDmg(n){n=Math.floor(+n||0);if(n<=0||!P.name)return;const s=bossState();if(s.dead)return;s.B.d+=n;const t=Date.now();
+  if(P.clan&&(!s.B.sync||t-s.B.sync>15*60e3||bossState().dead)){s.B.sync=t;setTimeout(bossSync,50)}
+  if(bossState().dead&&!s.B.got)setTimeout(()=>{toast('👹 الوحش وقع! خد جايزتك');if(SCR==='home')home();if(SCR==='boss')bossScreen()},900);
+  else if(!s.B.tt||t-s.B.tt>90e3){s.B.tt=t;setTimeout(()=>toast(`👹 ضربت الوحش −${n}`),1600)}}
+function bossSync(){if(!P.clan)return;const B=P.boss||{};P.clan.members.forEach(m=>{if(m.id!==P.id)clanSend(m.id,{kind:'clan_boss',cid:P.clan.id,wk:B.wk,d:B.d||0})})}
+function bossMini(){const s=bossState(),b=bossInfo(),pct=Math.round(s.left/s.max*100),ready=s.dead&&!s.B.got;
+  return`<button type="button" class="bossb ${ready?'rdy':''}" data-act="boss" style="--g:${b.pal[2]};--c1:${b.pal[0]};--c2:${b.pal[1]}"><span class="bbm">${bossSVG(b,s.dead)}</span><span class="bbt"><small>👹 وحش الأسبوع${P.clan?' · العشيرة':''}</small><b>${esc(b.name)}</b>
+   ${ready?'<em>🎁 اتهزم! خد جايزتك</em>':s.dead?'<em>✅ اتهزم، استنى وحش الأسبوع الجاي</em>':`<span class="bbhp"><i style="width:${pct}%"></i></span><em>${s.left.toLocaleString('en')} ❤️ · باقي ${bossLeftTxt()}</em>`}</span></button>`}
+function bossLeftTxt(){const ms=Math.max(0,bossEnd()-tnow()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d?`${d} يوم${h?' و'+h+' ساعة':''}`:h?h+' ساعة':'أقل من ساعة'}
+function bossScreen(){const s=bossState(),b=bossInfo(),pct=Math.round(s.left/s.max*100),fresh=Math.max(0,s.B.d-(s.B.seen||0));s.B.seen=s.B.d;save();
+  const mem=P.clan?[{id:P.id,name:P.name,d:s.B.d}].concat(P.clan.members.filter(m=>m.id!==P.id).map(m=>({id:m.id,name:m.name,d:(s.B.cd[m.id]&&s.B.cd[m.id].wk===s.B.wk)?s.B.cd[m.id].d:0}))).sort((x,y)=>y.d-x.d):null;
+  show(`<div class="bossar" style="--g:${b.pal[2]};--c1:${b.pal[0]};--c2:${b.pal[1]}"><div class="bsfog"></div><small class="bstg">👹 وحش الأسبوع${P.clan?' · عشيرة '+esc(P.clan.name):''}</small><h2>${esc(b.name)}</h2>
+   <div class="bsst ${fresh&&!s.dead?'hit':''}">${bossSVG(b,s.dead)}${fresh&&!s.dead?`<b class="bsdmg">−${fresh.toLocaleString('en')}</b>`:''}</div>
+   <div class="bshp"><i style="width:${pct}%"></i><span>${s.dead?'💀 اتهزم!':`❤️ ${s.left.toLocaleString('en')} / ${s.max.toLocaleString('en')}`}</span></div>
+   <p class="bsin">${s.dead?'':`⏳ باقي ${bossLeftTxt()} · `}ضرباتك: <b>${s.B.d.toLocaleString('en')}</b></p></div>
+  ${s.dead&&!s.B.got?`<button class="btn y w" data-act="bossclaim" style="margin:12px 0">🎁 خد جايزة الوحش</button>`:''}
+  ${!s.dead?`<button class="btn y w" data-act="playhub" style="margin:12px 0">⚔️ اضربه دلوقتي</button>`:''}
+  ${mem?`<div class="card"><h3 style="margin-bottom:8px">🛡 ضربات العشيرة</h3><ul class="lb">${mem.map(m=>`<li><b style="flex:1">${esc(m.name)}${m.id===P.id?' (إنت)':''}</b><span class="badge">${m.d.toLocaleString('en')}</span></li>`).join('')}</ul><p class="small mute" style="margin:6px 0 0">ضربات أصحابك بتوصل كل شوية لما يكونوا فاتحين اللعبة.</p></div>`
+   :`<div class="card small"><b>🛡 عندك عشيرة؟</b> لو دخلت عشيرة الوحش بيبقى واحد للعشيرة كلها وصحته على قد عددكم، وكلكم تضربوه سوا. <button class="lnk" data-act="clan">العشيرة</button></div>`}
+  <div class="card small"><b>إزاي بتضربه؟</b> كل XP بتكسبه في أي لعبة = ضربة في الوحش بنفس الرقم. لو هزمته قبل آخر يوم الأحد بتاخد ${bossPrizeTxt()}. كل أسبوع وحش جديد بشكل جديد. <button class="lnk" data-act="tut" data-arg="boss">🎬 الشرح</button></div>`,'boss')}
+function bossPrize(){const n=P.clan&&P.clan.members?P.clan.members.length:1;return{c:Math.min(1400,700+(n-1)*100),k:2,cards:2}}
+const bossPrizeTxt=()=>{const p=bossPrize();return`${p.c} عملة و${p.k} مفتاح و${p.cards} كارت قوة`};
+function bossClaim(){const s=bossState();if(!s.dead||s.B.got)return;s.B.got=1;s.B.kill=1;const p=bossPrize();addCoins(p.c);P.keys=(P.keys||0)+p.k;P.cards=P.cards||{};const ks=Object.keys(CARDS),got=[];
+  for(let i=0;i<p.cards;i++){const k=rnd(ks);P.cards[k]=(P.cards[k]||0)+1;got.push(CARDS[k][0]+' '+CARDS[k][1])}bump('bossKills');save();drawMe();
+  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:60px">🏆</div><h3>هزمت ${esc(bossInfo().name)}!</h3><p>🪙 +${p.c} · 🔑 +${p.k}</p><p class="small">${got.map(esc).join(' · ')}</p><button class="btn y w" data-x="1">تمام</button></div>`;
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]')){d.remove();bossScreen()}});try{burst(d.querySelector('.card'),80,{r:220})}catch(e){}}
+Object.assign(A,{boss:()=>bossScreen(),bossclaim:()=>bossClaim()});
+
+/* ====== 👋 مكافأة الرجوع ====== */
+function comebackCheck(){if(!P.name)return;const t=today(),last=P.lastSeen;P.lastSeen=t;if(!last||!(P.games>0)){save();return}
+  const gap=Math.round((new Date(t+'T12:00:00')-new Date(last+'T12:00:00'))/864e5);if(gap<3){save();return}
+  const tier=gap>=14?{c:700,x:5,k:2}:gap>=7?{c:400,x:5,k:1}:{c:200,x:3,k:0};addCoins(tier.c);P.keys=(P.keys||0)+tier.k;P.rxp=Math.max(P.rxp||0,tier.x);bump('comebacks');save();drawMe();
+  const d=document.createElement('div');d.className='cover cbk';d.innerHTML=`<div class="card center"><div class="cbw">👋</div><h3>وحشتنا يا ${esc(P.name)}!</h3><p class="mute small" style="margin-top:0">غبت ${gap} يوم، وجهزنالك هدية رجوع</p>
+   <div class="cbg"><span>🪙<b>+${tier.c}</b><small>عملة</small></span>${tier.k?`<span>🔑<b>+${tier.k}</b><small>مفتاح</small></span>`:''}<span>⚡<b>×2</b><small>XP لأول ${tier.x} ماتشات</small></span></div>
+   <button class="btn y w" data-x="1">يلا نلعب</button></div>`;
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove()});try{setTimeout(()=>burst(d.querySelector('.card'),70,{r:200}),200)}catch(e){}}
+
+/* ====== 🎁 رابط الدعوة: كل واحد جديد ينزّل اللعبة من رابطك ويلعب أول ماتش = 500 عملة ليك ====== */
+const refLink=()=>CLOUD_URL+'?inv='+encodeURIComponent(P.id||'');
+const refMsg=()=>`تعالى العب معايا Stop! It's Complete 🛑✅ لعبة أتوبيس كومبليت على الموبايل.\nنزّلها من هنا: ${refLink()}`;
+async function refFP(){let m='';try{const U=navigator.userAgentData;if(U&&U.getHighEntropyValues){const h=await U.getHighEntropyValues(['model','platformVersion']);if(h.model)m=h.model+'|'+String(h.platformVersion||'').split('.')[0]}}catch(e){}
+  if(!m){const u=navigator.userAgent.match(/Android (\d+)[^;)]*;\s*(?:wv;\s*)?([^;)]+?)(?:\s+Build|\))/);if(u)m=u[2].trim()+'|'+u[1]}
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return[m,screen.width+'x'+screen.height,Math.round((window.devicePixelRatio||1)*100),tz].join('~')}
+function refCard(){const n=(P.refGot||[]).length;return`<div class="refc"><span class="rfi">🎁</span><div class="rft"><b>ادعي صاحبك وخد 500 عملة</b><small>كل واحد ينزّل اللعبة من رابطك ويلعب أول ماتش = 500 🪙 ليك${n?` · دعيت ${n}`:''}</small></div><button class="btn y sm" data-act="refshare">ابعت الرابط</button></div>`}
+async function refShare(){const t=refMsg();try{const S=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Share;if(S){await S.share({title:"Stop! It's Complete",text:t,dialogTitle:'ادعي صاحبك'});return}}catch(e){}
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){}
+  const d=document.createElement('div');d.className='cover askc';d.innerHTML=`<div class="card"><h3>🎁 رابط الدعوة بتاعك</h3><p class="small mute" style="margin:4px 0 8px">ابعته لصحابك، وكل واحد ينزّل اللعبة منه ويلعب أول ماتش تاخد 500 عملة.</p><textarea readonly style="min-height:90px">${esc(t)}</textarea>
+   <div class="grid2" style="margin-top:10px"><a class="btn k" href="${esc(wa(t))}" target="_blank" rel="noopener">واتساب</a><button class="btn g" data-cp="1">📋 نسخ</button></div><button class="btn g w" data-x="1" style="margin-top:8px">قفل</button></div>`;
+  document.body.appendChild(d);d.addEventListener('click',async e=>{if(e.target===d||e.target.closest('[data-x]'))return d.remove();if(e.target.closest('[data-cp]')){try{await navigator.clipboard.writeText(t);toast('اتنسخ ✓')}catch(x){d.querySelector('textarea').select();document.execCommand('copy');toast('اتنسخ ✓')}}})}
+async function refPrefill(){if(!CLOUD_URL||P.welcomed||P.refBy)return;try{const j=await cloudCall({type:'refmatch',fp:await refFP()});if(j&&j.ok&&j.ref){P.refHint=j.ref;const i=$('#rfc');if(i&&!i.value){i.value=j.ref;const h=$('#rfh');if(h)h.textContent=`🎁 ${j.name||'صاحبك'} هو اللي دعاك`}}}catch(e){}}
+let REFBUSY=0;async function refTick(){if(REFBUSY||!CLOUD_URL||!P.refBy||P.refSent||!(P.games>0)||!navigator.onLine)return;REFBUSY=1;
+  try{const j=await cloudCall({type:'refdone',id:P.id,ref:P.refBy,name:P.name,avatar:P.photo?'':P.avatar,fp:await refFP()});if(j&&(j.ok||j.err==='dup'||j.err==='bad')){P.refSent=1;save();if(j.ok)toast('🎁 صاحبك اللي دعاك هياخد 500 عملة، شكرًا إنك لعبت!')}}catch(e){}REFBUSY=0}
+function onRefBonus(m){const id=String(m.id||'');if(!fidOk(id))return;P.refGot=P.refGot||[];if(P.refGot.includes(id))return;P.refGot.push(id);addCoins(500);bump('refs');save();drawMe();
+  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:56px">🎉</div><h3>${esc(str(m.name,18)||'صاحبك')} نزّل اللعبة من رابطك!</h3><p>ولعب أول ماتش، وده حقك: <b>🪙 +500</b></p><button class="btn y w" data-x="1">حلو!</button></div>`;
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove()});try{burst(d.querySelector('.card'),70,{r:200})}catch(e){}}
+Object.assign(A,{refshare:()=>refShare()});
+setInterval(()=>{try{refTick()}catch(e){}},20000);setTimeout(()=>{try{refTick()}catch(e){}},6000);
+
 /* ====== 📶 بلوتوث: العبوا وإنتو جنب بعض من غير نت ======
    المضيف بيفتح غرفة بلوتوث وصحابه (لحد 4) بيدخلوها. كل اتصال بيتعامل زي اتصال الأونلاين بالظبط،
    فكل الألعاب اللي ليها أونلاين بتشتغل على البلوتوث بنفس الشاشات والقواعد. */
@@ -5338,6 +5500,7 @@ function bnavDraw(){let n=document.getElementById('bnav');if(!n){n=document.crea
 Object.assign(A,{playhub:()=>playHub(),tdt:k=>{TDT=k;document.querySelectorAll('.tdtabs button').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));document.querySelectorAll('.tdp').forEach(p=>p.hidden=p.dataset.tp!==k)}});
 
 if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
+setTimeout(()=>{try{comebackCheck()}catch(e){}},2600);document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{if(P.lastSeen&&P.lastSeen!==today())comebackCheck()}catch(e){}});
 home();
 if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);setTimeout(inboxPull,2500);setTimeout(()=>fbInit().then(socialRetry).catch(()=>{}),1500);setInterval(()=>{if(!document.hidden){inboxPull();if(NET.status!=='on')socialRetry()}},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(inboxPull,800)});cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
 /* مفيش Service Worker تاني: الملفات جوه التطبيق نفسه */

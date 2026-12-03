@@ -16,12 +16,14 @@
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 9; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 10; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
 const T_MB = 'صندوق الرسائل', H_MB = ['الوقت (ms)', 'إلى', 'من', 'الاسم', 'الأفاتار', 'النوع', 'البيانات', 'التاريخ'];
 const DBV = '4';
+const T_RF = 'الدعوات', H_RF = ['الوقت', 'صاحب الدعوة', 'بصمة الجهاز', 'اللاعب الجديد', 'اتحسبت'];
+const APK_URL = 'https://github.com/YahiaMohamad/stop-its-complete/releases/latest/download/stop-its-complete.apk';
 const H_FB = ['التاريخ', 'النوع', 'الملاحظة', 'الاسم', 'كود اللاعب', 'للتواصل', 'الشاشة', 'الإصدار', 'الجهاز'];
 const H_W = ['التاريخ', 'الخانة', 'الكلمة', 'المفتاح', 'الطريقة', 'كود اللاعب', 'معتمدة'];
 const H_PR = ['كود اللاعب', 'الاسم', 'الأفاتار', 'المستوى', 'XP', 'العملات', 'الفوز', 'الماتشات', 'أعلى سلسلة', 'آخر ظهور', 'الإصدار',
@@ -121,6 +123,8 @@ function doPost(e) {
       sheet_(T_MB, H_MB).appendRow([Date.now(), to, from, clip_(d.name, 18), clip_(d.avatar, 8), kind, clip_(JSON.stringify(d.data || {}), 4000), new Date()]);
       return json_({ ok: true });
     }
+    if (d.type === 'refmatch') return json_(refMatch_(d));
+    if (d.type === 'refdone') return json_(refDone_(d));
     if (d.type === 'feedback') {
       if (!rl_('fb_' + clip_(d.id, 12) + day_(), 20) || !rl_('fb_all' + day_(), 800)) return json_({ ok: false, err: 'limit' });
       sheet_(T_FB, H_FB).appendRow([new Date(), clip_(d.kind, 40), clip_(d.text, 1000), clip_(d.name, 30), clip_(d.id, 12), clip_(d.contact, 80), clip_(d.scr, 20), clip_(d.ver, 10), clip_(d.ua, 150)]);
@@ -194,6 +198,7 @@ function doGet(e) {
     if (String(v[1]) !== String(p.h || '')) return json_({ ok: false, err: 'code' });
     return json_({ ok: true, at: v[2], data: v.slice(5).join('') });
   }
+  if (p.inv) return invPage_(p);
   if (p.player) {
     const id = clip_(p.player, 12).toUpperCase(); if (!/^SC-[A-Z0-9]{4,8}$/.test(id)) return json_({ ok: false, err: 'id' });
     if (!rl_('pl_' + day_(), 20000)) return json_({ ok: false, err: 'limit' });
@@ -468,4 +473,62 @@ function inbox_(d) {
   // تنضيف: امسح الرسائل الأقدم من 21 يوم من وقت للتاني
   if (Math.random() < 0.05) { try { const old = Date.now() - 21 * 864e5; let k = 0; while (k < n && num_(rows[k][0]) < old) k++; if (k > 0) s.deleteRows(2, k); } catch (e) {} }
   return { ok: true, msgs: out.slice(-50), now: Date.now() };
+}
+
+
+/* ====== 🎁 رابط الدعوة: صفحة تنزيل + بصمة جهاز + 500 عملة لصاحب الدعوة بعد أول ماتش ====== */
+function refName_(id) { try { const s = ss_().getSheetByName(T_PR); if (!s) return ''; const r = findRow_(s, 1, id); return r ? String(s.getRange(r, 2).getValue() || '') : ''; } catch (e) { return ''; } }
+function invPage_(p) {
+  let ref = clip_(p.inv, 12).toUpperCase(); if (!/^SC-[A-Z0-9]{4,8}$/.test(ref)) ref = '';
+  const nm = ref ? (refName_(ref) || 'صاحبك') : 'صاحبك';
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:radial-gradient(120% 80% at 50% 0,#3b0d0a,#17111d 70%);color:#fff;min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+.c{max-width:380px;width:100%;text-align:center}.lg{width:96px;height:96px;margin:0 auto 14px;border-radius:28px;background:#e0392b;display:grid;place-items:center;font-size:54px;box-shadow:0 12px 30px rgba(224,57,43,.45)}
+h1{font-size:26px;margin:0 0 6px}p{opacity:.85;line-height:1.7;margin:0 0 16px}.g{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);margin-bottom:16px;font-weight:700}
+a.b{display:block;padding:16px;border-radius:18px;background:#ffc83d;color:#17111d;font-weight:900;font-size:19px;text-decoration:none;box-shadow:0 6px 0 #c08a00}
+ol{text-align:right;line-height:1.9;opacity:.85;font-size:14px;padding-inline-start:22px}.k{direction:ltr;font-weight:800;color:#ffc83d}</style></head><body><div class="c">
+<div class="lg">🛑</div><div class="g">🎁 ${esc(nm)} بيدعوك</div><h1>Stop! It's Complete</h1><p>أتوبيس كومبليت على الموبايل: العب لوحدك أو مع صحابك أونلاين أو بالبلوتوث، وفيه ألعاب كتير تانية.</p>
+<a class="b" id="dl" href="${APK_URL}" target="_top">⬇️ نزّل اللعبة</a>
+<ol><li>نزّل الملف وافتحه، ولو طلب «السماح بالتثبيت» وافق.</li><li>افتح اللعبة واكتب اسمك.</li>${ref ? `<li>لو لقيت خانة «كود صاحبك اللي دعاك» فاضية اكتب: <span class="k">${ref}</span></li>` : ''}<li>العب أول ماتش، وصاحبك هياخد هدية 🎁</li></ol></div>
+<script>async function fp(){let m='';try{const U=navigator.userAgentData;if(U&&U.getHighEntropyValues){const h=await U.getHighEntropyValues(['model','platformVersion']);if(h.model)m=h.model+'|'+String(h.platformVersion||'').split('.')[0]}}catch(e){}
+if(!m){const u=navigator.userAgent.match(/Android (\\d+)[^;)]*;\\s*(?:wv;\\s*)?([^;)]+?)(?:\\s+Build|\\))/);if(u)m=u[2].trim()+'|'+u[1]}
+let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return[m,screen.width+'x'+screen.height,Math.round((window.devicePixelRatio||1)*100),tz].join('~')}
+let sent=0;async function log(){if(sent||!${JSON.stringify(ref)})return;sent=1;try{google.script.run.invLog(${JSON.stringify(ref)},await fp())}catch(e){}}
+log();document.getElementById('dl').addEventListener('click',log);</script></body></html>`;
+  return HtmlService.createHtmlOutput(html).setTitle("Stop! It's Complete 🎁").addMetaTag('viewport', 'width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+function invLog(ref, fp) {
+  ref = clip_(ref, 12).toUpperCase(); fp = clip_(fp, 200); if (!/^SC-[A-Z0-9]{4,8}$/.test(ref) || fp.length < 8) return false;
+  if (!rl_('inv_' + hash_(fp).slice(0, 16), 6, 3600) || !rl_('inv_all' + day_(), 5000)) return false;
+  const lock = LockService.getScriptLock(); lock.tryLock(10000);
+  try { sheet_(T_RF, H_RF).appendRow([new Date(), ref, fp, '', '']); } finally { lock.releaseLock(); }
+  return true;
+}
+function refRows_() { const s = sheet_(T_RF, H_RF); const n = s.getLastRow() - 1; return { s, rows: n > 0 ? s.getRange(2, 1, n, 5).getValues() : [] }; }
+function refFind_(rows, fp, ref) {
+  const lim = Date.now() - 72 * 36e5, part = f => String(f).split('~').slice(1).join('~');
+  for (let i = rows.length - 1; i >= 0; i--) { const r = rows[i]; if (new Date(r[0]).getTime() < lim) break; if (!r[3] && String(r[2]) === fp && (!ref || String(r[1]) === ref)) return i; }
+  const pf = part(fp); if (!pf || pf.length < 6) return -1; let hit = -1, n = 0;
+  for (let i = rows.length - 1; i >= 0; i--) { const r = rows[i]; if (new Date(r[0]).getTime() < lim) break; if (!r[3] && part(r[2]) === pf && (!ref || String(r[1]) === ref)) { if (hit < 0) hit = i; n++; } }
+  return n === 1 ? hit : -1;
+}
+function refMatch_(d) {
+  const fp = clip_(d.fp, 200); if (fp.length < 8) return { ok: false };
+  if (!rl_('rm_' + hash_(fp).slice(0, 16), 20, 3600)) return { ok: false, err: 'limit' };
+  const { rows } = refRows_(); const i = refFind_(rows, fp, ''); if (i < 0) return { ok: true, ref: '' };
+  const ref = String(rows[i][1]); return { ok: true, ref, name: refName_(ref) };
+}
+function refDone_(d) {
+  const id = clip_(d.id, 12).toUpperCase(), ref = clip_(d.ref, 12).toUpperCase();
+  if (!/^SC-[A-Z0-9]{4,8}$/.test(id) || !/^SC-[A-Z0-9]{4,8}$/.test(ref) || id === ref) return { ok: false, err: 'bad' };
+  if (!rl_('rd_' + id, 10, 3600)) return { ok: false, err: 'limit' };
+  const { s, rows } = refRows_();
+  if (rows.some(r => String(r[3]) === id && r[4])) return { ok: false, err: 'dup' };
+  if (!rl_('rf_' + ref + day_(), 15) || !rl_('rf_all' + day_(), 3000)) return { ok: false, err: 'limit' };
+  let i = refFind_(rows, clip_(d.fp, 200), ref);
+  if (i >= 0) s.getRange(i + 2, 4, 1, 2).setValues([[id, new Date()]]);
+  else s.appendRow([new Date(), ref, 'يدوي: ' + clip_(d.fp, 180), id, new Date()]);
+  sheet_(T_MB, H_MB).appendRow([Date.now(), ref, id, clip_(d.name, 18), clip_(d.avatar, 8), 'refbonus', '{}', new Date()]);
+  return { ok: true };
 }
