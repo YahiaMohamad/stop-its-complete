@@ -3045,7 +3045,7 @@ function settings(){
    ${R('🎨','#ec4899','ألوان اللعبة',(PALS.find(x=>x[0]===(P.pal||'auto'))||PALS[0])[1],'','themes')}
    <div class="srw col"><span class="sri" style="--c:#14b8a6">🔠</span><span class="srt"><b>حجم الخط</b><small>بيكبّر اللعبة كلها عشان القراية تبقى أسهل.</small></span><div class="seg">${[['1','عادي'],['2','كبير'],['3','كبير جدًا']].map(([k,t])=>`<button type="button" class="${String(P.set.fs||1)===k?'on':''}" data-act="fsset" data-arg="${k}" style="font-size:${12+(+k)*2}px">${t}</button>`).join('')}</div></div>
    ${R('📱','#64748b','نظام الشاشات الصغيرة','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',T(P.set.compact,'settg','compact','نظام الشاشات الصغيرة'))}
-   <div class="srw col"><span class="sri" style="--c:#16a34a">🔋</span><span class="srt"><b>توفير البطارية</b><small>بيشيل الحركات والتأثيرات التقيلة. «تلقائي» بيشتغل لوحده على الموبايلات الضعيفة ولما البطارية تقل عن 20%.</small></span><div class="seg">${[['auto','تلقائي'],['on','شغّال'],['off','مقفول']].map(([k,t])=>`<button type="button" class="${(P.set.pw||'auto')===k?'on':''}" data-act="pwset" data-arg="${k}">${t}</button>`).join('')}</div></div></div>
+   <div class="srw col"><span class="sri" style="--c:#16a34a">🔋</span><span class="srt"><b>توفير البطارية</b><small>«شغّال» بيشيل الحركات التقيلة، و«مقفول» بيرجّع كل الحركات زي ما كانت. «تلقائي» بيشتغل لوحده على الموبايلات الضعيفة ولما البطارية تقل عن 20%، وغير كده الحركات الديكور بتلف شوية وتقف.</small></span><div class="seg">${[['auto','تلقائي'],['on','شغّال'],['off','مقفول']].map(([k,t])=>`<button type="button" class="${(P.set.pw||'auto')===k?'on':''}" data-act="pwset" data-arg="${k}">${t}</button>`).join('')}</div></div></div>
   <div class="sgrp"><div class="sgh">👤 حسابك</div>
    ${R('☁️','#2563eb','النسخة الاحتياطية','احفظ تقدمك وترجّعه على أي موبايل','','backup')}
    ${R('🪪','#0ea5e9','حسابي','إحصائياتك واسمك','','profile')}
@@ -3992,11 +3992,11 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
 /* ====== البداية ====== */
 applyPal();applyKids();giftInit();seasonInit();daysInit();
 /* 🔋 توفير البطارية: الموبايلات الضعيفة أو البطارية الواطية بتشيل التأثيرات التقيلة، والحركات الديكور المتكررة بتقف بعد شوية عند الكل */
-function lowfxApply(){const m=P.set.pw||'auto';let on=m==='on';if(m==='auto'){const dm=navigator.deviceMemory,hc=navigator.hardwareConcurrency;on=(dm&&dm<=3)||(hc&&hc<=4)||!!window.__lowBatt}document.body.classList.toggle('lowfx',!!on)}
+function lowfxApply(){const m=P.set.pw||'auto';let on=m==='on';if(m==='auto'){const dm=navigator.deviceMemory,hc=navigator.hardwareConcurrency;on=(dm&&dm<=3)||(hc&&hc<=4)||!!window.__lowBatt}document.body.classList.toggle('lowfx',!!on);document.body.classList.toggle('fxfull',m==='off')}
 lowfxApply();try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{window.__lowBatt=b.level<=.2&&!b.charging;lowfxApply()};f();b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)})}catch(e){}
 setTimeout(()=>{try{const keep=/rmx|rmreel|rmscan|rmrad|btbig|spin|pload|typing|gxty|load|wait|sign|clk|warn|ring|tdd|xpdot/;const out=[];
   for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(!r.style||!r.selectorText)continue;const a=r.style.animation||'',ic=r.style.animationIterationCount||'';if(!/infinite/.test(a+' '+ic))continue;
-    const sel=r.selectorText.split(',').map(x=>x.trim()).filter(x=>x&&!keep.test(x));if(sel.length)out.push(sel.map(x=>'body '+x).join(',')+'{animation-iteration-count:4!important}',sel.map(x=>'body.lowfx '+x).join(',')+'{animation:none!important}')}}
+    const sel=r.selectorText.split(',').map(x=>x.trim()).filter(x=>x&&!keep.test(x));if(sel.length)out.push(sel.map(x=>'body:not(.fxfull) '+x).join(',')+'{animation-iteration-count:4!important}',sel.map(x=>'body.lowfx '+x).join(',')+'{animation:none!important}')}}
   out.push('body.lowfx *,body.lowfx *::before,body.lowfx *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}');
   const st=document.createElement('style');st.id='fxcap';st.textContent=out.join('\n');document.head.appendChild(st)}catch(e){}},2500);
 const sp=$('#splash');const hideSplash=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)};
