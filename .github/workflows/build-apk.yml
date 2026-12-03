@@ -58,6 +58,43 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
+      - name: Bluetooth plugin (play nearby without internet)
+        run: |
+          D=android/app/src/main/java/com/stopitscomplete/game
+          mkdir -p $D && cp tools/native/StopBtPlugin.java $D/
+          cat > $D/MainActivity.java <<'JAVA'
+          package com.stopitscomplete.game;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(StopBtPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          JAVA
+          sed -i 's/^          //' $D/MainActivity.java
+          python3 - <<'PY'
+          p='android/app/src/main/AndroidManifest.xml'
+          s=open(p,encoding='utf-8').read()
+          add=['<uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />',
+               '<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />',
+               '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />',
+               '<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="30" />',
+               '<uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />',
+               '<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />',
+               '<uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />',
+               '<uses-feature android:name="android.hardware.bluetooth" android:required="false" />']
+          for a in add:
+              if a.split('"')[1] not in s: s=s.replace('<application','    '+a+'\n    <application',1)
+          open(p,'w',encoding='utf-8').write(s)
+          print([l for l in s.splitlines() if 'BLUETOOTH' in l])
+          PY
+          cat $D/MainActivity.java
+
       - name: App icon and splash
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#17111d' --iconBackgroundColorDark '#17111d' --splashBackgroundColor '#17111d' --splashBackgroundColorDark '#17111d'
         continue-on-error: true

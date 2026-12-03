@@ -1557,6 +1557,35 @@ html.fs2 .lgrid,html.fs3 .lgrid{grid-template-columns:repeat(6,minmax(0,1fr))}ht
 .rmban .rmbi{font-size:30px;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.16)}.rmban b{display:block;font-size:17px}.rmban small{opacity:.85}
 .rmban .rmlive{margin-inline-start:auto;flex:none}
 .frrm{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;padding:12px;border-radius:16px;border:0;cursor:pointer;color:#fff;font:inherit;text-align:start;background:linear-gradient(120deg,#5b21b6,#7c3aed 60%,#0891b2)}.frrm b{flex:1}
+/* 📶 بلوتوث */
+.btic{width:1em;height:1em;display:block}
+.bthero{display:flex;align-items:center;gap:14px;padding:18px 16px;margin-bottom:14px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--acc2,#2563eb),var(--acc2d,#1e3a8a));box-shadow:0 10px 26px color-mix(in srgb,var(--acc2,#2563eb) 35%,transparent)}
+.bthero.sm{padding:14px}.btht{min-width:0}.btht h2{color:#fff;margin:0}.btht small{opacity:.9;display:block;margin-top:2px}.btht small b{color:#fff}
+.btbig{position:relative;flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:34px;color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btbig.s{width:54px;height:54px;font-size:28px;border-radius:17px}
+.btbig i{position:absolute;inset:-4px;border-radius:24px;border:2px solid rgba(255,255,255,.55);opacity:0;animation:btw 2.4s ease-out infinite}.btbig i:nth-of-type(2){animation-delay:.8s}.btbig i:nth-of-type(3){animation-delay:1.6s}
+.btbig.idle i{animation:none}
+@keyframes btw{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+.btwait{padding:26px 16px}.btwait .btbig{margin:0 auto 12px;color:var(--acc2,#2563eb);background:color-mix(in srgb,var(--acc2,#2563eb) 14%,transparent);box-shadow:none}.btwait .btbig i{border-color:var(--acc2,#2563eb)}
+.btwarn{border:1.5px dashed var(--acc2,#2563eb)}.btwarn b{display:block}.btwarn small{color:var(--mute)}
+.btseg button{font-size:18px;font-weight:800}.btseg button[disabled]{opacity:.35}
+.btgo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.btcta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 14px;border:0;border-radius:20px;cursor:pointer;font:inherit;text-align:start;color:#fff;background:linear-gradient(150deg,var(--acc2,#2563eb),var(--acc2d,#1e3a8a));box-shadow:0 6px 0 color-mix(in srgb,var(--acc2d,#1e3a8a) 80%,#000)}
+.btcta.j{background:var(--card);color:var(--ink,inherit);box-shadow:inset 0 0 0 2px var(--acc2,#2563eb),0 6px 0 color-mix(in srgb,var(--acc2,#2563eb) 35%,transparent)}
+.btcta .bti{font-size:26px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.18)}.btcta.j .bti{background:color-mix(in srgb,var(--acc2,#2563eb) 14%,transparent)}
+.btcta b{font-size:17px}.btcta small{opacity:.85;font-size:12px}.btcta[disabled]{opacity:.45;cursor:not-allowed}
+.btcta:active{transform:translateY(3px)}
+.btsteps ol{margin:0;padding-inline-start:20px;line-height:1.9}
+.btlb .btok{color:var(--acc2,#2563eb);font-size:18px}.btlb .btempty{opacity:.55;border-style:dashed}
+.btlist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.btdev{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.btdev.host{border-color:var(--acc2,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc2,#2563eb) 18%,transparent)}
+.btdi{font-size:24px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc2,#2563eb) 12%,transparent);flex:none}
+.btdt{flex:1;min-width:0}.btdt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btdt small{color:var(--mute)}.btdev i{font-style:normal;opacity:.5}
+.frbt{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;padding:12px;border-radius:16px;border:0;cursor:pointer;color:#fff;font:inherit;text-align:start;background:linear-gradient(120deg,var(--acc2,#2563eb),var(--acc2d,#1e3a8a))}.frbt b{flex:1}.frbt .btic{font-size:24px}
+.banx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.banx .rmban{margin:0;flex-direction:column;align-items:flex-start;gap:6px;padding:14px}.banx .rmban .rmlive{margin:0}
+.rmban.btb{background:linear-gradient(130deg,var(--acc2,#2563eb),var(--acc2d,#1e3a8a));box-shadow:0 8px 22px color-mix(in srgb,var(--acc2,#2563eb) 35%,transparent)}.rmban.btb .rmbi{font-size:26px}
+.btoff{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
 </style>
 </head>
 <body>
@@ -2012,7 +2041,8 @@ function home(){
 function playHub(){const dd=P.daily[today()];
   const G=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
   show(`<div class="phead"><h2>🎮 العب</h2><small>اختار اللعبة اللي على مزاجك</small></div>
-  <button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🎲</span><span><b>منافس عشوائي</b><small>أونلاين في كل الألعاب</small></span><span class="rmlive"><i></i>أونلاين</span></button>
+  <div class="banx"><button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🎲</span><span><b>منافس عشوائي</b><small>في كل الألعاب</small></span><span class="rmlive"><i></i>أونلاين</span></button>
+  <button type="button" class="rmban btb" data-act="btgo"><span class="rmbi">${BTSVG}</span><span><b>بلوتوث</b><small>صحابك جنبك من غير نت</small></span><span class="btoff">من غير نت</span></button></div>
   <div class="shh"><h3>🚌 أتوبيس كومبليت</h3></div><div class="ggrid">
    ${G('setup','solo','⏱','مع نفسك','حطّم رقمك ('+P.soloBest+')','#8b5cf6')}${G('setup','bots','🤖','ضد الكمبيوتر','5 مستويات','#ef4444')}
    ${G('lochub','','👥','على نفس الموبايل','5 ألعاب مع صحابك','#3b82f6')}${G('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
@@ -2404,7 +2434,7 @@ const netSend=m=>{try{NET.hostConn&&NET.hostConn.open&&NET.hostConn.send(m)}catc
 function netStop(){const m={t:'stop',r:G.r,name:P.name};NET.host?netAll(m):netSend(m)}
 function onIncoming(conn){
   conn.on('open',()=>{const m=conn.metadata||{};
-    if(m.kind==='join'){if(NET.host&&NET.inLobby&&NET.lobby.length<7)hostBind(conn);else{conn.send({t:'deny',why:'الغرفة مقفولة أو اللعب بدأ'});setTimeout(()=>conn.close(),600)}}
+    if(m.kind==='join'){if(NET.host&&NET.inLobby&&!NET.bt&&NET.lobby.length<7)hostBind(conn);else{conn.send({t:'deny',why:'الغرفة مقفولة أو اللعب بدأ'});setTimeout(()=>conn.close(),600)}}
     else if(String(m.kind||'').startsWith('clan_')){onClan(m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='freq'||m.kind==='facc'){onSocial(conn,m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='ping'){if(P.frLost&&Date.now()-P.frLost<60*864e5&&fidOk(String(m.id||''))&&!P.fr.some(f=>f.id===m.id))addFriendAuto(m.name,String(m.id),m.avatar,'رجع لقائمة أصدقائك ✓');try{conn.send({t:'pong',avatar:P.avatar,frame:curFrame(),busy:!!(G&&G.playing)})}catch(e){}setTimeout(()=>{try{conn.close()}catch(e){}},900)}
@@ -2440,7 +2470,7 @@ function clientMsg(d){if(!d||typeof d!=='object')return;if(d.t==='vote'){votePro
   if(sbClientMsg(d))return;
   if(d.t==='words')mergeWords(d);
   else if(d.t==='lobby'){NET.lobby=(d.players||[]).slice(0,8).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),host:!!p.host,id:fidOk(p.id)?p.id:''}));const h=NET.lobby.find(p=>p.host);if(h&&NET.joinCode&&!NET.rm&&h.id==='SC-'+NET.joinCode){addFriendAuto(h.name,h.id,h.avatar,'بقى صاحبك 🤝');NET.joinCode=null}NET.linfo=d;if(SCR==='clobby'||SCR==='final')clientLobby()}
-  else if(d.t==='deny'){toast(str(d.why,60));NET.joining=null;online()}
+  else if(d.t==='deny'){toast(str(d.why,60));NET.joining=null;if(NET.bt){btOff();btScreen()}else online()}
   else if(d.t==='start'){const cs=(d.cats||[]).map(c=>str(c,40)).slice(0,20);
     (d.custom||[]).forEach(c=>{if(!catOf(c.id).d&&!P.customCats.some(x=>x.id===c.id)&&!CATS.some(x=>x.id===c.id))NET.tmpCats.push({id:str(c.id,30),name:str(c.name,24)})});
     G={mode:'online',uniq:!!d.uniq,players:(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''})),cats:cs,time:Math.max(10,Math.min(600,+d.time||60)),rounds:Math.max(1,Math.min(9,+d.rounds||1)),letters:(d.letters||[]).map(l=>str(l,1)),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:+d.you||1,nt:!!d.nt};
@@ -2455,17 +2485,18 @@ function clientMsg(d){if(!d||typeof d!=='object')return;if(d.t==='vote'){votePro
 function online(){
   show(`<h2 style="margin-bottom:6px">أونلاين</h2><p class="small mute" style="margin-top:0">العب مع صحابك مباشرة من موبايلاتكم في أي مكان.</p>
   <div class="card small" id="netst"></div>
-  <button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🎲</span><span><b>منافس عشوائي</b><small>لاعب أونلاين يواجهك دلوقتي</small></span><span class="rmlive"><i></i>أونلاين</span></button>
+  <div class="banx"><button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🎲</span><span><b>منافس عشوائي</b><small>لاعب يواجهك دلوقتي</small></span><span class="rmlive"><i></i>أونلاين</span></button>
+  <button type="button" class="rmban btb" data-act="btgo"><span class="rmbi">${BTSVG}</span><span><b>بلوتوث</b><small>صحابك جنبك من غير نت</small></span><span class="btoff">من غير نت</span></button></div>
   <div class="card"><h3 style="margin-bottom:8px">اعمل غرفة</h3><p class="small mute" style="margin-top:0">إنت المضيف: بتختار الخانات والوقت، وأصحابك يدخلوا بكود غرفتك.</p><button class="btn w y" data-act="setup" data-arg="online">إنشاء غرفة</button></div>
   <div class="card"><h3 style="margin-bottom:8px">ادخل غرفة صاحبك</h3><div class="row" style="flex-wrap:nowrap"><input type="text" id="jc" placeholder="كود الغرفة" maxlength="12" dir="ltr" style="flex:1;text-transform:uppercase"><button class="btn b" data-act="join">ادخل</button></div></div>`,'online');
   netUI();ensurePeer().catch(()=>{});
 }
 async function createRoom(){
   try{await ensurePeer()}catch(e){return toast('مفيش اتصال بالإنترنت، جرّب تاني')}
-  if(NET.rm||!NET.host||!NET.inLobby){NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}NET.rm=null;
+  if(NET.bt||NET.rm||!NET.host||!NET.inLobby){NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}btOff();NET.rm=null;
   NET.host=true;NET.inLobby=true;NET.hostConn=null;lobby();
 }
-function lobby(){
+function lobby(){if(NET.bt)return btLobby();
   const msg=`تعالى العب معايا Stop! It's Complete 🛑✅\nافتح اللعبة ← أونلاين ← ادخل غرفة، والكود: ${shortId()}`;
   const s=P.set;
   show(`<div class="card center"><div class="small mute">كود الغرفة</div><div class="code">${shortId()}</div><div class="grid2" style="margin-top:10px"><button class="btn g sm" data-act="copyid">نسخ</button><a class="btn k sm" href="${esc(wa(msg))}" target="_blank" rel="noopener">ابعته واتساب</a></div></div>
@@ -2518,7 +2549,7 @@ async function invite(i){
 }
 function leave(){
   if(NET.host){netAll({t:'deny',why:'المضيف قفل الغرفة'});setTimeout(()=>NET.conns.forEach(c=>{try{c.close()}catch(e){}}),300)}else if(NET.hostConn){try{NET.hostConn.close()}catch(e){}}
-  clearTimeout(NET.dl);NET.rm=null;NET.host=false;NET.inLobby=false;NET.conns=[];NET.lobby=[];NET.hostConn=null;G=null;home();
+  clearTimeout(NET.dl);NET.rm=null;if(NET.bt)setTimeout(btOff,700);NET.host=false;NET.inLobby=false;NET.conns=[];NET.lobby=[];NET.hostConn=null;G=null;home();
 }
 
 /* ====== الأصدقاء والتحديات ====== */
@@ -2964,7 +2995,7 @@ function settings(){
    ${R('🪪','#0ea5e9','حسابي','إحصائياتك واسمك','','profile')}
    ${R('🦊','#f97316','الأفاتار','غيّر شكلك أو حط صورتك','','avatars')}</div>
   <div class="sgrp"><div class="sgh">💡 مساعدة</div>
-   ${R('📜','#e11d48','القواعد','','','rules')}${R('🎬','#a855f7','الشرح خطوة بخطوة','','','tutlist')}${R('💬','#06b6d4','اسأل المساعد','','','help')}${R('📝','#84cc16','شكوى أو اقتراح','ابعت للمطوّر','','feedback')}</div>
+   ${R('📜','#e11d48','القواعد','','','rules')}${R('⚙️','#0891b2','شرح كل إعداد','جرّب المفاتيح بنفسك','','tut','settings')}${R('🎬','#a855f7','الشرح خطوة بخطوة','','','tutlist')}${R('💬','#06b6d4','اسأل المساعد','','','help')}${R('📝','#84cc16','شكوى أو اقتراح','ابعت للمطوّر','','feedback')}</div>
   <div class="sgrp">${R('©️','#78716c','حقوق الملكية','','','rights')}</div>
   <p class="small mute center" style="margin-top:12px">اللعبة من غير أي أصوات أو موسيقى.</p>`,'settings');}
 
@@ -3520,7 +3551,7 @@ function abortGame(){stopTimers();QQ=null;if(SB){clearTimeout(SB.tm);if(SB.onlin
 function goBack(){const cov=document.querySelector('.cover');if(cov){cov.remove();return}
   if(INGAME.includes(SCR)||(G&&G.playing)){ask('تنسحب من الجيم؟','تقدمك في الجيم ده مش هيتحفظ.',()=>{const on=(G&&G.mode==='online')||(SB&&SB.online);abortGame();if(!on)home()},'انسحب','كمّل');return}
   if(SCR==='home'||!SCR){ask('تقفل اللعبة؟','هتقدر ترجع تكمل في أي وقت.',()=>{try{window.Capacitor.Plugins.App.exitApp()}catch(e){}},'اقفل','لا');return}
-  const B={cats:()=>A.catdone(),tut:tutList,nbc:notebook,jstage:journey,lobby:()=>ask('تقفل الغرفة؟','',leave,'اقفل','لا'),clobby:()=>ask('تخرج من الغرفة؟','',leave,'اخرج','لا'),mil:home,milend:home,cages:avatars};
+  const B={bt:()=>playHub(),btscan:()=>A.btback(),btwait:()=>{btOff();btScreen()},cats:()=>A.catdone(),tut:tutList,nbc:notebook,jstage:journey,lobby:()=>ask('تقفل الغرفة؟','',leave,'اقفل','لا'),clobby:()=>ask('تخرج من الغرفة؟','',leave,'اخرج','لا'),mil:home,milend:home,cages:avatars};
   (B[SCR]||home)()}
 try{const AP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(AP)AP.addListener('backButton',goBack)}catch(e){}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});
@@ -3839,7 +3870,7 @@ const A={
   rematchnew:()=>{const g=G,n=g.cats.length;const save1=P.set.catMode,save2=P.set.rcount;P.set.catMode='random';P.set.rcount=n;const cs=resolveCats();P.set.catMode=save1;P.set.rcount=save2;newGame(g.mode,{cats:cs,time:P.set.time==='auto'?autoTime(n):g.time,rounds:g.rounds})},
   btab:k=>{BTAB=k;board()},
   copyid:()=>copy(shortId()),copypid:()=>copy(P.id),copybox:()=>copy($('#cbox').value),
-  join:()=>{NET.rm=null;joinRoom($('#jc').value)},hoststart:hostStart,leave:()=>leave(),invite:i=>{NET.invF={f:P.fr[+i],mode:P.set.omode||'classic'};invite(i)},rights:rights,fchal:i=>fchal(i),factno:()=>factAnswer(''),cnoteok:()=>{P.cnote=[];save();home()},
+  join:()=>{NET.rm=null;btOff();joinRoom($('#jc').value)},hoststart:hostStart,leave:()=>leave(),invite:i=>{NET.invF={f:P.fr[+i],mode:P.set.omode||'classic'};invite(i)},rights:rights,fchal:i=>fchal(i),factno:()=>factAnswer(''),cnoteok:()=>{P.cnote=[];save();home()},
   lobbyback:()=>{NET.inLobby=true;G=null;SB=null;NET.lobby=NET.lobby.filter(p=>NET.conns.some(c=>c.peer===p.cid&&c.open));netAll({t:'lobbyBack'});netAll(lobbyMsg());lobby()},
   addfriend:()=>requestFriend($('#fi').value.trim(),$('#fn').value.trim()),
   delfriend:i=>{const f=P.fr[+i];if(!f)return;ask('تحذف '+f.name+'؟','هيتشال من قائمة أصدقائك. تقدر تضيفه تاني بعدين.',()=>{P.fr.splice(+i,1);save();friends();toast('اتحذف')},'احذف')},
@@ -4058,11 +4089,12 @@ function friendPick(kind){if(!MODEN[kind])return;
   const d=document.createElement('div');d.className='cover';
   d.innerHTML=`<div class="card"><h3>🌐 العب أونلاين</h3><p class="small mute" style="margin:4px 0 10px">${MODEN[kind]}</p>
   <button type="button" class="frrm" data-fi="rm"><span style="font-size:26px">🎲</span><b>منافس عشوائي<br><small style="font-weight:500;opacity:.85">لاعب أونلاين يواجهك دلوقتي</small></b><span class="rmlive"><i></i>أونلاين</span></button>
+  <button type="button" class="frbt" data-fi="bt">${BTSVG}<b>بلوتوث<br><small style="font-weight:500;opacity:.85">صاحبك جنبك ومفيش نت</small></b><span class="btoff">من غير نت</span></button>
   <h3 style="margin:4px 0 8px;font-size:15px">👥 أو اختار صاحبك</h3>${P.fr.length?'':`<p class="small mute" style="margin:0 0 10px">لسه مفيش أصحاب. ضيفهم من «أصدقائي».</p><button class="btn b w" data-fi="fr" style="margin-bottom:8px">👥 أصدقائي</button>`}
   <div class="mlist">${P.fr.map((f,i)=>`<button class="btn g w frow2" data-fi="${i}" style="margin-bottom:8px;display:flex;align-items:center;gap:10px;text-align:start"><span class="av s">${f.av&&avOk(f.av)?avIn(f.av):'🙂'}</span><b style="flex:1">${esc(f.name)}</b><span data-pp="${esc(f.id)}">${presTxt(f)}</span></button>`).join('')}</div>
   <button class="btn g w" data-fi="x">إلغاء</button></div>`;
   document.body.appendChild(d);
-  d.addEventListener('click',e=>{if(e.target===d){d.remove();return}const b=e.target.closest('[data-fi]');if(!b)return;const v=b.dataset.fi;d.remove();if(v==='x')return;if(v==='rm')return rmOpen(kind);if(v==='fr')return friends();
+  d.addEventListener('click',e=>{if(e.target===d){d.remove();return}const b=e.target.closest('[data-fi]');if(!b)return;const v=b.dataset.fi;d.remove();if(v==='x')return;if(v==='rm')return rmOpen(kind);if(v==='bt')return btScreen(kind);if(v==='fr')return friends();
     P.set.omode=kind;save();const f=P.fr[+v];NET.invF={f,mode:kind};invite(+v)});
   P.fr.forEach(async f=>{const r=await probeFriend(f);if(!r)return;FPRES[f.id]={st:r.st,t:Date.now()};if(r.st!=='off')f.seen=Date.now();const el=d.querySelector(`[data-pp="${f.id}"]`);if(el)el.innerHTML=presTxt(f)});
   netAskNotif()}
@@ -4685,6 +4717,87 @@ const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rul
     if(m.vars){if(m.steps&&m.steps.length&&!m.vars.some(v=>v.base)){m.vars=[{n:'🧭 الأساسيات',steps:m.steps,base:1}].concat(m.vars)}m.steps=m.vars[0].steps}});
   TUTGO.arena=()=>arena()}catch(e){}})();
 
+/* ====== 📜 قواعد وشروحات: البلوتوث + المنافس العشوائي + كل إعداد في الإعدادات ====== */
+(function(){try{
+ const SWD=(t,on,off)=>()=>`<div class="mock"><button type="button" class="swr" onclick="this.classList.toggle('on');this.nextElementSibling.textContent=this.classList.contains('on')?this.dataset.on:this.dataset.off" data-on="${on}" data-off="${off}"><span><b>${t}</b></span><i class="sw"></i></button><div class="small mute" style="margin-top:8px">${off}</div></div>`;
+ const PICK=(opts,lbl)=>()=>`<div class="mock"><div class="seg">${opts.map(([t,d],k)=>`<button type="button" class="${k?'':'on'}" data-d="${d}" onclick="const m=this.closest('.mock');m.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b===this));m.querySelector('.tpd').textContent=this.dataset.d">${t}</button>`).join('')}</div><div class="small tpd" style="margin-top:8px">${opts[0][1]}</div></div>`;
+ const FONT=()=>`<div class="mock"><div class="seg">${[['عادي',15],['كبير',18],['كبير جدًا',21]].map(([t,f],k)=>`<button type="button" class="${k?'':'on'}" onclick="const m=this.closest('.mock');m.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b===this));m.querySelector('.tfp').style.fontSize='${f}px'">${t}</button>`).join('')}</div><p class="tfp" style="font-size:15px;margin:10px 0 0;transition:font-size .2s">حيوان بحرف ق: قطة، قرد، قنفذ</p></div>`;
+ const PAL=()=>`<div class="mock"><div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap">${PALS.slice(0,10).map(p=>`<button type="button" aria-label="${esc(p[1])}" style="width:34px;height:34px;border-radius:50%;cursor:pointer;background:${p[2][0]};border:4px solid ${p[2][1]}" onclick="const v=this.closest('.mock').querySelector('.tpv');v.style.background='${p[2][0]}';v.style.color='${p[2][2]}';v.querySelector('i').style.background='${p[2][1]}';v.querySelector('small').textContent='${esc(p[1])}'"></button>`).join('')}</div>
+   <div class="tpv" style="margin-top:10px;padding:12px;border-radius:16px;background:${PALS[0][2][0]};color:${PALS[0][2][2]};transition:all .25s;display:flex;align-items:center;gap:10px"><i style="width:42px;height:42px;border-radius:12px;background:${PALS[0][2][1]};display:block"></i><span><b>العب</b><br><small>${esc(PALS[0][1])}</small></span></div></div>`;
+ const TC=a=>()=>mkx.chips(a),TL=a=>()=>mkx.list(a),TU=h=>()=>mkx.ui(h);
+ const SV=[
+  {n:'🔄 التحديث',steps:[['نسختك','أول كارت في الإعدادات بيقولك إنت على نسخة كام، وبيدوّر لوحده على تحديث جديد.',TU(`<div class="updc" style="margin:0"><div class="updic">✅</div><div class="updtx"><b>إنت على آخر نسخة</b><small>النسخة ${esc(APPVER)}</small></div></div>`)],['تحديث جديد','لو فيه نسخة أحدث بيظهر 🌟 وزرار تنزيل. التحديث بيحافظ على كل تقدمك.',TC(['🌟 متاح تحديث جديد','⬇️ نزّل التحديث'])]]},
+  {n:'🧸 نظام الصغيرين',steps:[['جرّب المفتاح','دوس على المفتاح وشوف بيعمل إيه.',SWD('🧸 نظام الصغيرين','مفتوح: خانات أسهل، خط أكبر، وقت أطول، من غير الحروف الصعبة و«أنقذه!»','مقفول: اللعبة العادية')],['إيه اللي بيتغير','مناسب للأطفال اللي لسه بيتعلموا.',TL(['خانات سهلة زي حيوان وفاكهة ولون','وقت أطول في كل جولة','من غير ث ذ ض ظ','«أنقذه!» بيتشال عشان مشاهد الخطر'])]]},
+  {n:'🔤 الحروف الصعبة',steps:[['جرّب المفتاح','الحروف الصعبة هي ث ذ ض ظ، وكلماتها قليلة.',SWD('🔤 الحروف الصعبة','مفتوح: العجلة ممكن تقف على ث ذ ض ظ','مقفول: العجلة مش هتختارهم')],['ليه أفتحها؟','لو عايز تحدّي أكبر أو تتعلم كلمات جديدة.',TC(['ث','ذ','ض','ظ'])]]},
+  {n:'🤫 الكلمة السرية',steps:[['جرّب','دوس على المفتاح.',SWD('🤫 الكلمة السرية','مفتوحة: كل جولة فيها كلمة مخفية في خانة منهم','مقفولة: مفيش كلمة سرية')],['+50','لو كتبت الكلمة السرية بالظبط في خانتها تاخد 50 نقطة زيادة، وبتتكشف في التصحيح.',TC(['🤫 حيوان: قنفذ','+50'])],['فين؟','من الإعدادات أو من إعدادات أي جيم قبل ما تبدأ.',TC(['⚙️ الإعدادات','🎮 إعدادات الجيم'])]]},
+  {n:'🎤 الإجابة بالصوت',steps:[['شغّلها','دوس على المفتاح عشان زرار 🎤 يظهر جنب الخانات.',SWD('🎤 الإجابة بالصوت','مفتوحة: هيظهر 🎤 جنب كل خانة','مقفولة: الكتابة بس')],['اتكلم','دوس على 🎤 وخليك ضاغط وإنت بتقول الكلمة، وسيبه لما تخلص. الكلمة بتتكتب لوحدها.',()=>mk.big('🎤')],['الإذن','أول مرة الموبايل هيسألك على إذن المايك، وافق عليه.',TC(['🎙 السماح بالمايك'])]]},
+  {n:'🎨 ألوان اللعبة',steps:[['جرّب الألوان','دوس على أي لون وشوف الشكل بيتغير إزاي.',PAL],['كل الصفحات','اللون اللي تختاره بيغيّر كل الصفحات: الرئيسية والألعاب والبلوتوث والقواعد. «تلقائي» بيمشي مع وضع موبايلك (فاتح أو غامق).',TC(['☀️ فاتح','🌙 غامق','🤖 تلقائي'])]]},
+  {n:'🔠 حجم الخط',steps:[['جرّب الحجم','دوس على الحجم وشوف الكلام بيكبر.',FONT],['اللعبة كلها','الحجم بيكبّر الكلام والأزرار في اللعبة كلها عشان القراية تبقى أريح.',TC(['عادي','كبير','كبير جدًا'])]]},
+  {n:'📱 الشاشات الصغيرة',steps:[['جرّب المفتاح','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',SWD('📱 نظام الشاشات الصغيرة','مفتوح: العناصر بتتضغط والأزرار الصغيرة بتكبر','مقفول: الشكل العادي')]]},
+  {n:'☁️ النسخة الاحتياطية',steps:[['احفظ','اكتب اسم وكود سري، وكل تقدمك (المستوى والعملات والأفاتارات والإنجازات) بيتحفظ.',()=>mk.field('الاسم والكود السري','يحيى · ••••')],['رجّع','على أي موبايل تاني افتح «النسخة الاحتياطية» واكتب نفس الاسم والكود.',TC(['📲 موبايل جديد','☁️ رجّع تقدمي'])]]},
+  {n:'🪪 حسابك وشكلك',steps:[['حسابي','إحصائياتك وكودك (SC-…) واسمك. الاسم يتغير مرة كل 14 يوم.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div></div>`],['الأفاتار','غيّر شكلك من الأفاتارات المجانية أو المتجر، أو حط صورتك.',TC(['🦊','🐼','🐯','📷 صورتي'])]]},
+  {n:'💡 المساعدة',steps:[['القواعد','كل قواعد اللعبة مقسّمة وفيها بحث.',TC(['📜 القواعد','🔍 دوّر'])],['الشرح خطوة بخطوة','شرح تفاعلي لكل لعبة وكل إعداد.',TC(['🎬 الشرح'])],['المساعد والشكوى','اسأل المساعد أي سؤال، أو ابعت شكوى أو اقتراح للمطوّر.',TC(['💬 المساعد','📝 شكوى أو اقتراح'])]]},
+  {n:'🎮 إعدادات الجيم',steps:[['الخانات','قبل كل جيم: اختار الخانات بنفسك أو مجموعة جاهزة أو عشوائي من 3 لـ15.',PICK([['بنفسي','بتختار كل خانة إنت'],['جاهزة','مجموعات زي «كلاسيكية» و«ماركات»'],['عشوائي','اللعبة بتختار عدد الخانات اللي تحدده']])],['الوقت','اختار مدة الجولة، أو «تلقائي» = 10 ثواني لكل خانة. المقترح عليه ★.',PICK([['30 ث','سريعة ومحتاجة تركيز'],['1 د ★','مناسبة لـ5 أو 6 خانات'],['تلقائي','10 ثواني لكل خانة']])],['من غير وقت','الجولة بتخلص لما حد يدوس Stop.',SWD('⏱ من غير وقت','مفتوح: مفيش عدّاد، الجولة بتخلص بـStop','مقفول: فيه عدّاد وقت')],['الجولات','من 1 لـ7 جولات، وكل جولة بحرف جديد.',TC(['1','3','5','7'])]]}];
+ const st=MODES.find(m=>m.id==='settings');if(st){st.n='الإعدادات (كل إعداد بالتفصيل)';
+  st.rules=['🔄 التحديث: أول كارت بيقولك نسختك، ولو فيه تحديث بيظهر زرار تنزيله، والتحديث بيحافظ على تقدمك.',
+   '🧸 نظام الصغيرين: خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!». مقفول تلقائيًا.',
+   '🔤 الحروف الصعبة: لو مفتوحة العجلة ممكن تقف على ث ذ ض ظ في الجولات العشوائية. مقفولة تلقائيًا.',
+   '🤫 الكلمة السرية: كلمة مخفية في خانة من خانات كل جولة، واللي يكتبها بالظبط ياخد +50. تتفتح من الإعدادات أو إعدادات أي جيم.',
+   '🎤 الإجابة بالصوت: بيظهر زرار 🎤 جنب الخانات، دوس عليه وخليك ضاغط وإنت بتتكلم وسيبه لما تخلص. محتاج إذن المايك.',
+   '🎨 ألوان اللعبة: أكتر من نمط ألوان فاتح وغامق، واللون بيغيّر كل الصفحات. «تلقائي» بيمشي مع وضع الموبايل.',
+   '🔠 حجم الخط: عادي أو كبير أو كبير جدًا، وبيكبّر اللعبة كلها.',
+   '📱 نظام الشاشات الصغيرة: بيضغط العناصر ويكبّر الأزرار الصغيرة لو حاجة خارجة عن الشاشة.',
+   '☁️ النسخة الاحتياطية: احفظ تقدمك باسم وكود سري وترجّعه على أي موبايل.',
+   '🪪 حسابي والأفاتار: إحصائياتك وكودك واسمك (يتغير مرة كل 14 يوم)، وشكلك من الأفاتارات أو صورتك.',
+   '💡 المساعدة: القواعد، الشرح خطوة بخطوة، المساعد، وشكوى أو اقتراح للمطوّر.',
+   '🎮 إعدادات الجيم (قبل كل لعبة): الخانات، مدة الجولة أو «تلقائي»، «من غير وقت»، عدد الجولات، والحروف الصعبة.',
+   'كل الإعدادات بتتحفظ لوحدها على موبايلك.'];
+  st.vars=SV;st.steps=SV[0].steps}
+ const tryHost=()=>mkx.ui(`<div class="btgo" style="margin:0"><span class="btcta h" style="pointer-events:none"><span class="bti">📡</span><b>اعمل غرفة</b><small>صحابك يدخلوا عندك</small></span><span class="btcta j" style="pointer-events:none"><span class="bti">🔍</span><b>ادخل غرفة</b><small>دوّر على صاحبك</small></span></div>`);
+ const NEW=[{id:'bt',ic:'📶',n:'بلوتوث (من غير نت)',rules:[
+   'تلعبوا وإنتو جنب بعض من غير نت خالص، وكل واحد من موبايله. مفيد لو النت أو النور قاطع، أو مش عايزين تبدّلوا موبايل واحد كل شوية.',
+   'من 2 لـ5 لاعبين: المضيف و4 صحاب. إكس أو وبينجو وحزّر فزّر لاعبين بس.',
+   'كل الألعاب اللي ليها أونلاين شغالة على البلوتوث: كلاسيك، دماغ تانية، معركة السرعة، السلسلة، أنقذه، العشوائي السريع، إكس أو، بينجو، وحزّر فزّر.',
+   'بيشتغل من تطبيق الأندرويد. محتاج البلوتوث مفتوح وإذن «الأجهزة القريبة»، وفي الموبايلات القديمة (أندرويد 11 وأقدم) إذن الموقع عشان أندرويد بيطلبه للبحث عن الأجهزة.',
+   'المضيف يدوس «اعمل غرفة» ويوافق إن موبايله يظهر للأجهزة القريبة 5 دقايق.',
+   'الباقي يدوسوا «ادخل غرفة» ويختاروا اسم موبايل المضيف. الموبايل اللي عليه 🎮 يعني فاتح غرفة. اسم موبايل المضيف مكتوب في غرفته.',
+   'لو ظهر طلب ربط (Pairing) وافقوا عليه، والمرة الجاية الموبايل هيظهر في «متوصّل بيه قبل كده».',
+   'المضيف بيختار الخانات والوقت والجولات من «تعديل» في الغرفة، زي غرفة الأونلاين، ويدوس «ابدأ» لما الكل يدخل.',
+   'خليكو قريبين (لحد حوالي 10 متر). لو حد بعد أوي أو قفل البلوتوث بيخرج من الماتش والباقي يكمّلوا، ولو المضيف خرج الماتش بيخلص.',
+   'العملات والـXP والفوز بتتحسب زي الأونلاين بالظبط.',
+   'تلاقيه في «العب» و«أونلاين» و«صحابك على نفس الموبايل»، ولما تختار «أونلاين» في أي لعبة.'],
+  steps:[['شغّل البلوتوث','كله يفتح البلوتوث ويوافق على إذن «الأجهزة القريبة».',SWD('📶 البلوتوث','مفتوح: جاهز تلعب','مقفول: افتحه الأول')],
+   ['اللعبة والعدد','اختاروا اللعبة وعدد اللاعبين من 2 لـ5. دوس على العدد.',PICK([['2','واحد قدام واحد'],['3','المضيف وصاحبين'],['4','المضيف و3 صحاب'],['5','المضيف و4 صحاب']])],
+   ['اعمل غرفة','واحد بس يدوس «اعمل غرفة» ويوافق إن موبايله يظهر 5 دقايق.',tryHost],
+   ['ادخل','الباقي يدوسوا «ادخل غرفة» ويختاروا الموبايل اللي عليه 🎮.',TU(`<div class="btlist" style="margin:0"><span class="btdev host" style="pointer-events:none"><span class="btdi">🎮</span><span class="btdt"><b>Galaxy A14</b><small>فاتح غرفة · دوس عشان تدخل</small></span></span><span class="btdev" style="pointer-events:none"><span class="btdi">📱</span><span class="btdt"><b>Redmi Note</b><small>قريب منك</small></span></span></div>`)],
+   ['ابدأ','لما الكل يدخل، المضيف يدوس «ابدأ» وكل واحد يلعب من موبايله.',()=>mk.btn('ابدأ','y')]]},
+  {id:'rmatch',ic:'🎲',n:'منافس عشوائي أونلاين',rules:[
+   'بيجيبلك منافس أونلاين يلعب معاك دلوقتي، من غير كود ولا صاحب.',
+   'موجود في كل الألعاب اللي ليها أونلاين: كلاسيك، دماغ تانية، معركة السرعة، السلسلة، أنقذه، العشوائي السريع، إكس أو، بينجو، وحزّر فزّر.',
+   'دوس «🎲 منافس عشوائي» من «العب» أو «أونلاين»، أو اختار «أونلاين» في أي لعبة وبعدين «منافس عشوائي».',
+   'وإنت مستني بيظهر أنيميشن البحث، ولما يلاقي منافس بيظهر اسمه وأفاتاره ومستواه والماتش يبدأ على طول.',
+   'تقدر تلغي البحث في أي وقت من «إلغاء».',
+   'محتاج نت، والنتايج والعملات والـXP زي الأونلاين.',
+   'المنافس العشوائي مش بيتضاف لأصحابك.'],
+  steps:[['اختار اللعبة','دوس «منافس عشوائي» واختار اللعبة.',PICK([['🎮 كلاسيك','الخانات والحرف والأسرع يدوس Stop'],['❌⭕ إكس أو','صفّ 3 مربعات بإجابات صح'],['🧩 حزّر فزّر','اللي يحلّ الكلمة الأول'],['⚡ السرعة','أول واحد يجاوب ياخد النقطة']])],
+   ['البحث','بيدوّر على منافس فاتح دلوقتي.',TU(`<div class="row" style="justify-content:center;gap:14px;align-items:center"><span class="av">🦊</span><b style="font-size:22px">VS</b><span class="av">❔</span></div>`)],
+   ['يلا','لما يلاقيه بيظهر اسمه ومستواه والماتش يبدأ.',TC(['⭐ مستوى 7','🔥 يلا'])]]}];
+ NEW.forEach(m=>{if(MODES.some(x=>x.id===m.id))return;const k=MODES.findIndex(x=>x.id==='online');MODES.splice(k>=0?k+1:MODES.length,0,m)});
+ const g=RGRP[0][2];['rmatch','bt'].forEach(id=>{if(!g.includes(id))g.splice(g.indexOf('online')+1,0,id)});
+ TUTGO.bt=()=>btScreen();TUTGO.rmatch=()=>rmPick();TUTGO.settings=()=>settings();
+ const og=A.hgo;A.hgo=x=>{if(String(x).startsWith('tut:'))return tut(String(x).slice(4),0,0);return og(x)};
+ KB.unshift(
+  [['بلوتوث','بلوتوس','بلوتوت','blutooth','bluetooth','من غير نت','من غير انترنت','مفيش نت','النت قاطع','النور قاطع','النور بيقطع','اوفلاين','offline','جنبي','قريب مني','موبايل لكل واحد'],'📶 «بلوتوث» بيخليكم تلعبوا وإنتو جنب بعض من غير نت، وكل واحد من موبايله، من 2 لـ5 لاعبين. واحد يدوس «اعمل غرفة» والباقي «ادخل غرفة» ويختاروا موبايله (عليه 🎮). شغال في كل الألعاب اللي ليها أونلاين، وتلاقيه في «العب» و«أونلاين» ولما تختار «أونلاين» في أي لعبة.',['📶 افتح البلوتوث','btgo']],
+  [['مش لاقي موبايل','مش ظاهر','مش باين','مش لاقيه','البلوتوث مش شغال','مش بيوصل','مش راضي يدخل'],'لو موبايل صاحبك مش ظاهر في البلوتوث: 1) خليه يدوس «اعمل غرفة» ويوافق إن موبايله يظهر. 2) قرّبوا الموبايلات. 3) اتأكدوا إن البلوتوث وإذن «الأجهزة القريبة» (أو الموقع في الموبايلات القديمة) شغالين. 4) دوس «دوّر تاني». ولو ظهر طلب ربط وافقوا عليه.',['📶 البلوتوث','btgo']],
+  [['كام لاعب بلوتوث','عدد البلوتوث','5 لاعبين','خمس لاعبين'],'📶 البلوتوث من 2 لـ5 لاعبين (المضيف و4 صحاب). إكس أو وبينجو وحزّر فزّر لاعبين بس.',['📶 البلوتوث','btgo']],
+  [['منافس عشوائي','لاعب عشوائي','حد عشوائي','العب مع اي حد','ماتش عشوائي','حد غريب','مفيش اصحاب','مين يلعب معايا'],'🎲 «منافس عشوائي» بيجيبلك منافس أونلاين يواجهك دلوقتي في أي لعبة ليها أونلاين، من غير كود ولا صاحب. تلاقيه في «العب» و«أونلاين»، ولما تختار «أونلاين» في أي لعبة.',['🎲 منافس عشوائي','rmpick']],
+  [['الاعدادات','اعدادات','كل اعداد','شرح الاعدادات','الضبط'],'⚙️ الإعدادات فيها: التحديث، نظام الصغيرين، الحروف الصعبة، الكلمة السرية، الإجابة بالصوت، ألوان اللعبة، حجم الخط، الشاشات الصغيرة، النسخة الاحتياطية، وحسابك. كل إعداد ليه شرح في 📜 القواعد وشرح تفاعلي تجرّب فيه المفاتيح بنفسك.',['🎬 شرح الإعدادات','tut:settings']],
+  [['تحديث','نسخه','اخر نسخه','ابديت','update'],'🔄 أول كارت في ⚙️ الإعدادات بيقولك إنت على نسخة كام، ولو فيه تحديث جديد بيظهر 🌟 وزرار التنزيل. التحديث بيحافظ على كل تقدمك.',['⚙️ الإعدادات','settings']],
+  [['شاشه صغيره','الشاشات الصغيره','خارج الشاشه','الزراير صغيره','الازرار صغيره'],'📱 «نظام الشاشات الصغيرة» في ⚙️ الإعدادات بيضغط العناصر ويكبّر الأزرار الصغيرة لو حاجة خارجة عن الشاشة.',['⚙️ الإعدادات','settings']]);
+ HSUG.splice(0,0,'إزاي ألعب بلوتوث من غير نت؟','إيه هو المنافس العشوائي؟','البلوتوث كام لاعب؟','موبايل صاحبي مش ظاهر في البلوتوث','اشرحلي كل الإعدادات','إيه هو نظام الشاشات الصغيرة؟');
+ const i=HSUG.indexOf('إيه أصعب مود في اللعبة؟');if(i>=0)HSUG[i]='إيه أصعب تحدي في اللعبة؟';
+}catch(e){console.error(e)}})();
+
 /* ====== 🛍 المتجر الجديد: سكنات + صناديق + مساعدات + شعارات + باكات خانات ====== */
 const TIERS={c:['عادي','#9aa5b4'],r:['نادر','#3b82f6'],e:['ملحمي','#a855f7'],l:['أسطوري','#f59e0b'],m:['خرافي','#ef4444'],x:['كوني','#22d3ee']};
 /* عجلة الحروف: ألوان الشرايح + الإطار + اللمبات + النص */
@@ -4947,7 +5060,7 @@ function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" 
   show(`<h2>👥 صحابك على نفس الموبايل</h2><p class="small mute">كل الألعاب اللي ينفع تلعبوها سوا على موبايل واحد</p>
   <div class="ggrid">${G2('setup','local','🚌','أتوبيس كومبليت','من 2 لـ8 لاعبين، والحرف مخفي','#3b82f6')}${G2('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
   ${G2('locmix','','🎲','الجيم العشوائي','كل خانة بحرف مختلف','#f97316')}${G2('locgx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}
-  ${G2('wdduel','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','مبارزة على نفس اللوحة','#6366f1')}</div>`,'lochub')}
+  ${G2('wdduel','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','مبارزة على نفس اللوحة','#6366f1')}${G2('btgo','',BTSVG,'بلوتوث','كل واحد من موبايله','#2563eb')}</div>`,'lochub')}
 
 (function(){try{const M=id=>MODES.find(m=>m.id===id),ad=(id,a)=>{const m=M(id);if(m)a.forEach(r=>{if(!m.rules.includes(r))m.rules.push(r)})};
  ad('wd',['👥 مبارزة: تقدر تلعب ضد صاحبك على نفس الموبايل أو أونلاين. نفس الكلمة ليكم، وكل واحد يخمّن في دوره على نفس اللوحة (8 محاولات)، واللي يحلّها الأول ياخد الجولة. المبارزة 3 أو 5 جولات، ومن غير أدوات مساعدة.']);
@@ -4979,6 +5092,73 @@ function pinfo(arg){let b;const me=arg==='me';
   if(!isMe&&!PINF[b.id])pFetch(b.id).then(x=>{const e=d.querySelector('#pcb');if(e&&d.isConnected)e.innerHTML=x?body(x):`<p class="small mute center">مقدرناش نجيب تفاصيل أكتر دلوقتي</p>`})}
 const pAgo=t=>{const s=(Date.now()-t)/1000;return s<300?'كان متصل من شوية':s<3600?'آخر ظهور من '+Math.round(s/60)+' دقيقة':s<86400?'آخر ظهور من '+Math.round(s/3600)+' ساعة':'آخر ظهور من '+Math.round(s/86400)+' يوم'};
 Object.assign(A,{pinfo:a=>pinfo(a)});
+/* ====== 📶 بلوتوث: العبوا وإنتو جنب بعض من غير نت ======
+   المضيف بيفتح غرفة بلوتوث وصحابه (لحد 4) بيدخلوها. كل اتصال بيتعامل زي اتصال الأونلاين بالظبط،
+   فكل الألعاب اللي ليها أونلاين بتشتغل على البلوتوث بنفس الشاشات والقواعد. */
+const BTSVG=`<svg viewBox="0 0 24 24" class="btic" aria-hidden="true"><path d="M6.5 7.5l11 9-5.5 4.5V3l5.5 4.5-11 9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const BTDUO=['xo','bingo','wd'];
+const BT={L:{},found:{},lis:false,name:'',scanning:false};
+const BTP=()=>{try{if(window.__fakeBT)return window.__fakeBT;const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.StopBT||null}catch(e){return null}};
+const BTN=()=>Math.max(2,Math.min(5,+P.set.btn||2));
+const btMax=()=>BTDUO.includes(P.set.omode)?2:BTN();
+function btConn(id,name){const h={};const c={peer:'bt-'+id,btid:id,btname:name||'',open:true,metadata:{kind:'join'},reliable:true,
+  on(t,f){(h[t]=h[t]||[]).push(f);return c},emit(t,x){(h[t]||[]).slice().forEach(f=>{try{f(x)}catch(e){console.error(e)}})},
+  send(m){if(!c.open)return;let s;try{s=JSON.stringify(m)}catch(e){return}const p=BTP();if(p)p.send({id,data:s}).catch(()=>{})},
+  close(){if(!c.open)return;c.open=false;delete BT.L[id];const p=BTP();if(p)p.close({id}).catch(()=>{});setTimeout(()=>c.emit('close'),0)}};
+  BT.L[id]=c;return c}
+function btListen(){const p=BTP();if(!p||BT.lis)return;BT.lis=true;
+  p.addListener('btData',e=>{const c=BT.L[e.id];if(!c||!c.open)return;let d;try{d=JSON.parse(e.data)}catch(x){return}c.emit('data',d)});
+  p.addListener('btClose',e=>{const c=BT.L[e.id];if(!c)return;delete BT.L[e.id];if(c.open){c.open=false;c.emit('close')}});
+  p.addListener('btConn',e=>{const c=btConn(e.id,e.name);
+    if(!NET.bt||!NET.host||!NET.inLobby||NET.conns.length+1>=btMax()){try{c.send({t:'deny',why:NET.inLobby?'الغرفة كملت':'اللعب بدأ خلاص'})}catch(x){}return setTimeout(()=>c.close(),700)}
+    hostBind(c)});
+  p.addListener('btFound',d=>{if(!d||!d.addr)return;BT.found[d.addr]=Object.assign(BT.found[d.addr]||{t:Date.now()},d,{host:!!(d.host||(BT.found[d.addr]||{}).host)});if(SCR==='btscan')btScanDraw()});
+  p.addListener('btScanEnd',()=>{BT.scanning=false;if(SCR==='btscan')btScanDraw()})}
+function btOff(){if(!NET.bt)return;NET.bt=false;const p=BTP();Object.values(BT.L).forEach(c=>{c.open=false});BT.L={};if(p)p.closeAll().catch(()=>{})}
+async function btReady(){const p=BTP();if(!p){toast('البلوتوث شغال من تطبيق الأندرويد بس');return false}
+  try{const s=await p.state();if(!s.supported){toast('الموبايل ده مفيهوش بلوتوث');return false}
+    const pr=await p.perms();if(!pr.ok){toast('لازم توافق على إذن «الأجهزة القريبة» عشان البلوتوث يشتغل');return false}
+    const en=await p.enable();if(!en.ok){toast('شغّل البلوتوث الأول');return false}btListen();return true}
+  catch(e){toast('حدّث اللعبة لآخر نسخة عشان البلوتوث يشتغل');return false}}
+function btScreen(kind){if(kind&&MODEN[kind]){P.set.omode=kind;save()}const k=MODEN[P.set.omode]?P.set.omode:'classic',duo=BTDUO.includes(k),sup=!!BTP();
+  show(`<div class="bthero"><span class="btbig">${BTSVG}<i></i><i></i><i></i></span><div class="btht"><h2>بلوتوث</h2><small>العبوا وإنتو جنب بعض من غير نت، وكل واحد من موبايله</small></div></div>
+  ${sup?'':`<div class="card btwarn"><b>📱 البلوتوث بيشتغل من تطبيق الأندرويد</b><small>نزّل آخر نسخة من التطبيق وافتحه على الموبايلات اللي هتلعبوا بيها.</small></div>`}
+  <div class="card"><h3 style="margin-bottom:8px">هتلعبوا إيه؟</h3><div class="chips">${Object.entries(MODEN).map(([x,v])=>`<button class="chip ${k===x?'on':''}" data-act="btk" data-arg="${x}">${v}</button>`).join('')}</div></div>
+  <div class="card"><h3 style="margin-bottom:8px">عدد اللاعبين</h3><div class="seg btseg">${[2,3,4,5].map(n=>`<button type="button" class="${(duo?2:BTN())===n?'on':''}" data-act="btnum" data-arg="${n}" ${duo&&n>2?'disabled':''}>${n}</button>`).join('')}</div>
+   <p class="small mute" style="margin:8px 0 0">${duo?'اللعبة دي لاعبين بس، واحد قدام واحد.':'لحد 5 موبايلات جنب بعض: المضيف و4 صحاب.'}</p></div>
+  <div class="btgo"><button type="button" class="btcta h" data-act="bthost" ${sup?'':'disabled'}><span class="bti">📡</span><b>اعمل غرفة</b><small>صحابك يدخلوا عندك</small></button>
+   <button type="button" class="btcta j" data-act="btjoin" ${sup?'':'disabled'}><span class="bti">🔍</span><b>ادخل غرفة</b><small>دوّر على موبايل صاحبك</small></button></div>
+  <div class="card btsteps"><h3 style="margin-bottom:6px">إزاي تلعبوا؟</h3><ol><li>كله يشغّل البلوتوث ويوافق على إذن «الأجهزة القريبة».</li><li>واحد يدوس «اعمل غرفة» ويوافق إن موبايله يظهر للباقي.</li><li>الباقي يدوسوا «ادخل غرفة» ويختاروا موبايله (عليه 🎮 فاتح غرفة).</li><li>المضيف يختار الإعدادات ويدوس «ابدأ».</li></ol>
+   <button class="lnk" data-act="tut" data-arg="bt">🎬 الشرح التفاعلي</button></div>`,'bt')}
+async function btHost(){if(!await btReady())return;const p=BTP();
+  show(`<div class="card center btwait"><span class="btbig s">${BTSVG}<i></i><i></i><i></i></span><h2>بنجهّز الغرفة…</h2><p class="mute small">وافق إن موبايلك يظهر للأجهزة القريبة</p></div>`,'btwait');
+  btOff();try{await p.discoverable({sec:300})}catch(e){}
+  let r;try{r=await p.host()}catch(e){toast('معرفتش أفتح الغرفة، جرّب تاني');return btScreen()}
+  NET.rm=null;NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[];NET.hostConn=null;NET.bt=true;NET.host=true;NET.inLobby=true;BT.name=(r&&r.name)||'';lobby()}
+function btLobby(){const s=P.set,k=MODEN[s.omode]?s.omode:'classic',mx=btMax(),n=NET.lobby.length+1,duo=BTDUO.includes(k);
+  show(`<div class="bthero sm"><span class="btbig s">${BTSVG}<i></i><i></i><i></i></span><div class="btht"><h2>غرفة بلوتوث</h2><small>اسم موبايلك: <b>${esc(BT.name||'موبايلك')}</b></small></div></div>
+  <div class="card"><p class="small mute" style="margin-top:0">صحابك يفتحوا اللعبة ← 📶 بلوتوث ← «ادخل غرفة» ويختاروا <b>«${esc(BT.name||'موبايلك')}»</b></p>
+   <h3 style="margin-bottom:8px">اللاعبين (${n}/${mx})</h3><ul class="lb btlb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.slice(0,mx-1).map(p=>`<li><span class="av s">${avIn(p.avatar)}</span><b style="flex:1">${esc(p.name)}</b><span class="btok">${BTSVG}</span></li>`).join('')}${Array.from({length:Math.max(0,mx-n)},()=>`<li class="btempty"><span class="av s">⏳</span><b style="flex:1">مستني لاعب…</b></li>`).join('')}</ul>
+   ${duo&&NET.lobby.length>1?'<p class="small" style="color:var(--red)">اللعبة دي لاعبين بس، أول واحد دخل هو اللي هيلعب.</p>':''}</div>
+  <div class="card small"><b>اللعبة:</b> ${MODEN[k]}${['classic','uniq'].includes(k)?` · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات`:''} <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>
+  <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby')}
+async function btJoin(){if(!await btReady())return;const p=BTP();BT.found={};BT.scanning=true;btScanDraw();
+  try{const r=await p.scan();(r.paired||[]).forEach(d=>{if(d&&d.addr&&!BT.found[d.addr])BT.found[d.addr]=Object.assign({t:0},d)});if(r.ok===false)BT.scanning=false}catch(e){BT.scanning=false}
+  if(SCR==='btscan')btScanDraw();clearTimeout(BT.st);BT.st=setTimeout(()=>{if(BT.scanning){BT.scanning=false;if(SCR==='btscan')btScanDraw()}},16000)}
+function btScanDraw(){const L=Object.values(BT.found).sort((a,b)=>(b.host?1:0)-(a.host?1:0)||(b.t?1:0)-(a.t?1:0)||String(a.name).localeCompare(String(b.name)));
+  const row=d=>`<button type="button" class="btdev ${d.host?'host':''}" data-act="btpick" data-arg="${esc(d.addr)}"><span class="btdi">${d.host?'🎮':'📱'}</span><span class="btdt"><b>${esc(d.name||d.addr)}</b><small>${d.host?'فاتح غرفة · دوس عشان تدخل':d.paired?'متوصّل بيه قبل كده':'قريب منك'}</small></span><i>‹</i></button>`;
+  show(`<div class="bthero sm"><span class="btbig s ${BT.scanning?'':'idle'}">${BTSVG}<i></i><i></i><i></i></span><div class="btht"><h2>ادخل غرفة بلوتوث</h2><small>${BT.scanning?'بندوّر على الموبايلات اللي جنبك…':'اختار موبايل صاحبك'}</small></div></div>
+  <div class="btlist">${L.length?L.map(row).join(''):`<div class="card center mute small">${BT.scanning?'لسه بندوّر… قرّب الموبايلات من بعض':'ملقيناش موبايلات. اتأكد إن صاحبك عامل غرفة وموبايله ظاهر.'}</div>`}</div>
+  <p class="small mute">مش لاقي صاحبك؟ خليه يدوس «اعمل غرفة» ويوافق إن موبايله يظهر، وبعدين دوس «دوّر تاني».</p>
+  <div class="grid2"><button class="btn b" data-act="btjoin" ${BT.scanning?'disabled':''}>🔄 دوّر تاني</button><button class="btn g" data-act="btback">رجوع</button></div>`,'btscan')}
+async function btPick(addr){const p=BTP();if(!p||!addr)return;try{p.stopScan().catch(()=>{})}catch(e){}BT.scanning=false;const d=BT.found[addr]||{name:addr};
+  show(`<div class="card center btwait"><span class="btbig s">${BTSVG}<i></i><i></i><i></i></span><h2>بنوصل بـ«${esc(d.name||addr)}»…</h2><p class="mute small">لو ظهرلك طلب ربط وافق عليه</p></div>`,'btwait');
+  btOff();try{const r=await p.connect({addr});NET.rm=null;NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[];NET.host=false;NET.inLobby=false;NET.bt=true;
+    const c=btConn(r.id,r.name||d.name);clientBind(c)}
+  catch(e){toast('معرفتش أوصل. اتأكد إن صاحبك فاتح غرفة بلوتوث وقريب منك');btScanDraw()}}
+Object.assign(A,{btgo:()=>btScreen(),btk:k=>{if(!MODEN[k])return;P.set.omode=k;save();keep(()=>btScreen())},btnum:n=>{P.set.btn=Math.max(2,Math.min(5,+n||2));save();keep(()=>btScreen())},
+  bthost:()=>btHost(),btjoin:()=>btJoin(),btpick:a=>btPick(a),btback:()=>{const p=BTP();if(p)p.stopScan().catch(()=>{});BT.scanning=false;btScreen()}});
+
 /* ====== 🎲 منافس عشوائي أونلاين ======
    1) بيدوّر على لاعب حقيقي فاتح وبيدوّر في نفس اللحظة على نفس اللعبة (غرفة انتظار مشتركة على سيرفر PeerJS).
    2) لو ملقاش حد في وقت قصير بيجيب منافس من اللعبة بنفس شكل اللاعب الحقيقي بالظبط (اسم/أفاتار/مستوى/طريقة لعب مختلفة كل مرة)
@@ -5080,7 +5260,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
 let RMQ=null;
 const RMSIL=`<svg viewBox="0 0 60 60" class="rmsil"><circle cx="30" cy="22" r="11"/><path d="M8 58c1-14 10-21 22-21s21 7 22 21z"/></svg>`;
 function rmFace(h){return`<div class="rmf" style="--h:${h}">${RMSIL}<i></i><i></i></div>`}
-function rmOpen(kind){if(!MODEN[kind])return;if(!P.name)return;if(G&&G.playing)return toast('خلّص الجولة الأول');document.querySelectorAll('.cover.askc,.cover.rmx').forEach(c=>c.remove());rmStop();
+function rmOpen(kind){if(!MODEN[kind])return;if(!P.name)return;if(G&&G.playing)return toast('خلّص الجولة الأول');btOff();document.querySelectorAll('.cover.askc,.cover.rmx').forEach(c=>c.remove());rmStop();
   const L=lvl(P.xp).n,hs=[200,265,330,20,150,290,45,180];const d=document.createElement('div');d.className='cover rmx';
   d.innerHTML=`<div class="rmbx"><div class="rmhd"><span class="rmlive"><i></i>أونلاين</span><b>${MODEN[kind]}</b></div>
    <div class="rmar"><div class="rmsd"><span class="rmav">${avHTML(P,'l')}</span><b>${esc(P.name)}</b><em>⭐ مستوى ${L}</em></div><span class="rmvs">VS</span>
