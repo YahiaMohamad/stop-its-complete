@@ -2,7 +2,16 @@
    التشغيل: (cd www && python3 -m http.server 8766 &) ; node tests/online/run.js */
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const URL=process.env.URL||'http://localhost:8766/index.html';
-const FP=fs.readFileSync(path.join(__dirname,'fakepeer.js'),'utf8');
+const FP=fs.readFileSync(path.join(__dirname,'fakepeer.js'),'utf8'),FF=fs.readFileSync(path.join(__dirname,'fakefirebase.js'),'utf8');
+/* داتا Firestore الوهمية + قواعد الحماية بنفس منطق firestore.rules */
+const FS={},LIS=[];
+async function fbOp(p,o){if(o.op==='set'){const seg=o.path.split('/');
+  if(seg[0]==='claims'){const ex=FS[o.path];if(ex&&ex.k!==o.data.k)return{err:'permission-denied'};FS[o.path]=o.data;return{ok:1}}
+  if(seg[0]==='inbox'){const cl=FS['claims/'+o.data.from];if(!cl||cl.uid!==o.uid)return{err:'permission-denied'};FS[o.path]=o.data;const col=seg.slice(0,3).join('/');for(const l of LIS)if(l.col===col)l.page.evaluate(x=>window.__fbSnap&&window.__fbSnap(x),JSON.stringify({sid:l.sid,changes:[{type:'added',id:seg[3],path:o.path,data:o.data}]})).catch(()=>{});return{ok:1}}
+  return{err:'permission-denied'}}
+ if(o.op==='del'){const seg=o.path.split('/');const cl=FS['claims/'+seg[1]];if(!cl||cl.uid!==o.uid)return{err:'permission-denied'};delete FS[o.path];return{ok:1}}
+ if(o.op==='listen'){const seg=o.col.split('/');const cl=FS['claims/'+seg[1]];if(!cl||cl.uid!==o.uid)return{err:'permission-denied'};LIS.push({page:p,col:o.col,sid:o.sid});const ch=Object.keys(FS).filter(k=>k.startsWith(o.col+'/')).map(k=>({type:'added',id:k.split('/').pop(),path:k,data:FS[k]}));if(ch.length)setTimeout(()=>p.evaluate(x=>window.__fbSnap&&window.__fbSnap(x),JSON.stringify({sid:o.sid,changes:ch})).catch(()=>{}),50);return{ok:1}}
+ if(o.op==='unlisten'){const i=LIS.findIndex(l=>l.sid===o.sid&&l.page===p);if(i>=0)LIS.splice(i,1);return{ok:1}}return{err:'bad'}}
 const MAIL=[];let pass=0,fail=0;const log=(ok,n,x='')=>{ok?pass++:fail++;console.log((ok?'✓ ':'✗ ')+n+(x?' — '+x:''))};
 const players=[];
 async function player(b,name,id,extra={}){const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
@@ -13,8 +22,9 @@ async function player(b,name,id,extra={}){const ctx=await b.newContext({viewport
     else if(d.type==='inbox'){j={ok:true,msgs:MAIL.filter(m=>m.to===d.id&&m.t>(d.since||0)),now:Date.now()}}
     else if(d.type==='ai'||d.type==='judge'){j={ok:false}}
     await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)})});
-  await p.route(/peerjs|cdnjs|unpkg|fonts\.g/,r=>r.abort());
-  await p.addInitScript(FP);
+  await p.route(/peerjs|cdnjs|unpkg|fonts\.g|gstatic/,r=>r.abort());
+  await p.exposeFunction('__fbOp',async s=>JSON.stringify(await fbOp(p,JSON.parse(s))));
+  await p.addInitScript(FP);await p.addInitScript(FF);
   await p.addInitScript(([n,id,ex])=>{if(!localStorage.getItem('stop_its_complete_v2'))localStorage.setItem('stop_its_complete_v2',JSON.stringify(Object.assign({name:n,id,welcomed:1,coins:3000,xp:900,tutSeen:1,set:{time:30,rounds:1,catMode:'random',rcount:3,cats:[]}},ex)))},[name,id,extra]);
   p.name=name;p.id=id;p.ctx=ctx;players.push(p);await p.goto(URL);await p.waitForTimeout(1800);return p}
 const act=async(p,a,g)=>{await p.evaluate(([a,g])=>{const b=document.createElement('button');b.dataset.act=a;if(g!=null)b.dataset.arg=g;document.body.appendChild(b);b.click();b.remove()},[a,g]);await p.waitForTimeout(350)};
@@ -34,7 +44,7 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   /* 2) طلب صداقة وصاحبك قافل اللعبة (صندوق الرسائل) */
   const C=await player(b,'كريم','SC-CCCC33');await C.close();players.splice(players.indexOf(C),1);
   await act(A,'friends');await act(A,'ftab','add');await A.fill('#fi','SC-CCCC33');await act(A,'addfriend');await A.waitForTimeout(9000);
-  log(MAIL.some(m=>m.to==='SC-CCCC33'&&m.kind==='freq'),'الطلب اتحط في صندوق الرسائل لما كريم كان قافل');
+  log(Object.keys(FS).some(k=>k.startsWith('inbox/SC-CCCC33/msgs/')&&FS[k].kind==='freq')||MAIL.some(m=>m.to==='SC-CCCC33'&&m.kind==='freq'),'الطلب اتحفظ في Firestore لما كريم كان قافل');
   const C2=await player(b,'كريم','SC-CCCC33');
   log(await until(C2,()=>(JSON.parse(localStorage.getItem('stop_its_complete_v2')).freq||[]).some(x=>x.id==='SC-AAAA11'),9000),'كريم فتح اللعبة ولقى الطلب');
   await C2.close();players.splice(players.indexOf(C2),1);
@@ -105,7 +115,11 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   await A.evaluate(()=>{const s=JSON.parse(localStorage.getItem('stop_its_complete_v2'));s.fr.push({name:'كريم',id:'SC-CCCC33',av:'🐯',since:'x'});localStorage.setItem('stop_its_complete_v2',JSON.stringify(s))});await A.reload();await A.waitForTimeout(1800);
   await act(A,'friends');await act(A,'ftab','list');const idx=await A.evaluate(()=>JSON.parse(localStorage.getItem('stop_its_complete_v2')).fr.findIndex(f=>f.id==='SC-CCCC33'));
   await act(A,'invite',String(idx));await A.waitForTimeout(16000);
-  log(MAIL.some(m=>m.to==='SC-CCCC33'&&m.kind==='chalnote'),'الدعوة لصاحب قافل اتحطت في صندوق الرسائل');
+  log(Object.keys(FS).some(k=>k.startsWith('inbox/SC-CCCC33/msgs/')&&FS[k].kind==='chalnote')||MAIL.some(m=>m.to==='SC-CCCC33'&&m.kind==='chalnote'),'الدعوة لصاحب قافل اتحفظت في Firestore');
+  log(!Object.keys(FS).some(k=>k.startsWith('inbox/SC-AAAA11/')||k.startsWith('inbox/SC-BBBB22/')),'رسايل أحمد وبسمة اتقرت واتمسحت من Firestore');
+  /* 10) حماية: حد بيحاول ياخد كود لاعب تاني */
+  log((await fbOp(A,{op:'set',path:'claims/SC-BBBB22',data:{uid:'hacker',k:'x'.repeat(24)}})).err==='permission-denied','محدش يقدر ياخد كود لاعب تاني');
+  log((await fbOp(A,{op:'set',path:'inbox/SC-BBBB22/msgs/zz',data:{from:'SC-BBBB22',kind:'freq'},uid:'hacker'})).err==='permission-denied','محدش يقدر يبعت رسالة باسم لاعب تاني');
   for(const p of [A,B,...players])if(p.errs&&p.errs.length)log(false,'أخطاء جافاسكريبت عند '+p.name,p.errs.slice(0,3).join(' | '));
  }catch(e){log(false,'الاختبار وقف',e.message.split('\n')[0])}
  console.log(`\nنجح ${pass} · فشل ${fail}`);await b.close();process.exit(fail?1:0)})();

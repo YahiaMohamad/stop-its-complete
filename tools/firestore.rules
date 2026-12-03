@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // كل لاعب بيثبت إن كوده (SC-XXXX) بتاعه بمفتاح سري محفوظ في جهازه ونسخته الاحتياطية
+    function owns(id) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/claims/$(id))
+        && get(/databases/$(database)/documents/claims/$(id)).data.uid == request.auth.uid;
+    }
+
+    match /claims/{id} {
+      allow read: if false;
+      allow create: if request.auth != null
+        && id.matches('SC-[A-Z0-9]{4,8}')
+        && request.resource.data.keys().hasOnly(['uid', 'k'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.k is string && request.resource.data.k.size() >= 20;
+      allow update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'k'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.k == resource.data.k;
+    }
+
+    // صندوق رسايل كل لاعب: طلبات صداقة، قبول، دعوات، رسايل العشيرة
+    match /inbox/{id}/msgs/{msg} {
+      allow read, delete: if owns(id);
+      allow create: if owns(request.resource.data.from)
+        && request.resource.data.keys().hasOnly(['from', 'name', 'avatar', 'kind', 'data', 't'])
+        && request.resource.data.kind is string && request.resource.data.kind.size() < 20
+        && request.resource.data.name is string && request.resource.data.name.size() <= 18
+        && request.resource.data.data is map;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

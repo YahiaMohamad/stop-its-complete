@@ -3247,10 +3247,25 @@ const fidOk=id=>/^SC-[A-Z0-9]{4,8}$/.test(id||'');
 function addFriendAuto(name,id,avatar,why){if(!fidOk(id)||id===P.id)return false;const f=P.fr.find(x=>x.id===id);if(f){f.name=str(name,18)||f.name;if(avatar)f.av=str(avatar,8);save();return false}
   P.fr.push({name:str(name,18)||'صاحب',id,av:str(avatar||'',8),since:today()});P.freq=(P.freq||[]).filter(x=>x.id!==id);P.fout=(P.fout||[]).filter(x=>x.id!==id);save();checkAch();if(why)toast(`🤝 ${str(name,18)} ${why}`);return true}
 function addRecent(list){P.recent=P.recent||[];list.forEach(p=>{if(!fidOk(p.id)||p.id===P.id)return;P.recent=P.recent.filter(x=>x.id!==p.id);P.recent.unshift({name:str(p.name,18),id:p.id,av:str(p.avatar||'',8),d:today()})});P.recent=P.recent.slice(0,30);save()}
-async function sendSocial(id,meta){let ok=false;
+async function sendSocial(id,meta){let ok=false;if(meta.kind!=='clan_stat'&&navigator.onLine&&await fbSend(id,meta))return true;
   try{await ensurePeer();ok=await new Promise(res=>{let done=false;const c=NET.peer.connect(PFX+id.replace('SC-','').toLowerCase(),{metadata:{...meta,name:P.name,id:P.id,avatar:P.avatar},reliable:true});
     c.on('open',()=>{done=true;setTimeout(()=>{try{c.close()}catch(e){}},1500);res(true)});c.on('error',()=>{});setTimeout(()=>{if(!done){try{c.close()}catch(e){}res(false)}},7000)})}catch(e){}
   if(ok)return true;if(meta.kind==='clan_stat')return false;return await mailSend(id,meta)}
+/* ====== 🔥 Firebase (Firestore): طلبات الصداقة والرسايل بتوصل لحظيًا حتى لو صاحبك قافل ====== */
+const FBCFG={apiKey:'AIzaSyDYzqZcnmf7Ox15ZOxf-p-KHTsZDo58_zw',authDomain:'analytics-10d59.firebaseapp.com',projectId:'analytics-10d59',storageBucket:'analytics-10d59.firebasestorage.app',messagingSenderId:'628266476423',appId:'1:628266476423:web:2ef6fc038326ddfb88a922'};
+const FBV='10.12.2';let FB=null,FBP=null;
+function fbInit(){if(FB)return Promise.resolve(FB);if(FBP)return FBP;if(!P.name||!fidOk(P.id||''))return Promise.reject('noid');
+  FBP=(async()=>{if(!window.firebase||!window.firebase.firestore){const g='https://www.gstatic.com/firebasejs/'+FBV+'/';await loadScript(g+'firebase-app-compat.js');await loadScript(g+'firebase-auth-compat.js');await loadScript(g+'firebase-firestore-compat.js')}
+    const fb=window.firebase;const app=fb.apps&&fb.apps.length?fb.app():fb.initializeApp(FBCFG);const auth=fb.auth();
+    let u=auth.currentUser;if(!u){u=await new Promise(res=>{const off=auth.onAuthStateChanged(x=>{if(x){off();res(x)}});setTimeout(()=>res(null),2500)});if(!u)u=(await auth.signInAnonymously()).user}
+    const db=fb.firestore();if(!P.fbk||String(P.fbk).length<20){P.fbk=Array.from(crypto.getRandomValues(new Uint8Array(18))).map(b=>b.toString(36).padStart(2,'0')).join('').slice(0,28);save()}
+    await db.collection('claims').doc(P.id).set({uid:u.uid,k:P.fbk});
+    FB={db,uid:u.uid};fbListen();return FB})().catch(e=>{FBP=null;FB=null;console.warn('[firebase]',e&&e.code||e);throw e});return FBP}
+function fbListen(){if(!FB||FB.unsub)return;FB.unsub=FB.db.collection('inbox').doc(P.id).collection('msgs').onSnapshot(s=>{s.docChanges().forEach(ch=>{if(ch.type!=='added')return;const x=ch.doc.data()||{};
+    try{const m={...(x.data||{}),kind:x.kind,id:x.from,name:x.name,avatar:x.avatar};if(fidOk(String(m.id||''))){if(m.kind==='freq'||m.kind==='facc')onSocial(null,m);else if(String(m.kind).startsWith('clan_'))onClan(m);else if(m.kind==='chalnote')onChalNote(m)}}catch(e){}
+    ch.doc.ref.delete().catch(()=>{})})},e=>{console.warn('[firebase listen]',e&&e.code);if(FB)FB.unsub=null})}
+async function fbSend(id,meta){try{const f=await Promise.race([fbInit(),new Promise((_,r)=>setTimeout(()=>r('timeout'),9000))]);const data=JSON.parse(JSON.stringify(meta||{}));delete data.name;delete data.id;delete data.avatar;
+  await f.db.collection('inbox').doc(id).collection('msgs').add({from:P.id,name:str(P.name,18),avatar:String(P.avatar||''),kind:String(meta.kind||''),data,t:Date.now()});return true}catch(e){return false}}
 /* 📬 صندوق الرسائل في السحابة: الطلب بيوصل حتى لو صاحبك قافل اللعبة */
 async function mailSend(id,meta){if(!CLOUD_URL||!navigator.onLine)return false;try{const j=await cloudCall({type:'mail',to:id,from:P.id,name:P.name,avatar:P.avatar,kind:meta.kind,data:meta});return !!(j&&j.ok)}catch(e){return false}}
 let MBBUSY=0;async function inboxPull(){if(!CLOUD_URL||!P.name||!P.id||MBBUSY||!navigator.onLine)return;MBBUSY=1;try{const j=await cloudCall({type:'inbox',id:P.id,since:P.mbAt||0});
@@ -4942,7 +4957,7 @@ Object.assign(A,{playhub:()=>playHub(),tdt:k=>{TDT=k;document.querySelectorAll('
 
 if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
 home();
-if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);setTimeout(inboxPull,2500);setInterval(()=>{if(!document.hidden){inboxPull();if(NET.status!=='on')socialRetry()}},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(inboxPull,800)});cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
+if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);setTimeout(inboxPull,2500);setTimeout(()=>fbInit().then(socialRetry).catch(()=>{}),1500);setInterval(()=>{if(!document.hidden){inboxPull();if(NET.status!=='on')socialRetry()}},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(inboxPull,800)});cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
 /* مفيش Service Worker تاني: الملفات جوه التطبيق نفسه */
 })();
 </script>
