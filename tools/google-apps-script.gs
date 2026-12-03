@@ -16,7 +16,7 @@
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 10; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 11; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
@@ -199,6 +199,7 @@ function doGet(e) {
     return json_({ ok: true, at: v[2], data: v.slice(5).join('') });
   }
   if (p.inv) return invPage_(p);
+  if (p.ver) return json_(verInfo_());
   if (p.player) {
     const id = clip_(p.player, 12).toUpperCase(); if (!/^SC-[A-Z0-9]{4,8}$/.test(id)) return json_({ ok: false, err: 'id' });
     if (!rl_('pl_' + day_(), 20000)) return json_({ ok: false, err: 'limit' });
@@ -531,4 +532,16 @@ function refDone_(d) {
   else s.appendRow([new Date(), ref, 'يدوي: ' + clip_(d.fp, 180), id, new Date()]);
   sheet_(T_MB, H_MB).appendRow([Date.now(), ref, id, clip_(d.name, 18), clip_(d.avatar, 8), 'refbonus', '{}', new Date()]);
   return { ok: true };
+}
+
+
+/* ====== 🔄 آخر نسخة للعبة (متخزنة 5 دقايق عشان حد GitHub) ====== */
+function verInfo_() {
+  const c = CacheService.getScriptCache(), h = c.get('verinfo'); if (h) { try { return JSON.parse(h); } catch (e) {} }
+  try {
+    const r = UrlFetchApp.fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest', { muteHttpExceptions: true, headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'stop-its-complete' } });
+    if (r.getResponseCode() !== 200) return { ok: false, code: r.getResponseCode() };
+    const j = JSON.parse(r.getContentText()), out = { ok: true, tag_name: j.tag_name, assets: (j.assets || []).map(a => ({ name: a.name, browser_download_url: a.browser_download_url })) };
+    c.put('verinfo', JSON.stringify(out), 300); return out;
+  } catch (e) { return { ok: false }; }
 }

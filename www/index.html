@@ -3007,6 +3007,11 @@ const KIDCATS=['boy','girl','animal','fruit','veg','object','food','sweet','coun
 function applyKids(){document.body.classList.toggle('kids',!!P.kids)}
 /* ====== التحديثات (اللاعب يشوف بنفسه من الإعدادات، من غير إشعارات) ====== */
 let UPD={st:'idle'};
+/* آخر نسخة: من سكريبت جوجل الأول (عشان حد GitHub للطلبات من نفس الشبكة)، ولو فشل من GitHub مباشرة */
+async function ghLatest(){const tm=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+  if(CLOUD_URL)try{const j=await (await fetch(CLOUD_URL+'?ver=1',{signal:tm(12000),cache:'no-store'})).json();if(j&&j.tag_name)return j}catch(e){}
+  try{const j=await (await fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest',{signal:tm(9000)})).json();if(j&&j.tag_name)return j}catch(e){}
+  return null}
 const verN=v=>String(v||'').replace(/^v/,'').split('.').map(x=>+x||0);
 const verGt=(a,b)=>{const x=verN(a),y=verN(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 function updHTML(){const st=UPD.st,cur=APPVER;
@@ -3022,9 +3027,7 @@ function updHTML(){const st=UPD.st,cur=APPVER;
 const updDraw=()=>{const e=$('#updc');if(e){e.innerHTML=updHTML();e.className='updc'+(UPD.st==='new'||UPD.st==='liveav'?' isnew':'')}};
 async function updCheck(){UPD={st:'busy'};updDraw();
   try{const L=await liveCheck(true);if(L&&(L.st==='live'||L.st==='liveav')){UPD={st:L.st,v:L.v};return updDraw()}if(L&&L.st==='ok'){UPD={st:'ok'};return updDraw()}}catch(e){}
-  try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
-    const r=await fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest',{signal:ctl.signal,headers:{Accept:'application/vnd.github+json'}});clearTimeout(t);
-    const j=await r.json();const v=String(j.tag_name||'').replace(/^v/,'');if(!v)throw 0;
+  try{const j=await ghLatest();if(!j)throw 0;const v=String(j.tag_name||'').replace(/^v/,'');if(!v)throw 0;
     UPD=verGt(v,APPVER)?{st:'new',v}:{st:'ok'}}catch(e){UPD={st:'err'}}
   updDraw()}
 function updGet(){try{const w=window.open(APK_URL,'_blank');if(!w)location.href=APK_URL}catch(e){location.href=APK_URL}toast('⬇️ بدأ التحميل… افتح الملف لما يخلص')}
@@ -5352,8 +5355,7 @@ async function liveBoot(){const U=LU();if(!U)return;let cur;try{cur=await U.curr
 let LUBUSY=0;
 async function liveCheck(force,dl){const U=LU();if(!U||LUBUSY||!navigator.onLine)return null;const last=+(LS.g('sic_lu_at')||0);if(!force&&Date.now()-last<20*60e3)return null;LUBUSY=1;LS.s('sic_lu_at',String(Date.now()));
   try{const cur=await U.current(),myNK=LS.g('sic_nk_'+String(cur&&cur.native||''));
-    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);const r=await fetch('https://api.github.com/repos/YahiaMohamad/stop-its-complete/releases/latest',{signal:ctl.signal,headers:{Accept:'application/vnd.github+json'}});clearTimeout(t);
-    const j=await r.json(),v=String(j.tag_name||'').replace(/^v/,'');if(!v)return null;if(!verGt(v,APPVER))return{st:'ok'};
+    const j=await ghLatest();if(!j)return null;const v=String(j.tag_name||'').replace(/^v/,'');if(!v)return null;if(!verGt(v,APPVER))return{st:'ok'};
     const a=(j.assets||[]).find(x=>/^web-[a-f0-9]{6,40}\.zip$/.test(x.name||''));if(!a||!myNK||a.name.slice(4,-4)!==myNK||LS.g('sic_lu_bad')===v)return{st:'apk',v};
     if(LS.g('sic_lu_ready')===v&&LS.g('sic_lu_pend'))return{st:'live',v};
     if(!dl){if(!force&&LS.g('sic_lu_told')!==v){LS.s('sic_lu_told',v);toast('🌟 فيه تحديث جديد للعبة، حدّثها من ⚙️ الإعدادات وقت ما تحب')}return{st:'liveav',v}}
