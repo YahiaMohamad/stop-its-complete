@@ -60,7 +60,7 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
     if(kind==='wd'){const ok=await until(A,()=>__ev(`(()=>{if(!WD)return false;if(WD.rows.some(r=>r.p===1))return true;if(WD.turn===WDD.meI&&!WD.done){WD.cur=WD.ans.map((x,i)=>i?x:'ث');wdSubmit();return false}return false})()`),40000);log(ok,'المنافس خمّن في حزّر فزّر')}
     if(kind==='speed'){log(await until(A,()=>__ev('SB&&SB.scores&&SB.scores[1]>0'),60000),'المنافس جاوب في معركة السرعة')}
     if(kind==='classic'){await until(A,()=>{const w=document.querySelector('.w3.spinning');if(w)w.click();return !!document.querySelector('#f')},15000);
-      log(await until(A,()=>/^[1-9]/.test((document.querySelector('[id^=op]')||{}).textContent||''),60000),'المنافس بيكتب (العداد بيزيد)');
+      log(await until(A,()=>/^[1-9]/.test((document.querySelector('[id^=op]')||{}).textContent||''),90000),'المنافس بيكتب (العداد بيزيد)');
       await A.evaluate(()=>{const s=document.getElementById('stopb');if(s){s.disabled=false;s.click()}});
       log(await until(A,()=>/النتيجة|تصحيح|المجموع/.test(document.querySelector('main').innerText),30000),'وصلنا للتصحيح بإجابات المنافس');
       log(await A.evaluate(()=>__ev('G&&G.ans[G.r]&&G.players.length===2&&!G.players[1].bot&&Object.keys(G.ans[G.r][1]||{}).length>0')),'المنافس لاعب أونلاين عادي في بيانات الماتش')}

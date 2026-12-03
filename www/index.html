@@ -5036,7 +5036,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     else if(t==='deny')vc.close()};
   /* كلاسيك */
   B.clRound=r=>{const R={r,sent:false,typed:{}};B.cr=R;const w=()=>{if(B.cr!==R)return;if(G&&G.mode==='online'&&G.r===r&&G.playing)B.clPlan(R);else if(!(G&&G.res&&G.res[r]))later(w,250)};w()};
-  B.clPlan=R=>{const L=B.cl.letters[R.r],cats=B.cl.cats,ans=botAnswers(cats,L,o.acc,o.err),ks=shuffle(Object.keys(ans));let t=(1500+Math.random()*2600)*o.spd;
+  B.clPlan=R=>{const L=B.cl.letters[R.r],cats=B.cl.cats,ans=(a=>Object.keys(a).length?a:botAnswers(cats,L,Math.min(.95,o.acc+.25),o.err))(botAnswers(cats,L,o.acc,o.err)),ks=shuffle(Object.keys(ans));let t=(1500+Math.random()*2600)*o.spd;
     ks.forEach(c=>{t+=(2400+Math.random()*4300+[...String(ans[c])].length*240)*o.spd;later(()=>{if(R.sent||B.cr!==R)return;R.typed[c]=ans[c];say({t:'prog',r:R.r,n:Object.keys(R.typed).length})},t)});
     const dl=B.cl.nt?Infinity:B.cl.time*1000,done=t+700+Math.random()*2200;
     if(B.cl.nt||(done<dl-1500&&ks.length>=Math.ceil(cats.length*.6)&&Math.random()<o.stopP))later(()=>{if(R.sent||B.cr!==R)return;say({t:'stop',r:R.r,name:o.name});B.clSend(R.r,true)},done);
