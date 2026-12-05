@@ -9,7 +9,7 @@ const act=async(p,a,g)=>{await p.evaluate(([a,g])=>{const b=document.createEleme
  await p.addInitScript(()=>{if(!localStorage.getItem('stop_its_complete_v2'))localStorage.setItem('stop_its_complete_v2',JSON.stringify({name:'يحيى',id:'SC-AAAA11',welcomed:1,tutSeen:1,xp:900,games:5,lastSeen:'2099-01-01'}))});
  await p.goto(URL);await p.waitForTimeout(3500);
  await act(p,'playhub');log(!!await p.$('[data-act=pals]'),'رفقاء اللعب ظاهرين في «العب»');
- await act(p,'pals');log(await p.evaluate(()=>document.querySelectorAll('.palc').length)===6&&await p.evaluate(()=>document.querySelectorAll('.palc.lock').length)===5,'6 رفقاء وأول واحد بس مفتوح');
+ await act(p,'pals');log(await p.evaluate(()=>document.querySelectorAll('.palc').length)===4&&await p.evaluate(()=>document.querySelectorAll('.palc.lock').length)===3,'4 رفقاء وأول واحد بس مفتوح');
  const win=async(g,lbl)=>{await act(p,'palgo','zorb|'+g);let done=false;for(let i=0;i<400&&!done;i++){await p.waitForTimeout(250);
    done=await p.evaluate(()=>!!document.querySelector('.cover [data-x=again]'));if(done)break;
    await ev(p,`(()=>{if(!PG)return;const q=PG.q;const ws=q?wordsFor(q.c,q.L).filter(w=>validate(q.c,w,q.L).s==='ok'):[];
@@ -20,8 +20,8 @@ const act=async(p,a,g)=>{await p.evaluate(([a,g])=>{const b=document.createEleme
    log(done,lbl+': الماتش خلص ووصل لشاشة النتيجة',await p.evaluate(()=>(document.querySelector('.cover .card h3')||{}).textContent||''));
    const u=await ev(p,'PG?[...PG.used]:[]');log(u.length===new Set(u).size,lbl+': مفيش سؤال اتكرر في نفس الماتش',u.length+' سؤال');
    await p.evaluate(()=>{const c=document.querySelector('.cover [data-x=back]');c&&c.click()});await p.waitForTimeout(300)};
- await win('bluff','🃏 صح ولا فشنك');await win('tug','🪢 شد الحبل');await win('auction','🔨 مزاد الكلمات');
- log(await ev(p,'palSt().u')>=1,'كسبت زورب فاتفتح زيكو');
+await win('tug','🪢 شد الحبل');await win('auction','🔨 مزاد الكلمات');
+ log(await ev(p,'palSt().u')>=1,'كسبت زورب فاتفتح شهاب');
  /* أنقذه ضد الكمبيوتر: 14 سؤال من غير تكرار */
  let dup=0;for(let g=0;g<3;g++){await ev(p,"P.set.sbOpp=1;sbStart(false,'rescue')");const qs=[];for(let i=0;i<13;i++){qs.push(await ev(p,"SB.q.c+'|'+SB.q.L"));await ev(p,'sbNext()')}if(new Set(qs).size!==qs.length)dup++}
  log(dup===0,'أنقذه ضد الكمبيوتر: مفيش سؤال اتكرر في نفس الجيم (3 جيمات)');

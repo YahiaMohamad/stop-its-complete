@@ -11,8 +11,7 @@
     "@capacitor/core": "^7.0.0",
     "@capacitor/keyboard": "^7.0.0",
     "@capacitor/app": "^7.0.0",
-    "@capacitor/local-notifications": "^7.0.0",
-    "@capgo/capacitor-updater": "^7.0.0"
+    "@capacitor/local-notifications": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
