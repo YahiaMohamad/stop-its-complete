@@ -1701,6 +1701,33 @@ html.fs2 .wdkb .wdk,html.fs3 .wdkb .wdk{font-size:19px}
 body[data-scr=wordle] #fbb{display:none}
 @media(min-width:600px){.wdkb .wdk{height:58px;font-size:28px}}
 .durow{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.durow:first-of-type{border-top:0}.duttl{display:flex;align-items:center;gap:10px;margin-bottom:8px}.duttl .pgi{width:40px;height:40px;font-size:22px;border-radius:12px}.duttl b{font-size:17px}.dubtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dubtns .btn{white-space:nowrap;padding-inline:6px;font-size:14px}
+
+/* ===== كل صندوق ليه شخصيته: الشكل بيقولك جاي منين قبل ما يتفتح ===== */
+.bk-day{--ba:#ff5a4f;--bb:#a9201a;--br:#f2c230}
+.bk-ms{--ba:#34d3bd;--bb:#0b5e57;--br:#fff1c2}
+.bk-lv{--ba:#4c6ef5;--bb:#16216b;--br:#ffc94a}
+.bk-wood{--ba:#d39a62;--bb:#7a4521;--br:#4b4f58}
+.bk-royal{--ba:#b46cff;--bb:#3a0a6b;--br:#ffd45a}
+.bk-cosmic{--ba:#3c3a9e;--bb:#090622;--br:#2ee6ff}
+.b3emb{position:absolute;left:64px;top:56%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;font:900 19px/1 Bungee,'Noto Sans Arabic',system-ui,sans-serif;font-style:normal;color:color-mix(in srgb,var(--bb) 85%,#000);background:radial-gradient(circle at 34% 30%,#fff 0 18%,var(--br) 62%);box-shadow:0 0 0 3px color-mix(in srgb,var(--br) 55%,#000),0 3px 6px rgba(0,0,0,.35);z-index:2}
+/* خشب: ألواح ومسامير وقفل حديد، من غير فيونكة */
+.bk-wood .b3front{background:radial-gradient(circle at 9px 9px,#2b2f36 0 3px,transparent 3.5px),radial-gradient(circle at 119px 9px,#2b2f36 0 3px,transparent 3.5px),radial-gradient(circle at 9px 100px,#2b2f36 0 3px,transparent 3.5px),radial-gradient(circle at 119px 100px,#2b2f36 0 3px,transparent 3.5px),repeating-linear-gradient(180deg,transparent 0 25px,rgba(70,34,10,.38) 25px 27px),linear-gradient(160deg,var(--ba),var(--bb))!important}
+.bk-wood .b3ltop{background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(70,34,10,.3) 22px 24px),linear-gradient(170deg,#e0b07c,var(--ba))!important}
+.bk-wood .b3bow{display:none}
+.bk-wood .b3lfront::after{content:'';position:absolute;left:61px;top:5px;width:18px;height:15px;border-radius:3px 3px 5px 5px;background:linear-gradient(#f3f4f6,#9ca3af);box-shadow:0 0 0 2px #374151;z-index:2}
+/* ملكي: حواف دهب */
+.bk-royal .b3front{box-shadow:inset 0 0 0 4px #ffd45a,inset 0 0 0 6px #a16207,inset 0 -14px 20px rgba(0,0,0,.3)!important}
+.bk-royal .b3lfront{box-shadow:inset 0 0 0 3px #ffd45a,0 6px 10px rgba(0,0,0,.3)!important}
+/* كوني: نجوم وأحزمة نيون */
+.bk-cosmic .b3front{background:radial-gradient(1.5px 1.5px at 20% 25%,#fff,transparent),radial-gradient(1px 1px at 78% 18%,#fff,transparent),radial-gradient(2px 2px at 30% 78%,#c4b5fd,transparent),radial-gradient(1.5px 1.5px at 88% 70%,#67e8f9,transparent),radial-gradient(1px 1px at 55% 45%,#fff,transparent),radial-gradient(60% 50% at 30% 30%,rgba(217,70,239,.35),transparent),linear-gradient(160deg,var(--ba),var(--bb))!important}
+.bk-cosmic .b3rib{box-shadow:0 0 8px #2ee6ff,0 0 0 1px rgba(0,0,0,.3)!important}
+.bk-cosmic .b3emb{color:#fff;background:radial-gradient(circle at 35% 30%,#c4f9ff,#2ee6ff 40%,#3c3a9e);box-shadow:0 0 0 3px #0e7490,0 0 14px #2ee6ff}
+.bk-cosmic.cer.lit .rays{background:repeating-conic-gradient(from 0deg,rgba(46,230,255,.5) 0 6deg,rgba(217,70,239,.3) 6deg 10deg,transparent 10deg 18deg)}
+.bk-ms .b3emb{font-size:24px}
+/* الصندوق الصغير في المتجر */
+.mbx{position:relative;width:76px;height:80px;flex:none}
+.mbx .b3g{animation:none!important;position:absolute;left:0;top:10px;margin:0;width:164px;height:150px;transform:scale(.46);transform-origin:0 0}
+.sbic{animation:lgbob 3s ease-in-out infinite;font-size:0}
 </style>
 </head>
 <body>
@@ -3031,7 +3058,7 @@ function giftCard(){if(!P.gift)giftInit();const g=P.gift,can=g.last!==today(),ne
   ${can?`<button class="btn y w" style="margin-top:10px" data-act="gift">استلم: ${gf.coins} عملة${gf.card?` + ${gf.card} كارت قوة`:''}</button>`:`<div style="margin-top:10px">${cdRing('لحد هدية يوم '+next+(next===30?' 🎁 الكبيرة':''))}</div><p class="small mute" style="margin:6px 0 0">استلمت هدية النهارده ✓ ولو فوّت يوم بتكمّل من مكانك.</p>`}</div>`}
 function giveCards(n){const ks=Object.keys(CARDS);P.cards=P.cards||{};const got=[];for(let i=0;i<n;i++){const k=rnd(ks);P.cards[k]=(P.cards[k]||0)+1;got.push(CARDS[k][0])}return got}
 function claimGift(){giftInit();const g=P.gift;if(g.last===today())return;const d=(g.day%30)+1,gf=giftOf(d);g.day=d;g.last=today();addCoins(gf.coins);const c=gf.card?giveCards(gf.card):[];bump('gifts');save();checkAch();
-  boxFX({title:'هدية يوم '+d,big:d%5===0,small:true,items:[{ic:'🪙',t:'+'+gf.coins,n:gf.coins+' عملة'}].concat(c.map(x=>({ic:x,t:'كارت',n:'كارت '+x}))),btns:[['تمام','y',home]]})}
+  boxFX({title:'هدية يوم '+d,kind:'day',emb:d,big:d%5===0,small:true,items:[{ic:'🪙',t:'+'+gf.coins,n:gf.coins+' عملة'}].concat(c.map(x=>({ic:x,t:'كارت',n:'كارت '+x}))),btns:[['تمام','y',home]]})}
 function claimBack(){if(!P.backGift)return;P.backGift=0;addCoins(200);const c=giveCards(2);save();toast('👋 أهلًا بيك تاني! +200 عملة و'+c.join(' '));home()}
 
 /* ====== الموسم الشهري ====== */
@@ -3722,10 +3749,10 @@ function fxOut(d,title,html,btns,note){[60,450,1000].forEach(t=>setTimeout(()=>r
   o.classList.add('in');d.classList.add('cdone');const t=d.querySelector('.tapsk');if(t)t.remove();o.querySelectorAll('[data-k]').forEach(x=>x.onclick=e=>{e.stopPropagation();fxClear();d.remove();btns[+x.dataset.k][2]()})}
 function pitsHTML(it){if(!it||!it.length)return'';const sm=it.length>4?' sm':'';return`<div class="pits${sm}">${it.map((x,k)=>`<div class="pit" style="--d:${(k*.12).toFixed(2)}s"><i>${x.av?`<span class="av t-legend">${avIn(x.av)}</span>`:x.ic}</i><small>${esc(x.t||'')}</small></div>`).join('')}</div>`}
 const pitsTxt=it=>`<p class="pitxt">كسبت: ${(it||[]).map(x=>`<b>${esc(x.n||x.t)}</b>`).join(' · ')}</p>`;
-function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''));{const k=eqd('box');if(P.eq&&P.eq.box&&P.eq.box!=='classic'){d.classList.add('bsk');d.style.cssText+=`;--ba:${k.a};--bb:${k.b};--br:${k.r}`}}const st=d.querySelector('.stg');
+function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''));if(o.kind)d.classList.add('bsk','bk-'+o.kind);{const k=eqd('box');if(!o.kind&&P.eq&&P.eq.box&&P.eq.box!=='classic'){d.classList.add('bsk');d.style.cssText+=`;--ba:${k.a};--bb:${k.b};--br:${k.r}`}}const st=d.querySelector('.stg');
   const rib='<i class="b3rib"></i>';
   st.insertAdjacentHTML('beforeend',`<div class="b3g b3rear"><div class="b3hole"></div><div class="b3glow"></div></div>${pitsHTML(o.items)}
-   <div class="b3g b3fore"><div class="b3side"><i class="b3shade"></i></div><div class="b3front">${rib}<i class="b3shine"></i></div>
+   <div class="b3g b3fore"><div class="b3side"><i class="b3shade"></i></div><div class="b3front">${rib}${o.emb!=null?`<i class="b3emb">${o.emb}</i>`:''}<i class="b3shine"></i></div>
    <div class="b3lid"><div class="b3ltop">${rib}<i class="b3rib b3rib2"></i></div><div class="b3lside"></div><div class="b3lfront">${rib}</div><div class="b3bow"><i></i><i></i><b></b></div></div></div><div class="b3floor"></div>`);
   const gs=st.querySelectorAll('.b3g'),pits=[...st.querySelectorAll('.pit')];let done=false;
   const cls=(c,on=true)=>gs.forEach(g=>g.classList.toggle(c,on));
@@ -4325,7 +4352,7 @@ function lvApply(n,acc){const r=lvReward(n);P.lvGot=P.lvGot||[];if(P.lvGot.inclu
 function lvClaim(arg){const ls=arg==='all'?lvCan():[+arg].filter(n=>lvCan().includes(n));if(!ls.length)return;const acc={coins:0,keys:0,cards:[],avs:[],boxes:0,big:false};ls.forEach(n=>lvApply(n,acc));bump('lvClaims',ls.length);save();checkAch();
   const av=acc.avs[acc.avs.length-1];
   const it=acc.avs.map(a=>({av:a,t:LVR[+a.slice(2)][0],n:'أفاتار '+LVR[+a.slice(2)][0]})).concat([{ic:'🪙',t:'+'+acc.coins,n:acc.coins+' عملة'}]);if(acc.keys)it.push({ic:'🔑',t:'×'+acc.keys,n:acc.keys+' مفتاح'});if(acc.boxes)it.push({ic:'🎁',t:'×'+acc.boxes,n:acc.boxes+' صندوق'});acc.cards.forEach(c=>it.push({ic:c,t:'كارت',n:'كارت '+c}));
-  boxFX({items:it,title:ls.length>1?`هدايا ${ls.length} مستويات`:`هدية مستوى ${ls[0]}`,big:acc.big,xhtml:`${acc.avs.length?`<div class="row" style="justify-content:center;gap:8px">${acc.avs.map(a=>`<span class="av l t-legend">${avIn(a)}</span>`).join('')}</div><h3 style="margin:6px 0">${acc.avs.map(a=>esc(LVR[+a.slice(2)][0])).join(' · ')} (حصري)</h3>`:''}
+  boxFX({kind:'lv',emb:Math.max(...ls.map(Number)),items:it,title:ls.length>1?`هدايا ${ls.length} مستويات`:`هدية مستوى ${ls[0]}`,big:acc.big,xhtml:`${acc.avs.length?`<div class="row" style="justify-content:center;gap:8px">${acc.avs.map(a=>`<span class="av l t-legend">${avIn(a)}</span>`).join('')}</div><h3 style="margin:6px 0">${acc.avs.map(a=>esc(LVR[+a.slice(2)][0])).join(' · ')} (حصري)</h3>`:''}
    <p style="margin:6px 0"><span class="coin">+${acc.coins} عملة</span>${acc.keys?` <span class="badge">🔑 +${acc.keys}</span>`:''}${acc.boxes?` <span class="badge">🎁 ${acc.boxes} صندوق</span>`:''}</p>${acc.cards.length?`<div class="chips" style="justify-content:center">${acc.cards.map(c=>`<span class="badge off" style="font-size:20px">${c}</span>`).join('')}</div>`:''}`,
    btns:(av?[['استخدم الأفاتار','y',()=>{P.avatar=av;P.photo='';save();road()}]]:[]).concat([['تمام','g',road]])})}
 function road(){const L=lvl(P.xp),g=P.lvGot||[],can=lvCan();
@@ -4389,7 +4416,7 @@ function missionCard(){if(!P.name)return'';const ms=msInit(),all=ms.got.every(Bo
    ${ms.got[j]?'<span class="rck">✓</span>':done?`<button class="btn y sm" data-act="mclaim" data-arg="${j}">استلم</button>`:`<button class="btn g sm" data-act="mgo" data-arg="${m.go}">العب</button>`}</div>`}).join('')}
   <div class="mrow bonus ${ms.bonus?'got':all?'can':''}"><span class="mic">🎁</span><div style="flex:1"><b>الجايزة الكبيرة</b><small class="mute" style="display:block">خلّص المهام التلاتة: 250 عملة + 🔑 مفتاح + كارت قوة</small></div>${ms.bonus?'<span class="rck">✓</span>':all?'<button class="btn k sm" data-act="mclaim" data-arg="b">افتحها</button>':'<span class="rlk">🔒</span>'}</div></div>`}
 function mClaim(a){const ms=msInit();if(a==='b'){if(ms.bonus||!ms.got.every(Boolean))return;ms.bonus=1;addCoins(250);P.keys=(P.keys||0)+1;P.cards=P.cards||{};const k=rnd(Object.keys(CARDS));P.cards[k]=(P.cards[k]||0)+1;bump('msBonus');save();checkAch();
-   return boxFX({title:'🎯 خلصت مهام النهارده!',big:true,items:[{ic:'🪙',t:'+250',n:'250 عملة'},{ic:'🔑',t:'+1',n:'مفتاح'},{ic:CARDS[k][0],t:CARDS[k][1],n:'كارت '+CARDS[k][1]}],btns:[['تمام','y',home]]})}
+   return boxFX({title:'🎯 خلصت مهام النهارده!',kind:'ms',emb:'✓',big:true,items:[{ic:'🪙',t:'+250',n:'250 عملة'},{ic:'🔑',t:'+1',n:'مفتاح'},{ic:CARDS[k][0],t:CARDS[k][1],n:'كارت '+CARDS[k][1]}],btns:[['تمام','y',home]]})}
   const j=+a,m=MPOOL[ms.ids[j]];if(ms.got[j]||mProg(j)<m.n)return;ms.got[j]=1;addCoins(ms.rw[j]);bump('msDone');save();checkAch();toast(`🎯 خلصت «${m.t}» +${ms.rw[j]} عملة`);keep(home)}
 /* ====== مشاركة النتيجة ====== */
 const APK_URL='https://github.com/YahiaMohamad/stop-its-complete/releases/latest/download/stop-its-complete.apk';
@@ -5151,6 +5178,9 @@ const BOOST={
  jun:['🔓','فك قفل الرحلة','تكمّل الرحلة على طول من غير ما تستنى',250]};
 /* باكات الخانات المقفولة (قواميس خاصة) */
 const CPACK={club:['⚽','أندية كرة القدم',500],capital:['🏛','عاصمة',500],egplace:['🇪🇬','مكان في مصر',500],instrument:['🎻','آلة موسيقية',500],body:['🫀','عضو في الجسم',500],game:['🎮','لعبة',500],tool:['🔧','أداة أو عِدة',500]};
+const SBK={basic:'wood',legend:'royal',cosmic:'cosmic'};
+/* شكل الصندوق صغير وثابت (للمتجر) — نفس رسمة الصندوق اللي بيتفتح */
+const miniBox=(k,emb)=>`<div class="mbx bsk bk-${k}" aria-hidden="true"><div class="b3g b3fore"><div class="b3side"><i class="b3shade"></i></div><div class="b3front"><i class="b3rib"></i>${emb?`<i class="b3emb">${emb}</i>`:''}</div><div class="b3lid"><div class="b3ltop"><i class="b3rib"></i><i class="b3rib b3rib2"></i></div><div class="b3lside"></div><div class="b3lfront"><i class="b3rib"></i></div><div class="b3bow"><i></i><i></i><b></b></div></div></div></div>`;
 const SHOPBOX={
  basic:{n:'صندوق الحظ',t:'r',p:300,ic:'🎁',d:'جوايز عادية غالبًا، وأحيانًا جوايز ضخمة جدًا'},
  legend:{n:'الصندوق الأسطوري',t:'l',p:2000,ic:'👑',d:'جوايز كبيرة مضمونة + سكن نادر مضمون'},
@@ -5188,7 +5218,7 @@ function openShopBox(id){shopInit();const B=SHOPBOX[id];if(!B)return;if(P.coins<
     P.cards=P.cards||{};Object.keys(CARDS).slice(0,big?5:3).forEach(ck=>{P.cards[ck]=(P.cards[ck]||0)+1});add('🪙','+'+c,c+' عملة');add('🔑','+'+kk,kk+' مفاتيح');add('🃏',big?'5 كروت':'3 كروت');
     const sp=skinPool(big?14000:3500,big?'e':'r');if(sp.length){const [k,s]=rnd(sp);giveSkin(k,s);add(TIERS[SKINS[k][s].t]&&'🌟',SKINS[k][s].n,SKN[k]+' '+SKINS[k][s].n+' ('+TIERS[SKINS[k][s].t][0]+')')}else{addCoins(big?3000:1000);add('💰','+'+(big?3000:1000),'تعويض: عملات')}
     if(big){P.xp+=1500;add('⭐','+1500 XP')}}
-  save();drawMe();boxFX({title:B.n,big:id!=='basic',items:it,btns:[['تمام 👌','y',()=>shop(SHOPT)]]})}
+  save();drawMe();boxFX({title:B.n,kind:SBK[id],emb:id==='basic'?null:id==='legend'?'♛':'✦',big:id!=='basic',items:it,btns:[['تمام 👌','y',()=>shop(SHOPT)]]})}
 /* ---- الشراء ---- */
 function buySkin(k,id){shopInit();const it=SKINS[k]&&SKINS[k][id];if(!it)return;if(owns(k,id)){if(k==='clan'&&!P.clan)return toast('اعمل عشيرة الأول عشان تحط الشعار');P.eq[k]=id;if(k==='clan'&&P.clan)P.clan.logo=id;save();toast('✓ استخدمت '+it.n);return keep(()=>shop(SHOPT))}
   if(P.coins<it.p)return toast(`محتاج ${it.p} عملة`);ask(`تشتري «${it.n}»؟`,`${TIERS[it.t][0]} · ${it.p} عملة`,()=>{P.coins-=it.p;P.own[k].push(id);if(k!=='clan'||P.clan){P.eq[k]=id;if(k==='clan')P.clan.logo=id}bump('skinsBought');save();drawMe();toast('🎉 بقى بتاعك: '+it.n);keep(()=>shop(SHOPT))},'اشتري','لأ')}
@@ -5215,7 +5245,7 @@ function skinCard(k,id){const it=SKINS[k][id],own=owns(k,id),on=P.eq[k]===id;con
 function shopSec(t,sub,body){return`<div class="ssec"><div class="ssh"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div>${body}</div>`}
 function shop(t){shopInit();SHOPT=SHOPTABS.some(x=>x[0]===t)?t:SHOPT||'hot';const T=SHOPT;
   const grid=k=>`<div class="sgrid">${Object.keys(SKINS[k]).map(id=>skinCard(k,id)).join('')}</div>`;
-  const boxes=`<div class="sbig">${Object.entries(SHOPBOX).map(([id,b])=>`<button type="button" class="sbox t-${b.t}" data-act="sbox" data-arg="${id}"><span class="stier">${TIERS[b.t][0]}</span><div class="sbic">${b.ic}</div><b>${b.n}</b><small>${b.d}</small><span class="sbtn"><i class="gem"></i>${b.p.toLocaleString('en')}</span></button>`).join('')}</div>`;
+  const boxes=`<div class="sbig">${Object.entries(SHOPBOX).map(([id,b])=>`<button type="button" class="sbox t-${b.t}" data-act="sbox" data-arg="${id}"><span class="stier">${TIERS[b.t][0]}</span><div class="sbic">${miniBox(SBK[id],id==='basic'?'':id==='legend'?'♛':'✦')}</div><b>${b.n}</b><small>${b.d}</small><span class="sbtn"><i class="gem"></i>${b.p.toLocaleString('en')}</span></button>`).join('')}</div>`;
   const boost=`<div class="slist">${Object.entries(BOOST).map(([k,b])=>{const st=k==='dxp'&&dxpOn()?`⏳ شغّال · ${mmss((P.dxpU||0)-tnow())}`:k==='shield'||k==='pick'?`معاك ${invN(k)}`:k==='gnx'?`بحث النهارده: ${gnState().n}/${gnLim()}`:k==='milx'?`محاولات النهارده: ${milPlays()}/${milMax()}`:k==='jun'?(jLockLeft()>0?'🔒 الرحلة مقفولة':'الرحلة مفتوحة'):'';
     return`<div class="srow"><span class="sric">${b[0]}</span><div class="srtx"><b>${b[1]}</b><small>${b[2]}</small>${st?`<em>${st}</em>`:''}</div><button type="button" class="sbtn" data-act="sboost" data-arg="${k}" ${k==='jun'&&jLockLeft()<=0?'disabled':''}><i class="gem"></i>${b[3]}</button></div>`}).join('')}
 </div>`;
