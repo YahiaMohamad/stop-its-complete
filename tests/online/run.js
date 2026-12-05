@@ -79,6 +79,15 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   const Lq=await T.evaluate(()=>document.querySelector('.gxqL').textContent);await T.fill('#gxi',Lq+'زربوخ');await T.evaluate(()=>{const f=document.getElementById('gxf');f&&f.requestSubmit?f.requestSubmit():f.submit()});
   log(await until(O,()=>document.querySelectorAll('.gxc.can').length>0,15000),'بعد الإجابة الدور اتنقل للمنافس عنده');
   log(await until(T,()=>document.querySelectorAll('.gxc.can').length===0&&!document.querySelector('.gxc.sel'),8000),'وصاحب الدور القديم بقى مستني');
+  /* الاعتراض ضد صاحبك: هو اللي يوافق */
+  await O.evaluate(()=>{const c=document.querySelector('.gxc.can');c&&c.click()});await O.waitForTimeout(600);
+  const Lo=await O.evaluate(()=>document.querySelector('.gxqL').textContent);await O.fill('#gxi',Lo+'زربوخي');await O.evaluate(()=>document.getElementById('gxf').requestSubmit());
+  log(await until(O,()=>!!document.querySelector('.objbar .objx'),9000),'شريط الاعتراض ظهر');
+  await O.evaluate(()=>document.querySelector('.objbar .objx').click());
+  log(await until(T,()=>!!document.querySelector('.cover [data-y="1"]')&&/معترض/.test(document.body.innerText),6000),'الخصم جاله طلب الاعتراض');
+  await T.evaluate(()=>document.querySelector('.cover [data-y="1"]').click());
+  log(await until(O,()=>__ev('GX.cells.some(c=>c.o===GX.meI)'),8000),'الخصم وافق والمربع اتحسب للي اعترض');
+  log(await until(T,()=>__ev('GX.cells.some(c=>c.o===1-GX.meI)'),8000),'والمربع اتحسب عند الخصم كمان');
   await act(A,'home');await yes(A);await act(B,'home');await yes(B);await A.waitForTimeout(500);
   /* 5) مبارزة حزّر فزّر أونلاين */
   await act(A,'wordle');await act(A,'wdonl');const fr2=await A.$('.cover [data-fi="0"]');if(fr2)await fr2.click();

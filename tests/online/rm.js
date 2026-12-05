@@ -108,7 +108,14 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
   tp=await turnP();await act(tp,'dupass');
   log(await until(host,()=>__ev("DU.phase==='do'"),4000)&&await until(cl,()=>__ev("DU.phase==='do'"),4000),'اللي زايد بقى عليه يكتب');
   const doer=(await host.evaluate(()=>__ev('DU.doer')))===0?host:cl;
-  for(let i=0;i<2;i++){await doer.evaluate(i=>__ev(`(()=>{const q=DU.q;const w=wordsFor(q.c,q.L)[${i}];document.getElementById('dui').value=w;document.getElementById('duf').requestSubmit()})()`),i);await doer.waitForTimeout(700)}
+  const other=doer===host?cl:host;
+  await doer.evaluate(()=>__ev(`(()=>{document.getElementById('dui').value=DU.q.L+'زربوخي';document.getElementById('duf').requestSubmit()})()`));
+  log(await until(doer,()=>!!document.getElementById('duobj'),15000),'كلمة مش معروفة: زرار الاعتراض ظهر في المزاد');
+  await doer.evaluate(()=>document.getElementById('duobj').click());
+  log(await until(other,()=>!!document.querySelector('.cover [data-y="1"]'),6000),'الخصم جاله طلب الاعتراض في المزاد');
+  await other.evaluate(()=>document.querySelector('.cover [data-y="1"]').click());
+  log(await until(host,()=>__ev('DU.words.length===1'),6000),'الخصم وافق والكلمة اتحسبت');
+  await doer.evaluate(()=>__ev(`(()=>{const q=DU.q;document.getElementById('dui').value=wordsFor(q.c,q.L)[0];document.getElementById('duf').requestSubmit()})()`));await doer.waitForTimeout(700);
   log(await until(host,()=>__ev("DU.sc.some(x=>x===2)"),5000)&&await until(cl,()=>__ev("DU.sc.some(x=>x===2)"),5000),'كتب الكلمتين والنقط اتحسبت عند الاتنين');
   for(const p of players)if(p.errs&&p.errs.length)log(false,'أخطاء جافاسكريبت عند '+p.name,p.errs.slice(0,3).join(' | '));
  }catch(e){log(false,'الاختبار وقف',e.message.split('\n')[0])}
