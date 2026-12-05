@@ -1,10 +1,10 @@
 {
- "at": "2026-12-05T12:22:55.742Z",
+ "at": "2026-12-05T13:46:20.193Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "0 كلمة"
+   "last": "1 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -13,28 +13,33 @@
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 3,
+   "fail": 4,
    "last": "no results/blocked"
   },
   "wikidata": {
-   "ok": 3,
-   "fail": 0
-  },
-  "wikisearch": {
-   "ok": 3,
+   "ok": 4,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 3,
+   "ok": 4,
+   "fail": 0
+  },
+  "wikisearch": {
+   "ok": 4,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 3,
+   "ok": 4,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 3,
+   "ok": 4,
    "fail": 0
+  },
+  "ai": {
+   "ok": 0,
+   "fail": 2,
+   "last": "This operation was aborted"
   },
   "mojeek": {
    "ok": 0,
@@ -45,15 +50,10 @@
    "ok": 0,
    "fail": 2,
    "last": "no results/blocked"
-  },
-  "ai": {
-   "ok": 0,
-   "fail": 3,
-   "last": "ai"
   }
  },
- "got": 0,
- "approved": 0,
+ "got": 1,
+ "approved": 1,
  "rejected": 0,
  "pending": 0,
  "selftest": [
