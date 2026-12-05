@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-05T10:34:36.740Z",
+ "sources": {
+  "firebase": {
+   "ok": 1,
+   "fail": 0,
+   "last": "0 كلمة"
+  },
+  "appsscript": {
+   "ok": 1,
+   "fail": 0,
+   "last": "0 كلمة جديدة من الشيت"
+  }
+ },
+ "got": 0,
+ "approved": 0,
+ "rejected": 0,
+ "pending": 0
+}
