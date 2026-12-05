@@ -129,9 +129,10 @@ th{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
 #splash.out{opacity:0;pointer-events:none}
 #splash .sp{position:relative;width:min(80vw,360px,90vh);aspect-ratio:320/250;max-height:80vh}
 #splash .sp svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity;backface-visibility:hidden}
-#splash .oct{transform-origin:50% 40%;animation:octIn .6s .05s cubic-bezier(.3,1.5,.5,1) both}
-#splash .chk{transform-origin:69.4% 63.2%;animation:pop2 .35s .55s cubic-bezier(.3,1.8,.5,1) both}
-#splash .wm{animation:slide .4s .8s ease-out both}
+/* الانترو بيبدأ بعد ما اللعبة تخلص تحميل (عشان الموبايل يبقى فاضي والحركة سلسة)، وكله على كارت الشاشة: transform و opacity بس */
+#splash .sp{opacity:0;transform:scale(.8);will-change:transform,opacity;contain:strict}
+#splash .chk{transform-origin:69.4% 63.2%;opacity:0}
+#splash .wm{opacity:0}
 @keyframes octIn{from{transform:scale(.3) rotate(-25deg);opacity:.6}to{transform:scale(1) rotate(0);opacity:1}}
 @keyframes pop2{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes slide{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
@@ -1678,7 +1679,8 @@ body.milth .lvl{color:#fff}
 .gxqL{color:#17111d}
 .pst{color:var(--ink)}.pst.unk,.pst.off{color:var(--mute)}
 .tdots{display:inline-flex;gap:4px;padding:4px 2px}.tdots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;animation:tdot 1.2s infinite}.tdots i:nth-child(2){animation-delay:.18s}.tdots i:nth-child(3){animation-delay:.36s}@keyframes tdot{30%{opacity:1;transform:translateY(-4px)}}
-body.kb main{padding-bottom:calc(var(--kb,0px) + 30px)}
+body.kb main{padding-bottom:calc(var(--kbo,0px) + 40vh)}
+body.kb .hform{bottom:calc(var(--kbo,0px) + 8px)}
 .pod{min-width:0}.pod b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:600px){.gxwrap,.wdwrap{max-width:max(440px,min(700px,calc(100dvh - 330px)))}.gxc .gxL{font-size:clamp(30px,4.6vw,50px)}.gxc .gxC{font-size:clamp(12px,1.7vw,17px)}.gxw{font-size:13px!important}.wdk{max-width:60px;height:56px;font-size:24px}.wdk.bk{max-width:84px}}
 html.fs2 .wdkb .wdk,html.fs3 .wdkb .wdk{font-size:17px;padding:0}
@@ -1698,7 +1700,7 @@ html.fs2 .wdkb .wdk,html.fs3 .wdkb .wdk{font-size:17px;padding:0}
 html.fs2 .wdkb .wdk,html.fs3 .wdkb .wdk{font-size:19px}
 body[data-scr=wordle] #fbb{display:none}
 @media(min-width:600px){.wdkb .wdk{height:58px;font-size:28px}}
-.durow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.durow:first-of-type{border-top:0}.durow .pgi{font-size:26px}.durow b{flex:1}.durow .btn{white-space:nowrap}
+.durow{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.durow:first-of-type{border-top:0}.duttl{display:flex;align-items:center;gap:10px;margin-bottom:8px}.duttl .pgi{width:40px;height:40px;font-size:22px;border-radius:12px}.duttl b{font-size:17px}.dubtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dubtns .btn{white-space:nowrap;padding-inline:6px;font-size:14px}
 </style>
 </head>
 <body>
@@ -2302,7 +2304,7 @@ function spin(){
 }
 /* الحرف بيطير من نص العجلة لمكانه فوق في ورقة اللعب */
 let FLYT=0;
-function fitField(el){try{if(!el||!el.isConnected)return;const ph=$('#ph'),hb=ph?ph.getBoundingClientRect().bottom:60,box=el.closest('.field')||el,r=box.getBoundingClientRect(),ri=el.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight,top=hb+8;if(r.top<top||ri.bottom>vh-10)window.scrollBy(0,r.top-top)}catch(e){}}
+function fitField(el){try{if(!el||!el.isConnected)return;const ph=$('#ph'),hb=ph?ph.getBoundingClientRect().bottom:60,box=el.closest('.field')||el,r=box.getBoundingClientRect(),ri=el.getBoundingClientRect(),vh=Math.min(window.visualViewport?visualViewport.height:innerHeight,innerHeight-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--kbo'))||0)),top=hb+8;if(r.top<top||ri.bottom>vh-10)window.scrollBy(0,r.top-top)}catch(e){}}
 function flyLetter(src,L,next){const r0=src&&src.getBoundingClientRect();if(r0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)FLYT=Date.now()+700;next();if(!r0||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const tg=document.querySelector('#ph .mini');if(!tg)return;const r1=tg.getBoundingClientRect();
   const f=document.createElement('div');f.className='flyL';f.textContent=showL(L);document.body.appendChild(f);
@@ -3120,7 +3122,7 @@ function settings(){
    ${R('🎨','#ec4899','ألوان اللعبة',(PALS.find(x=>x[0]===(P.pal||'auto'))||PALS[0])[1],'','themes')}
    <div class="srw col"><span class="sri" style="--c:#14b8a6">🔠</span><span class="srt"><b>حجم الخط</b><small>بيكبّر اللعبة كلها عشان القراية تبقى أسهل.</small></span><div class="seg">${[['1','عادي'],['2','كبير'],['3','كبير جدًا']].map(([k,t])=>`<button type="button" class="${String(P.set.fs||1)===k?'on':''}" data-act="fsset" data-arg="${k}" style="font-size:${12+(+k)*2}px">${t}</button>`).join('')}</div></div>
    ${R('📱','#64748b','نظام الشاشات الصغيرة','لو حاجة خارجة عن الشاشة أو الأزرار صغيرة عليك.',T(P.set.compact,'settg','compact','نظام الشاشات الصغيرة'))}
-   <div class="srw col"><span class="sri" style="--c:#16a34a">🔋</span><span class="srt"><b>توفير البطارية</b><small>مقفول تلقائيًا. لو حاسس اللعبة تقيلة أو بتسحب بطارية شغّله: بيشيل الحركات والتأثيرات التقيلة. و«تلقائي» بيشغّله لوحده على الموبايلات الضعيفة ولما البطارية تقل عن 20%.</small></span><div class="seg">${[['off','مقفول'],['on','شغّال'],['auto','تلقائي']].map(([k,t])=>`<button type="button" class="${(P.set.pw||'off')===k?'on':''}" data-act="pwset" data-arg="${k}">${t}</button>`).join('')}</div></div></div>
+   <div class="srw col"><span class="sri" style="--c:#16a34a">🔋</span><span class="srt"><b>توفير البطارية</b><small>«تلقائي»: مقفول في العادي، وبيشتغل لوحده لما البطارية تقل عن 20% (ويقفل تاني لما تشحن). بيشيل الحركات والتأثيرات التقيلة.${window.__lowBatt?' 🔋 شغّال دلوقتي عشان البطارية واطية.':''}</small></span><div class="seg">${[['auto','تلقائي'],['off','مقفول دايمًا'],['on','شغّال دايمًا']].map(([k,t])=>`<button type="button" class="${(P.set.pw||'auto')===k?'on':''}" data-act="pwset" data-arg="${k}">${t}</button>`).join('')}</div></div></div>
   <div class="sgrp"><div class="sgh">👤 حسابك</div>
    ${R('☁️','#2563eb','النسخة الاحتياطية','احفظ تقدمك وترجّعه على أي موبايل','','backup')}
    ${R('🪪','#0ea5e9','حسابي','إحصائياتك واسمك','','profile')}
@@ -3711,7 +3713,12 @@ const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.bo
 function burst(host,n=40,o={}){if(RM())n=Math.min(n,8);const cs=o.colors||['#ffc233','#e0392b','#c6ff3d','#40c4ff','#ff4fd8','#ffffff'];for(let k=0;k<n;k++){const e=document.createElement('i');const a=Math.random()*Math.PI*2,d=70+Math.random()*(o.r||170);e.className='cf'+(o.coins&&k%3===0?' co':k%5===0?' st':'');
   e.style.cssText=`--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d-50).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;--c:${cs[k%cs.length]};--t:${(.9+Math.random()*.8).toFixed(2)}s;--w:${(5+Math.random()*7).toFixed(1)}px`;host.appendChild(e);setTimeout(()=>e.remove(),1900)}}
 function fxShell(cls){fxClear();const d=document.createElement('div');d.className='cover cer '+cls;d.innerHTML=`<div class="stg"><div class="rays"></div></div><div class="cerout"></div><p class="small tapsk">اضغط عشان تكمّل</p>`;document.body.appendChild(d);return d}
-function fxOut(d,title,html,btns,note){const o=d.querySelector('.cerout');o.innerHTML=`<h2 class="certi">${title}</h2><div class="cerhtml">${html}</div>${note?`<p class="small mute">${note}</p>`:''}<div class="cerbtns">${btns.map((b,k)=>`<button class="btn ${b[1]}" data-k="${k}">${b[0]}</button>`).join('')}</div>`;
+/* النور اللي ورا الجوايز: في الآخر بنحرّك مركزه لنص الجوايز بالظبط (في كل الصناديق) */
+function raysTo(d){try{const st=d.querySelector('.stg'),ry=st&&st.querySelector('.rays');if(!ry)return;const ics=[...st.querySelectorAll('.pit i,.pkcard,.cgw,.bigprize')].filter(e=>e.offsetParent&&getComputedStyle(e).opacity>.05);if(!ics.length)return;
+  const z=parseFloat(getComputedStyle(st).zoom)||1;let l=1e9,t=1e9,r=-1e9,b=-1e9;ics.forEach(e=>{const q=e.getBoundingClientRect();l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom)});
+  const ru=ry.getBoundingClientRect(),cur=(ry.style.translate||'0px 0px').split(' ').map(parseFloat),cx=(ru.left+ru.right)/2,cy=(ru.top+ru.bottom)/2;
+  const dx=((l+r)/2-cx)/z+(cur[0]||0),dy=((t+b)/2-cy)/z+(cur[1]||0);ry.style.transition='opacity .5s,transform .7s cubic-bezier(.2,.9,.3,1),translate .6s cubic-bezier(.2,.8,.2,1)';ry.style.translate=`${dx.toFixed(1)}px ${dy.toFixed(1)}px`}catch(e){}}
+function fxOut(d,title,html,btns,note){[60,450,1000].forEach(t=>setTimeout(()=>raysTo(d),t));const o=d.querySelector('.cerout');o.innerHTML=`<h2 class="certi">${title}</h2><div class="cerhtml">${html}</div>${note?`<p class="small mute">${note}</p>`:''}<div class="cerbtns">${btns.map((b,k)=>`<button class="btn ${b[1]}" data-k="${k}">${b[0]}</button>`).join('')}</div>`;
   o.classList.add('in');d.classList.add('cdone');const t=d.querySelector('.tapsk');if(t)t.remove();o.querySelectorAll('[data-k]').forEach(x=>x.onclick=e=>{e.stopPropagation();fxClear();d.remove();btns[+x.dataset.k][2]()})}
 function pitsHTML(it){if(!it||!it.length)return'';const sm=it.length>4?' sm':'';return`<div class="pits${sm}">${it.map((x,k)=>`<div class="pit" style="--d:${(k*.12).toFixed(2)}s"><i>${x.av?`<span class="av t-legend">${avIn(x.av)}</span>`:x.ic}</i><small>${esc(x.t||'')}</small></div>`).join('')}</div>`}
 const pitsTxt=it=>`<p class="pitxt">كسبت: ${(it||[]).map(x=>`<b>${esc(x.n||x.t)}</b>`).join(' · ')}</p>`;
@@ -4074,26 +4081,54 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e.target.dataset.loc]=e.target.value;save()}});
 
 /* ====== الكيبورد ====== */
-{let KBH=0;const vis=()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.closest('#f'))return;
-   const vv=window.visualViewport,lim=Math.min(vv?vv.height+vv.offsetTop:innerHeight,innerHeight-(KBH>80&&(!vv||innerHeight-vv.height<80)?KBH:0))-14,r=a.getBoundingClientRect(),top=60;
-   if(r.bottom>lim||r.top<top){const sc=a.closest('.chat')?document.scrollingElement:(a.closest('.cover .card')||document.scrollingElement);const d=r.bottom>lim?r.bottom-lim+(lim-top)*.25:r.top-top-10;try{(sc===document.scrollingElement?window:sc).scrollBy({top:d,behavior:'smooth'})}catch(e){window.scrollBy(0,d)}}};
- const setKb=h=>{KBH=Math.max(0,h|0);document.documentElement.style.setProperty('--kb',KBH+'px');document.body.classList.toggle('kb',h>80);if(h>80){setTimeout(vis,60);setTimeout(vis,320)}};
- document.addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){setTimeout(vis,280);setTimeout(vis,650)}});
- try{const K=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Keyboard;if(K){K.addListener('keyboardWillShow',i=>setKb(i.keyboardHeight));K.addListener('keyboardWillHide',()=>setKb(0))}}catch(e){}
- if(window.visualViewport){const vv=visualViewport;const f=()=>setKb(innerHeight-vv.height-vv.offsetTop);vv.addEventListener('resize',f);vv.addEventListener('scroll',f);vv.addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.cat&&a.closest('#f'))setTimeout(()=>fitField(a),40)})}}
+{/* الكيبورد: لما تدوس على أي خانة، اللعبة بتطلعها فوق الكيبورد بشكل واضح (ومعاها اسمها) زي الألعاب الحديثة.
+   KBP = ارتفاع الكيبورد من البلجن، H0 = طول الشاشة من غير كيبورد. لو الشاشة نفسها اتصغرت يبقى أندرويد عمل resize ومفيش تغطية. */
+ let KBP=0,KBV=0,H0=innerHeight;const KBO=()=>{if(innerHeight<H0-90)return 0;return Math.max(KBP,KBV)};
+ const apply=()=>{const o=KBO(),on=KBP>80||KBV>80||innerHeight<H0-90;document.documentElement.style.setProperty('--kb',Math.max(KBP,KBV)+'px');document.documentElement.style.setProperty('--kbo',o+'px');document.body.classList.toggle('kb',on)};
+ const vis=()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.closest('#f'))return;
+   const vv=window.visualViewport,vb=vv?vv.height+vv.offsetTop:innerHeight,lim=Math.min(vb,innerHeight-KBO())-12,top=(($('header')||{}).getBoundingClientRect?$('header').getBoundingClientRect().bottom:0)+10;
+   const lab=a.closest('.fld,label,.hform,.card')||a,r=a.getBoundingClientRect(),rl=lab.getBoundingClientRect(),gap=Math.min(90,(lim-top)*.22);
+   if(r.bottom>lim-gap+20||r.top<top){const sc=a.closest('.cover .card');let d=r.bottom-(lim-gap);const lt=rl.height<(lim-top)*.7?rl.top:r.top-44;if(lt-d<top)d=lt-top;
+     try{if(sc&&sc.scrollHeight>sc.clientHeight)sc.scrollBy({top:d,behavior:'smooth'});else window.scrollBy({top:d,behavior:'smooth'})}catch(e){window.scrollBy(0,d)}}
+   if(a.id==='hq'){const c=$('.chat');if(c)c.scrollTop=c.scrollHeight}};
+ const kick=()=>{setTimeout(vis,80);setTimeout(vis,300);setTimeout(vis,650)};
+ const setP=h=>{KBP=Math.max(0,h|0);if(!KBP&&innerHeight>H0-90)H0=Math.max(H0,innerHeight);apply();if(KBP>80)kick()};
+ document.addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))kick()});
+ addEventListener('resize',()=>{if(!KBP&&!KBV&&innerHeight>H0)H0=innerHeight;apply();if(innerHeight<H0-90)kick()});
+ addEventListener('orientationchange',()=>setTimeout(()=>{H0=innerHeight;apply()},400));
+ try{const K=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Keyboard;if(K){K.addListener('keyboardWillShow',i=>setP(i.keyboardHeight));K.addListener('keyboardDidShow',i=>setP(i.keyboardHeight));K.addListener('keyboardWillHide',()=>setP(0))}}catch(e){}
+ if(window.visualViewport){const vv=visualViewport;const f=()=>{KBV=Math.max(0,(innerHeight-vv.height-vv.offsetTop)|0);apply();if(KBV>80)kick()};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);vv.addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.cat&&a.closest('#f'))setTimeout(()=>fitField(a),40)})}}
 
 /* ====== البداية ====== */
 applyPal();applyKids();giftInit();seasonInit();daysInit();
 /* 🔋 توفير البطارية: الموبايلات الضعيفة أو البطارية الواطية بتشيل التأثيرات التقيلة، والحركات الديكور المتكررة بتقف بعد شوية عند الكل */
-function lowfxApply(){const m=P.set.pw||'off';let on=m==='on';if(m==='auto'){const dm=navigator.deviceMemory,hc=navigator.hardwareConcurrency;on=(dm&&dm<=3)||(hc&&hc<=4)||!!window.__lowBatt}document.body.classList.toggle('lowfx',!!on);document.body.classList.toggle('fxfull',m==='off')}
-lowfxApply();try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{window.__lowBatt=b.level<=.2&&!b.charging;lowfxApply()};f();b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)})}catch(e){}
+function lowfxApply(){if(!P.pwv2){if(!P.set.pw||P.set.pw==='off')P.set.pw='auto';P.pwv2=1;try{save()}catch(e){}}
+  const m=P.set.pw||'auto',on=m==='on'||(m==='auto'&&!!window.__lowBatt),was=document.body.classList.contains('lowfx');document.body.classList.toggle('lowfx',on);document.body.classList.toggle('fxfull',!on);
+  if(m==='auto'&&on&&!was&&window.__battToast!==1){window.__battToast=1;setTimeout(()=>{try{toast('🔋 البطارية أقل من 20%، شغّلنا توفير البطارية لوحده')}catch(e){}},1500)}
+  if(m==='auto'&&!on&&was&&window.__battToast===1){window.__battToast=2;try{toast('🔋 البطارية بقت كويسة، رجّعنا الحركات')}catch(e){}}}
+lowfxApply();
+/* البطارية: أقل من 20% ومش بيشحن ← توفير البطارية بيشتغل لوحده (في وضع «تلقائي» اللي هو الافتراضي) */
+(function batt(){const set=(lv,ch)=>{const lo=lv!=null&&lv<=.2&&!ch;if(lo!==!!window.__lowBatt){window.__lowBatt=lo;lowfxApply()}};
+  try{if(navigator.getBattery){navigator.getBattery().then(b=>{const f=()=>set(b.level,b.charging);f();b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)}).catch(()=>{});return}}catch(e){}
+  // احتياطي لو المتصفح مش بيدي البطارية: نسأل بلجن الجهاز لو موجود كل دقيقتين
+  const D=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Device;if(D&&D.getBatteryInfo){const f=()=>D.getBatteryInfo().then(i=>set(i.batteryLevel,i.isCharging)).catch(()=>{});f();setInterval(f,120000)}})();
 setTimeout(()=>{try{const keep=/rmx|rmreel|rmscan|rmrad|btbig|spin|pload|typing|gxty|load|wait|sign|clk|warn|ring|tdd|xpdot/;const out=[];
   for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(!r.style||!r.selectorText)continue;const a=r.style.animation||'',ic=r.style.animationIterationCount||'';if(!/infinite/.test(a+' '+ic))continue;
     const sel=r.selectorText.split(',').map(x=>x.trim()).filter(x=>x&&!keep.test(x));if(sel.length)out.push(sel.map(x=>'body:not(.fxfull) '+x).join(',')+'{animation-iteration-count:4!important}',sel.map(x=>'body.lowfx '+x).join(',')+'{animation:none!important}')}}
   out.push('body.lowfx *,body.lowfx *::before,body.lowfx *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}');
   const st=document.createElement('style');st.id='fxcap';st.textContent=out.join('\n');document.head.appendChild(st)}catch(e){}},2500);
 const sp=$('#splash');const hideSplash=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)};
-sp.addEventListener('click',hideSplash);setTimeout(hideSplash,matchMedia('(prefers-reduced-motion:reduce)').matches?300:2100);
+sp.addEventListener('click',hideSplash);
+(function playSplash(){const s=sp.querySelector('.sp'),c=sp.querySelector('.chk'),w=sp.querySelector('.wm');
+  if(!s.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){s.style.cssText='opacity:1;transform:none';c.style.opacity=1;w.style.opacity=1;return setTimeout(hideSplash,900)}
+  // نستنى فريمين بعد ما الصفحة الرئيسية تترسم، وبعدين الحركة كلها تمشي على كارت الشاشة
+  setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const E='cubic-bezier(.22,1,.36,1)';
+    s.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'scale(1.04)',offset:.55},{opacity:1,transform:'scale(1)'}],{duration:850,easing:E,fill:'forwards'});
+    c.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.18)',offset:.65},{opacity:1,transform:'scale(1)'}],{duration:480,delay:480,easing:'ease-out',fill:'both'});
+    w.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:460,delay:620,easing:E,fill:'both'});
+    setTimeout(()=>{if(!sp.isConnected)return;s.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.35)'}],{duration:620,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
+      const f=sp.animate([{opacity:1},{opacity:0}],{duration:420,delay:240,easing:'linear',fill:'forwards'});f.onfinish=()=>sp.remove()},1550)})),80);
+  setTimeout(()=>{if(sp.isConnected)hideSplash()},4500)})();
 /* ====== هدية الترحيب ====== */
 function welcomeGift(){const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div class="bigbox">🎁</div><h3>أهلًا بيك يا ${esc(P.name)}!</h3><p>هدية الترحيب بتاعتنا ليك:</p><p><span class="coin" style="font-size:22px">+500 عملة</span></p><p class="small mute">اشتري بيها أفاتارات وكروت قوة من المتجر، وبالتوفيق!</p><button class="btn y w" id="ky">يلا نلعب</button></div>`;document.body.appendChild(d);d.querySelector('#ky').onclick=()=>d.remove()}
 
@@ -5366,7 +5401,7 @@ function pals(){const S=palSt();
   <div class="palgrid">${PALS2.map((p,i)=>{const lock=i>S.u,st=Object.keys(PGAMES).reduce((a,g)=>a+(S.s[p.id+'|'+g]||0),0);
     return`<button type="button" class="palc ${lock?'lock':''}" data-act="${lock?'pallock':'pal'}" data-arg="${p.id}" style="--a:${p.c1};--b:${p.c2}">${palAv(p)}<b>${esc(p.n)}</b><small>${lock?'🔒 اكسب '+esc(PALS2[i-1].n)+' الأول':esc(p.t)}</small><span class="palst">${'⭐'.repeat(Math.min(9,st))||'المستوى '+(i+1)}</span></button>`}).join('')}</div>
   <div class="card duvs"><h3 style="margin:0 0 4px">👥 العبهم ضد صحابك</h3><p class="small mute" style="margin:0 0 10px">المزاد وشد الحبل ضد صاحبك جنبك، أو أونلاين، أو بلوتوث، أو منافس عشوائي</p>
-   ${Object.entries(DUG).map(([k,g])=>`<div class="durow"><span class="pgi">${g.ic}</span><b>${g.n}</b><button class="btn g sm" data-act="dulocal" data-arg="${k}">📱 نفس الموبايل</button><button class="btn b sm" data-act="duon" data-arg="${k}">🌐 أونلاين</button></div>`).join('')}</div>
+   ${Object.entries(DUG).map(([k,g])=>`<div class="durow"><div class="duttl"><span class="pgi">${g.ic}</span><b>${g.n}</b></div><div class="dubtns"><button class="btn g sm" data-act="dulocal" data-arg="${k}">📱 على نفس الموبايل</button><button class="btn b sm" data-act="duon" data-arg="${k}">🌐 أونلاين وبلوتوث</button></div></div>`).join('')}</div>
   <div class="card small"><b>🎮 الألعاب:</b> ${Object.values(PGAMES).map(g=>g.ic+' '+g.n).join(' · ')}. كل رفيق بيلعب بطريقته، واكسب أي لعبة ضده عشان تفتح اللي بعده. <button class="lnk" data-act="tut" data-arg="pals">🎬 الشرح</button></div>`,'pals')}
 function palPick(id){const p=PALS2.find(x=>x.id===id);if(!p)return;const S=palSt();
   show(`<div class="palme" style="--a:${p.c1};--b:${p.c2}">${palAv(p,'big')}<h2>${esc(p.n)}</h2><small>${esc(p.t)}</small><div class="palsay">${esc(p.hi)}</div></div>
@@ -5385,14 +5420,14 @@ const palHead=(extra='')=>{const p=PG.p;return`<div class="pghd" style="--a:${p.
 const palSay=t=>`<div class="palsay sm">${palAv(PG.p,'s')}<span>${esc(t)}</span></div>`;
 const palQuip=()=>rnd(PG.p.q);
 /* ---------- 🔨 مزاد الكلمات ---------- */
-const AUR=5;
+const AUR=3;
 const palAlive=()=>{if(PG&&SCR==='pal')return true;if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}return false};
 function auNew(){PG.r=0;auRound()}
-function auRound(){if(PG.r>=AUR)return palEnd(PG.me>PG.op,PG.me+' - '+PG.op,PG.me>=PG.op+6?3:PG.me>=PG.op+3?2:1);PG.r++;const q=palQ(6);PG.q=q;PG.bid=0;PG.by=-1;PG.phase='bid';
+function auRound(){if(PG.r>=AUR)return palEnd(PG.me>PG.op,PG.me+' - '+PG.op,PG.me>=PG.op+4?3:PG.me>=PG.op+2?2:1);PG.r++;const q=palQ(6);PG.q=q;PG.bid=0;PG.by=-1;PG.phase='bid';
   const n=wordsFor(q.c,q.L).length,p=PG.p;PG.max=Math.max(2,Math.min(8,n));PG.cap=Math.max(1,Math.min(PG.max,Math.round(Math.min(n,12)*p.acc*.5*(.7+Math.random()*.6))));
   PG.who=PG.r%2?0:1;PG.say=PG.who===0?'إنت تبدأ المزاد':palQuip();auDraw();if(PG.who===1)PG.tm=setTimeout(auBot,1200+Math.random()*1000*p.spd)}
 function auDraw(){const q=PG.q;
-  show(`${palHead(` · جولة ${PG.r}/${AUR}`)}<div class="card center auq"><span class="mini">${showL(q.L)}</span><b>${esc(catOf(q.c).name)}</b><div class="aubid">${PG.bid?`آخر مزايدة: <b>${PG.bid}</b> كلمات من ${PG.by===0?'إنت':esc(PG.p.n)}`:'لسه محدش زايد'}</div></div>
+  show(`${palHead(` · جولة ${PG.r}/${AUR}`)}<div class="card center auq"><span class="mini">${showL(q.L)}</span><b>${esc(catOf(q.c).name)}</b><div class="aubid">${PG.bid?`آخر مزايدة: <b>${PG.bid}</b> ${PG.bid>2?'كلمات':'كلمة'} ${PG.by===0?'منك':'من '+esc(PG.p.n)}`:'لسه محدش زايد'}</div></div>
    ${PG.say?palSay(PG.say):''}
    ${PG.who===0?`<div class="aubtns">${[1,2,3,4,5,6,7,8].filter(x=>x>PG.bid&&x<=PG.max).slice(0,6).map(x=>`<button class="btn ${x===PG.bid+1?'y':'b'} sm" data-act="aubid" data-arg="${x}">${x}</button>`).join('')}</div>${PG.bid?`<button class="btn g w" data-act="aupass">✋ سيبهاله: يقول ${PG.bid}</button>`:''}<p class="small mute center">زايد بعدد الكلمات اللي تقدر تكتبها. اللي يرسى عليه المزاد لازم يقولهم كلهم، ولو وقع النقط تروح للتاني.</p>`:`<p class="center mute">⏳ ${esc(PG.p.n)} بيفكر…</p>`}`,'pal')}
 function auBot(){if(!palAlive()||PG.g!=='auction'||PG.phase!=='bid')return;const p=PG.p,want=Math.max(1,Math.round(PG.cap*(.6+p.bid*.55)));
@@ -5434,16 +5469,17 @@ Object.assign(A,{pals:()=>pals(),pal:id=>palPick(id),palgo:a=>palGo(a),pallock:(
 
 /* ====== 🔨🪢 المزاد وشد الحبل ضد صاحبك: أونلاين · بلوتوث · نفس الموبايل · منافس عشوائي ======
    المضيف (أو الموبايل نفسه في «نفس الموبايل») هو اللي ماسك الحسبة، والتاني بيبعت حركاته بس. */
-let DU=null;const DUG={auction:{ic:'🔨',n:'مزاد الكلمات'},tug:{ic:'🪢',n:'شد الحبل'}};const DUR=5,DUT=90;
+let DU=null;const DUG={auction:{ic:'🔨',n:'مزاد الكلمات'},tug:{ic:'🪢',n:'شد الحبل'}};const DUT=90;const duRounds=()=>{const v=P.set.duR;return [1,2,3,5].includes(+v)?+v:1+Math.floor(Math.random()*3)};
 const duSend=m=>{if(!DU||DU.local)return;if(NET.host)netAll(m);else netSend(m)};
 const duCan=i=>DU&&(DU.local||i===DU.meI);
 const duNm=i=>DU.local?esc(DU.players[i].name):i===DU.meI?'إنت':esc(DU.players[i].name);
+const duMine=i=>!DU.local&&i===DU.meI;const duTo=i=>duMine(i)?'ليك':'لـ'+esc(DU.players[i].name);
 function duQ(min){for(let t=0;t<90;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=min&&!DU.used.has(c+'|'+l)&&(t>60||!qRecent(c,l)));
   if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));DU.used.add(c+'|'+L);useMark(c,L);return{c,L}}}return{c:'animal',L:'ق'}}
 function duStart(g,how,ex){if(!DUG[g])return;stopTimers();duStop();const me={name:P.name,avatar:P.avatar,id:P.id};let players,meI=0;
   if(ex){players=ex.players;meI=ex.you}else if(how==='online'){const o=G0players()[1]||{name:'صاحبك',avatar:'🙂'};players=[me,{name:o.name,avatar:o.avatar,id:o.id,cid:o.cid}];NET.inLobby=false;addRecent(NET.lobby.slice(0,1))}
   else{const n2=str(P.set.gxp2||'',16)||'صاحبك';players=[me,{name:n2,avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂',local:true}]}
-  DU={g,local:how==='local',online:how==='online',host:ex?false:true,meI,players,sc:[0,0],used:new Set(),id:Date.now(),over:false};
+  DU={g,local:how==='local',online:how==='online',host:ex?false:true,meI,players,sc:[0,0],used:new Set(),id:Date.now(),over:false,R:NET.rm?1+Math.floor(Math.random()*3):duRounds()};
   if(DU.host){if(g==='tug'){DU.phase='play';DU.qs=Array.from({length:60},()=>duQ(5));DU.pos=0;DU.cnt=[0,0];DU.end=Date.now()+DUT*1000;DU.qi=[0,0];DU.tp=0;DU.t0=Date.now();if(DU.local)DU.tdl=Date.now()+12000}else{DU.r=0;DU.phase='';}
     if(DU.online)duSend({t:'dustart',g,you:1,players:players.map(p=>({name:p.name,avatar:p.avatar,id:p.id})),qs:DU.qs||null,id:DU.id});
     bump(g==='tug'?'tugGames':'aucGames');
@@ -5452,11 +5488,11 @@ function duStart(g,how,ex){if(!DUG[g])return;stopTimers();duStop();const me={nam
   save()}
 function duStop(){if(DU){DU.over=true;clearInterval(DU.iv);clearTimeout(DU.tm)}}
 /* --- اللي بيتبعت للتاني (الحالة كلها) --- */
-const duPub=()=>{const s={g:DU.g,sc:DU.sc,r:DU.r,q:DU.q,bid:DU.bid,by:DU.by,turn:DU.turn,max:DU.max,phase:DU.phase,doer:DU.doer,words:DU.words,left:DU.dl?Math.max(0,DU.dl-Date.now()):0,res:DU.res,pos:DU.pos,cnt:DU.cnt,tleft:DU.end?Math.max(0,DU.end-Date.now()):0,id:DU.id};return s};
+const duPub=()=>{const s={g:DU.g,R:DU.R,sc:DU.sc,r:DU.r,q:DU.q,bid:DU.bid,by:DU.by,turn:DU.turn,max:DU.max,phase:DU.phase,doer:DU.doer,words:DU.words,left:DU.dl?Math.max(0,DU.dl-Date.now()):0,res:DU.res,pos:DU.pos,cnt:DU.cnt,tleft:DU.end?Math.max(0,DU.end-Date.now()):0,id:DU.id};return s};
 function duSync(){if(!DU)return;if(DU.online&&DU.host)duSend({t:'dust',s:duPub()});duDraw()}
 function duApply(s){if(!DU||DU.host)return;if(s.g!==DU.g)return;const was=DU.phase+'|'+DU.r+'|'+DU.turn+'|'+DU.doer;
   const keepW=DU.phase==='do'&&s.phase==='do'&&(DU.words||[]).length>(s.words||[]).length?DU.words:null;
-  (DU.g==='tug'?['sc','phase','res','pos','cnt']:['sc','r','q','bid','by','turn','max','phase','doer','words','res','pos','cnt']).forEach(k=>DU[k]=s[k]);if(keepW)DU.words=keepW;DU.dl=s.left?Date.now()+s.left:0;DU.end=s.tleft?Date.now()+s.tleft:DU.end;
+  (DU.g==='tug'?['sc','phase','res','pos','cnt']:['R','sc','r','q','bid','by','turn','max','phase','doer','words','res','pos','cnt']).forEach(k=>DU[k]=s[k]);if(keepW)DU.words=keepW;DU.dl=s.left?Date.now()+s.left:0;DU.end=s.tleft?Date.now()+s.tleft:DU.end;
   if(DU.phase!=='end')duDraw()}
 /* --- الحركات: المضيف بينفذها، التاني بيبعتها --- */
 function duAct(a,i){if(!DU||DU.over)return;if(i==null)i=DU.local?(DU.g==='auction'?(DU.phase==='do'?DU.doer:DU.turn):DU.tp):DU.meI;
@@ -5470,7 +5506,7 @@ function duAct(a,i){if(!DU||DU.over)return;if(i==null)i=DU.local?(DU.g==='auctio
     if(a.k==='pull'){const p=a.f?3:2;DU.pos+=i===0?p:-p;DU.cnt[i]++;if(DU.local){DU.tp=1-DU.tp;DU.qi[0]++;DU.tdl=Date.now()+12000}return Math.abs(DU.pos)>=10?duTgFin():duSync()}
     if(a.k==='skip'){DU.pos+=i===0?-1:1;if(DU.local){DU.tp=1-DU.tp;DU.qi[0]++;DU.tdl=Date.now()+12000}return Math.abs(DU.pos)>=10?duTgFin():duSync()}}}
 /* --- 🔨 المزاد --- */
-function duAuRound(){if(!DU||DU.over)return;if(DU.r>=DUR)return duFin();DU.r++;const q=duQ(6);DU.q=q;const n=wordsFor(q.c,q.L).length;DU.max=Math.max(2,Math.min(8,n));DU.bid=0;DU.by=-1;DU.turn=DU.r%2?0:1;DU.phase='bid';DU.words=[];DU.res=null;DU.dl=0;DU.doer=-1;duSync()}
+function duAuRound(){if(!DU||DU.over)return;if(DU.r>=DU.R)return duFin();DU.r++;const q=duQ(6);DU.q=q;const n=wordsFor(q.c,q.L).length;DU.max=Math.max(2,Math.min(8,n));DU.bid=0;DU.by=-1;DU.turn=DU.r%2?0:1;DU.phase='bid';DU.words=[];DU.res=null;DU.dl=0;DU.doer=-1;duSync()}
 function duAuRes(ok){if(DU.phase!=='do')return;const pts=DU.bid,w=ok?DU.doer:1-DU.doer;DU.sc[w]+=pts;DU.phase='res';DU.dl=0;DU.res={ok,doer:DU.doer,pts};duSync();clearTimeout(DU.tm);DU.tm=setTimeout(duAuRound,2600)}
 /* --- 🪢 شد الحبل --- */
 function duTgFin(){if(!DU||DU.done)return;DU.done=1;duFin()}
@@ -5484,7 +5520,7 @@ function duLoop(){clearInterval(DU.iv);DU.iv=setInterval(()=>{if(!DU||DU.over)re
 /* --- الرسم --- */
 const duAv=i=>i===DU.meI?avHTML(P,'s'):`<span class="av s">${avIn(DU.players[i].avatar)}</span>`;
 const duHead=()=>{const m=DU.local?0:DU.meI,o=1-m,s=DU.g==='tug'?DU.cnt:DU.sc;
-  return`<div class="pghd duhd"><span class="pgme">${duAv(m)}<b>${s[m]}</b></span><span class="pgvs">${DUG[DU.g].ic} ${DUG[DU.g].n}${DU.g==='auction'&&DU.r?` · جولة ${DU.r}/${DUR}`:''}</span><span class="pgop"><b>${s[o]}</b>${duAv(o)}</span></div>`};
+  return`<div class="pghd duhd"><span class="pgme">${duAv(m)}<b>${s[m]}</b></span><span class="pgvs">${DUG[DU.g].ic} ${DUG[DU.g].n}${DU.g==='auction'&&DU.r?` · جولة ${DU.r}/${DU.R}`:''}</span><span class="pgop"><b>${s[o]}</b>${duAv(o)}</span></div>`};
 function duRope(){const m=DU.local?0:DU.meI,x=Math.max(-10,Math.min(10,m===0?DU.pos:-DU.pos)),o=1-m;
   return`<svg viewBox="0 0 300 90" class="tgsvg"><line x1="150" y1="8" x2="150" y2="82" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/><rect x="90" y="70" width="4" height="14" fill="#e11d48"/><rect x="206" y="70" width="4" height="14" fill="#16a34a"/>
   <g style="transform:translateX(${x*4}px);transition:transform .45s cubic-bezier(.3,1.5,.5,1)"><path d="M40 45Q150 ${48+Math.abs(x)} 260 45" stroke="#a16207" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M40 45Q150 ${48+Math.abs(x)} 260 45" stroke="#fcd34d" stroke-width="2" stroke-dasharray="6 7" fill="none"/><circle cx="150" cy="${47+Math.abs(x)/2}" r="8" fill="#e11d48" stroke="#fff" stroke-width="2"/>
@@ -5496,15 +5532,15 @@ function duDraw(full){if(!DU||DU.phase==='end')return;const k=[DU.phase,DU.r,DU.
   const h=$('.duhd');if(h)h.outerHTML=duHead();
   if(DU.g==='tug'){const r=$('#durope');if(r)r.innerHTML=duRope()}
   else{const w=$('#auw');if(w)w.innerHTML=(DU.words||[]).map(x=>`<span class="auwd ${DU.doer===DU.meI||DU.local?'me':''}">${esc(x)}</span>`).join('');const b=$('#dubid');if(b)b.innerHTML=duBidTxt()}}
-const duBidTxt=()=>DU.bid?`آخر مزايدة: <b>${DU.bid}</b> كلمات من ${duNm(DU.by)}`:'لسه محدش زايد';
+const duBidTxt=()=>DU.bid?`آخر مزايدة: <b>${DU.bid}</b> ${DU.bid>2&&DU.bid<11?'كلمات':'كلمة'} ${duMine(DU.by)?'منك':'من '+esc(DU.players[DU.by].name)}`:'لسه محدش زايد';
 function duFull(){const q=DU.q;let body='';
   if(DU.g==='auction'){
     if(!q)return show(`${duHead()}<p class="center mute" id="duw">⏳ بنجهّز…</p>`,'du');
     const qc=`<div class="card center auq"><span class="mini">${showL(q.L)}</span><b>${esc(catOf(q.c).name)}</b><div class="aubid" id="dubid">${duBidTxt()}</div></div>`;
     if(DU.phase==='bid'){body=qc+(duCan(DU.turn)?`${DU.local?`<p class="center"><b>🎯 دور ${esc(DU.players[DU.turn].name)}</b></p>`:''}<div class="aubtns">${[1,2,3,4,5,6,7,8].filter(x=>x>DU.bid&&x<=DU.max).map(x=>`<button class="btn ${x===DU.bid+1?'y':'b'} sm" data-act="dubid" data-arg="${x}">${x}</button>`).join('')}</div>${DU.bid?`<button class="btn g w" data-act="dupass">✋ سيبهاله: ${DU.local?esc(DU.players[DU.by].name):'هو'} يقول ${DU.bid}</button>`:''}<p class="small mute center">زايد بعدد الكلمات اللي تقدر تكتبها (لحد ${DU.max}). اللي يرسى عليه المزاد لازم يقولهم كلهم، ولو وقع النقط تروح للتاني.</p>`:`<p class="center mute">⏳ ${esc(DU.players[DU.turn].name)} بيفكر يزايد ولا لأ…</p>`)}
-    else if(DU.phase==='do'){body=qc.replace('<div class="aubid" id="dubid">'+duBidTxt()+'</div>',`<div class="aubid">${duNm(DU.doer)} لازم ${DU.doer===DU.meI&&!DU.local?'تقول':'يقول'} <b>${DU.bid}</b> كلمات · <span id="dut">${Math.max(0,Math.ceil((DU.dl-Date.now())/1000))}</span> ث</div>`)+`<div class="auwords" id="auw">${(DU.words||[]).map(x=>`<span class="auwd me">${esc(x)}</span>`).join('')}</div>`+
+    else if(DU.phase==='do'){body=qc.replace('<div class="aubid" id="dubid">'+duBidTxt()+'</div>',`<div class="aubid">${duMine(DU.doer)?'لازم تقول':esc(DU.players[DU.doer].name)+' لازم يقول'} <b>${DU.bid}</b> ${DU.bid>2?'كلمات':'كلمة'} · <span id="dut">${Math.max(0,Math.ceil((DU.dl-Date.now())/1000))}</span> ث</div>`)+`<div class="auwords" id="auw">${(DU.words||[]).map(x=>`<span class="auwd me">${esc(x)}</span>`).join('')}</div>`+
       (duCan(DU.doer)?`<form id="duf" class="row" style="flex-wrap:nowrap" autocomplete="off"><input type="text" id="dui" maxlength="30" style="flex:1" placeholder="${DU.local?esc(DU.players[DU.doer].name)+': ':''}كلمة بحرف ${showL(q.L)}…" enterkeyhint="send"><button class="btn y">✓</button></form><p class="small mute" id="dum"></p><button class="lnk" data-act="dugive">🏳 مش هقدر أكمّل</button>`:`<p class="center mute">✍️ ${esc(DU.players[DU.doer].name)} بيكتب…</p>`)}
-    else if(DU.phase==='res'&&DU.res){const r=DU.res,who=r.ok?r.doer:1-r.doer;body=qc+`<div class="auwords" id="auw">${(DU.words||[]).map(x=>`<span class="auwd me">${esc(x)}</span>`).join('')}</div><div class="card center"><div style="font-size:40px">${r.ok?'✅':'💥'}</div><b>${r.ok?`${duNm(r.doer)} قال ${r.pts} كلمات`:`${duNm(r.doer)} ماكملش ${r.pts}`}</b><p class="small mute" style="margin:4px 0 0">+${r.pts} لـ${duNm(who)}</p></div>`}
+    else if(DU.phase==='res'&&DU.res){const r=DU.res,who=r.ok?r.doer:1-r.doer;body=qc+`<div class="auwords" id="auw">${(DU.words||[]).map(x=>`<span class="auwd me">${esc(x)}</span>`).join('')}</div><div class="card center"><div style="font-size:40px">${r.ok?'✅':'💥'}</div><b>${r.ok?(duMine(r.doer)?`قلت ${r.pts} ${r.pts>2?'كلمات':'كلمة'} 👏`:`${esc(DU.players[r.doer].name)} قال ${r.pts} ${r.pts>2?'كلمات':'كلمة'}`):(duMine(r.doer)?`مقدرتش تكمّل ${r.pts}`:`${esc(DU.players[r.doer].name)} مقدرش يكمّل ${r.pts}`)}</b><p class="small mute" style="margin:4px 0 0">+${r.pts} ${r.pts>2?'نقط':'نقطة'} ${duTo(who)}</p></div>`}
     else body=`<p class="center mute">⏳</p>`}
   else{const me=DU.local?DU.tp:DU.meI,qq=DU.qs[DU.local?DU.qi[0]%DU.qs.length:DU.qi[me]%DU.qs.length]||{c:'animal',L:'ق'};DU.q=qq;
     body=`<div class="card tgbox" id="durope">${duRope()}</div>${DU.local?`<p class="center" style="margin:4px 0"><b>🎯 دور ${esc(DU.players[DU.tp].name)}</b> · <span id="dut">12</span> ث</p>`:''}
@@ -5547,9 +5583,11 @@ Object.assign(A,{
   dubid:n=>duAct({k:'bid',n:+n}),dupass:()=>duAct({k:'pass'}),dugive:()=>ask('هتستسلم؟','النقط هتروح للتاني.',()=>duAct({k:'give'})),
   duskip:()=>{if(!DU||DU.g!=='tug')return;duAct({k:'skip'});if(DU.online&&!DU.local){DU.qi[DU.meI]++;duNextQ()}else duDraw(true)},
   duquit:()=>ask('انسحاب؟',DU&&DU.local?'الماتش هيخلص.':'لو انسحبت صاحبك هيكسب.',()=>{if(!DU)return home();if(DU.online)duSend({t:'duquit'});duStop();DU=null;home()}),
-  dulocal:g=>{if(!DUG[g])return;const d=document.createElement('div');d.className='cover askc';d.innerHTML=`<div class="card"><h3>📱 ${DUG[g].ic} ${DUG[g].n} على نفس الموبايل</h3><div class="mlab">اسم صاحبك</div><input type="text" id="dup2" maxlength="16" value="${esc(P.set.gxp2||'')}" placeholder="مثلًا: أحمد" autocomplete="off"><p class="small mute">${g==='tug'?'كل واحد ليه دور يجاوب فيه في 12 ثانية، وكل إجابة صح بتشد الحبل ناحيته.':'بتزايدوا بالدور، واللي يرسى عليه المزاد يكتب الكلمات.'}</p><div class="grid2"><button class="btn y" data-x="go">يلا</button><button class="btn g" data-x="x">إلغاء</button></div></div>`;
-    document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='go'){P.set.gxp2=str(($('#dup2')||{}).value||'',16).trim();save()}d.remove();if(b.dataset.x==='go')duStart(g,'local')})},
-  duon:g=>{if(DUG[g])friendPick(g)}});
+  dulocal:g=>{if(!DUG[g])return;const d=document.createElement('div');d.className='cover askc';d.innerHTML=`<div class="card"><h3>📱 ${DUG[g].ic} ${DUG[g].n} على نفس الموبايل</h3><div class="mlab">اسم صاحبك</div><input type="text" id="dup2" maxlength="16" value="${esc(P.set.gxp2||'')}" placeholder="مثلًا: أحمد" autocomplete="off"><p class="small mute">${g==='tug'?'كل واحد ليه دور يجاوب فيه في 12 ثانية، وكل إجابة صح بتشد الحبل ناحيته.':'بتزايدوا بالدور، واللي يرسى عليه المزاد يكتب الكلمات.'}</p>${g==='auction'?duRChips():''}<div class="grid2"><button class="btn y" data-x="go">يلا</button><button class="btn g" data-x="x">إلغاء</button></div></div>`;
+    document.body.appendChild(d);d.addEventListener('click',e=>{const c=e.target.closest('[data-dr]');if(c){P.set.duR=c.dataset.dr;save();d.querySelectorAll('[data-dr]').forEach(x=>x.classList.toggle('on',x===c));return}const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='go'){P.set.gxp2=str(($('#dup2')||{}).value||'',16).trim();save()}d.remove();if(b.dataset.x==='go')duStart(g,'local')})},
+  duon:g=>{if(!DUG[g])return;if(g!=='auction')return friendPick(g);const d=document.createElement('div');d.className='cover askc';d.innerHTML=`<div class="card"><h3>🔨 مزاد الكلمات أونلاين</h3>${duRChips()}<p class="small mute">ضد منافس عشوائي عدد الجولات بيتختار عشوائي (من 1 لـ3).</p><div class="grid2"><button class="btn y" data-x="go">كمّل</button><button class="btn g" data-x="x">إلغاء</button></div></div>`;
+    document.body.appendChild(d);d.addEventListener('click',e=>{const c=e.target.closest('[data-dr]');if(c){P.set.duR=c.dataset.dr;save();d.querySelectorAll('[data-dr]').forEach(x=>x.classList.toggle('on',x===c));return}const b=e.target.closest('[data-x]');if(!b)return;d.remove();if(b.dataset.x==='go')friendPick(g)})}});
+function duRChips(){const v=String(P.set.duR||'r');return`<div class="mlab">عدد الجولات</div><div class="chips">${[['r','🎲 عشوائي'],['1','1'],['2','2'],['3','3'],['5','5']].map(([k,t])=>`<button type="button" class="chip ${v===k?'on':''}" data-dr="${k}">${t}</button>`).join('')}</div>`}
 
 /* ====== ⚡ التحديث الحي (من غير APK) ======
    كل نسخة بتتحط على GitHub (فرع live): version.json + live.html (اللعبة كلها في ملف واحد).
