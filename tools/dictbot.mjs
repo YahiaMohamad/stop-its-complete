@@ -31,10 +31,12 @@ const CATS = {}; for (const m of HTML.matchAll(/\['(\w+)','([^']+)',G\d,(?:'(\w+
 let HINTS = {}; try { const i = HTML.indexOf('const HINTS={'), j = HTML.indexOf('};', i); HINTS = new Function('return ' + HTML.slice(i + 12, j + 1))() } catch (e) { console.log('hints?', e.message) }
 const IDX = {}; for (const d in D) IDX[d] = new Set(D[d].split('،').map(key));
 
+const BIG = {};
 const rd = (f, def) => { try { return JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')) } catch (e) { return def } };
 const wr = (f, o) => fs.writeFileSync(path.join(OUT, f), JSON.stringify(o, null, f === 'extra.json' ? 0 : 1));
 fs.mkdirSync(OUT, { recursive: true });
 const extra = rd('extra.json', { v: '', words: {} });
+try { const b = rd('big.json', { words: {} }).words || {}; for (const d in b) BIG[d] = new Set(String(b[d]).split('،').map(key)) } catch (e) { }
 const queue = rd('queue.json', {});        // c|k -> {c,d,w,how:[],ids:[],tries,first}
 const log = rd('log.json', []);
 const status = { at: new Date().toISOString(), sources: {}, got: 0, approved: 0, rejected: 0, pending: 0 };
@@ -74,10 +76,11 @@ async function sheetIn() {
 
 /* ---------- 2) المراجعة ---------- */
 const hasHint = (d, t) => { const h = HINTS[d] || []; const n = norm(t || ''); return h.some(x => n.includes(norm(x))) };
+let AIOK = null;
 async function judge(c, w) {
-  if (!CLOUD) return null;
-  try { const j = await J(CLOUD, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'judge', cat: CATS[c].name, w, L: '', id: BOT }) }, 30000); mark('ai', !!j.ok, j.err); return j.ok ? !!j.v : null }
-  catch (e) { mark('ai', false, e.message); return null }
+  if (!CLOUD || AIOK === false) return null;
+  try { const j = await J(CLOUD, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'judge', cat: CATS[c].name, w, L: '', id: BOT }) }, 55000); mark('ai', !!j.ok, j.err); if (j.ok) AIOK = true; return j.ok ? !!j.v : null }
+  catch (e) { mark('ai', false, e.message); if (AIOK === null) AIOK = false; return null }
 }
 async function wikiEv(d, w) {
   const k = key(w), vars = [...new Set([w, w.replace(/ه$/, 'ة'), w.replace(/ة$/, 'ه'), isArt(w) ? w.slice(2) : 'ال' + w])];
@@ -98,6 +101,10 @@ async function webEv(c, d, w) {
   const score = snips => snips.filter(s => { const n = norm(s); return n.includes(norm(w)) && words.some(h => n.includes(norm(h))) }).length;
   let best = 0;
   try { const h = await (await F('https://html.duckduckgo.com/html/?kl=xa-ar&q=' + encodeURIComponent(qs), {}, 15000)).text(); const sn = [...h.matchAll(/class="result__(?:a|snippet)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => strip(m[1])); best = Math.max(best, score(sn)); mark('duckduckgo', sn.length > 0, sn.length ? '' : 'no results/blocked') } catch (e) { mark('duckduckgo', false, e.message) }
+  try { // بحث في نصوص ويكيبيديا كلها: مقالات فيها الكلمة جنب نوع الخانة
+    const j = await J('https://ar.wikipedia.org/w/api.php?format=json&action=query&list=search&srlimit=20&srprop=snippet&srsearch=' + encodeURIComponent(`"${w}" ${cn}`), {}, 15000);
+    const sn = ((j.query || {}).search || []).map(x => strip(x.title + ' ' + x.snippet)); best = Math.max(best, score(sn)); mark('wikisearch', true) } catch (e) { mark('wikisearch', false, e.message) }
+  if (best < 2) try { const h = await (await F('https://www.mojeek.com/search?lb=ar&q=' + encodeURIComponent(qs), { headers: { 'Accept-Language': 'ar,en;q=0.5' } }, 15000)).text(); const sn = [...h.matchAll(/<li[^>]*>\s*<a[^>]*class="ob"[\s\S]*?<\/li>/g)].map(m => strip(m[0])); best = Math.max(best, score(sn)); mark('mojeek', sn.length > 0, sn.length ? '' : 'no results/blocked') } catch (e) { mark('mojeek', false, e.message) }
   if (best < 2) try { const h = await (await F('https://www.bing.com/search?setlang=ar&cc=EG&q=' + encodeURIComponent(qs), { headers: { 'Accept-Language': 'ar-EG,ar;q=0.9' } }, 15000)).text(); const sn = [...h.matchAll(/<li class="b_algo"[\s\S]*?<\/li>/g)].map(m => strip(m[0])); best = Math.max(best, score(sn)); mark('bing', sn.length > 0, sn.length ? '' : 'no results/blocked') } catch (e) { mark('bing', false, e.message) }
   return best;
 }
@@ -107,12 +114,13 @@ async function review(x) {
   const d = x.d, w = x.w;
   if (!okWord(w)) return { v: 'no', why: 'شكل الكلمة مش سليم' };
   if (have(d, w)) return { v: 'dup' };
+  if (BIG[d] && BIG[d].has(key(w))) return { v: 'yes', why: 'موجودة في القاموس الكبير (ويكي بيانات)' };
   const [ai, wk, web] = await Promise.all([judge(x.c, w), wikiEv(d, w), webEv(x.c, d, w)]);
   const votes = x.ids.length, ev = wk + (web >= 2 ? 1 : 0) + (web >= 4 ? 1 : 0);
   const why = `ذكاء:${ai === null ? '—' : ai ? '✓' : '✗'} مصادر:${wk} نت:${web} لاعيبة:${votes}`;
   if (ai === true && (ev >= 1 || votes >= 2)) return { v: 'yes', why };
   if (ai === true && x.tries >= 2) return { v: 'yes', why: why + ' (الذكاء وافق تاني مرة)' };
-  if (ai === null && (ev >= 2 || (ev >= 1 && votes >= 3))) return { v: 'yes', why: why + ' (من غير ذكاء)' };
+  if (ai === null && (ev >= 2 || (ev >= 1 && (votes >= 2 || x.tries >= 2)))) return { v: 'yes', why: why + ' (من غير ذكاء)' };
   if (ai === false && ev >= 2 && votes >= 2) return { v: 'yes', why: why + ' (المصادر غلبت)' };
   if (ai === false && ev === 0) return { v: 'no', why };
   if (x.tries >= 5) return { v: ev >= 1 ? 'yes' : 'no', why: why + ' (آخر محاولة)' };
