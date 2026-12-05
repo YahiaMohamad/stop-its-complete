@@ -56,7 +56,7 @@ const Q = {
   house: [sub('Q14745') + ` ${sl}`, sub('Q212920') + ` ${sl}`]
 };
 
-async function sparql(where, ms = 70000) {
+async function sparql(where, ms = 62000) {
   const q = `SELECT DISTINCT ?l WHERE { ${where} ?i rdfs:label ?l. FILTER(lang(?l)='ar') } LIMIT 25000`;
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   try {
@@ -68,21 +68,28 @@ async function sparql(where, ms = 70000) {
 const clean = w => String(w).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[،,].*$/, '').replace(/\s+/g, ' ').trim();
 const good = w => /^[ء-غف-ي ]{2,28}$/.test(w) && w.split(' ').length <= 3 && !/^(قائمة|تصنيف|بوابة|ويكي)/.test(w);
 
+const T0 = Date.now(), BUDGET = +(process.env.GROW_MIN || 32) * 60000;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  const prev = (() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'big.json'), 'utf8')).words || {} } catch (e) { return {} } })();
   const words = {}, meta = { v: new Date().toISOString(), cats: {} };
-  for (const d of Object.keys(Q)) {
+  const pm = (() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'big-meta.json'), 'utf8')).cats || {} } catch (e) { return {} } })();
+  // الخانات اللي لسه متجمعتش (أو وقتها خلص المرة اللي فاتت) الأول
+  const order = Object.keys(Q).sort((a, b) => (prev[a] && !pm[a]?.skipped ? 1 : 0) - (prev[b] && !pm[b]?.skipped ? 1 : 0));
+  for (const d of order) {
     if (!D[d]) { meta.cats[d] = { err: 'مفيش خانة بالاسم ده' }; continue }
     const base = new Set(D[d].split('،').map(key)), got = new Map(); let errs = [], qs = [];
+    if (Date.now() - T0 > BUDGET) { if (prev[d]) words[d] = prev[d]; meta.cats[d] = { skipped: 'الوقت خلص، هيكمل المرة الجاية', kept: !!prev[d] }; continue }
     for (const w of Q[d]) {
+      if (Date.now() - T0 > BUDGET) { errs.push('time'); break }
       for (let a = 0; a < 2; a++) {
         try { const L = (await sparql(w)).map(clean).filter(good); let n = 0; L.forEach(x => { const k = key(x); if (k.length >= 2 && !base.has(k) && !got.has(k)) { got.set(k, x); n++ } }); qs.push({ q: w.slice(0, 70), n, s: L.slice(0, 12).join('، ') }); break }
-        catch (e) { if (a) errs.push(e.message); await new Promise(r => setTimeout(r, 4000)) }
+        catch (e) { if (a || /abort/i.test(e.message)) { errs.push(e.message); break } await new Promise(r => setTimeout(r, 4000)) }
       }
       await new Promise(r => setTimeout(r, 1200));
     }
     const arr = [...got.values()].slice(0, 30000);
-    if (arr.length) words[d] = arr.join('،');
+    if (arr.length) words[d] = arr.join('،'); else if (prev[d]) words[d] = prev[d];
     meta.cats[d] = { base: base.size, added: arr.length, x: +((base.size + arr.length) / base.size).toFixed(1), errs, qs };
     console.log(d, base.size, '+', arr.length, errs.join(' | '));
   }

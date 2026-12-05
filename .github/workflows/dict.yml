@@ -39,8 +39,8 @@ jobs:
 
       - name: Big dictionary from Wikidata (weekly, first time, or when the builder changes)
         run: |
-          if [ ! -f dictdata/big.json ] || [ "$(date -u +%u%H)" = "503" ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            node tools/dictgrow.mjs dictdata || echo "grow failed (keeping the old one)"
+          if [ ! -f dictdata/big.json ] || grep -q skipped dictdata/big-meta.json 2>/dev/null || [ "$(date -u +%u%H)" = "503" ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            GROW_MIN=30 node tools/dictgrow.mjs dictdata || echo "grow failed (keeping the old one)"
           fi
 
       - name: Review players' words
