@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T11:26:21.243Z",
+ "at": "2026-12-05T11:58:57.316Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -16,14 +16,14 @@
    "fail": 4,
    "last": "no results/blocked"
   },
+  "wikidata": {
+   "ok": 4,
+   "fail": 0
+  },
   "bing": {
    "ok": 0,
    "fail": 4,
    "last": "no results/blocked"
-  },
-  "wikidata": {
-   "ok": 4,
-   "fail": 0
   },
   "ar.wikipedia.org": {
    "ok": 4,
@@ -40,7 +40,7 @@
   "ai": {
    "ok": 0,
    "fail": 4,
-   "last": "This operation was aborted"
+   "last": "ai"
   }
  },
  "got": 0,
