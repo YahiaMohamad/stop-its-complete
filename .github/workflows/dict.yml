@@ -1,0 +1,56 @@
+name: Dictionary bot (auto review + big dictionary)
+
+# كل ساعة: يراجع الكلمات اللي اللاعيبة بعتوها ويعتمد الصح تلقائي (من غير تدخل)
+# كل أسبوع (أو أول مرة): يبني القاموس الكبير من ويكي بيانات
+# النتيجة على فرع dict، واللعبة بتسحبها لوحدها عند كل اللاعيبة
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/dictbot.mjs', 'tools/dictgrow.mjs', '.github/workflows/dict.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dict-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Get the dict branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git clone -q --depth 1 -b dict "$URL" dictdata 2>/dev/null; then
+            mkdir -p dictdata && cd dictdata && git init -q -b dict && git remote add origin "$URL"
+          fi
+
+      - name: Big dictionary from Wikidata (weekly, first time, or when the builder changes)
+        run: |
+          if [ ! -f dictdata/big.json ] || [ "$(date -u +%u%H)" = "503" ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node tools/dictgrow.mjs dictdata || echo "grow failed (keeping the old one)"
+          fi
+
+      - name: Review players' words
+        run: node tools/dictbot.mjs dictdata
+
+      - name: Publish
+        run: |
+          cd dictdata
+          git config user.name "dict-bot"
+          git config user.email "dict-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "قاموس: $(date -u +%Y-%m-%dT%H:%M)" || { echo "no changes"; exit 0; }
+          git push -q origin HEAD:dict

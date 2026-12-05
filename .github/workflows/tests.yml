@@ -32,6 +32,8 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/live.js
       - name: Play companions + no repeated questions test
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/pals.js
+      - name: Live dictionary (auto-approved words + big dictionary)
+        run: NODE_PATH=/tmp/pw/node_modules node tests/online/dict.js
       - name: Smoke test (all screens)
         run: NODE_PATH=/tmp/pw/node_modules node tests/smoke.js
         continue-on-error: true

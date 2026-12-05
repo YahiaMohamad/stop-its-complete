@@ -1682,6 +1682,22 @@ body.kb main{padding-bottom:calc(var(--kb,0px) + 30px)}
 .pod{min-width:0}.pod b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:600px){.gxwrap,.wdwrap{max-width:max(440px,min(700px,calc(100dvh - 330px)))}.gxc .gxL{font-size:clamp(30px,4.6vw,50px)}.gxc .gxC{font-size:clamp(12px,1.7vw,17px)}.gxw{font-size:13px!important}.wdk{max-width:60px;height:56px;font-size:24px}.wdk.bk{max-width:84px}}
 html.fs2 .wdkb .wdk,html.fs3 .wdkb .wdk{font-size:17px;padding:0}
+/* كيبورد حزّر فزّر = نفس كيبورد الموبايل (Gboard عربي): نفس الترتيب ونفس الشكل */
+.wdkb{direction:ltr;background:#eeeeee!important;padding:8px 4px 10px;border-radius:14px;gap:8px}
+.wdkr{gap:5px;direction:ltr}
+.wdkb .wdk{height:50px;max-width:none;min-width:0;border-radius:9px;box-shadow:none!important;font-family:'Noto Naskh Arabic','Noto Sans Arabic',system-ui,sans-serif;font-weight:400;font-size:22px;overflow:visible;line-height:1;padding:0 0 3px}
+.wdkb:not(.kbs) .wdk:not(.g):not(.y):not(.r):not(.ok):not(.bk){background:#fff;color:#1f1f1f}
+.wdkb .wdk.bk{flex:1;background:#d3e4d4!important;color:#1f1f1f}
+.wdkb .wdkr4{gap:6px}
+.wdkb .wdk.sp{flex:5;background:#fff!important;color:#444;font-size:16px;font-family:inherit;font-weight:700}
+.wdkb .wdk.wide.ok{flex:1.6;max-width:none;background:#d3e4d4;color:#1f1f1f;border-radius:30px}
+:root[data-dark] .wdkb{background:#1b1b1b!important}
+:root[data-dark] .wdkb:not(.kbs) .wdk:not(.g):not(.y):not(.r):not(.ok):not(.bk),:root[data-dark] .wdkb .wdk.sp{background:#3b3b3b!important;color:#f1f1f1}
+:root[data-dark] .wdkb .wdk.bk,:root[data-dark] .wdkb .wdk.wide.ok{background:#3f5a43!important;color:#e9f5ea}
+.wdkb.kbs .wdk.sp{background:var(--ka)!important;color:var(--kf)}
+html.fs2 .wdkb .wdk,html.fs3 .wdkb .wdk{font-size:19px}
+body[data-scr=wordle] #fbb{display:none}
+@media(min-width:600px){.wdkb .wdk{height:58px;font-size:28px}}
 </style>
 </head>
 <body>
@@ -1910,7 +1926,9 @@ const starts=(a,L)=>{const n=norm(a),l=norm(L);return isArt(a)?n[2]===l:n[0]===l
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 CATS.forEach(c=>{if(!c.d&&D[c.id])c.b=c.id});
 /* الفهارس بتتبني وقت ما تتطلب بس (بدل ما كلها تتبني مع فتح اللعبة) */
-const IDX=new Proxy({},{get(t,k){if(typeof k!=='string')return t[k];if(!(k in t)&&D[k]){const m=new Map();D[k].split('،').forEach(w=>m.set(key(w),w.trim()));t[k]=m}return t[k]}});
+const XW={},IDXT={};// XW: كلمات القاموس الحي والقاموس الكبير (للقبول بس، مش للأسئلة ولا للكمبيوتر)
+const IDX=new Proxy(IDXT,{get(t,k){if(typeof k!=='string')return t[k];if(!(k in t)&&D[k]){const m=new Map();D[k].split('،').forEach(w=>m.set(key(w),w.trim()));(XW[k]||[]).forEach(w=>{const kk=key(w);if(kk.length>=2&&!m.has(kk))m.set(kk,w)});t[k]=m}return t[k]}});
+function idxAdd(d,arr){if(!D[d]||!arr||!arr.length)return 0;arr=arr.map(w=>String(w).trim()).filter(w=>w.length>=2&&w.length<=40);(XW[d]=XW[d]||[]).push(...arr);const m=IDXT[d];if(m)arr.forEach(w=>{const kk=key(w);if(kk.length>=2&&!m.has(kk))m.set(kk,w)});if(typeof WDSET!=='undefined')WDSET=null;return arr.length}
 const catOf=id=>CATS.find(c=>c.id===id)||P.customCats.find(c=>c.id===id)||(typeof NET!=='undefined'&&NET.tmpCats.find(c=>c.id===id))||{id,name:String(id),group:G6};
 /* الإشعارات بقت طابور: كل إشعار بياخد وقته، والجديد مبيمسحش القديم */
 const TQ=[];let tOn=false;
@@ -2120,7 +2138,7 @@ function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HAR
 let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
-function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;SCR=name;const mn=app();mn.innerHTML=html;mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}window.scrollTo(0,0)}
+function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;SCR=name;document.body.dataset.scr=name;const mn=app();mn.innerHTML=html;mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}window.scrollTo(0,0)}
 
 let TDT='';
 function home(){
@@ -3410,8 +3428,8 @@ async function cloudPull(){if(!CLOUD_URL)return;if(P.cloudAt&&Date.now()-P.cloud
   try{const r=await fetch(CLOUD_URL+'?words=1');const j=await r.json();const w=j.words||{};let n=0;P.shared={};
     for(const c in w){if(!catOf(c))continue;P.shared[c]=(w[c]||[]).slice(0,3000).map(x=>String(x).slice(0,40));n+=P.shared[c].length}P.cloudAt=Date.now();save();if(n)console.log('shared words',n)}catch(e){}}
 /* كل كلمة بتتقبل (اعتراض، بحث، قبول اللاعبين) بتتسجل وتتشارك */
-function reportWord(c,word){const k=key(word);if(!k||k.length<2)return;P.wq=P.wq||[];if(!P.wq.some(x=>x.c===c&&x.k===k))P.wq.push({c,k,w:String(word).trim().slice(0,40),how:'objection'});save();try{cloudFlush()}catch(e){}}
-function shareWord(c,word,how){const k=key(word);if(!k||k.length<2)return;P.learned[c]=P.learned[c]||[];if(!P.learned[c].includes(k))P.learned[c].push(k);
+function reportWord(c,word){const k=key(word);if(!k||k.length<2)return;botQ(c,word,'objection');P.wq=P.wq||[];if(!P.wq.some(x=>x.c===c&&x.k===k))P.wq.push({c,k,w:String(word).trim().slice(0,40),how:'objection'});save();try{cloudFlush()}catch(e){}}
+function shareWord(c,word,how){const k=key(word);if(!k||k.length<2)return;if(how!=='players')botQ(c,word,how);P.learned[c]=P.learned[c]||[];if(!P.learned[c].includes(k))P.learned[c].push(k);
   P.wq=P.wq||[];if(!P.wq.some(x=>x.c===c&&x.k===k))P.wq.push({c,k,w:String(word).trim().slice(0,40),how});save();cloudFlush()}
 /* تبادل القاموس مباشرة مع اللاعبين اللي بتلعب معاهم أونلاين */
 const wordsPack=()=>{const out={};for(const c in P.learned){const l=P.learned[c].slice(-300);if(l.length)out[c]=l}return{t:'words',learned:out}};
@@ -4626,7 +4644,7 @@ function wdDraw(first){if(!WD)return;const n=WD.n,rows=[];
    <div class="wdgrid ${first?'intro':''}" style="--n:${n}">${rows.join('')}</div>
    ${WD.done&&WD.duel&&WDD?wdDuelEndHTML():WD.done?`<div class="wdend ${WD.win?'w':'l'}"><b>${WD.win?['🤯 عبقري!','🔥 جامد!','👏 حلو!','👍 كويس!','😅 لحقت!','😮‍💨 في آخر لحظة!','😮‍💨 في آخر لحظة!'][WD.rows.length-1]:'الكلمة كانت'}</b>${WD.win?`<span>+${WD.prize} عملة</span>`:`<span class="wdans">${esc(WD.w)}</span>`}<div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div><button class="btn y w" data-act="wdnext" style="margin-top:10px">🧩 كلمة جديدة</button></div>`
    :`<div class="wdbot"><div class="wdhelps" ${WD.duel?'hidden':''}>${Object.entries(WDH).map(([k,v])=>`<button type="button" class="wdhb" data-act="wdhelp" data-arg="${k}" ${k==='more'&&WD.more?'disabled':''}><span>${v[0]}</span><i><b>${{rev:'اكشف حرف',kill:'امسح 6 حروف',more:'محاولة +1'}[k]}</b><small>🪙 ${v[3]}</small></i></button>`).join('')}</div>
-   <div class="wdkb ${P.eq&&P.eq.kb&&P.eq.kb!=='classic'?'kbs':''}" style="${(k=>`--ka:${k.a};--kb2:${k.b};--ks:${k.s};--kf:${k.f}`)(eqd('kb'))}">${WDK.map((r,i)=>`<div class="wdkr">${r.map(key).join('')}${i===2?'<button type="button" class="wdk bk" data-act="wdkey" data-arg="del" aria-label="مسح">⌫</button>':''}</div>`).join('')}<div class="wdkr"><button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok">إدخال ✓</button></div></div></div>`}
+   <div class="wdkb ${P.eq&&P.eq.kb&&P.eq.kb!=='classic'?'kbs':''}" style="${(k=>`--ka:${k.a};--kb2:${k.b};--ks:${k.s};--kf:${k.f}`)(eqd('kb'))}">${WDK.map((r,i)=>`<div class="wdkr">${r.map(key).join('')}${i===2?`<button type="button" class="wdk bk" data-act="wdkey" data-arg="del" aria-label="مسح"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5h12a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H8l-6-7z"/><path d="M11 9l6 6M17 9l-6 6"/></svg></button>`:''}</div>`).join('')}<div class="wdkr wdkr4"><button type="button" class="wdk sp" data-act="wdkey" data-arg="ok">إدخال</button><button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok" aria-label="إدخال"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></button></div></div></div>`}
    <p class="small mute center" style="margin:10px 0 0">🟩 صح في مكانه · 🟨 موجود في مكان تاني · 🟥 مش في الكلمة</p></div>`,'wordle')}
 const wdLogo=()=>`<svg viewBox="0 0 64 64" class="wdlg"><rect x="2" y="6" width="60" height="56" rx="14" fill="#123"/><rect x="2" y="2" width="60" height="56" rx="14" fill="#1f2a44"/>${[['#22c55e','ح'],['#f5b301','ز'],['#ef4444','ر']].map(([c,l],i)=>`<g transform="translate(${44-i*17} 18)"><rect x="-7" y="-1" width="15" height="17" rx="4" fill="#0b1220" opacity=".5"/><rect x="-7.5" y="-3" width="15" height="17" rx="4" fill="${c}"/><text x="0" y="9.5" text-anchor="middle" font-family="Lalezar,LalezarL" font-size="12" fill="#fff">${l}</text></g>`).join('')}<rect x="10" y="40" width="44" height="8" rx="4" fill="#2f3b5c"/><rect x="10" y="40" width="26" height="8" rx="4" fill="#22c55e"/></svg>`;
 function wdNextPos(from){const n=WD.n;for(let d=1;d<=n;d++){const j=(from+d)%n;if(!WD.cur[j])return j}return Math.min(from+1,n-1)}
@@ -4661,7 +4679,7 @@ async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))retur
   e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
 /* التخمين لازم يكون كلمة حقيقية (أي كلمة ليها معنى، حتى لو من خانة تانية) */
 let WDSET=null;const wdKey=w=>wdNorm(w).replace(/ة/g,'ه').replace(/ى/g,'ي');
-function wdSet(){if(WDSET)return WDSET;WDSET=new Set();for(const d in D)String(D[d]).split('،').forEach(x=>String(x).split(/\s+/).forEach(t=>{t=t.replace(/^(و|ب)?ال(?=...)/,m=>m);const k=wdKey(t);if(k.length>=2)WDSET.add(k);if(/^ال../.test(k))WDSET.add(k.slice(2))}));
+function wdSet(){if(WDSET)return WDSET;WDSET=new Set();for(const d in XW)XW[d].forEach(t=>{const k=wdKey(t);if(k.length>=2&&!/\s/.test(t))WDSET.add(k)});for(const d in D)String(D[d]).split('،').forEach(x=>String(x).split(/\s+/).forEach(t=>{t=t.replace(/^(و|ب)?ال(?=...)/,m=>m);const k=wdKey(t);if(k.length>=2)WDSET.add(k);if(/^ال../.test(k))WDSET.add(k.slice(2))}));
   'كبير صغير جميل حلو وحش طويل قصير سريع بطيء جديد قديم سعيد حزين قوي ضعيف غني فقير حار بارد سخن ساقع نظيف وسخ قريب بعيد كتير قليل عالي واطي واسع ضيق تقيل خفيف غالي رخيص صعب سهل ذكي شاطر كسلان جوعان عطشان تعبان فرحان زعلان نايم صاحي مبسوط هادي عصبي طيب شرير صادق كداب كريم بخيل شجاع جبان أبيض أسود أحمر أخضر أصفر أزرق بني رمادي وردي بنفسجي برتقالي ذهبي فضي يوم ليل نهار صبح ضهر عصر مغرب عشا ساعة دقيقة ثانية أسبوع شهر سنة امبارح النهارده بكرة دلوقتي بيت شارع مدينة قرية بلد دنيا عالم سما أرض بحر نهر جبل صحرا شجرة ورد زرع مطر شمس قمر نجمة سحاب هوا نار مية تراب حجر رمل ثلج برق رعد ريح أب أم أخ أخت ابن بنت جد جدة عم خال عمة خالة ولد راجل ست طفل صاحب حبيب جار عيلة ناس قلب عين ودن أنف بق سنة لسان إيد رجل راس شعر وش ضهر بطن كتف صباع ركبة دم عضم جلد كلام صوت كلمة حرف رقم اسم سؤال جواب حب فرح حزن خوف غضب أمل حلم فكرة سر قصة حكاية لعبة كورة جري مشي نوم أكل شرب لبس بيع شرا كتب قرا لعب ضحك عيط رسم غنا رقص سفر شغل علم درس امتحان نجاح باب شباك حيطة سقف أوضة مطبخ حمام سلم كرسي ترابيزة سرير مكتب كتاب قلم ورقة شنطة موبايل تليفون فلوس عربية قطر طيارة مركب عجلة طريق كوبري محطة مدرسة جامعة مستشفى جامع كنيسة سوق محل مطعم قهوة نادي ملعب حديقة جنينة سجن قصر برج خير شر حق عدل سلام حرب نصر صبر شكر ذنب عيد فرح زفاف هدية جايزة كنز ذهب فضة ملح سكر عسل لبن عيش رز لحمة فراخ سمك بيض جبنة فول طعمية شاي قهوة عصير ميه كاس فنجان طبق معلقة شوكة سكينة حلة'.split(' ').forEach(t=>WDSET.add(wdKey(t)));
   for(const c in (P.learned||{}))(P.learned[c]||[]).forEach(k=>String(k).split(/\s+/).forEach(t=>WDSET.add(wdKey(t))));return WDSET}
 const WDWEB={};
@@ -4672,7 +4690,8 @@ async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(
   const ok=r===true?true:r===false?false:null;if(ok!==null)WDWEB[k]=ok;return ok}
 async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);if(g.some(x=>!x))return;WD.busy=1;const row=$('#wdr'+WD.rows.length);if(row)row.classList.add('chk');
   const ok=await wdReal(g);WD.busy=0;if(row)row.classList.remove('chk');
-  if(ok!==true){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast(ok===false?'🤔 «'+g.join('')+'» مش كلمة معروفة، جرّب كلمة حقيقية':'📡 مش لاقيينها في القاموس ومحتاجين نت نتأكد منها')}
+  if(ok===false){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast('🤔 «'+g.join('')+'» مش كلمة معروفة، جرّب كلمة حقيقية')}
+  if(ok!==true)toast('👍 مالقيناهاش في المصادر دلوقتي، بس قبلناها')
   wdSubmit()}
 function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans),who=WD.duel?WD.turn:0;if(WD.duel&&WDD&&WDD.online&&!WD.remote&&who===WDD.meI)gxSend({t:'wdg',g});WD.rows.push({g,r,p:who});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]];[x].concat({'ه':['ة'],'ة':['ه'],'ي':['ى'],'ى':['ي']}[x]||[]).forEach(k=>{const cur={g:3,y:2,r:1}[WD.keys[k]]||0;if(o>cur&&!(o===1&&WD.ans.map(wdEq).includes(wdEq(k))))WD.keys[k]=r[i]})});
@@ -5317,12 +5336,9 @@ const PALS2=[
  {id:'nebu',n:'نيبو',ic:'🛸',t:'قائد أسطول الكلمات المجرّي',c1:'#e11d48',c2:'#1e1b4b',acc:.78,spd:.85,bid:.65,oops:.05,
   hi:'أنا نيبو. محدش كسبني من 300 سنة ضوئية 🛸',win:'كوكبكم محتاج تدريب أكتر 😈',lose:'مستحيل!! أول خسارة من 300 سنة!',q:['ضعيف…','الأسطول بيتفرج عليك','حاول تاني يا أرضي'],miss:['عطل في الرادار']}];
 /* تحقق من النت لكلمات ألعاب الرفقاء: لو الكلمة مش في القاموس بندوّر عليها في ويكيبيديا وويكي داتا */
-async function webCheck(c,w,L){try{const k=key(w);if(!k||k.length<2||!starts(w,L))return false;const cat=catOf(c),hint=(cat.name||'').split(/\s+/).filter(x=>x.length>2);
-  const tm=ms=>{const a=new AbortController();setTimeout(()=>a.abort(),ms);return a.signal};
-  const j=await (await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=ar&uselang=ar&limit=6&origin=*&search='+encodeURIComponent(w),{signal:tm(6000)})).json();
-  const hits=(j.search||[]).filter(x=>key(x.label||'')===k);if(hits.length&&(!hint.length||hits.some(x=>hint.some(h=>String(x.description||'').includes(h.replace(/^ال/,'')))||c==='brand'||c==='techbrand')))return true;
-  const r=await (await fetch('https://ar.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=3&origin=*&srsearch='+encodeURIComponent(w),{signal:tm(6000)})).json();
-  return (r.query&&r.query.search||[]).some(x=>key(x.title)===k&&(!hint.length||hint.some(h=>String(x.snippet||'').includes(h.replace(/^ال/,'')))))}catch(e){return false}}
+/* بحث الرفقاء = نفس محرك البحث الكبير بتاع اللعبة (ويكيبيديا/ويكي بيانات/ويكاموس + القاموس المشترك) */
+async function palWeb(c,w,L){try{if(!starts(w,L))return false;const v=validate(c,w,L);if(v.s==='ok')return true;const d=catOf(c).d;if(!d)return true;
+  const r=await Promise.race([smartCheck(c,w,L),new Promise(x=>setTimeout(()=>x(null),12000))]);return r===true||(r&&r.ok===true)}catch(e){return false}}
 const PGAMES={auction:{ic:'🔨',n:'مزاد الكلمات',d:'كل واحد بيزايد بعدد الكلمات اللي يقدر يقولها، واللي يرسى عليه المزاد لازم يقولهم'},
  tug:{ic:'🪢',n:'شد الحبل',d:'كل إجابة صح بتشد الحبل ناحيتك، والرفيق بيشد ناحيته'}};
 const palSt=()=>{P.pals=P.pals&&typeof P.pals==='object'?P.pals:{u:0,s:{},w:0,g:0};P.pals.s=P.pals.s||{};return P.pals};
@@ -5374,7 +5390,7 @@ function auDo(who){PG.phase='do';PG.who=-1;const need=PG.bid,q=PG.q;
     const i=$('#aui');if(i)i.focus();const add=w=>{PG.words.push(w);$('#auw').insertAdjacentHTML('beforeend',`<span class="auwd me">${esc(w)}</span>`);if(PG.words.length>=need){clearInterval(PG.iv);auRes(true,0)}};
     $('#auf').addEventListener('submit',async e=>{e.preventDefault();const inp=$('#aui'),w=inp.value.trim(),m=$('#aum');if(!w)return;if(PG.words.some(x=>key(x)===key(w))){m.textContent='قلتها قبل كده';return inp.select()}
       const v=validate(q.c,w,q.L);inp.value='';if(v.s==='ok'){m.textContent='';return add(w)}if(!starts(w,q.L)){m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return}
-      m.textContent='🔎 بندوّر عليها في النت…';const ok=await webCheck(q.c,w,q.L);if(!PG||PG.phase!=='do')return;if(ok){m.textContent='✅ لقيناها في النت';try{shareWord(q.c,w,'web')}catch(x){}add(w)}else{m.textContent='✕ ملقيناهاش، وبعتناها تتراجع';reportWord(q.c,w)}});
+      m.textContent='🔎 بندوّر عليها في النت…';const ok=await palWeb(q.c,w,q.L);if(!PG||PG.phase!=='do')return;if(ok){m.textContent='✅ لقيناها في النت';try{shareWord(q.c,w,'web')}catch(x){}add(w)}else{m.textContent='✕ ملقيناهاش، وبعتناها تتراجع';reportWord(q.c,w)}});
     PG.iv=setInterval(()=>{if(!palAlive())return;const l=Math.max(0,Math.ceil((PG.dl-Date.now())/1000)),t=$('#aut');if(t)t.textContent=l;if(l<=0){clearInterval(PG.iv);auRes(false,0)}},250)}}
 function auRes(ok,who){if(PG.phase!=='do')return;const pts=PG.bid;if(ok){if(who===0)PG.me+=pts;else PG.op+=pts}else{if(who===0)PG.op+=pts;else PG.me+=pts}PG.phase='';
   const t=who===0?(ok?`✅ قلت ${pts} كلمات! +${pts} ليك`:`❌ ماكملتش ${pts}، +${pts} لـ${PG.p.n}`):(ok?`😮 ${PG.p.n} قال ${pts} كلمات، +${pts} ليه`:`😂 ${PG.p.n} وقع! +${pts} ليك`);
@@ -5392,7 +5408,7 @@ function tgDraw(){const q=PG.q;show(`${palHead()}<div class="card tgbox">${tgRop
   const i=$('#tgi');if(i)i.focus();$('#tgf').addEventListener('submit',e=>{e.preventDefault();if(!PG||PG.done)return;const w=$('#tgi').value.trim();if(!w)return;const q=PG.q,v=validate(q.c,w,q.L);
     const hit=()=>{const f=Date.now()-PG.t0<4000;PG.pos+=f?3:2;PG.me++;tgPull('me');if(!PG.done)tgQ()};const m=$('#tgm');
     if(v.s==='ok')return hit();if(!starts(w,q.L)){if(m)m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return $('#tgi').select()}
-    if(m)m.textContent='🔎 بندوّر عليها في النت…';webCheck(q.c,w,q.L).then(ok=>{if(!PG||PG.done||PG.q!==q)return;if(ok){try{shareWord(q.c,w,'web')}catch(x){}hit()}else{reportWord(q.c,w);if(m)m.textContent='✕ ملقيناهاش، وبعتناها تتراجع'}})})}
+    if(m)m.textContent='🔎 بندوّر عليها في النت…';palWeb(q.c,w,q.L).then(ok=>{if(!PG||PG.done||PG.q!==q)return;if(ok){try{shareWord(q.c,w,'web')}catch(x){}hit()}else{reportWord(q.c,w);if(m)m.textContent='✕ ملقيناهاش، وبعتناها تتراجع'}})})}
 function tgPull(who){const svg=document.querySelector('.tgbox');if(svg)svg.outerHTML=`<div class="card tgbox">${tgRope()}<div class="row sp small"><span>ناحيتك ➡</span><b>⏱ <span id="tgt">${Math.max(0,Math.ceil((PG.end-Date.now())/1000))}</span></b><span>⬅ ناحية ${esc(PG.p.n)}</span></div></div>`;
   const h=$('.pghd');if(h)h.outerHTML=palHead();if(PG.pos>=10||PG.pos<=-10)tgFin()}
 function tgFin(){if(!PG||PG.done)return;PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv);const won=PG.pos>0;palEnd(won,PG.me+' شدّة ضد '+PG.op,PG.pos>=10&&Date.now()<PG.end-30000?3:PG.pos>=10?2:1)}
@@ -5430,6 +5446,27 @@ function liveBoot(){if(window.__LIVE&&LS.g('sic_lu_shown')!==String(window.__LIV
   const bg=()=>liveCheck().then(L=>{if(L&&(L.st==='liveav'||L.st==='live'||L.st==='apk')&&['idle','ok','err','srv'].includes(UPD.st)){UPD={st:L.st==='apk'?'new':L.st,v:L.v};updDraw()}}).catch(()=>{});setTimeout(bg,5000);setInterval(bg,30*60e3)}
 Object.assign(A,{liveapply:()=>luApply(),liveget:()=>liveGet()});
 setTimeout(()=>{try{liveBoot()}catch(e){}},300);
+/* ====== 📚 القاموس الحي ======
+ * أي كلمة بتتقبل بالاعتراض أو البحث بتتبعت لمراجع آلي (بوت على GitHub كل ساعة: ذكاء اصطناعي + ويكيبيديا + ويكي بيانات + بحث في النت).
+ * اللي بيتعتمد بيتنشر في extra.json، وكل الأجهزة بتسحبه لوحدها. والقاموس الكبير (big.json) بيتجمع من ويكي بيانات ويتخزن في الجهاز. */
+const DX_SRC=['https://raw.githubusercontent.com/YahiaMohamad/stop-its-complete/dict/','https://cdn.jsdelivr.net/gh/YahiaMohamad/stop-its-complete@dict/'];
+function botQ(c,w,how){try{const k=key(w);if(!k||k.length<2)return;P.bq=P.bq||[];if(P.bq.some(x=>x.c===c&&x.k===k))return;P.bq.push({c,k,w:String(w).trim().slice(0,40),how:String(how||'').slice(0,12)});P.bq=P.bq.slice(-200);save();setTimeout(botFlush,1500)}catch(e){}}
+let BQB=0;async function botFlush(){if(BQB||!navigator.onLine||!P.name)return;const q=(P.bq||[]).filter(x=>!x.s).slice(0,25);if(!q.length)return;BQB=1;
+  try{for(const x of q){if(await fbSend('SC-WORDBOT',{kind:'word',c:x.c,w:x.w,how:x.how}))x.s=1;else break}P.bq=(P.bq||[]).filter(x=>!x.s);save()}catch(e){}BQB=0}
+function idbOp(mode,fn){return new Promise((res,rej)=>{try{const o=indexedDB.open('sic',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>rej(o.error);o.onsuccess=()=>{const tx=o.result.transaction('kv',mode),st=tx.objectStore('kv'),r=fn(st);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)}}catch(e){rej(e)}})}
+const idbGet=k=>idbOp('readonly',s=>s.get(k)),idbSet=(k,v)=>idbOp('readwrite',s=>s.put(v,k));
+async function dxFetch(f,ms){for(const b of DX_SRC){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);const r=await fetch(b+f+'?t='+Math.floor(Date.now()/9e5),{signal:c.signal,cache:'no-store'});clearTimeout(t);if(r.ok)return await r.json()}catch(e){}}return null}
+let DXN={live:0,big:0};
+async function dictBoot(){try{const x=JSON.parse(localStorage.getItem('sic_dx')||'null');if(x&&x.words)for(const d in x.words)DXN.live+=idxAdd(d,x.words[d])}catch(e){}
+  try{const b=await idbGet('big');if(b&&b.words)for(const d in b.words)DXN.big+=idxAdd(d,String(b.words[d]).split('،'))}catch(e){}
+  setTimeout(()=>{dictSync();botFlush()},9000);setInterval(dictSync,3*36e5);addEventListener('online',()=>{botFlush();dictSync()})}
+let DXB=0;async function dictSync(){if(DXB||!navigator.onLine)return;DXB=1;try{const m=await dxFetch('extra.json',15000);if(!m||!m.words)return;
+  let old=null;try{old=JSON.parse(localStorage.getItem('sic_dx')||'null')}catch(e){}
+  if(!old||old.v!==m.v){let n=0;for(const d in m.words){const have=new Set((old&&old.words&&old.words[d])||[]);n+=idxAdd(d,(m.words[d]||[]).filter(w=>!have.has(w)))}
+    try{localStorage.setItem('sic_dx',JSON.stringify({v:m.v,words:m.words}))}catch(e){}DXN.live+=n;if(n&&old)toast(`📚 اتضاف ${n} كلمة جديدة للقاموس (اتراجعت واتعتمدت تلقائي)`)}
+  if(m.big&&m.big!==localStorage.getItem('sic_bigv')){const b=await dxFetch('big.json',90000);if(b&&b.words){try{await idbSet('big',{v:m.big,words:b.words})}catch(e){}localStorage.setItem('sic_bigv',m.big);let n=0;for(const d in b.words)n+=idxAdd(d,String(b.words[d]).split('،'));DXN.big=n}}
+ }catch(e){}finally{DXB=0}}
+setTimeout(()=>{try{dictBoot()}catch(e){}},600);
 
 /* ====== 👹 وحش الأسبوع ======
    كل أسبوع وحش جديد شكله مختلف. كل XP بتكسبه في أي لعبة = ضربة فيه.
