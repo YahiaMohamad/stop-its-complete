@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T10:56:04.946Z",
+ "at": "2026-12-05T11:26:21.243Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -10,10 +10,47 @@
    "ok": 1,
    "fail": 0,
    "last": "0 كلمة جديدة من الشيت"
+  },
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 4,
+   "last": "no results/blocked"
+  },
+  "bing": {
+   "ok": 0,
+   "fail": 4,
+   "last": "no results/blocked"
+  },
+  "wikidata": {
+   "ok": 4,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 4,
+   "fail": 0
+  },
+  "arz.wikipedia.org": {
+   "ok": 4,
+   "fail": 0
+  },
+  "wiktionary": {
+   "ok": 4,
+   "fail": 0
+  },
+  "ai": {
+   "ok": 0,
+   "fail": 4,
+   "last": "This operation was aborted"
   }
  },
  "got": 0,
  "approved": 0,
  "rejected": 0,
- "pending": 0
+ "pending": 0,
+ "selftest": [
+  "يقطين (فاكهة): wait — ذكاء:— مصادر:0 نت:0 لاعيبة:0",
+  "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:— مصادر:0 نت:0 لاعيبة:0",
+  "زرافة قزمية (حيوان): wait — ذكاء:— مصادر:0 نت:0 لاعيبة:0",
+  "كرسي (فاكهة): wait — ذكاء:— مصادر:0 نت:0 لاعيبة:0"
+ ]
 }
