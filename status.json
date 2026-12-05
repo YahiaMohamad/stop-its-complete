@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T11:58:57.316Z",
+ "at": "2026-12-05T12:22:55.742Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -13,33 +13,42 @@
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 4,
+   "fail": 3,
    "last": "no results/blocked"
   },
   "wikidata": {
-   "ok": 4,
+   "ok": 3,
    "fail": 0
   },
-  "bing": {
-   "ok": 0,
-   "fail": 4,
-   "last": "no results/blocked"
+  "wikisearch": {
+   "ok": 3,
+   "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 4,
+   "ok": 3,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 4,
+   "ok": 3,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 4,
+   "ok": 3,
    "fail": 0
+  },
+  "mojeek": {
+   "ok": 0,
+   "fail": 2,
+   "last": "no results/blocked"
+  },
+  "bing": {
+   "ok": 0,
+   "fail": 2,
+   "last": "no results/blocked"
   },
   "ai": {
    "ok": 0,
-   "fail": 4,
+   "fail": 3,
    "last": "ai"
   }
  },
@@ -48,9 +57,9 @@
  "rejected": 0,
  "pending": 0,
  "selftest": [
-  "يقطين (فاكهة): wait — ذكاء:— مصادر:0 نت:0 لاعيبة:0",
+  "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
   "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:— مصادر:0 نت:0 لاعيبة:0",
   "زرافة قزمية (حيوان): wait — ذكاء:— مصادر:0 نت:0 لاعيبة:0",
-  "كرسي (فاكهة): wait — ذكاء:— مصادر:0 نت:0 لاعيبة:0"
+  "كرسي (فاكهة): wait — ذكاء:— مصادر:0 نت:3 لاعيبة:0"
  ]
 }
