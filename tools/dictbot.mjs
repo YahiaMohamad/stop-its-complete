@@ -120,10 +120,11 @@ async function review(x) {
   const why = `ذكاء:${ai === null ? '—' : ai ? '✓' : '✗'} مصادر:${wk} نت:${web} لاعيبة:${votes}`;
   if (ai === true && (ev >= 1 || votes >= 2)) return { v: 'yes', why };
   if (ai === true && x.tries >= 2) return { v: 'yes', why: why + ' (الذكاء وافق تاني مرة)' };
-  if (ai === null && (ev >= 2 || (ev >= 1 && (votes >= 2 || x.tries >= 2)))) return { v: 'yes', why: why + ' (من غير ذكاء)' };
-  if (ai === false && ev >= 2 && votes >= 2) return { v: 'yes', why: why + ' (المصادر غلبت)' };
+  // من غير ذكاء: لازم مصدر منظّم (ويكي بيانات/ويكيبيديا/ويكاموس) يأكد نوع الكلمة؛ البحث العام لوحده مش كفاية
+  if (ai === null && (wk >= 2 || (wk >= 1 && (web >= 2 || votes >= 2 || x.tries >= 2)))) return { v: 'yes', why: why + ' (من غير ذكاء)' };
+  if (ai === false && wk >= 2 && votes >= 2) return { v: 'yes', why: why + ' (المصادر غلبت)' };
   if (ai === false && ev === 0) return { v: 'no', why };
-  if (x.tries >= 5) return { v: ev >= 1 ? 'yes' : 'no', why: why + ' (آخر محاولة)' };
+  if (x.tries >= 5) return { v: wk >= 1 && ai !== false ? 'yes' : 'no', why: why + ' (آخر محاولة)' };
   return { v: 'wait', why };
 }
 
