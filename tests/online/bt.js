@@ -62,6 +62,15 @@ const ev=(p,s)=>p.evaluate(x=>__ev(x),s);
   await until(H,()=>/سلمى/.test(document.querySelector('main').innerText),8000);await act(H,'hoststart');
   log(await until(H,()=>document.querySelectorAll('.gxc').length>=9,8000)&&await until(C1,()=>document.querySelectorAll('.gxc').length>=9,8000),'إكس أو بالبلوتوث بدأ عند الاتنين');
   for(const p of [H,C1]){await act(p,'home');await yes(p)}await H.waitForTimeout(500);
+  /* 2ب) شد الحبل بالبلوتوث */
+  await act(H,'btgo');await act(H,'btk','tug');await act(H,'bthost');await until(H,()=>/غرفة بلوتوث/.test(document.querySelector('main').innerText),6000);
+  await act(C1,'btgo');await act(C1,'btjoin');await until(C1,()=>!!document.querySelector('.btdev.host'),6000);await C1.evaluate(()=>document.querySelector('.btdev.host').click());
+  await until(H,()=>/سلمى/.test(document.querySelector('main').innerText),8000);await act(H,'hoststart');
+  log(await until(H,()=>!!document.getElementById('dui'),8000)&&await until(C1,()=>!!document.getElementById('dui'),8000),'شد الحبل بالبلوتوث بدأ عند الاتنين');
+  await C1.evaluate(()=>__ev("(()=>{const q=DU.q;document.getElementById('dui').value=wordsFor(q.c,q.L)[0];document.getElementById('duf').requestSubmit()})()"));
+  log(await until(H,()=>__ev('DU.pos<0&&DU.cnt[1]===1'),5000),'شدّة سلمى وصلت للمضيف');
+  log(await until(C1,()=>__ev('DU.pos<0'),5000),'الحبل اتحرك عند سلمى كمان');
+  for(const p of [H,C1]){await act(p,'home');await yes(p)}await H.waitForTimeout(500);
   /* 3) القواعد والشرح والمساعد */
   await act(H,'rules');const rt=await txt(H);log(/بلوتوث \(من غير نت\)/.test(rt)&&/منافس عشوائي/.test(rt)&&/كل إعداد بالتفصيل/.test(rt),'القواعد فيها البلوتوث والمنافس العشوائي والإعدادات');
   await act(H,'tut','settings');log(await H.evaluate(()=>document.querySelectorAll('[data-act=tutv]').length>=10),'شرح تفاعلي لكل إعداد');

@@ -1698,6 +1698,7 @@ html.fs2 .wdkb .wdk,html.fs3 .wdkb .wdk{font-size:17px;padding:0}
 html.fs2 .wdkb .wdk,html.fs3 .wdkb .wdk{font-size:19px}
 body[data-scr=wordle] #fbb{display:none}
 @media(min-width:600px){.wdkb .wdk{height:58px;font-size:28px}}
+.durow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.durow:first-of-type{border-top:0}.durow .pgi{font-size:26px}.durow b{flex:1}.durow .btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2207,7 +2208,7 @@ function setup(mode){
   ${mode==='local'||(mode==='mix'&&s.mixLoc)?`<div class="card"><h3 style="margin-bottom:6px">اللاعبين</h3><p class="small mute" style="margin-top:0">كل واحد يكتب اسمه. في دوره بس هيشوف الحرف، والباقيين ميعرفوش.</p>
    ${P.locals.map((f,i)=>`<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="av s">${i===0?avIn(P.avatar):AVS[(i+3)%AVS.length]}</span><input type="text" value="${esc(f)}" data-loc="${i}" maxlength="16" placeholder="اسم اللاعب ${i+1}" style="flex:1">${i>0?`<button class="btn g sm" data-act="delloc" data-arg="${i}" aria-label="حذف">✕</button>`:''}</div>`).join('')}
    ${P.locals.length<8?`<button class="btn g sm" data-act="addloc">+ إضافة لاعب</button>`:''}</div>`:''}
-  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['mix','🎲 عشوائي سريع'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس). الوقت والمستوى من شاشة بينجو و إكس أو.',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
+  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['rmix','🎲 مود عشوائي'],['mix','🔀 منوّعات سريعة'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر'],['auction','🔨 المزاد'],['tug','🪢 شد الحبل']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس). الوقت والمستوى من شاشة بينجو و إكس أو.',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
   ${['bots','local','teams','mix'].includes(mode)?`<div class="card"><h3 style="margin-bottom:8px">قواعد إضافية</h3><div class="chips"><button class="chip ${s.uniq?'on':''}" data-act="uniqtg">🧠 دماغ تانية: المكرر = صفر</button><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${['solo','journey'].includes(mode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${mode==='online'&&!DUELK.includes(s.omode||'classic')&&!['wd','xo','bingo'].includes(s.omode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
@@ -2264,7 +2265,7 @@ function nextRound(){
   if(G.mode==='online'&&NET.host){clearTimeout(NET.dl);NET.dl=setTimeout(finishOnlineRound,(G.time+15)*1000)}
   if(G.team&&G.tmode==='letters'){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HARD.includes(l));const [x,y]=freshLetters(2,pool);G.plet=G.plet||[];G.plet[G.r]=[x,y,x,y];G.letters[G.r]=x;G.assign=null}
   else if(G.team){const sc=shuffle(G.cats);G.assign=G.players.map((p,i)=>sc.filter((c,j)=>j%2===i%2))}
-  if(G.mix){G.mix[G.r]=mixLetters(G.cats);G.letters[G.r]=G.mix[G.r][G.cats[0]]}
+  if(G.mix&&!G.mix[G.r]){G.mix[G.r]=mixLetters(G.cats);G.letters[G.r]=G.mix[G.r][G.cats[0]]}
   try{G.cats.forEach(c=>useMark(c,G.plet?G.plet[G.r][0]:Lof(G.r,c)));save()}catch(e){}
   if(!(G.mode==='online'&&!NET.host)&&!G.plet)pickSecret(G.r);
   if(LOCM())turnIntro();else if(G.mode==='solo'&&G.lpick)pickLetter();else spin();
@@ -2345,7 +2346,7 @@ function play(){
     spy:()=>{const bs=G.players.map((p,i)=>[p,i]).filter(([p])=>p.bot);for(const [p,i] of shuffle(bs)){const c=shuffle(Object.keys(G.ans[G.r][i]||{})).find(c=>!(mine[c]||'').trim());if(c){toast(`🕵️ ${p.name} كتب في «${catOf(c).name}»: ${G.ans[G.r][i][c]}`);return}}toast('الجاسوس مش لاقي حاجة تنفعك');return false},
     freezeOpp:()=>{if(!opp.length){toast('مفيش كمبيوتر تجمّده');return false}G.ofrz=Date.now()+20000;opp.forEach(p=>{if(p.fin)p.fin+=20})},
     time:()=>{T+=20000},freeze:()=>{frz=Date.now()+10000},double:()=>{G.dbl=G.dbl||{};G.dbl[G.r]=true},
-    swap:()=>{if(G.mode==='journey'){toast('مينفعش في الرحلة');return false}if(G.mix){G.mix[G.r]=mixLetters(G.cats);G.letters[G.r]=G.mix[G.r][G.cats[0]];G.ans[G.r][pi]={};setTimeout(()=>{stopTimers();play()},50);return}const used=G.letters;const pool=LETTERS.filter(l=>(P.set.hard||!HARD.includes(l))&&!used.includes(l));G.letters[G.r]=rnd(pool);G.ans[G.r][pi]={};setTimeout(()=>{stopTimers();play()},50)},
+    swap:()=>{if(G.mode==='journey'){toast('مينفعش في الرحلة');return false}if(G.mix&&G.mode==='online'){toast('مينفعش في المود العشوائي أونلاين');return false}if(G.mix){G.mix[G.r]=mixLetters(G.cats);G.letters[G.r]=G.mix[G.r][G.cats[0]];G.ans[G.r][pi]={};setTimeout(()=>{stopTimers();play()},50);return}const used=G.letters;const pool=LETTERS.filter(l=>(P.set.hard||!HARD.includes(l))&&!used.includes(l));G.letters[G.r]=rnd(pool);G.ans[G.r][pi]={};setTimeout(()=>{stopTimers();play()},50)},
     reveal:()=>{let el=cur();if(!el||el.value.trim())el=[...document.querySelectorAll('#f input')].find(x=>!x.value.trim()&&wordsFor(x.dataset.cat,Lof(G.r,x.dataset.cat)).length);if(!el){toast('مفيش خانة فاضية ينفع تتكشف');return false}
       const used=Object.values(mine);const w=wordsFor(el.dataset.cat,Lof(G.r,el.dataset.cat)).filter(x=>!used.includes(x));el.value=rnd(w.slice(0,25));el.dispatchEvent(new Event('input',{bubbles:true}))}};
   if(G.mode==='train'||ntOn()){opp.forEach((p,i)=>{const b=$('#ob'+i),t=$('#on'+i);if(b)b.style.width=p.cnt/G.cats.length*100+'%';if(t)t.textContent=p.cnt+'/'+G.cats.length});$('#clk').textContent='∞';$('#tb').style.width='100%';return}
@@ -2569,7 +2570,7 @@ function dropClient(conn){NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=
   else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);checkAll()}}}
 const lobbyMsg=()=>({t:'lobby',players:[{name:P.name,avatar:P.avatar,host:true,id:P.id}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
 const resolveCatsPreview=()=>P.set.catMode==='manual'?P.set.cats.map(c=>catOf(c).name):['عشوائي ('+P.set.rcount+')'];
-function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(gxHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
+function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(gxHostMsg(conn,d))return;if(duHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
   if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({id:fidOk(d.id)&&d.id!==P.id?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkmlx]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id)&&!NET.rm)addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(NET.rm){rmMaybeBegin();return}if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
   else if(d.t==='words')mergeWords(d)
   else if(d.t==='deny'){toast(str(d.why,60));NET.inviting=null;dropClient(conn);conn.close()}
@@ -2587,13 +2588,14 @@ function clientMsg(d){if(!d||typeof d!=='object')return;if(d.t==='vote'){votePro
   if(d.t==='chfin'){const meI=(CH&&CH.par&&CH.par.meI)||1;return chShowFin(d.res||[],meI)}
   if(wdNet(d))return;
   if(gxNet(d))return;
+  if(duNet(d))return;
   if(sbClientMsg(d))return;
   if(d.t==='words')mergeWords(d);
   else if(d.t==='lobby'){NET.lobby=(d.players||[]).slice(0,8).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),host:!!p.host,id:fidOk(p.id)?p.id:''}));const h=NET.lobby.find(p=>p.host);if(h&&NET.joinCode&&!NET.rm&&h.id==='SC-'+NET.joinCode){addFriendAuto(h.name,h.id,h.avatar,'بقى صاحبك 🤝');NET.joinCode=null}NET.linfo=d;if(SCR==='clobby'||SCR==='final')clientLobby()}
   else if(d.t==='deny'){toast(str(d.why,60));NET.joining=null;if(NET.bt){btOff();btScreen()}else online()}
   else if(d.t==='start'){const cs=(d.cats||[]).map(c=>str(c,40)).slice(0,20);
     (d.custom||[]).forEach(c=>{if(!catOf(c.id).d&&!P.customCats.some(x=>x.id===c.id)&&!CATS.some(x=>x.id===c.id))NET.tmpCats.push({id:str(c.id,30),name:str(c.name,24)})});
-    G={mode:'online',uniq:!!d.uniq,players:(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''})),cats:cs,time:Math.max(10,Math.min(600,+d.time||60)),rounds:Math.max(1,Math.min(9,+d.rounds||1)),letters:(d.letters||[]).map(l=>str(l,1)),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:+d.you||1,nt:!!d.nt};
+    G={mode:'online',uniq:!!d.uniq,players:(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''})),cats:cs,time:Math.max(10,Math.min(600,+d.time||60)),rounds:Math.max(1,Math.min(9,+d.rounds||1)),letters:(d.letters||[]).map(l=>str(l,1)),mix:Array.isArray(d.mix)?d.mix.slice(0,9).map(m=>{const o={};cs.forEach(c=>{o[c]=str((m||{})[c],1)||'ا'});return o}):null,r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:+d.you||1,nt:!!d.nt};
     G.players[G.meI].me=true;addRecent(G.players.filter((p,i)=>i!==G.meI));nextRound()}
   else if(d.t==='round'&&G&&d.r===G.r+1){G.r=d.r-1;nextRound()}
   else if(d.t==='stop'&&G&&d.r===G.r&&G.playing)endTurn('remote',str(d.name,18))
@@ -2633,14 +2635,15 @@ function hostStart(){
   if(!NET.lobby.length)return;
   if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
+  if(DUG[P.set.omode])return duStart(P.set.omode,'online');
   if(P.set.omode==='wd')return wdDuelStart(true);
   if(DUELK.includes(P.set.omode)){NET.inLobby=false;NET.pendSc=rnd(SCN).id;addRecent(NET.lobby);const pl=G0players();NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'sbstart',players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id})),you:i,total:P.set.omode==='rescue'?14:SBN,kind:P.set.omode,sc:NET.pendSc})}catch(e){}});return sbStart(true)}
-  const cs=resolveCats(),time=resolveTime(cs),rounds=P.set.rounds,letters=pickLetters(rounds);
+  const cs=resolveCats(),time=resolveTime(cs),rounds=P.set.rounds,rmx=P.set.omode==='rmix'?Array.from({length:rounds},()=>mixLetters(cs)):null,letters=rmx?rmx.map(m=>m[cs[0]]):pickLetters(rounds);
   const players=[{name:P.name,avatar:P.avatar,photo:P.photo,me:true}].concat(NET.lobby.map(p=>({...p})));
   NET.inLobby=false;addRecent(NET.lobby);
-  G={mode:'online',uniq:P.set.omode==='uniq',secretOff:P.set.secret!==true,players,cats:cs,time,rounds,letters,r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,nt:!!P.set.notime};
+  G={mode:'online',uniq:P.set.omode==='uniq',secretOff:P.set.secret!==true,mix:rmx,players,cats:cs,time,rounds,letters,r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,nt:!!P.set.notime};
   const custom=cs.filter(c=>P.customCats.some(x=>x.id===c)).map(c=>({id:c,name:catOf(c).name}));
-  NET.conns.forEach(c=>{const i=players.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'start',players:players.map((p,j)=>({name:p.name,avatar:p.avatar,id:j?p.id:P.id})),cats:cs,custom,time,rounds,letters,you:i,uniq:G.uniq,nt:G.nt})}catch(e){}});
+  NET.conns.forEach(c=>{const i=players.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'start',players:players.map((p,j)=>({name:p.name,avatar:p.avatar,id:j?p.id:P.id})),cats:cs,custom,time,rounds,letters,mix:rmx,you:i,uniq:G.uniq,nt:G.nt})}catch(e){}});
   nextRound();
 }
 function clientLobby(){
@@ -3227,7 +3230,7 @@ const MODES=[
   steps:[['الأسماء','كل لاعب يكتب اسمه.',()=>mkx.chips(['أحمد','سارة','محمود','+ لاعب'])],['الدور','الموبايل بيتلف على كل واحد، واضغط «جاهز» لما يبقى دورك.',()=>mk.btn('أنا جاهز','y')],['اكتب','نفس الحرف لكل اللاعبين، وكل واحد مش شايف إجابات التاني.',()=>mk.field('بلد','سوريا')],['التصحيح','بعد الكل ما يخلص تشوفوا الإجابات جنب بعض.',mk.badges],['التصويت','إجابة مش في القاموس؟ اضغطوا «🗳 صوّتوا» وكل لاعب يختار ✅ أو ❌.',()=>`<div class="mock center"><span class="chip">✅</span> <span class="chip">❌</span></div>`]]},
  {id:'teams',ic:'⚔',n:'فرق 2 ضد 2',rules:['4 لاعبين على موبايل واحد في فريقين.','كل فريق بيقسم الخانات بين لاعبينه، أو كل لاعب بحرف مختلف حسب الإعداد.','مجموع نقط الفريق هو اللي بيحدد الفايز.','التصويت على الإجابات متاح زي اللعب المحلي.'],
   steps:[['الفرق','فريق أحمر وفريق أزرق، كل فريق لاعبين.',()=>mk.big('🔴 ⚔ 🔵')],['تقسيم الخانات','كل لاعب في الفريق بياخد نص الخانات.',()=>mkx.chips(['لاعب 1: 4 خانات','لاعب 2: 4 خانات'])],['حروف مختلفة','في نظام «حروف» كل لاعب بحرف مختلف.',()=>mk.sign('ك')],['المجموع','نقط اللاعبين بتتجمع للفريق.',()=>mk.big('🔴 140 – 120 🔵')]]},
- {id:'online',ic:'🌐',n:'أونلاين',rules:['اعمل غرفة وابعت كودها لصحابك، أو ادخل غرفة صاحبك بكوده. محتاج نت.','لحد 8 لاعبين في الغرفة.','المضيف بيختار الخانات والوقت والجولات وأنواع اللعب (كلاسيك، دماغ تانية، سرعة، سلسلة، أنقذه، عشوائي).','في السلسلة الأونلاين الأطول يكسب مش الأسرع، وفي أنقذه أول واحد يجاوب 6 صح.','🗳 أي لاعب يقدر يطلب تصويت على إجابة مش في القاموس، وكل واحد بيصوّت من موبايله.'],
+ {id:'online',ic:'🌐',n:'أونلاين',rules:['اعمل غرفة وابعت كودها لصحابك، أو ادخل غرفة صاحبك بكوده. محتاج نت.','«🎲 مود عشوائي»: زي الكلاسيك بس كل خانة بحرف مختلف. و«🔀 منوّعات سريعة»: أسئلة سريعة من أنواع مختلفة ورا بعض.','«🔨 مزاد الكلمات» و«🪢 شد الحبل» بقوا ينفعوا ضد صاحبك أونلاين أو بلوتوث أو على نفس الموبايل أو ضد منافس عشوائي (من رفقاء اللعب ← العبهم ضد صحابك، أو من اختيار نوع اللعب).','لحد 8 لاعبين في الغرفة.','المضيف بيختار الخانات والوقت والجولات وأنواع اللعب (كلاسيك، دماغ تانية، سرعة، سلسلة، أنقذه، عشوائي).','في السلسلة الأونلاين الأطول يكسب مش الأسرع، وفي أنقذه أول واحد يجاوب 6 صح.','🗳 أي لاعب يقدر يطلب تصويت على إجابة مش في القاموس، وكل واحد بيصوّت من موبايله.'],
   steps:[['الغرفة','اعمل غرفة وهيظهرلك كودها.',()=>`<div class="mock center"><div class="code">K7Q2</div></div>`],['ادعي صحابك','ابعت الكود، أو ادعي صاحبك من قايمة الأصدقاء مباشرة.',()=>mk.btn('📨 ادعي صاحب','b')],['نوع اللعب','المضيف بيختار: كلاسيك، دماغ تانية، سرعة، سلسلة، أنقذه، أو عشوائي.',()=>mkx.chips(['🛑 كلاسيك','🧠 دماغ تانية','⚡ سرعة','🔗 سلسلة','🆘 أنقذه'])],['التصحيح','المضيف يقدر يقبل أو يرفض، وأي حد يطلب تصويت.',mk.badges],['التصويت','كل لاعب بيجيله سؤال على موبايله: الإجابة دي صح؟',()=>`<div class="mock center"><b>«سمك قرش»</b><div style="margin-top:6px"><span class="chip">✅ صح</span> <span class="chip">❌ غلط</span></div></div>`]]},
  {id:'friends',ic:'🤝',n:'الأصدقاء والتحديات',rules:['ضيف صاحبك بكوده (SC-…) وهو يوافق.','بتشوف صاحبك متصل ولا لا، وآخر ظهور ليه، والأفاتار والإطار بتوعه.','«⚔ تحدي»: اختار أي لعبة وتلعبه ضده أونلاين، ولو مش فاتح اللعبة بيوصله إشعار.','تبويب «لعبت معاهم» تبعت منه طلب لأي حد لعبت معاه.','بتتسجل نتايجك ضد كل صاحب (فوز/خسارة).'],
   steps:[['كودك','كودك في «حسابي»، ابعته لصاحبك.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div></div>`],['اطلب صداقة','اكتب كود صاحبك واضغط إضافة.',()=>mk.field('كود صاحبك','SC-…')],['الحالة','🟢 متصل، 🟡 في جيم، ⚪ مش متصل.',()=>mkx.chips(['🟢 متصل','🟡 في جيم','⚪ من ساعة'])],['التحدي','اضغط «⚔ تحدي» واختار اللعبة.',()=>mk.btn('⚔ تحدي','y')]]},
@@ -3301,6 +3304,8 @@ const TUTGO={gx:()=>gx(),wd:()=>wordle(),basics:()=>setup('solo'),solo:()=>setup
 
 /* ====== المساعدة الذكية ====== */
 const KB=[
+ [['مزاد','المزاد','مزاد الكلمات','شد الحبل','الحبل','مزاد اونلاين','شد حبل'],'🔨 المزاد و🪢 شد الحبل تقدر تلعبهم ضد الرفقاء، أو ضد صاحبك: من «رفقاء اللعب» ← «العبهم ضد صحابك» اختار 📱 نفس الموبايل أو 🌐 أونلاين (وفيه بلوتوث ومنافس عشوائي). في المزاد بتزايدوا بعدد الكلمات، واللي يرسى عليه يكتبهم. في شد الحبل كل إجابة صح بتشد ناحيتك.',['🛸 رفقاء اللعب','pals']],
+ [['مود عشوائي','كل خانه بحرف','حرف مختلف','عشوائي سريع','منوعات سريعه'],'🎲 «مود عشوائي»: كلاسيك بس كل خانة ليها حرف مختلف، وموجود أونلاين وبلوتوث ومع منافس عشوائي. أما «🔀 منوّعات سريعة» فهي أسئلة سريعة من ألعاب مختلفة ورا بعض.',['🌐 أونلاين','online']],
  [['مظلم','دارك','ليلي','اسود','غامق','غامقه','الوان','الألوان','لون','ثيم','نمط','شكل'],'تقدر تغيّر ألوان اللعبة من 🎨 الألوان: فيه 9 أنماط منهم مظلم وليلي أزرق وأسود كامل.',['🎨 افتح الألوان','themes']],
  [['صغيرين','اطفال','طفل','عيال','صغار'],'نظام الصغيرين في ⚙️ الإعدادات: خانات أسهل وخط أكبر ووقت أطول ومن غير حروف صعبة.',['⚙️ الإعدادات','settings']],
  [['اسم','اسمي','تغيير الاسم','يوزر'],'غيّر اسمك من 👤 حسابي. بعد التغيير مش هتقدر تغيّره تاني قبل 14 يوم، وأسمائك القديمة بتتسجل.',['👤 حسابي','profile']],
@@ -3586,7 +3591,7 @@ function sbNext(){clearTimeout(SB.tm);SB.n++;if(SB.n>=SB.total||SB.fin)return sb
   if(SB.online)netAll({t:'sbq',n:SB.n,c:q.c,L:q.L});sbShow();SB.tm=SB.nt?0:setTimeout(()=>sbResolve(-1,''),20000);
   if(!SB.online)SB.players.forEach((p,i)=>{if(!p.bot)return;const know=Math.random()<p.acc;if(!know)return;const t=(1-p.acc)*14000+2500+Math.random()*5000;const ws=wordsFor(q.c,q.L);
     setTimeout(()=>{if(SB&&SB.n===q.n0&&SB.win==null)sbResolve(i,rnd(ws.slice(0,30)))},t)});SB.q.n0=SB.n}
-const KIND_T={speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات',rescue:'🆘 سباق الإنقاذ',mix:'🎲 عشوائي سريع'};
+const KIND_T={speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات',rescue:'🆘 سباق الإنقاذ',mix:'🔀 منوّعات سريعة'};
 function sbHead(){const k=SB.kind||'speed';return k==='chain'?`🔗 سؤال ${SB.n+1} من ${SB.total} · الحرف هو آخر حرف من آخر كلمة اتقالت`:k==='rescue'?`🆘 أول واحد يوصل ${NEED} إجابات صح بينقذ نفسه · سؤال ${SB.n+1}`:k==='mix'?`🎲 سؤال ${SB.n+1} من ${SB.total} · خانة وحرف عشوائيين · أسرع واحد يكسب`:`سؤال ${SB.n+1} من ${SB.total} · أول واحد يجاوب صح ياخد النقطة`}
 function sbScene(){if(SB.kind!=='rescue')return'';const sc=SCN.find(x=>x.id===SB.sc)||SCN[0],opp=Math.max(0,...SB.scores.filter((x,i)=>i!==SB.meI)),mine=SB.scores[SB.meI]||0;
   return`<div class="card" style="padding:8px"><div class="scene"><svg viewBox="0 0 300 180" class="scn">${sc.f(Math.min(5,opp),'play')}</svg></div><div class="row sp" style="margin-top:6px"><span>إنقاذك: ${'🟢'.repeat(Math.min(mine,NEED))}${'⚪'.repeat(Math.max(0,NEED-mine))}</span><span class="small mute">الخطر بيقرب كل ما صاحبك يجاوب</span></div></div>`}
@@ -4117,7 +4122,7 @@ function rights(){const C=`<svg class="dcor" viewBox="0 0 80 80" aria-hidden="tr
 
 /* ====== الأصدقاء: متصل / أفاتار / تحدي ====== */
 const FPRES={};
-const MODEN={wd:'🧩 مبارزة حزّر فزّر',xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🎲 عشوائي سريع'};
+const MODEN={wd:'🧩 مبارزة حزّر فزّر',xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🔀 منوّعات سريعة',rmix:'🎲 مود عشوائي (كل خانة بحرف)',auction:'🔨 مزاد الكلمات',tug:'🪢 شد الحبل'};
 const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkmlx]:\d{1,2}$/.test(a));
 function ago(t){if(!t)return'';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return`من ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return`من ${h} ساعة`;const d=Math.round(h/24);return d===1?'امبارح':`من ${d} يوم`}
 function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst off"><i></i>آخر ظهور ${ago(f.seen)}</span>`:`<span class="pst unk"><i></i>بيتأكد…</span>`;
@@ -5349,6 +5354,8 @@ function pals(){const S=palSt();
   show(`<div class="palhero"><span class="palhic">🛸</span><div><h2>رفقاء اللعب <span class="beta">تجريبي</span></h2><small>شخصيات من اللعبة، بشر وفضائيين، ليهم ألعاب مش موجودة في أي حتة تانية</small></div></div>
   <div class="palgrid">${PALS2.map((p,i)=>{const lock=i>S.u,st=Object.keys(PGAMES).reduce((a,g)=>a+(S.s[p.id+'|'+g]||0),0);
     return`<button type="button" class="palc ${lock?'lock':''}" data-act="${lock?'pallock':'pal'}" data-arg="${p.id}" style="--a:${p.c1};--b:${p.c2}">${palAv(p)}<b>${esc(p.n)}</b><small>${lock?'🔒 اكسب '+esc(PALS2[i-1].n)+' الأول':esc(p.t)}</small><span class="palst">${'⭐'.repeat(Math.min(9,st))||'المستوى '+(i+1)}</span></button>`}).join('')}</div>
+  <div class="card duvs"><h3 style="margin:0 0 4px">👥 العبهم ضد صحابك</h3><p class="small mute" style="margin:0 0 10px">المزاد وشد الحبل ضد صاحبك جنبك، أو أونلاين، أو بلوتوث، أو منافس عشوائي</p>
+   ${Object.entries(DUG).map(([k,g])=>`<div class="durow"><span class="pgi">${g.ic}</span><b>${g.n}</b><button class="btn g sm" data-act="dulocal" data-arg="${k}">📱 نفس الموبايل</button><button class="btn b sm" data-act="duon" data-arg="${k}">🌐 أونلاين</button></div>`).join('')}</div>
   <div class="card small"><b>🎮 الألعاب:</b> ${Object.values(PGAMES).map(g=>g.ic+' '+g.n).join(' · ')}. كل رفيق بيلعب بطريقته، واكسب أي لعبة ضده عشان تفتح اللي بعده. <button class="lnk" data-act="tut" data-arg="pals">🎬 الشرح</button></div>`,'pals')}
 function palPick(id){const p=PALS2.find(x=>x.id===id);if(!p)return;const S=palSt();
   show(`<div class="palme" style="--a:${p.c1};--b:${p.c2}">${palAv(p,'big')}<h2>${esc(p.n)}</h2><small>${esc(p.t)}</small><div class="palsay">${esc(p.hi)}</div></div>
@@ -5413,6 +5420,119 @@ function tgPull(who){const svg=document.querySelector('.tgbox');if(svg)svg.outer
   const h=$('.pghd');if(h)h.outerHTML=palHead();if(PG.pos>=10||PG.pos<=-10)tgFin()}
 function tgFin(){if(!PG||PG.done)return;PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv);const won=PG.pos>0;palEnd(won,PG.me+' شدّة ضد '+PG.op,PG.pos>=10&&Date.now()<PG.end-30000?3:PG.pos>=10?2:1)}
 Object.assign(A,{pals:()=>pals(),pal:id=>palPick(id),palgo:a=>palGo(a),pallock:()=>toast('🔒 اكسب الرفيق اللي قبله في أي لعبة عشان يتفتح'),aubid:n=>{if(!PG||PG.g!=='auction'||PG.phase!=='bid'||PG.who!==0)return;n=+n;if(n<=PG.bid||n>8)return;PG.bid=n;PG.by=0;PG.who=1;PG.say='';auDraw();PG.tm=setTimeout(auBot,900+Math.random()*1300*PG.p.spd)},aupass:()=>{if(!PG||PG.phase!=='bid'||PG.who!==0||!PG.bid)return;auDo(1)},tgskip:()=>{if(PG&&PG.g==='tug'&&!PG.done){PG.pos-=1;tgQ()}}});
+
+/* ====== 🔨🪢 المزاد وشد الحبل ضد صاحبك: أونلاين · بلوتوث · نفس الموبايل · منافس عشوائي ======
+   المضيف (أو الموبايل نفسه في «نفس الموبايل») هو اللي ماسك الحسبة، والتاني بيبعت حركاته بس. */
+let DU=null;const DUG={auction:{ic:'🔨',n:'مزاد الكلمات'},tug:{ic:'🪢',n:'شد الحبل'}};const DUR=5,DUT=90;
+const duSend=m=>{if(!DU||DU.local)return;if(NET.host)netAll(m);else netSend(m)};
+const duCan=i=>DU&&(DU.local||i===DU.meI);
+const duNm=i=>DU.local?esc(DU.players[i].name):i===DU.meI?'إنت':esc(DU.players[i].name);
+function duQ(min){for(let t=0;t<90;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=min&&!DU.used.has(c+'|'+l)&&(t>60||!qRecent(c,l)));
+  if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));DU.used.add(c+'|'+L);useMark(c,L);return{c,L}}}return{c:'animal',L:'ق'}}
+function duStart(g,how,ex){if(!DUG[g])return;stopTimers();duStop();const me={name:P.name,avatar:P.avatar,id:P.id};let players,meI=0;
+  if(ex){players=ex.players;meI=ex.you}else if(how==='online'){const o=G0players()[1]||{name:'صاحبك',avatar:'🙂'};players=[me,{name:o.name,avatar:o.avatar,id:o.id,cid:o.cid}];NET.inLobby=false;addRecent(NET.lobby.slice(0,1))}
+  else{const n2=str(P.set.gxp2||'',16)||'صاحبك';players=[me,{name:n2,avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂',local:true}]}
+  DU={g,local:how==='local',online:how==='online',host:ex?false:true,meI,players,sc:[0,0],used:new Set(),id:Date.now(),over:false};
+  if(DU.host){if(g==='tug'){DU.phase='play';DU.qs=Array.from({length:60},()=>duQ(5));DU.pos=0;DU.cnt=[0,0];DU.end=Date.now()+DUT*1000;DU.qi=[0,0];DU.tp=0;DU.t0=Date.now();if(DU.local)DU.tdl=Date.now()+12000}else{DU.r=0;DU.phase='';}
+    if(DU.online)duSend({t:'dustart',g,you:1,players:players.map(p=>({name:p.name,avatar:p.avatar,id:p.id})),qs:DU.qs||null,id:DU.id});
+    bump(g==='tug'?'tugGames':'aucGames');
+    if(g==='auction')duAuRound();else{duSync();duLoop()}}
+  else{DU.qs=ex.qs;DU.qi=[0,0];DU.pos=0;DU.cnt=[0,0];DU.id=ex.id;DU.end=Date.now()+DUT*1000;DU.phase=g==='tug'?'play':'';duLoop();duDraw(true)}
+  save()}
+function duStop(){if(DU){DU.over=true;clearInterval(DU.iv);clearTimeout(DU.tm)}}
+/* --- اللي بيتبعت للتاني (الحالة كلها) --- */
+const duPub=()=>{const s={g:DU.g,sc:DU.sc,r:DU.r,q:DU.q,bid:DU.bid,by:DU.by,turn:DU.turn,max:DU.max,phase:DU.phase,doer:DU.doer,words:DU.words,left:DU.dl?Math.max(0,DU.dl-Date.now()):0,res:DU.res,pos:DU.pos,cnt:DU.cnt,tleft:DU.end?Math.max(0,DU.end-Date.now()):0,id:DU.id};return s};
+function duSync(){if(!DU)return;if(DU.online&&DU.host)duSend({t:'dust',s:duPub()});duDraw()}
+function duApply(s){if(!DU||DU.host)return;if(s.g!==DU.g)return;const was=DU.phase+'|'+DU.r+'|'+DU.turn+'|'+DU.doer;
+  const keepW=DU.phase==='do'&&s.phase==='do'&&(DU.words||[]).length>(s.words||[]).length?DU.words:null;
+  (DU.g==='tug'?['sc','phase','res','pos','cnt']:['sc','r','q','bid','by','turn','max','phase','doer','words','res','pos','cnt']).forEach(k=>DU[k]=s[k]);if(keepW)DU.words=keepW;DU.dl=s.left?Date.now()+s.left:0;DU.end=s.tleft?Date.now()+s.tleft:DU.end;
+  if(DU.phase!=='end')duDraw()}
+/* --- الحركات: المضيف بينفذها، التاني بيبعتها --- */
+function duAct(a,i){if(!DU||DU.over)return;if(i==null)i=DU.local?(DU.g==='auction'?(DU.phase==='do'?DU.doer:DU.turn):DU.tp):DU.meI;
+  if(!DU.host){duSend({t:'duact',a,id:DU.id});if(DU.g==='tug'&&a.k==='pull'){DU.cnt[DU.meI]++}return}
+  if(DU.g==='auction'){
+    if(a.k==='bid'&&DU.phase==='bid'&&DU.turn===i){const n=+a.n;if(!(n>DU.bid&&n<=DU.max))return;DU.bid=n;DU.by=i;DU.turn=1-i;return duSync()}
+    if(a.k==='pass'&&DU.phase==='bid'&&DU.turn===i&&DU.bid>0){DU.phase='do';DU.doer=DU.by;DU.words=[];DU.dl=Date.now()+(10+DU.bid*7)*1000;return duSync()}
+    if(a.k==='word'&&DU.phase==='do'&&DU.doer===i){const w=str(a.w,30).trim();if(!w||DU.words.some(x=>key(x)===key(w)))return;DU.words.push(w);if(DU.words.length>=DU.bid)return duAuRes(true);return duSync()}
+    if(a.k==='give'&&DU.phase==='do'&&DU.doer===i)return duAuRes(false)}
+  else{if(DU.done)return;
+    if(a.k==='pull'){const p=a.f?3:2;DU.pos+=i===0?p:-p;DU.cnt[i]++;if(DU.local){DU.tp=1-DU.tp;DU.qi[0]++;DU.tdl=Date.now()+12000}return Math.abs(DU.pos)>=10?duTgFin():duSync()}
+    if(a.k==='skip'){DU.pos+=i===0?-1:1;if(DU.local){DU.tp=1-DU.tp;DU.qi[0]++;DU.tdl=Date.now()+12000}return Math.abs(DU.pos)>=10?duTgFin():duSync()}}}
+/* --- 🔨 المزاد --- */
+function duAuRound(){if(!DU||DU.over)return;if(DU.r>=DUR)return duFin();DU.r++;const q=duQ(6);DU.q=q;const n=wordsFor(q.c,q.L).length;DU.max=Math.max(2,Math.min(8,n));DU.bid=0;DU.by=-1;DU.turn=DU.r%2?0:1;DU.phase='bid';DU.words=[];DU.res=null;DU.dl=0;DU.doer=-1;duSync()}
+function duAuRes(ok){if(DU.phase!=='do')return;const pts=DU.bid,w=ok?DU.doer:1-DU.doer;DU.sc[w]+=pts;DU.phase='res';DU.dl=0;DU.res={ok,doer:DU.doer,pts};duSync();clearTimeout(DU.tm);DU.tm=setTimeout(duAuRound,2600)}
+/* --- 🪢 شد الحبل --- */
+function duTgFin(){if(!DU||DU.done)return;DU.done=1;duFin()}
+function duFin(){if(!DU||DU.phase==='end')return;DU.phase='end';const a=DU.g==='tug'?DU.pos:DU.sc[0]-DU.sc[1],w=a>0?0:a<0?1:-1;DU.res={w};duSync();duEnd(w)}
+function duLoop(){clearInterval(DU.iv);DU.iv=setInterval(()=>{if(!DU||DU.over)return clearInterval(DU.iv);if(SCR!=='du')return;
+  if(DU.online){const gone=DU.host?!NET.conns.some(c=>c.open):!(NET.hostConn&&NET.hostConn.open);if(gone&&DU.phase!=='end'){DU.phase='end';toast('📴 '+esc(DU.players[1-DU.meI].name)+' فصل');return duEnd(DU.meI)}}
+  if(DU.host){if(DU.g==='auction'&&DU.phase==='do'&&DU.dl&&Date.now()>DU.dl)duAuRes(false);
+    if(DU.g==='tug'&&!DU.done){if(Date.now()>=DU.end)return duTgFin();if(DU.local&&Date.now()>DU.tdl){DU.tp=1-DU.tp;DU.qi[0]++;DU.tdl=Date.now()+12000;toast('⏱ الوقت خلص، الدور على '+esc(DU.players[DU.tp].name));duDraw(true)}}}
+  const t=$('#dut');if(t){const l=DU.g==='tug'?Math.max(0,Math.ceil(((DU.local?DU.tdl:DU.end)-Date.now())/1000)):Math.max(0,Math.ceil((DU.dl-Date.now())/1000));t.textContent=l}
+  const tt=$('#dutt');if(tt&&DU.end)tt.textContent=Math.max(0,Math.ceil((DU.end-Date.now())/1000))},250)}
+/* --- الرسم --- */
+const duAv=i=>i===DU.meI?avHTML(P,'s'):`<span class="av s">${avIn(DU.players[i].avatar)}</span>`;
+const duHead=()=>{const m=DU.local?0:DU.meI,o=1-m,s=DU.g==='tug'?DU.cnt:DU.sc;
+  return`<div class="pghd duhd"><span class="pgme">${duAv(m)}<b>${s[m]}</b></span><span class="pgvs">${DUG[DU.g].ic} ${DUG[DU.g].n}${DU.g==='auction'&&DU.r?` · جولة ${DU.r}/${DUR}`:''}</span><span class="pgop"><b>${s[o]}</b>${duAv(o)}</span></div>`};
+function duRope(){const m=DU.local?0:DU.meI,x=Math.max(-10,Math.min(10,m===0?DU.pos:-DU.pos)),o=1-m;
+  return`<svg viewBox="0 0 300 90" class="tgsvg"><line x1="150" y1="8" x2="150" y2="82" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/><rect x="90" y="70" width="4" height="14" fill="#e11d48"/><rect x="206" y="70" width="4" height="14" fill="#16a34a"/>
+  <g style="transform:translateX(${x*4}px);transition:transform .45s cubic-bezier(.3,1.5,.5,1)"><path d="M40 45Q150 ${48+Math.abs(x)} 260 45" stroke="#a16207" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M40 45Q150 ${48+Math.abs(x)} 260 45" stroke="#fcd34d" stroke-width="2" stroke-dasharray="6 7" fill="none"/><circle cx="150" cy="${47+Math.abs(x)/2}" r="8" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+  <text x="26" y="54" font-size="30" text-anchor="middle">${/^[a-z]:/.test(DU.players[o].avatar)?'🙂':esc(DU.players[o].avatar)}</text><text x="274" y="54" font-size="30" text-anchor="middle">${DU.local?(/^[a-z]:/.test(DU.players[0].avatar)?'🙋':esc(DU.players[0].avatar)):'🙋'}</text></g></svg>
+  <div class="row sp small"><span>${DU.local?esc(DU.players[0].name):'ناحيتك'} ➡</span><b>⏱ <span id="dutt">${Math.max(0,Math.ceil((DU.end-Date.now())/1000))}</span></b><span>⬅ ${esc(DU.players[o].name)}</span></div>`}
+function duDraw(full){if(!DU||DU.phase==='end')return;const k=[DU.phase,DU.r,DU.turn,DU.doer,DU.tp,DU.local?DU.qi&&DU.qi[0]:0].join('|');
+  if(SCR!=='du'||full||!$('#duw')||k!==DU._k){DU._k=k;return duFull()}
+  // تحديث جزئي من غير ما الكيبورد يقفل
+  const h=$('.duhd');if(h)h.outerHTML=duHead();
+  if(DU.g==='tug'){const r=$('#durope');if(r)r.innerHTML=duRope()}
+  else{const w=$('#auw');if(w)w.innerHTML=(DU.words||[]).map(x=>`<span class="auwd ${DU.doer===DU.meI||DU.local?'me':''}">${esc(x)}</span>`).join('');const b=$('#dubid');if(b)b.innerHTML=duBidTxt()}}
+const duBidTxt=()=>DU.bid?`آخر مزايدة: <b>${DU.bid}</b> كلمات من ${duNm(DU.by)}`:'لسه محدش زايد';
+function duFull(){const q=DU.q;let body='';
+  if(DU.g==='auction'){
+    if(!q)return show(`${duHead()}<p class="center mute" id="duw">⏳ بنجهّز…</p>`,'du');
+    const qc=`<div class="card center auq"><span class="mini">${showL(q.L)}</span><b>${esc(catOf(q.c).name)}</b><div class="aubid" id="dubid">${duBidTxt()}</div></div>`;
+    if(DU.phase==='bid'){body=qc+(duCan(DU.turn)?`${DU.local?`<p class="center"><b>🎯 دور ${esc(DU.players[DU.turn].name)}</b></p>`:''}<div class="aubtns">${[1,2,3,4,5,6,7,8].filter(x=>x>DU.bid&&x<=DU.max).map(x=>`<button class="btn ${x===DU.bid+1?'y':'b'} sm" data-act="dubid" data-arg="${x}">${x}</button>`).join('')}</div>${DU.bid?`<button class="btn g w" data-act="dupass">✋ سيبهاله: ${DU.local?esc(DU.players[DU.by].name):'هو'} يقول ${DU.bid}</button>`:''}<p class="small mute center">زايد بعدد الكلمات اللي تقدر تكتبها (لحد ${DU.max}). اللي يرسى عليه المزاد لازم يقولهم كلهم، ولو وقع النقط تروح للتاني.</p>`:`<p class="center mute">⏳ ${esc(DU.players[DU.turn].name)} بيفكر يزايد ولا لأ…</p>`)}
+    else if(DU.phase==='do'){body=qc.replace('<div class="aubid" id="dubid">'+duBidTxt()+'</div>',`<div class="aubid">${duNm(DU.doer)} لازم ${DU.doer===DU.meI&&!DU.local?'تقول':'يقول'} <b>${DU.bid}</b> كلمات · <span id="dut">${Math.max(0,Math.ceil((DU.dl-Date.now())/1000))}</span> ث</div>`)+`<div class="auwords" id="auw">${(DU.words||[]).map(x=>`<span class="auwd me">${esc(x)}</span>`).join('')}</div>`+
+      (duCan(DU.doer)?`<form id="duf" class="row" style="flex-wrap:nowrap" autocomplete="off"><input type="text" id="dui" maxlength="30" style="flex:1" placeholder="${DU.local?esc(DU.players[DU.doer].name)+': ':''}كلمة بحرف ${showL(q.L)}…" enterkeyhint="send"><button class="btn y">✓</button></form><p class="small mute" id="dum"></p><button class="lnk" data-act="dugive">🏳 مش هقدر أكمّل</button>`:`<p class="center mute">✍️ ${esc(DU.players[DU.doer].name)} بيكتب…</p>`)}
+    else if(DU.phase==='res'&&DU.res){const r=DU.res,who=r.ok?r.doer:1-r.doer;body=qc+`<div class="auwords" id="auw">${(DU.words||[]).map(x=>`<span class="auwd me">${esc(x)}</span>`).join('')}</div><div class="card center"><div style="font-size:40px">${r.ok?'✅':'💥'}</div><b>${r.ok?`${duNm(r.doer)} قال ${r.pts} كلمات`:`${duNm(r.doer)} ماكملش ${r.pts}`}</b><p class="small mute" style="margin:4px 0 0">+${r.pts} لـ${duNm(who)}</p></div>`}
+    else body=`<p class="center mute">⏳</p>`}
+  else{const me=DU.local?DU.tp:DU.meI,qq=DU.qs[DU.local?DU.qi[0]%DU.qs.length:DU.qi[me]%DU.qs.length]||{c:'animal',L:'ق'};DU.q=qq;
+    body=`<div class="card tgbox" id="durope">${duRope()}</div>${DU.local?`<p class="center" style="margin:4px 0"><b>🎯 دور ${esc(DU.players[DU.tp].name)}</b> · <span id="dut">12</span> ث</p>`:''}
+    <div class="card center auq" id="dutq"><span class="mini">${showL(qq.L)}</span><b>${esc(catOf(qq.c).name)}</b></div>
+    <form id="duf" class="row" style="flex-wrap:nowrap" autocomplete="off"><input type="text" id="dui" maxlength="30" style="flex:1" placeholder="اكتب بسرعة!" enterkeyhint="send"><button class="btn y">شد!</button></form><div class="row" style="justify-content:space-between"><span class="small mute" id="dum">كل إجابة صح = شدّة، وأسرع من 4 ثواني = شدّة أقوى</span><button class="lnk" data-act="duskip">تخطّي ⟳</button></div>`}
+  show(`${duHead()}<div id="duw">${body}</div><button class="lnk" data-act="duquit" style="margin-top:10px">🏳 انسحاب</button>`,'du');
+  const f=$('#duf');if(!f)return;const i=$('#dui');if(i)setTimeout(()=>i.focus(),60);DU.t0=Date.now();
+  f.addEventListener('submit',async e=>{e.preventDefault();if(!DU||DU.over)return;const inp=$('#dui'),w=inp.value.trim(),m=$('#dum');if(!w)return;
+    const q=DU.g==='auction'?DU.q:DU.q;if(DU.g==='auction'&&(DU.words||[]).some(x=>key(x)===key(w))){if(m)m.textContent='قلتها قبل كده';return inp.select()}
+    const good=()=>{inp.value='';if(m)m.textContent='';if(DU.g==='auction'){duAct({k:'word',w});if(!DU.host){DU.words=(DU.words||[]).concat(w);duDraw()}}else{const fast=Date.now()-DU.t0<4000;duAct({k:'pull',f:fast});if(!DU.local){DU.qi[DU.meI]++;duNextQ()}}};
+    const v=validate(q.c,w,q.L);if(v.s==='ok')return good();if(!starts(w,q.L)){if(m)m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return inp.select()}
+    if(m)m.textContent='🔎 بندوّر عليها…';const id=DU.id,ok=await palWeb(q.c,w,q.L);if(!DU||DU.id!==id||DU.over)return;
+    if(ok){try{shareWord(q.c,w,'web')}catch(x){}good()}else{reportWord(q.c,w);inp.value='';if(m)m.textContent='✕ مش لاقيينها، وبعتناها تتراجع'}})}
+function duNextQ(){const me=DU.meI,qq=DU.qs[DU.qi[me]%DU.qs.length];DU.q=qq;DU.t0=Date.now();const b=$('#dutq');if(b)b.innerHTML=`<span class="mini">${showL(qq.L)}</span><b>${esc(catOf(qq.c).name)}</b>`;const i=$('#dui');if(i){i.value='';i.focus()}}
+function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w===D2.meI,draw=w===-1;
+  P.games++;let coins=0,xp=0;if(!D2.local){coins=mine?40:draw?20:10;xp=mine?45:draw?25:15;addCoins(coins);P.xp+=xp;if(mine)bump(D2.g==='tug'?'tugWins':'aucWins');
+    if(NET.bt){bump('btGames');if(mine)bump('btWins')}if(NET.rm){bump('rmGames');if(mine)bump('rmWins')}}
+  save();drawMe();checkAch();
+  const t=D2.local?(draw?'🤝 تعادل!':`🏆 ${esc(D2.players[w].name)} كسب!`):draw?'🤝 تعادل!':mine?'🏆 كسبت!':`😅 ${esc(D2.players[w].name)} كسب`;
+  const sc=D2.g==='tug'?`${D2.cnt[0]} شدّة ضد ${D2.cnt[1]}`:`${D2.sc[0]} - ${D2.sc[1]}`;
+  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:52px">${draw?'🤝':D2.local||mine?'🏆':'😅'}</div><h3>${t}</h3><p class="mute small" style="margin:0">${DUG[D2.g].ic} ${DUG[D2.g].n} · ${sc}</p>${coins?`<p>🪙 +${coins} · ⭐ +${xp} XP</p>`:''}
+   <div class="grid2">${D2.local?`<button class="btn y" data-x="again">🔁 تاني</button>`:`<button class="btn y" data-x="online">🌐 ماتش تاني</button>`}<button class="btn g" data-x="home">الرئيسية</button></div></div>`;
+  document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;d.remove();if(b.dataset.x==='again')duStart(D2.g,'local');else if(b.dataset.x==='online')friendPick(D2.g);else home()});
+  if(!draw&&(D2.local||mine))try{burst(d.querySelector('.card'),60,{r:200})}catch(e){}}
+/* --- الشبكة --- */
+function duNet(d){if(!d||!String(d.t||'').startsWith('du'))return false;
+  if(d.t==='dustart'){if(!DUG[d.g])return true;duStart(d.g,'online',{you:+d.you||1,players:(d.players||[]).slice(0,2).map(p=>({name:str(p.name,18),avatar:avOk(p.avatar)?p.avatar:'🙂',id:fidOk(p.id)?p.id:''})),qs:Array.isArray(d.qs)?d.qs.slice(0,80).map(x=>({c:str(x.c,30),L:str(x.L,1)})).filter(x=>catOf(x.c)&&x.L):null,id:d.id});addRecent(DU.players.filter((p,i)=>i!==DU.meI));return true}
+  if(!DU)return true;
+  if(d.t==='dust'&&!DU.host&&d.s){duApply(d.s);if(d.s.phase==='end'&&d.s.res&&!DU.over){DU.phase='end';duEnd(d.s.res.w)}return true}
+  if(d.t==='duquit'){if(!DU.over){toast('🏳 '+esc(DU.players[1-DU.meI].name)+' انسحب');DU.phase='end';duEnd(DU.meI)}return true}
+  return true}
+function duHostMsg(conn,d){if(!d||!String(d.t||'').startsWith('du'))return false;if(d.t==='duact'){if(DU&&DU.host&&DU.online)duAct(d.a||{},1);return true}return duNet(d)}
+Object.assign(A,{
+  dubid:n=>duAct({k:'bid',n:+n}),dupass:()=>duAct({k:'pass'}),dugive:()=>ask('هتستسلم؟','النقط هتروح للتاني.',()=>duAct({k:'give'})),
+  duskip:()=>{if(!DU||DU.g!=='tug')return;duAct({k:'skip'});if(DU.online&&!DU.local){DU.qi[DU.meI]++;duNextQ()}else duDraw(true)},
+  duquit:()=>ask('انسحاب؟',DU&&DU.local?'الماتش هيخلص.':'لو انسحبت صاحبك هيكسب.',()=>{if(!DU)return home();if(DU.online)duSend({t:'duquit'});duStop();DU=null;home()}),
+  dulocal:g=>{if(!DUG[g])return;const d=document.createElement('div');d.className='cover askc';d.innerHTML=`<div class="card"><h3>📱 ${DUG[g].ic} ${DUG[g].n} على نفس الموبايل</h3><div class="mlab">اسم صاحبك</div><input type="text" id="dup2" maxlength="16" value="${esc(P.set.gxp2||'')}" placeholder="مثلًا: أحمد" autocomplete="off"><p class="small mute">${g==='tug'?'كل واحد ليه دور يجاوب فيه في 12 ثانية، وكل إجابة صح بتشد الحبل ناحيته.':'بتزايدوا بالدور، واللي يرسى عليه المزاد يكتب الكلمات.'}</p><div class="grid2"><button class="btn y" data-x="go">يلا</button><button class="btn g" data-x="x">إلغاء</button></div></div>`;
+    document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='go'){P.set.gxp2=str(($('#dup2')||{}).value||'',16).trim();save()}d.remove();if(b.dataset.x==='go')duStart(g,'local')})},
+  duon:g=>{if(DUG[g])friendPick(g)}});
 
 /* ====== ⚡ التحديث الحي (من غير APK) ======
    كل نسخة بتتحط على GitHub (فرع live): version.json + live.html (اللعبة كلها في ملف واحد).
@@ -5567,7 +5687,7 @@ setInterval(()=>{try{refTick()}catch(e){}},20000);setTimeout(()=>{try{refTick()}
    المضيف بيفتح غرفة بلوتوث وصحابه (لحد 4) بيدخلوها. كل اتصال بيتعامل زي اتصال الأونلاين بالظبط،
    فكل الألعاب اللي ليها أونلاين بتشتغل على البلوتوث بنفس الشاشات والقواعد. */
 const BTSVG=`<svg viewBox="0 0 24 24" class="btic" aria-hidden="true"><path d="M6.5 7.5l11 9-5.5 4.5V3l5.5 4.5-11 9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const BTDUO=['xo','bingo','wd'];
+const BTDUO=['xo','bingo','wd','auction','tug'];
 const BT={L:{},found:{},lis:false,name:'',scanning:false};
 const BTP=()=>{try{if(window.__fakeBT)return window.__fakeBT;const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.StopBT||null}catch(e){return null}};
 const BTN=()=>Math.max(2,Math.min(5,+P.set.btn||2));
@@ -5673,7 +5793,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
   const loop=f=>{clearInterval(B.iv);B.iv=setInterval(()=>{if(!B.live)return clearInterval(B.iv);try{f()}catch(e){console.error(e)}},300)};
   const wrongW=(c,L)=>{const ws=wordsFor(c,L);if(ws.length&&Math.random()<.5)return typo(rnd(ws.slice(0,40)));const o2=dictCats().filter(x=>x!==c).map(x=>wordsFor(x,L)).flat();return o2.length?rnd(o2):(L+'ـ')};
   B.recv=d=>{if(!B.live||!d||typeof d!=='object')return;const t=d.t;
-    if(t==='start'){B.me=+d.you||1;B.cl={cats:(d.cats||[]).slice(),letters:(d.letters||[]).slice(),time:+d.time||60,nt:!!d.nt};B.clRound(0)}
+    if(t==='start'){B.me=+d.you||1;B.cl={cats:(d.cats||[]).slice(),letters:(d.letters||[]).slice(),mix:Array.isArray(d.mix)?d.mix:null,time:+d.time||60,nt:!!d.nt};B.clRound(0)}
     else if(t==='round')B.clRound(+d.r);
     else if(t==='stop')B.clSend(+d.r,true);
     else if(t==='vote'){if((d.need||[]).includes(B.me))later(()=>say({t:'vans',me:B.me,yes:Math.random()<.62}),2200+Math.random()*7000)}
@@ -5683,11 +5803,13 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     else if(t==='sbq')B.sbq(d);
     else if(t==='sbno'&&+d.n===B.sbn&&B.sbk&&Math.random()<o.acc)later(()=>{if(SB&&SB.n===B.sbn&&SB.win==null){const ws=wordsFor(B.sbq0.c,B.sbq0.L);if(ws.length)say({t:'sba',n:B.sbn,a:rnd(ws.slice(0,40))})}},(1400+Math.random()*2600)*o.spd);
     else if(t==='gxstart')B.gxOn();
+    else if(t==='dustart'){B.me=+d.you||1;B.du={g:d.g,seen:''};if(d.g==='tug')B.tug()}
+    else if(t==='dust')B.duSt(d.s||{});
     else if(t==='wdstart')B.wdOn();
     else if(t==='deny')vc.close()};
   /* كلاسيك */
   B.clRound=r=>{const R={r,sent:false,typed:{}};B.cr=R;const w=()=>{if(B.cr!==R)return;if(G&&G.mode==='online'&&G.r===r&&G.playing)B.clPlan(R);else if(!(G&&G.res&&G.res[r]))later(w,250)};w()};
-  B.clPlan=R=>{const L=B.cl.letters[R.r],cats=B.cl.cats,ans=(a=>Object.keys(a).length?a:botAnswers(cats,L,Math.min(.95,o.acc+.25),o.err))(botAnswers(cats,L,o.acc,o.err)),ks=shuffle(Object.keys(ans));let t=(1500+Math.random()*2600)*o.spd;
+  B.clPlan=R=>{const L=B.cl.letters[R.r],cats=B.cl.cats,mx=B.cl.mix&&B.cl.mix[R.r],ba=(ac)=>mx?Object.assign({},...cats.map(c=>botAnswers([c],mx[c]||L,ac,o.err))):botAnswers(cats,L,ac,o.err),ans=(a=>Object.keys(a).length?a:ba(Math.min(.95,o.acc+.25)))(ba(o.acc)),ks=shuffle(Object.keys(ans));let t=(1500+Math.random()*2600)*o.spd;
     ks.forEach(c=>{t+=(2400+Math.random()*4300+[...String(ans[c])].length*240)*o.spd;later(()=>{if(R.sent||B.cr!==R)return;R.typed[c]=ans[c];say({t:'prog',r:R.r,n:Object.keys(R.typed).length})},t)});
     const dl=B.cl.nt?Infinity:B.cl.time*1000,done=t+700+Math.random()*2200;
     if(B.cl.nt||(done<dl-1500&&ks.length>=Math.ceil(cats.length*.6)&&Math.random()<o.stopP))later(()=>{if(R.sent||B.cr!==R)return;say({t:'stop',r:R.r,name:o.name});B.clSend(R.r,true)},done);
@@ -5717,6 +5839,14 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
       if(ok)later(()=>{if(still())say({t:'gxres',i:sel,ok:true,w:rnd(ws.slice(0,40)),nc:null,id,to:false})},Math.min(T-1600,(1900+Math.random()*Math.min(7500,T*.5))*o.spd));
       else if(Math.random()<.45)later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:Math.random()<.7?wrongW(x.c,x.L):'',nc:null,id,to:false})},Math.min(T-1200,4000+Math.random()*7000));
       else later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:'',nc:null,id,to:true})},T+150)}})};
+  /* 🔨 المزاد / 🪢 شد الحبل */
+  B.duSt=s=>{if(!B.du||s.g!=='auction')return;const q=s.q||{},k=s.r+'|'+s.phase+'|'+s.turn+'|'+s.bid;if(B.du.seen===k)return;B.du.seen=k;const ws=q.c?wordsFor(q.c,q.L):[],n=ws.length;
+    if(s.phase==='bid'&&s.turn===B.me){const cap=Math.max(1,Math.min(s.max,Math.round(Math.min(n,12)*o.acc*.55*(.7+Math.random()*.6)))),want=Math.max(1,Math.round(cap*(.75+Math.random()*.4)));
+      later(()=>{if(!DU||DU.over||DU.phase!=='bid'||DU.turn!==B.me)return;if(s.bid&&(s.bid>=want||s.bid>=s.max))say({t:'duact',a:{k:'pass'}});else say({t:'duact',a:{k:'bid',n:Math.min(s.max,s.bid+1+(Math.random()<.2?1:0))}})},(1300+Math.random()*2600)*o.spd)}
+    else if(s.phase==='do'&&s.doer===B.me){const cap=Math.round(Math.min(n,12)*o.acc*.6),ok=s.bid<=cap?Math.random()>o.err*.6:Math.random()<.15,reach=ok?s.bid:Math.max(0,s.bid-1-Math.floor(Math.random()*2)),L=shuffle(ws).slice(0,reach);let t=0;
+      L.forEach(w=>{t+=(1700+Math.random()*2600+[...w].length*120)*o.spd;later(()=>{if(DU&&!DU.over&&DU.phase==='do'&&DU.doer===B.me)say({t:'duact',a:{k:'word',w}})},t)});
+      if(!ok)later(()=>{if(DU&&!DU.over&&DU.phase==='do'&&DU.doer===B.me)say({t:'duact',a:{k:'give'}})},t+5000+Math.random()*4000)}};
+  B.tug=()=>{const step=()=>later(()=>{if(!DU||DU.over||DU.done||DU.g!=='tug')return;if(Math.random()<o.acc)say({t:'duact',a:{k:'pull',f:Math.random()<.3}});step()},(3400+Math.random()*6200)*o.spd/(.45+o.acc*.6));step()};
   /* حزّر فزّر */
   B.wdGuess=()=>{const n=WD.n,lst=String(D[catOf(WD.c).d]||'').split('،').map(x=>x.trim()).filter(w=>w&&!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&wdLetters(w).length===n);
     const tried=new Set(WD.rows.map(r=>r.g.map(wdEq).join(''))),fresh=w=>!tried.has(wdLetters(w).map(wdEq).join(''));
@@ -5779,7 +5909,7 @@ function rmReveal(R,o,next){const d=R.el;if(!d||!d.isConnected)return next();con
   setTimeout(()=>{if(RMQ!==R)return;next()},1900)}
 function rmMaybeBegin(){const r=NET.rm;if(!r||!r.host||r.started||!r.ready||!NET.lobby.length)return;r.started=true;rmClose();
   const s=P.set,kp={};['omode','catMode','rcount','time','rounds','notime','secret','gxk','chnt','wdr'].forEach(k=>kp[k]=s[k]);
-  s.omode=r.kind;if(['classic','uniq'].includes(r.kind)){s.catMode='random';s.rcount=rnd([4,5,5,6]);s.time='auto';s.rounds=rnd([1,3,3]);s.notime=false;s.secret=false}s.chnt=false;s.wdr=3;
+  s.omode=r.kind;if(['classic','uniq','rmix'].includes(r.kind)){s.catMode='random';s.rcount=rnd([4,5,5,6]);s.time='auto';s.rounds=rnd([1,3,3]);s.notime=false;s.secret=false}s.chnt=false;s.wdr=3;
   try{hostStart()}catch(e){console.error(e)}finally{Object.assign(s,kp);save()}}
 function rmWatch(R){let n=0;const iv=setInterval(()=>{n++;if(!['joining','clobby'].includes(SCR)||n>40){clearInterval(iv);rmClose()}},250)}
 function rmClose(){const R=RMQ;if(R){R.live=false;clearInterval(R.ck);clearTimeout(R.ft);if(R.hold)try{R.hold.destroy()}catch(e){}RMQ=null;const el=R.el;if(el){el.classList.add('out');setTimeout(()=>el.remove(),260)}}}

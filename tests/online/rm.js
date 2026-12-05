@@ -46,7 +46,10 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
     ['chain',()=>!!document.getElementById('qi'),'السلسلة'],
     ['speed',()=>!!document.getElementById('sbi'),'معركة السرعة'],
     ['rescue',()=>!!document.getElementById('sbi'),'أنقذه'],
-    ['mix',()=>!!document.getElementById('sbi'),'عشوائي سريع'],
+    ['mix',()=>!!document.getElementById('sbi'),'منوّعات سريعة'],
+    ['rmix',()=>!!document.querySelector('#f')||!!document.querySelector('.w3'),'مود عشوائي'],
+    ['auction',()=>__ev("!!(DU&&DU.g==='auction'&&DU.q)"),'المزاد'],
+    ['tug',()=>__ev("!!(DU&&DU.g==='tug')"),'شد الحبل'],
     ['uniq',()=>!!document.querySelector('#f')||!!document.querySelector('.w3'),'دماغ تانية']]){
     await A.evaluate(k=>__ev(`rmOpen('${k}')`),kind);
     log(await until(A,()=>!!document.querySelector('.cover.rmx .rmreel'),3000),'أنيميشن البحث ظهر ('+lbl+')');
@@ -65,6 +68,14 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
       log(await until(A,()=>/النتيجة|تصحيح|المجموع/.test(document.querySelector('main').innerText),30000),'وصلنا للتصحيح بإجابات المنافس');
       log(await A.evaluate(()=>__ev('G&&G.ans[G.r]&&G.players.length===2&&!G.players[1].bot&&Object.keys(G.ans[G.r][1]||{}).length>0')),'المنافس لاعب أونلاين عادي في بيانات الماتش')}
     if(kind==='chain'){await A.evaluate(()=>0);}
+    if(kind==='rmix'){await until(A,()=>{const w=document.querySelector('.w3.spinning');if(w)w.click();return !!document.querySelector('#f')},15000);
+      log(await A.evaluate(()=>__ev('!!G.mix&&!!G.mix[G.r]&&new Set(Object.values(G.mix[G.r])).size>1')),'كل خانة بحرف مختلف في المود العشوائي');
+      log(await until(A,()=>/^[1-9]/.test((document.querySelector('[id^=op]')||{}).textContent||''),90000),'المنافس بيكتب في المود العشوائي')}
+    if(kind==='auction'){const ok=await until(A,()=>__ev(`(()=>{if(!DU||DU.g!=='auction')return false;window.__bb=window.__bb||DU.by===1||DU.doer===1||DU.sc[1]>0;if(DU.phase==='bid'&&DU.turn===0){if(DU.bid<1)duAct({k:'bid',n:DU.bid+1});else duAct({k:'pass'})}else if(DU.phase==='do'&&DU.doer===0)duAct({k:'give'});return window.__bb&&DU.r>=2})()`),90000);
+      log(ok,'المنافس زايد وكمّل في المزاد');log(await A.evaluate(()=>__ev("DU.sc[0]+DU.sc[1]>0")),'النقط بتتحسب في المزاد')}
+    if(kind==='tug'){log(await until(A,()=>__ev('DU&&DU.cnt[1]>0'),60000),'المنافس بيشد الحبل');
+      await A.evaluate(()=>__ev("const q=DU.q;const w=wordsFor(q.c,q.L)[0];document.getElementById('dui').value=w;document.getElementById('duf').requestSubmit()"));await A.waitForTimeout(500);
+      log(await A.evaluate(()=>__ev('DU.cnt[0]>=1')),'إجابتي شدّت الحبل')}
     await A.evaluate(()=>__ev('leave()'));await yes(A);await A.waitForTimeout(400);
   }
   log(names.size>=6,'أسامي مختلفة كل مرة',[...names].join(' · '));
@@ -85,6 +96,20 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
   const cells=p=>p.evaluate(()=>[...document.querySelectorAll('.gxc')].map(e=>e.innerText.replace(/\s+/g,' ')).join('|'));
   log((await cells(A))===(await cells(B)),'نفس اللوحة عند الاتنين');
   log(await A.evaluate(()=>__ev("!GX.players[1].bot&&GX.players[1].name==='بسمة'")),'منافس أحمد هي بسمة فعلًا');
+  /* 3) مزاد حقيقي بين لاعبين */
+  await A.evaluate(()=>__ev("leave()"));await yes(A);await B.evaluate(()=>__ev("leave()"));await yes(B);await A.waitForTimeout(500);
+  await A.evaluate(()=>__ev("rmOpen('auction')"));await A.waitForTimeout(700);await B.evaluate(()=>__ev("rmOpen('auction')"));
+  log(await until(A,()=>__ev("!!(DU&&DU.q)"),20000)&&await until(B,()=>__ev("!!(DU&&DU.q)"),20000),'المزاد الحقيقي بدأ عند الاتنين');
+  const host=await A.evaluate(()=>__ev('DU.host'))?A:B,cl=host===A?B:A;
+  log((await host.evaluate(()=>__ev('DU.q.c+DU.q.L')))===(await cl.evaluate(()=>__ev('DU.q.c+DU.q.L'))),'نفس السؤال عند الاتنين');
+  const turnP=async()=>(await host.evaluate(()=>__ev('DU.turn')))===0?host:cl;
+  let tp=await turnP();await act(tp,'dubid','2');await host.waitForTimeout(600);
+  log(await until(host,()=>__ev('DU.bid===2'),4000)&&await until(cl,()=>__ev('DU.bid===2'),4000),'المزايدة وصلت للاتنين');
+  tp=await turnP();await act(tp,'dupass');
+  log(await until(host,()=>__ev("DU.phase==='do'"),4000)&&await until(cl,()=>__ev("DU.phase==='do'"),4000),'اللي زايد بقى عليه يكتب');
+  const doer=(await host.evaluate(()=>__ev('DU.doer')))===0?host:cl;
+  for(let i=0;i<2;i++){await doer.evaluate(i=>__ev(`(()=>{const q=DU.q;const w=wordsFor(q.c,q.L)[${i}];document.getElementById('dui').value=w;document.getElementById('duf').requestSubmit()})()`),i);await doer.waitForTimeout(700)}
+  log(await until(host,()=>__ev("DU.sc.some(x=>x===2)"),5000)&&await until(cl,()=>__ev("DU.sc.some(x=>x===2)"),5000),'كتب الكلمتين والنقط اتحسبت عند الاتنين');
   for(const p of players)if(p.errs&&p.errs.length)log(false,'أخطاء جافاسكريبت عند '+p.name,p.errs.slice(0,3).join(' | '));
  }catch(e){log(false,'الاختبار وقف',e.message.split('\n')[0])}
  console.log(`\nنجح ${pass} · فشل ${fail}`);await b.close();process.exit(fail?1:0)})();
