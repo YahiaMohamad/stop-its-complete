@@ -44,7 +44,7 @@ jobs:
           fi
 
       - name: Review players' words
-        run: node tools/dictbot.mjs dictdata
+        run: SELFTEST=${{ github.event_name == 'push' && '1' || '' }} node tools/dictbot.mjs dictdata
 
       - name: Publish
         run: |

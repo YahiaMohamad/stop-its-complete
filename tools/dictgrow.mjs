@@ -14,6 +14,8 @@ const key = s => { let n = norm(s); if (/^ال/.test(n) && n.length > 3) n = n.s
 // كل سطر: الخانة ← جزء من استعلام SPARQL بيحدد ?i (العناصر)، والليبل العربي بيتجاب لوحده
 const AR = 'https://ar.wikipedia.org/', ARZ = 'https://arz.wikipedia.org/';
 const sl = `{ ?a schema:about ?i; schema:isPartOf <${AR}> } UNION { ?a schema:about ?i; schema:isPartOf <${ARZ}> }`;
+// صنف (نوع/جنس) تحت مملكة معينة: بنمشي لفوق من كل عنصر عشان الاستعلام يبقى سريع
+const up = (rank, top, site) => `?a schema:isPartOf <${site}>; schema:about ?i. ?i wdt:P105 wd:${rank}. ?i wdt:P171+ wd:${top}. hint:Prior hint:gearing "forward".`;
 const sub = q => `?i (wdt:P31|wdt:P279)/wdt:P279* wd:${q}.`;
 const Q = {
   boy: [`?i wdt:P31 wd:Q12308941.`],
@@ -23,18 +25,17 @@ const Q = {
   city: [`?i wdt:P31 wd:Q515; wdt:P1082 ?p. FILTER(?p > 30000)`, `?i wdt:P31 wd:Q1549591.`, `?i wdt:P31/wdt:P279* wd:Q486972; wdt:P17 wd:Q79.`, `?i wdt:P31/wdt:P279* wd:Q486972; wdt:P17 ?k. ?k wdt:P463 wd:Q7172. ${sl}`],
   region: [`?i wdt:P31/wdt:P279* wd:Q10864048. ${sl}`, `?i wdt:P31 wd:Q204910.`],
   egplace: [`?i wdt:P17 wd:Q79; wdt:P31/wdt:P279* wd:Q570116.`, `?i wdt:P17 wd:Q79; wdt:P31/wdt:P279* wd:Q839954.`, `?i wdt:P17 wd:Q79; wdt:P31/wdt:P279* wd:Q32815. ${sl}`, `?i wdt:P17 wd:Q79; wdt:P31/wdt:P279* wd:Q33506.`, `?i wdt:P17 wd:Q79; wdt:P31/wdt:P279* wd:Q123705.`],
-  animal: [`?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q7377. ${sl}`, `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q5113. ${sl}`, `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q10811. ${sl}`, `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q1390. ${sl}`, `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q152. ${sl}`, `?i wdt:P105 wd:Q34740; wdt:P171+ wd:Q729. ${sl}`, `?i wdt:P1843 ?cn. FILTER(lang(?cn)='ar') ?i wdt:P171+ wd:Q729.`],
-  plant: [`?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q756. ${sl}`, `?i wdt:P105 wd:Q34740; wdt:P171+ wd:Q756. ${sl}`, `?i wdt:P1843 ?cn. FILTER(lang(?cn)='ar') ?i wdt:P171+ wd:Q756.`],
+  animal: [up('Q7432', 'Q729', ARZ), `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q7377. ${sl}`, `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q5113. ${sl}`, `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q10811. ${sl}`, `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q1390. ${sl}`, `?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q152. ${sl}`, `?i wdt:P105 wd:Q34740; wdt:P171+ wd:Q729. ${sl}`, `?i wdt:P1843 ?cn. FILTER(lang(?cn)='ar') ?i wdt:P171+ wd:Q729.`],
+  plant: [up('Q7432', 'Q756', AR), up('Q34740', 'Q756', AR), up('Q7432', 'Q756', ARZ), `?i wdt:P1843 ?cn. FILTER(lang(?cn)='ar') ?i wdt:P171+ wd:Q756. hint:Prior hint:gearing "forward".`],
   fruit: [sub('Q1364'), sub('Q3314483')],
   veg: [sub('Q11004')],
   food: [sub('Q746549'), sub('Q2095') + ` ${sl}`],
   sweet: [sub('Q182940'), sub('Q2140') + ` ${sl}`, sub('Q13266')],
   drink: [sub('Q40050') + ` ${sl}`],
-  juice: [sub('Q8495')],
   cheese: [sub('Q10943')],
-  spice: [sub('Q42527'), sub('Q207123')],
+  spice: [sub('Q42527')],
   bakery: [sub('Q7802'), sub('Q3964'), sub('Q13270')],
-  job: [`?i wdt:P31/wdt:P279* wd:Q28640. ${sl}`, `?i wdt:P31 wd:Q12737077.`],
+  job: [`?i wdt:P31/wdt:P279* wd:Q28640. ${sl}`],
   sport: [sub('Q349') + ` ${sl}`, sub('Q31629')],
   lang: [`?i wdt:P31/wdt:P279* wd:Q34770. ${sl}`],
   instrument: [sub('Q34379') + ` ${sl}`],
@@ -49,21 +50,27 @@ const Q = {
   game: [sub('Q11410') + ` ${sl}`, sub('Q131436')],
   tool: [sub('Q39546') + ` ${sl}`],
   body: [`?i wdt:P31/wdt:P279* wd:Q712378. ${sl}`, `?i wdt:P361 wd:Q23852. ${sl}`],
-  space: [`?i wdt:P31 wd:Q523.`, `?i wdt:P31 wd:Q634.`, `?i wdt:P31 wd:Q8928. ${sl}`, `?i wdt:P31 wd:Q2537. ${sl}`, `?i wdt:P31 wd:Q3863.`],
-  sea: [sub('Q165') + ` ${sl}`],
+  space: [`?i wdt:P31 wd:Q8928.`, `?i wdt:P31 wd:Q634. ${sl}`],
   wear: [sub('Q11460') + ` ${sl}`],
-  kitchen: [sub('Q1521410') + ` ${sl}`, sub('Q212920') + ` ${sl}`],
-  house: [sub('Q14745') + ` ${sl}`, sub('Q212920') + ` ${sl}`]
+  kitchen: [sub('Q1521410') + ` ${sl}`],
+  house: [sub('Q14745') + ` ${sl}`]
 };
 
 async function sparql(where, ms = 62000) {
+  // TSV بدل JSON: لو السيرفر قطع النتيجة في النص بناخد اللي وصل بدل ما نرمي كله
   const q = `SELECT DISTINCT ?l WHERE { ${where} ?i rdfs:label ?l. FILTER(lang(?l)='ar') } LIMIT 25000`;
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  let txt = '';
   try {
-    const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { signal: c.signal, headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' } });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return (await r.json()).results.bindings.map(b => b.l.value);
+    const r = await fetch('https://query.wikidata.org/sparql?query=' + encodeURIComponent(q), { signal: c.signal, headers: { 'User-Agent': UA, Accept: 'text/tab-separated-values' } });
+    if (!r.ok && r.status !== 500) throw new Error('HTTP ' + r.status);
+    const rd = r.body.getReader(), dec = new TextDecoder();
+    try { for (;;) { const { done, value } = await rd.read(); if (done) break; txt += dec.decode(value, { stream: true }) } } catch (e) { if (!txt) throw e }
   } finally { clearTimeout(t) }
+  const out = [];
+  for (const line of txt.split('\n').slice(1)) { const m = line.match(/^"(.*)"@ar\s*$/); if (m) out.push(m[1].replace(/\\"/g, '"')) }
+  if (!out.length && /Exception|TimeoutException|SPARQL-QUERY/.test(txt)) throw new Error('timeout');
+  return out;
 }
 const clean = w => String(w).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[،,].*$/, '').replace(/\s+/g, ' ').trim();
 const good = w => /^[ء-غف-ي ]{2,28}$/.test(w) && w.split(' ').length <= 3 && !/^(قائمة|تصنيف|بوابة|ويكي)/.test(w);

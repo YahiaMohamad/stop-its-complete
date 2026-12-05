@@ -140,6 +140,15 @@ async function review(x) {
     if (r.v !== 'wait') { delete queue[k]; if (r.v !== 'dup') log.unshift({ t: new Date().toISOString().slice(0, 16), c: x.c, w: x.w, v: r.v === 'yes' ? '✅' : '❌', why: r.why, n: x.ids.length }) }
     else x.last = r.why;
   }
+  // اختبار ذاتي صغير مرة كل يوم: بيتأكد إن مصادر المراجعة شغالة (من غير ما يغيّر القاموس)
+  if (new Date().getUTCHours() === 3 || process.env.SELFTEST) {
+    status.selftest = [];
+    for (const [c, w] of [['fruit', 'يقطين'], ['foodbrand', 'عبور لاند'], ['animal', 'زرافة قزمية'], ['fruit', 'كرسي']]) {
+      const x = { c, d: CATS[c].d, w, ids: [], tries: 0 }; const save = IDX[x.d]; IDX[x.d] = new Set();
+      try { const r = await review(x); status.selftest.push(`${w} (${CATS[c].name}): ${r.v} — ${r.why || ''}`) } catch (e) { status.selftest.push(w + ': ' + e.message) }
+      IDX[x.d] = save;
+    }
+  }
   status.pending = Object.keys(queue).length;
   for (const d in extra.words) extra.words[d] = [...new Set(extra.words[d])];
   const n = Object.values(extra.words).reduce((a, b) => a + b.length, 0);
