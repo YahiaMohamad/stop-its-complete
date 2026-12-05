@@ -90,7 +90,7 @@ const T0 = Date.now(), BUDGET = +(process.env.GROW_MIN || 32) * 60000;
     for (const w of Q[d]) {
       if (Date.now() - T0 > BUDGET) { errs.push('time'); break }
       for (let a = 0; a < 2; a++) {
-        try { const L = (await sparql(w)).map(clean).filter(good); let n = 0; L.forEach(x => { const k = key(x); if (k.length >= 2 && !base.has(k) && !got.has(k)) { got.set(k, x); n++ } }); qs.push({ q: w.slice(0, 70), n, s: L.slice(0, 12).join('، ') }); break }
+        try { const L = (await sparql(w)).map(clean).flatMap(x => { const m = x.match(/^(محافظة|مقاطعة|ولاية|إقليم|نادي|لغة|اللغة|مدينة|جزيرة|مسجد|جامع|متحف|طائر|سمك|شجرة|نبات|زهرة) (.{2,})$/); return m ? [x, m[2]] : [x] }).filter(good); let n = 0; L.forEach(x => { const k = key(x); if (k.length >= 2 && !base.has(k) && !got.has(k)) { got.set(k, x); n++ } }); qs.push({ q: w.slice(0, 70), n, s: L.slice(0, 12).join('، ') }); break }
         catch (e) { if (a || /abort/i.test(e.message)) { errs.push(e.message); break } await new Promise(r => setTimeout(r, 4000)) }
       }
       await new Promise(r => setTimeout(r, 1200));
