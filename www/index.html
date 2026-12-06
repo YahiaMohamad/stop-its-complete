@@ -2237,7 +2237,7 @@ function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HAR
 let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
-function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;SCR=name;document.body.dataset.scr=name;const mn=app();mn.innerHTML=html;mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}window.scrollTo(0,0)}
+function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;if(!same)navRec(SCR,name);SCR=name;document.body.dataset.scr=name;const mn=app();mn.innerHTML=html;mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}window.scrollTo(0,0)}
 
 let TDT='';
 function home(){
@@ -2269,6 +2269,20 @@ const GLOOK={'setup|bots':['🤖','ضد الكمبيوتر','5 مستويات','
  'lochub|':['👥','نفس الموبايل','مع صحابك','#60a5fa','#1d4ed8'],'online|':['🌐','أونلاين','العب مع صحابك','#2ec4b6','#0f8a7e'],'rmpick|':['🎲','منافس عشوائي','في كل الألعاب','#8b5cf6','#4c1d95'],'btgo|':['📶','بلوتوث','من غير نت','#22c55e','#166534'],'pals|':['🛸','رفقاء اللعب','مزاد وشد حبل','#6366f1','#312e81'],
  'gx|':['🔥','صفّها!','إكس أو و بينجو','#ffb547','#f07b14'],'wordle|':['🧩','حزّر فزّر','خمّن الكلمة','#8b7bff','#5b45e0'],'chain|':['🔗','السلسلة','آخر حرف','#34d399','#047857'],'lightning|':['⚡','سرعة البرق','ثواني وبس','#facc15','#a16207'],'arena|':['⚔','الساحة','معارك السرعة','#fb7185','#be123c'],'rescue|':['🆘','أنقذه!','6 صح وتنقذه','#f87171','#b91c1c'],
  'journey|':['🗺','رحلة الخريطة','مدن ونجوم','#22d3ee','#0e7490'],'mil|':['💰','المليون','15 سؤال','#fbbf24','#a16207'],'daily|':['★','التحدي اليومي','مرة كل يوم','#a78bfa','#6d28d9'],'genie|':['🧞','الجني','كلمات بأي حرف','#c084fc','#7e22ce']};
+/* ====== تاريخ التنقل: زرار الرجوع بيرجعك للصفحة اللي كنت فيها فعلًا (مش للرئيسية على طول) ======
+   كل صفحة بنفتكر الزرار اللي فتحها، ولما ترجع بنعيد فتحها بنفس الزرار */
+var NAVA=null,NAVT=0,HST=[],CURA=null,BACKING=0;
+const NOHIST=['play','spin','turn','review','wait','quick','sb','verify','joining','pickl','final','milend','sbend','chend','chfin','chwait','ltend','rend','reviewall','gxplay','du',''];
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(b&&!b.closest('.cover')){NAVA={a:b.dataset.act,g:b.dataset.arg||'',tab:!!b.closest('#bnav')};NAVT=Date.now()}},true);
+function navRec(from,to){const by=NAVA&&Date.now()-NAVT<2500?NAVA:null;NAVA=null;
+  if(to==='home'){HST=[];CURA=null;BACKING=0;return}
+  if(BACKING){BACKING=0;const i=HST.map(h=>h.s).lastIndexOf(to);if(i>=0){CURA=HST[i].a;HST.length=i}return}
+  /* تابات الشريط اللي تحت: الرجوع منها بيروح للرئيسية */
+  if(by&&by.tab){HST=[{s:'home',a:null}];CURA=by;return}
+  if(from&&!NOHIST.includes(from))HST.push({s:from,a:CURA});HST=HST.slice(-30);CURA=by}
+function navBack(){while(HST.length){const h=HST.pop();if(h.s===SCR||NOHIST.includes(h.s))continue;if(h.s==='home'){home();return true}
+    if(h.a&&typeof A[h.a.a]==='function'){BACKING=1;const keepC=h.a;setTimeout(()=>{BACKING=0},2000);try{A[h.a.a](h.a.g);CURA=keepC;return true}catch(e){BACKING=0}}}
+  return false}
 function recPlayed(){return(P.recm||[]).map(k=>{const g=GLOOK[k];if(!g)return null;const [a,arg]=k.split('|');return{a,g:arg,ic:g[0],n:g[1],s:g[2],c1:g[3],c2:g[4]}}).filter(Boolean)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b||!P||!P.name)return;const k=b.dataset.act+'|'+(b.dataset.arg||'');if(!GLOOK[k])return;P.recm=[k].concat((P.recm||[]).filter(x=>x!==k)).slice(0,6)},true);
 function gameMap(){const sp=(()=>{try{seasonInit();return sPts()+'/100'}catch(e){return''}})(),nf=(P.freq||[]).length,ach=(()=>{try{return ACHS.filter(a=>achLv(a)<a[3].length).length}catch(e){return 0}})();
@@ -3845,10 +3859,10 @@ function milEnd2(how,r){stopTimers();QQ=null;markPlayed();const prize=how==='los
 const INGAME=['play','spin','turn','review','wait','quick','sb','verify','joining','pickl'];
 function abortGame(){stopTimers();QQ=null;if(SB){clearTimeout(SB.tm);if(SB.online){SB=null;return leave()}SB=null}if(G){G.playing=false;if(G.mode==='online'){return leave()}G=null}}
 function goBack(){const cov=document.querySelector('.cover');if(cov){cov.remove();return}
-  if(INGAME.includes(SCR)||(G&&G.playing)){ask('تنسحب من الجيم؟','تقدمك في الجيم ده مش هيتحفظ.',()=>{const on=(G&&G.mode==='online')||(SB&&SB.online);abortGame();if(!on)home()},'انسحب','كمّل');return}
+  if(INGAME.includes(SCR)||(G&&G.playing)){ask('تنسحب من الجيم؟','تقدمك في الجيم ده مش هيتحفظ.',()=>{const on=(G&&G.mode==='online')||(SB&&SB.online);abortGame();if(!on&&!navBack())home()},'انسحب','كمّل');return}
   if(SCR==='home'||!SCR){ask('تقفل اللعبة؟','هتقدر ترجع تكمل في أي وقت.',()=>{try{window.Capacitor.Plugins.App.exitApp()}catch(e){}},'اقفل','لا');return}
-  const B={pals:()=>playHub(),palpick:()=>pals(),pal:()=>ask('تنسحب من الماتش؟','',()=>{if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}PG=null;pals()},'انسحب','لا'),bt:()=>playHub(),btscan:()=>A.btback(),btwait:()=>{btOff();btScreen()},cats:()=>A.catdone(),tut:tutList,nbc:notebook,jstage:journey,lobby:()=>ask('تقفل الغرفة؟','',leave,'اقفل','لا'),clobby:()=>ask('تخرج من الغرفة؟','',leave,'اخرج','لا'),mil:home,milend:home,cages:avatars};
-  (B[SCR]||home)()}
+  const B={pals:()=>playHub(),palpick:()=>pals(),pal:()=>ask('تنسحب من الماتش؟','',()=>{if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}PG=null;pals()},'انسحب','لا'),bt:()=>playHub(),btscan:()=>A.btback(),btwait:()=>{btOff();btScreen()},cats:()=>A.catdone(),tut:tutList,nbc:notebook,jstage:journey,lobby:()=>ask('تقفل الغرفة؟','',leave,'اقفل','لا'),clobby:()=>ask('تخرج من الغرفة؟','',leave,'اخرج','لا')};
+  if(B[SCR]){BACKING=1;setTimeout(()=>{BACKING=0},2000);return B[SCR]()}if(navBack())return;home()}
 try{const AP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(AP)AP.addListener('backButton',goBack)}catch(e){}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});
 
