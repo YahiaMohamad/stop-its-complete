@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T04:16:20.180Z",
+ "at": "2026-12-06T04:19:51.698Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -12,65 +12,60 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 0,
-   "fail": 2,
-   "last": "text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 reply every 45 seconds per I"
-  },
-  "duckduckgo": {
-   "ok": 0,
-   "fail": 28,
-   "last": "no results/blocked"
+   "ok": 2,
+   "fail": 0,
+   "last": "openai/gpt-4.1-mini: 6/6"
   },
   "google": {
-   "ok": 28,
+   "ok": 6,
    "fail": 0
   },
   "wikidata": {
-   "ok": 28,
+   "ok": 6,
    "fail": 0
   },
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 6,
+   "last": "no results/blocked"
+  },
   "ar.wikipedia.org": {
-   "ok": 28,
+   "ok": 6,
    "fail": 0
   },
   "wikisearch": {
-   "ok": 28,
+   "ok": 6,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 28,
+   "ok": 6,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 28,
+   "ok": 6,
    "fail": 0
-  },
-  "ai": {
-   "ok": 0,
-   "fail": 28,
-   "last": "ai"
   },
   "mojeek": {
    "ok": 0,
-   "fail": 17,
+   "fail": 4,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 8,
-   "fail": 9,
+   "ok": 2,
+   "fail": 2,
    "last": "no results/blocked"
   }
  },
  "got": 0,
- "approved": 0,
- "rejected": 22,
- "pending": 1,
+ "approved": 1,
+ "rejected": 0,
+ "pending": 0,
  "selftest": [
   "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
-  "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:— مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
-  "زرافة قزمية (حيوان): wait — ذكاء:— مصادر:0 نت:0 جوجل:— لاعيبة:0",
-  "كرسي (فاكهة): wait — ذكاء:— مصادر:0 نت:3 جوجل:✓ لاعيبة:0",
-  "شبت (خضار): yes — ذكاء:— مصادر:3 نت:1 جوجل:✓ لاعيبة:0 (من غير ذكاء)",
-  "عطا (ماركة تجارية): wait — ذكاء:— مصادر:0 نت:2 جوجل:✓ لاعيبة:0"
+  "عبور لاند (ماركة أكل ومشروبات): yes — ذكاء:✓ مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
+  "زرافة قزمية (حيوان): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:— لاعيبة:0",
+  "كرسي (فاكهة): wait — ذكاء:✗ مصادر:0 نت:3 جوجل:✓ لاعيبة:0",
+  "شبت (خضار): yes — ذكاء:✓ مصادر:3 نت:1 جوجل:✓ لاعيبة:0",
+  "عطا (ماركة تجارية): wait — ذكاء:✗ مصادر:0 نت:2 جوجل:✓ لاعيبة:0"
  ]
 }

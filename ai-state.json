@@ -1,25 +1,66 @@
 {
  "done": {
-  "plant": [],
-  "breakfast": [
+  "plant": [
    "0:ابتثجحخ"
   ],
-  "juice": [],
-  "object": [],
-  "foodbrand": [],
-  "fashbrand": [],
-  "capital": [],
-  "veg": [],
-  "cheese": [],
-  "spice": [],
-  "techbrand": [],
-  "sweet": [],
-  "fruit": [],
-  "bakery": []
+  "breakfast": [
+   "0:ابتثجحخ",
+   "0:دذرزسشص"
+  ],
+  "juice": [
+   "0:ابتثجحخ"
+  ],
+  "object": [
+   "0:ابتثجحخ"
+  ],
+  "foodbrand": [
+   "0:ابتثجحخ"
+  ],
+  "fashbrand": [
+   "0:ابتثجحخ"
+  ],
+  "capital": [
+   "0:ابتثجحخ"
+  ],
+  "veg": [
+   "0:ابتثجحخ"
+  ],
+  "cheese": [
+   "0:ابتثجحخ"
+  ],
+  "spice": [
+   "0:ابتثجحخ"
+  ],
+  "techbrand": [
+   "0:ابتثجحخ"
+  ],
+  "sweet": [
+   "0:ابتثجحخ"
+  ],
+  "fruit": [
+   "0:ابتثجحخ"
+  ],
+  "bakery": [
+   "0:ابتثجحخ"
+  ]
  },
  "day": "2026-12-06",
- "n": 56,
+ "n": 70,
  "log": [
+  "2026-12-06T04:31 bakery ابتثجحخ +34",
+  "2026-12-06T04:31 fruit ابتثجحخ +6",
+  "2026-12-06T04:30 sweet ابتثجحخ +14",
+  "2026-12-06T04:29 techbrand ابتثجحخ +8",
+  "2026-12-06T04:28 spice ابتثجحخ +12",
+  "2026-12-06T04:27 cheese ابتثجحخ +16",
+  "2026-12-06T04:27 veg ابتثجحخ +10",
+  "2026-12-06T04:26 capital ابتثجحخ +1",
+  "2026-12-06T04:25 fashbrand ابتثجحخ +37",
+  "2026-12-06T04:24 breakfast دذرزسشص +0",
+  "2026-12-06T04:24 foodbrand ابتثجحخ +21",
+  "2026-12-06T04:23 object ابتثجحخ +66",
+  "2026-12-06T04:22 juice ابتثجحخ +7",
+  "2026-12-06T04:21 plant ابتثجحخ +31",
   "2026-12-06T04:17 bakery ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
   "2026-12-06T04:17 fruit ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
   "2026-12-06T04:17 sweet ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
@@ -79,10 +120,10 @@
  ],
  "plan": [
   "plant ×1.0",
-  "breakfast ×1.0",
   "juice ×1.0",
   "object ×1.0",
   "foodbrand ×1.0",
+  "breakfast ×1.1",
   "fashbrand ×1.3",
   "capital ×1.5",
   "veg ×1.6",
