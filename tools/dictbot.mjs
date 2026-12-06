@@ -66,6 +66,7 @@ async function fbIn() {
     for (const doc of j.documents || []) {
       const f = doc.fields || {}, dt = ((f.data || {}).mapValue || {}).fields || {}, s = x => (x && x.stringValue) || '';
       if (s(f.kind) === 'word') out.push({ c: s(dt.c), w: s(dt.w), how: s(dt.how), id: s(f.from) });
+      else if (s(f.kind) === 'appeal') out.push({ c: s(dt.c), w: s(dt.w), how: 'appeal', note: s(dt.note).slice(0, 300), id: s(f.from) });
       await F('https://firestore.googleapis.com/v1/' + doc.name, { method: 'DELETE', headers: H }).catch(() => { });
     }
     tok = j.nextPageToken; if (!tok) break;
@@ -92,6 +93,14 @@ async function aiBatch(items) {
     for (const v of arr) { const x = items[(+v.i || 0) - 1]; if (x) AIV[x.c + '|' + key(x.w)] = !!v.ok }
     mark('github-models', true, AIM + ': ' + arr.length + '/' + items.length);
   } catch (e) { mark('github-models', false, e.message) }
+}
+async function aiAppeal(x) {
+  const sys = 'إنت حكم في لعبة «أتوبيس كومبليت» المصرية. لاعب كتب كلمة في خانة واترفضت، وبعت شرح يوضح قصده. اقرا الشرح، واتأكد من معلوماتك إن الكلام صح وإن الكلمة فعلًا إجابة مقبولة للخانة (اقبل العامية المصرية والإملاء القريب والأسماء الشائعة). لو الشرح مش منطقي أو الكلمة مش موجودة أو مش من الخانة ارفض. رد JSON بس: {"ok":true أو false,"r":"سبب قصير جدًا بالعامية المصرية موجّه للاعب"}';
+  try {
+    const out = await ghAI([{ role: 'system', content: sys }, { role: 'user', content: `الخانة: «${CATS[x.c].name}»\nالكلمة: «${x.w}»\nشرح اللاعب: ${x.note}` }], 160);
+    const j = JSON.parse((out.match(/\{[\s\S]*\}/) || ['{}'])[0]); if (typeof j.ok !== 'boolean') return null;
+    return { ok: j.ok, r: String(j.r || '').replace(/\s+/g, ' ').slice(0, 140) };
+  } catch (e) { return null }
 }
 let AIOK = null;
 async function judge(c, w) {
@@ -135,6 +144,8 @@ async function review(x) {
   if (!okWord(w)) return { v: 'no', why: 'شكل الكلمة مش سليم' };
   if (DENY.has(x.c + '|' + key(w)) || DENY.has(d + '|' + key(w))) return { v: 'no', why: 'اترفضت بمراجعة يدوية' };
   if (have(d, w)) return { v: 'dup' };
+  // اعتراض بشرح من اللاعب: الذكاء بيقرا الشرح ويتأكد بنفسه، وبيرد بسبب قصير بيظهر للاعب في الدفتر
+  if (x.note) { const ap = await aiAppeal(x); if (ap) return { v: ap.ok ? 'yes' : 'no', why: (ap.ok ? 'اعتراض اتقبل: ' : 'اعتراض اترفض: ') + ap.r } }
   if (BIG[d] && BIG[d].has(key(w))) return { v: 'yes', why: 'موجودة في القاموس الكبير (ويكي بيانات)' };
   const [ai, wk, web, gs] = await Promise.all([judge(x.c, w), wikiEv(d, w), webEv(x.c, d, w), gSuggest(w)]);
   const votes = x.ids.length, ev = wk + (web >= 2 ? 1 : 0) + (web >= 4 ? 1 : 0);
@@ -158,6 +169,7 @@ async function review(x) {
     const cat = CATS[r.c]; if (!cat || !cat.d || !D[cat.d] || !r.w) continue;
     const k = r.c + '|' + key(r.w); const q = queue[k] = queue[k] || { c: r.c, d: cat.d, w: r.w.trim().slice(0, 40), how: [], ids: [], tries: 0, first: Date.now() };
     if (r.id && !q.ids.includes(r.id)) q.ids.push(r.id); if (r.how && !q.how.includes(r.how)) q.how.push(r.how);
+    if (r.note) { q.note = r.note; q.tries = 0 }
   }
   status.got = inbox.length;
   // الكلمات المعتمدة في شيت جوجل (الذكاء الاصطناعي هناك وافق عليها، أو المطور)
