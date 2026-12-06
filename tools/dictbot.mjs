@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { ghAI } from './dictbot-ai.mjs';
 
 const OUT = process.argv[2] || 'dictdata';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -76,8 +77,23 @@ async function sheetIn() {
 
 /* ---------- 2) المراجعة ---------- */
 const hasHint = (d, t) => { const h = HINTS[d] || []; const n = norm(t || ''); return h.some(x => n.includes(norm(x))) };
+/* 🧠 الحكم بالذكاء الاصطناعي: GitHub Models (مجاني جوه GitHub Actions بالـ GITHUB_TOKEN، من غير أي مفتاح)، وبعده سيرفر Apps Script لو شغال */
+const AIM = process.env.AI_MODEL || 'openai/gpt-4.1-mini';
+const AIV = {};   // c|k -> true/false (حكم الدفعة)
+async function aiBatch(items) {
+  if (!items.length) return;
+  const lines = items.map((x, i) => `${i + 1}) الخانة: «${CATS[x.c].name}» — الكلمة: «${x.w}»`).join('\n');
+  const sys = 'إنت حكم محترف في لعبة «أتوبيس كومبليت» المصرية (اسم/حيوان/نبات/بلد…). لكل سطر قرر: هل الكلمة إجابة صحيحة ومعروفة للخانة دي؟ اقبل العامية المصرية والأسماء الشائعة والاختلافات البسيطة في الإملاء والماركات والمنتجات الحقيقية (لخانات الماركات). ارفض الكلام العشوائي، والكلمة اللي مالهاش علاقة بالخانة، والحاجات المتألفة. رد بـ JSON بس: [{"i":1,"ok":true},…] من غير أي كلام تاني.';
+  try {
+    const out = await ghAI([{ role: 'system', content: sys }, { role: 'user', content: lines }], 60 + items.length * 18);
+    const arr = JSON.parse((out.match(/\[[\s\S]*\]/) || ['[]'])[0]);
+    for (const v of arr) { const x = items[(+v.i || 0) - 1]; if (x) AIV[x.c + '|' + key(x.w)] = !!v.ok }
+    mark('github-models', true, AIM + ': ' + arr.length + '/' + items.length);
+  } catch (e) { mark('github-models', false, e.message) }
+}
 let AIOK = null;
 async function judge(c, w) {
+  const pre = AIV[c + '|' + key(w)]; if (pre !== undefined) return pre;
   if (!CLOUD || AIOK === false) return null;
   try { const j = await J(CLOUD, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'judge', cat: CATS[c].name, w, L: '', id: BOT }) }, 55000); mark('ai', !!j.ok, j.err); if (j.ok) AIOK = true; return j.ok ? !!j.v : null }
   catch (e) { mark('ai', false, e.message); if (AIOK === null) AIOK = false; return null }
@@ -108,6 +124,8 @@ async function webEv(c, d, w) {
   if (best < 2) try { const h = await (await F('https://www.bing.com/search?setlang=ar&cc=EG&q=' + encodeURIComponent(qs), { headers: { 'Accept-Language': 'ar-EG,ar;q=0.9' } }, 15000)).text(); const sn = [...h.matchAll(/<li class="b_algo"[\s\S]*?<\/li>/g)].map(m => strip(m[0])); best = Math.max(best, score(sn)); mark('bing', sn.length > 0, sn.length ? '' : 'no results/blocked') } catch (e) { mark('bing', false, e.message) }
   return best;
 }
+// جوجل: الاقتراحات التلقائية بتقول الكلمة دي حاجة الناس بتدوّر عليها فعلًا (من غير مفتاح)
+async function gSuggest(w) { try { const r = await F('https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&q=' + encodeURIComponent(w), {}, 10000); const j = JSON.parse(await r.text()); const L = (j[1] || []).map(norm); mark('google', true); return L.some(x => x === norm(w) || x.startsWith(norm(w) + ' ')) } catch (e) { mark('google', false, e.message); return false } }
 const okWord = w => /^[ء-ي٠-٩ ]{2,40}$/.test(norm(w)) && norm(w).split(' ').length <= 5;
 
 async function review(x) {
@@ -115,10 +133,10 @@ async function review(x) {
   if (!okWord(w)) return { v: 'no', why: 'شكل الكلمة مش سليم' };
   if (have(d, w)) return { v: 'dup' };
   if (BIG[d] && BIG[d].has(key(w))) return { v: 'yes', why: 'موجودة في القاموس الكبير (ويكي بيانات)' };
-  const [ai, wk, web] = await Promise.all([judge(x.c, w), wikiEv(d, w), webEv(x.c, d, w)]);
+  const [ai, wk, web, gs] = await Promise.all([judge(x.c, w), wikiEv(d, w), webEv(x.c, d, w), gSuggest(w)]);
   const votes = x.ids.length, ev = wk + (web >= 2 ? 1 : 0) + (web >= 4 ? 1 : 0);
-  const why = `ذكاء:${ai === null ? '—' : ai ? '✓' : '✗'} مصادر:${wk} نت:${web} لاعيبة:${votes}`;
-  if (ai === true && (ev >= 1 || votes >= 2)) return { v: 'yes', why };
+  const why = `ذكاء:${ai === null ? '—' : ai ? '✓' : '✗'} مصادر:${wk} نت:${web} جوجل:${gs ? '✓' : '—'} لاعيبة:${votes}`;
+  if (ai === true && (ev >= 1 || gs || votes >= 2)) return { v: 'yes', why };
   if (ai === true && x.tries >= 2) return { v: 'yes', why: why + ' (الذكاء وافق تاني مرة)' };
   // من غير ذكاء: لازم مصدر منظّم (ويكي بيانات/ويكيبيديا/ويكاموس) يأكد نوع الكلمة؛ البحث العام لوحده مش كفاية
   if (ai === null && (wk >= 2 || (wk >= 1 && (web >= 2 || votes >= 2 || x.tries >= 2)))) return { v: 'yes', why: why + ' (من غير ذكاء)' };
@@ -141,6 +159,7 @@ async function review(x) {
   // الكلمات المعتمدة في شيت جوجل (الذكاء الاصطناعي هناك وافق عليها، أو المطور)
   try { const sw = await sheetIn(); let n = 0; for (const c in sw) { const d = (CATS[c] || {}).d; if (!d || !D[d]) continue; for (const k of sw[c]) { if (!have(d, k)) { (extra.words[d] = extra.words[d] || []).push(k); n++ } } } mark('appsscript', true, n + ' كلمة جديدة من الشيت') } catch (e) { mark('appsscript', false, e.message) }
   const todo = Object.entries(queue).sort((a, b) => b[1].ids.length - a[1].ids.length).slice(0, 120);
+  for (let i = 0; i < todo.length; i += 40) await aiBatch(todo.slice(i, i + 40).map(([k, x]) => x).filter(x => okWord(x.w) && !have(x.d, x.w)));
   for (const [k, x] of todo) {
     let r; try { r = await review(x) } catch (e) { r = { v: 'wait', why: e.message } }
     x.tries++;
@@ -152,7 +171,9 @@ async function review(x) {
   // اختبار ذاتي صغير مرة كل يوم: بيتأكد إن مصادر المراجعة شغالة (من غير ما يغيّر القاموس)
   if (new Date().getUTCHours() === 3 || process.env.SELFTEST) {
     status.selftest = [];
-    for (const [c, w] of [['fruit', 'يقطين'], ['foodbrand', 'عبور لاند'], ['animal', 'زرافة قزمية'], ['fruit', 'كرسي']]) {
+    const ST = [['fruit', 'يقطين'], ['foodbrand', 'عبور لاند'], ['animal', 'زرافة قزمية'], ['fruit', 'كرسي'], ['veg', 'شبت'], ['brand', 'عطا']];
+    await aiBatch(ST.map(([c, w]) => ({ c, w })));
+    for (const [c, w] of ST) {
       const x = { c, d: CATS[c].d, w, ids: [], tries: 0 }; const save = IDX[x.d]; IDX[x.d] = new Set();
       try { const r = await review(x); status.selftest.push(`${w} (${CATS[c].name}): ${r.v} — ${r.why || ''}`) } catch (e) { status.selftest.push(w + ': ' + e.message) }
       IDX[x.d] = save;

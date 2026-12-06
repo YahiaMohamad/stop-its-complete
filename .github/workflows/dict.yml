@@ -5,14 +5,15 @@ name: Dictionary bot (auto review + big dictionary)
 # النتيجة على فرع dict، واللعبة بتسحبها لوحدها عند كل اللاعيبة
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/dictbot.mjs', 'tools/dictgrow.mjs', '.github/workflows/dict.yml']
+    paths: ['tools/dictbot.mjs', 'tools/dictbot-ai.mjs', 'tools/dictai.mjs', 'tools/dictgrow.mjs', '.github/workflows/dict.yml']
 
 permissions:
   contents: write
+  models: read
 
 concurrency:
   group: dict-bot
@@ -39,12 +40,24 @@ jobs:
 
       - name: Big dictionary from Wikidata (weekly, first time, or when the builder changes)
         run: |
-          if [ ! -f dictdata/big.json ] || grep -q skipped dictdata/big-meta.json 2>/dev/null || [ "$(date -u +%u%H)" = "503" ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ ! -f dictdata/big.json ] || grep -q skipped dictdata/big-meta.json 2>/dev/null || [ "$(date -u +%u%H)" = "503" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             GROW_MIN=30 node tools/dictgrow.mjs dictdata || echo "grow failed (keeping the old one)"
           fi
 
-      - name: Review players' words
+      - name: Review players' words (AI + Wikipedia + Wikidata + Google + votes)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: SELFTEST=${{ github.event_name == 'push' && '1' || '' }} node tools/dictbot.mjs dictdata
+
+      - name: Grow weak dictionaries with AI (every 6 hours)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          H=$(date -u +%H); M=$(date -u +%M)
+          if [ "${{ github.event_name }}" != "schedule" ] || { [ $((10#$H % 6)) -eq 0 ] && [ $((10#$M)) -lt 15 ]; }; then
+            node tools/dictai.mjs dictdata || echo "ai grow failed"
+            node -e "const fs=require('fs');const e=JSON.parse(fs.readFileSync('dictdata/extra.json'));const a=JSON.parse(fs.readFileSync('dictdata/ai.json'));if(a.v&&e.ai!==a.v){e.ai=a.v;e.v=new Date().toISOString();fs.writeFileSync('dictdata/extra.json',JSON.stringify(e))}"
+          fi
 
       - name: Publish
         run: |

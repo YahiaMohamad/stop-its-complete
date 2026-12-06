@@ -5797,12 +5797,14 @@ async function dxFetch(f,ms){for(const b of DX_SRC){try{const c=new AbortControl
 let DXN={live:0,big:0};
 async function dictBoot(){try{const x=JSON.parse(localStorage.getItem('sic_dx')||'null');if(x&&x.words)for(const d in x.words)DXN.live+=idxAdd(d,x.words[d])}catch(e){}
   try{const b=await idbGet('big');if(b&&b.words)for(const d in b.words)DXN.big+=idxAdd(d,String(b.words[d]).split('،'))}catch(e){}
-  setTimeout(()=>{dictSync();botFlush()},9000);setInterval(dictSync,3*36e5);addEventListener('online',()=>{botFlush();dictSync()})}
-let DXB=0;async function dictSync(){if(DXB||!navigator.onLine)return;DXB=1;try{const m=await dxFetch('extra.json',15000);if(!m||!m.words)return;
+  try{const b=await idbGet('ai');if(b&&b.words)for(const d in b.words)DXN.big+=idxAdd(d,b.words[d])}catch(e){}
+  setTimeout(()=>{dictSync();botFlush()},9000);setInterval(dictSync,30*6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(window.__dxAt||0)>10*6e4)dictSync()});addEventListener('online',()=>{botFlush();dictSync()})}
+let DXB=0;async function dictSync(){if(DXB||!navigator.onLine)return;DXB=1;window.__dxAt=Date.now();try{const m=await dxFetch('extra.json',15000);if(!m||!m.words)return;
   let old=null;try{old=JSON.parse(localStorage.getItem('sic_dx')||'null')}catch(e){}
   if(!old||old.v!==m.v){let n=0;for(const d in m.words){const have=new Set((old&&old.words&&old.words[d])||[]);n+=idxAdd(d,(m.words[d]||[]).filter(w=>!have.has(w)))}
     try{localStorage.setItem('sic_dx',JSON.stringify({v:m.v,words:m.words}))}catch(e){}DXN.live+=n;if(n&&old)toast(`📚 اتضاف ${n} كلمة جديدة للقاموس (اتراجعت واتعتمدت تلقائي)`)}
   if(m.big&&m.big!==localStorage.getItem('sic_bigv')){const b=await dxFetch('big.json',90000);if(b&&b.words){try{await idbSet('big',{v:m.big,words:b.words})}catch(e){}localStorage.setItem('sic_bigv',m.big);let n=0;for(const d in b.words)n+=idxAdd(d,String(b.words[d]).split('،'));DXN.big=n}}
+  if(m.ai&&m.ai!==localStorage.getItem('sic_aiv')){const b=await dxFetch('ai.json',60000);if(b&&b.words){try{await idbSet('ai',{v:m.ai,words:b.words})}catch(e){}localStorage.setItem('sic_aiv',m.ai);for(const d in b.words)DXN.big+=idxAdd(d,b.words[d])}}
  }catch(e){}finally{DXB=0}}
 setTimeout(()=>{try{dictBoot()}catch(e){}},600);
 
