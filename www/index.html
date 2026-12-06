@@ -123,7 +123,7 @@ th{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
 .cover{position:fixed;inset:0;background:rgba(10,5,15,.65);display:grid;place-items:center;z-index:50;padding:16px}
 .cover .card{max-width:440px;width:100%}
 .hist{list-style:none;padding:0;margin:0}.hist li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.w{color:var(--ok);font-weight:800}.l{color:var(--bad);font-weight:800}
+:not(.btn).w{color:var(--ok);font-weight:800}:not(.btn):not(.av).l{color:var(--bad);font-weight:800}
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;background:#17111d;display:grid;place-items:center;transition:opacity .4s;cursor:pointer}
 #splash.out{opacity:0;pointer-events:none}
@@ -1741,6 +1741,25 @@ body[data-scr=wordle] #fbb{display:none}
 .gmch{font-style:normal;font-size:22px;color:var(--mute);line-height:1}
 .shs{color:var(--mute);font-size:12px;margin-inline-start:auto}
 .stier{background:color-mix(in srgb,var(--tc) 62%,#000)}
+.wic.wait{display:none}
+
+/* ===== الخط الكبير والكبير جدًا: الشاشة بتبقى أضيق (zoom)، فكل حاجة لازم تفضل جوه إطارها ===== */
+.mini2 span{white-space:nowrap;overflow:hidden;letter-spacing:-.3px}
+html.fs2 .mini2 span,html.fs3 .mini2 span{font-size:8px;padding:3px 0}
+html.fs2 .logo b,html.fs3 .logo b{white-space:nowrap;font-size:clamp(11px,3.4vw,15px)}
+@media(max-width:420px){html.fs3 .logo b{display:none}html.fs2 .logo b{font-size:11px}}
+.hfc b{overflow-wrap:anywhere;hyphens:auto}html.fs2 .hfc b,html.fs3 .hfc b{font-size:clamp(15px,5.2vw,20px);line-height:1.15}
+html.fs2 .hfc small,html.fs3 .hfc small{font-size:11px}
+html.fs3 .ggrid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:400px){html.fs2 .gtx b{font-size:14px}html.fs2 .gtx small{font-size:11px}}
+.gtx b,.gtx small{overflow-wrap:anywhere}
+html.fs3 .banx{grid-template-columns:minmax(0,1fr)}
+html.fs2 .tdtabs,html.fs3 .tdtabs{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}html.fs2 .tdtabs button,html.fs3 .tdtabs button{flex:0 0 auto;min-width:64px}
+html.fs3 .dubtns,html.fs2 .dubtns{grid-template-columns:minmax(0,1fr)}
+.dubtns .btn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html.fs3 .refc,html.fs2 .refc{flex-wrap:wrap}html.fs3 .refc .rft,html.fs2 .refc .rft{flex:1 1 calc(100% - 64px)}html.fs3 .refc>.btn,html.fs2 .refc>.btn,html.fs3 .refc>button:last-child,html.fs2 .refc>button:last-child{flex:1 1 100%}
+html.fs3 .shh,html.fs2 .shh{flex-wrap:wrap}html.fs3 .shs,html.fs2 .shs{flex-basis:100%;margin:0}
+body.milth .qq .row>div{min-width:0}
 </style>
 </head>
 <body>
@@ -2023,7 +2042,7 @@ function load(){try{const s=JSON.parse(localStorage.getItem(SK)||localStorage.ge
 let P=load();
 function save(){try{try{dxpHook()}catch(e){}sanitize(P);P._sig=_sig(P);localStorage.setItem(SK,JSON.stringify(P));try{const c=_core(P);localStorage.setItem('sic_s2',btoa(unescape(encodeURIComponent(c)))+'.'+_sgc(c))}catch(e){}localStorage.setItem('sic_sv','1')}catch(e){}}
 function lvl(xp){let i=0;while(i<LV.length-1&&xp>=LV[i+1][0])i++;const nx=LV[i+1]?LV[i+1][0]:null;return{n:i+1,t:LV[i][1],pct:nx?Math.round((xp-LV[i][0])/(nx-LV[i][0])*100):100,nx}}
-const avIn=a=>/^x:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${legxSVG(+a.slice(2))}</svg>`:/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${CART[+a.slice(2)]?RVDEF+CART[+a.slice(2)]():rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
+const avIn=a=>/^x:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${legxSVG(+a.slice(2))}</svg>`:/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${BART[+a.slice(2)]?RVDEF+BART[+a.slice(2)]():rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${CART[+a.slice(2)]?RVDEF+CART[+a.slice(2)]():rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
 const avHTML=(p,c='')=>{const h=`<span class="av ${c} ${!p.photo&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${p.photo?`<img alt="" src="${esc(p.photo)}">`:avIn(p.avatar)}</span>`;return p===P&&typeof curFrame==='function'?frWrap(h,curFrame()):h};
 let lastCoins=null;function drawMe(){if(P.name){const ln=lvl(P.xp).n;if(P.lvSeen&&ln>P.lvSeen)setTimeout(()=>toast('🎉 وصلت مستوى '+ln+'! هديتك مستنياك في 🛣 طريق المستويات'),900);if(!P.lvSeen||ln>P.lvSeen){P.lvSeen=ln;try{save()}catch(e){}}}const L=lvl(P.xp),up=lastCoins!=null&&P.coins>lastCoins;lastCoins=P.coins;$('#me').innerHTML=P.name?`<span class="coin ${up?'cup':''}">${P.coins}</span><span class="small">م${L.n}</span>${avHTML(P,'s')}`:''}
 const shortId=()=>P.id.replace('SC-','');
@@ -2195,7 +2214,7 @@ function home(){
   <section class="lobby">
    <button type="button" class="lbav" data-act="profile" aria-label="حسابي">${avHTML(P,'l')}<span class="lblv">${L.n}</span></button>
    <div class="lbin"><button type="button" class="lbname" data-act="profile"><b>${esc(P.name)}</b><small>${esc(L.t)} ›</small></button>
-    <button type="button" class="lbxp" data-act="road" aria-label="طريق المستويات">${lvCan().length?`<span class="xpdot">${lvCan().length}</span>`:''}<span class="lbbar"><i style="width:${L.pct}%"></i></span><small>${L.nx?`فاضلك ${L.nx-P.xp} XP وتبقى «${LV[L.n][1]}»`:'وصلت لأعلى لقب 👑'} · 🛣 الطريق</small></button>
+    <button type="button" class="lbxp" data-act="road" aria-label="طريق المستويات">${lvCan().length?`<span class="xpdot">${lvCan().length}</span>`:''}<span class="lbbar"><i style="width:${L.pct}%"></i></span><small>${L.nx?`فاضلك ${L.nx-P.xp} XP للمستوى ${L.n+1}${LV[L.n][1]!==L.t?` وتبقى «${LV[L.n][1]}»`:''}`:'وصلت لأعلى مستوى 👑'} · 🛣 الطريق</small></button>
     <div class="lbst"><span>🔑 ${P.keys||0}</span><span>🏆 ${P.wins||0} فوز</span>${dxpOn()||P.rxp>0?'<span class="dxpm">⚡×2 XP</span>':''}</div></div>
   </section>
   <button type="button" class="playbig" data-act="playhub"><span class="pbic">▶</span><span class="pbtx"><b>العب</b><small>يلا بينا، كل الألعاب مستنياك</small></span></button>
@@ -3599,8 +3618,9 @@ const SPECIAL=['shield','spy','secret','freezeOpp','rewind'];
 
 /* ====== الكلمة السرية ====== */
 function pickSecret(r){if(!G||G.secretOff)return;const L=G.letters[r];const cs=shuffle(G.cats.filter(c=>catOf(c).d&&wordsFor(c,G.mix?G.mix[r][c]:L).length>=3));if(!cs.length)return;
-  const c=cs[0],LL=G.mix?G.mix[r][c]:L,w=wordsFor(c,LL);G.secret=G.secret||[];G.secret[r]={c,w:w[Math.floor(Math.random()**1.4*Math.min(w.length,35))]}}
-const secretHit=(r,c,a)=>G.secret&&G.secret[r]&&G.secret[r].c===c&&a&&key(a)===key(G.secret[r].w);
+  const c=cs[0],LL=G.mix?G.mix[r][c]:L,w0=wordsFor(c,LL),w1=w0.filter(x=>!/\s/.test(x)),w=w1.length>=4?w1:w0;G.secret=G.secret||[];G.secret[r]={c,w:w[Math.floor(Math.random()**1.4*Math.min(w.length,35))]}}
+/* «شبت» و«شبت أخضر» نفس الكلمة: لو واحدة كلمة واحدة وهي أول كلمة في التانية تتحسب */
+const secTok=s=>String(s||'').trim().split(/\s+/),secretHit=(r,c,a)=>{const s=G.secret&&G.secret[r];if(!s||s.c!==c||!a)return false;if(key(a)===key(s.w))return true;const A=secTok(a),S=secTok(s.w);return(A.length===1||S.length===1)&&key(A[0])===key(S[0])&&key(A[0]).length>=3};
 const secretBanner=r=>{const s=G.secret&&G.secret[r];if(!s)return'';const hits=G.players.filter((p,i)=>secretHit(r,s.c,G.ans[r][i]&&G.ans[r][i][s.c])).map(p=>esc(p.name));
   return`<div class="card secretb"><b>🤫 الكلمة السرية في «${esc(catOf(s.c).name)}» كانت: <span class="disp" style="font-size:24px">${esc(s.w)}</span></b><div class="small">${hits.length?'🎉 عرفها: '+hits.join('، ')+' (+50)':'محدش عرفها المرة دي'}</div></div>`};
 
@@ -3660,9 +3680,18 @@ function sbShow(){if(!SB||!SB.q)return;const q=SB.q,canPlay=SB.win==null;
   const f=$('#sbf');if(f){setTimeout(()=>{const x=$('#sbi');if(x)x.focus()},50);f.addEventListener('submit',e=>{e.preventDefault();const a=$('#sbi').value.trim();if(!a)return;
     if(SB.online&&!NET.host){netSend({t:'sba',n:SB.n,a});$('#sbm').textContent='اتبعتت…';$('#sbi').value='';return}
     sbTry(0,a)})}}
-function sbTry(i,a){if(!SB||SB.win!=null)return;const q=SB.q,v=validate(q.c,a,q.L);if(v.s==='ok')return sbResolve(i,a);
-  if(i===SB.meI){const m=$('#sbm');if(m)m.innerHTML=`<span class="st no">✕ «${esc(a)}» ${esc(v.why||'')}</span> جرّب تاني`;const x=$('#sbi');if(x){x.value='';x.focus()}}
-  else if(SB.online){const c=NET.conns.find(cc=>cc.peer===SB.players[i].cid);try{c&&c.send({t:'sbno',n:SB.n,why:v.why||'غلط'})}catch(e){}}}
+function sbTry(i,a){if(!SB||SB.win!=null)return;const q=SB.q,n=SB.n,v=validate(q.c,a,q.L);if(v.s==='ok')return sbResolve(i,a);
+  const tell=(why,obj)=>{if(i===SB.meI){const m=$('#sbm');if(m){m.innerHTML=`<span class="st no">✕ «${esc(a)}» ${esc(why)}</span>${obj?` <button type="button" class="lnk objb" id="sbobj">✋ اعتراض</button>`:' جرّب تاني'}`;const b=$('#sbobj');if(b)b.onclick=()=>sbObj(a,n,b)}const x=$('#sbi');if(x){x.value='';x.focus()}}
+    else if(SB.online){const c=NET.conns.find(cc=>cc.peer===SB.players[i].cid);try{c&&c.send({t:'sbno',n,why,obj:!!obj,a})}catch(e){}}};
+  if(!(v.obj&&catOf(q.c).d)){tell(v.why||'غلط',false);return}
+  // الكلمة مش في القاموس: ندوّر عليها بسرعة في النت، ولو ملقيناهاش صاحبها يقدر يعترض
+  if(i===SB.meI){const m=$('#sbm');if(m)m.innerHTML=`<span class="st">🔎 «${esc(a)}»…</span>`}
+  Promise.race([smartCheck(q.c,a,q.L),new Promise(r=>setTimeout(()=>r(null),6000))]).then(ok=>{if(!SB||SB.n!==n||SB.win!=null)return;if(ok){bump('webFinds');return sbResolve(i,a)}reportWord(q.c,a);tell('مش في القاموس',true)})}
+async function sbObj(a,n,b){if(!SB||SB.n!==n||SB.win!=null)return;if(b){b.disabled=true;b.textContent='⏳'}const q=SB.q;bump('objections');try{shareWord(q.c,a,'objection')}catch(e){}
+  if(!SB.online){toast('✅ حسبناهالك، وبعتناها تتراجع');return sbResolve(SB.meI,a)}
+  const j=await oppApprove({w:a,c:q.c,local:false,who:P.name,on:'خصمك'});if(!SB||SB.n!==n||SB.win!=null)return;
+  if(!j){toast('❌ خصمك قال متنفعش');const m=$('#sbm');if(m)m.textContent='جرّب كلمة تانية';return}
+  toast(j==='to'?'⏱ خصمك مردش، فاتحسبتلك':'✅ خصمك وافق');if(SB.host)sbResolve(SB.meI,a);else netSend({t:'sbobj',n,a})}
 function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0){SB.scores[i]++;SB.prevW=w;if(SB.kind==='rescue'&&SB.scores[i]>=NEED)SB.fin=true}SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
   if(SB.online&&NET.host)netAll({t:'sbw',n:SB.n,i,w,scores:SB.scores});sbShow();if(!SB.online||NET.host)SB.tm=setTimeout(sbNext,1800)}
 function sbEnd(){clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',scores:SB.scores});const me=SB.scores[SB.meI],top=Math.max(...SB.scores),won=me===top&&SB.scores.filter(x=>x===top).length===1;
@@ -3674,12 +3703,12 @@ function sbEnd(){clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',sc
   <ol class="lb" style="text-align:start;margin-top:10px">${order.map((o,k)=>`<li class="${o.i===SB.meI?'me':''}"><span class="n">${k+1}</span><span class="av s">${avIn(o.p.avatar)}</span><b style="flex:1">${esc(o.p.name)}</b><b>${o.s}</b></li>`).join('')}</ol>
   <p>+${me*5+(won?20:0)} عملة</p>${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
   <div class="grid2">${SB.online?(NET.host?`<button class="btn y" data-act="lobbyback">جولة جديدة</button>`:'')+`<button class="btn g" data-act="leave">خروج</button>`:`<button class="btn y" data-act="sbgo" data-arg="${SB.players.length-1}">معركة تانية</button><button class="btn g" data-act="arena">الساحة</button>`}</div></div>`,'sbend');}
-function sbHostMsg(conn,d){if(!SB||!SB.online)return false;if(d.t!=='sba')return false;const i=SB.players.findIndex(p=>p.cid===conn.peer);if(i>0&&d.n===SB.n)sbTry(i,str(d.a,30));return true}
+function sbHostMsg(conn,d){if(!SB||!SB.online)return false;if(d.t!=='sba'&&d.t!=='sbobj')return false;const i=SB.players.findIndex(p=>p.cid===conn.peer);if(i>0&&d.n===SB.n){if(d.t==='sbobj'){if(SB.win==null)sbResolve(i,str(d.a,30))}else sbTry(i,str(d.a,30))}return true}
 function sbClientMsg(d){
   if(d.t==='sbstart'){SB={n:-1,total:+d.total||SBN,kind:DUELK.includes(d.kind)?d.kind:'speed',sc:str(d.sc,12),online:true,host:false,players:(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''})),meI:+d.you||1,log:[]};SB.scores=SB.players.map(()=>0);addRecent(SB.players.filter((p,i)=>i!==SB.meI));show(`<div class="card center" style="margin-top:20px"><h2>${KIND_T[DUELK.includes(d.kind)?d.kind:'speed']}</h2><p>استعد…</p></div>`,'sb');return true}
   if(!SB)return false;
   if(d.t==='sbq'){SB.n=+d.n;SB.q={c:str(d.c,30),L:str(d.L,1)};SB.win=null;sbShow();return true}
-  if(d.t==='sbno'&&d.n===SB.n){const m=$('#sbm');if(m)m.innerHTML=`<span class="st no">✕ ${esc(str(d.why,40))}</span> جرّب تاني`;const x=$('#sbi');if(x)x.focus();return true}
+  if(d.t==='sbno'&&d.n===SB.n){const m=$('#sbm'),a=str(d.a,30),n=d.n;if(m){m.innerHTML=`<span class="st no">✕ ${a?'«'+esc(a)+'» ':''}${esc(str(d.why,40))}</span>${d.obj&&a?` <button type="button" class="lnk objb" id="sbobj">✋ اعتراض</button>`:' جرّب تاني'}`;const b=$('#sbobj');if(b)b.onclick=()=>sbObj(a,n,b)}const x=$('#sbi');if(x)x.focus();return true}
   if(d.t==='sbw'&&d.n===SB.n){SB.win=+d.i;SB.ww=str(d.w,30);SB.scores=(d.scores||SB.scores).map(x=>+x||0);SB.log.push(SB.win>=0?`${SB.players[SB.win].name}: ${SB.ww}`:'⏰');sbShow();return true}
   if(d.t==='sbend'){SB.scores=(d.scores||SB.scores).map(x=>+x||0);sbEnd();return true}
   return false}
@@ -3734,7 +3763,7 @@ function mil(){P.mil=P.mil||{};const n=milPlays(),left=milMax()-n;
 function milStart2(){P.mil=P.mil||{};if(milPlays()>=milMax())return;const t=P.mil[today()];P.mil[today()]={n:milPlays()+1,best:(t&&t.best)||0};ML={i:0,bank:0,life:{swap:1,hint:1,aud:1}};bump('milGames');save();milNext2()}
 function milNext2(q){const i=ML.i,lvl=q?q.lvl:milLevel2(i);q=q||milQ2(lvl);ML.q=q;
   const LVN={easy:'سهل',mid:'متوسط',hard:'صعب',hard2:'صعب جدًا',final:'السؤال الأخير 🔥'}[lvl];
-  const top=`<div class="mlad mini2">${MLAD.map((p,j)=>`<span class="${j===i?'cur':j<i?'done':''}">${p}</span>`).join('')}</div>
+  const top=`<div class="mlad mini2">${MLAD.map((p,j)=>`<span class="${j===i?'cur':j<i?'done':''}">${p>=1000?(p/1000)+'K':p}</span>`).join('')}</div>
    <div class="row sp" style="margin:6px 0"><b>السؤال ${i+1} من 15</b><span class="lvl ${lvl==='easy'?'ok':lvl==='mid'?'mid':'bad'}">${LVN}</span><b>🪙 ${MLAD[i]}</b></div>`;
   const bottom=`<div class="card mlife"><div class="grid3"><button class="btn ${ML.life.swap?'b':'g'} sm" data-act="mlife" data-arg="swap" ${ML.life.swap?'':'disabled'}>🔄 بدّل</button><button class="btn ${ML.life.hint?'b':'g'} sm" data-act="mlife" data-arg="hint" ${ML.life.hint?'':'disabled'}>💡 تلميح</button><button class="btn ${ML.life.aud?'b':'g'} sm" data-act="mlife" data-arg="aud" ${ML.life.aud?'':'disabled'}>👥 الجمهور</button></div><div id="mlh"></div>
    <button class="btn g w" style="margin-top:10px" data-act="milquit">🏳 انسحب وخد ${ML.bank} عملة</button></div>`;
@@ -3771,7 +3800,14 @@ function raysTo(d){try{const st=d.querySelector('.stg'),ry=st&&st.querySelector(
   const z=parseFloat(getComputedStyle(st).zoom)||1;let l=1e9,t=1e9,r=-1e9,b=-1e9;ics.forEach(e=>{const q=e.getBoundingClientRect();l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom)});
   const ru=ry.getBoundingClientRect(),cur=(ry.style.translate||'0px 0px').split(' ').map(parseFloat),cx=(ru.left+ru.right)/2,cy=(ru.top+ru.bottom)/2;
   const dx=((l+r)/2-cx)/z+(cur[0]||0),dy=((t+b)/2-cy)/z+(cur[1]||0);ry.style.transition='opacity .5s,transform .7s cubic-bezier(.2,.9,.3,1),translate .6s cubic-bezier(.2,.8,.2,1)';ry.style.translate=`${dx.toFixed(1)}px ${dy.toFixed(1)}px`}catch(e){}}
-function fxOut(d,title,html,btns,note){[60,450,1000].forEach(t=>setTimeout(()=>raysTo(d),t));const o=d.querySelector('.cerout');o.innerHTML=`<h2 class="certi">${title}</h2><div class="cerhtml">${html}</div>${note?`<p class="small mute">${note}</p>`:''}<div class="cerbtns">${btns.map((b,k)=>`<button class="btn ${b[1]}" data-k="${k}">${b[0]}</button>`).join('')}</div>`;
+/* في الآخر: الجوايز هي اللي بتنزل لنص النور بالظبط، والصندوق بيختفي بنعومة عشان ميحصلش تداخل (لو مفيش جوايز منفصلة، النور هو اللي بيروح للجايزة) */
+function prizesDown(d){try{const st=d.querySelector('.stg'),ry=st&&st.querySelector('.rays'),ps=st&&st.querySelector('.pits'),box=st&&st.querySelector('.b3g,.pkg,.pkw');if(!ry||!ps||!box)return raysTo(d);
+  const its=[...ps.querySelectorAll('.pit')].filter(e=>e.offsetParent);if(!its.length)return raysTo(d);
+  const z=parseFloat(getComputedStyle(st).zoom)||1;let t=1e9,b=-1e9;its.forEach(e=>{const q=e.getBoundingClientRect();t=Math.min(t,q.top);b=Math.max(b,q.bottom)});
+  const ru=ry.getBoundingClientRect(),cur=parseFloat((ps.style.translate||'0px 0px').split(' ')[1])||0,dy=((ru.top+ru.bottom)/2-(t+b)/2)/z+cur;
+  box.style.transition='opacity .35s ease,transform .45s cubic-bezier(.5,0,.75,0)';box.style.opacity='0';box.style.pointerEvents='none';
+  ps.style.transition='translate .6s cubic-bezier(.2,.9,.3,1.1)';ps.style.translate=`0px ${dy.toFixed(1)}px`;ps.style.zIndex=6}catch(e){raysTo(d)}}
+function fxOut(d,title,html,btns,note){[60,500].forEach(t=>setTimeout(()=>prizesDown(d),t));const o=d.querySelector('.cerout');o.innerHTML=`<h2 class="certi">${title}</h2><div class="cerhtml">${html}</div>${note?`<p class="small mute">${note}</p>`:''}<div class="cerbtns">${btns.map((b,k)=>`<button class="btn ${b[1]}" data-k="${k}">${b[0]}</button>`).join('')}</div>`;
   o.classList.add('in');d.classList.add('cdone');const t=d.querySelector('.tapsk');if(t)t.remove();o.querySelectorAll('[data-k]').forEach(x=>x.onclick=e=>{e.stopPropagation();fxClear();d.remove();btns[+x.dataset.k][2]()})}
 function pitsHTML(it){if(!it||!it.length)return'';const sm=it.length>4?' sm':'';return`<div class="pits${sm}">${it.map((x,k)=>`<div class="pit" style="--d:${(k*.12).toFixed(2)}s"><i>${x.av?`<span class="av t-legend">${avIn(x.av)}</span>`:x.ic}</i><small>${esc(x.t||'')}</small></div>`).join('')}</div>`}
 const pitsTxt=it=>`<p class="pitxt">كسبت: ${(it||[]).map(x=>`<b>${esc(x.n||x.t)}</b>`).join(' · ')}</p>`;
@@ -3825,6 +3861,72 @@ function cageFX(i){const c=CAGE[i],d=fxShell('cg');const st=d.querySelector('.st
   fxAt(80,()=>w.classList.add('k1'));fxAt(1350,()=>w.classList.add('k2'));fxAt(1950,()=>w.classList.add('k3'));fxAt(2500,()=>{w.classList.add('k4');d.classList.add('lit');burst(st,60,{r:200});done=true;fxAt(650,()=>fxOut(d,'🔓 حررته!',`<h3 style="margin:2px 0 4px">${esc(c[0])}</h3><p class="small mute" style="margin:0">بقى عندك، تقدر تلبسه دلوقتي أو بعدين.</p>`,[['استخدمه','y',()=>{P.avatar='k:'+i;P.photo='';save();cages()}],['بعدين','g',cages]]))});
   d.addEventListener('click',fin)}
 /* رسومات حيوانات الأقفاص */
+/* رسومات أفاتارات صناديق الفوز (مرسومة بإيد، بدل الوشوش العامة) */
+const BART=(()=>{const eye=(x,y,r=3.4,c='#1b1b1b')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.38}" fill="#fff"/>`;
+const sh=d=>`<path d="${d}" fill="url(#rvH)"/>`,bg=(c,ex='')=>`<rect width="100" height="100" fill="${c}"/>${ex}<rect width="100" height="100" fill="url(#rvB)"/>`;
+const stars=(pts,c='#fff')=>pts.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r||1.2}" fill="${c}" opacity=".85"/>`).join('');
+const A=[];
+// 0 تنين الحروف
+A.push(()=>bg('#2b0f3a',stars([[12,14],[86,12,1.6],[78,30],[20,34,.9]])+`<text x="14" y="88" font-size="13" fill="#b388ff" opacity=".5" font-family="serif">ض</text><text x="80" y="84" font-size="11" fill="#b388ff" opacity=".5" font-family="serif">ج</text>`)+
+`<path d="M30 36L20 12L40 30Z M70 36L80 12L60 30Z" fill="#ffd54f" stroke="#c49000" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M50 22C70 22 80 36 78 52C77 62 72 70 66 76L60 90H40L34 76C28 70 23 62 22 52C20 36 30 22 50 22Z" fill="#7c4dff"/>${sh('M50 22C70 22 80 36 78 52C77 62 72 70 66 76L60 90H40L34 76C28 70 23 62 22 52C20 36 30 22 50 22Z')}
+<path d="M44 22l6-10 6 10Z M38 25l3-8 6 6Z M62 25l-3-8-6 6Z" fill="#b388ff"/>
+<path d="M36 64Q50 58 64 64Q66 80 50 86Q34 80 36 64Z" fill="#b39ddb"/><circle cx="44" cy="70" r="2.2" fill="#311b92"/><circle cx="56" cy="70" r="2.2" fill="#311b92"/>
+<path d="M30 48Q37 40 45 47Q38 52 30 48Z" fill="#fff"/><path d="M70 48Q63 40 55 47Q62 52 70 48Z" fill="#fff"/><ellipse cx="38.5" cy="47" rx="2.2" ry="3.4" fill="#ff1744"/><ellipse cx="61.5" cy="47" rx="2.2" ry="3.4" fill="#ff1744"/>
+<path d="M28 42Q36 36 46 42M72 42Q64 36 54 42" stroke="#311b92" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M42 80l2 5 2-5M54 80l2 5 2-5" fill="#fff"/><text x="50" y="38" font-size="10" text-anchor="middle" fill="#ffd54f" font-weight="900" font-family="serif">ح</text>`);
+// 1 العنقاء
+A.push(()=>bg('#3a0d0d',`<circle cx="50" cy="56" r="40" fill="#ff7043" opacity=".18"/>`)+
+`${[[-60,'#ff5722'],[-30,'#ff9800'],[0,'#ffc107'],[30,'#ff9800'],[60,'#ff5722']].map(([a,c])=>`<path d="M50 50Q46 28 50 6Q54 28 50 50Z" fill="${c}" transform="rotate(${a} 50 56)"/>`).join('')}
+<path d="M18 78Q22 52 40 50Q30 66 34 84Z M82 78Q78 52 60 50Q70 66 66 84Z" fill="#ff5722"/><path d="M22 80Q26 62 38 58Q32 70 36 84Z M78 80Q74 62 62 58Q68 70 64 84Z" fill="#ffb300"/>
+<ellipse cx="50" cy="60" rx="17" ry="22" fill="#ff8f00"/>${sh('M33 60a17 22 0 1 0 34 0a17 22 0 1 0-34 0')}
+<path d="M38 70Q50 96 62 70Q56 78 50 78Q44 78 38 70Z" fill="#ffca28"/>
+${eye(43,55,3,'#3e0000')}${eye(57,55,3,'#3e0000')}<path d="M38 50l8 2M62 50l-8 2" stroke="#3e0000" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M45 62L50 72L55 62Q50 59 45 62Z" fill="#fdd835" stroke="#e65100" stroke-width="1"/>`);
+// 2 الغريفين
+A.push(()=>bg('#1a237e',stars([[14,16],[84,20],[74,8,1]]))+
+`<path d="M50 88C20 88 12 64 18 48C22 36 30 30 34 36C30 22 44 18 50 26C56 18 70 22 66 36C70 30 78 36 82 48C88 64 80 88 50 88Z" fill="#ffca28"/>${sh('M50 88C20 88 12 64 18 48C22 36 30 30 34 36C30 22 44 18 50 26C56 18 70 22 66 36C70 30 78 36 82 48C88 64 80 88 50 88Z')}
+<path d="M28 36L30 18L40 30Z M72 36L70 18L60 30Z" fill="#fff8e1"/>
+<path d="M50 28C64 28 72 40 70 54C68 66 60 72 50 72C40 72 32 66 30 54C28 40 36 28 50 28Z" fill="#fff8e1"/>${[[38,36],[50,32],[62,36],[34,48],[66,48]].map(([x,y])=>`<path d="M${x-3} ${y}q3 4 6 0" stroke="#d7ccc8" stroke-width="1.2" fill="none"/>`).join('')}
+${eye(40,48,3.3,'#3e2723')}${eye(60,48,3.3,'#3e2723')}<path d="M34 43Q40 40 46 44M66 43Q60 40 54 44" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M42 55Q50 52 58 55Q58 62 50 74Q42 62 42 55Z" fill="#ffb300" stroke="#e65100" stroke-width="1.2" stroke-linejoin="round"/><path d="M50 74Q47 68 50 64" stroke="#e65100" stroke-width="1" fill="none"/>`);
+// 3 ذئب القمر
+A.push(()=>bg('#0d1b2a',`<circle cx="74" cy="24" r="14" fill="#eceff1"/><circle cx="70" cy="21" r="3" fill="#cfd8dc"/><circle cx="78" cy="28" r="2" fill="#cfd8dc"/>`+stars([[14,14],[24,30,.9],[44,10]]))+
+`<path d="M24 22L36 44L18 50Z M76 22L64 44L82 50Z" fill="#78909c"/><path d="M27 28L34 43L23 46Z M73 28L66 43L77 46Z" fill="#37474f"/>
+<path d="M50 30C68 30 82 44 80 60C78 76 64 90 50 92C36 90 22 76 20 60C18 44 32 30 50 30Z" fill="#90a4ae"/>${sh('M50 30C68 30 82 44 80 60C78 76 64 90 50 92C36 90 22 76 20 60C18 44 32 30 50 30Z')}
+<path d="M50 52C60 52 66 62 64 74C62 84 56 90 50 90C44 90 38 84 36 74C34 62 40 52 50 52Z" fill="#eceff1"/>
+<path d="M30 52Q38 46 46 54Q38 58 30 52Z M70 52Q62 46 54 54Q62 58 70 52Z" fill="#fff"/><circle cx="38.5" cy="52.5" r="2.6" fill="#29b6f6"/><circle cx="61.5" cy="52.5" r="2.6" fill="#29b6f6"/><circle cx="38.5" cy="52.5" r="1.1" fill="#01579b"/><circle cx="61.5" cy="52.5" r="1.1" fill="#01579b"/>
+<path d="M45 70Q50 66 55 70Q50 76 45 70Z" fill="#263238"/><path d="M50 74v4M44 80Q50 84 56 80" stroke="#263238" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M50 36q-4 4 0 8q-2-4 0-8Z" fill="#e1f5fe"/><path d="M47 38a5 5 0 1 0 6 0a4 4 0 1 1-6 0Z" fill="#b3e5fc"/>`);
+// 4 أسد الكريستال
+A.push(()=>bg('#004d40',stars([[16,16,1.4],[84,14],[86,84]],'#a7ffeb'))+
+`${Array.from({length:12},(_,k)=>{const a=k*30*Math.PI/180,x=50+Math.cos(a)*34,y=56+Math.sin(a)*34,x1=50+Math.cos(a-.26)*22,y1=56+Math.sin(a-.26)*22,x2=50+Math.cos(a+.26)*22,y2=56+Math.sin(a+.26)*22;return`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${k%2?'#80deea':'#b2ebf2'}" stroke="#e0f7fa" stroke-width=".8"/>`}).join('')}
+<path d="M50 34C64 34 72 46 70 58C68 72 60 80 50 80C40 80 32 72 30 58C28 46 36 34 50 34Z" fill="#ffd180"/>${sh('M50 34C64 34 72 46 70 58C68 72 60 80 50 80C40 80 32 72 30 58C28 46 36 34 50 34Z')}
+${eye(42,52,3,'#00695c')}${eye(58,52,3,'#00695c')}<path d="M44 62Q50 58 56 62L50 68Z" fill="#6d4c41"/><path d="M50 68v4M45 74Q50 77 55 74" stroke="#6d4c41" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M40 40l4 4M60 40l-4 4" stroke="#e65100" stroke-width="1.4" stroke-linecap="round"/><path d="M47 38l3-5 3 5-3 3Z" fill="#e0f7fa" stroke="#00bcd4" stroke-width=".8"/>`);
+// 5 قط النيون
+A.push(()=>bg('#1a0033',`<path d="M0 82h100" stroke="#ff4fd8" stroke-width="1" opacity=".4"/><path d="M0 90h100" stroke="#22d3ee" stroke-width="1" opacity=".3"/>`)+
+`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 70V30L40 44Q50 40 60 44L76 30V70Q76 86 50 86Q24 86 24 70Z" stroke="#ff4fd8" stroke-width="6" opacity=".25"/><path d="M24 70V30L40 44Q50 40 60 44L76 30V70Q76 86 50 86Q24 86 24 70Z" stroke="#ff4fd8" stroke-width="2.6"/>
+<path d="M34 56Q40 50 46 56Q40 60 34 56Z M54 56Q60 50 66 56Q60 60 54 56Z" stroke="#22d3ee" stroke-width="2.2"/><path d="M40 52v8M60 52v8" stroke="#22d3ee" stroke-width="2"/>
+<path d="M46 66L50 70L54 66" stroke="#ff4fd8" stroke-width="2.2"/><path d="M50 70Q46 76 42 73M50 70Q54 76 58 73" stroke="#ff4fd8" stroke-width="2"/>
+<path d="M16 62H34M16 68L34 66M84 62H66M84 68L66 66" stroke="#faff00" stroke-width="1.6" opacity=".9"/></g>`);
+// 6 روبوت الحروف
+A.push(()=>bg('#212121',`<path d="M0 86h100V100H0Z" fill="#111"/>${[[10,20],[88,30],[14,70]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="3" fill="#455a64"/>`).join('')}`)+
+`<path d="M50 14V24" stroke="#90a4ae" stroke-width="2.4"/><circle cx="50" cy="12" r="4" fill="#ff5252"/><circle cx="49" cy="11" r="1.4" fill="#ffcdd2"/>
+<rect x="22" y="24" width="56" height="50" rx="12" fill="#b0bec5"/>${sh('M34 24h32a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12V36a12 12 0 0 1 12-12Z')}
+<rect x="16" y="40" width="7" height="18" rx="3" fill="#78909c"/><rect x="77" y="40" width="7" height="18" rx="3" fill="#78909c"/>
+<rect x="29" y="32" width="42" height="22" rx="7" fill="#0b1e2b"/><text x="40" y="49" font-size="13" text-anchor="middle" fill="#00e5ff" font-weight="900" font-family="serif">ح</text><text x="60" y="49" font-size="13" text-anchor="middle" fill="#00e5ff" font-weight="900" font-family="serif">ر</text>
+<rect x="36" y="60" width="28" height="8" rx="3" fill="#37474f"/>${[0,1,2,3].map(k=>`<rect x="${39+k*6}" y="61.5" width="3" height="5" fill="#90a4ae"/>`).join('')}
+<rect x="30" y="76" width="40" height="12" rx="4" fill="#78909c"/><circle cx="38" cy="82" r="2" fill="#69f0ae"/><circle cx="62" cy="82" r="2" fill="#ffd740"/>`);
+// 7 يونيكورن الذهب
+A.push(()=>bg('#3e2723',stars([[14,16,1.4],[84,24],[20,40]],'#ffd54f'))+
+`<path d="M58 24L70 2L64 28Z" fill="#ffd54f" stroke="#c49000" stroke-width="1"/><path d="M60 18l6-3M61 12l6-3M62 23l5-2" stroke="#c49000" stroke-width="1.2"/>
+<path d="M30 40Q26 60 40 76L36 94H70L70 78Q84 72 84 58Q84 46 72 40Q64 30 50 32Q38 32 30 40Z" fill="#fafafa"/>${sh('M30 40Q26 60 40 76L36 94H70L70 78Q84 72 84 58Q84 46 72 40Q64 30 50 32Q38 32 30 40Z')}
+<path d="M34 34Q20 44 22 66Q14 54 18 40Q22 28 34 26Q44 22 52 30Q42 28 34 34Z" fill="#ffca28"/><path d="M24 70Q16 62 20 50M28 78Q18 74 18 64" stroke="#ffb300" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M56 34L52 22L64 30Z" fill="#fafafa"/>
+<path d="M70 52Q80 52 84 62Q80 70 72 68" fill="#f8bbd0"/><circle cx="80" cy="62" r="1.6" fill="#ad1457"/>
+${eye(60,50,3.4,'#3e2723')}<path d="M54 45q6-4 12 0" stroke="#3e2723" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M62 58q4 2 6 0" stroke="#ec407a" stroke-width="1.2" fill="none"/>`);
+return A;})();
 const CART=(()=>{
 const eye=(x,y,r=3.4,c='#1b1b1b')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff"/>`;
 const sh=d=>`<path d="${d}" fill="url(#rvH)"/>`;
@@ -3927,7 +4029,8 @@ A.push(()=>bg('#0b3d66',`<circle cx="80" cy="16" r="2" fill="#6fb6e6"/><circle c
 `<path d="M-4 96q20-20 46-6q20 10 40-10" stroke="#1565c0" stroke-width="16" fill="none"/>
 <path d="M16 66q2-30 34-40q30-4 40 20q-4 10-20 14q8 8 4 18q-30 6-58-12Z" fill="#29b6f6"/>${sh('M16 66q2-30 34-40q30-4 40 20q-4 10-20 14q8 8 4 18q-30 6-58-12Z')}
 ${[[30,40],[40,34],[50,30],[60,30]].map(([x,y])=>`<path d="M${x} ${y}l4-12 4 12Z" fill="#0277bd"/>`).join('')}
-<path d="M50 60l40-14q-4 10-20 14q8 8 4 18Z" fill="#0d1b2a"/>${[0,1,2,3].map(k=>`<path d="M${58+k*8} ${57-k*3}l2 4 2-5Z M${60+k*7} ${70+k*1}l2-4 2 4Z" fill="#fff"/>`).join('')}
+<path d="M47 58L91 46.5Q93.5 56 86 64Z" fill="#0d1b2a" stroke="#01579b" stroke-width="1.2" stroke-linejoin="round"/><path d="M60 60Q74 59 84 61" stroke="#c62828" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+${[0,1,2,3,4].map(k=>{const x=53+k*7.4,yu=58-(11.5/44)*(x-47),yl=58+(6/39)*(x-47);return`<path d="M${(x-2.8).toFixed(1)} ${(yu+.7).toFixed(1)}L${(x+2.8).toFixed(1)} ${(yu-.7).toFixed(1)}L${x.toFixed(1)} ${(yu+5.2).toFixed(1)}Z" fill="#fff"/>`+(k<4?`<path d="M${(x+1).toFixed(1)} ${(yl-.4).toFixed(1)}L${(x+6).toFixed(1)} ${(yl+.4).toFixed(1)}L${(x+3.5).toFixed(1)} ${(yl-4.6).toFixed(1)}Z" fill="#f1f5f9"/>`:'')}).join('')}
 ${[[28,52],[36,46],[40,58],[30,62]].map(([x,y])=>`<path d="M${x} ${y}q3-3 6 0" stroke="#0288d1" stroke-width="1.2" fill="none"/>`).join('')}
 ${eye(62,40,3.2,'#ffeb3b')}<path d="M62 37.5v5" stroke="#000" stroke-width="1.2"/><path d="M8 58q-8-4-6-14q8 2 10 10Z" fill="#0277bd"/>
 ${waves(86,'#082c4c',.85)}`);
@@ -4761,25 +4864,29 @@ function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
 function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===2?x:null}
-function wiCard(w,c){const x=wiGet(w,c);return`<div class="wic"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span> بندوّر في مصادر المعرفة…'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
+function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
 async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===2)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
   const keepIt=r=>{r.v=2;P.winfo[k]=r;wiTrim();save();return r};
   const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
   // المساعد الذكي ومصادر المعرفة بيشتغلوا مع بعض في نفس الوقت، واللي يرد بمعلومة كويسة الأول بيكسب
   const aiP=(async()=>{try{const a=await aiAsk(`عرّفني على «${w}» (المقصود بيها «${cn}») في جملتين قصيرين بالعامية المصرية: أول جملة إيه هي بالظبط، وتاني جملة معلومة مفيدة أو طريفة عنها${/(ولد|بنت)/.test(cn)?' (لو اسم: معناه وأصله)':''}. ركّز على معنى «${cn}» بس، من غير مقدمة ولا آيات ولا كلام عام. لو مش متأكد من المعلومة متألفش، قول المعنى العام المؤكد بس.`);const t=clean(a);if(t&&t.length>15&&!/(خلصت أسئلتك|مفيش إجابة|مش لاقي|مش عارف|لا أعرف|معنديش)/.test(t))return{t:t.slice(0,300),s:'المساعد الذكي 🌟'}}catch(e){}return null})();
-  const vars=[...new Set([w,bare,'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة')])].slice(0,6),nv=vars.map(x=>norm(x));
-  const pick=pages=>{const ps=Object.values(pages||{}).filter(pg=>!('missing' in pg)&&pg.extract&&!/(قد يشير|توضيح|صفحة توضيح)/.test(pg.extract)&&nv.includes(norm(String(pg.title||'').replace(/\s*\(.*\)$/,'')))&&norm(pg.extract).includes(norm(bare).slice(0,Math.max(3,norm(bare).length-1))));
-    const good=(hints.length&&ps.find(pg=>hints.some(h=>norm(pg.extract).includes(norm(h)))))||ps[0];if(!good)return null;return clean(good.extract).split(/(?<=[.!؟])\s+/).slice(0,2).join(' ').slice(0,260)};
+  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,8),nv=vars.map(x=>norm(x));
+  // الكلمة لازم تكون هي موضوع الصفحة (أو تحويلة ليها)، ونفضّل الصفحة اللي كلامها من نوع الخانة (حيوان/بلد/أكلة…)
+  const isPlaceCat=/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn),hit=t=>hints.some(h=>norm(t).includes(norm(h)))||(cn&&norm(t).includes(norm(cn.replace(/^(اسم|نوع|شيء)\s+/,''))));
+  const pick=(q)=>{const pages=(q||{}).pages||{},rd=new Set(((q||{}).redirects||[]).filter(r=>nv.includes(norm(r.from))).map(r=>norm(r.to)));
+    const ps=Object.values(pages).filter(pg=>{if('missing' in pg||!pg.extract)return false;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));return(nv.includes(t)||rd.has(norm(pg.title)))&&!/(قد يشير|صفحة توضيح)/.test(pg.extract.slice(0,200))});
+    const good=ps.find(pg=>hit(pg.extract))||(!hints.length||isPlaceCat?ps[0]:null);if(!good)return null;return clean(good.extract).split(/(?<=[.!؟])\s+/).slice(0,2).join(' ').slice(0,280)};
   const wkP=(async()=>{
-    const tries=[['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']].map(([host,src])=>wiki('action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exsentences=2&titles='+encodeURIComponent(vars.join('|')),6000,host).then(j=>{const t=pick((j.query||{}).pages);return t?{t,s:src}:null}).catch(()=>null));
-    const wdd=wiki('action=wbsearchentities&language=ar&uselang=ar&type=item&limit=10&search='+encodeURIComponent(bare),6000,'www.wikidata.org').then(j=>{const it=(j.search||[]).filter(x=>x.description&&nv.includes(norm(String(x.label||'')))&&!/(صفحة توضيح|اسم|عائلة|لقب)/.test(x.description));const g=(hints.length&&it.find(x=>hints.some(h=>norm(x.description).includes(norm(h)))))||it[0];return g?{t:`«${w}»: ${clean(g.description)}.`,s:'ويكي بيانات'}:null}).catch(()=>null);
+    const tries=[['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']].map(([host,src])=>wiki('action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exchars=700&exlimit=10&titles='+encodeURIComponent(vars.join('|')),7000,host).then(j=>{const t=pick(j.query);return t?{t,s:src}:null}).catch(()=>null));
+    const wdd=Promise.all([w,bare].filter((x,i,a)=>a.indexOf(x)===i).map(s=>wiki('action=wbsearchentities&language=ar&uselang=ar&type=item&limit=12&search='+encodeURIComponent(s),6000,'www.wikidata.org').catch(()=>({})))).then(js=>{const it=js.flatMap(j=>j.search||[]).filter(x=>x.description&&/[\u0600-\u06FF]/.test(x.description)&&nv.includes(norm(String(x.label||'')))&&!/(صفحة توضيح|اسم علم|عائلة|لقب)/.test(x.description));
+      const g=it.find(x=>hit(x.description))||(isPlaceCat?it[0]:null);return g?{t:`«${w}»: ${clean(g.description)}.`,s:'ويكي بيانات'}:null}).catch(()=>null);
     const [a,b,c2]=await Promise.all([...tries,wdd]);return a||b||c2})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr?2500:9000))]);
   if(ar||wr)return keepIt(ar||wr);
-  return{t:`«${w}» من خانة «${cn}» وموجودة في قاموس اللعبة. مقدرناش نجيب معلومة مؤكدة عنها دلوقتي${navigator.onLine?'':' (محتاج نت)'}.`,s:''}}
+  return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
-async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const r=await wordInfo(w,c);const e2=$(sel);if(!e2)return;
+async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const r=await wordInfo(w,c);const e2=$(sel);if(!e2)return;if(!r){e2.innerHTML='';return}
   e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
 /* التخمين لازم يكون كلمة حقيقية (أي كلمة ليها معنى، حتى لو من خانة تانية) */
 let WDSET=null;const wdKey=w=>wdNorm(w).replace(/ة/g,'ه').replace(/ى/g,'ي');
@@ -5259,7 +5366,7 @@ function buyCat(id){shopInit();const p=CPACK[id];if(!p)return;if(P.own.cat.inclu
   ask(`تفتح خانة «${p[1]}»؟`,`${p[2]} عملة · بقاموس خاص بيها وبتشتغل في كل الألعاب`,()=>{P.coins-=p[2];P.own.cat.push(id);if(!P.set.cats.includes(id))P.set.cats.push(id);bump('catsBought');save();drawMe();toast('🔓 اتفتحت خانة «'+p[1]+'»');keep(()=>shop(SHOPT))},'افتحها','لأ')}
 /* ---- رسومات المعاينة ---- */
 const wheelMini=s=>`<svg viewBox="-50 -50 100 100" class="pvw ${s.cls||''}"><circle r="48" fill="${s.rim[1]}"/><circle r="44" fill="${s.rim[2]}"/>${[...Array(12)].map((_,i)=>{const a0=(i*30-90)*Math.PI/180,a1=((i+1)*30-90)*Math.PI/180;return`<path d="M0 0L${(Math.cos(a0)*42).toFixed(1)} ${(Math.sin(a0)*42).toFixed(1)}A42 42 0 0 1 ${(Math.cos(a1)*42).toFixed(1)} ${(Math.sin(a1)*42).toFixed(1)}Z" fill="${s.seg[i%4]}"/>`}).join('')}${[...Array(12)].map((_,i)=>{const a=(i*30-75)*Math.PI/180;return`<circle cx="${(Math.cos(a)*46).toFixed(1)}" cy="${(Math.sin(a)*46).toFixed(1)}" r="1.8" fill="${s.bulb}"/>`}).join('')}<circle r="12" fill="${s.hub[1]}" stroke="${s.hub[2]}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" font-family="Lalezar,LalezarL" fill="${s.hub[2]}">ق</text></svg>`;
-const boxMini=(s,pack)=>pack?`<div class="pvpk" style="--a:${s.a};--b:${s.b};--r:${s.r}"><i></i><b>?</b></div>`:`<div class="pvbx" style="--a:${s.a};--b:${s.b};--r:${s.r}"><i class="l"></i><i class="f"></i><i class="s"></i></div>`;
+const boxMini=(s,pack)=>pack?`<div class="pvpk" style="--a:${s.a};--b:${s.b};--r:${s.r}"><i></i><b>?</b></div>`:miniBox('',null).replace('class="mbx bsk bk-"',`class="mbx bsk" style="--ba:${s.a};--bb:${s.b};--br:${s.r}"`);
 const kbMini=s=>`<div class="pvkb" style="--a:${s.a};--b:${s.b};--s:${s.s};--f:${s.f}">${['ح','ز','ر'].map(x=>`<span>${x}</span>`).join('')}</div>`;
 const xoMini=s=>`<div class="pvxo"><span class="x">${s.x||'✕'}</span><span class="o">${s.o||'◯'}</span></div>`;
 function clanEmb(id,sz){const s=CLK[id];if(!s)return'';const g='cg'+id;return`<svg viewBox="0 0 100 110" width="${sz||64}" height="${(sz||64)*1.1}" class="cemb t-${s.t}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.g[0]}"/><stop offset="1" stop-color="${s.g[1]}"/></linearGradient></defs><path d="M50 4L92 18V52C92 78 72 96 50 106C28 96 8 78 8 52V18Z" fill="url(#${g})" stroke="${s.g[1]}" stroke-width="3"/><path d="M50 14L82 25V52C82 72 67 86 50 94C33 86 18 72 18 52V25Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>${'cmx'.includes(s.t)?'':`<path d="M30 10L50 0L70 10" fill="none" stroke="${s.g[0]}" stroke-width="3"/>`}<text x="50" y="66" text-anchor="middle" font-size="34">${s.e}</text></svg>`}
