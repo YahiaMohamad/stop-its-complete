@@ -1822,7 +1822,7 @@ const CATS=[
 ['celeb','شخصية مشهورة',G3],['player','لاعب كرة قدم',G3,'player'],['actor','ممثل',G3],['singer','مطرب',G3],['movie','فيلم',G3],['series','مسلسل',G3],['book','كتاب',G3],['invention','اختراع',G3,'invention'],['brand','ماركة تجارية',G3,'brand'],['carbrand','ماركة عربيات',G3,'carbrand'],['techbrand','ماركة موبايلات وأجهزة',G3,'techbrand'],['fashbrand','ماركة لبس وساعات',G3,'fashbrand'],['foodbrand','ماركة أكل ومشروبات',G3,'foodbrand'],['lang','لغة',G3,'lang'],['sport','رياضة',G3,'sport'],['cartoon','شخصية كرتونية',G3],
 ['kitchen','شيء في المطبخ',G4,null,'object'],['school','شيء في المدرسة',G4,null,'object'],['street','شيء في الشارع',G4,null,'object'],['sea','شيء تجده في البحر',G4,null,'animal'],['red','شيء لونه أحمر',G4,null,'fruit'],['daily','شيء نستخدمه يوميًا',G4,null,'object'],['wear','شيء يمكن ارتداؤه',G4],['fly','شيء يطير',G4,null,'animal'],['sound','شيء يصدر صوتًا',G4,null,'animal'],['fear','شيء يخاف منه الناس',G4,null,'animal'],['expensive','شيء غالي الثمن',G4,null,'object'],['space','شيء في الفضاء',G4],['travel','شيء نستخدمه في السفر',G4,null,'object'],['bag','شيء تجده في حقيبة',G4,null,'object'],['house','شيء في المنزل',G4,null,'object'],
 ['excuse','عذر للتأخر',G5],['nerve','شيء يثير الأعصاب',G5],['room','شيء لا تحبه في غرفتك',G5,null,'animal'],['bored','شيء تفعله وقت الملل',G5],['nick','لقب مضحك',G5],['embar','شيء يسبب الإحراج',G5],['wake','سبب يجعلك تصحو مبكرًا',G5],['need','شيء لا يمكن الاستغناء عنه',G5,null,'object']
-].concat([['club','نادي كرة قدم',G3,'club'],['capital','عاصمة',G1,'capital'],['egplace','مكان في مصر',G1,'egplace'],['instrument','آلة موسيقية',G4,'instrument'],['body','عضو في الجسم',G4,'body'],['game','لعبة',G4,'game'],['tool','أداة أو عِدة',G4,'tool']].map(x=>x.concat([null,1]))).map(([id,name,group,d,b,lock])=>({id,name,group,d,b,lock}));
+].concat([['club','نادي كرة قدم',G3,'club'],['capital','عاصمة',G1,'capital'],['egplace','مكان في مصر',G1,'egplace'],['instrument','آلة موسيقية',G4,'instrument'],['body','عضو في الجسم',G4,'body'],['fish','أسماك وأكلات بحرية',G2,'fish'],['game','لعبة',G4,'game'],['tool','أداة أو عِدة',G4,'tool']].map(x=>x.concat([null,1]))).map(([id,name,group,d,b,lock])=>({id,name,group,d,b,lock}));
 const PRESETS={'ماركات':['brand','carbrand','techbrand','fashbrand','foodbrand'],'كلاسيكية':['boy','girl','animal','plant','object','food','country'],'صعبة':['spice','player','invention','brand','lang','city','sport','job'],'مضحكة':['excuse','nerve','room','bored','nick','embar','wake','need'],'ثقافية':['celeb','player','actor','singer','movie','series','book','invention','brand','lang','sport'],'متنوعة':['brand','kitchen','school','street','sea','red','daily','wear','fly','sound','fear','expensive','travel'],'أكل وبس':['food','sweet','drink','fruit','veg','juice','bakery']};
 const AVG=[['حيوانات برية',['🦁','🐯','🦊','🐰','🐻','🐼','🐺','🐨','🐵','🐱','🐶','🐮','🐷','🐴','🦓','🦒','🐘','🦏','🦛','🐪','🦘','🦌','🐿️','🦔','🦇','🐻‍❄️','🦙','🐗','🦍','🦧','🐃','🐐','🐑','🦬']],
  ['كائنات بحرية',['🐬','🐟','🐠','🐡','🦀','🦞','🦐','🦑','🐢','🦭','🐚']],
@@ -2139,7 +2139,7 @@ function validate(cid,ans,L){
 }
 
 /* ====== البحث الذكي (ويكيبيديا العربية) ====== */
-const HINTS={club:['نادي','كرة القدم','فريق','رياضي','دوري'],capital:['عاصمة','مدينة'],egplace:['مصر','القاهرة','منطقة','حي','مدينة','معبد','مسجد','قصر','محافظة','أثري','شاطئ'],instrument:['آلة','موسيقية','موسيقى','وترية','نفخ','إيقاع'],body:['عضو','الجسم','تشريح','عظم','عضلة','غدة','جهاز'],game:['لعبة','ألعاب','فيديو','الأطفال','لوحية'],tool:['أداة','أدوات','عدة','آلة','يستخدم','تستخدم'],boy:['اسم','علم','مواليد','مذكر','أسماء أعلام','لاعب','ممثل','كاتب','شاعر','سياسي','مغني','ذكر'],girl:['اسم','علم','مواليد','مؤنثة','أسماء أعلام','ممثلة','مغنية','كاتبة','امرأة','أنثى','مؤنث'],
+const HINTS={fish:['سمك','أسماك','سمكة','بحري','بحرية','نهري','مأكولات بحرية','رخويات','قشريات'],club:['نادي','كرة القدم','فريق','رياضي','دوري'],capital:['عاصمة','مدينة'],egplace:['مصر','القاهرة','منطقة','حي','مدينة','معبد','مسجد','قصر','محافظة','أثري','شاطئ'],instrument:['آلة','موسيقية','موسيقى','وترية','نفخ','إيقاع'],body:['عضو','الجسم','تشريح','عظم','عضلة','غدة','جهاز'],game:['لعبة','ألعاب','فيديو','الأطفال','لوحية'],tool:['أداة','أدوات','عدة','آلة','يستخدم','تستخدم'],boy:['اسم','علم','مواليد','مذكر','أسماء أعلام','لاعب','ممثل','كاتب','شاعر','سياسي','مغني','ذكر'],girl:['اسم','علم','مواليد','مؤنثة','أسماء أعلام','ممثلة','مغنية','كاتبة','امرأة','أنثى','مؤنث'],
  animal:['حيوان','نوع','فصيلة','جنس','طائر','طيور','سمك','أسماك','زواحف','حشرة','حشرات','ثدييات','كائن','رتبة'],plant:['نبات','نبتة','شجرة','شجيرة','أشجار','جنس','فصيلة','زهرة','زهور','عشب','عشبة','نباتات'],
  object:['أداة','جهاز','آلة','قطعة','تستخدم','يستخدم','وعاء','أثاث','لباس','ملابس','مصنوع','أدوات'],food:['طبق','أكلة','وجبة','طعام','أطعمة','مطبخ','يحضر','تحضر','يطهى','حلوى','خبز','شوربة','حساء','أطباق'],
  country:['دولة','بلد','جمهورية','مملكة','إمارة','سلطنة'],city:['مدينة','محافظة','قرية','عاصمة','بلدة','مركز','ولاية','منطقة','مدن'],job:['مهنة','وظيفة','عمل','يعمل','حرفة','مهن'],
@@ -2406,6 +2406,13 @@ function spin(){
 }
 /* الحرف بيطير من نص العجلة لمكانه فوق في ورقة اللعب */
 let FLYT=0;
+/* سكرول واحد بس لما تدوس على خانة: بنستنى الكيبورد يخلص يطلع ويثبت، وبعدين نحرّك الصفحة مرة واحدة.
+   ولو الكيبورد متغيرش والخانة هي هي، مش بنعيد السكرول (ده اللي كان عامل الرعشة) */
+let KBS=0,KBD={el:null,h:-1};
+const kbH=()=>Math.round(window.visualViewport?visualViewport.height:innerHeight);
+function kbSettle(fn,el){const h0=kbH();if(el&&KBD.el===el&&Math.abs(KBD.h-h0)<40)return;clearTimeout(KBS);let last=-1,n=0;const t0=Date.now(),mn=document.body.classList.contains('kb')?0:450;
+  const tick=()=>{const h=kbH()+'|'+innerHeight;if(h===last)n++;else{n=0;last=h}const age=Date.now()-t0;if((n>=3&&age>=mn)||age>1100){KBD={el:el||document.activeElement,h:kbH()};fn()}else KBS=setTimeout(tick,60)};KBS=setTimeout(tick,60)}
+document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName))KBD={el:null,h:-1}},50)});
 function fitField(el){try{if(!el||!el.isConnected)return;const ph=$('#ph'),hb=ph?ph.getBoundingClientRect().bottom:60,box=el.closest('.field')||el,r=box.getBoundingClientRect(),ri=el.getBoundingClientRect(),vh=Math.min(window.visualViewport?visualViewport.height:innerHeight,innerHeight-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--kbo'))||0)),top=hb+8;if(r.top<top||ri.bottom>vh-10)window.scrollBy(0,r.top-top)}catch(e){}}
 function flyLetter(src,L,next){const r0=src&&src.getBoundingClientRect();if(r0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)FLYT=Date.now()+700;next();if(!r0||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const tg=document.querySelector('#ph .mini');if(!tg)return;const r1=tg.getBoundingClientRect();
@@ -2440,7 +2447,7 @@ function play(){
   const cur=()=>document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.cat?document.activeElement:null;
   const fbUpd=()=>{const el=cur(),fb=$('#fb');if(!fb)return;if(!el){fb.classList.remove('on');return}const i=+el.id.slice(1);fb.classList.add('on');
     const cc=el.dataset.cat,tot=document.querySelectorAll('#f input').length;$('#fbc').textContent=`✏️ ${catOf(cc).name}${G.mix?' · حرف «'+showL(Lof(G.r,cc))+'»':''} (${i+1}/${tot})`;$('#fbv').textContent=el.value||'اكتب هنا… كلامك هيظهر هنا';$('#fbv').classList.toggle('mute',!el.value)};
-  f.addEventListener('focusin',e=>{fbUpd();document.body.classList.add('typing');const el=e.target;[40,300,650].forEach(t=>setTimeout(()=>{if(document.activeElement===el)fitField(el)},t))});
+  f.addEventListener('focusin',e=>{fbUpd();document.body.classList.add('typing');const el=e.target;kbSettle(()=>{if(document.activeElement===el)fitField(el)},el)});
   f.addEventListener('focusout',()=>setTimeout(()=>{fbUpd();if(!cur())document.body.classList.remove('typing')},60));f.addEventListener('input',fbUpd);
   const go=d=>{const el=cur();const i=el?+el.id.slice(1)+d:0;const n=$('#c'+Math.max(0,Math.min(document.querySelectorAll('#f input').length-1,i)));if(n)n.focus()};
   ['fbp','fbn'].forEach((id,j)=>{const b=$('#'+id);b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>go(j?1:-1))});
@@ -2614,7 +2621,7 @@ async function answerQotd(){
   if(v.s==='no'&&v.obj&&d){toast('🔎 بنتأكد من إجابتك…');const ok=await smartCheck(q.c,a,q.L);if(ok)v=validate(q.c,a,q.L)}
   P.qotd=P.qotd||{};P.qotd[today()]={a:a.trim(),ok:v.s==='ok'};
   if(v.s==='ok'){addCoins(40);P.xp+=60;toast('صح! +40 عملة و60 XP')}else toast(v.why||'إجابة غلط');
-  save();checkAch();home();
+  save();checkAch();homeStay('.qotd','q');
 }
 
 /* ====== التحدي اليومي ====== */
@@ -3486,7 +3493,7 @@ const KB=[
 const STOP=new Set(['ازاي','اعمل','عايز','عاوز','ممكن','فين','ايه','هل','في','من','على','ده','دي','انا','اللعبه','لعبه','كيف','ماذا','اريد','عن','يا','لو','مع','و']);
 const toks=q=>norm(q).replace(/[؟?!.,،]/g,' ').split(' ').map(w=>w.startsWith('ال')&&w.length>3?w.slice(2):w).filter(w=>w&&!STOP.has(w));
 const LNAME={'الف':'ا','الالف':'ا','ألف':'ا','باء':'ب','الباء':'ب','تاء':'ت','التاء':'ت','ثاء':'ث','الثاء':'ث','جيم':'ج','الجيم':'ج','حاء':'ح','الحاء':'ح','خاء':'خ','الخاء':'خ','دال':'د','الدال':'د','ذال':'ذ','الذال':'ذ','راء':'ر','الراء':'ر','زاي':'ز','الزاي':'ز','زين':'ز','الزين':'ز','سين':'س','السين':'س','شين':'ش','الشين':'ش','صاد':'ص','الصاد':'ص','ضاد':'ض','الضاد':'ض','طاء':'ط','الطاء':'ط','ظاء':'ظ','الظاء':'ظ','عين':'ع','العين':'ع','غين':'غ','الغين':'غ','فاء':'ف','الفاء':'ف','قاف':'ق','القاف':'ق','كاف':'ك','الكاف':'ك','لام':'ل','اللام':'ل','ميم':'م','الميم':'م','نون':'ن','النون':'ن','هاء':'ه','الهاء':'ه','واو':'و','الواو':'و','ياء':'ي','الياء':'ي'};
-const CSYN={club:['نادي','اندية','فريق'],capital:['عاصمه','عواصم'],egplace:['مكان في مصر','اماكن'],instrument:['اله موسيقيه','الات'],body:['عضو','الجسم'],game:['لعبه','العاب'],tool:['اداه','عده','ادوات'],lang:['لغه','لغات'],country:['بلد','دوله','بلاد','دول'],city:['مدينه','مدن'],gov:['محافظه'],animal:['حيوان','حيوانات'],plant:['نبات','نباتات','شجره','زرع'],food:['اكله','اكل','طبخه','وجبه'],boy:['ولد','اسم ولد','اسماء اولاد','راجل'],girl:['بنت','اسم بنت','اسماء بنات'],job:['مهنه','وظيفه','شغلانه'],object:['جماد'],fruit:['فاكهه','فواكه'],veg:['خضار','خضروات','خضره'],sweet:['حلويات','حلوى','حلو'],drink:['مشروب','مشروبات'],juice:['عصير'],cheese:['جبنه','جبن'],spice:['توابل','بهارات'],bakery:['مخبوزات','مخبوز'],breakfast:['فطار','افطار'],carbrand:['عربيه','عربيات','سيارات','ماركه عربيات'],brand:['ماركه','ماركات'],techbrand:['موبايلات','اجهزه'],player:['لاعب','لاعب كوره'],actor:['ممثل'],singer:['مطرب','مغني','مغنيه'],movie:['فيلم','افلام'],series:['مسلسل'],sport:['رياضه'],cartoon:['كرتون','شخصيه كرتونيه'],celeb:['مشهور','شخصيه مشهوره'],invention:['اختراع'],book:['كتاب'],kitchen:['مطبخ','حاجه في المطبخ'],house:['البيت','حاجه في البيت'],school:['المدرسه'],popular:['اكله شعبيه','شعبيه']};
+const CSYN={fish:['اسماك','سمك','سي فود','مأكولات بحريه'],club:['نادي','اندية','فريق'],capital:['عاصمه','عواصم'],egplace:['مكان في مصر','اماكن'],instrument:['اله موسيقيه','الات'],body:['عضو','الجسم'],game:['لعبه','العاب'],tool:['اداه','عده','ادوات'],lang:['لغه','لغات'],country:['بلد','دوله','بلاد','دول'],city:['مدينه','مدن'],gov:['محافظه'],animal:['حيوان','حيوانات'],plant:['نبات','نباتات','شجره','زرع'],food:['اكله','اكل','طبخه','وجبه'],boy:['ولد','اسم ولد','اسماء اولاد','راجل'],girl:['بنت','اسم بنت','اسماء بنات'],job:['مهنه','وظيفه','شغلانه'],object:['جماد'],fruit:['فاكهه','فواكه'],veg:['خضار','خضروات','خضره'],sweet:['حلويات','حلوى','حلو'],drink:['مشروب','مشروبات'],juice:['عصير'],cheese:['جبنه','جبن'],spice:['توابل','بهارات'],bakery:['مخبوزات','مخبوز'],breakfast:['فطار','افطار'],carbrand:['عربيه','عربيات','سيارات','ماركه عربيات'],brand:['ماركه','ماركات'],techbrand:['موبايلات','اجهزه'],player:['لاعب','لاعب كوره'],actor:['ممثل'],singer:['مطرب','مغني','مغنيه'],movie:['فيلم','افلام'],series:['مسلسل'],sport:['رياضه'],cartoon:['كرتون','شخصيه كرتونيه'],celeb:['مشهور','شخصيه مشهوره'],invention:['اختراع'],book:['كتاب'],kitchen:['مطبخ','حاجه في المطبخ'],house:['البيت','حاجه في البيت'],school:['المدرسه'],popular:['اكله شعبيه','شعبيه']};
 function wordQ(q){const nq=' '+norm(q).replace(/[؟?!.,،«»"]/g,' ').replace(/\s+/g,' ')+' ';
   let L=null;const m=nq.match(/(?:بحرف|بالحرف|حرف)\s+([^\s]+)/)||nq.match(/(?:يبدا|تبدا|بيبدا|بتبدا|اوله|اولها)\s+ب?([^\s]+)/);
   if(m){const t=m[1].replace(/^ال(?=..)/,'');L=LNAME[m[1]]||LNAME[t]||LNAME['ال'+t]||(t.length===1&&LETTERS.includes(t)?t:null)}
@@ -4273,6 +4280,8 @@ const A={
 };
 function syncLoc(){document.querySelectorAll('[data-loc]').forEach(i=>P.locals[+i.dataset.loc]=i.value)}
 function keep(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
+/* بعد ما تجاوب في كارت في الرئيسية: الصفحة تفضل مكانها والكارت يفضل قدامك عشان تشوف النتيجة */
+function homeStay(sel,tab){if(tab)TDT=tab;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}const y=window.scrollY;home();window.scrollTo(0,y);setTimeout(()=>{const el=$(sel);if(!el)return;const r=el.getBoundingClientRect(),hb=(($('header')||{}).getBoundingClientRect?$('header').getBoundingClientRect().bottom:0);if(r.top<hb+8||r.bottom>innerHeight-80)el.scrollIntoView({block:'center',behavior:'smooth'})},350)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(!f)return;
   if(QQ&&['home','profile','menu'].includes(b.dataset.act)){stopTimers();QQ=null}
   if(G&&G.playing&&['home','profile'].includes(b.dataset.act)){e.preventDefault();return ask('تسيب الجولة؟','إجاباتك في الجولة دي هتضيع.',()=>{G.playing=false;if(G.mode==='online')leave();else{G=null;f()}},'أيوه اخرج','كمّل')}
@@ -4291,13 +4300,13 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
    if(r.bottom>lim-gap+20||r.top<top){const sc=a.closest('.cover .card');let d=r.bottom-(lim-gap);const lt=rl.height<(lim-top)*.7?rl.top:r.top-44;if(lt-d<top)d=lt-top;
      try{if(sc&&sc.scrollHeight>sc.clientHeight)sc.scrollBy({top:d,behavior:'smooth'});else window.scrollBy({top:d,behavior:'smooth'})}catch(e){window.scrollBy(0,d)}}
    if(a.id==='hq'){const c=$('.chat');if(c)c.scrollTop=c.scrollHeight}};
- const kick=()=>{setTimeout(vis,80);setTimeout(vis,300);setTimeout(vis,650)};
+ const kick=()=>{const a=document.activeElement;if(a&&a.closest&&!a.closest('#f'))kbSettle(vis,a)};
  const setP=h=>{KBP=Math.max(0,h|0);if(!KBP&&innerHeight>H0-90)H0=Math.max(H0,innerHeight);apply();if(KBP>80)kick()};
  document.addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))kick()});
  addEventListener('resize',()=>{if(!KBP&&!KBV&&innerHeight>H0)H0=innerHeight;apply();if(innerHeight<H0-90)kick()});
  addEventListener('orientationchange',()=>setTimeout(()=>{H0=innerHeight;apply()},400));
  try{const K=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Keyboard;if(K){K.addListener('keyboardWillShow',i=>setP(i.keyboardHeight));K.addListener('keyboardDidShow',i=>setP(i.keyboardHeight));K.addListener('keyboardWillHide',()=>setP(0))}}catch(e){}
- if(window.visualViewport){const vv=visualViewport;const f=()=>{KBV=Math.max(0,(innerHeight-vv.height-vv.offsetTop)|0);apply();if(KBV>80)kick()};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);vv.addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.cat&&a.closest('#f'))setTimeout(()=>fitField(a),40)})}}
+ if(window.visualViewport){const vv=visualViewport;const f=()=>{KBV=Math.max(0,(innerHeight-vv.height-vv.offsetTop)|0);apply();if(KBV>80)kick()};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);vv.addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.cat&&a.closest('#f'))kbSettle(()=>fitField(a),a)})}}
 
 /* ====== البداية ====== */
 applyPal();applyKids();giftInit();seasonInit();daysInit();
@@ -4476,7 +4485,7 @@ function factCard(){const q=factToday(),a=(P.fact||{})[today()];
   return`<div class="card factc"><div class="row sp"><h3>💡 معلومة اليوم</h3><span class="coin">+30</span></div><div class="small mute" style="margin:2px 0 8px">سؤال صعب في خانة «${esc(q[0])}»</div><p style="font-size:18px;margin:0 0 10px"><b>${esc(q[1])}</b></p>
   ${a?`<p style="margin:0 0 8px">${a.ok?'✅ صح! خدت 30 عملة':a.a?'❌ إجابتك: <b>'+esc(a.a)+'</b>':'🤷 مفيش مشكلة'}</p><div class="factans"><b>الإجابة: ${esc(q[2][0])}</b><p class="small" style="margin:4px 0 0">${esc(q[3])}</p></div><p class="small mute" style="margin:8px 0 0">فيه معلومة جديدة بكرة.</p>`
   :`<form id="ff" class="row" style="flex-wrap:nowrap" autocomplete="off"><input type="text" id="fa" maxlength="40" placeholder="خمّن الإجابة…" style="flex:1"><button class="btn y" type="submit">✓</button></form><button class="lnk" style="margin-top:8px" data-act="factno">مش عارف… قولي الإجابة</button>`}</div>`}
-function factAnswer(a){const q=factToday();P.fact=P.fact||{};if(P.fact[today()])return;const ok=!!a&&factMatch(q,a);P.fact[today()]={a:a||'',ok};if(ok){addCoins(30);P.xp+=20;bump('facts')}save();if(ok)checkAch();home()}
+function factAnswer(a){const q=factToday();P.fact=P.fact||{};if(P.fact[today()])return;const ok=!!a&&factMatch(q,a);P.fact[today()]={a:a||'',ok};if(ok){addCoins(30);P.xp+=20;bump('facts');toast('✅ صح! +30 عملة و20 XP')}else toast(a?'❌ مش دي — شوف الإجابة الصح تحت':'الإجابة اتكشفت');save();if(ok)checkAch();homeStay('.factc','f')}
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='ff'){e.preventDefault();const v=($('#fa')||{}).value||'';if(!v.trim())return toast('اكتب إجابتك');factAnswer(v.trim())}});
 
 
@@ -4691,7 +4700,7 @@ async function bkLoad(){if(!$('#bkn'))return backup();const n=$('#bkn').value.tr
 /* ====== 🔐 تسجيل الدخول بحساب جوجل (زي التطبيقات الحديثة: بتختار حسابك من القايمة، من غير باسورد) ======
  * على الموبايل: Credential Manager بتاع أندرويد (بلجن SocialLogin) → توكن جوجل → Firebase Auth.
  * تقدمك بيتحفظ في Firestore في gsave/{uid} (محدش يقدر يقراه غيرك)، وبيرجع لوحده على أي موبايل تدخل منه بنفس الحساب. */
-const GCID='';// لو اتحط هنا بيتستخدم، وإلا بنجيبه أوتوماتيك من إعدادات Firebase أول ما تفعّل جوجل
+const GCID='628266476423-of422eiocj556rm6scr4ckurfb1nn7dm.apps.googleusercontent.com';// لو اتحط هنا بيتستخدم، وإلا بنجيبه أوتوماتيك من إعدادات Firebase أول ما تفعّل جوجل
 const isNat=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const GLOGO='<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 async function gCid(){if(GCID)return GCID;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);const r=await fetch('https://www.googleapis.com/identitytoolkit/v3/relyingparty/getProjectConfig?key='+FBCFG.apiKey,{signal:c.signal});clearTimeout(t);const j=await r.json();
@@ -5406,7 +5415,7 @@ const BOOST={
  milx:['💰','محاولة زيادة في المليون','محاولة تالتة النهارده (الجايزة لحد 3000)',800],
  jun:['🔓','فك قفل الرحلة','تكمّل الرحلة على طول من غير ما تستنى',250]};
 /* باكات الخانات المقفولة (قواميس خاصة) */
-const CPACK={club:['⚽','أندية كرة القدم',500],capital:['🏛','عاصمة',500],egplace:['🇪🇬','مكان في مصر',500],instrument:['🎻','آلة موسيقية',500],body:['🫀','عضو في الجسم',500],game:['🎮','لعبة',500],tool:['🔧','أداة أو عِدة',500]};
+const CPACK={club:['⚽','أندية كرة القدم',500],capital:['🏛','عاصمة',500],egplace:['🇪🇬','مكان في مصر',500],instrument:['🎻','آلة موسيقية',500],body:['🫀','عضو في الجسم',500],fish:['🐟','أسماك وأكلات بحرية',500],game:['🎮','لعبة',500],tool:['🔧','أداة أو عِدة',500]};
 const SBK={basic:'wood',legend:'royal',cosmic:'cosmic'};
 /* شكل الصندوق صغير وثابت (للمتجر) — نفس رسمة الصندوق اللي بيتفتح */
 const miniBox=(k,emb)=>`<div class="mbx bsk bk-${k}" aria-hidden="true"><div class="b3g b3fore"><div class="b3side"><i class="b3shade"></i></div><div class="b3front"><i class="b3rib"></i>${emb?`<i class="b3emb">${emb}</i>`:''}</div><div class="b3lid"><div class="b3ltop"><i class="b3rib"></i><i class="b3rib b3rib2"></i></div><div class="b3lside"></div><div class="b3lfront"><i class="b3rib"></i></div><div class="b3bow"><i></i><i></i><b></b></div></div></div></div>`;
