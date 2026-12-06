@@ -1802,6 +1802,9 @@ html.fs3 .wdkb .wdk:not(.wide){font-size:16px!important}html.fs3 .wdkb .wdk .lpd
 
 /* أول ما الجوايز تطلع، الصندوق بيختفي بنعومة عشان ميتداخلش معاها (النور والجوايز ثابتين) */
 .bxhide .b3g,.bxhide .pkg,.bxhide .pkw{opacity:0!important;transition:opacity .4s ease!important;pointer-events:none}
+
+#bnav button{min-width:0}#bnav button b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:10.5px}#bnav{gap:0;padding-inline:4px}
+html.fs2 #bnav button b{font-size:9.5px}html.fs3 #bnav button b{font-size:8.6px;letter-spacing:-.2px}html.fs3 #bnav{padding-inline:2px}html.fs3 #bnav button{padding-inline:0}html.fs3 #bnav button span{font-size:19px}
 </style>
 </head>
 <body>
@@ -6419,7 +6422,7 @@ function pgHead(name){try{if(PGNO.has(name))return;const m=app();let el=m.firstE
   el.replaceWith(d);if(sub)sub.remove()}catch(e){}}
 
 /* ====== 🧭 الشريط السفلي ====== */
-const BNAV=[['home','🏠','الرئيسية',['home']],['playhub','🎮','العب',['playhub','lochub']],['cages','🎒','مجموعتي',['cages','boxes','frames']],['avatars','🛍','المتجر',['avatars']],['clan','🛡','العشيرة',['clan']],['profile','👤','حسابي',['l','profile']]];
+const BNAV=[['home','🏠','الرئيسية',['home']],['playhub','🎮','العب',['playhub','lochub']],['cages','🎒','مجموعتي',['cages','boxes','frames']],['avatars','🛍','المتجر',['avatars']],['clan','🛡','العشيرة',['clan']],['profile','👤','حسابي',['l','profile']],['settings','⚙️','الإعدادات',['settings','themes','backup']]];
 const BNSHOW=new Set(['home','playhub','avatars','clan','l','profile','s','board','achs','settings','themes','nb','cages','boxes','season','genie','rules','help','tutlist','friends','road','backup','rights','frames','lochub']);
 function bnavDraw(){let n=document.getElementById('bnav');if(!n){n=document.createElement('nav');n.id='bnav';n.setAttribute('aria-label','التنقل');document.body.appendChild(n)}
   const on=!!P.name&&BNSHOW.has(SCR);document.body.classList.toggle('hasnav',on);n.hidden=!on;if(!on)return;
