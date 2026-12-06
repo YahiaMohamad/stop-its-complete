@@ -5825,7 +5825,7 @@ function palPick(id){const p=PALS2.find(x=>x.id===id);if(!p)return;const S=palSt
   show(`<div class="palme" style="--a:${p.c1};--b:${p.c2}">${palAv(p,'big')}<h2>${esc(p.n)}</h2><small>${esc(p.t)}</small><div class="palsay">${esc(p.hi)}</div></div>
   <div class="pglist">${Object.entries(PGAMES).map(([k,g])=>`<button type="button" class="pgc" data-act="palgo" data-arg="${p.id}|${k}"><span class="pgi">${g.ic}</span><span class="pgt"><b>${g.n}</b><small>${g.d}</small></span><span class="pgs">${'⭐'.repeat(S.s[p.id+'|'+k]||0)||'—'}</span></button>`).join('')}</div>
   <button class="btn g w" data-act="pals">↩ كل الرفقاء</button>`,'palpick')}
-function palEnd(won,score,stars){const p=PG.p,S=palSt(),k=p.id+'|'+PG.g,i=PALS2.indexOf(p);S.g=(S.g||0)+1;P.games++;
+function palEnd(won,score,stars){const p=PG.p,S=palSt(),k=p.id+'|'+PG.g,i=PALS2.findIndex(x=>x.id===p.id);if(won){S.pw=S.pw||{};S.pw[p.id]=(S.pw[p.id]||0)+1}S.g=(S.g||0)+1;P.games++;
   let coins=0,unl='';if(won){S.w=(S.w||0)+1;coins=25+i*15;S.s[k]=Math.max(S.s[k]||0,stars);if(S.u===i&&i<PALS2.length-1){S.u=i+1;unl=PALS2[i+1].n}}else coins=5+i*2;
   addCoins(coins);P.xp+=won?30+i*12:12;bump('palGames');if(won)bump('palWins');save();drawMe();const g=PGAMES[PG.g];
   const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:52px">${won?'🏆':'😅'}</div><h3>${won?'كسبت '+esc(p.n)+'!':esc(p.n)+' كسب'}</h3><p class="mute small" style="margin:0">${g.ic} ${g.n} · ${esc(score)}</p>
@@ -5833,7 +5833,9 @@ function palEnd(won,score,stars){const p=PG.p,S=palSt(),k=p.id+'|'+PG.g,i=PALS2.
    <div class="grid2"><button class="btn y" data-x="again">🔁 تاني</button><button class="btn g" data-x="back">الرفقاء</button></div></div>`;
   document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;d.remove();if(b.dataset.x==='again')palGo(p.id+'|'+PG.g);else pals()});if(won)try{burst(d.querySelector('.card'),60,{r:200})}catch(e){}}
 function palGo(a){const [id,g]=String(a).split('|'),p=PALS2.find(x=>x.id===id);if(!p||!PGAMES[g])return;const i=PALS2.indexOf(p);if(i>palSt().u)return toast('🔒 لسه مقفول');stopTimers();clearTimeout(PG&&PG.tm);clearInterval(PG&&PG.iv);
-  PG={p,g,used:new Set(),me:0,op:0,r:0};if(g==='auction')auNew();else tgNew()}
+  /* كل ما تكسب الرفيق ده بيصعب سنة صغيرة جدًا (بحد أقصى) */
+  const pp=(()=>{const w=Math.min(10,(palSt().pw||{})[p.id]||0);return w?{...p,acc:Math.min(.97,p.acc+w*.008),spd:Math.max(.5,p.spd*(1-w*.008)),oops:Math.max(.03,p.oops-w*.006),bid:Math.min(1,p.bid+w*.006)}:p})();
+  PG={p:pp,g,used:new Set(),me:0,op:0,r:0};if(g==='auction')auNew();else tgNew()}
 const palHead=(extra='')=>{const p=PG.p;return`<div class="pghd" style="--a:${p.c1};--b:${p.c2}"><span class="pgme">${avHTML(P,'s')}<b>${PG.me}</b></span><span class="pgvs">${PGAMES[PG.g].ic} ${PGAMES[PG.g].n}${extra}</span><span class="pgop"><b>${PG.op}</b>${palAv(p,'s')}</span></div>`};
 const palSay=t=>`<div class="palsay sm">${palAv(PG.p,'s')}<span>${esc(t)}</span></div>`;
 const palQuip=()=>rnd(PG.p.q);
