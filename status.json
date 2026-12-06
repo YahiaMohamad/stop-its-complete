@@ -1,10 +1,10 @@
 {
- "at": "2026-12-06T06:30:18.784Z",
+ "at": "2026-12-06T12:13:05.646Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "0 كلمة"
+   "last": "2 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -12,55 +12,55 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 2,
+   "ok": 3,
    "fail": 0,
    "last": "openai/gpt-4.1-mini: 6/6"
   },
-  "wikidata": {
-   "ok": 8,
-   "fail": 0
-  },
-  "ar.wikipedia.org": {
-   "ok": 8,
-   "fail": 0
-  },
-  "arz.wikipedia.org": {
-   "ok": 8,
-   "fail": 0
-  },
-  "wiktionary": {
-   "ok": 8,
+  "google": {
+   "ok": 7,
    "fail": 0
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 5,
+   "fail": 7,
    "last": "no results/blocked"
   },
-  "google": {
-   "ok": 5,
+  "wikidata": {
+   "ok": 7,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 7,
    "fail": 0
   },
   "wikisearch": {
-   "ok": 5,
+   "ok": 7,
+   "fail": 0
+  },
+  "arz.wikipedia.org": {
+   "ok": 7,
+   "fail": 0
+  },
+  "wiktionary": {
+   "ok": 7,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 3,
+   "fail": 5,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 2,
-   "fail": 1,
+   "ok": 3,
+   "fail": 2,
    "last": "no results/blocked"
   }
  },
- "got": 0,
- "approved": 0,
- "rejected": 0,
+ "got": 2,
+ "approved": 1,
+ "rejected": 1,
  "pending": 0,
- "recheck": "10 اتراجعت، 0 اتشالت، فاضل 0",
+ "recheck": "1 اتراجعت، 0 اتشالت، فاضل 0",
  "selftest": [
   "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
   "عبور لاند (ماركة أكل ومشروبات): yes — ذكاء:✓ مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
