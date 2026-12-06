@@ -1,12 +1,30 @@
 // الذكاء الاصطناعي المجاني جوه GitHub Actions: GitHub Models بالـ GITHUB_TOKEN (لازم permissions: models: read في الـ workflow)
+// بنجرّب أكتر من عنوان/موديل لحد ما واحد يرد JSON سليم، وبنفتكر اللي اشتغل
 const GHT = process.env.GITHUB_TOKEN, AIM = process.env.AI_MODEL || 'openai/gpt-4.1-mini';
-export async function ghAI(messages, max = 1500) {
-  if (!GHT) throw new Error('no token');
+const ROUTES = [
+  ['https://models.github.ai/inference/chat/completions', AIM],
+  ['https://models.github.ai/inference/chat/completions', 'openai/gpt-4o-mini'],
+  ['https://models.inference.ai.azure.com/chat/completions', 'gpt-4o-mini'],
+  ['https://models.inference.ai.azure.com/chat/completions', 'gpt-4.1-mini'],
+];
+let good = -1; export const AIDBG = [];
+async function one(u, model, messages, max) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 90000);
   try {
-    const r = await fetch('https://models.github.ai/inference/chat/completions', { method: 'POST', signal: c.signal, headers: { Authorization: 'Bearer ' + GHT, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ model: AIM, messages, temperature: 0.1, max_tokens: max }) });
-    if (!r.ok) throw new Error('models ' + r.status + ' ' + (await r.text()).slice(0, 140));
-    const j = await r.json(); return ((j.choices || [])[0] || {}).message?.content || '';
+    const r = await fetch(u, { method: 'POST', redirect: 'manual', signal: c.signal, headers: { Authorization: 'Bearer ' + GHT, 'Content-Type': 'application/json', Accept: 'application/json', 'X-GitHub-Api-Version': '2022-11-28' }, body: JSON.stringify({ model, messages, temperature: 0.1, max_tokens: max }) });
+    const tx = await r.text(); let j; try { j = JSON.parse(tx) } catch (e) { }
+    if (!r.ok || !j || !j.choices) throw new Error(`${new URL(u).host} ${model} ${r.status} ${tx.slice(0, 120).replace(/\s+/g, ' ')}`);
+    return (j.choices[0] || {}).message?.content || '';
   } finally { clearTimeout(t) }
+}
+export async function ghAI(messages, max = 1500) {
+  if (!GHT) throw new Error('no token');
+  const order = good >= 0 ? [good, ...ROUTES.keys()].filter((v, i, a) => a.indexOf(v) === i) : [...ROUTES.keys()];
+  let last;
+  for (const i of order) {
+    try { const out = await one(ROUTES[i][0], ROUTES[i][1], messages, max); good = i; return out }
+    catch (e) { last = e; if (AIDBG.length < 8) AIDBG.push(e.message) }
+  }
+  throw last;
 }
 export const AIMODEL = AIM;
