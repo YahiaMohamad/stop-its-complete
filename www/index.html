@@ -1799,6 +1799,9 @@ html.fs3 .wdkb .wdk:not(.wide){font-size:16px!important}html.fs3 .wdkb .wdk .lpd
 .cer{justify-content:flex-start!important;padding-top:max(14px,calc((100dvh - 580px) / 2))!important}
 /* اللي ورا الصندوق (زي دواير طريق المستويات وهي بتتحدّث) ميبانش ولا يتحرك قدام العين */
 .cer{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+
+/* أول ما الجوايز تطلع، الصندوق بيختفي بنعومة عشان ميتداخلش معاها (النور والجوايز ثابتين) */
+.bxhide .b3g,.bxhide .pkg,.bxhide .pkw{opacity:0!important;transition:opacity .4s ease!important;pointer-events:none}
 </style>
 </head>
 <body>
@@ -3916,7 +3919,7 @@ function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''))
       e.style.setProperty('--fx',(hx-cx).toFixed(1)+'px');e.style.setProperty('--fy',(hy-cy).toFixed(1)+'px');e.style.setProperty('--d',(k*.14).toFixed(2)+'s')})};
   const open=()=>{if(done)return;done=true;fxClear();cls('s1',false);pitsPlace(d);aim();cls('open');d.classList.add('lit');
     fxAt(950,()=>cls('glowup'));
-    fxAt(1850,()=>{pits.forEach(e=>e.classList.add('b3in'));burst(st,o.big?60:36,{coins:true,r:o.big?210:160})});
+    fxAt(1850,()=>{st.classList.add('bxhide');pits.forEach(e=>e.classList.add('b3in'));burst(st,o.big?60:36,{coins:true,r:o.big?210:160})});
     fxAt(2350+pits.length*140,()=>{st.classList.add('pfront');cls('gone')});fxAt(2950+pits.length*140,()=>d.classList.add('settle'));
     fxAt(3350+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
   fxAt(620,()=>cls('s1'));fxAt(1250,open);d.addEventListener('click',open)}
