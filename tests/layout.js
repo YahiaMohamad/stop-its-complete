@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');
 const URL=process.env.URL||'http://localhost:8766/index.html';
 const SCREENS=(process.env.SCREENS||'').split(',').filter(Boolean);
-const ALL=['home','playhub','lochub','setup:solo','setup:bots','setup:local','setup:teams','setup:mix','setup:online','setup:train','cats:home','wordle','gx','chain','lightning','rescue','mil','daily','arena','genie','notebook','cages','boxes','frames','profile','board','achs','themes','settings','backup','clan','friends','season','road','rules','help','tutlist','tut:basics','tut:shop','tut:gx','journey',
+const ALL=['home','playhub','lochub','setup:solo','setup:bots','setup:local','setup:teams','setup:mix','setup:online','setup:train','cats:home','wordle','gx','chain','lightning','uniqhub','rescue','mil','daily','arena','genie','notebook','cages','boxes','frames','profile','board','achs','themes','settings','backup','clan','friends','season','road','rules','help','tutlist','tut:basics','tut:shop','tut:gx','journey',
  'shopt:hot','shopt:boxes','shopt:boost','shopt:wheel','shopt:fx','shopt:box','shopt:xo','shopt:kb','shopt:clan','shopt:cats','shopt:av','play:bots','play:journey','gxplay','menu'];
 (async()=>{const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});const out=[];
  for(const [w,fs] of [[360,1],[390,1],[390,3]]){

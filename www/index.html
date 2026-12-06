@@ -2267,7 +2267,7 @@ function home(){
 /* ====== 🧭 خريطة اللعبة: كل حاجة متقسمة على حسب إنت عايز تعمل إيه ====== */
 const GLOOK={'setup|bots':['🤖','ضد الكمبيوتر','5 مستويات','#ff6b5b','#e0392b'],'setup|solo':['⏱','مع نفسك','حطّم رقمك','#a78bfa','#6d28d9'],'setup|train':['🎓','التدريب','من غير وقت','#38bdf8','#0369a1'],'setup|mix':['🎲','مود عشوائي','كل خانة بحرف','#fb923c','#c2410c'],'setup|teams':['⚔','فرق 2 ضد 2','4 لاعبين','#f472b6','#be185d'],
  'lochub|':['👥','نفس الموبايل','مع صحابك','#60a5fa','#1d4ed8'],'online|':['🌐','أونلاين','العب مع صحابك','#2ec4b6','#0f8a7e'],'rmpick|':['🎲','منافس عشوائي','في كل الألعاب','#8b5cf6','#4c1d95'],'btgo|':['📶','بلوتوث','من غير نت','#22c55e','#166534'],'pals|':['🛸','رفقاء اللعب','مزاد وشد حبل','#6366f1','#312e81'],
- 'gx|':['🔥','صفّها!','إكس أو و بينجو','#ffb547','#f07b14'],'wordle|':['🧩','حزّر فزّر','خمّن الكلمة','#8b7bff','#5b45e0'],'chain|':['🔗','السلسلة','آخر حرف','#34d399','#047857'],'lightning|':['⚡','سرعة البرق','ثواني وبس','#facc15','#a16207'],'arena|':['⚔','الساحة','معارك السرعة','#fb7185','#be123c'],'rescue|':['🆘','أنقذه!','6 صح وتنقذه','#f87171','#b91c1c'],
+ 'gx|':['🔥','صفّها!','إكس أو و بينجو','#ffb547','#f07b14'],'wordle|':['🧩','حزّر فزّر','خمّن الكلمة','#8b7bff','#5b45e0'],'chain|':['🔗','السلسلة','آخر حرف','#34d399','#047857'],'lightning|':['⚡','سرعة البرق','ثواني وبس','#facc15','#a16207'],'arena|':['🏁','معركة السرعة','أول واحد يجاوب','#fb7185','#be123c'],'uniqhub|':['🧠','دماغ تانية','المكرر = صفر','#a78bfa','#6d28d9'],'rescue|':['🆘','أنقذه!','6 صح وتنقذه','#f87171','#b91c1c'],
  'journey|':['🗺','رحلة الخريطة','مدن ونجوم','#22d3ee','#0e7490'],'mil|':['💰','المليون','15 سؤال','#fbbf24','#a16207'],'daily|':['★','التحدي اليومي','مرة كل يوم','#a78bfa','#6d28d9'],'genie|':['🧞','الجني','كلمات بأي حرف','#c084fc','#7e22ce']};
 /* ====== تاريخ التنقل: زرار الرجوع بيرجعك للصفحة اللي كنت فيها فعلًا (مش للرئيسية على طول) ======
    كل صفحة بنفتكر الزرار اللي فتحها، ولما ترجع بنعيد فتحها بنفس الزرار */
@@ -2305,7 +2305,7 @@ function playHub(){const dd=P.daily[today()];
   <div class="shh"><h3>🔥 ألعاب سريعة</h3><small class="shs">دقيقة أو اتنين</small></div><div class="ggrid">
    ${G('gx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}${G('wordle','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','خمّن الكلمة','#6366f1')}
    ${G('chain','','🔗','السلسلة','أطول '+((P.st||{}).chainBest||0),'#10b981')}${G('lightning','','⚡','سرعة البرق','أعلى '+((P.st||{}).lightBest||0),'#eab308')}
-   ${G('arena','','⚔','الساحة','معارك السرعة','#e11d48')}${P.kids?'':G('rescue','','🆘','أنقذه!',SCN.length+' نوع خطر','#f43f5e')}${G('genie','','🧞','الجني','كلمات بأي حرف','#a855f7')}</div>
+   ${G('arena','','🏁','معركة السرعة','أول واحد يجاوب','#e11d48')}${G('uniqhub','','🧠','دماغ تانية','المكرر = صفر','#7c3aed')}${P.kids?'':G('rescue','','🆘','أنقذه!',SCN.length+' نوع خطر','#f43f5e')}${G('genie','','🧞','الجني','كلمات بأي حرف','#a855f7')}</div>
   <div class="shh"><h3>🏆 تحديات وجوايز</h3><small class="shs">جوايز أكبر</small></div><div class="ggrid">
    ${G('journey','','🗺','رحلة الخريطة','⭐ '+jStars()+' · '+STAGES.length+' مدينة','#0891b2')}${G('mil','','💰','المليون',milPlays()>=milMax()?cdInline():'✅ فاضل '+(milMax()-milPlays()),'#ca8a04')}
    ${G('daily','','★','التحدي اليومي',dd!=null?cdInline():'✅ متاح دلوقتي','#7c3aed')}${G('season','','🏆','الموسم','تحديات وأفاتار','#c026d3')}</div>`,'playhub');
@@ -3428,7 +3428,7 @@ const MODES=[
  {id:'share',ic:'🟢',n:'المشاركة والتصويت',rules:['بعد أي نتيجة فيه زرار «🟢 شارك على واتساب» ومعاه رابط تحميل اللعبة.','🗳 في اللعب الجماعي أي إجابة مش في القاموس ممكن تتصوّت عليها، والأغلبية تحكم، والكلمة المقبولة بتتبعت لقاموس اللاعبين.'],
   steps:[['شارك','ابعت نتيجتك لصحابك على واتساب.',()=>mk.btn('🟢 شارك على واتساب','k')],['صوّتوا','الأغلبية تحكم على الإجابة.',()=>`<div class="mock center"><span class="chip">✅ 2</span> <span class="chip">❌ 1</span></div>`]]}
 ];
-const RGRP=[['🎮','أنواع اللعب',['basics','solo','bots','local','teams','online','friends','arena','mix','train','journey','rescue','chain','lightning','mil','gx','wd']],['🎁','الجوايز والتقدم',['daily','missions','levels','world','cages','rewards']],['🛍','المتجر والعشيرة',['shop','clan']],['⚙️','الحساب والإعدادات',['settings','backup','share']]];
+const RGRP=[['🎮','أنواع اللعب',['basics','solo','bots','local','teams','online','friends','arena','uniqhub','mix','train','journey','rescue','chain','lightning','mil','gx','wd']],['🎁','الجوايز والتقدم',['daily','missions','levels','world','cages','rewards']],['🛍','المتجر والعشيرة',['shop','clan']],['⚙️','الحساب والإعدادات',['settings','backup','share']]];
 let RLG='';
 function rules(){const used=new Set(RGRP.flatMap(g=>g[2]));const G=RGRP.map(g=>[g[0],g[1],g[2].map(id=>MODES.find(m=>m.id===id)).filter(Boolean)]);const rest=MODES.filter(m=>!used.has(m.id));if(rest.length)G[G.length-1][2].push(...rest);
   const nR=MODES.reduce((a,m)=>a+m.rules.length,0),nT=MODES.filter(m=>m.steps&&m.steps.length).length;let hi=0;
@@ -3498,7 +3498,7 @@ const KB=[
  [['رجوع','زرار الرجوع','back'],'زرار الرجوع في الموبايل بيرجعك للشاشة اللي قبلها، وجوه الجيم بيسألك لو عايز تنسحب، وفي الرئيسية بيسألك لو عايز تقفل اللعبة.',null],
  [['عشيره','جروب','قبيله','كلان'],'من 🛡 العشيرة اعمل جروب بـ50 عملة وسمّيه وضيف صحابك، أو اطلب تدخل عشيرة بكودها.',['🛡 العشيرة','clan']],
  [['صندوق','صناديق','هدايا الفوز'],'كل 5 انتصارات بتاخد صندوق فيه عملات وكروت وقدرات خاصة، وعند 10 و20 و30 أفاتار حصري.',['🎁 الصناديق','boxes']],
- [['سرعه','معركه','دماغ تانيه','مكرر','الكلمه السريه','سريه'],'كلهم في ⚔ الساحة: معركة السرعة، دماغ تانية (المكرر = صفر)، والكلمة السرية (+50).',['⚔ الساحة','arena']],
+ [['سرعه','معركه','دماغ تانيه','مكرر','الكلمه السريه','سريه'],'معركة السرعة ليها صفحة لوحدها في «العب»، ودماغ تانية (المكرر = صفر) ليها صفحة لوحدها. والكلمة السرية (+50) بتتفتح من الإعدادات أو إعدادات أي جيم.',['🏁 معركة السرعة','arena']],
  [['شكوى','شكوي','اقتراح','ملاحظه','مطور','مشكله'],'اضغط زرار 💬 الصغير اللي تحت على الشمال في أي شاشة، واكتب ملاحظتك وهتوصل للمطور.',['📝 ابعت ملاحظة','feedback']],
  [['طلب صداقه','طلبات','احذف صاحب','حذف'],'من أصدقائي: تبويب «الطلبات» توافق أو ترفض، وتبويب «لعبت معاهم» تبعت طلب لأي حد لعبت معاه، و🗑 تحذف صاحب.',['🤝 الأصدقاء','friends']],
  [['مهام','مهمه','مهمات','يوميه','الجايزه الكبيره'],'🎯 المهام اليومية: كل يوم 3 مهام من ألعاب مختلفة، كل واحدة بعملات، ولما تخلّص التلاتة تاخد الجايزة الكبيرة (250 عملة + مفتاح + كارت).',['🏠 الرئيسية','home']],
@@ -3731,13 +3731,14 @@ const SBN=10,DUELK=['speed','rescue','mix'];
 function sbQ(kind,prev){if(kind==='chain'&&prev){const L=lastLetter(prev);if(L){for(let t=0;t<30;t++){const c=freshPick(dictCats(),c=>wC(c)*wQ(c,L));if(wordsFor(c,L).length>=4)return{c,L}}}}
   if(kind==='mix'){for(let t=0;t<40;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>wordsFor(c,l).length>=4&&(t>30||!qRecent(c,l)));if(ls.length)return{c,L:freshPick(ls,l=>wL(l)*wQ(c,l))}}}
   for(let t=0;t<40;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=6&&(t>30||!qRecent(c,l)));if(ls.length)return{c,L:freshPick(ls,l=>wL(l)*wQ(c,l))}}return{c:'animal',L:'س'}}
-function arena(){show(`<h2 style="margin-bottom:6px">⚔ الساحة</h2><p class="small mute" style="margin-top:0">ألعاب المنافسة الخاصة في مكان واحد. تلعبها ضد الكمبيوتر هنا، أو أونلاين مع صحابك من «إعدادات الغرفة ← نوع اللعب».</p>
+function uniqHub(){show(`<h2 style="margin-bottom:6px">🧠 دماغ تانية</h2><p class="small mute" style="margin-top:0">تقدر تلعبها كمان مع صحابك أونلاين من «إعدادات الغرفة ← نوع اللعب».</p>
+  <div class="card"><p class="small" style="margin:4px 0 10px">جيم عادي بس بقاعدة قاسية: لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا <b>صفر</b>. لازم تفكر في حاجة محدش هيفكر فيها.</p>
+   <div class="grid2"><button class="btn y" data-act="uniqgo" data-arg="bots">ضد الكمبيوتر</button><button class="btn b" data-act="uniqgo" data-arg="local">مع صحابك على نفس الموبايل</button></div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="uniq"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button></div>
+`,'uniqhub')}
+function arena(){show(`<h2 style="margin-bottom:6px">🏁 معركة السرعة</h2><p class="small mute" style="margin-top:0">تلعبها ضد الكمبيوتر هنا، أو ضد لاعب عشوائي، أو مع صحابك أونلاين من «إعدادات الغرفة ← نوع اللعب».</p>
   <div class="card"><h3>⚡ معركة السرعة</h3><p class="small" style="margin:4px 0 10px">${SBN} أسئلة، كل سؤال خانة وحرف، وأول واحد يكتب إجابة صح ياخد النقطة. لو غلطت تقدر تحاول تاني.</p>
    <div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${P.set.diff===k?'on':''}" data-act="sbdiff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
-   <p class="small mute" style="margin:10px 0 6px">عدد اللاعبين:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="speed"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button></div>
-  <div class="card"><h3>🧠 دماغ تانية</h3><p class="small" style="margin:4px 0 10px">جيم عادي بس بقاعدة قاسية: لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا <b>صفر</b>. لازم تفكر في حاجة محدش هيفكر فيها.</p>
-   <div class="grid2"><button class="btn y" data-act="uniqgo" data-arg="bots">ضد الكمبيوتر</button><button class="btn b" data-act="uniqgo" data-arg="local">مع صحابك على نفس الموبايل</button></div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="uniq"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button></div>
-  <div class="card"><h3>🤫 الكلمة السرية</h3><p class="small" style="margin:4px 0 0">مقفولة تلقائيًا. لو فتحتها من الإعدادات (أو من إعدادات أي جيم) كل جولة فيها كلمة سرية في خانة منهم، واللي يكتبها بالظبط ياخد <b>+50</b>.</p></div>`,'arena')}
+   <p class="small mute" style="margin:10px 0 6px">عدد اللاعبين:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="speed"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button></div>`,'arena')}
 function sbStart(online,ka){const kd=online?(DUELK.includes(P.set.omode)?P.set.omode:'speed'):(DUELK.includes(ka)?ka:'speed');SB={nt:!online&&kd==='rescue'&&!!P.set.rsnt,n:-1,total:kd==='rescue'?14:SBN,kind:kd,sc:(online&&NET.pendSc)||rnd(SCN).id,online,host:online?NET.host:true,scores:[],log:[],players:online?G0players():[{name:P.name,avatar:P.avatar,me:true}].concat(makeBots(+P.set.sbOpp||1,P.set.diff)),meI:0};
   SB.scores=SB.players.map(()=>0);if(!online||NET.host)sbNext()}
 const G0players=()=>[{name:P.name,avatar:P.avatar,id:P.id,me:true}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,cid:p.cid})));
@@ -5321,11 +5322,11 @@ const TX={
   ['🧹 امسح 6 حروف','بيلوّن 6 حروف مش في الكلمة بالأحمر في الكيبورد (150 عملة).',TXC(['🧹 150'])],
   ['➕ محاولة زيادة','سطر سابع لمرة واحدة في الكلمة (300 عملة).',TXC(['➕ 300'])],
   ['🔥 ورا بعض','كل كلمة تخمّنها بتزوّد عدّاد الكلمات اللي خمنتها ورا بعض، ولو خسرت بيرجع صفر.',TXC(['🔥 5 ورا بعض'])]]}};
-const ARENAM={id:'arena',ic:'⚔',n:'الساحة (معارك السرعة)',rules:['معركة السرعة: 10 أسئلة، وأول واحد يجاوب صح ياخد النقطة.','دماغ تانية: الإجابة المكررة بين اتنين بتاخد صفر.','الكلمة السرية: لو فتحتها، كل جولة فيها كلمة سرية في خانة، واللي يكتبها بالظبط ياخد +50.'],
- vars:[{n:'⚡ معركة السرعة',steps:[['الأسئلة','10 أسئلة، كل سؤال خانة وحرف.',TXC(['حيوان بحرف ف'])],['الأسرع','أول واحد يكتب إجابة صح ياخد النقطة، ولو غلطت جرّب تاني.',TXC(['⚡ +1'])],['المنافسين','من 2 لـ5 لاعبين ضد الكمبيوتر، وبالمستوى اللي تختاره.',TXC(['2','3','4','5'])]]},
-  {n:'🧠 دماغ تانية',steps:[['القاعدة','لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',TXC(['قطة = قطة → 0'])],['فكّر مختلف','دوّر على إجابات محدش هيفكر فيها.',TXC(['قنفذ 🦔 → 10'])]]},
-  {n:'🤫 الكلمة السرية',steps:[['شغّلها','من الإعدادات أو إعدادات أي جيم.',TXS('🤫 الكلمة السرية')],['+50','لو كتبت الكلمة السرية بالظبط في خانتها بتاخد 50 نقطة زيادة.',TXC(['🤫 +50'])]]}]};
-(function(){try{if(!MODES.some(m=>m.id==='arena')){const k=MODES.findIndex(m=>m.id==='friends');MODES.splice(k>=0?k+1:MODES.length,0,ARENAM)}
+const ARENAM={id:'arena',ic:'🏁',n:'معركة السرعة',rules:['10 أسئلة، كل سؤال خانة وحرف، وأول واحد يجاوب صح ياخد النقطة.','لو غلطت تقدر تحاول تاني في نفس السؤال.'],
+ vars:[{n:'⚡ معركة السرعة',steps:[['الأسئلة','10 أسئلة، كل سؤال خانة وحرف.',TXC(['حيوان بحرف ف'])],['الأسرع','أول واحد يكتب إجابة صح ياخد النقطة، ولو غلطت جرّب تاني.',TXC(['⚡ +1'])],['المنافسين','من 2 لـ5 لاعبين ضد الكمبيوتر، وبالمستوى اللي تختاره.',TXC(['2','3','4','5'])]]}]};
+const UNIQM={id:'uniqhub',ic:'🧠',n:'دماغ تانية',rules:['جيم عادي بخانات وحرف، بس لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.','الكلمة السرية (لو فتحتها من الإعدادات): كل جولة فيها كلمة سرية في خانة، واللي يكتبها بالظبط ياخد +50.'],vars:[{n:'🧠 دماغ تانية',steps:[['القاعدة','لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',TXC(['قطة = قطة → 0'])],['فكّر مختلف','دوّر على إجابات محدش هيفكر فيها.',TXC(['قنفذ 🦔 → 10'])]]},
+{n:'🤫 الكلمة السرية',steps:[['شغّلها','من الإعدادات أو إعدادات أي جيم.',TXS('🤫 الكلمة السرية')],['+50','لو كتبت الكلمة السرية بالظبط في خانتها بتاخد 50 نقطة زيادة.',TXC(['🤫 +50'])]]}]};
+(function(){try{if(!MODES.some(m=>m.id==='arena')){const k=MODES.findIndex(m=>m.id==='friends');MODES.splice(k>=0?k+1:MODES.length,0,ARENAM)}if(!MODES.some(m=>m.id==='uniqhub')){const k=MODES.findIndex(m=>m.id==='arena');MODES.splice(k>=0?k+1:MODES.length,0,UNIQM)}
   MODES.forEach(m=>{const x=TX[m.id];if(x&&x.more)m.steps=(m.steps||[]).concat(x.more);if(x&&x.vars)m.vars=x.vars;
     if(m.vars){if(m.steps&&m.steps.length&&!m.vars.some(v=>v.base)){m.vars=[{n:'🧭 الأساسيات',steps:m.steps,base:1}].concat(m.vars)}m.steps=m.vars[0].steps}});
   TUTGO.arena=()=>arena()}catch(e){}})();
@@ -6406,7 +6407,7 @@ const BNSHOW=new Set(['home','playhub','avatars','clan','l','profile','s','board
 function bnavDraw(){let n=document.getElementById('bnav');if(!n){n=document.createElement('nav');n.id='bnav';n.setAttribute('aria-label','التنقل');document.body.appendChild(n)}
   const on=!!P.name&&BNSHOW.has(SCR);document.body.classList.toggle('hasnav',on);n.hidden=!on;if(!on)return;
   n.innerHTML=BNAV.map(([a,ic,t,s])=>`<button type="button" data-act="${a}" class="${s.includes(SCR)?'on':''}"><span>${ic}</span><b>${t}</b>${a==='home'&&(P.gift&&P.gift.last!==today()||!mystLeft())?'<i></i>':''}</button>`).join('')}
-Object.assign(A,{playhub:()=>playHub(),tdt:k=>{TDT=k;document.querySelectorAll('.tdtabs button').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));document.querySelectorAll('.tdp').forEach(p=>p.hidden=p.dataset.tp!==k)}});
+Object.assign(A,{uniqhub:()=>uniqHub(),playhub:()=>playHub(),tdt:k=>{TDT=k;document.querySelectorAll('.tdtabs button').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));document.querySelectorAll('.tdp').forEach(p=>p.hidden=p.dataset.tp!==k)}});
 
 if(P.name&&P.welcomed===undefined){P.welcomed=1;save()}
 setTimeout(()=>{try{comebackCheck()}catch(e){}},2600);document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{if(P.lastSeen&&P.lastSeen!==today())comebackCheck()}catch(e){}});
