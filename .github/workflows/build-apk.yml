@@ -128,7 +128,14 @@ jobs:
           s=open(p,encoding='utf-8').read()
           s=re.sub(r'\s*android:screenOrientation="[^"]*"','',s)
           s=s.replace('android:name=".MainActivity"','android:name=".MainActivity"\n            android:screenOrientation="fullUser"\n            android:resizeableActivity="true"',1)
-          s=s.replace('android:allowBackup="true"','android:allowBackup="false"')
+          # ☁️ حفظ التقدم على حساب جوجل: نسخة أندرويد الاحتياطية التلقائية (مشفّرة) لبيانات اللعبة بس
+          s=s.replace('android:allowBackup="false"','android:allowBackup="true"')
+          if 'dataExtractionRules' not in s:
+              s=s.replace('android:allowBackup="true"','android:allowBackup="true"\n        android:fullBackupContent="@xml/backup_rules"\n        android:dataExtractionRules="@xml/data_extraction_rules"',1)
+          import os
+          os.makedirs('android/app/src/main/res/xml',exist_ok=True)
+          open('android/app/src/main/res/xml/data_extraction_rules.xml','w').write('<?xml version="1.0" encoding="utf-8"?>\n<data-extraction-rules>\n  <cloud-backup disableIfNoEncryptionCapabilities="false">\n    <include domain="root" path="app_webview/"/>\n    <include domain="sharedpref" path="."/>\n  </cloud-backup>\n  <device-transfer>\n    <include domain="root" path="app_webview/"/>\n    <include domain="sharedpref" path="."/>\n  </device-transfer>\n</data-extraction-rules>\n')
+          open('android/app/src/main/res/xml/backup_rules.xml','w').write('<?xml version="1.0" encoding="utf-8"?>\n<full-backup-content>\n  <include domain="root" path="app_webview/"/>\n  <include domain="sharedpref" path="."/>\n</full-backup-content>\n')
           if 'RECORD_AUDIO' not in s:
               s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application',1)
           if 'android.speech.RecognitionService' not in s:

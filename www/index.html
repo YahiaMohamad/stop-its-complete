@@ -1760,6 +1760,7 @@ html.fs3 .dubtns,html.fs2 .dubtns{grid-template-columns:minmax(0,1fr)}
 html.fs3 .refc,html.fs2 .refc{flex-wrap:wrap}html.fs3 .refc .rft,html.fs2 .refc .rft{flex:1 1 calc(100% - 64px)}html.fs3 .refc>.btn,html.fs2 .refc>.btn,html.fs3 .refc>button:last-child,html.fs2 .refc>button:last-child{flex:1 1 100%}
 html.fs3 .shh,html.fs2 .shh{flex-wrap:wrap}html.fs3 .shs,html.fs2 .shs{flex-basis:100%;margin:0}
 body.milth .qq .row>div{min-width:0}
+.gbk{background:linear-gradient(135deg,color-mix(in srgb,#4285f4 10%,var(--card)),var(--card))}.gbki{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -4624,7 +4625,11 @@ async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextE
 async function cloudCall(obj){const r=await fetch(CLOUD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)});return r.json()}
 function backup(){const b=P.bk||{};
   const sn=P.scodeNew;if(sn){P.scodeNew=0;save()}
-  show(`<div class="card idc"><h3>🆔 حسابك محفوظ تلقائيًا</h3><p class="small mute" style="margin:2px 0 8px">بالرقم والكود دول ترجّع كل تقدمك على أي موبايل. احفظهم في مكان آمن.</p>
+  const nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  show(`<div class="card gbk"><div class="row" style="flex-wrap:nowrap;gap:12px"><span class="gbki"><svg viewBox="0 0 48 48" width="30" height="30"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+   <div><b>محفوظ على حساب جوجل بتاعك</b><small class="mute" style="display:block">أندرويد بياخد نسخة مشفّرة من تقدمك على حساب جوجل لوحده (وإنت بتشحن وعلى واي فاي). لما تنزّل اللعبة على موبايل جديد بنفس الحساب، تقدمك بيرجع لوحده.${nat?'':' (على الموبايل بس)'}</small>
+   <small class="mute" style="display:block;margin-top:4px">لو مش شغال: الإعدادات ← جوجل ← النسخ الاحتياطي ← «النسخ الاحتياطي بواسطة Google One» يبقى شغّال. والكود اللي تحت شغال دايمًا كاحتياطي تاني.</small></div></div></div>
+  <div class="card idc"><h3>🆔 حسابك محفوظ تلقائيًا</h3><p class="small mute" style="margin:2px 0 8px">بالرقم والكود دول ترجّع كل تقدمك على أي موبايل. احفظهم في مكان آمن.</p>
    <div class="idr"><span>رقم اللاعب</span><b dir="ltr">${esc(P.id||'')}</b><button class="lnk" data-act="cpy" data-arg="${esc(P.id||'')}">نسخ</button></div>
    <div class="idr ${sn?'new':''}"><span>الكود السري${sn?' <i class="nb">جديد</i>':''}</span><b dir="ltr" id="scv">${P.scode?'••••••':'⏳ بيتعمل…'}</b>${P.scode?`<button class="lnk" data-act="scshow">إظهار</button><button class="lnk" data-act="cpy" data-arg="${esc(P.scode)}">نسخ</button>`:''}</div></div>
   <div class="card center"><div style="font-size:48px">☁️</div><h2>النسخة الاحتياطية</h2><p class="small mute" style="margin:4px 0 0">احفظ كل تقدمك (المستوى والعملات والأفاتارات والإنجازات) باسم وكود سري، وترجّعه على أي موبايل حتى لو مسحت اللعبة.</p>${b.at?`<p class="small" style="margin:8px 0 0">✅ آخر حفظ: ${new Date(b.at).toLocaleString('ar-EG')} باسم <b>${esc(b.name)}</b></p>`:''}</div>
