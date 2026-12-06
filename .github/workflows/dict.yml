@@ -44,6 +44,16 @@ jobs:
             GROW_MIN=30 node tools/dictgrow.mjs dictdata || echo "grow failed (keeping the old one)"
           fi
 
+      - name: AI endpoint check (debug, push only)
+        if: github.event_name == 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for M in openai/gpt-4.1-mini openai/gpt-4o-mini; do
+            curl -sS -m 40 -i https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -H "Accept: application/json" -d "{\"model\":\"$M\",\"messages\":[{\"role\":\"user\",\"content\":\"say yes\"}],\"max_tokens\":5}" | head -c 700; echo; echo ----
+          done
+          node -e "import('./tools/dictbot-ai.mjs').then(async m=>{try{console.log('OUT',await m.ghAI([{role:'user',content:'say yes'}],5))}catch(e){console.log('ERR',e.message)}console.log(m.AIDBG)})"
+
       - name: Review players' words (AI + Wikipedia + Wikidata + Google + votes)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
