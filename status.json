@@ -1,59 +1,76 @@
 {
- "at": "2026-12-06T01:00:04.515Z",
+ "at": "2026-12-06T04:02:24.950Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "2 كلمة"
+   "last": "0 كلمة"
   },
   "appsscript": {
    "ok": 1,
    "fail": 0,
    "last": "0 كلمة جديدة من الشيت"
   },
+  "github-models": {
+   "ok": 0,
+   "fail": 2,
+   "last": "Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+  },
   "duckduckgo": {
    "ok": 0,
-   "fail": 26,
+   "fail": 30,
    "last": "no results/blocked"
   },
-  "wikidata": {
-   "ok": 26,
-   "fail": 0
-  },
-  "ar.wikipedia.org": {
-   "ok": 26,
+  "google": {
+   "ok": 30,
    "fail": 0
   },
   "wikisearch": {
-   "ok": 26,
+   "ok": 30,
+   "fail": 0
+  },
+  "wikidata": {
+   "ok": 30,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 30,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 26,
+   "ok": 30,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 26,
+   "ok": 30,
    "fail": 0
   },
   "ai": {
    "ok": 0,
-   "fail": 26,
+   "fail": 30,
    "last": "ai"
   },
   "mojeek": {
    "ok": 0,
-   "fail": 16,
+   "fail": 19,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 8,
-   "fail": 8,
+   "ok": 15,
+   "fail": 4,
    "last": "no results/blocked"
   }
  },
- "got": 2,
- "approved": 1,
+ "got": 0,
+ "approved": 2,
  "rejected": 0,
- "pending": 25
+ "pending": 23,
+ "selftest": [
+  "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
+  "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:— مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
+  "زرافة قزمية (حيوان): wait — ذكاء:— مصادر:0 نت:0 جوجل:— لاعيبة:0",
+  "كرسي (فاكهة): wait — ذكاء:— مصادر:0 نت:3 جوجل:✓ لاعيبة:0",
+  "شبت (خضار): yes — ذكاء:— مصادر:3 نت:1 جوجل:✓ لاعيبة:0 (من غير ذكاء)",
+  "عطا (ماركة تجارية): wait — ذكاء:— مصادر:0 نت:2 جوجل:✓ لاعيبة:0"
+ ]
 }
