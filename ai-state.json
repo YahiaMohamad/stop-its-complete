@@ -1,7 +1,9 @@
 {
  "done": {
   "plant": [],
-  "breakfast": [],
+  "breakfast": [
+   "0:ابتثجحخ"
+  ],
   "juice": [],
   "object": [],
   "foodbrand": [],
@@ -16,8 +18,22 @@
   "bakery": []
  },
  "day": "2026-12-06",
- "n": 42,
+ "n": 56,
  "log": [
+  "2026-12-06T04:17 bakery ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 fruit ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 sweet ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 techbrand ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 spice ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 cheese ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 veg ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 capital ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 fashbrand ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 foodbrand ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 object ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 juice ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
+  "2026-12-06T04:17 breakfast ابتثجحخ +10",
+  "2026-12-06T04:17 plant ابتثجحخ ✗ text.pollinations.ai openai-fast 402 {\"status\":402,\"success\":false,\"error\":{\"cod",
   "2026-12-06T04:14 bakery ابتثجحخ ✗ fetch failed",
   "2026-12-06T04:14 fruit ابتثجحخ ✗ fetch failed",
   "2026-12-06T04:14 sweet ابتثجحخ ✗ fetch failed",
