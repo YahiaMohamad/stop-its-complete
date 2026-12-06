@@ -53,7 +53,12 @@ const Q = {
   space: [`?i wdt:P31 wd:Q8928.`, `?i wdt:P31 wd:Q634. ${sl}`],
   wear: [sub('Q11460') + ` ${sl}`],
   kitchen: [sub('Q1521410') + ` ${sl}`],
-  house: [sub('Q14745') + ` ${sl}`]
+  house: [sub('Q14745') + ` ${sl}`],
+  bird: [`?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q5113. ${sl}`, up('Q34740', 'Q5113', AR)],
+  insect: [`?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q1390. ${sl}`, up('Q34740', 'Q1390', AR)],
+  fish: [`?i wdt:P105 wd:Q7432; wdt:P171+ wd:Q152. ${sl}`, up('Q34740', 'Q152', AR), sub('Q600396') + ` ${sl}`],
+  color: [`?i wdt:P31/wdt:P279* wd:Q1075. ${sl}`],
+  egplayer: [`?i wdt:P106 wd:Q937857; wdt:P27 wd:Q79. ${sl}`, `?i wdt:P106 wd:Q937857; wdt:P1532 wd:Q79.`]
 };
 
 async function sparql(where, ms = 62000) {
