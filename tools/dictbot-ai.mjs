@@ -10,13 +10,16 @@ const ROUTES = [
   ['https://text.pollinations.ai/openai', 'openai', 1],
   ['https://text.pollinations.ai/openai', 'openai-fast', 1],
 ];
-let good = -1; export const AIDBG = [];
-async function one(u, model, messages, max, noauth, tries = 2) {
+let good = -1, lastP = 0; const GAP = 47000; // Pollinations المجاني: رد واحد كل 45 ثانية
+const nap = ms => new Promise(z => setTimeout(z, ms));
+ export const AIDBG = [];
+async function one(u, model, messages, max, noauth, tries = 3) {
   if (!noauth && !GHT) throw new Error('no token');
+  if (noauth) { const w = lastP + GAP - Date.now(); if (w > 0) await nap(w); lastP = Date.now() }
   const c = new AbortController(), t = setTimeout(() => c.abort(), 90000);
   try {
     const r = await fetch(u, { method: 'POST', redirect: 'manual', signal: c.signal, headers: { ...(noauth ? {} : { Authorization: 'Bearer ' + GHT }), 'Content-Type': 'application/json', Accept: 'application/json', 'X-GitHub-Api-Version': '2022-11-28' }, body: JSON.stringify({ model, messages, temperature: 0.1, max_tokens: max }) });
-    if (noauth && (r.status === 429 || r.status >= 500) && tries > 1) { clearTimeout(t); await new Promise(z => setTimeout(z, 16000)); return one(u, model, messages, max, noauth, tries - 1) }
+    if (noauth && (r.status === 429 || r.status === 402 || r.status >= 500) && tries > 1) { clearTimeout(t); return one(u, model, messages, max, noauth, tries - 1) }
     const tx = await r.text(); let j; try { j = JSON.parse(tx) } catch (e) { }
     if (!r.ok || !j || !j.choices) throw new Error(`${new URL(u).host} ${model} ${r.status} ${tx.slice(0, 120).replace(/\s+/g, ' ')}`);
     return (j.choices[0] || {}).message?.content || '';
