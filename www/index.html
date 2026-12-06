@@ -1761,6 +1761,32 @@ html.fs3 .refc,html.fs2 .refc{flex-wrap:wrap}html.fs3 .refc .rft,html.fs2 .refc 
 html.fs3 .shh,html.fs2 .shh{flex-wrap:wrap}html.fs3 .shs,html.fs2 .shs{flex-basis:100%;margin:0}
 body.milth .qq .row>div{min-width:0}
 .gbk{background:linear-gradient(135deg,color-mix(in srgb,#4285f4 10%,var(--card)),var(--card))}.gbki{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+/* كيبورد حزّر فزّر بسكن من المتجر: نفس ألوان المعاينة في المتجر، والحروف المستخدمة ليها حلقة بيضا عشان متتلخبطش مع لون السكن */
+.wdkb{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wdkb .wdk .lpd{display:block;position:absolute;top:3px;right:5px;left:auto;font-size:10px;font-style:normal;opacity:.45;line-height:1;font-family:inherit}
+.wdkb .wdk.lpon{filter:brightness(.92)}
+.wdlpop{position:fixed;z-index:10000;display:flex;gap:2px;padding:5px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);pointer-events:none;direction:rtl}
+.wdlpop b{display:grid;place-items:center;min-width:44px;height:52px;border-radius:10px;font-family:'Noto Naskh Arabic','Noto Sans Arabic',system-ui,sans-serif;font-weight:400;font-size:26px;color:#1f1f1f}
+.wdlpop b.on{background:#1a73e8;color:#fff}
+:root[data-dark] .wdlpop{background:#3b3b3b}:root[data-dark] .wdlpop b{color:#f1f1f1}
+.wdkb.kbs{background:linear-gradient(color-mix(in srgb,var(--kb2) 55%,#000),color-mix(in srgb,var(--kb2) 40%,#000))!important}
+.wdkb.kbs .wdk:not(.g):not(.y):not(.r):not(.bk):not(.ok){background:linear-gradient(var(--ka),color-mix(in srgb,var(--ka) 78%,var(--kb2)))!important;color:var(--kf)!important;box-shadow:0 2px 0 var(--ks)!important}
+.wdkb.kbs .wdk.sp{background:linear-gradient(var(--ka),color-mix(in srgb,var(--ka) 78%,var(--kb2)))!important;color:var(--kf)!important;box-shadow:0 2px 0 var(--ks)!important}
+.wdkb.kbs .wdk.bk,.wdkb.kbs .wdk.wide.ok{background:var(--kf)!important;color:var(--kb2)!important;box-shadow:0 2px 0 var(--ks)!important}
+.wdkb.kbs .wdk.g,.wdkb.kbs .wdk.y,.wdkb.kbs .wdk.r{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 2px 0 rgba(0,0,0,.35)!important}
+.wdkb.kbs .wdk.r{opacity:.55!important}
+
+.nbbl{display:flex;flex-direction:column;gap:6px}
+.nbbr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px;border-radius:12px;background:var(--soft)}
+.nbbr b{font-size:16px;min-width:0;overflow-wrap:anywhere}.nbbr span{font-size:12px;color:var(--mute);grid-column:1}.nbbr small{grid-column:2;grid-row:1/3;align-self:center;font-size:11px;color:var(--mute);white-space:nowrap}
+.nbbr.no{opacity:.7}
+
+.gsin{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 1px 2px rgba(60,64,67,.15)}
+.gsin:active{background:#f1f3f4}.gsin.busy{opacity:.6;pointer-events:none}.gsin.busy svg{animation:gspin 1s linear infinite}@keyframes gspin{to{transform:rotate(360deg)}}
+:root[data-dark] .gsin{background:#131314;color:#e3e3e3;border-color:#8e918f}
+.gacc img{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover}
+.orl{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--mute);font-size:13px}.orl:before,.orl:after{content:'';flex:1;height:1px;background:color-mix(in srgb,var(--ink) 15%,transparent)}
 </style>
 </head>
 <body>
@@ -2262,6 +2288,7 @@ function playHub(){const dd=P.daily[today()];
 }
 function onboard(){
   show(`<div class="card center"><h2>أهلاً بيك!</h2><p class="mute">اختار اسمك وحيوانك وابدأ.</p>
+  ${gBtn(1)}<small class="mute" style="display:block;margin-top:6px">لعبت قبل كده بحساب جوجل؟ تقدمك هيرجع لوحده</small><div class="orl"><span>أو ابدأ جديد</span></div>
   <input type="text" id="nm" maxlength="18" placeholder="اسم المستخدم" autocomplete="off">
   <h3 style="margin:16px 0 8px">الأفاتار</h3><div class="avs">${AVS.map(a=>`<button data-act="pickav0" data-arg="${a}" class="${a===P.avatar?'on':''}">${a}</button>`).join('')}</div>
   <p class="small mute" style="margin:12px 0 6px">أو حط صورتك:</p><label class="btn g sm" for="up0">📷 صورة من الموبايل</label><input type="file" id="up0" accept="image/*" hidden><span id="upok" class="small"></span>
@@ -3076,11 +3103,23 @@ const jLockCard=()=>{const l=jLockLeft();return l>0?`<div class="card jlock row"
 /* ====== دفتر كلماتي ====== */
 function nbAdd(w,c,L){if(!w)return;P.nb=P.nb||[];const k=key(w)+'|'+c;if(P.nb.some(x=>x.k===k))return;P.nb.unshift({k,w,c,L,d:today()});if(P.nb.length>1500)P.nb.pop();save()}
 let NBF=null;
-function notebook(){const nb=P.nb||[],known=nb.filter(x=>x.ok).length,groups={};nb.forEach(x=>{(groups[x.c]=groups[x.c]||[]).push(x)});
-  show(`<div class="row sp" style="margin-bottom:6px"><h2>📒 دفتر كلماتي</h2><span class="badge k">${nb.length} كلمة</span></div>
+let NBT='mine';const nbTabs=()=>`<div class="seg" style="margin:4px 0 12px"><button type="button" class="${NBT==='mine'?'on':''}" data-act="nbtab" data-arg="mine">📒 كلماتي</button><button type="button" class="${NBT==='bot'?'on':''}" data-act="nbtab" data-arg="bot">🤖 المراجع الآلي</button></div>`;
+function notebook(){if(NBT==='bot')return nbBot();const nb=P.nb||[],known=nb.filter(x=>x.ok).length,groups={};nb.forEach(x=>{(groups[x.c]=groups[x.c]||[]).push(x)});
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>📒 دفتر كلماتي</h2><span class="badge k">${nb.length} كلمة</span></div>${nbTabs()}
   <p class="small mute" style="margin-top:0">كل إجابة نموذجية بتظهرلك لما تغلط أو تسيب خانة فاضية بتتحفظ هنا عشان تتعلمها. حافظ منهم ${known}.</p>
   ${nb.length?`<button class="btn y w" data-act="nbcards">🃏 راجع بالكروت</button>`:'<div class="card center mute">الدفتر لسه فاضي. العب، وأي خانة تغلط فيها هتتعلم كلمتها هنا.</div>'}
   ${Object.entries(groups).map(([c,l])=>`<div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">${esc(catOf(c).name)} <span class="small mute">(${l.length})</span></h3><div class="chips">${l.slice(0,80).map(x=>`<button type="button" class="badge nbw ${x.ok?'k':'off'}" data-act="nbinfo" data-arg="${esc(x.k)}">${x.ok?'✓ ':''}${esc(x.w)} <i>💡</i></button>`).join('')}</div></div>`).join('')}`,'nb');}
+
+/* 🤖 الكلمات اللي المراجع الآلي اعتمدها ودخلت القاموس (عشان تتطمن إنه شغال) */
+const d2name=d=>{const c=CATS.find(x=>x.d===d);return c?c.name:d};
+const nbAgo=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?`من ${m} دقيقة`:m<1440?`من ${Math.round(m/60)} ساعة`:`من ${Math.round(m/1440)} يوم`};
+function nbBot(){const L=P.dxl||[],mine=new Set(P.sentk||[]),isMine=(c,w)=>mine.has(c+'|'+key(w));
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>📒 دفتر كلماتي</h2><span class="badge k">🤖 ${L.length}</span></div>${nbTabs()}
+  <p class="small mute" style="margin-top:0">الكلمات اللي لاعيبة بعتوها بالاعتراض، والمراجع الآلي اتأكد منها (ذكاء اصطناعي + ويكيبيديا + جوجل) ودخّلها القاموس عند كل الناس. ⭐ = إنت اللي بعتها.</p>
+  <div class="card"><h3 style="margin-bottom:8px">✅ وصلت لموبايلك</h3>${L.length?`<div class="nbbl">${L.slice(0,150).map(x=>{const c=CATS.find(y=>y.d===x.d);return`<div class="nbbr"><b>${c&&isMine(c.id,x.w)?'⭐ ':''}${esc(x.w)}</b><span>${esc(d2name(x.d))}</span><small>${nbAgo(x.at)}</small></div>`}).join('')}</div>`:'<p class="mute small" style="margin:0">لسه مفيش كلمات جديدة وصلت من ساعة ما حدّثت. أول ما المراجع يعتمد كلمة هتظهر هنا.</p>'}</div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">📋 آخر قرارات المراجع</h3><div id="nblog"><p class="mute small" style="margin:0">⏳ بنجيب آخر القرارات…</p></div></div>`,'nb');
+  dxFetch('log.json',15000).then(lg=>{const el=$('#nblog');if(!el)return;if(!lg||!lg.length){el.innerHTML='<p class="mute small" style="margin:0">مقدرناش نجيب القرارات دلوقتي، اتأكد من النت.</p>';return}
+    el.innerHTML=`<div class="nbbl">${lg.slice(0,60).map(x=>`<div class="nbbr ${x.v==='✅'?'ok':'no'}"><b>${x.v} ${isMine(x.c,x.w)?'⭐ ':''}${esc(x.w)}</b><span>${esc(catOf(x.c).name)}</span><small>${(t=>isNaN(t)?'':nbAgo(t))(Date.parse(x.t+':00Z'))}</small></div>`).join('')}</div><p class="small mute" style="margin:8px 0 0">✅ اتعتمدت · ❌ اترفضت · 🗑 اتشالت بعد مراجعة تانية</p>`}).catch(()=>{})}
 function nbInfo(k){const x=(P.nb||[]).find(y=>y.k===k);if(!x)return;document.querySelectorAll('.cover.nbi').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover nbi';
   d.innerHTML=`<div class="card nbsheet"><div class="row sp"><span class="badge">${esc(catOf(x.c).name)}</span><button class="btn g sm" data-x="1">✕</button></div><h2 style="margin:10px 0 4px">${esc(x.w)}</h2><div id="nbinf">${wiCard(x.w,x.c)}</div>
    <div class="grid2" style="margin-top:12px"><button class="btn ${x.ok?'g':'k'}" data-ok="1">${x.ok?'↩︎ لسه بتعلمها':'✓ حفظتها'}</button><button class="btn g" data-x="1">تمام</button></div></div>`;
@@ -3544,9 +3583,10 @@ async function sendSocial(id,meta){let ok=false;if(meta.kind!=='clan_stat'&&navi
 /* ====== 🔥 Firebase (Firestore): طلبات الصداقة والرسايل بتوصل لحظيًا حتى لو صاحبك قافل ====== */
 const FBCFG={apiKey:'AIzaSyDYzqZcnmf7Ox15ZOxf-p-KHTsZDo58_zw',authDomain:'analytics-10d59.firebaseapp.com',projectId:'analytics-10d59',storageBucket:'analytics-10d59.firebasestorage.app',messagingSenderId:'628266476423',appId:'1:628266476423:web:2ef6fc038326ddfb88a922'};
 const FBV='10.12.2';let FB=null,FBP=null;
+let FBB=null;function fbBase(){if(FBB)return FBB;FBB=(async()=>{if(!window.firebase||!window.firebase.firestore){const g='https://www.gstatic.com/firebasejs/'+FBV+'/';await loadScript(g+'firebase-app-compat.js');await loadScript(g+'firebase-auth-compat.js');await loadScript(g+'firebase-firestore-compat.js')}
+  const fb=window.firebase;if(!(fb.apps&&fb.apps.length))fb.initializeApp(FBCFG);return fb})().catch(e=>{FBB=null;throw e});return FBB}
 function fbInit(){if(FB)return Promise.resolve(FB);if(FBP)return FBP;if(!P.name||!fidOk(P.id||''))return Promise.reject('noid');
-  FBP=(async()=>{if(!window.firebase||!window.firebase.firestore){const g='https://www.gstatic.com/firebasejs/'+FBV+'/';await loadScript(g+'firebase-app-compat.js');await loadScript(g+'firebase-auth-compat.js');await loadScript(g+'firebase-firestore-compat.js')}
-    const fb=window.firebase;const app=fb.apps&&fb.apps.length?fb.app():fb.initializeApp(FBCFG);const auth=fb.auth();
+  FBP=(async()=>{const fb=await fbBase();const auth=fb.auth();
     let u=auth.currentUser;if(!u){u=await new Promise(res=>{const off=auth.onAuthStateChanged(x=>{if(x){off();res(x)}});setTimeout(()=>res(null),2500)});if(!u)u=(await auth.signInAnonymously()).user}
     const db=fb.firestore();if(!P.fbk||String(P.fbk).length<20){P.fbk=Array.from(crypto.getRandomValues(new Uint8Array(18))).map(b=>b.toString(36).padStart(2,'0')).join('').slice(0,28);save()}
     await db.collection('claims').doc(P.id).set({uid:u.uid,k:P.fbk});
@@ -3556,6 +3596,7 @@ function fbListen(){if(!FB||FB.unsub)return;FB.unsub=FB.db.collection('inbox').d
     ch.doc.ref.delete().catch(()=>{})})},e=>{console.warn('[firebase listen]',e&&e.code);if(FB)FB.unsub=null})}
 async function fbSend(id,meta){try{const f=await Promise.race([fbInit(),new Promise((_,r)=>setTimeout(()=>r('timeout'),9000))]);const data=JSON.parse(JSON.stringify(meta||{}));delete data.name;delete data.id;delete data.avatar;
   await f.db.collection('inbox').doc(id).collection('msgs').add({from:P.id,name:str(P.name,18),avatar:String(P.avatar||''),kind:String(meta.kind||''),data,t:Date.now()});return true}catch(e){return false}}
+
 /* 📬 صندوق الرسائل في السحابة: الطلب بيوصل حتى لو صاحبك قافل اللعبة */
 async function mailSend(id,meta){if(!CLOUD_URL||!navigator.onLine)return false;try{const j=await cloudCall({type:'mail',to:id,from:P.id,name:P.name,avatar:P.avatar,kind:meta.kind,data:meta});return !!(j&&j.ok)}catch(e){return false}}
 let MBBUSY=0;async function inboxPull(){if(!CLOUD_URL||!P.name||!P.id||MBBUSY||!navigator.onLine)return;MBBUSY=1;try{const j=await cloudCall({type:'inbox',id:P.id,since:P.mbAt||0});
@@ -4148,7 +4189,7 @@ const A={
   home,profile,board,rules,daily,final,friends,online,reviewall:reviewAll,next:nextAct,
   retry:()=>{NET.status='off';ensurePeer().catch(()=>{})},
   pickav0:a=>{P.avatar=a;document.querySelectorAll('.avs button').forEach(b=>b.classList.toggle('on',b.dataset.arg===a))},
-  create:()=>{const n=$('#nm').value.trim();if(n.length<2)return toast('اكتب اسم من حرفين على الأقل');P.name=n;if(!P.id)P.id='SC-'+Math.random().toString(36).slice(2,8).toUpperCase();{const rf=(String(($('#rfc')||{}).value||'').toUpperCase().match(/SC-[A-Z0-9]{4,8}/)||[])[0];if(rf&&rf!==P.id&&!P.refBy&&!(P.games>0))P.refBy=rf}const first=!P.welcomed;if(first){P.welcomed=1;addCoins(500)}save();home();if(first)welcomeGift()},
+  create:()=>{const n=$('#nm').value.trim();if(n.length<2)return toast('اكتب اسم من حرفين على الأقل');P.name=n;if(!P.id)P.id='SC-'+Math.random().toString(36).slice(2,8).toUpperCase();{const rf=(String(($('#rfc')||{}).value||'').toUpperCase().match(/SC-[A-Z0-9]{4,8}/)||[])[0];if(rf&&rf!==P.id&&!P.refBy&&!(P.games>0))P.refBy=rf}const first=!P.welcomed;if(first){P.welcomed=1;addCoins(500)}save();home();if(P.gacc)setTimeout(()=>gSave(1),3000);if(first)welcomeGift()},
   setup:m=>setup(m),
   opp:n=>{P.set.opp=+n;save();keep(()=>setup(MODE))},diff:k=>{P.set.diff=k;save();keep(()=>setup(MODE))},
   time:t=>{P.set.time=t==='auto'?'auto':+t;save();keep(()=>setup(MODE))},rounds:r=>{P.set.rounds=+r;save();keep(()=>setup(MODE))},hard:()=>{P.set.hard=!P.set.hard;save();keep(()=>setup(MODE))},
@@ -4626,7 +4667,7 @@ async function cloudCall(obj){const r=await fetch(CLOUD_URL,{method:'POST',heade
 function backup(){const b=P.bk||{};
   const sn=P.scodeNew;if(sn){P.scodeNew=0;save()}
   const nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-  show(`<div class="card gbk"><div class="row" style="flex-wrap:nowrap;gap:12px"><span class="gbki"><svg viewBox="0 0 48 48" width="30" height="30"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+  show(`${gCard()}<div class="card gbk"><div class="row" style="flex-wrap:nowrap;gap:12px"><span class="gbki"><svg viewBox="0 0 48 48" width="30" height="30"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
    <div><b>محفوظ على حساب جوجل بتاعك</b><small class="mute" style="display:block">أندرويد بياخد نسخة مشفّرة من تقدمك على حساب جوجل لوحده (وإنت بتشحن وعلى واي فاي). لما تنزّل اللعبة على موبايل جديد بنفس الحساب، تقدمك بيرجع لوحده.${nat?'':' (على الموبايل بس)'}</small>
    <small class="mute" style="display:block;margin-top:4px">لو مش شغال: الإعدادات ← جوجل ← النسخ الاحتياطي ← «النسخ الاحتياطي بواسطة Google One» يبقى شغّال. والكود اللي تحت شغال دايمًا كاحتياطي تاني.</small></div></div></div>
   <div class="card idc"><h3>🆔 حسابك محفوظ تلقائيًا</h3><p class="small mute" style="margin:2px 0 8px">بالرقم والكود دول ترجّع كل تقدمك على أي موبايل. احفظهم في مكان آمن.</p>
@@ -4645,6 +4686,48 @@ async function bkLoad(){if(!$('#bkn'))return backup();const n=$('#bkn').value.tr
   toast('📥 بندوّر…');try{const isId=/^(SC-)?[A-Z0-9]{6}$/i.test(n);let url;if(isId){const id=(n.toUpperCase().startsWith('SC-')?n:'SC-'+n).toUpperCase();url=CLOUD_URL+'?restore=1&id='+encodeURIComponent(id)+'&code='+encodeURIComponent(c)}else{const h=await sha(n.toLowerCase()+'|'+c);url=CLOUD_URL+'?restore=1&name='+encodeURIComponent(n)+'&h='+h}const r=await fetch(url,{cache:'no-store'});const j=await r.json();
    if(!j.ok)return toast(j.err==='code'?'الكود السري غلط':'مفيش نسخة بالاسم ده');let d=null;try{d=JSON.parse(j.data)}catch(e){}if(!d||!d.name)return toast('النسخة بايظة');
    ask(`ترجّع نسخة «${n}»؟`,`مستوى ${lvl(d.xp||0).n} · ${d.coins||0} عملة · ${d.wins||0} فوز. تقدمك الحالي على الموبايل ده هيتبدل بيها.`,()=>{P=sanitize(d);if(P._sig&&P._sig!==_sig(P))P.tamper=(P.tamper||0)+1;P.bk={name:n,at:Date.now()};save();toast('✅ رجعت نسختك');setTimeout(()=>location.reload(),600)},'رجّعها','لا')}catch(e){toast('مفيش إنترنت؟ جرّب تاني')}}
+/* ====== 🔐 تسجيل الدخول بحساب جوجل (زي التطبيقات الحديثة: بتختار حسابك من القايمة، من غير باسورد) ======
+ * على الموبايل: Credential Manager بتاع أندرويد (بلجن SocialLogin) → توكن جوجل → Firebase Auth.
+ * تقدمك بيتحفظ في Firestore في gsave/{uid} (محدش يقدر يقراه غيرك)، وبيرجع لوحده على أي موبايل تدخل منه بنفس الحساب. */
+const GCID='';// لو اتحط هنا بيتستخدم، وإلا بنجيبه أوتوماتيك من إعدادات Firebase أول ما تفعّل جوجل
+const isNat=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+const GLOGO='<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+async function gCid(){if(GCID)return GCID;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);const r=await fetch('https://www.googleapis.com/identitytoolkit/v3/relyingparty/getProjectConfig?key='+FBCFG.apiKey,{signal:c.signal});clearTimeout(t);const j=await r.json();
+  const g=(j.idpConfig||[]).find(x=>/google/i.test(x.provider||'')&&x.enabled!==false&&x.clientId);if(g){P.gcid=g.clientId;save();return g.clientId}}catch(e){}return P.gcid||''}
+let GBUSY=0;
+async function gLogin(onb){if(GBUSY)return;if(!navigator.onLine)return toast('محتاج إنترنت عشان تدخل بجوجل');GBUSY=1;gBtnBusy(1);
+  try{const fb=await fbBase(),auth=fb.auth();let user=null,tok=null;
+    if(isNat()){const SL=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SocialLogin;if(!SL){toast('نزّل آخر نسخة من اللعبة (APK) عشان الدخول بجوجل يشتغل');return}
+      const cid=await gCid();if(!cid){toast('الدخول بجوجل لسه متفعّلش في السيرفر، جرّب بعدين');return}
+      await SL.initialize({google:{webClientId:cid,mode:'online'}});const r=await SL.login({provider:'google',options:{scopes:['email','profile']}});tok=r&&r.result&&(r.result.idToken||(r.result.credential&&r.result.credential.idToken));if(!tok)throw new Error('notoken')}
+    const prov=new fb.auth.GoogleAuthProvider(),cred=tok?fb.auth.GoogleAuthProvider.credential(tok):null;
+    try{const cu=auth.currentUser;if(cu&&cu.isAnonymous)user=(cred?await cu.linkWithCredential(cred):await cu.linkWithPopup(prov)).user;else user=(cred?await auth.signInWithCredential(cred):await auth.signInWithPopup(prov)).user}
+    catch(e){if(/credential-already-in-use|email-already-in-use|provider-already-linked/.test(e.code||'')){user=(await auth.signInWithCredential(e.credential||cred)).user}else throw e}
+    const gp=(user.providerData||[]).find(x=>x.providerId==='google.com')||user;P.gacc={uid:user.uid,email:gp.email||user.email||'',name:gp.displayName||user.displayName||'',photo:gp.photoURL||'',at:0};save();
+    if(FB){FB.uid=user.uid;try{await FB.db.collection('claims').doc(P.id).set({uid:user.uid,k:P.fbk})}catch(e){}}
+    const db=fb.firestore();let doc=null;try{doc=await db.collection('gsave').doc(user.uid).get()}catch(e){}
+    const d=doc&&doc.exists?(()=>{try{return JSON.parse(doc.data().d)}catch(e){return null}})():null;
+    if(d&&d.name&&(onb||d.id!==P.id||(d.xp||0)>(P.xp||0))){const acc=P.gacc;
+      ask(`لقينا تقدمك على الحساب ده 🎉`,`«${d.name}» · مستوى ${lvl(d.xp||0).n} · ${d.coins||0} عملة · ${d.wins||0} فوز.${onb?'':' تقدمك الحالي على الموبايل ده هيتبدل بيه.'}`,()=>{P=sanitize(d);if(P._sig&&P._sig!==_sig(P))P.tamper=(P.tamper||0)+1;P.gacc={...acc,at:Date.now()};P.welcomed=P.welcomed||1;save();toast('✅ رجع تقدمك');setTimeout(()=>location.reload(),600)},'رجّعه',onb?'لا، ابدأ من الأول':'لا، خلّي اللي هنا');
+      if(!onb)return}
+    if(onb){if(!d){const nm=$('#nm');if(nm&&!nm.value)nm.value=String(P.gacc.name||'').split(' ')[0].slice(0,18);toast('✅ دخلت بجوجل — اختار اسمك وابدأ، وتقدمك هيتحفظ على حسابك')}return}
+    await gSave(1);toast('✅ دخلت بحساب جوجل وتقدمك اتحفظ');if(SCR==='backup')keep(backup)}
+  catch(e){const m=String(e&&(e.code||e.message||e)||'');console.warn('[google]',m);
+    if(/cancel|12501|popup-closed|user.?cancel|dismiss/i.test(m))toast('اتلغى');else if(/operation-not-allowed|configuration|10:|developer|invalid-credential|unauthorized/i.test(m))toast('الدخول بجوجل لسه مش متظبط في السيرفر — جرّب بعدين');else toast('معرفتش أدخل بجوجل، جرّب تاني')}
+  finally{GBUSY=0;gBtnBusy(0)}}
+function gBtnBusy(b){document.querySelectorAll('.gsin').forEach(x=>{x.disabled=!!b;x.classList.toggle('busy',!!b)})}
+let GSV=0,GLAST='';
+async function gSave(force){if(!P.gacc||!P.gacc.uid||!navigator.onLine||GSV)return false;const dat=JSON.stringify(P);const sig=dat.length+'|'+P.xp+'|'+P.coins+'|'+P.games;if(!force&&sig===GLAST)return true;GSV=1;
+  try{const fb=await fbBase(),u=fb.auth().currentUser;if(!u||u.uid!==P.gacc.uid)return false;let d=dat;if(d.length>900000){const o=JSON.parse(d);['wdu','recent','dxl','sentk','qh','log'].forEach(k=>delete o[k]);d=JSON.stringify(o)}
+    await fb.firestore().collection('gsave').doc(u.uid).set({d,at:Date.now(),xp:P.xp||0,name:String(P.name||'').slice(0,18)});GLAST=sig;P.gacc.at=Date.now();try{localStorage.setItem(SK,JSON.stringify(P))}catch(e){}return true}
+  catch(e){console.warn('[gsave]',e&&e.code||e);return false}finally{GSV=0}}
+async function gOut(){ask('تسجّل خروج من جوجل؟','تقدمك هيفضل على الموبايل ده، والنسخة اللي على حسابك هتفضل محفوظة.',async()=>{try{await gSave(1)}catch(e){}try{const fb=await fbBase();await fb.auth().signOut();if(isNat()&&Capacitor.Plugins.SocialLogin)Capacitor.Plugins.SocialLogin.logout({provider:'google'}).catch(()=>{})}catch(e){}FB=null;FBP=null;delete P.gacc;save();toast('اتسجّل الخروج');keep(backup)},'اخرج','لا')}
+const gCard=()=>P.gacc?`<div class="card gacc"><div class="row" style="flex-wrap:nowrap;gap:12px">${P.gacc.photo?`<img src="${esc(P.gacc.photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="gbki">${GLOGO}</span>`}<div style="min-width:0;flex:1"><b>متسجّل بحساب جوجل</b><small class="mute" dir="ltr" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(P.gacc.email||P.gacc.name||'')}</small><small class="mute" style="display:block">${P.gacc.at?'☁️ آخر حفظ '+nbAgo(P.gacc.at):'⏳ لسه هيتحفظ'} · بيتحفظ لوحده</small></div></div>
+  <div class="grid2" style="margin-top:10px"><button class="btn y sm" data-act="gsave">☁️ احفظ دلوقتي</button><button class="btn g sm" data-act="gout">تسجيل خروج</button></div></div>`
+ :`<div class="card gacc"><b style="display:block;margin-bottom:4px">احفظ تقدمك على حساب جوجل</b><small class="mute" style="display:block;margin-bottom:10px">من غير باسورد ولا كود: اختار حسابك وخلاص، ولو غيّرت الموبايل ادخل بنفس الحساب وكل حاجة ترجع.</small>${gBtn()}</div>`;
+const gBtn=(onb)=>`<button type="button" class="gsin" data-act="glogin" data-arg="${onb?1:''}">${GLOGO}<span>الدخول بحساب جوجل</span></button>`;
+Object.assign(A,{glogin:a=>gLogin(a==='1'),gsave:async()=>{toast('☁️ بنحفظ…');toast(await gSave(1)?'✅ اتحفظ على حساب جوجل':'معرفتش أحفظ — ادخل بجوجل تاني');if(SCR==='backup')keep(backup)},gout:()=>gOut()});
+setInterval(()=>{if(P.gacc&&!document.hidden)gSave()},4*6e4);document.addEventListener('visibilitychange',()=>{if(document.hidden&&P.gacc)gSave()});setTimeout(()=>{if(P.gacc)gSave()},20000);
 Object.assign(A,{scshow:()=>{const e=$('#scv');if(e)e.textContent=e.textContent.includes('•')?P.scode:'••••••'},cpy:t=>{try{navigator.clipboard.writeText(t);toast('📋 اتنسخ')}catch(e){toast(t)}},backup:()=>backup(),bksave:()=>bkSave(),bkload:()=>bkLoad()});
 Object.assign(A,{haskai:q=>hAsk(q,true),hmore:()=>{HSI=(HSI+6)%HSUG.length;keep(help)}});
 /* ====== 🔥 صفّها! (إكس أو 3×3 + بينجو 4×4) ======
@@ -4832,11 +4915,14 @@ const wdNorm=w=>String(w||'').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'
 const wdLetters=w=>[...String(w||'').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/ٱ/g,'ا').trim()];
 const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',250],kill:['🧹','شيل 6 حروف غلط','بيلوّن في الكيبورد 6 حروف مش في الكلمة',150],more:['➕','محاولة زيادة','بتاخد سطر سابع (مرة واحدة)',300]};
 const WDC=['animal','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
-function wdPick(){const used=new Set(P.wdu||[]);const pool=dictCats().filter(c=>WDC.includes(c));
+/* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
+const WDCOM=60;
+function wdPick(duel){const used=new Set(P.wdu||[]);const pool=dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
   for(let t=0;t<400;t++){const c=freshPick(pool.length?pool:dictCats(),wC);const list=D[catOf(c).d].split('،').map(x=>x.trim()).slice(0,180);
-    const ok=list.filter(w=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=5)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));
-    if(!ok.length)continue;const w=ok[Math.floor(Math.random()**1.4*Math.min(ok.length,90))];useMark(c,null);return{c,w,ans:wdLetters(w)}}
-  P.wdu=[];return wdPick()}
+    const okI=list.map((w,i)=>[w,i]).filter(([w])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=5)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));
+    if(!okI.length)continue;const com=okI.filter(x=>x[1]<WDCOM),rare=okI.filter(x=>x[1]>=WDCOM);
+    const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=src[Math.floor(Math.random()**1.3*src.length)][0];useMark(c,null);return{c,w,ans:wdLetters(w)}}
+  P.wdu=[];return wdPick(duel)}
 function wordle(){if(!WD||WD.done)wdNew();else wdDraw()}
 function wdNew(){WDD=null;const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};
   P.wdu=(P.wdu||[]).concat(q.c+'|'+wdNorm(q.w)).slice(-3000);save();wdDraw(true)}
@@ -4926,16 +5012,19 @@ function wdHelp(k){if(!WD||WD.done||!WDH[k])return;const cost=WDH[k][3];if(k==='
   P.coins-=cost;bump('wdHelps');save();drawMe();toast(`${WDH[k][0]} ${WDH[k][1]} (−${cost} عملة)`);wdDraw()}
 document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk');if(!k)return;k.classList.remove('prs');void k.offsetWidth;k.classList.add('prs');try{navigator.vibrate&&navigator.vibrate(7)}catch(x){}
   if(k.dataset.arg&&k.dataset.arg.length===1){const r=k.getBoundingClientRect(),b=document.createElement('div');b.className='wdpv';b.textContent=k.dataset.arg;b.style.left=(r.left+r.width/2)+'px';b.style.top=r.top+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),420)}},{passive:true});
-let WDLPT=0,WDLPX=0,WDLPK='';
-document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk.lp');if(!k)return;clearTimeout(WDLPT);
-  WDLPT=setTimeout(()=>{const ops=WDLP[k.dataset.arg];if(!ops)return;WDLPX=Date.now();WDLPK=k.dataset.arg;document.querySelectorAll('.wdlpop').forEach(x=>x.remove());const r=k.getBoundingClientRect(),pp=document.createElement('div');pp.className='wdlpop';
-    pp.innerHTML=ops.map(o=>`<button type="button" data-o="${o}">${o}</button>`).join('');document.body.appendChild(pp);const w=pp.offsetWidth;pp.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';pp.style.top=(r.top-pp.offsetHeight-8)+'px';
-    try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
-    setTimeout(()=>document.addEventListener('pointerdown',function cl(ev){if(!pp.contains(ev.target)){pp.remove();document.removeEventListener('pointerdown',cl,true)}},true),50)},380)},{passive:true});
-['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('.wdk.lp'))clearTimeout(WDLPT)},{passive:true}));
-document.addEventListener('pointerup',e=>{const pp=document.querySelector('.wdlpop');if(!pp)return;const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('.wdlpop [data-o]');if(b){wdType(b.dataset.o);pp.remove()}},{passive:true});
-document.addEventListener('keydown',e=>{if(SCR!=='wordle'||!WD||WD.done)return;if(e.key==='Enter')wdType('ok');else if(e.key==='Backspace')wdType('del');else if(/^[ء-ي]$/.test(e.key))wdType(e.key)});
-Object.assign(A,{nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<1500){WDLPK='';return}wdType(k)},wdnext:()=>WD&&WD.duel&&WDD&&!WDD.over?wdDuelRound():wdNew(),wdduel:()=>wdDuelOpen(),wdonl:()=>friendPick('wd'),wdagain:()=>wdDuelStart(!!(WDD&&WDD.online)),wdsolo:()=>wdNew(),lochub:()=>locHub(),locmix:()=>{P.set.mixLoc=true;if(P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();setup('mix')},locgx:()=>{P.set.gxm='local';save();gx()},mixloc:v=>{syncLoc();P.set.mixLoc=v==='1';if(P.set.mixLoc&&P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();keep(()=>setup('mix'))},wdhelp:k=>wdHelp(k)});
+/* ضغطة مطوّلة زي كيبورد الموبايل: دوس وسيب صباعك → يطلع الحرف الأول، أو اسحب على الحرف اللي عايزه وسيب */
+let WDLPT=0,WDLPX=0,WDLPK='',WDLPS=null;
+function wdLpSel(x){if(!WDLPS)return;let best=WDLPS.sel,bd=1e9;WDLPS.btns.forEach((b,i)=>{const r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);if(d<bd){bd=d;best=i}});if(best!==WDLPS.sel){WDLPS.sel=best;try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}WDLPS.btns.forEach((b,i)=>b.classList.toggle('on',i===best))}
+function wdLpClose(){clearTimeout(WDLPT);if(WDLPS){WDLPS.pp.remove();WDLPS.k.classList.remove('lpon');WDLPS=null}document.querySelectorAll('.wdlpop').forEach(x=>x.remove())}
+document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk.lp');wdLpClose();if(!k)return;const x0=e.clientX;
+  WDLPT=setTimeout(()=>{const ops=WDLP[k.dataset.arg];if(!ops)return;WDLPX=Date.now();WDLPK=k.dataset.arg;const r=k.getBoundingClientRect(),pp=document.createElement('div');pp.className='wdlpop';
+    pp.innerHTML=ops.map((o,i)=>`<b data-o="${o}" class="${i?'':'on'}">${o}</b>`).join('');document.body.appendChild(pp);const w=pp.offsetWidth;pp.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';pp.style.top=(r.top-pp.offsetHeight-6)+'px';
+    WDLPS={pp,k,btns:[...pp.children],sel:0};k.classList.add('lpon');wdLpSel(x0);try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},330)},{passive:true});
+document.addEventListener('pointermove',e=>{if(WDLPS)wdLpSel(e.clientX)},{passive:true});
+document.addEventListener('pointerup',e=>{clearTimeout(WDLPT);if(!WDLPS)return;const o=WDLPS.btns[WDLPS.sel].dataset.o;wdLpClose();WDLPX=Date.now();wdType(o)},{passive:true});
+document.addEventListener('pointercancel',()=>wdLpClose(),{passive:true});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.wdkb'))e.preventDefault()});
+Object.assign(A,{nbtab:t=>{NBT=t;notebook()},nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}WDLPK='';wdType(k)},wdnext:()=>WD&&WD.duel&&WDD&&!WDD.over?wdDuelRound():wdNew(),wdduel:()=>wdDuelOpen(),wdonl:()=>friendPick('wd'),wdagain:()=>wdDuelStart(!!(WDD&&WDD.online)),wdsolo:()=>wdNew(),lochub:()=>locHub(),locmix:()=>{P.set.mixLoc=true;if(P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();setup('mix')},locgx:()=>{P.set.gxm='local';save();gx()},mixloc:v=>{syncLoc();P.set.mixLoc=v==='1';if(P.set.mixLoc&&P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();keep(()=>setup('mix'))},wdhelp:k=>wdHelp(k)});
 
 
 /* ====== شروحات إضافية + شروحات بأكتر من طريقة لعب (سويتش فوق الشرح) ====== */
@@ -5486,7 +5575,7 @@ function wdDuelStart(online,ex){const me={name:P.name,avatar:P.avatar};let pl,me
   wdDuelRound(ex)}
 function wdDuelRound(ex){if(!WDD)return;
   if(ex){WDD.rnd=ex.rnd;WDD.sc=ex.sc;WDD.first=ex.first;WDD.over=false}else{WDD.rnd++;if(WDD.rnd>1)WDD.first=1-WDD.first}
-  const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick();
+  const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick(1);
   WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:8,keys:{},done:false,win:false,rev:{},more:true,duel:1,turn:WDD.first};
   if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map(p=>({name:p.name,avatar:p.avatar}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
   wdDraw(true);setTimeout(()=>toast('🎯 الجولة '+WDD.rnd+' · الدور على '+(WDD.online&&WD.turn===WDD.meI?'إنت':WDD.pl[WD.turn].name)),350)}
@@ -5795,7 +5884,7 @@ setTimeout(()=>{try{liveBoot()}catch(e){}},300);
 const DX_SRC=['https://raw.githubusercontent.com/YahiaMohamad/stop-its-complete/dict/','https://cdn.jsdelivr.net/gh/YahiaMohamad/stop-its-complete@dict/'];
 function botQ(c,w,how){try{const k=key(w);if(!k||k.length<2)return;P.bq=P.bq||[];if(P.bq.some(x=>x.c===c&&x.k===k))return;P.bq.push({c,k,w:String(w).trim().slice(0,40),how:String(how||'').slice(0,12)});P.bq=P.bq.slice(-200);save();setTimeout(botFlush,1500)}catch(e){}}
 let BQB=0;async function botFlush(){if(BQB||!navigator.onLine||!P.name)return;const q=(P.bq||[]).filter(x=>!x.s).slice(0,25);if(!q.length)return;BQB=1;
-  try{for(const x of q){if(await fbSend('SC-WORDBOT',{kind:'word',c:x.c,w:x.w,how:x.how}))x.s=1;else break}P.bq=(P.bq||[]).filter(x=>!x.s);save()}catch(e){}BQB=0}
+  try{for(const x of q){if(await fbSend('SC-WORDBOT',{kind:'word',c:x.c,w:x.w,how:x.how})){x.s=1;P.sentk=(P.sentk||[]).concat(x.c+'|'+x.k).slice(-500)}else break}P.bq=(P.bq||[]).filter(x=>!x.s);save()}catch(e){}BQB=0}
 function idbOp(mode,fn){return new Promise((res,rej)=>{try{const o=indexedDB.open('sic',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>rej(o.error);o.onsuccess=()=>{const tx=o.result.transaction('kv',mode),st=tx.objectStore('kv'),r=fn(st);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)}}catch(e){rej(e)}})}
 const idbGet=k=>idbOp('readonly',s=>s.get(k)),idbSet=(k,v)=>idbOp('readwrite',s=>s.put(v,k));
 async function dxFetch(f,ms){for(const b of DX_SRC){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);const r=await fetch(b+f+'?t='+Math.floor(Date.now()/9e5),{signal:c.signal,cache:'no-store'});clearTimeout(t);if(r.ok)return await r.json()}catch(e){}}return null}
@@ -5806,8 +5895,8 @@ async function dictBoot(){try{const x=JSON.parse(localStorage.getItem('sic_dx')|
   setTimeout(()=>{dictSync();botFlush()},9000);setInterval(dictSync,30*6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(window.__dxAt||0)>10*6e4)dictSync()});addEventListener('online',()=>{botFlush();dictSync()})}
 let DXB=0;async function dictSync(){if(DXB||!navigator.onLine)return;DXB=1;window.__dxAt=Date.now();try{const m=await dxFetch('extra.json',15000);if(!m||!m.words)return;
   let old=null;try{old=JSON.parse(localStorage.getItem('sic_dx')||'null')}catch(e){}
-  if(!old||old.v!==m.v){let n=0;for(const d in m.words){const have=new Set((old&&old.words&&old.words[d])||[]);n+=idxAdd(d,(m.words[d]||[]).filter(w=>!have.has(w)))}
-    try{localStorage.setItem('sic_dx',JSON.stringify({v:m.v,words:m.words}))}catch(e){}DXN.live+=n;if(n&&old)toast(`📚 اتضاف ${n} كلمة جديدة للقاموس (اتراجعت واتعتمدت تلقائي)`)}
+  if(!old||old.v!==m.v){let n=0;const got=[];for(const d in m.words){const have=new Set((old&&old.words&&old.words[d])||[]),nw=(m.words[d]||[]).filter(w=>!have.has(w));n+=idxAdd(d,nw);if(old)nw.forEach(w=>got.push({d,w,at:Date.now()}))}if(got.length){P.dxl=got.concat(P.dxl||[]).slice(0,400);save()}
+    try{localStorage.setItem('sic_dx',JSON.stringify({v:m.v,words:m.words}))}catch(e){}DXN.live+=n;if(n&&old)toast(`📚 اتضاف ${n} كلمة جديدة للقاموس — تلاقيها في الدفتر ← «🤖 المراجع الآلي»`)}
   if(m.big&&m.big!==localStorage.getItem('sic_bigv')){const b=await dxFetch('big.json',90000);if(b&&b.words){try{await idbSet('big',{v:m.big,words:b.words})}catch(e){}localStorage.setItem('sic_bigv',m.big);let n=0;for(const d in b.words)n+=idxAdd(d,String(b.words[d]).split('،'));DXN.big=n}}
   if(m.ai&&m.ai!==localStorage.getItem('sic_aiv')){const b=await dxFetch('ai.json',60000);if(b&&b.words){try{await idbSet('ai',{v:m.ai,words:b.words})}catch(e){}localStorage.setItem('sic_aiv',m.ai);for(const d in b.words)DXN.big+=idxAdd(d,b.words[d])}}
  }catch(e){}finally{DXB=0}}
@@ -6074,10 +6163,14 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
       if(!ok)later(()=>{if(DU&&!DU.over&&DU.phase==='do'&&DU.doer===B.me)say({t:'duact',a:{k:'give'}})},t+5000+Math.random()*4000)}};
   B.tug=()=>{const step=()=>later(()=>{if(!DU||DU.over||DU.done||DU.g!=='tug')return;if(Math.random()<Math.min(.9,o.acc+.2))say({t:'duact',a:{k:'pull',f:Math.random()<.3}});step()},(2600+Math.random()*4600)*o.spd/(.5+o.acc*.6));step()};
   /* حزّر فزّر */
-  B.wdGuess=()=>{const n=WD.n,lst=String(D[catOf(WD.c).d]||'').split('،').map(x=>x.trim()).filter(w=>w&&!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&wdLetters(w).length===n);
+  B.wdGuess=()=>{const n=WD.n,all=String(D[catOf(WD.c).d]||'').split('،').map(x=>x.trim()),lst0=all.filter(w=>w&&!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&wdLetters(w).length===n);
+    /* البوت زي البني آدم: الكلمات المشهورة يعرفها، والنادرة نادرًا لما يفتكرها */
+    const seed=w=>{let h=7;for(const ch of WD.w+'|'+w+'|'+(WDD?WDD.rnd:0))h=(h*31+ch.charCodeAt(0))>>>0;return h%1000/1000};
+    const knows=w=>{const i=all.indexOf(w);return i>=0&&i<WDCOM?seed(w)<.97:seed(w)<.06+o.acc*.12+(WD.rows.length>=5?.2:0)};
+    const lst=lst0.filter(knows);
     const tried=new Set(WD.rows.map(r=>r.g.map(wdEq).join(''))),fresh=w=>!tried.has(wdLetters(w).map(wdEq).join(''));
     const full=w=>WD.rows.every(r=>wdEval(r.g,wdLetters(w)).join('')===r.r.join('')),greens=w=>{const L=wdLetters(w).map(wdEq);return WD.rows.every(r=>r.r.every((x,i)=>x!=='g'||wdEq(r.g[i])===L[i]))};
-    let pool=[];if(WD.rows.length&&Math.random()<.35+o.acc*.6)pool=lst.filter(w=>fresh(w)&&full(w));if(!pool.length&&WD.rows.length)pool=lst.filter(w=>fresh(w)&&greens(w));if(!pool.length)pool=lst.filter(fresh);
+    let pool=[];if(WD.rows.length&&Math.random()<.3+o.acc*.5)pool=lst.filter(w=>fresh(w)&&full(w));if(!pool.length&&WD.rows.length)pool=lst.filter(w=>fresh(w)&&greens(w));if(!pool.length)pool=lst.filter(fresh);if(!pool.length)pool=lst0.filter(fresh);
     const w=pool.length?rnd(pool.slice(0,400)):WD.w;return wdLetters(w)};
   B.wdOn=()=>{let k0='';loop(()=>{if(!WD||!WD.duel||!WDD||!WDD.online||WD.done)return;const me=1-WDD.meI;if(WD.turn!==me)return;const key=WDD.rnd+':'+WD.rows.length+':'+WD.w;if(k0===key)return;k0=key;
     const g=B.wdGuess(),rn=WD.rows.length;later(()=>{if(WD&&!WD.done&&WD.turn===me&&WD.rows.length===rn)say({t:'wdg',g})},(3800+Math.random()*7500+rn*800)*o.spd)})};

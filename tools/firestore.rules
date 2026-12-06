@@ -32,6 +32,14 @@ service cloud.firestore {
         && request.resource.data.data is map;
     }
 
+    // حفظ التقدم على حساب جوجل: كل حساب يقرا ويكتب نسخته بس
+    match /gsave/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['d', 'at', 'xp', 'name'])
+        && request.resource.data.d is string && request.resource.data.d.size() < 1000000;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

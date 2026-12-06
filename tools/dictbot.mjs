@@ -168,6 +168,20 @@ async function review(x) {
     if (r.v !== 'wait') { delete queue[k]; if (r.v !== 'dup') log.unshift({ t: new Date().toISOString().slice(0, 16), c: x.c, w: x.w, v: r.v === 'yes' ? '✅' : '❌', why: r.why, n: x.ids.length }) }
     else x.last = r.why;
   }
+  // مراجعة تانية للكلمات اللي اتعتمدت قبل كده من غير ذكاء (زي «لبنان» في خانة المدن): الذكاء + المصادر، واللي يطلع غلط بيتشال
+  try {
+    const RK = new Set(rd('recheck.json', [])), D2C = {}; for (const c in CATS) if (CATS[c].d && !D2C[CATS[c].d]) D2C[CATS[c].d] = c;
+    const cand = []; for (const d in extra.words) { const c = D2C[d]; if (!c) continue; for (const w of extra.words[d]) { const k = d + '|' + key(w); if (!RK.has(k) && !(BIG[d] && BIG[d].has(key(w)))) cand.push({ c, d, w, k }) } }
+    const part = cand.slice(0, 60); let gone = 0;
+    if (part.length) {
+      for (let i = 0; i < part.length; i += 30) await aiBatch(part.slice(i, i + 30));
+      for (const x of part) {
+        const v = AIV[x.c + '|' + key(x.w)]; if (v === undefined) continue; RK.add(x.k);
+        if (v === false) { const wk = await wikiEv(x.d, x.w); if (wk === 0) { extra.words[x.d] = extra.words[x.d].filter(y => key(y) !== key(x.w)); gone++; log.unshift({ t: new Date().toISOString().slice(0, 16), c: x.c, w: x.w, v: '🗑', why: 'مراجعة تانية: الذكاء رفضها ومفيش مصدر يأكدها', n: 0 }) } }
+      }
+      wr('recheck.json', [...RK]); status.recheck = `${part.length} اتراجعت، ${gone} اتشالت، فاضل ${cand.length - part.length}`;
+    }
+  } catch (e) { status.recheck = 'err ' + e.message }
   // اختبار ذاتي صغير مرة كل يوم: بيتأكد إن مصادر المراجعة شغالة (من غير ما يغيّر القاموس)
   if (new Date().getUTCHours() === 3 || process.env.SELFTEST) {
     status.selftest = [];

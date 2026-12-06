@@ -57,6 +57,8 @@ jobs:
         run: |
           npm i @capacitor/share@^7 || echo "share plugin failed"
           npm i @capacitor-community/speech-recognition@^7 || npm i @capacitor-community/speech-recognition || echo "speech plugin failed"
+          # الدخول بحساب جوجل (قايمة الحسابات بتاعة أندرويد، من غير باسورد)
+          npm i @capgo/capacitor-social-login@^7 || echo "google login plugin failed"
         continue-on-error: true
 
       - name: Create Android project
