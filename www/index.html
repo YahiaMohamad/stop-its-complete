@@ -1794,6 +1794,11 @@ body.milth .qq .row>div{min-width:0}
 .nbap{grid-column:1/-1;justify-self:start;margin-top:6px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 
 html.fs3 .wdkb .wdk:not(.wide){font-size:16px!important}html.fs3 .wdkb .wdk .lpd{font-size:8px;top:2px;right:3px}html.fs2 .wdkb .wdk:not(.wide){font-size:18px!important}
+
+/* شاشة فتح الصندوق: المسرح ثابت من الأول، والكلام والزراير بيظهروا تحته من غير ما يزقّوه لفوق (ده اللي كان بيعمل النطّة/الرعشة) */
+.cer{justify-content:flex-start!important;padding-top:max(14px,calc((100dvh - 580px) / 2))!important}
+/* اللي ورا الصندوق (زي دواير طريق المستويات وهي بتتحدّث) ميبانش ولا يتحرك قدام العين */
+.cer{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 </style>
 </head>
 <body>
@@ -2906,7 +2911,7 @@ function grpTabs(name){for(const [g,list] of Object.entries(GRP)){if(!list.some(
 
 /* ====== كروت القوة ====== */
 const SOLOSVG=`<svg viewBox="0 0 48 48" class="solosvg" aria-hidden="true"><defs><linearGradient id="sog1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="sog2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="none" stroke="url(#sog1)" stroke-width="2.5" stroke-dasharray="4 3" opacity=".55"/><circle cx="24" cy="18" r="7.5" fill="url(#sog1)"/><path d="M10.5 38c1.6-7.2 7-11.5 13.5-11.5S35.9 30.8 37.5 38c-3.6 3-8.3 4.6-13.5 4.6S14.1 41 10.5 38z" fill="url(#sog1)"/><path d="M37 5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="url(#sog2)"/></svg>`;
-const CARDS={freeze:['❄️','تجميد الوقت','الوقت يقف 10 ثواني',40],time:['⏱','وقت إضافي','+20 ثانية',30],swap:['🔄','تبديل الحرف','حرف أو سؤال جديد',60],reveal:['💡','كشف إجابة','يكتبلك إجابة صح',50],double:['✖️2','دبل النقط','نقطك ×2',80]};
+const CARDS={freeze:['❄️','تجميد الوقت','الوقت يقف 10 ثواني',40],time:['⏱','وقت إضافي','+20 ثانية',30],swap:['🔄','تبديل الحرف','حرف أو سؤال جديد',60],reveal:['💡','كشف إجابة','يكتبلك إجابة صح',50],double:['×2','دبل النقط','نقطك ×2',80]};
 let CUR=null;
 const cardsBar=()=>{const own=Object.keys(CARDS).filter(k=>(P.cards||{})[k]>0);
   return`<div class="cards" id="cbar">${own.length?own.map(k=>`<button type="button" class="pcard" data-act="usecard" data-arg="${k}" title="${CARDS[k][1]}: ${CARDS[k][2]}" aria-label="${CARDS[k][1]}"><span dir="ltr">${CARDS[k][0]}</span><small>${({freeze:'تجميد',time:'+20 ث',swap:'تبديل',reveal:'كشف',double:'دبل',shield:'درع',spy:'جاسوس',secret:'همسة',freezeOpp:'جمّد الخصم',rewind:'آلة الزمن'})[k]||CARDS[k][1].split(' ')[0]}</small><i>${P.cards[k]}</i></button>`).join(''):`<span class="small mute">مفيش كروت قوة. اشتريها من 🛍 المتجر</span>`}</div>`};
