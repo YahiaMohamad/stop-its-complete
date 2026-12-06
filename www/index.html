@@ -1787,6 +1787,8 @@ body.milth .qq .row>div{min-width:0}
 :root[data-dark] .gsin{background:#131314;color:#e3e3e3;border-color:#8e918f}
 .gacc img{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover}
 .orl{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--mute);font-size:13px}.orl:before,.orl:after{content:'';flex:1;height:1px;background:color-mix(in srgb,var(--ink) 15%,transparent)}
+
+.tsug{display:flex;flex-direction:column;gap:8px;margin-top:4px}.tsug .sug{font-size:14px;align-self:flex-start}.tsugb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tsugb .btn{margin:0;min-height:40px}
 </style>
 </head>
 <body>
@@ -3303,7 +3305,7 @@ function tHint(c){if(!G||G.mode!=='train')return;const i=G.cats.indexOf(c),L=Lof
   G.hint=G.hint||{};const used=Object.values(G.ans[G.r][0]||{}).map(key);const pick=w.filter(x=>!used.includes(key(x)));
   if(!pick.length){box.innerHTML='<span class="small mute">مفيش اقتراح للخانة دي، أي كلمة بالحرف تنفع</span>';return}
   const x=pick[Math.floor(Math.random()**1.5*Math.min(pick.length,40))];nbAdd(x,c,L);G.hint[c]=(G.hint[c]||0)+1;bump('trainHints');
-  setTimeout(()=>{try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},50);box.innerHTML=`<span class="sug">💡 إجابة نموذجية: <b>${esc(x)}</b></span> <button type="button" class="lnk" data-act="tuse" data-arg="${i}|${esc(x)}">اكتبها</button> <button type="button" class="lnk" data-act="thint" data-arg="${esc(c)}">غيرها</button>`}
+  setTimeout(()=>{try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},50);box.innerHTML=`<div class="tsug"><span class="sug">💡 إجابة نموذجية: <b>${esc(x)}</b></span><div class="tsugb"><button type="button" class="btn y sm" data-act="tuse" data-arg="${i}|${esc(x)}">✍️ اكتبها</button><button type="button" class="btn g sm" data-act="thint" data-arg="${esc(c)}">🔄 غيرها</button></div></div>`}
 
 /* ====== الإطارات حسب أيام اللعب ====== */
 const FRAMES=[[1,'فضي','silver',50],[24,'برونزي','bronze',150],[40,'ذهبي','gold',250],[56,'ألماسي','diamond',400],[80,'زمردي','emerald',600],[112,'ياقوتي','ruby',800],[144,'بلاتيني','platinum',1000],[192,'نيزكي','meteor',1500],[240,'غبار النجوم','stardust',2000],[292,'ستوبيوم الأسطوري','stopium',3000]];
