@@ -4822,7 +4822,7 @@ async function gLogin(onb){if(GBUSY)return;if(!navigator.onLine)return toast('م
   try{const fb=await fbBase(),auth=fb.auth();let user=null,tok=null;
     if(isNat()){const SL=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SocialLogin;if(!SL){toast('نزّل آخر نسخة من اللعبة (APK) عشان الدخول بجوجل يشتغل');return}
       const cid=await gCid();if(!cid){toast('الدخول بجوجل لسه متفعّلش في السيرفر، جرّب بعدين');return}
-      await SL.initialize({google:{webClientId:cid,mode:'online'}});const r=await SL.login({provider:'google',options:{scopes:['email','profile']}});tok=r&&r.result&&(r.result.idToken||(r.result.credential&&r.result.credential.idToken));if(!tok)throw new Error('notoken')}
+      await SL.initialize({google:{webClientId:cid,mode:'online'}});const r=await SL.login({provider:'google',options:{}});/* من غير scopes: الإضافي منها محتاج تعديل في MainActivity وكان سبب فشل الدخول */tok=r&&r.result&&(r.result.idToken||(r.result.credential&&r.result.credential.idToken));if(!tok)throw new Error('notoken')}
     const prov=new fb.auth.GoogleAuthProvider(),cred=tok?fb.auth.GoogleAuthProvider.credential(tok):null;
     try{const cu=auth.currentUser;if(cu&&cu.isAnonymous)user=(cred?await cu.linkWithCredential(cred):await cu.linkWithPopup(prov)).user;else user=(cred?await auth.signInWithCredential(cred):await auth.signInWithPopup(prov)).user}
     catch(e){if(/credential-already-in-use|email-already-in-use|provider-already-linked/.test(e.code||'')){user=(await auth.signInWithCredential(e.credential||cred)).user}else throw e}
@@ -4836,7 +4836,7 @@ async function gLogin(onb){if(GBUSY)return;if(!navigator.onLine)return toast('م
     if(onb){if(!d){const nm=$('#nm');if(nm&&!nm.value)nm.value=String(P.gacc.name||'').split(' ')[0].slice(0,18);toast('✅ دخلت بجوجل — اختار اسمك وابدأ، وتقدمك هيتحفظ على حسابك')}return}
     await gSave(1);toast('✅ دخلت بحساب جوجل وتقدمك اتحفظ');if(SCR==='backup')keep(backup)}
   catch(e){const m=String(e&&(e.code||e.message||e)||'');console.warn('[google]',m);
-    if(/cancel|12501|popup-closed|user.?cancel|dismiss/i.test(m))toast('اتلغى');else if(/operation-not-allowed|configuration|10:|developer|invalid-credential|unauthorized/i.test(m))toast('الدخول بجوجل لسه مش متظبط في السيرفر — جرّب بعدين');else toast('معرفتش أدخل بجوجل، جرّب تاني')}
+    if(/cancel|12501|popup-closed|user.?cancel|dismiss/i.test(m))toast('اتلغى');else if(/operation-not-allowed|configuration|10:|developer|invalid-credential|unauthorized/i.test(m))toast('الدخول بجوجل لسه مش متظبط في السيرفر — جرّب بعدين');else toast('معرفتش أدخل بجوجل، جرّب تاني ('+m.slice(0,60)+')')}
   finally{GBUSY=0;gBtnBusy(0)}}
 function gBtnBusy(b){document.querySelectorAll('.gsin').forEach(x=>{x.disabled=!!b;x.classList.toggle('busy',!!b)})}
 let GSV=0,GLAST='';
