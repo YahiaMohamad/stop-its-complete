@@ -1429,6 +1429,12 @@ button.srw:active{background:var(--tint)}
 .wdr.tp0 .wdt{border-color:color-mix(in srgb,#3b82f6 45%,var(--line))}.wdr.tp1 .wdt{border-color:color-mix(in srgb,#ec4899 45%,var(--line))}
 .wddfin{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;padding:10px;border-radius:16px;background:var(--tint)}.wddfin b{font-size:18px}.wddfin span{font:28px Lalezar,LalezarL,Cairo}
 .wdhelps[hidden]{display:none!important}
+/* خط كبير أو شاشة قصيرة: المساعدات والكيبورد أصغر عشان اللوحة متستخباش وراهم */
+html.fs2 .wdhb,html.fs3 .wdhb{padding:5px 6px!important;min-height:0!important;gap:4px!important}html.fs2 .wdhb>span,html.fs3 .wdhb>span{font-size:16px!important;width:26px!important;height:26px!important}
+html.fs2 .wdhb b,html.fs3 .wdhb b,html.fs2 .wdhb small,html.fs3 .wdhb small{font-size:10.5px!important;line-height:1.15!important;white-space:nowrap}
+html.fs2 .wdk,html.fs3 .wdk{font-size:18px!important}
+@media (max-height:820px){.wdk{height:40px!important}.wdhelps{margin-bottom:6px!important}.wdhb{padding-block:5px!important}}
+
 /* وإنت بتكتب: الهيدر يصغر عشان الخانة تبان */
 body.typing .ph .small,body.typing .playhead .opps{display:none}
 body.typing .playhead{padding:4px 0 6px}
@@ -2761,6 +2767,8 @@ function onIncoming(conn){
     else if(m.kind==='ping'){if(P.frLost&&Date.now()-P.frLost<60*864e5&&fidOk(String(m.id||''))&&!P.fr.some(f=>f.id===m.id))addFriendAuto(m.name,String(m.id),m.avatar,'رجع لقائمة أصدقائك ✓');try{conn.send({t:'pong',ph:P.photo&&P.phs||'',avatar:P.avatar,frame:curFrame(),busy:!!(G&&G.playing)})}catch(e){}setTimeout(()=>{try{conn.close()}catch(e){}},900)}
     else if(m.kind==='chalnote'){onChalNote(m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='invite'){if(G&&G.playing){conn.send({t:'deny',why:P.name+' في مباراة دلوقتي'});return setTimeout(()=>conn.close(),600)}
+      /* الاتنين بعتوا تحدي لبعض في نفس الوقت: واحد بس يبقى المضيف (عشان محدش يتحط ضيف غصب عنه) */
+      if(NET.inviting&&NET.invF&&NET.invF.f&&fidOk(String(m.id||''))&&NET.invF.f.id===m.id){if(String(P.id)<String(m.id)){try{conn.close()}catch(e){}return}try{NET.inviting.close()}catch(e){}NET.inviting=null;NET.invF=null;toast('⚔ '+str(m.name,18)+' كان بيتحداك في نفس اللحظة، دخلنا غرفته');return clientBind(conn)}
       ask(`${str(m.name,18)} بيتحداك! ⚔`,'عايز تدخل غرفته وتلعبوا دلوقتي؟',()=>clientBind(conn),'يلا','مش دلوقتي',()=>{conn.send({t:'deny',why:P.name+' مش فاضي دلوقتي'});setTimeout(()=>conn.close(),600)});{const cv=[...document.querySelectorAll('.cover.askc')].pop();if(cv){cv.classList.remove('askc');cv.classList.add('invc')}conn.on('close',()=>{if(cv&&cv.isConnected&&!NET.hostConn){cv.remove();toast('الدعوة اتلغت')}})}}
   });
 }
@@ -2866,7 +2874,7 @@ async function invite(i){
   const f=P.fr[+i];if(!f)return;
   try{await ensurePeer()}catch(e){return toast('مفيش اتصال، ابعتله تحدي بكود بدل كده')}
   if(NET.rm||!NET.host||!NET.inLobby)await createRoom();
-  const c=NET.peer.connect(PFX+f.id.replace('SC-','').toLowerCase(),{metadata:{kind:'invite',name:P.name},reliable:true});NET.inviting=c;
+  const c=NET.peer.connect(PFX+f.id.replace('SC-','').toLowerCase(),{metadata:{kind:'invite',name:P.name,id:P.id},reliable:true});NET.inviting=c;
   c.on('open',()=>{hostBind(c);toast('الدعوة وصلت لـ'+f.name+'، مستنيين رده')});
   setTimeout(()=>{if(NET.inviting===c){NET.inviting=null;if(!c.open){toast(f.name+' مش متاح دلوقتي');queueNote(NET.invF);NET.invF=null}}},12000);
 }
@@ -5439,6 +5447,10 @@ const ARENAM={id:'arena',ic:'🏁',n:'معركة السرعة',rules:['10 أسئ
  vars:[{n:'⚡ معركة السرعة',steps:[['الأسئلة','10 أسئلة، كل سؤال خانة وحرف.',TXC(['حيوان بحرف ف'])],['الأسرع','أول واحد يكتب إجابة صح ياخد النقطة، ولو غلطت جرّب تاني.',TXC(['⚡ +1'])],['المنافسين','من 2 لـ5 لاعبين ضد الكمبيوتر، وبالمستوى اللي تختاره.',TXC(['2','3','4','5'])]]}]};
 const UNIQM={id:'uniqhub',ic:'🧠',n:'دماغ تانية',rules:['جيم عادي بخانات وحرف، بس لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.','الكلمة السرية (لو فتحتها من الإعدادات): كل جولة فيها كلمة سرية في خانة، واللي يكتبها بالظبط ياخد +50.'],vars:[{n:'🧠 دماغ تانية',steps:[['القاعدة','لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',TXC(['قطة = قطة → 0'])],['فكّر مختلف','دوّر على إجابات محدش هيفكر فيها.',TXC(['قنفذ 🦔 → 10'])]]},
 {n:'🤫 الكلمة السرية',steps:[['شغّلها','من الإعدادات أو إعدادات أي جيم.',TXS('🤫 الكلمة السرية')],['+50','لو كتبت الكلمة السرية بالظبط في خانتها بتاخد 50 نقطة زيادة.',TXC(['🤫 +50'])]]}]};
+const MARAM={id:'marathon',ic:'🏃',n:'ماراثون الخانة',rules:['لعبة بخانة واحدة مفاجأة طول الماتش، وكل سؤال بحرف جديد.','⚡ سؤال ورا سؤال: 10 أسئلة، وأول واحد يجاوب صح ياخد النقطة.','📋 لوحة الماراثون: 8 خانات من نفس النوع مرصوصين تحت بعض، كل واحدة بحرف، وأول واحد يخلّص ويدوس «اتوبيس كومبليت» يوقّف الباقيين.','بتتلعب ضد الكمبيوتر، وأونلاين مع صاحبك أو منافس عشوائي، وبلوتوث.','في 🎓 التدريب تقدر تختار الخانة والحروف بنفسك وتتمرن لوحدك.'],
+ vars:[{n:'🏃 ماراثون الخانة',steps:[['الخانة','كل ماتش خانة مفاجأة زي «أسماك» أو «ماركات».',TXC(['🐟 أسماك'])],['الحروف','كل سؤال أو كل سطر بحرف مختلف.',TXC(['ب','ق','م','ش'])],['الفوز','الأسرع ياخد النقطة، أو اللي يخلّص اللوحة الأول.',TXC(['🏆'])]]}]};
+const VOICEM={id:'voice',ic:'🎤',n:'الكتابة بالصوت',rules:['في أول أي لعبة فيها خانات هتلاقي زرار «🎤 فعّل الكتابة بالصوت».','فعّله مرة واحدة، وبعدها أي خانة تدوس عليها المايك بيسمع فيها على طول.','لو دوست على خانة تانية المايك بينقل لها لوحده.','تقدر تقفله في أي وقت من نفس الزرار، أو تخفي الزرار من الإعدادات.'],vars:[{n:'🎤 الكتابة بالصوت',steps:[['فعّل','دوس على زرار 🎤 في أول اللعبة.',TXC(['🎤 فعّل الكتابة بالصوت'])],['اتكلم','دوس على الخانة وقول الكلمة.',TXC(['🎤 … قطة'])]]}]};
+(function(){try{if(!MODES.some(m=>m.id==='marathon')){const k=MODES.findIndex(m=>m.id==='arena');MODES.splice(k>=0?k+1:MODES.length,0,MARAM)}if(!MODES.some(m=>m.id==='voice'))MODES.push(VOICEM);TUTGO.marathon=()=>marathon()}catch(e){}})();
 (function(){try{if(!MODES.some(m=>m.id==='arena')){const k=MODES.findIndex(m=>m.id==='friends');MODES.splice(k>=0?k+1:MODES.length,0,ARENAM)}if(!MODES.some(m=>m.id==='uniqhub')){const k=MODES.findIndex(m=>m.id==='arena');MODES.splice(k>=0?k+1:MODES.length,0,UNIQM)}
   MODES.forEach(m=>{const x=TX[m.id];if(x&&x.more)m.steps=(m.steps||[]).concat(x.more);if(x&&x.vars)m.vars=x.vars;
     if(m.vars){if(m.steps&&m.steps.length&&!m.vars.some(v=>v.base)){m.vars=[{n:'🧭 الأساسيات',steps:m.steps,base:1}].concat(m.vars)}m.steps=m.vars[0].steps}});
