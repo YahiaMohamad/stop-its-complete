@@ -42,6 +42,8 @@ const queue = rd('queue.json', {});        // c|k -> {c,d,w,how:[],ids:[],tries,
 const log = rd('log.json', []);
 const status = { at: new Date().toISOString(), sources: {}, got: 0, approved: 0, rejected: 0, pending: 0 };
 // كلمات اترفضت بمراجعة المطور (مش هتتعتمد تاني مهما اتبعتت)
+/* خانات مقفولة: قايمة ثابتة، البوت ميضيفش فيها أي كلمة */
+const CLOSED = new Set(['gov', 'country', 'capital']);
 const DENY = new Set(['city|' + key('قو'), 'gov|' + key('قو'), 'city|' + key('لبنان')]);
 const have = (d, w) => IDX[d] && IDX[d].has(key(w)) || (extra.words[d] || []).some(x => key(x) === key(w));
 
@@ -142,6 +144,7 @@ const okWord = w => /^[ء-ي٠-٩ ]{2,40}$/.test(norm(w)) && norm(w).split(' ').
 async function review(x) {
   const d = x.d, w = x.w;
   if (!okWord(w)) return { v: 'no', why: 'شكل الكلمة مش سليم' };
+  if (CLOSED.has(x.c) || CLOSED.has(d)) return { v: 'no', why: 'خانة مقفولة (قايمة ثابتة)' };
   if (DENY.has(x.c + '|' + key(w)) || DENY.has(d + '|' + key(w))) return { v: 'no', why: 'اترفضت بمراجعة يدوية' };
   if (have(d, w)) return { v: 'dup' };
   // اعتراض بشرح من اللاعب: الذكاء بيقرا الشرح ويتأكد بنفسه، وبيرد بسبب قصير بيظهر للاعب في الدفتر
@@ -150,7 +153,7 @@ async function review(x) {
   const [ai, wk, web, gs] = await Promise.all([judge(x.c, w), wikiEv(d, w), webEv(x.c, d, w), gSuggest(w)]);
   const votes = x.ids.length, ev = wk + (web >= 2 ? 1 : 0) + (web >= 4 ? 1 : 0);
   const why = `ذكاء:${ai === null ? '—' : ai ? '✓' : '✗'} مصادر:${wk} نت:${web} جوجل:${gs ? '✓' : '—'} لاعيبة:${votes}`;
-  if (ai === true && (ev >= 1 || gs || votes >= 2)) return { v: 'yes', why };
+  if (ai === true && (ev >= 1 || (gs && votes >= 2) || votes >= 3)) return { v: 'yes', why };
   if (ai === true && x.tries >= 2) return { v: 'yes', why: why + ' (الذكاء وافق تاني مرة)' };
   // من غير ذكاء: لازم مصدر منظّم (ويكي بيانات/ويكيبيديا/ويكاموس) يأكد نوع الكلمة؛ البحث العام لوحده مش كفاية
   if (ai === null && (wk >= 2 || (wk >= 1 && (web >= 2 || votes >= 2 || x.tries >= 2)))) return { v: 'yes', why: why + ' (من غير ذكاء)' };
@@ -173,12 +176,13 @@ async function review(x) {
   }
   status.got = inbox.length;
   // الكلمات المعتمدة في شيت جوجل (الذكاء الاصطناعي هناك وافق عليها، أو المطور)
-  try { const sw = await sheetIn(); let n = 0; for (const c in sw) { const d = (CATS[c] || {}).d; if (!d || !D[d]) continue; for (const k of sw[c]) { if (!have(d, k)) { (extra.words[d] = extra.words[d] || []).push(k); n++ } } } mark('appsscript', true, n + ' كلمة جديدة من الشيت') } catch (e) { mark('appsscript', false, e.message) }
+  try { const sw = await sheetIn(); let n = 0; for (const c in sw) { const d = (CATS[c] || {}).d; if (!d || !D[d] || CLOSED.has(c) || CLOSED.has(d)) continue; for (const k of sw[c]) { if (!have(d, k)) { (extra.words[d] = extra.words[d] || []).push(k); n++ } } } mark('appsscript', true, n + ' كلمة جديدة من الشيت') } catch (e) { mark('appsscript', false, e.message) }
   // كلمات اترفضت زمان والذكاء كان واقف: ترجع تتراجع تاني مرة واحدة بالذكاء
   try { const RQ = new Set(rd('requeue.json', [])); let nq = 0;
     for (const e of log) { if (nq >= 40) break; if (e.v !== '❌' || !/ذكاء:—/.test(e.why || '') || !CATS[e.c]) continue; const rk = e.c + '|' + key(e.w); if (RQ.has(rk) || queue[rk]) continue; RQ.add(rk); const d = CATS[e.c].d; if (!d || have(d, e.w)) continue; queue[rk] = { c: e.c, d, w: e.w, how: [], ids: ['requeue'], tries: 0, first: Date.now() }; nq++ }
     wr('requeue.json', [...RQ]); status.requeued = nq } catch (e) { status.requeued = 'err ' + e.message }
   for (const d in extra.words) extra.words[d] = extra.words[d].filter(w => !DENY.has(d + '|' + key(w)));
+  for (const d of CLOSED) delete extra.words[d];
   const todo = Object.entries(queue).sort((a, b) => b[1].ids.length - a[1].ids.length).slice(0, 120);
   for (let i = 0; i < todo.length; i += 40) await aiBatch(todo.slice(i, i + 40).map(([k, x]) => x).filter(x => okWord(x.w) && !have(x.d, x.w)));
   for (const [k, x] of todo) {
