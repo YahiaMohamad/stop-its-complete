@@ -1131,7 +1131,7 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .pvbx .s{position:absolute;left:54px;top:18px;width:12px;height:44px;background:color-mix(in srgb,var(--b) 80%,#000);transform-origin:0 0;transform:skewY(-40deg)}
 .pvbx .l{position:absolute;left:2px;top:8px;width:56px;height:12px;border-radius:3px;background:linear-gradient(var(--a),var(--b));box-shadow:0 3px 6px rgba(0,0,0,.3)}
 .pvbx .l::after{content:'';position:absolute;left:23px;top:-9px;width:12px;height:10px;border:3px solid var(--r);border-radius:50% 50% 30% 30%}
-.pvpk{position:relative;width:54px;height:76px;border-radius:6px 6px 10px 10px;background:linear-gradient(115deg,var(--a),var(--b));box-shadow:inset 0 0 0 2px var(--r),0 8px 14px rgba(0,0,0,.35);display:grid;place-items:center;overflow:hidden}
+.pvpk{position:relative;width:54px;height:76px;border-radius:6px 6px 10px 10px;background:var(--ptn,linear-gradient(transparent,transparent)),linear-gradient(115deg,var(--a),var(--b));box-shadow:inset 0 0 0 2px var(--r),0 8px 14px rgba(0,0,0,.35);display:grid;place-items:center;overflow:hidden}
 .pvpk i{position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:p3foil 2.6s ease-in-out infinite}
 .pvpk b{font-family:Lalezar,LalezarL;font-size:30px;color:var(--r)}
 .pvkb{display:flex;gap:4px}.pvkb span{width:26px;height:32px;border-radius:7px;display:grid;place-items:center;font-weight:900;color:var(--f);background:linear-gradient(var(--a),var(--b));box-shadow:0 3px 0 var(--s)}
@@ -1172,6 +1172,8 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .bsk .b3glow{background:radial-gradient(circle,#fff,var(--br) 35%,transparent 70%)!important}
 .psk .p3front,.psk .p3top{background:linear-gradient(115deg,color-mix(in srgb,var(--pb) 70%,#000) 0%,var(--pa) 35%,var(--pb) 75%,color-mix(in srgb,var(--pa) 60%,#fff) 100%)!important;box-shadow:inset 0 0 0 3px var(--pr),inset 14px 0 22px rgba(255,255,255,.18),inset -18px 0 26px rgba(0,0,0,.35)!important}
 .psk .p3logo{color:var(--pr)!important}
+.psk.ptn .p3front::after,.psk.ptn .p3top::after{content:'';position:absolute;inset:0;background:var(--ptn);border-radius:inherit;pointer-events:none;opacity:.9}
+.sitem.ex{box-shadow:inset 0 0 0 2px #f5c542,0 4px 0 #a16207,var(--sh1)}.sitem.ex.on{box-shadow:inset 0 0 0 3px #22c55e,0 6px 0 #14532d,0 0 22px rgba(34,197,94,.35)}.sex{position:absolute;top:8px;inset-inline-end:8px;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#fde047);color:#422006}
 .psk .p3back{background:linear-gradient(color-mix(in srgb,var(--pb) 40%,#000),var(--pb))!important}
 /* علامات صفّها */
 .gxem{font-size:34px;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
@@ -1562,7 +1564,7 @@ html.fs2 .lgrid,html.fs3 .lgrid{grid-template-columns:repeat(6,minmax(0,1fr))}ht
 .rmx.found .rmrad i{animation:none}.rmx.found .rmrad span{color:#facc15}
 .rmmsg{margin:0;font-weight:700;color:#e9d5ff;min-height:22px}
 .rmbx .btn.g{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
-.rmpk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rmpk .btn{font-size:14px;padding:10px 6px}
+.rmpk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rmpk .btn:first-child:nth-last-child(odd){grid-column:1/-1}.ggrid>.gcard:last-child:nth-child(odd){grid-column:1/-1}.rmpk .btn{font-size:14px;padding:10px 6px}
 .rmban{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:20px;cursor:pointer;color:#fff;text-align:start;font:inherit;background:linear-gradient(120deg,#4c1d95,#7c3aed 55%,#0891b2);box-shadow:0 8px 22px rgba(124,58,237,.35)}
 .rmban .rmbi{font-size:30px;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.16)}.rmban b{display:block;font-size:17px}.rmban small{opacity:.85}
 .rmban .rmlive{margin-inline-start:auto;flex:none}
@@ -2413,7 +2415,7 @@ function playHub(){const dd=P.daily[today()];
   <div class="shh"><h3>🔥 ألعاب سريعة</h3><small class="shs">دقيقة أو اتنين</small></div><div class="ggrid">
    ${G('gx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}${G('wordle','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','خمّن الكلمة','#6366f1')}
    ${G('chain','','🔗','السلسلة','أطول '+((P.st||{}).chainBest||0),'#10b981')}${G('lightning','','⚡','سرعة البرق','أعلى '+((P.st||{}).lightBest||0),'#eab308')}
-   ${G('arena','','🏁','معركة السرعة','أول واحد يجاوب','#e11d48')}${G('uniqhub','','🧠','دماغ تانية','المكرر = صفر','#7c3aed')}${P.kids?'':G('rescue','','🆘','أنقذه!',SCN.length+' نوع خطر','#f43f5e')}${G('genie','','🧞','الجني','كلمات بأي حرف','#a855f7')}</div>
+   ${G('arena','','🏁','معركة السرعة','أول واحد يجاوب','#e11d48')}${G('uniqhub','','🧠','دماغ تانية','المكرر = صفر','#7c3aed')}${P.kids?'':G('rescue','','🆘','أنقذه!',SCN.length+' نوع خطر','#f43f5e')}${G('marathon','','🏃','ماراثون الخانة','خانة واحدة وحروف كتير','#0d9488')}${G('genie','','🧞','الجني','كلمات بأي حرف','#a855f7')}</div>
   <div class="shh"><h3>🏆 تحديات وجوايز</h3><small class="shs">جوايز أكبر</small></div><div class="ggrid">
    ${G('journey','','🗺','رحلة الخريطة','⭐ '+jStars()+' · '+STAGES.length+' مدينة','#0891b2')}${G('mil','','💰','المليون',milPlays()>=milMax()?cdInline():'✅ فاضل '+(milMax()-milPlays()),'#ca8a04')}
    ${G('daily','','★','التحدي اليومي',dd!=null?cdInline():'✅ متاح دلوقتي','#7c3aed')}${G('season','','🏆','الموسم','تحديات وأفاتار','#c026d3')}</div>`,'playhub');
@@ -2442,7 +2444,7 @@ function setup(mode){
   ${mode==='local'||(mode==='mix'&&s.mixLoc)?`<div class="card"><h3 style="margin-bottom:6px">اللاعبين</h3><p class="small mute" style="margin-top:0">كل واحد يكتب اسمه. في دوره بس هيشوف الحرف، والباقيين ميعرفوش.</p>
    ${P.locals.map((f,i)=>`<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="av s">${i===0?avIn(P.avatar):AVS[(i+3)%AVS.length]}</span><input type="text" value="${esc(f)}" data-loc="${i}" maxlength="16" placeholder="اسم اللاعب ${i+1}" style="flex:1">${i>0?`<button class="btn g sm" data-act="delloc" data-arg="${i}" aria-label="حذف">✕</button>`:''}</div>`).join('')}
    ${P.locals.length<8?`<button class="btn g sm" data-act="addloc">+ إضافة لاعب</button>`:''}</div>`:''}
-  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['rmix','🎲 مود عشوائي'],['mix','🔀 منوّعات سريعة'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر'],['auction','🔨 المزاد'],['tug','🪢 شد الحبل']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس). الوقت والمستوى من شاشة بينجو و إكس أو.',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
+  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['rmix','🎲 مود عشوائي'],['mix','🔀 منوّعات سريعة'],['one','🏃 ماراثون الخانة'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر'],['auction','🔨 المزاد'],['tug','🪢 شد الحبل']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس). الوقت والمستوى من شاشة بينجو و إكس أو.',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.',one:'خانة مفاجأة واحدة طول الماتش، وكل سؤال بحرف جديد. أسرع واحد ياخد النقطة.'}[s.omode||'classic']}</p></div>`:''}
   ${['bots','local','teams','mix'].includes(mode)?`<div class="card"><h3 style="margin-bottom:8px">قواعد إضافية</h3><div class="chips"><button class="chip ${s.uniq?'on':''}" data-act="uniqtg">🧠 دماغ تانية: المكرر = صفر</button><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${['solo','journey'].includes(mode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${mode==='online'&&!DUELK.includes(s.omode||'classic')&&!['wd','xo','bingo'].includes(s.omode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
@@ -3850,7 +3852,11 @@ const h2hTxt=id=>{const h=(P.h2h||{})[id];if(!h||!(h.w+h.l+h.d))return'لسه م
 
 /* ====== معركة السرعة ====== */
 let SB=null;
-const SBN=10,DUELK=['speed','rescue','mix'];
+const SBN=10,DUELK=['speed','rescue','mix','one'];
+function oneCat(){const rec=(P.oneRec||[]);let best='animal',bn=0;for(let t=0;t<70;t++){const c=freshPick(dictCats(),wC);if(t<50&&rec.includes(c))continue;const n=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=4).length;if(n>=SBN+2){best=c;break}if(n>bn){bn=n;best=c}}
+  P.oneRec=[best].concat(rec.filter(x=>x!==best)).slice(0,10);return best}
+function oneQ(){const c=SB.oc||'animal',ul=SB.ul||(SB.ul=new Set());for(const k of [4,2,1]){const ls=LETTERS.filter(l=>!ul.has(l)&&wordsFor(c,l).length>=k&&(k<4||!HARD.includes(l)));if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));ul.add(L);return{c,L}}}return{c,L:rnd(LETTERS)}}
+const oneName=c=>'🏃 ماراثون «'+((catOf(c)||{}).name||'')+'»';
 function sbQ(kind,prev){if(kind==='chain'&&prev){const L=lastLetter(prev);if(L){for(let t=0;t<30;t++){const c=freshPick(dictCats(),c=>wC(c)*wQ(c,L));if(wordsFor(c,L).length>=4)return{c,L}}}}
   if(kind==='mix'){for(let t=0;t<40;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>wordsFor(c,l).length>=4&&(t>30||!qRecent(c,l)));if(ls.length)return{c,L:freshPick(ls,l=>wL(l)*wQ(c,l))}}}
   for(let t=0;t<40;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=6&&(t>30||!qRecent(c,l)));if(ls.length)return{c,L:freshPick(ls,l=>wL(l)*wQ(c,l))}}return{c:'animal',L:'س'}}
@@ -3861,16 +3867,21 @@ function uniqHub(){show(`<h2 style="margin-bottom:6px">🧠 دماغ تانية<
 function arena(){show(`<h2 style="margin-bottom:6px">🏁 معركة السرعة</h2><p class="small mute" style="margin-top:0">ضد الكمبيوتر، أو ضد لاعب عشوائي، أو تحدّى صاحبك.</p>
   <div class="card"><h3>⚡ معركة السرعة</h3><p class="small" style="margin:4px 0 10px">${SBN} أسئلة، كل سؤال خانة وحرف، وأول واحد يكتب إجابة صح ياخد النقطة. لو غلطت تقدر تحاول تاني.</p>
    <div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${P.set.diff===k?'on':''}" data-act="sbdiff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
-   <p class="small mute" style="margin:10px 0 6px">عدد اللاعبين:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="speed"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('speed')}</div></div>`,'arena')}
+   <p class="small mute" style="margin:10px 0 6px">عدد اللاعبين:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}|speed">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="speed"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('speed')}</div></div>`,'arena')}
+function marathon(){show(`<h2 style="margin-bottom:6px">🏃 ماراثون الخانة</h2><p class="small mute" style="margin-top:0">لعبة جديدة: خانة واحدة بس… وحروف كتير ورا بعض.</p>
+  <div class="card"><p class="small" style="margin:4px 0 10px">كل ماتش بنختار خانة مفاجأة (أسماك؟ ماركات؟ بلاد؟) وبعدين ${SBN} أسئلة، كل سؤال بحرف جديد في نفس الخانة. أول واحد يكتب إجابة صح ياخد النقطة.</p>
+   <div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${P.set.diff===k?'on':''}" data-act="onediff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
+   <p class="small mute" style="margin:10px 0 6px">ضد الكمبيوتر:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}|one">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="one"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('one','تحدّى صاحبك في الماراثون (أونلاين / بلوتوث)')}</div></div>`,'marathon')}
 function sbStart(online,ka){const kd=online?(DUELK.includes(P.set.omode)?P.set.omode:'speed'):(DUELK.includes(ka)?ka:'speed');SB={nt:!online&&kd==='rescue'&&!!P.set.rsnt,n:-1,total:kd==='rescue'?14:SBN,kind:kd,sc:(online&&NET.pendSc)||rnd(SCN).id,online,host:online?NET.host:true,scores:[],log:[],players:online?G0players():[{name:P.name,avatar:P.avatar,me:true}].concat(makeBots(+P.set.sbOpp||1,P.set.diff)),meI:0};
-  SB.scores=SB.players.map(()=>0);if(!online||NET.host)sbNext()}
+  SB.scores=SB.players.map(()=>0);if(kd==='one'&&(!online||NET.host))SB.oc=oneCat();if(!online||NET.host)sbNext()}
 const G0players=()=>[{name:P.name,avatar:P.avatar,photo:P.photo||'',id:P.id,me:true}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,photo:p.photo||'',ph:p.ph||'',id:p.id,cid:p.cid})));
-function sbNext(){clearTimeout(SB.tm);SB.n++;if(SB.n>=SB.total||SB.fin)return sbEnd();SB.used=SB.used||new Set();let q=sbQ(SB.kind,SB.prevW);for(let t=0;t<25&&SB.used.has(q.c+'|'+q.L);t++)q=sbQ(SB.kind,SB.prevW);SB.used.add(q.c+'|'+q.L);try{useMark(q.c,q.L)}catch(e){}SB.q=q;SB.win=null;SB.wrong={};
+const oneSpl=c=>show(`<div class="card center" style="margin-top:24px"><div class="sign pop" style="font-size:64px">🏃</div><p class="mute" style="margin:6px 0 2px">الخانة بتاعة الماراثون ده</p><h2 style="font-size:28px">${esc((catOf(c)||{}).name||'')}</h2><p class="small mute">${SBN} حروف ورا بعض… أسرع واحد ياخد النقطة</p></div>`,'sb');
+function sbNext(){clearTimeout(SB.tm);if(SB.kind==='one'&&SB.n===-1&&!SB.spl){SB.spl=1;if(!SB.oc)SB.oc=oneCat();oneSpl(SB.oc);if(SB.online)netAll({t:'sbspl',c:SB.oc});SB.tm=setTimeout(sbNext,2200);return}SB.n++;if(SB.n>=SB.total||SB.fin)return sbEnd();SB.used=SB.used||new Set();if(SB.kind==='one'&&!SB.oc)SB.oc=oneCat();let q=SB.kind==='one'?oneQ():sbQ(SB.kind,SB.prevW);for(let t=0;t<25&&SB.kind!=='one'&&SB.used.has(q.c+'|'+q.L);t++)q=sbQ(SB.kind,SB.prevW);SB.used.add(q.c+'|'+q.L);try{useMark(q.c,q.L)}catch(e){}SB.q=q;SB.win=null;SB.wrong={};
   if(SB.online)netAll({t:'sbq',n:SB.n,c:q.c,L:q.L});sbShow();SB.tm=SB.nt?0:setTimeout(()=>sbResolve(-1,''),20000);
   if(!SB.online)SB.players.forEach((p,i)=>{if(!p.bot)return;const know=Math.random()<p.acc;if(!know)return;const t=(1-p.acc)*14000+2500+Math.random()*5000;const ws=knownWords(q.c,q.L,p.acc);if(!ws.length)return;
     setTimeout(()=>{if(SB&&SB.n===q.n0&&SB.win==null)sbResolve(i,rnd(ws.slice(0,30)))},t)});SB.q.n0=SB.n}
-const KIND_T={speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات',rescue:'🆘 سباق الإنقاذ',mix:'🔀 منوّعات سريعة'};
-function sbHead(){const k=SB.kind||'speed';return k==='chain'?`🔗 سؤال ${SB.n+1} من ${SB.total} · الحرف هو آخر حرف من آخر كلمة اتقالت`:k==='rescue'?`🆘 أول واحد يوصل ${NEED} إجابات صح بينقذ نفسه · سؤال ${SB.n+1}`:k==='mix'?`🎲 سؤال ${SB.n+1} من ${SB.total} · خانة وحرف عشوائيين · أسرع واحد يكسب`:`سؤال ${SB.n+1} من ${SB.total} · أول واحد يجاوب صح ياخد النقطة`}
+const KIND_T={speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات',rescue:'🆘 سباق الإنقاذ',mix:'🔀 منوّعات سريعة',one:'🏃 ماراثون الخانة'};
+function sbHead(){const k=SB.kind||'speed';return k==='chain'?`🔗 سؤال ${SB.n+1} من ${SB.total} · الحرف هو آخر حرف من آخر كلمة اتقالت`:k==='rescue'?`🆘 أول واحد يوصل ${NEED} إجابات صح بينقذ نفسه · سؤال ${SB.n+1}`:k==='mix'?`🎲 سؤال ${SB.n+1} من ${SB.total} · خانة وحرف عشوائيين · أسرع واحد يكسب`:k==='one'?`${oneName(SB.q&&SB.q.c||SB.oc)} · سؤال ${SB.n+1} من ${SB.total} · نفس الخانة وحرف جديد كل سؤال`:`سؤال ${SB.n+1} من ${SB.total} · أول واحد يجاوب صح ياخد النقطة`}
 function sbScene(){if(SB.kind!=='rescue')return'';const sc=SCN.find(x=>x.id===SB.sc)||SCN[0],opp=Math.max(0,...SB.scores.filter((x,i)=>i!==SB.meI)),mine=SB.scores[SB.meI]||0;
   return`<div class="card" style="padding:8px"><div class="scene"><svg viewBox="0 0 300 180" class="scn">${sc.f(Math.min(5,opp),'play')}</svg></div><div class="row sp" style="margin-top:6px"><span>إنقاذك: ${'🟢'.repeat(Math.min(mine,NEED))}${'⚪'.repeat(Math.max(0,NEED-mine))}</span><span class="small mute">الخطر بيقرب كل ما صاحبك يجاوب</span></div></div>`}
 function sbShow(){if(!SB||!SB.q)return;const q=SB.q,canPlay=SB.win==null;
@@ -3905,11 +3916,12 @@ function sbEnd(){clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',sc
   show(`<div class="card center"><h2 style="color:${won?'var(--ok)':'var(--red)'}">${SB.kind==='rescue'?(won?'🆘 أنقذت نفسك وكسبت!':me===top?'تعادل!':'ملحقتش… صاحبك سبقك'):(won?'⚡ كسبت المعركة!':me===top?'تعادل!':'خسرت المعركة')}</h2>
   <ol class="lb" style="text-align:start;margin-top:10px">${order.map((o,k)=>`<li class="${o.i===SB.meI?'me':''}"><span class="n">${k+1}</span><span class="av s">${avIn(o.p.avatar)}</span><b style="flex:1">${esc(o.p.name)}</b><b>${o.s}</b></li>`).join('')}</ol>
   <p>+${me*5+(won?20:0)} عملة</p>${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
-  <div class="grid2">${SB.online?(NET.host?`<button class="btn y" data-act="lobbyback">جولة جديدة</button>`:'')+`<button class="btn g" data-act="leave">خروج</button>`:`<button class="btn y" data-act="sbgo" data-arg="${SB.players.length-1}">معركة تانية</button><button class="btn g" data-act="arena">معركة السرعة</button>`}</div>${SB.online?'':frBtn('speed')}</div>`,'sbend');}
+  <div class="grid2">${SB.online?(NET.host?`<button class="btn y" data-act="lobbyback">جولة جديدة</button>`:'')+`<button class="btn g" data-act="leave">خروج</button>`:(SB.kind==='one'?`<button class="btn y" data-act="sbgo" data-arg="${SB.players.length-1}|one">ماراثون تاني</button><button class="btn g" data-act="marathon">الماراثون</button>`:`<button class="btn y" data-act="sbgo" data-arg="${SB.players.length-1}|${SB.kind||'speed'}">معركة تانية</button><button class="btn g" data-act="arena">معركة السرعة</button>`)}</div>${SB.online?'':frBtn(SB.kind==='one'?'one':'speed')}</div>`,'sbend');}
 function sbHostMsg(conn,d){if(!SB||!SB.online)return false;if(d.t!=='sba'&&d.t!=='sbobj')return false;const i=SB.players.findIndex(p=>p.cid===conn.peer);if(i>0&&d.n===SB.n){if(d.t==='sbobj'){if(SB.win==null)sbResolve(i,str(d.a,30))}else sbTry(i,str(d.a,30))}return true}
 function sbClientMsg(d){
   if(d.t==='sbstart'){SB={n:-1,total:+d.total||SBN,kind:DUELK.includes(d.kind)?d.kind:'speed',sc:str(d.sc,12),online:true,host:false,players:(d.players||[]).map((p,j)=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:'',photo:j===(+d.you||1)?(P.photo||''):(phOk(p.ph)?p.ph:'')})),meI:+d.you||1,log:[]};SB.scores=SB.players.map(()=>0);addRecent(SB.players.filter((p,i)=>i!==SB.meI));show(`<div class="card center" style="margin-top:20px"><h2>${KIND_T[DUELK.includes(d.kind)?d.kind:'speed']}</h2><p>استعد…</p></div>`,'sb');return true}
   if(!SB)return false;
+  if(d.t==='sbspl'){SB.oc=str(d.c,30);oneSpl(SB.oc);return true}
   if(d.t==='sbq'){SB.n=+d.n;SB.q={c:str(d.c,30),L:str(d.L,1)};SB.win=null;sbShow();return true}
   if(d.t==='sbno'&&d.n===SB.n){const m=$('#sbm'),a=str(d.a,30),n=d.n;if(m){m.innerHTML=`<span class="st no">✕ ${a?'«'+esc(a)+'» ':''}${esc(str(d.why,40))}</span>${d.obj&&a?` <button type="button" class="lnk objb" id="sbobj">✋ اعتراض</button>`:' جرّب تاني'}`;const b=$('#sbobj');if(b)b.onclick=()=>sbObj(a,n,b)}const x=$('#sbi');if(x)x.focus({preventScroll:true});return true}
   if(d.t==='sbw'&&d.n===SB.n){SB.win=+d.i;SB.ww=str(d.w,30);SB.scores=(d.scores||SB.scores).map(x=>+x||0);SB.log.push(SB.win>=0?`${SB.players[SB.win].name}: ${SB.ww}`:'⏰');sbShow();return true}
@@ -4031,7 +4043,7 @@ function boxFX(o){const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''))
     fxAt(2350+pits.length*140,()=>{st.classList.add('pfront');cls('gone')});fxAt(2950+pits.length*140,()=>d.classList.add('settle'));
     fxAt(3350+pits.length*140,()=>fxOut(d,o.title,o.html||pitsTxt(o.items),o.btns))};
   fxAt(620,()=>cls('s1'));fxAt(1250,open);d.addEventListener('click',open)}
-function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));{const k=eqd('pack');if(P.eq&&P.eq.pack&&P.eq.pack!=='classic'){d.classList.add('psk');d.style.cssText+=`;--pa:${k.a};--pb:${k.b};--pr:${k.r}`}}const st=d.querySelector('.stg');
+function cardFX(o){const d=fxShell('cd pk'+(o.rare?' big':''));{const k=eqd('pack');if(P.eq&&P.eq.pack&&P.eq.pack!=='classic'){d.classList.add('psk');d.style.cssText+=`;--pa:${k.a};--pb:${k.b};--pr:${k.r}`;if(k.pt&&PTN[k.pt]){d.classList.add('ptn');d.style.setProperty('--ptn',PTN[k.pt])}}}const st=d.querySelector('.stg');
   const it0=(o.items||[])[0]||{};const icon=it0.av?`<span class="av t-legend">${avIn(it0.av)}</span>`:(it0.ic||'🎁');
   st.insertAdjacentHTML('beforeend',`<div class="p3w"><div class="p3 ${o.rare?'rare':''}">
     <div class="p3back"><i class="p3edge"></i></div><div class="p3mouth"></div><div class="p3glow"></div>
@@ -4424,7 +4436,7 @@ function profile(){
   const cs=Object.entries(P.cS).filter(([,s])=>s.t>=3).map(([c,s])=>[c,s.k/s.t,s.t,s.n?s.ms/s.n:0]);const srt=cs.slice().sort((a,b)=>b[1]-a[1]||(a[3]||9e9)-(b[3]||9e9)||b[2]-a[2]);const half=Math.ceil(srt.length/2);const easy=srt.slice(0,Math.min(5,half));const hard=srt.slice(half).reverse().filter(x=>x[1]<1||x[3]>0).slice(0,5);const allOk=cs.length&&cs.every(x=>x[1]===1);
   const ls=Object.entries(P.lS).filter(([,s])=>s.g>=2).map(([l,s])=>[l,s.p/s.g]).sort((a,b)=>b[1]-a[1]);
   const modes={};(P.history||[]).forEach(h=>modes[h.m]=(modes[h.m]||0)+1);const fav=Object.entries(modes).sort((a,b)=>b[1]-a[1])[0];
-  const MN={speed:'معركة السرعة',solo:'ضد الوقت',bots:'ضد الكمبيوتر',local:'مع الصحاب',online:'أونلاين',daily:'التحدي اليومي',chal:'تحدي بكود',journey:'الرحلة',mix:'العشوائي',teams:'الفرق',train:'التدريب'};
+  const MN={one:'ماراثون الخانة',rescue:'أنقذه',speed:'معركة السرعة',solo:'ضد الوقت',bots:'ضد الكمبيوتر',local:'مع الصحاب',online:'أونلاين',daily:'التحدي اليومي',chal:'تحدي بكود',journey:'الرحلة',mix:'العشوائي',teams:'الفرق',train:'التدريب'};
   const vs=Object.entries(DIFF).map(([k,v])=>{const s=(P.vsLvl||{})[k]||{w:0,l:0,d:0};return[v[0],s]});
   const best=Math.max(0,...(P.history||[]).map(h=>+h.s||0)),uq=(P.st||{}).unique||0;
   const titles=[...new Set(LV.slice(0,L.n).map(x=>x[1]))].concat(P.ach.map(achName).filter(Boolean).slice(-10));
@@ -4502,7 +4514,7 @@ const A={
     ask('تغيّر اسمك لـ«'+n+'»؟','مش هتقدر تغيّره تاني قبل 14 يوم، واسمك القديم هيتسجل في سجل أسمائك.',()=>{P.oldNames=P.oldNames||[];P.oldNames.unshift({n:P.name,d:today()});P.name=n;P.nameAt=Date.now();if(P.locals[0]!==undefined)P.locals[0]=n;save();profile();toast('الاسم اتغير ✓')},'غيّر')},
   pickav:a=>{P.avatar=a;P.photo='';save();keep(SCR==='avatars'?avatars:SCR==='cages'?cages:profile)},
   arena,boxes,clan:()=>clanScreen(),openbox:()=>openBox(),
-  sbdiff:k=>{P.set.diff=k;save();keep(arena)},sbgo:n=>{P.set.sbOpp=+n||1;save();sbStart(false,SB&&!SB.online?SB.kind:'speed')},uniqgo:m=>{P.set.uniq=true;save();setup(m)},
+  sbdiff:k=>{P.set.diff=k;save();keep(arena)},marathon:()=>marathon(),onediff:k=>{if(!DIFF[k])return;P.set.diff=k;save();keep(marathon)},sbgo:a=>{const[n,k]=String(a).split('|');P.set.sbOpp=+n||1;save();sbStart(false,k||'speed')},uniqgo:m=>{P.set.uniq=true;save();setup(m)},
   omode:m=>{P.set.omode=m;save();keep(()=>setup('online'))},uniqtg:()=>{P.set.uniq=!P.set.uniq;save();keep(()=>setup(MODE))},secrettg:()=>{P.set.secret=!P.set.secret;save();keep(()=>setup(MODE))},secretset:()=>{P.set.secret=!P.set.secret;save();toast(P.set.secret?'🤫 الكلمة السرية اتفتحت':'🤫 الكلمة السرية اتقفلت');keep(settings)},
   clanmake:()=>clanMake(),copyclan:()=>copy(P.clan.id),
   clanreq:()=>{const c=($('#clc').value||'').trim().toUpperCase();const o=c.split('-')[0];if(!/^[A-Z0-9]{4,8}-[A-Z0-9]{2,4}$/.test(c))return toast('الكود شكله XXXXXX-ABC');clanSend('SC-'+o,{kind:'clan_req',cid:c});toast('📨 طلبك اتبعت لصاحب العشيرة')},
@@ -4625,7 +4637,7 @@ function rights(){const C=`<svg class="dcor" viewBox="0 0 80 80" aria-hidden="tr
 
 /* ====== الأصدقاء: متصل / أفاتار / تحدي ====== */
 const FPRES={};
-const MODEN={wd:'🧩 مبارزة حزّر فزّر',xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🔀 منوّعات سريعة',rmix:'🎲 مود عشوائي (كل خانة بحرف)',auction:'🔨 مزاد الكلمات',tug:'🪢 شد الحبل'};
+const MODEN={wd:'🧩 مبارزة حزّر فزّر',xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🔀 منوّعات سريعة',one:'🏃 ماراثون الخانة',rmix:'🎲 مود عشوائي (كل خانة بحرف)',auction:'🔨 مزاد الكلمات',tug:'🪢 شد الحبل'};
 const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkmlx]:\d{1,2}$/.test(a));
 function ago(t){if(!t)return'';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return`من ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return`من ${h} ساعة`;const d=Math.round(h/24);return d===1?'امبارح':`من ${d} يوم`}
 function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst off"><i></i>آخر ظهور ${ago(f.seen)}</span>`:`<span class="pst unk"><i></i>بيتأكد…</span>`;
@@ -4773,7 +4785,8 @@ Object.assign(A,{
     if(kind==='chain'){CH.vs={diff:d,bot:botChain(d)};CH.nt=!!P.set.chnt;chNext('🤖 ضد الكمبيوتر ('+DIFF[d][0]+'): مين سلسلته أطول')}
     else if(kind==='rescue'){P.set.sbOpp=1;save();sbStart(false,'rescue')}
     else if(kind==='speed'){ltVs=d;ltStart()}
-    else if(kind==='mix'){P.set.sbOpp=1;save();sbStart(false,'mix')}}});
+    else if(kind==='mix'){P.set.sbOpp=1;save();sbStart(false,'mix')}
+    else if(kind==='one'){P.set.sbOpp=1;save();sbStart(false,'one')}}});
 
 Object.assign(A,{
   hmode:k=>{if(!['solo','online','bot'].includes(k))return;P.set.hm=k;save();const f={chain:chain,rescue:rescue,light:lightning}[SCR];if(f)keep(f)},
@@ -5625,6 +5638,9 @@ const WSK={
  emerald:{n:'زمرد ملكي',t:'e',p:1500,seg:['#064e3b','#10b981','#065f46','#a7f3d0'],rim:['#ecfdf5','#34d399','#065f46','#fbbf24'],bulb:'#d1fae5',hub:['#fef3c7','#10b981','#064e3b'],cls:'wgem'},
  void:{n:'فولاذ الفراغ',t:'l',p:3000,seg:['#1e1b4b','#475569','#312e81','#94a3b8'],rim:['#e2e8f0','#64748b','#0f172a','#a5b4fc'],bulb:'#c7d2fe',hub:['#e0e7ff','#6366f1','#1e1b4b'],cls:'wvoid'},
  orichal:{n:'أوريكالكوم الأطلنطي',t:'m',p:6000,seg:['#7f1d1d','#f97316','#9a3412','#fde047'],rim:['#fff7ed','#fb923c','#7c2d12','#fde047'],bulb:'#fef08a',hub:['#fef9c3','#f97316','#7c2d12'],cls:'wfire'},
+ candy:{n:'حلاوة المولد',t:'e',p:2200,ex:1,seg:['#ec4899','#fff1f2','#f43f5e','#a7f3d0'],rim:['#fff1f2','#f472b6','#9d174d','#fbcfe8'],bulb:'#ffffff',hub:['#fff1f2','#ec4899','#9d174d']},
+ pharaoh:{n:'دهب فرعوني',t:'l',p:4500,ex:1,seg:['#1e3a8a','#fbbf24','#0f766e','#fde68a'],rim:['#fef3c7','#d97706','#78350f','#fbbf24'],bulb:'#fff7d6',hub:['#fde68a','#1e3a8a','#78350f'],cls:'wgem'},
+ lantern:{n:'فانوس رمضان',t:'m',p:8000,ex:1,seg:['#14532d','#facc15','#7c2d12','#fde68a'],rim:['#fefce8','#eab308','#713f12','#facc15'],bulb:'#fef08a',hub:['#fef9c3','#16a34a','#713f12'],cls:'wfire'},
  nebula:{n:'قلب السديم',t:'x',p:12000,seg:['#4c1d95','#db2777','#1e3a8a','#06b6d4'],rim:['#f5d0fe','#c026d3','#1e40af','#22d3ee'],bulb:'#fdf4ff',hub:['#fdf4ff','#c026d3','#1e1b4b'],cls:'wneb'}};
 /* تأثيرات الإجابة الصح */
 const FXK={
@@ -5634,6 +5650,9 @@ const FXK={
  flame:{n:'لهب التنين',t:'e',p:1200,ic:'🔥',parts:['🔥','★'],col:['#f97316','#ef4444','#fde047'],n2:14,up:1},
  bolt:{n:'برق العاصفة',t:'l',p:2500,ic:'⚡',parts:['⚡','★'],col:['#facc15','#60a5fa','#fff'],n2:12,flash:'#bfdbfe'},
  emerald:{n:'شظايا الزمرد',t:'m',p:5000,ic:'💎',parts:['◆','◇','💎'],col:['#10b981','#34d399','#a7f3d0','#fbbf24'],n2:18,flash:'#a7f3d0'},
+ hearts:{n:'قلوب طايرة',t:'r',p:900,ex:1,ic:'💖',parts:['❤','♥','💖'],col:['#f43f5e','#ec4899','#fda4af'],n2:16,up:1},
+ lantern:{n:'فوانيس',t:'e',p:2000,ex:1,ic:'🏮',parts:['🏮','✦','★'],col:['#fbbf24','#f97316','#fde68a'],n2:12,up:1},
+ sand:{n:'رمال الأهرامات',t:'l',p:4000,ex:1,ic:'🔺',parts:['▲','◆','✦'],col:['#d97706','#fbbf24','#fde68a'],n2:18,flash:'#fde68a'},
  nova:{n:'سوبرنوفا',t:'x',p:10000,ic:'🌟',parts:['★','●','☆','◆'],col:['#f0abfc','#22d3ee','#fde047','#fff'],n2:28,flash:'#f5d0fe',ring:1}};
 /* شكل الصندوق والكيس */
 const BOXK={
@@ -5643,6 +5662,8 @@ const BOXK={
  emerald:{n:'خزنة الزمرد',t:'e',p:1800,a:'#10b981',b:'#064e3b',r:'#fbbf24'},
  void:{n:'تيتانيوم فضائي',t:'l',p:3500,a:'#64748b',b:'#0f172a',r:'#a5b4fc'},
  orichal:{n:'أوريكالكوم',t:'m',p:7000,a:'#f97316',b:'#7c2d12',r:'#fde047'},
+ candy:{n:'علبة حلويات',t:'e',p:2400,ex:1,a:'#f472b6',b:'#9d174d',r:'#fff1f2'},
+ pharaoh:{n:'تابوت فرعوني',t:'l',p:5000,ex:1,a:'#1e40af',b:'#0c1a4a',r:'#fbbf24'},
  nebula:{n:'صندوق المجرّة',t:'x',p:14000,a:'#c026d3',b:'#1e1b4b',r:'#22d3ee'}};
 const PACKK={
  classic:{n:'كلاسيك',t:'c',p:0,a:'#7b4bd6',b:'#c2185b',r:'#ffd54f'},
@@ -5651,6 +5672,11 @@ const PACKK={
  emerald:{n:'فويل الزمرد',t:'e',p:1800,a:'#059669',b:'#064e3b',r:'#fbbf24'},
  void:{n:'كيس النيزك',t:'l',p:3500,a:'#334155',b:'#020617',r:'#a5b4fc'},
  orichal:{n:'فويل الأوريكالكوم',t:'m',p:7000,a:'#ea580c',b:'#7f1d1d',r:'#fde047'},
+ stripe:{n:'كيس مقلّم',t:'r',p:1100,ex:1,a:'#f43f5e',b:'#7f1d1d',r:'#ffffff',pt:'stripe'},
+ dots:{n:'كيس منقّط',t:'r',p:1100,ex:1,a:'#0ea5e9',b:'#1e3a8a',r:'#fef08a',pt:'dots'},
+ check:{n:'كيس شطرنج',t:'e',p:2200,ex:1,a:'#334155',b:'#111827',r:'#facc15',pt:'check'},
+ zig:{n:'كيس زجزاج',t:'e',p:2200,ex:1,a:'#22c55e',b:'#14532d',r:'#dcfce7',pt:'zig'},
+ gold:{n:'كيس الدهب',t:'l',p:5000,ex:1,a:'#fbbf24',b:'#92400e',r:'#fff7d6',pt:'stars'},
  nebula:{n:'كيس السديم',t:'x',p:14000,a:'#9333ea',b:'#0e7490',r:'#f0abfc'}};
 /* علامات صفّها */
 const XOK={
@@ -5659,6 +5685,9 @@ const XOK={
  astro:{n:'نجمة وقمر',t:'r',p:700,x:'⭐',o:'🌙'},
  storm:{n:'برق وتلج',t:'e',p:1500,x:'⚡',o:'❄️'},
  royal:{n:'تاج وجوهرة',t:'l',p:3000,x:'👑',o:'💎'},
+ food:{n:'كشري وفول',t:'r',p:900,ex:1,x:'🍝',o:'🫘'},
+ sport:{n:'كورة وكاس',t:'e',p:1800,ex:1,x:'⚽',o:'🏆'},
+ egypt:{n:'هرم وجمل',t:'l',p:3500,ex:1,x:'🔺',o:'🐪'},
  cosmic:{n:'كوكب ومذنّب',t:'x',p:6000,x:'🪐',o:'☄️'}};
 /* ألوان كيبورد حزّر فزّر */
 const KBK={
@@ -5667,6 +5696,9 @@ const KBK={
  neon:{n:'نيون',t:'r',p:500,a:'#1e1b4b',b:'#0f172a',s:'#c026d3',f:'#f0abfc'},
  emerald:{n:'زمرد',t:'e',p:1000,a:'#059669',b:'#065f46',s:'#022c22',f:'#ecfdf5'},
  void:{n:'معدن فضائي',t:'l',p:2000,a:'#475569',b:'#1e293b',s:'#020617',f:'#f8fafc'},
+ mint:{n:'نعناع',t:'r',p:700,ex:1,a:'#d1fae5',b:'#a7f3d0',s:'#059669',f:'#064e3b'},
+ sunset:{n:'غروب النيل',t:'e',p:1400,ex:1,a:'#fb923c',b:'#ea580c',s:'#7c2d12',f:'#fff7ed'},
+ royal:{n:'أزرق ملكي',t:'l',p:2800,ex:1,a:'#2563eb',b:'#1e3a8a',s:'#0b1437',f:'#fef3c7'},
  orichal:{n:'أوريكالكوم',t:'m',p:4000,a:'#c2410c',b:'#7c2d12',s:'#431407',f:'#fff7ed'}};
 /* شعارات العشيرة */
 const CLK={
@@ -5676,6 +5708,8 @@ const CLK={
  emerald:{n:'تنين الزمرد',t:'e',p:3000,g:['#d1fae5','#047857'],e:'🐉'},
  void:{n:'فارس الفراغ',t:'l',p:6000,g:['#e0e7ff','#312e81'],e:'⚔️'},
  phoenix:{n:'عنقاء الأوريكالكوم',t:'m',p:12000,g:['#fef08a','#c2410c'],e:'🔥'},
+ pyramid:{n:'هرم الأجداد',t:'l',p:9000,ex:1,g:['#fef3c7','#b45309'],e:'🔺'},
+ bastet:{n:'قطة باستت',t:'m',p:15000,ex:1,g:['#dbeafe','#1e3a8a'],e:'🐈‍⬛'},
  crown:{n:'تاج السديم',t:'x',p:20000,g:['#f5d0fe','#7e22ce'],e:'👑'},
  sun:{n:'شمس المجرّة',t:'x',p:38000,g:['#fff7ed','#0e7490'],e:'☀️'}};
 /* مساعدات */
@@ -5716,7 +5750,7 @@ function okFX(el){try{const f=eqd('fx');if(!f.parts||!f.parts.length||!el||match
     p.style.cssText=`left:${cx}px;top:${cy}px;color:${f.col[i%f.col.length]};--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(f.up?-Math.abs(Math.sin(a)*d)-30:Math.sin(a)*d).toFixed(0)}px;--rt:${(Math.random()*540-270).toFixed(0)}deg;font-size:${12+Math.random()*12}px;animation-delay:${(Math.random()*.12).toFixed(2)}s`;
     document.body.appendChild(p);setTimeout(()=>p.remove(),1300)}}catch(e){}}
 /* ---- الصناديق اللي بتتشتري ---- */
-function skinPool(maxP,minT){const order='crelmx';const out=[];for(const k in SKINS)for(const id in SKINS[k]){const it=SKINS[k][id];if(it.p>0&&it.p<=maxP&&order.indexOf(it.t)>=order.indexOf(minT||'c')&&!P.own[k].includes(id))out.push([k,id])}return out}
+function skinPool(maxP,minT){const order='crelmx';const out=[];for(const k in SKINS)for(const id in SKINS[k]){const it=SKINS[k][id];if(!it.ex&&it.p>0&&it.p<=maxP&&order.indexOf(it.t)>=order.indexOf(minT||'c')&&!P.own[k].includes(id))out.push([k,id])}return out}
 function giveSkin(k,id){shopInit();if(!P.own[k].includes(id))P.own[k].push(id)}
 const SKN={wheel:'عجلة',fx:'تأثير',box:'صندوق',pack:'كيس',xo:'علامات',kb:'كيبورد',clan:'شعار'};
 function openShopBox(id){shopInit();const B=SHOPBOX[id];if(!B)return;if(P.coins<B.p)return toast(`محتاج ${B.p} عملة`);P.coins-=B.p;bump('boxesBought');
@@ -5745,7 +5779,8 @@ function buyCat(id){shopInit();const p=CPACK[id];if(!p)return;if(P.own.cat.inclu
   ask(`تفتح خانة «${p[1]}»؟`,`${p[2]} عملة · بقاموس خاص بيها وبتشتغل في كل الألعاب`,()=>{P.coins-=p[2];P.own.cat.push(id);if(!P.set.cats.includes(id))P.set.cats.push(id);bump('catsBought');save();drawMe();toast('🔓 اتفتحت خانة «'+p[1]+'»');keep(()=>shop(SHOPT))},'افتحها','لأ')}
 /* ---- رسومات المعاينة ---- */
 const wheelMini=s=>`<svg viewBox="-50 -50 100 100" class="pvw ${s.cls||''}"><circle r="48" fill="${s.rim[1]}"/><circle r="44" fill="${s.rim[2]}"/>${[...Array(12)].map((_,i)=>{const a0=(i*30-90)*Math.PI/180,a1=((i+1)*30-90)*Math.PI/180;return`<path d="M0 0L${(Math.cos(a0)*42).toFixed(1)} ${(Math.sin(a0)*42).toFixed(1)}A42 42 0 0 1 ${(Math.cos(a1)*42).toFixed(1)} ${(Math.sin(a1)*42).toFixed(1)}Z" fill="${s.seg[i%4]}"/>`}).join('')}${[...Array(12)].map((_,i)=>{const a=(i*30-75)*Math.PI/180;return`<circle cx="${(Math.cos(a)*46).toFixed(1)}" cy="${(Math.sin(a)*46).toFixed(1)}" r="1.8" fill="${s.bulb}"/>`}).join('')}<circle r="12" fill="${s.hub[1]}" stroke="${s.hub[2]}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" font-family="Lalezar,LalezarL" fill="${s.hub[2]}">ق</text></svg>`;
-const boxMini=(s,pack)=>pack?`<div class="pvpk" style="--a:${s.a};--b:${s.b};--r:${s.r}"><i></i><b>?</b></div>`:miniBox('',null).replace('class="mbx bsk bk-"',`class="mbx bsk" style="--ba:${s.a};--bb:${s.b};--br:${s.r}"`);
+const PTN={stripe:'repeating-linear-gradient(45deg,rgba(255,255,255,.24) 0 7px,transparent 7px 16px)',dots:'radial-gradient(circle,rgba(255,255,255,.4) 2.2px,transparent 2.8px) 0 0/13px 13px',check:'repeating-conic-gradient(rgba(255,255,255,.16) 0 25%,transparent 0 50%) 0 0/18px 18px',zig:'linear-gradient(135deg,rgba(255,255,255,.22) 25%,transparent 25%) -9px 0/18px 18px,linear-gradient(225deg,rgba(255,255,255,.22) 25%,transparent 25%) -9px 0/18px 18px',stars:'radial-gradient(circle,rgba(255,255,255,.7) 1.2px,transparent 1.8px) 0 0/16px 16px,radial-gradient(circle,rgba(255,255,255,.45) 1px,transparent 1.6px) 8px 8px/16px 16px'};
+const boxMini=(s,pack)=>pack?`<div class="pvpk" style="--a:${s.a};--b:${s.b};--r:${s.r}${s.pt?';--ptn:'+PTN[s.pt]:''}"><i></i><b>?</b></div>`:miniBox('',null).replace('class="mbx bsk bk-"',`class="mbx bsk" style="--ba:${s.a};--bb:${s.b};--br:${s.r}"`);
 const kbMini=s=>`<div class="pvkb" style="--a:${s.a};--b:${s.b};--s:${s.s};--f:${s.f}">${['ح','ز','ر'].map(x=>`<span>${x}</span>`).join('')}</div>`;
 const xoMini=s=>`<div class="pvxo"><span class="x">${s.x||'✕'}</span><span class="o">${s.o||'◯'}</span></div>`;
 function clanEmb(id,sz){const s=CLK[id];if(!s)return'';const g='cg'+id;return`<svg viewBox="0 0 100 110" width="${sz||64}" height="${(sz||64)*1.1}" class="cemb t-${s.t}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.g[0]}"/><stop offset="1" stop-color="${s.g[1]}"/></linearGradient></defs><path d="M50 4L92 18V52C92 78 72 96 50 106C28 96 8 78 8 52V18Z" fill="url(#${g})" stroke="${s.g[1]}" stroke-width="3"/><path d="M50 14L82 25V52C82 72 67 86 50 94C33 86 18 72 18 52V25Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>${'cmx'.includes(s.t)?'':`<path d="M30 10L50 0L70 10" fill="none" stroke="${s.g[0]}" stroke-width="3"/>`}<text x="50" y="66" text-anchor="middle" font-size="34">${s.e}</text></svg>`}
@@ -5753,7 +5788,7 @@ function clanEmb(id,sz){const s=CLK[id];if(!s)return'';const g='cg'+id;return`<s
 let SHOPT='hot';
 const SHOPTABS=[['hot','⭐','مميز'],['boxes','🎁','صناديق'],['boost','⚡','مساعدات'],['wheel','🎡','العجلات'],['fx','🌟','تأثيرات'],['box','📦','صناديق وأكياس'],['xo','❌⭕','صفّها'],['kb','⌨️','الكيبورد'],['clan','🛡','العشيرة'],['cats','🗂','خانات جديدة'],['av','🦊','الأفاتارات']];
 function skinCard(k,id){const it=SKINS[k][id],own=owns(k,id),on=P.eq[k]===id;const pv=k==='wheel'?wheelMini(it):k==='fx'?`<div class="pvfx f-${id}"><b>${it.ic}</b>${(it.parts||[]).slice(0,3).map((x,i)=>`<i style="--i:${i};color:${(it.col||['#fff'])[i%(it.col||['#fff']).length]}">${x}</i>`).join('')}</div>`:k==='box'?boxMini(it):k==='pack'?boxMini(it,1):k==='kb'?kbMini(it):k==='xo'?xoMini(it):clanEmb(id,64);
-  return`<button type="button" class="sitem t-${it.t} ${own?'own':''} ${on?'on':''}" data-act="buyskin" data-arg="${k}|${id}"><span class="stier">${TIERS[it.t][0]}</span><div class="spv">${pv}</div><b class="sname">${esc(it.n)}</b><span class="sbtn ${own?(on?'eq':'use'):''}">${on?'✓ مستخدم':own?'استخدم':it.p?`<i class="gem"></i>${it.p.toLocaleString('en')}`:'مجاني'}</span></button>`}
+  return`<button type="button" class="sitem t-${it.t} ${it.ex?'ex':''} ${own?'own':''} ${on?'on':''}" data-act="buyskin" data-arg="${k}|${id}"><span class="stier">${TIERS[it.t][0]}</span>${it.ex?'<span class="sex">✦ حصري</span>':''}<div class="spv">${pv}</div><b class="sname">${esc(it.n)}</b><span class="sbtn ${own?(on?'eq':'use'):''}">${on?'✓ مستخدم':own?'استخدم':it.p?`<i class="gem"></i>${it.p.toLocaleString('en')}`:'مجاني'}</span></button>`}
 function shopSec(t,sub,body){return`<div class="ssec"><div class="ssh"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div>${body}</div>`}
 function shop(t){shopInit();SHOPT=SHOPTABS.some(x=>x[0]===t)?t:SHOPT||'hot';const T=SHOPT;
   const grid=k=>`<div class="sgrid">${Object.keys(SKINS[k]).map(id=>skinCard(k,id)).join('')}</div>`;
@@ -5764,7 +5799,8 @@ function shop(t){shopInit();SHOPT=SHOPTABS.some(x=>x[0]===t)?t:SHOPT||'hot';cons
   const PWC={freeze:['#7dd3fc','#1e3a8a'],time:['#fcd34d','#9a3412'],swap:['#86efac','#14532d'],reveal:['#fde68a','#a16207'],double:['#f9a8d4','#831843'],shield:['#cbd5e1','#334155'],spy:['#c4b5fd','#2e1065'],secret:['#5eead4','#134e4a'],freezeOpp:['#a5f3fc','#155e75'],rewind:['#fdba74','#7c2d12']};
   const pcards=`<div class="pwgrid">${Object.entries(CARDS).map(([k,c],i)=>{const n=(P.cards||{})[k]||0,cl=PWC[k]||['#e9d5ff','#4c1d95'];return`<button type="button" class="pwc" data-act="buycard" data-arg="${k}" style="--c1:${cl[0]};--c2:${cl[1]};--d:${i*.37}s"><i class="pwfoil"></i><span class="pwno">${String(i+1).padStart(2,'0')}</span>${n?`<span class="pwcnt">×${n}</span>`:''}<span class="pwart"><i class="pwring"></i><b dir="ltr">${c[0]}</b></span><span class="pwname">${c[1]}</span><small class="pwdesc">${c[2]}</small><span class="sbtn"><i class="gem"></i>${c[3]}</span></button>`}).join('')}</div>`;
   const catsH=`<div class="slist">${Object.entries(CPACK).map(([id,p])=>{const own=P.own.cat.includes(id),ws=(D[id]||'').split('،');return`<div class="srow cat ${own?'own':''}"><span class="sric">${p[0]}</span><div class="srtx"><b>${p[1]}</b><small>${ws.length} كلمة · مثلًا: ${esc(shuffle(ws.slice(0,40)).slice(0,3).join('، '))}</small>${own?'<em>✓ مفتوحة وموجودة في اختيار الخانات</em>':''}</div>${own?'<span class="sok">🔓</span>':`<button type="button" class="sbtn" data-act="buycat" data-arg="${id}"><i class="gem"></i>${p[2]}</button>`}</div>`}).join('')}</div>`;
-  const hot=shopSec('🎁 الصناديق','جوايز وسكنات نادرة',boxes)+shopSec('⚡ مساعدات سريعة','',`<div class="slist">${['dxp','shield','pick'].map(k=>{const b=BOOST[k];return`<div class="srow"><span class="sric">${b[0]}</span><div class="srtx"><b>${b[1]}</b><small>${b[2]}</small></div><button type="button" class="sbtn" data-act="sboost" data-arg="${k}"><i class="gem"></i>${b[3]}</button></div>`}).join('')}</div>`)+shopSec('🌌 الأغلى في المتجر','',`<div class="sgrid">${[['wheel','nebula'],['fx','nova'],['box','nebula'],['clan','sun']].map(([k,id])=>skinCard(k,id)).join('')}</div>`);
+  const exAll=[];for(const k in SKINS)for(const id in SKINS[k])if(SKINS[k][id].ex)exAll.push([k,id]);
+  const hot=shopSec('✦ حصري في المتجر','مش بتطلع من الصناديق، بتتشري من هنا بس',`<div class="sgrid">${exAll.map(([k,id])=>skinCard(k,id)).join('')}</div>`)+shopSec('🎁 الصناديق','جوايز وسكنات نادرة',boxes)+shopSec('⚡ مساعدات سريعة','',`<div class="slist">${['dxp','shield','pick'].map(k=>{const b=BOOST[k];return`<div class="srow"><span class="sric">${b[0]}</span><div class="srtx"><b>${b[1]}</b><small>${b[2]}</small></div><button type="button" class="sbtn" data-act="sboost" data-arg="${k}"><i class="gem"></i>${b[3]}</button></div>`}).join('')}</div>`)+shopSec('🌌 الأغلى في المتجر','',`<div class="sgrid">${[['wheel','nebula'],['fx','nova'],['box','nebula'],['clan','sun']].map(([k,id])=>skinCard(k,id)).join('')}</div>`);
   const body=T==='hot'?hot:T==='boxes'?shopSec('🎁 الصناديق','كل ما الصندوق أغلى الجوايز أضخم',boxes):T==='boost'?shopSec('⚡ المساعدات','',boost)+shopSec('🃏 كروت القوة','بتستخدمها وإنت بتلعب · دوس على الكارت عشان تشتريه',pcards):T==='wheel'?shopSec('🎡 سكنات عجلة الحروف','شكل العجلة اللي بتلف وتختار الحرف',grid('wheel')):T==='fx'?shopSec('🌟 تأثيرات الإجابة الصح','بتظهر لما تجاوب صح في الألعاب السريعة وصفّها وحزّر فزّر',grid('fx')):
    T==='box'?shopSec('📦 شكل صندوق الهدايا','',grid('box'))+shopSec('🎴 شكل كيس الكارت','',grid('pack')):T==='xo'?shopSec('❌⭕ علامات صفّها','بدل X وO',grid('xo')):T==='kb'?shopSec('⌨️ ألوان كيبورد حزّر فزّر','',grid('kb')):T==='clan'?shopSec('🛡 شعارات العشيرة',P.clan?'الشعار بيظهر جنب اسم عشيرتك':'اعمل عشيرة عشان تستخدم الشعار',grid('clan')):T==='cats'?shopSec('🗂 خانات جديدة','كل خانة بقاموس خاص بيها وبتشتغل في كل الألعاب',catsH):'<div class="avtab">'+avatarsHTML()+'</div>';
   show(`<div class="shopw"><div class="shead"><div><h2>🛍 المتجر</h2><small>${dxpOn()?'<span class="dxpb">⚡×2 XP شغّال</span>':'اصرف عملاتك على حاجات جامدة'}</small></div><div class="swal"><i class="gem"></i><b>${P.coins.toLocaleString('en')}</b></div></div>
@@ -6209,27 +6245,81 @@ const bossRng=seed=>{let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
 const BOSSC=[['#8b1d1d','#2a0606','#ff3b3b','#ffd0c4'],['#166534','#031a0b','#b6ff3b','#d9ffc4'],['#4c1d95','#13042b','#e15bff','#ecd4ff'],['#0e5a80','#031421','#3be8ff','#c9f6ff'],['#8a3510','#200b02','#ffb020','#ffe2b0'],['#2b2b31','#08080a','#ff2d55','#e4e4e7'],['#1e1b5e','#05041a','#7cf7ff','#d4d2ff'],['#5c1037','#1a0310','#ff4fa3','#ffd1e6']];
 const BOSSN1=['غول','عفريت','تنين','كابوس','وحش','شبح','حارس','ملك','سيد','مارد'],BOSSN2=['الحروف المحروقة','الخانات المنسية','الظلام','الكلمات الضايعة','الوقت المسروق','السكون','الحبر الأسود','العجلة المكسورة','الصدى','الجليد الأسود','البركان','المتاهة','العاصفة','الأتوبيس الأخير'];
 function bossInfo(){const wk=bossWk(),cid=P.clan&&P.clan.id||'',r=bossRng(bossHash(wk+'|'+cid));const pick=a=>a[Math.floor(r()*a.length)];
-  return{wk,seed:bossHash(wk+'|'+cid),name:pick(BOSSN1)+' '+pick(BOSSN2),pal:pick(BOSSC),body:Math.floor(r()*4),eyes:pick([2,2,3,4,4,6]),mouth:Math.floor(r()*3),horn:Math.floor(r()*4),extra:Math.floor(r()*3),scar:r()<.4}}
-function bossSVG(b,dead){const [c1,c2,gl,lt]=b.pal,id='bs'+(b.seed%99999);const mir=s=>s+`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
-  const bodies=['M100 40C152 40 178 82 174 128C170 170 140 184 100 184C60 184 30 170 26 128C22 82 48 40 100 40Z',
-   'M64 74C62 44 138 44 136 74L170 96C184 140 172 184 100 186C28 184 16 140 30 96Z',
-   (()=>{let p='';for(let k=0;k<18;k++){const a=k/18*Math.PI*2-Math.PI/2,R=k%2?62:80;p+=(k?'L':'M')+(100+Math.cos(a)*R).toFixed(1)+' '+(116+Math.sin(a)*R).toFixed(1)}return p+'Z'})(),
-   'M100 32C148 36 172 72 170 114C168 152 148 178 122 188L78 188C52 178 32 152 30 114C28 72 52 36 100 32Z'];
-  const horns=[mir('<path d="M70 62C48 46 38 22 52 6C54 28 66 40 86 52Z" fill="url(#'+id+'h)"/>'),mir('<path d="M62 70L50 22L82 58Z" fill="url(#'+id+'h)"/><path d="M84 52L82 14L98 48Z" fill="url(#'+id+'h)"/>'),
-   mir('<path d="M74 58C60 40 34 40 22 54C40 50 54 56 64 70Z" fill="url(#'+id+'h)"/><path d="M40 46L30 30L48 42Z" fill="url(#'+id+'h)"/>'),mir('<path d="M78 50L66 16L90 44Z" fill="url(#'+id+'h)"/>')];
-  const EP={2:[[74,94,13],[126,94,13]],3:[[68,98,11],[100,84,11],[132,98,11]],4:[[70,88,10],[130,88,10],[82,110,8],[118,110,8]],6:[[66,86,8],[100,80,8],[134,86,8],[76,106,7],[100,102,7],[124,106,7]]}[b.eyes]||[[74,94,13],[126,94,13]];
-  const eye=([x,y,r])=>{const s=x<100?1:x>100?-1:0;return dead?`<g stroke="${lt}" stroke-width="3" stroke-linecap="round"><path d="M${x-r*.6} ${y-r*.6}L${x+r*.6} ${y+r*.6}M${x+r*.6} ${y-r*.6}L${x-r*.6} ${y+r*.6}"/></g>`
-    :`<ellipse cx="${x}" cy="${y}" rx="${r*1.15}" ry="${r*.95}" fill="${c2}"/><ellipse class="bsgl" cx="${x}" cy="${y+1}" rx="${r*.82}" ry="${r*.7}" fill="${gl}" filter="url(#${id}g)"/><ellipse cx="${x}" cy="${y+1}" rx="${r*.2}" ry="${r*.6}" fill="#000"/><circle cx="${x-r*.3}" cy="${y-r*.25}" r="${r*.16}" fill="#fff" opacity=".85"/>
-     <path d="M${x-r*1.3} ${y-r*1.05+(s>0?-r*.35:s<0?r*.25:0)}L${x+r*1.3} ${y-r*1.05+(s>0?r*.25:s<0?-r*.35:0)}" stroke="${c2}" stroke-width="${Math.max(3,r*.45)}" stroke-linecap="round"/>`};
-  const teeth=(x0,x1,y,h,up)=>{let s='';const n=Math.max(4,Math.round((x1-x0)/9));for(let k=0;k<n;k++){const a=x0+(x1-x0)*k/n,bb=x0+(x1-x0)*(k+1)/n,m=(a+bb)/2;s+=`<path d="M${a.toFixed(1)} ${y}L${m.toFixed(1)} ${up?y-h:y+h}L${bb.toFixed(1)} ${y}Z" fill="${lt}"/>`}return s};
-  const mouths=[`<path d="M56 134Q100 176 144 134Q100 152 56 134Z" fill="#120207"/>${teeth(62,138,138,9,false)}`,
-   `<ellipse cx="100" cy="146" rx="30" ry="${dead?6:20}" fill="#120207"/>${dead?'':teeth(76,124,130,10,false)+teeth(80,120,162,8,true)}<path d="M76 132L70 150L82 138Z" fill="${lt}"/><path d="M124 132L130 150L118 138Z" fill="${lt}"/>`,
-   `<path d="M54 140L66 132L78 142L90 132L100 142L110 132L122 142L134 132L146 140L134 152L122 146L110 154L100 146L90 154L78 146L66 152Z" fill="#120207" stroke="${lt}" stroke-width="2"/>`];
-  const extras=[mir(`<path d="M30 160L14 186L40 172Z" fill="${lt}"/><path d="M40 170L32 192L52 178Z" fill="${lt}"/>`),mir(`<path d="M32 110C6 92 4 60 16 44C20 70 28 84 44 96Z" fill="${c2}" opacity=".9"/>`),mir(`<path d="M44 176C36 192 46 198 56 188C50 194 44 188 52 178Z" fill="${c1}"/><path d="M66 182C62 196 74 198 78 188Z" fill="${c1}"/>`)];
-  return`<svg viewBox="0 0 200 200" class="bsvg ${dead?'dead':''}" aria-hidden="true"><defs><radialGradient id="${id}b" cx=".45" cy=".3" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset=".7" stop-color="${c1}" stop-opacity=".95"/><stop offset="1" stop-color="${c2}"/></radialGradient>
+  const ki=Math.floor(r()*BOSSN1.length);return{wk,seed:bossHash(wk+'|'+cid),kind:ki,name:BOSSN1[ki]+' '+pick(BOSSN2),pal:pick(BOSSC),body:Math.floor(r()*4),eyes:pick([2,2,3,4,4,6]),mouth:Math.floor(r()*3),horn:Math.floor(r()*4),extra:Math.floor(r()*3),scar:r()<.4}}
+function bossSVG(b,dead){const [c1,c2,gl,lt]=b.pal,id='bs'+(b.seed%99999),B=`url(#${id}b)`,H=`url(#${id}h)`,K='#12040a',GD='#ffcf4a';const mir=s=>s+`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
+  const eye=(x,y,r,brow=1)=>{const s=x<100?1:x>100?-1:0;return dead?`<g stroke="${lt}" stroke-width="3" stroke-linecap="round"><path d="M${x-r*.6} ${y-r*.6}L${x+r*.6} ${y+r*.6}M${x+r*.6} ${y-r*.6}L${x-r*.6} ${y+r*.6}"/></g>`
+    :`<ellipse cx="${x}" cy="${y}" rx="${r*1.15}" ry="${r*.95}" fill="${c2}"/><ellipse class="bsgl" cx="${x}" cy="${y+1}" rx="${r*.82}" ry="${r*.7}" fill="${gl}" filter="url(#${id}g)"/><ellipse cx="${x}" cy="${y+1}" rx="${r*.2}" ry="${r*.6}" fill="#000"/><circle cx="${x-r*.3}" cy="${y-r*.25}" r="${r*.16}" fill="#fff" opacity=".85"/>`+
+     (brow?`<path d="M${x-r*1.3} ${y-r*1.05+(s>0?-r*.35:s<0?r*.25:0)}L${x+r*1.3} ${y-r*1.05+(s>0?r*.25:s<0?-r*.35:0)}" stroke="${c2}" stroke-width="${Math.max(3,r*.45)}" stroke-linecap="round"/>`:'')};
+  const teeth=(x0,x1,y,h,up,n0)=>{let s='';const n=n0||Math.max(4,Math.round((x1-x0)/9));for(let k=0;k<n;k++){const a=x0+(x1-x0)*k/n,bb=x0+(x1-x0)*(k+1)/n,m=(a+bb)/2;s+=`<path d="M${a.toFixed(1)} ${y}L${m.toFixed(1)} ${up?y-h:y+h}L${bb.toFixed(1)} ${y}Z" fill="${lt}"/>`}return s};
+  const claws=(x,y,dx)=>[0,1,2].map(k=>`<path d="M${x+k*7*dx} ${y}q${2*dx} 7 ${-1*dx} 11q${3*dx} -3 ${5*dx} -11Z" fill="${lt}"/>`).join('');
+  const fur=(cx,cy,rx,ry,n,a)=>{let p='';for(let k=0;k<n*2;k++){const t=k/(n*2)*Math.PI*2,R=k%2?1:1+a/Math.min(rx,ry);p+=(k?'L':'M')+(cx+Math.cos(t)*rx*R).toFixed(1)+' '+(cy+Math.sin(t)*ry*R).toFixed(1)}return p+'Z'};
+  const sh=(d,o=.22)=>`<path d="${d}" fill="#000" opacity="${o}"/>`,hl=(cx,cy,rx,ry,o=.16)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${o}"/>`;
+  const wing=`<path d="M70 104C46 62 14 50 2 58C14 66 16 80 10 92C24 88 28 100 24 112C36 106 44 114 44 126Z" fill="${c2}" stroke="${c1}" stroke-width="2"/><path d="M70 104L6 62M60 110L14 94M54 118L28 112" stroke="${c1}" stroke-width="2.5" opacity=".8"/>`;
+  const S=[
+  // 0 غول: ضخم محني ودراعات طويلة
+  ()=>mir(`<path d="M70 150L62 186L88 186L90 156Z" fill="${c2}"/>${claws(64,184,1)}`)+mir(`<path d="M46 94C20 108 12 146 18 178L36 178C34 150 42 126 60 112Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${claws(18,176,1)}`)+
+   `<path d="M100 58C142 56 170 86 168 124C166 158 140 170 100 170C60 170 34 158 32 124C30 86 58 56 100 58Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${sh('M100 140C130 140 158 150 162 132C160 160 136 170 100 170C64 170 40 160 38 132C42 150 70 140 100 140Z')}${hl(78,86,22,12)}
+   <path d="M58 70l6-14 8 12M128 68l8-12 6 14M90 60l10-12 10 12" fill="${c2}"/>
+   <path d="M100 42C124 42 134 60 132 80C130 98 118 106 100 106C82 106 70 98 68 80C66 60 76 42 100 42Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${eye(87,74,7)}${eye(113,74,7)}
+   <path d="M80 92Q100 102 120 92L117 99Q100 108 83 99Z" fill="${K}"/>${mir('<path d="M86 98L83 82L92 96Z" fill="'+lt+'"/>')}${b.scar?`<path d="M74 54L94 88" stroke="${lt}" stroke-width="3" opacity=".5" stroke-linecap="round"/>`:''}`,
+  // 1 عفريت: جناحات وديل وضحكة
+  ()=>mir(wing)+`<path d="M122 166C152 178 172 160 172 138" fill="none" stroke="${c1}" stroke-width="7" stroke-linecap="round"/><path d="M164 136L180 128L176 148Z" fill="${c1}" stroke="${c2}" stroke-width="2"/>`+
+   mir(`<path d="M80 168L74 188L90 188L90 172Z" fill="${c2}"/>`)+`<path d="M100 108C124 108 138 128 136 152C134 174 120 184 100 184C80 184 66 174 64 152C62 128 76 108 100 108Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${hl(100,150,20,16,.1)}
+   ${mir(`<path d="M58 78L18 60L54 100Z" fill="${B}" stroke="${c2}" stroke-width="3"/><path d="M50 80L30 70L50 92Z" fill="${c2}" opacity=".5"/><path d="M80 46C72 30 76 16 88 10C86 24 90 34 94 44Z" fill="${H}"/>`)}
+   <path d="M100 38C136 38 152 62 150 88C148 114 126 126 100 126C74 126 52 114 50 88C48 62 64 38 100 38Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${hl(80,58,20,10)}${eye(82,80,12)}${eye(118,80,12)}
+   <path d="M70 100Q100 128 130 100Q100 112 70 100Z" fill="${K}"/>${teeth(78,122,104,6,false,7)}`,
+  // 2 تنين
+  ()=>mir(wing)+`<path d="M68 122C62 160 78 188 100 188C122 188 138 160 132 122Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${[150,162,174].map(y=>`<path d="M${84+(y-150)*.2} ${y}Q100 ${y+6} ${116-(y-150)*.2} ${y}" stroke="${lt}" stroke-width="3" fill="none" opacity=".45"/>`).join('')}
+   ${mir(`<path d="M68 50C50 34 44 14 50 0C58 16 66 28 82 40Z" fill="${H}"/><path d="M56 92L36 86L56 104Z M58 108L40 110L60 118Z" fill="${H}"/>`)}
+   <path d="M100 30C132 30 148 52 148 76C148 94 142 104 134 112L130 140C120 152 80 152 70 140L66 112C58 104 52 94 52 76C52 52 68 30 100 30Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${hl(80,50,20,10)}
+   <path d="M92 32L100 18L108 32Z M94 50L100 40L106 50Z" fill="${H}"/>${eye(80,80,9)}${eye(120,80,9)}
+   <ellipse cx="90" cy="126" rx="4" ry="3" fill="${K}"/><ellipse cx="110" cy="126" rx="4" ry="3" fill="${K}"/><path d="M76 138Q100 148 124 138" stroke="${K}" stroke-width="3" fill="none"/>${mir('<path d="M80 140L78 152L86 142Z" fill="'+lt+'"/>')}
+   ${dead?'':`<path class="bsgl" d="M86 118C80 108 90 104 84 96M114 118C120 108 110 104 116 96" stroke="#cfd8dc" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`}`,
+  // 3 كابوس: دخان وعيون كتير
+  ()=>`<path d="M100 28C152 28 178 70 172 116C170 140 176 160 168 186C158 172 150 190 140 176C130 192 122 176 112 190C104 176 96 190 88 176C78 192 70 176 60 190C52 172 42 186 32 170C26 150 30 136 28 116C22 70 48 28 100 28Z" fill="${B}" stroke="${c2}" stroke-width="3"/>
+   <path d="M100 52C136 52 152 80 148 112C146 132 128 146 100 146C72 146 54 132 52 112C48 80 64 52 100 52Z" fill="${c2}" opacity=".55"/>${dead?'':[[30,60,2],[168,70,2.5],[20,120,1.6],[178,130,2],[60,30,1.6]].map(([x,y,r])=>`<circle class="bsgl" cx="${x}" cy="${y}" r="${r}" fill="${gl}" filter="url(#${id}g)"/>`).join('')}
+   ${[[70,84,9],[100,72,11],[130,84,9],[80,108,7],[120,108,7],[100,96,6]].map(([x,y,r])=>eye(x,y,r,0)).join('')}
+   <path d="M60 128L70 120L80 130L90 120L100 130L110 120L120 130L130 120L140 128L130 142L120 136L110 144L100 136L90 144L80 136L70 142Z" fill="${K}" stroke="${lt}" stroke-width="2"/>`,
+  // 4 وحش: فرو وقرون كبش
+  ()=>mir(`<path d="${fur(40,130,20,30,8,6)}" fill="${B}" stroke="${c2}" stroke-width="2"/>${claws(26,156,1)}<path d="M76 176L70 190L94 190L92 176Z" fill="${c2}"/>`)+
+   `<path d="${fur(100,124,64,62,26,8)}" fill="${B}" stroke="${c2}" stroke-width="3"/>${sh('M44 140C70 176 130 176 156 140C150 170 128 184 100 184C72 184 50 170 44 140Z',.25)}
+   ${mir(`<path d="M68 62C40 48 28 74 42 88C50 96 62 88 58 78" stroke="${H}" stroke-width="11" fill="none" stroke-linecap="round"/>`)}
+   <ellipse cx="100" cy="104" rx="40" ry="34" fill="${lt}" opacity=".22"/>${eye(84,94,8)}${eye(116,94,8)}<path d="M94 106L100 112L106 106Z" fill="${K}"/>
+   <ellipse cx="100" cy="128" rx="24" ry="${dead?4:12}" fill="${K}"/>${dead?'':teeth(80,120,118,7,false,6)+mir('<path d="M80 122L84 142L90 124Z" fill="'+lt+'"/>')}`,
+  // 5 شبح: عباية وغطا راس وسلاسل
+  ()=>`<path d="M100 22C142 22 162 60 162 100C164 140 172 170 184 190C168 182 156 194 142 184C130 196 118 184 104 194C90 184 78 196 66 184C52 194 40 182 18 190C30 170 38 140 38 100C40 60 58 22 100 22Z" fill="${B}" stroke="${c2}" stroke-width="3"/>
+   ${sh('M100 22C70 22 52 50 48 86C60 60 80 46 100 46C120 46 140 60 152 86C148 50 130 22 100 22Z',.18)}<path d="M100 46C126 46 138 70 138 94C138 120 122 136 100 136C78 136 62 120 62 94C62 70 74 46 100 46Z" fill="#050208"/>
+   ${eye(87,90,8,0)}${eye(113,90,8,0)}${dead?'':`<path d="M86 116Q100 124 114 116" stroke="${gl}" stroke-width="2" fill="none" opacity=".6"/>`}
+   ${mir(`<g stroke="${lt}" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M44 142L30 154M44 142L28 146M44 142L34 160M44 142L40 162"/></g>`)}
+   <g fill="none" stroke="#9e9e9e" stroke-width="3">${[50,66,82,98,114,130,146].map((x,k)=>`<ellipse cx="${x}" cy="${160+Math.sin(k)*3}" rx="7" ry="4.5"/>`).join('')}</g>`,
+  // 6 حارس: جولم حجر وشقوق منورة
+  ()=>mir(`<rect x="62" y="160" width="30" height="28" rx="6" fill="${c2}"/><circle cx="46" cy="96" r="24" fill="${B}" stroke="${c2}" stroke-width="3"/><rect x="18" y="112" width="34" height="56" rx="12" fill="${B}" stroke="${c2}" stroke-width="3"/><rect x="14" y="160" width="42" height="22" rx="9" fill="${c1}" stroke="${c2}" stroke-width="3"/><ellipse cx="40" cy="88" rx="10" ry="5" fill="#7cb342" opacity=".7"/>`)+
+   `<rect x="48" y="86" width="104" height="82" rx="16" fill="${B}" stroke="${c2}" stroke-width="3"/><rect x="68" y="34" width="64" height="56" rx="12" fill="${B}" stroke="${c2}" stroke-width="3"/>${hl(86,46,14,6)}
+   <g stroke="${gl}" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#${id}g)" class="bsgl"><path d="M64 98L76 112L70 128M140 100L128 116L136 136M76 150L88 158M74 40L82 50"/></g>
+   <circle cx="100" cy="126" r="15" fill="${c2}"/><circle class="bsgl" cx="100" cy="126" r="10" fill="${gl}" filter="url(#${id}g)"/><path d="M100 118L106 126L100 134L94 126Z" fill="${c2}" opacity=".6"/>
+   ${dead?eye(86,62,7)+eye(114,62,7):`<rect x="76" y="56" width="20" height="9" rx="3" fill="${gl}" filter="url(#${id}g)" class="bsgl"/><rect x="104" y="56" width="20" height="9" rx="3" fill="${gl}" filter="url(#${id}g)" class="bsgl"/>`}<rect x="84" y="76" width="32" height="5" rx="2" fill="${K}"/>`,
+  // 7 ملك: أسد بتاج
+  ()=>`<path d="M48 188C50 156 70 142 100 142C130 142 150 156 152 188Z" fill="${c2}"/><path d="M66 188L100 150L134 188Z" fill="${gl}" opacity=".35"/>
+   <path d="${(()=>{let p='';for(let k=0;k<44;k++){const t=k/44*Math.PI*2,R=k%2?58:76;p+=(k?'L':'M')+(100+Math.cos(t)*R).toFixed(1)+' '+(100+Math.sin(t)*R*.95).toFixed(1)}return p+'Z'})()}" fill="${H}" stroke="${c2}" stroke-width="2"/>
+   ${mir(`<circle cx="66" cy="70" r="12" fill="${B}" stroke="${c2}" stroke-width="3"/><circle cx="66" cy="70" r="6" fill="${c2}"/>`)}<ellipse cx="100" cy="104" rx="44" ry="42" fill="${B}" stroke="${c2}" stroke-width="3"/>${hl(84,82,16,8)}
+   <ellipse cx="100" cy="126" rx="24" ry="16" fill="${lt}" opacity=".35"/><path d="M92 114L108 114L100 124Z" fill="${K}"/>${eye(84,98,8)}${eye(116,98,8)}
+   <path d="M86 132Q100 ${dead?134:142} 114 132" stroke="${K}" stroke-width="3" fill="none"/>${dead?'':mir('<path d="M88 133L90 144L94 135Z" fill="'+lt+'"/>')}
+   <path d="M66 56L70 24L84 42L100 14L116 42L130 24L134 56Z" fill="${GD}" stroke="#a0740b" stroke-width="2"/><circle cx="100" cy="40" r="5" fill="${gl}"/><circle cx="78" cy="48" r="3.5" fill="${gl}"/><circle cx="122" cy="48" r="3.5" fill="${gl}"/>`,
+  // 8 سيد: أخطبوط عملاق
+  ()=>[[-1,62,'M70 120C40 132 20 160 34 180C44 192 58 180 50 170'],[-1,0,'M80 128C66 150 62 176 76 188'],[1,0,'M120 128C134 150 138 176 124 188'],[1,0,'M130 120C160 132 180 160 166 180C156 192 142 180 150 170'],[0,0,'M92 130C88 156 96 176 92 192'],[0,0,'M108 130C112 156 104 176 108 192']].map(([,,d])=>`<path d="${d}" stroke="${c1}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c2}" stroke-width="15" fill="none" stroke-linecap="round" opacity=".25"/><path d="${d}" stroke="${lt}" stroke-width="4" fill="none" stroke-dasharray="1 8" stroke-linecap="round" opacity=".8"/>`).join('')+
+   `<path d="M100 16C142 16 158 56 156 92C154 120 134 136 100 136C66 136 46 120 44 92C42 56 58 16 100 16Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${hl(80,38,18,10)}
+   ${[[70,50,5],[124,42,6],[136,70,4],[64,74,4],[100,34,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c2}" opacity=".45"/>`).join('')}
+   <path d="M56 76Q100 92 144 76" stroke="${GD}" stroke-width="5" fill="none"/><circle cx="100" cy="85" r="5" fill="${gl}" stroke="${GD}" stroke-width="2"/>${eye(78,104,10)}${eye(122,104,10)}<path d="M94 122L100 132L106 122Z" fill="${K}"/>`,
+  // 9 مارد: جني ضخم طالع من دخان
+  ()=>`<path d="M78 142C60 162 96 170 80 184C72 194 106 198 118 188C100 182 128 170 112 156L122 142Z" fill="${c1}" opacity=".75"/><path d="M90 160C100 166 108 160 104 170" stroke="${lt}" stroke-width="2" fill="none" opacity=".4"/>
+   <path d="M48 96C58 76 142 76 152 96L144 144C132 156 68 156 56 144Z" fill="${B}" stroke="${c2}" stroke-width="3"/><path d="M76 98Q88 108 100 100Q112 108 124 98" stroke="${c2}" stroke-width="2.5" fill="none" opacity=".6"/>
+   ${mir(`<circle cx="48" cy="98" r="16" fill="${B}" stroke="${c2}" stroke-width="3"/>`)}<path d="M44 114C76 128 124 128 156 114L156 132C124 146 76 146 44 132Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${mir('<rect x="46" y="114" width="12" height="20" rx="3" fill="'+GD+'"/>')}
+   ${mir(`<path d="M72 54L60 46L72 64Z" fill="${B}" stroke="${c2}" stroke-width="2"/><circle cx="66" cy="66" r="4" fill="none" stroke="${GD}" stroke-width="2.5"/>`)}<path d="M100 26C124 26 134 44 132 62C130 80 118 90 100 90C82 90 70 80 68 62C66 44 76 26 100 26Z" fill="${B}" stroke="${c2}" stroke-width="3"/>${hl(88,40,12,6)}
+   <path d="M100 28C92 18 96 4 106 2C102 12 112 16 108 28Z" fill="${c2}"/><circle cx="102" cy="27" r="4" fill="${GD}"/>${eye(89,56,6)}${eye(111,56,6)}<path d="M92 68Q102 72 110 66" stroke="${K}" stroke-width="2.5" fill="none"/><path d="M84 76Q100 104 116 76Q100 84 84 76Z" fill="${c2}"/>`];
+  const k=((b.kind!=null?b.kind:b.body)%S.length+S.length)%S.length;
+  return`<svg viewBox="0 0 200 200" class="bsvg ${dead?'dead':''}" aria-hidden="true"><defs><radialGradient id="${id}b" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="${lt}" stop-opacity=".55"/><stop offset=".18" stop-color="${c1}"/><stop offset=".75" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>
    <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset="1" stop-color="${c2}"/></linearGradient><filter id="${id}g" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-   <ellipse cx="100" cy="192" rx="66" ry="7" fill="#000" opacity=".35"/><g class="bsbd">${extras[b.extra]}${horns[b.horn]}<path d="${bodies[b.body]}" fill="url(#${id}b)" stroke="${c2}" stroke-width="3"/>
-   <ellipse cx="100" cy="150" rx="44" ry="26" fill="${lt}" opacity=".08"/>${EP.map(eye).join('')}${b.scar?`<path d="M${EP[0][0]-18} ${EP[0][1]-20}L${EP[0][0]+12} ${EP[0][1]+22}" stroke="${lt}" stroke-width="3" opacity=".55" stroke-linecap="round"/>`:''}${mouths[b.mouth]}</g></svg>`}
+   <ellipse cx="100" cy="193" rx="70" ry="7" fill="#000" opacity=".35"/><g class="bsbd">${S[k]()}</g></svg>`}
 function bossMax(){const n=P.clan&&P.clan.members?Math.max(1,P.clan.members.length):1;return Math.round(BOSS_HP*(n<2?1:n*.85)/10)*10}
 function bossState(){const wk=bossWk();if(!P.boss||P.boss.wk!==wk){const old=P.boss;P.boss={wk,d:0,cd:{},got:0,seen:0,cid:P.clan&&P.clan.id||''};if(old&&old.wk&&old.kill)P.boss.prev=1}
   if((P.clan&&P.clan.id||'')!==P.boss.cid){P.boss.cid=P.clan&&P.clan.id||'';P.boss.cd={};P.boss.got=0}const B=P.boss;
@@ -6532,7 +6622,7 @@ function rmClose(){const R=RMQ;if(R){R.live=false;clearInterval(R.ck);clearTimeo
 function rmReset(){NET.rm=null;NET.host=false;NET.inLobby=false;NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}
 function rmPick(){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover askc';
   d.innerHTML=`<div class="card"><h3>🎲 منافس عشوائي أونلاين</h3><p class="small mute" style="margin:4px 0 10px">اختار اللعبة، وإحنا نجيبلك لاعب يواجهك دلوقتي</p>
-  <div class="rmpk">${Object.entries(MODEN).map(([k,v])=>`<button type="button" class="btn g" data-rk="${k}">${v}</button>`).join('')}</div><button class="btn g w" data-rk="x" style="margin-top:10px">إلغاء</button></div>`;
+  <div class="rmpk">${Object.entries(MODEN).sort((a,b)=>(b[0]==='classic')-(a[0]==='classic')).map(([k,v])=>`<button type="button" class="btn g" data-rk="${k}">${v}</button>`).join('')}</div><button class="btn g w" data-rk="x" style="margin-top:10px">إلغاء</button></div>`;
   document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-rk]');if(!b)return;d.remove();if(b.dataset.rk!=='x')rmOpen(b.dataset.rk)})}
 Object.assign(A,{pwset:k=>{if(!['auto','on','off'].includes(k))return;P.set.pw=k;save();lowfxApply();keep(settings)},rmgo:k=>rmOpen(k),rmpick:()=>rmPick()});
 

@@ -48,10 +48,11 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
     ['rescue',()=>!!document.getElementById('sbi'),'أنقذه'],
     ['mix',()=>!!document.getElementById('sbi'),'منوّعات سريعة'],
     ['one',()=>!!document.getElementById('sbi'),'ماراثون الخانة'],
+    ['oneb',()=>!!document.querySelector('#f')||!!document.querySelector('.w3'),'لوحة الماراثون'],
     ['rmix',()=>!!document.querySelector('#f')||!!document.querySelector('.w3'),'مود عشوائي'],
     ['auction',()=>__ev("!!(DU&&DU.g==='auction'&&DU.q)"),'المزاد'],
     ['tug',()=>__ev("!!(DU&&DU.g==='tug')"),'شد الحبل'],
-    ['uniq',()=>!!document.querySelector('#f')||!!document.querySelector('.w3'),'دماغ تانية']]){
+    ['uniq',()=>!!document.querySelector('#f')||!!document.querySelector('.w3'),'دماغ تانية']].filter(x=>!process.env.KINDS||process.env.KINDS.split(',').includes(x[0]))){
     await A.evaluate(k=>__ev(`rmOpen('${k}')`),kind);
     log(await until(A,()=>!!document.querySelector('.cover.rmx .rmreel'),3000),'أنيميشن البحث ظهر ('+lbl+')');
     log(await until(A,()=>document.querySelector('.cover.rmx.found'),14000),'لقى منافس ('+lbl+')');
@@ -73,7 +74,7 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
       log(await A.evaluate(()=>__ev('!!G.mix&&!!G.mix[G.r]&&new Set(Object.values(G.mix[G.r])).size>1')),'كل خانة بحرف مختلف في المود العشوائي');
       log(await until(A,()=>/^[1-9]/.test((document.querySelector('[id^=op]')||{}).textContent||''),90000),'المنافس بيكتب في المود العشوائي')}
     if(kind==='auction'){const ok=await until(A,()=>__ev(`(()=>{if(!DU||DU.g!=='auction')return false;window.__bb=window.__bb||DU.by===1||DU.doer===1||DU.sc[1]>0;if(DU.phase==='bid'&&DU.turn===0){if(DU.bid<1)duAct({k:'bid',n:DU.bid+1});else duAct({k:'pass'})}else if(DU.phase==='do'&&DU.doer===0)duAct({k:'give'});return window.__bb&&DU.r>=2})()`),90000);
-      log(ok,'المنافس زايد وكمّل في المزاد');log(await A.evaluate(()=>__ev("DU.sc[0]+DU.sc[1]>0")),'النقط بتتحسب في المزاد')}
+      if(!ok)console.log(await A.evaluate(()=>__ev("JSON.stringify({ph:DU.phase,turn:DU.turn,bid:DU.bid,r:DU.r,q:DU.q,doer:DU.doer,by:DU.by,sc:DU.sc,bb:window.__bb})")));      log(ok,'المنافس زايد وكمّل في المزاد');log(await A.evaluate(()=>__ev("DU.sc[0]+DU.sc[1]>0")),'النقط بتتحسب في المزاد')}
     if(kind==='tug'){log(await until(A,()=>__ev('DU&&DU.cnt[1]>0'),60000),'المنافس بيشد الحبل');
       await A.evaluate(()=>__ev("const q=DU.q;const w=wordsFor(q.c,q.L)[0];document.getElementById('dui').value=w;document.getElementById('duf').requestSubmit()"));await A.waitForTimeout(500);
       log(await A.evaluate(()=>__ev('DU.cnt[0]>=1')),'إجابتي شدّت الحبل')}
