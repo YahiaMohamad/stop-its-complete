@@ -109,6 +109,9 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
   log(await until(host,()=>__ev("DU.phase==='do'"),4000)&&await until(cl,()=>__ev("DU.phase==='do'"),4000),'اللي زايد بقى عليه يكتب');
   const doer=(await host.evaluate(()=>__ev('DU.doer')))===0?host:cl;
   const other=doer===host?cl:host;
+  {const rd=p=>p.evaluate(()=>{const e=document.getElementById('dut');return e?+e.textContent:-1});const a1=await rd(doer),b1=await rd(other);await doer.waitForTimeout(2600);const a2=await rd(doer),b2=await rd(other);
+   console.log('timer doer',a1,a2,'other',b1,b2,'scr',await doer.evaluate(()=>document.body.dataset.scr),await other.evaluate(()=>document.body.dataset.scr));
+   log(a1>0&&a2<a1,'عدّاد الوقت شغال عند اللي بيكتب');log(b1>0&&b2<b1,'عدّاد الوقت شغال عند الخصم')}
   await doer.evaluate(()=>__ev(`(()=>{document.getElementById('dui').value=DU.q.L+'زربوخي';document.getElementById('duf').requestSubmit()})()`));
   log(await until(doer,()=>!!document.getElementById('duobj'),15000),'كلمة مش معروفة: زرار الاعتراض ظهر في المزاد');
   await doer.evaluate(()=>document.getElementById('duobj').click());
