@@ -47,6 +47,7 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
     ['speed',()=>!!document.getElementById('sbi'),'معركة السرعة'],
     ['rescue',()=>!!document.getElementById('sbi'),'أنقذه'],
     ['mix',()=>!!document.getElementById('sbi'),'منوّعات سريعة'],
+    ['one',()=>!!document.getElementById('sbi'),'ماراثون الخانة'],
     ['rmix',()=>!!document.querySelector('#f')||!!document.querySelector('.w3'),'مود عشوائي'],
     ['auction',()=>__ev("!!(DU&&DU.g==='auction'&&DU.q)"),'المزاد'],
     ['tug',()=>__ev("!!(DU&&DU.g==='tug')"),'شد الحبل'],
