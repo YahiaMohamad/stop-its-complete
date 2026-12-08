@@ -1389,7 +1389,10 @@ body.hasnav #toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 .pgi{width:54px;height:54px;flex:none;display:grid;place-items:center;font-size:28px;border-radius:18px;background:var(--heroG);box-shadow:0 4px 0 var(--redd),0 6px 14px color-mix(in srgb,var(--red) 30%,transparent)}
 .pgi svg{width:36px;height:36px}
 .pgt{flex:1;min-width:0;position:relative;z-index:1}.pgt h2{font-size:clamp(24px,6vw,32px);margin:0}.pgt small{display:block;color:var(--mute);font-size:13px;line-height:1.5;margin-top:2px}
-.pgx{display:flex;gap:6px;align-items:center;position:relative;z-index:1}
+.pgx{display:flex;gap:6px;align-items:center;position:relative;z-index:1}.pgh{flex-wrap:wrap}html.fs2 .pgx,html.fs3 .pgx{flex-basis:100%;justify-content:flex-start}@media (max-width:380px){.pgx{flex-basis:100%;justify-content:flex-start}}
+html.fs3 .hfc b{font-size:19px!important}html.fs3 .hfc small,html.fs2 .hfc small{white-space:normal;line-height:1.25}html.fs3 .hfc{padding:12px!important}html.fs3 .playbig small{white-space:normal}
+html.fs2 .sname,html.fs3 .sname{font-size:12.5px!important;overflow-wrap:anywhere}html.fs3 .sitem{padding-inline:8px!important}html.fs3 .sitem .stier,html.fs3 .sitem .sex{font-size:9px!important;padding:2px 5px!important}
+.lnk[data-act=retry],.lnk[data-act=copypid],button.lnk[data-act=tut],.lnk[data-act=palstut]{min-height:36px;min-width:44px;padding:6px 10px!important;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
 /* الإعدادات */
 .sgrp{margin-bottom:14px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line),var(--sh1);overflow:hidden}
 .sgh{padding:12px 16px 4px;font-weight:900;font-size:13px;color:var(--mute)}
@@ -2146,6 +2149,16 @@ function compoundOk(a,heads){const tk=norm(a).split(' ').filter(Boolean);if(tk.l
     if(ok)return true}return false}
 /* خانات مقفولة: قايمة ثابتة (المحافظات والبلاد والعواصم). مفيش بحث ولا ذكاء ولا قاموس لاعيبة يضيف فيها، عشان «الزقازيق» متتقبلش محافظة */
 var CLOSED=new Set(['gov','country','capital']),CLOSEDD=new Set(['gov','country','capital']);
+/* الخانات الحرة (ملهاش قاموس): فلتر للكلام اللي ملوش معنى */
+var FREEOK=null;
+function freeBad(a,c){const t=norm(a).trim(),ws=t.split(/\s+/).filter(Boolean);if(/(.)\1\1/.test(t.replace(/\s/g,'')))return'فيها حرف متكرر كتير ورا بعض';
+  if(!ws.some(w=>w.length>=3))return'قصيرة أوي ومش مفهومة';
+  if(ws.some(w=>w.length>=6&&!/[اويىةءآأإؤئ]/.test(w)))return'كلام ملوش معنى';
+  if(!FREEOK){FREEOK=new Set();try{for(const d in IDX)for(const x of IDX[d].keys())for(const w of String(x).split(' '))if(w.length>=3)FREEOK.add(w)}catch(e){}['من','في','على','عشان','علشان','مع','عن','لما','لو','مش','كان','بتاع','اللي','الى','الي','انا','انت','هو','هي'].forEach(w=>FREEOK.add(w))}
+  if(!(c&&c.b)&&ws.length>=3&&FREEOK.size>500){const kn=ws.filter(w=>FREEOK.has(w)||FREEOK.has(w.replace(/^ال/,''))||w.length<=3).length;if(kn===0)return'مفيش ولا كلمة مفهومة فيها'}
+  return''}
+async function freeJudge(cid,word,L){if(!CLOUD_URL||!navigator.onLine)return null;P.web=P.web||{};const c=catOf(cid),id='free:'+cbase(cid)+':'+key(word);if(id in P.web)return P.web[id];
+  try{const j=await cloudCall({type:'judge',cat:c.name||String(cid),w:String(word).trim().slice(0,60),L:showL(L),id:P.id,free:1});if(j&&j.ok){P.web[id]=!!j.v;save();return!!j.v}}catch(e){}return null}
 function validate(cid,ans,L){
   const a=String(ans||'').trim();
   if(!a)return{s:'empty'};
@@ -2158,7 +2171,9 @@ function validate(cid,ans,L){
   const cl=CLOSED.has(cbase(cid));
   if(!cl&&lr.includes(k))return{s:'ok',canon:a,k,note:'من قاموسك'};
   if(!cl&&P.shared&&(P.shared[cid]||[]).includes(k))return{s:'ok',canon:a,k,note:'📚 من قاموس اللاعبين'};
-  if(!c.d){const inL=c.b&&IDX[c.b]&&IDX[c.b].has(k);return{s:'ok',canon:a,k,open:!inL,note:inL?'':'خانة حرة'}}
+  if(!c.d){const inL=c.b&&IDX[c.b]&&IDX[c.b].has(k);if(inL)return{s:'ok',canon:a,k};const bad=freeBad(a,c);if(bad)return{s:'no',why:bad};
+    const fv=(P.web||{})['free:'+cbase(cid)+':'+k];if(fv===false)return{s:'no',why:'الحكم الذكي شاف إنها مش مناسبة للخانة',obj:true};
+    return{s:'ok',canon:a,k,open:fv!==true,note:fv===true?'اتأكدنا منها':(G&&G.players&&G.players.filter(p=>!p.bot).length>1?'⚖️ خانة حرة: لو مش مقبولة دوس رفض':'خانة حرة')}}
   if(!cl&&P.web&&P.web[c.d+':'+k]===true)return{s:'ok',canon:a,k,note:'🔎 اتأكدنا منها بالبحث'};
   const tryDict=d=>{const m=IDX[d];if(m.has(k))return m.get(k);
     const names=['boy','girl','player'].includes(d),min=names?6:5;
@@ -2229,12 +2244,12 @@ async function webCheck(d,word){
 }
 async function verifyRound(r){
   const L=G.letters[r],todo=[];
-  G.players.forEach((p,i)=>G.cats.forEach(c=>{const a=G.ans[r][i][c];const v=validate(c,a,LP(r,i,c));const d=catOf(c).d;if(v.s==='no'&&v.obj&&d)todo.push([d,a,i,c,LP(r,i,c)])}));
+  const solo=G.players.filter(p=>!p.bot).length<=1;G.players.forEach((p,i)=>G.cats.forEach(c=>{const a=G.ans[r][i][c];const v=validate(c,a,LP(r,i,c));const d=catOf(c).d;if(v.s==='no'&&v.obj&&d)todo.push([d,a,i,c,LP(r,i,c)]);else if(solo&&!d&&v.s==='ok'&&v.open)todo.push(['',a,i,c,LP(r,i,c)])}));
   if(!todo.length)return;
   show(`<div class="card center vfy"><div class="vfyl"><span class="vfyr"></span><span class="vfyi">🔍</span></div><h2>بنتأكد من الإجابات</h2><p class="mute small" style="margin:4px 0 12px">${todo.length} إجابة مش في القاموس، بندوّر عليها في المصادر…</p>
    <div class="vfyw">${todo.slice(0,14).map(([d,a,i,c],j)=>`<span class="vfyc" id="vf${j}"><b>${esc(a)}</b><small>${esc(catOf(c).name)}</small><i></i></span>`).join('')}</div></div>`,'verify');
-  const res=await Promise.race([Promise.all(todo.map(([d,a,i,c,LL],j)=>smartCheck(c,a,LL).then(v=>{const e=document.getElementById('vf'+j);if(e)e.classList.add(v?'ok':'no');return v}))),new Promise(r=>setTimeout(()=>r(null),12000))]);
-  if(res)todo.forEach(([d,a,i,c],j)=>{if(res[j]){shareWord(c,a,'search');if(i===G.meI)bump('webFinds')}});
+  const res=await Promise.race([Promise.all(todo.map(([d,a,i,c,LL],j)=>(d?smartCheck(c,a,LL):freeJudge(c,a,LL)).then(v=>{const e=document.getElementById('vf'+j);if(e)e.classList.add(v?'ok':'no');return v}))),new Promise(r=>setTimeout(()=>r(null),12000))]);
+  if(res)todo.forEach(([d,a,i,c],j)=>{if(res[j]&&d){shareWord(c,a,'search');if(i===G.meI)bump('webFinds')}});
 }
 /* حكم ذكي: لو الكلمة مش في القاموس ولا لقيناها بالبحث، بنسأل الذكاء الاصطناعي */
 async function aiJudge(cid,word,L,force){if(!CLOUD_URL||!navigator.onLine)return null;P.web=P.web||{};const c=catOf(cid),d=c.d,k=key(word),id=d+':'+k,nid='ai:'+cid+':'+k;
@@ -3666,7 +3681,7 @@ async function cloudPull(){if(!CLOUD_URL)return;if(P.cloudAt&&Date.now()-P.cloud
     for(const c in w){if(!catOf(c))continue;P.shared[c]=(w[c]||[]).slice(0,3000).map(x=>String(x).slice(0,40));n+=P.shared[c].length}P.cloudAt=Date.now();save();if(n)console.log('shared words',n)}catch(e){}}
 /* كل كلمة بتتقبل (اعتراض، بحث، قبول اللاعبين) بتتسجل وتتشارك */
 function reportWord(c,word){const k=key(word);if(!k||k.length<2)return;botQ(c,word,'objection');P.wq=P.wq||[];if(!P.wq.some(x=>x.c===c&&x.k===k))P.wq.push({c,k,w:String(word).trim().slice(0,40),how:'objection'});save();try{cloudFlush()}catch(e){}}
-function shareWord(c,word,how){const k=key(word);if(!k||k.length<2||CLOSED.has(cbase(c)))return;if(how!=='players')botQ(c,word,how);P.learned[c]=P.learned[c]||[];if(!P.learned[c].includes(k))P.learned[c].push(k);
+function shareWord(c,word,how){const k=key(word);if(!k||k.length<2||CLOSED.has(cbase(c))||!(catOf(c)||{}).d)return;if(how!=='players')botQ(c,word,how);P.learned[c]=P.learned[c]||[];if(!P.learned[c].includes(k))P.learned[c].push(k);
   P.wq=P.wq||[];if(!P.wq.some(x=>x.c===c&&x.k===k))P.wq.push({c,k,w:String(word).trim().slice(0,40),how});save();cloudFlush()}
 /* تبادل القاموس مباشرة مع اللاعبين اللي بتلعب معاهم أونلاين */
 const wordsPack=()=>{const out={};for(const c in P.learned){const l=P.learned[c].slice(-300);if(l.length)out[c]=l}return{t:'words',learned:out}};

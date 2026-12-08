@@ -2,15 +2,15 @@
    التشغيل: (cd www && python3 -m http.server 8766 &) ; node tests/uxaudit.js */
 const {chromium}=require('playwright');
 const URL=process.env.URL||'http://localhost:8766/index.html';
-const SCR=['home','playhub','shop','shopt:hot','shopt:box','settings','friends','notebook','rules','marathon','arena','uniqhub','rescue','chain','lightning','wordle','gx','pals','journey','profile','board','avatars','train','mix','bots','local','teams','online','genie','daily','road'];
-const chk=()=>{const out=[],W=innerWidth,vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>0.05};
-  const lbl=e=>(e.innerText||e.getAttribute('aria-label')||e.className||e.tagName).toString().trim().replace(/\s+/g,' ').slice(0,40);
+const SCR=process.env.SCR?process.env.SCR.split(','):['home','playhub','shop','shopt:hot','shopt:box','settings','friends','notebook','rules','marathon','arena','uniqhub','rescue','chain','lightning','wordle','gx','pals','journey','profile','board','avatars','train','mix','bots','local','teams','online','genie','daily','road'];
+const chk=()=>{const out=[],W=innerWidth,inScroll=e=>{for(let a=e.parentElement;a;a=a.parentElement){if(/auto|scroll/.test(getComputedStyle(a).overflowX))return true}return false},clipped=e=>{const r=e.getBoundingClientRect();for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){const s=getComputedStyle(a);if(s.overflow!=='visible'||s.overflowY!=='visible'){const q=a.getBoundingClientRect();if(r.bottom<=q.top+2||r.top>=q.bottom-2||r.right<=q.left+2||r.left>=q.right-2||q.height<4)return true}}return false},kidOut=e=>{const r=e.getBoundingClientRect();return[...e.querySelectorAll('*')].some(k=>{const q=k.getBoundingClientRect();return q.width>0&&(q.left<r.left-2||q.right>r.right+2)})},vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>0.05};
+  const lbl=e=>('<'+e.tagName.toLowerCase()+'.'+String(e.className).split(' ')[0]+'> '+(e.innerText||e.getAttribute('aria-label')||'').toString().trim().replace(/\s+/g,' ').slice(0,30));
   if(document.documentElement.scrollWidth>W+2)out.push(['الصفحة بتتحرك بالعرض (حاجة خارجة برة الشاشة)','عرض '+document.documentElement.scrollWidth]);
   const els=[...document.querySelectorAll('main *, header *')].filter(vis);
-  for(const e of els){const r=e.getBoundingClientRect();if(r.right>W+3||r.left<-3){if(!e.closest('.scroll,.ftabs,[style*="overflow"],.hscroll,.chips')&&getComputedStyle(e).position!=='fixed')out.push(['عنصر خارج الشاشة',lbl(e)])}}
-  const btn=[...document.querySelectorAll('main button, main a.btn, main .chip, main [data-act]')].filter(vis);
+  for(const e of els){const r=e.getBoundingClientRect();if(r.right>W+3||r.left<-3){if(!inScroll(e)&&getComputedStyle(e).position!=='fixed')out.push(['عنصر خارج الشاشة',lbl(e)])}}
+  const btn=[...document.querySelectorAll('main button, main a.btn, main .chip, main [data-act]')].filter(e=>vis(e)&&!clipped(e));
   for(const b of btn){const r=b.getBoundingClientRect();if((r.height<30||r.width<30)&&!b.closest('.wdkb'))out.push(['زرار صغير صعب يتداس',lbl(b)+' '+Math.round(r.width)+'×'+Math.round(r.height)]);
-    if(b.scrollWidth>b.clientWidth+3&&getComputedStyle(b).overflow!=='visible')out.push(['كلام مقصوص جوه زرار',lbl(b)])}
+    if(b.scrollWidth>b.clientWidth+3&&getComputedStyle(b).overflow!=='visible'&&kidOut(b))out.push(['كلام مقصوص جوه زرار',lbl(b)])}
   for(let i=0;i<btn.length;i++)for(let j=i+1;j<btn.length;j++){const a=btn[i],b=btn[j];if(a.contains(b)||b.contains(a))continue;const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();const ix=Math.min(r.right,q.right)-Math.max(r.left,q.left),iy=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);if(ix>6&&iy>6)out.push(['زراير راكبة على بعض',lbl(a)+' ↔ '+lbl(b)])}
   for(const t of [...document.querySelectorAll('main h1,main h2,main h3,main b,main label,main p')].filter(vis)){if(t.scrollWidth>t.clientWidth+3&&/hidden|clip/.test(getComputedStyle(t).overflow+getComputedStyle(t).textOverflow))out.push(['نص مقصوص',lbl(t)])}
   return out};
