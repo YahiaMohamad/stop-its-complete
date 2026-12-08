@@ -71,6 +71,13 @@ const mine=(p,sel='main')=>p.evaluate(sel=>{const me=JSON.parse(localStorage.get
   await act(A,'ftab','list');await A.waitForTimeout(400);log(await other(A),'الأصدقاء: صورة بسمة عند أحمد');
   /* بعد ما الماتش خلص، لاعب ميعرفش الصورة من الأصدقاء بس من السجل */
   log(await A.evaluate(()=>{const m=JSON.parse(localStorage.getItem('stop_its_complete_v2')).phm||{};return!!m['SC-BBBB22']}),'سجل الصور عند أحمد فيه بسمة');
+  /* حزّر فزّر مع صاحبك */
+  await act(A,'home');await act(B,'home');await A.waitForTimeout(500);
+  await act(A,'fpick','wd');{const fr=await A.$('.cover [data-fi="0"]');if(fr)await fr.click()}
+  if(await until(B,()=>/بيتحداك/.test(document.body.innerText),9000)){await yes(B);await until(A,()=>__ev('NET.lobby.length>0'),9000);if(await A.$('[data-act=hoststart]'))await act(A,'hoststart')}
+  const wdOk=p=>until(p,()=>!!document.querySelector('.wddb'),15000);await wdOk(A);await wdOk(B);await A.waitForTimeout(800);
+  log(await other(A,'.wddb'),'حزّر فزّر: صورة بسمة عند أحمد');log(await other(B,'.wddb'),'حزّر فزّر: صورة أحمد عند بسمة');
+  log(await mine(A,'.wddb'),'حزّر فزّر: صورة أحمد عنده هو كمان');
   await A.waitForTimeout(16000);
   log(Object.keys(FS).some(k=>k.startsWith('inbox/SC-WORDBOT/msgs/')&&FS[k].kind==='photo'&&FS[k].from==='SC-AAAA11'&&/^data:image/.test((FS[k].data||{}).ph||'')),'أحمد بعت صورته للمراجع عشان تظهر في الترتيب لكل الناس');
   /* لاعب غريب صورته جاية من ملف الصور العام (ph.json) */
