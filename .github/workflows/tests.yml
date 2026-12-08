@@ -22,6 +22,8 @@ jobs:
         run: (cd www && python3 -m http.server 8766 >/tmp/srv.log 2>&1 &) && sleep 2
       - name: Online & friends test (two real players)
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/run.js
+      - name: Voice typing (native plugin, Google popup fallback, no stuck mic)
+        run: NODE_PATH=/tmp/pw/node_modules node tests/voice.js
       - name: Rooms and friend challenges (invite, leave, start)
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/room.js
       - name: Profile photos show everywhere

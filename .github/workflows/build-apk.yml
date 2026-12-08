@@ -67,7 +67,7 @@ jobs:
       - name: Bluetooth plugin (play nearby without internet)
         run: |
           D=android/app/src/main/java/com/stopitscomplete/game
-          mkdir -p $D && cp tools/native/StopBtPlugin.java $D/
+          mkdir -p $D && cp tools/native/StopBtPlugin.java tools/native/StopVoicePlugin.java $D/
           cat > $D/MainActivity.java <<'JAVA'
           package com.stopitscomplete.game;
 
@@ -78,6 +78,7 @@ jobs:
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(StopBtPlugin.class);
+                  registerPlugin(StopVoicePlugin.class);
                   super.onCreate(savedInstanceState);
               }
           }
@@ -146,8 +147,8 @@ jobs:
           open('android/app/src/main/res/xml/backup_rules.xml','w').write('<?xml version="1.0" encoding="utf-8"?>\n<full-backup-content>\n  <include domain="root" path="app_webview/"/>\n  <include domain="sharedpref" path="."/>\n</full-backup-content>\n')
           if 'RECORD_AUDIO' not in s:
               s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application',1)
-          if 'android.speech.RecognitionService' not in s:
-              s=s.replace('<application','<queries>\n        <intent>\n            <action android:name="android.speech.RecognitionService" />\n        </intent>\n    </queries>\n    <application',1)
+          if 'android.speech.action.RECOGNIZE_SPEECH' not in s:
+              s=s.replace('<application','<queries>\n        <intent>\n            <action android:name="android.speech.RecognitionService" />\n        </intent>\n        <intent>\n            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />\n        </intent>\n    </queries>\n    <application',1)
           if 'POST_NOTIFICATIONS' not in s:
               s=s.replace('<application','<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application',1)
           open(p,'w',encoding='utf-8').write(s)

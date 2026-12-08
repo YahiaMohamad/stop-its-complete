@@ -1822,7 +1822,7 @@ html.fs2 #bnav button b{font-size:9.5px}html.fs3 #bnav button b{font-size:8.6px;
 .logo{min-width:0;overflow:hidden}html.fs2 .logo b,html.fs3 .logo b{white-space:normal!important;font-size:clamp(10px,3.1vw,13px)!important;min-width:0;overflow:hidden}
 @media (max-width:420px){html.fs3 .logo b{display:none!important}}
 
-.vtog{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 10px;padding:9px 12px;border-radius:14px;border:2px dashed var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}.vtog.on{border-style:solid;border-color:#e11d48;background:color-mix(in srgb,#e11d48 10%,var(--card));color:#be123c}.micl input,input:focus.micl{box-shadow:0 0 0 3px rgba(225,29,72,.45)!important}.micl{position:relative}.micl::after{content:'🎤';position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);font-size:18px;animation:micp2 1s ease-in-out infinite;pointer-events:none}@keyframes micp2{50%{opacity:.35}}.micw{position:relative;display:block;min-width:0}.micw>input{width:100%;padding-inline-end:46px!important;box-sizing:border-box}
+.vtog{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 10px;padding:9px 12px;border-radius:14px;border:2px dashed var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}.vtog.on{border-style:solid;border-color:#e11d48;background:color-mix(in srgb,#e11d48 10%,var(--card));color:#be123c}input.micon{box-shadow:0 0 0 3px rgba(225,29,72,.55)!important;border-color:#e11d48!important;animation:micp3 1.4s ease-in-out infinite}@keyframes micp3{50%{box-shadow:0 0 0 6px rgba(225,29,72,.18)}}@media (prefers-reduced-motion:reduce){input.micon{animation:none}}.micw{position:relative;display:block;min-width:0}.micw>input{width:100%;padding-inline-end:46px!important;box-sizing:border-box}
 .micw .micb{position:absolute!important;inset-inline-end:4px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);width:38px!important;min-height:38px!important;height:38px;border:0!important;border-radius:12px!important;background:transparent!important;font-size:20px;margin:0!important;padding:0;display:grid;place-items:center}
 .micw .micb.on{background:#e11d48!important;color:#fff;animation:micp 1s ease-in-out infinite}@keyframes micp{50%{box-shadow:0 0 0 6px rgba(225,29,72,.25)}}
 
@@ -4852,22 +4852,54 @@ function micAttach(){const ins=[...document.querySelectorAll('#f input[type=text
   if(!ins.length||P.set.voice===false)return;const f0=ins[0],host=f0.closest('form')||f0.parentNode;
   if(!document.getElementById('vtog')&&host&&host.parentNode){const t=document.createElement('button');t.type='button';t.id='vtog';t.className='vtog'+(P.voiceOn?' on':'');t.innerHTML=vtogTxt();host.parentNode.insertBefore(t,host);
     t.addEventListener('pointerdown',e=>e.preventDefault());t.addEventListener('click',e=>{e.preventDefault();P.voiceOn=!P.voiceOn;save();t.className='vtog'+(P.voiceOn?' on':'');t.innerHTML=vtogTxt();
-      if(!P.voiceOn){micStop()}else{toast('🎤 دوس على أي خانة واتكلم');const a=document.activeElement;if(a&&ins.includes(a))micGo(a)}})}
-  ins.forEach(inp=>{if(inp.dataset.mic)return;inp.dataset.mic=1;const go=()=>{if(P.voiceOn&&!(MIC&&MIC.inp===inp))micGo(inp)};inp.addEventListener('focus',go);inp.addEventListener('click',go)})}
+      if(!P.voiceOn){micStop()}else{P.micPop=0;save();toast('🎤 دوس على أي خانة واتكلم');const a=document.activeElement;if(a&&ins.includes(a))micGo(a)}})}
+  ins.forEach(inp=>{if(inp.dataset.mic)return;inp.dataset.mic=1;const go=()=>{if(P.voiceOn&&Date.now()>MICHOLD&&!(MIC&&MIC.inp===inp))micGo(inp)};inp.addEventListener('focus',go);inp.addEventListener('click',go)})}
+function redrawVtog(){const t=document.getElementById('vtog');if(t){t.className='vtog'+(P.voiceOn?' on':'');t.innerHTML=vtogTxt()}}
 const vtogTxt=()=>P.voiceOn?'🎤 الكتابة بالصوت شغالة · دوس على الخانة واتكلم':'🎤 فعّل الكتابة بالصوت';
 let MICQ=null;
 function micGo(inp){MICQ=inp;(async()=>{if(MIC){await micStop(true)}if(MICQ!==inp||!P.voiceOn)return;MICQ=null;micStart(inp)})()}
-async function micStart(inp){if(MIC)return;const set=v=>{if(v&&MIC&&MIC.inp===inp){inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}))}};const m=MIC={inp,last:''};const wr=inp.closest('.field')||inp.parentNode;wr&&wr.classList.add('micl');m.wr=wr;
+/* 🎤 الصوت: 1) بلجن اللعبة نفسها StopVoice (بيسمع جوه اللعبة)  2) لو فشل → شاشة جوجل للكلام (أضمن حاجة)
+   3) بلجن المجتمع القديم للنسخ القديمة من التطبيق  4) المتصفح. وفيه مراقب بيقفل أي سمع معلّق عشان المايك ميفضلش يرعش */
+const SVN=()=>{try{if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))return null;const P0=Capacitor.Plugins||{};if(P0.StopVoice)return P0.StopVoice;
+  if((Capacitor.PluginHeaders||[]).some(x=>x.name==='StopVoice')&&Capacitor.registerPlugin)return Capacitor.registerPlugin('StopVoice');return null}catch(e){return null}};
+let SVL=0,MICHOLD=0;
+const MICQUIET=[6,7];
+function micMark(m,on){const els=[m.inp,m.wr].filter(Boolean);els.forEach(e=>e.classList[on?'add':'remove'](e===m.inp?'micon':'micl'))}
+async function micPopup(m){const V=SVN(),N=SRN();m.pop=1;clearTimeout(m.to);
+  try{let t='';if(V){const r=await V.popup({lang:'ar-EG'});t=r&&r.text||''}
+    else if(N){const r=await N.start({language:'ar-EG',maxResults:3,partialResults:false,popup:true});t=r&&r.matches&&r.matches[0]||''}
+    else throw 0;
+    if(t)m.set(t);else toast('🎤 مسمعتش حاجة، دوس على الخانة تاني واتكلم')}catch(e){toast('🎤 الكتابة بالصوت مش متاحة على الموبايل ده — نزّل تطبيق «Google» أو فعّله')}
+  MICHOLD=Date.now()+1500;micEnd(m)}
+async function micStart(inp){if(MIC)return;const m=MIC={inp,last:''};
+  m.set=v=>{v=String(v||'').trim();if(v&&(MIC===m||m.pop)&&inp.isConnected){m.last=v;inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}))}};
+  m.wr=inp.closest('.field')||null;micMark(m,1);
+  m.cap=setTimeout(()=>{if(MIC===m&&!m.pop)micStop()},14000);
+  const V=SVN();
+  if(V){m.v=V;try{
+      if(!SVL){SVL=1;await V.addListener('voice',d=>{const k=MIC;if(!k||!k.v||k.pop)return;
+        if(d.t==='start'){k.ok=1;clearTimeout(k.to);k.to=setTimeout(()=>{if(MIC===k&&!k.last)micStop()},7000)}
+        else if(d.t==='partial'||d.t==='final'){k.ok=1;k.set(d.text)}
+        else if(d.t==='error')k.err=d.code||1;
+        else if(d.t==='end'){if(k.last||MICQUIET.includes(k.err)||!k.err){if(!k.last&&k.ok)toast('🎤 مسمعتش حاجة، دوس على الخانة تاني واتكلم');micEnd(k)}else{P.micPop=1;save();micPopup(k)}}})}
+      if(P.micPop)return micPopup(m);
+      m.to=setTimeout(()=>{if(MIC===m&&!m.ok){try{V.cancel()}catch(e){}P.micPop=1;save();micPopup(m)}},4500);
+      await V.listen({lang:'ar-EG'})}
+    catch(e){if(MIC!==m)return;const w=String(e&&e.message||e);if(/perm/.test(w)){toast('محتاج تسمح للعبة بالميكروفون');P.voiceOn=false;save();micEnd(m);try{redrawVtog()}catch(_){}}else micPopup(m)}
+    return}
   const N=SRN();
   if(N){try{const pr=await N.checkPermissions().catch(()=>({}));if(!pr||pr.speechRecognition!=='granted'){const r=await N.requestPermissions();if(r.speechRecognition!=='granted'){toast('محتاج تسمح للعبة بالميكروفون');P.voiceOn=false;save();return micEnd(m)}}
-      if(MIC!==m)return;try{await N.removeAllListeners()}catch(e){}await N.addListener('partialResults',d=>{if(MIC===m&&d&&d.matches&&d.matches[0]){m.last=d.matches[0];set(m.last)}});
-      m.native=N;try{await N.addListener('listeningState',st=>{if(st&&st.status==='stopped'&&MIC===m)setTimeout(()=>{if(MIC===m)micEnd(m)},250)})}catch(e){}
-      try{const av=await N.available();if(av&&av.available===false){toast('🎤 الموبايل ده مفيهوش خدمة تحويل الكلام لكتابة (فعّل Google في إعدادات الصوت)');return micEnd(m)}}catch(e){}
-      if(MIC!==m)return;m.to=setTimeout(()=>{if(MIC===m)micStop()},9000);await N.start({language:'ar-EG',maxResults:5,partialResults:true,popup:false});}catch(e){if(MIC===m){toast('🎤 الصوت مش متاح على الموبايل ده ('+String(e&&e.message||e).slice(0,40)+')');micEnd(m)}}return}
+      if(MIC!==m)return;if(P.micPop)return micPopup(m);
+      try{await N.removeAllListeners()}catch(e){}m.native=N;
+      await N.addListener('partialResults',d=>{if(MIC===m&&d&&d.matches&&d.matches[0])m.set(d.matches[0])});
+      /* النهاية بتيجي قبل النتيجة الأخيرة، فبنستنى شوية بدل ما نقفل ونضيّعها */
+      try{await N.addListener('listeningState',st=>{if(st&&st.status==='stopped'&&MIC===m){clearTimeout(m.to);m.to=setTimeout(()=>{if(MIC===m)micStop()},2500)}})}catch(e){}
+      m.to=setTimeout(()=>{if(MIC===m){if(m.last)micStop();else{try{N.stop()}catch(e){}P.micPop=1;save();micPopup(m)}}},7000);
+      await N.start({language:'ar-EG',maxResults:3,partialResults:true,popup:false})}catch(e){if(MIC===m)micPopup(m)}return}
   const W=SRW();if(!W){toast('🎤 الصوت مش متاح هنا');return micEnd(m)}
-  try{const r=new W();r.lang='ar-EG';r.interimResults=true;r.maxAlternatives=3;r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;m.last=t.trim();set(t.trim())};r.onerror=()=>{};r.onend=()=>{if(MIC===m)micEnd(m)};m.web=r;r.start()}catch(e){micEnd(m)}}
-async function micStop(quiet){const m=MIC;if(!m)return;clearTimeout(m.to);try{if(m.native){await m.native.stop();try{await m.native.removeAllListeners()}catch(e){}}if(m.web)m.web.abort?m.web.abort():m.web.stop()}catch(e){}micEnd(m);if(quiet)await new Promise(r=>setTimeout(r,180))}
-function micEnd(m){m=m||MIC;if(!m)return;clearTimeout(m.to);if(m.wr)m.wr.classList.remove('micl');if(MIC===m)MIC=null}
+  try{const r=new W();r.lang='ar-EG';r.interimResults=true;r.maxAlternatives=3;r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;m.set(t)};r.onerror=()=>{};r.onend=()=>{if(MIC===m)micEnd(m)};m.web=r;r.start()}catch(e){micEnd(m)}}
+async function micStop(quiet){const m=MIC;if(!m)return;clearTimeout(m.to);try{if(m.v){await m.v.cancel()}if(m.native){await m.native.stop();try{await m.native.removeAllListeners()}catch(e){}}if(m.web)m.web.abort?m.web.abort():m.web.stop()}catch(e){}micEnd(m);if(quiet)await new Promise(r=>setTimeout(r,180))}
+function micEnd(m){m=m||MIC;if(!m)return;clearTimeout(m.to);clearTimeout(m.cap);micMark(m,0);if(MIC===m)MIC=null}
 function micPick(list){const w=(list||[]).map(x=>String(x||'').trim()).filter(Boolean);return w[0]||''}
 Object.assign(A,{settg:k=>{if(!['compact','voice'].includes(k))return;P.set[k]=k==='voice'?P.set.voice===false:!P.set[k];save();applyView();keep(settings)},fsset:k=>{P.set.fs=Math.max(1,Math.min(3,+k||1));save();applyView();keep(settings)}});
 applyView();
