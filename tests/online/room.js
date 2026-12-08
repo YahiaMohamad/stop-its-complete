@@ -63,6 +63,30 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   log(ia.n===26&&ib.n===26,'الاتنين عندهم 26 خانة',ia.n+' / '+ib.n);
   log(!ia.und&&!ib.und&&!ia.txt&&!ib.txt,'مفيش خانة من غير حرف ومفيش undefined');
   log(JSON.stringify(ia.cats.slice().sort())===JSON.stringify(pick.slice().sort()),'الخانات هي اللي المضيف اختارها');
+  /* 5) الماتش بيتسجل حتى لو خرجت من صفحة تصحيح آخر جولة من غير ما تكمّل */
+  const h0a=(await A.evaluate(()=>__ev('P.history.length'))),h0b=(await B.evaluate(()=>__ev('P.history.length'))),g0b=await st(B,'games');
+  await A.evaluate(()=>__ev("G.rounds=G.r+1;G.letters=G.letters.slice(0,G.r+1)"));await B.evaluate(()=>__ev("G.rounds=G.r+1;G.letters=G.letters.slice(0,G.r+1)"));
+  await A.evaluate(()=>{const b=document.getElementById('stopb');if(b){b.disabled=false;b.click()}});
+  log(await until(B,()=>__ev("SCR==='review'"),15000)&&await until(A,()=>__ev("SCR==='review'"),15000),'الاتنين وصلوا لتصحيح آخر جولة');
+  if(process.env.DBG)console.log(await B.evaluate(()=>__ev("JSON.stringify({scr:SCR,r:G.r,R:G.rounds,res:!!G.res[G.r],done:G.done})")));
+  await act(B,'home');await yes(B);await act(A,'home');await yes(A);await A.waitForTimeout(800);
+  if(process.env.DBG)console.log(await B.evaluate(()=>__ev("JSON.stringify({scr:SCR,g:!!G,done:G&&G.done,h:P.history.length})")));
+  const h1a=(await A.evaluate(()=>__ev('P.history.length'))),h1b=(await B.evaluate(()=>__ev('P.history.length')));
+  log(h1a===h0a+1&&h1b===h0b+1,'الماتش اتسجل في «آخر المباريات» عند الاتنين رغم الخروج بدري',`${h0a}→${h1a} / ${h0b}→${h1b}`);
+  log((await st(B,'games'))===g0b+1,'عدد الماتشات زاد');
+  const hh=await B.evaluate(()=>__ev("JSON.stringify(P.h2h||{})"));log(/SC-AAAA11/.test(hh),'إحصائيات «لعبت معاهم» اتحدثت');
+  /* 6) صفّها أونلاين: الاتنين بيشوفوا نفس العلامات، والأغلى هي اللي بتتلعب */
+  await A.evaluate(()=>__ev("P.eq=P.eq||{};P.eq.xo='storm';P.set.gxk='xo';save()"));await B.evaluate(()=>__ev("P.eq=P.eq||{};P.eq.xo='fire';save()"));
+  await act(A,'fpick','xo');{const f=await A.$('.cover [data-fi="0"]');if(f)await f.click()}
+  if(await until(B,()=>/بيتحداك/.test(document.body.innerText),9000)){await yes(B);await until(A,()=>__ev('NET.lobby.length>0'),9000);if(await A.$('[data-act=hoststart]'))await act(A,'hoststart')}
+  await until(B,()=>__ev('!!(GX&&GX.xo)'),12000);await A.waitForTimeout(1500);
+  const xa=await A.evaluate(()=>__ev('GX&&GX.xo')),xb=await B.evaluate(()=>__ev('GX&&GX.xo'));
+  log(xa==='storm'&&xb==='storm','علامات صفّها: الاتنين بيلعبوا بالأغلى (برق وتلج)',xa+' / '+xb);
+  /* 7) لوحة الترتيب: مفيش لاعيبة وهميين، وصورتي ظاهرة */
+  await B.evaluate(()=>__ev("GX&&clearInterval(GX.tm);GX=null"));await A.evaluate(()=>__ev("GX&&clearInterval(GX.tm);GX=null;P.photo='data:image/webp;base64,UklGRhIAAABXRUJQVlA4TAYAAAAvAAAAAAA=';save()"));
+  for(const t of ['a','f']){await act(A,'board');await act(A,'btab',t);await A.waitForTimeout(500);const bt=await txt(A);log(!/لاعبين افتراضيين/.test(bt),'الترتيب ('+t+') مفيهوش لاعيبة وهميين')}
+  await act(A,'btab','f');await A.waitForTimeout(400);log(await A.evaluate(()=>!!document.querySelector('.lb li.me img.avimg')),'صورتي ظاهرة في ترتيب الأصحاب');
+  log(/بسمة/.test(await txt(A)),'صاحبتي ظاهرة في ترتيب الأصحاب');
   for(const p of players){if(p.errs.length)log(false,'أخطاء عند '+p.name,p.errs.slice(0,2).join(' | '))}
  }catch(e){log(false,'الاختبار وقع',e.message)}
  console.log(`\nنجح ${pass} · فشل ${fail}`);await b.close();process.exit(fail?1:0)})();

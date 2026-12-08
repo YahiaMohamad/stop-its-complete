@@ -142,16 +142,18 @@ function doPost(e) {
       if (!rl_('pr_' + id, 30, 3600)) return json_({ ok: false, err: 'limit' });
       const s = sheet_(T_PR, H_PR), st = d.st || {};
       const r0 = findRow_(s, 1, id); let prev = null;
-      if (r0) { prev = s.getRange(r0, 1, 1, H_PR.length).getValues()[0]; const th = String(prev[C_TOK - 1] || ''); if (th && th !== hash_(tok)) return json_({ ok: false, err: 'auth' }); }
+      if (r0) { prev = s.getRange(r0, 1, 1, H_PR.length).getValues()[0]; const th = String(prev[C_TOK - 1] || ''); if (th && th !== hash_(tok)) { const oc = String(prev[C_CODE - 1] || '').trim(); if (!oc || oc !== clip_(d.code, 12).trim()) return json_({ ok: false, err: 'auth' }); } }
       else if (!rl_('new_' + Utilities.formatDate(new Date(), TZ, 'yyyyMMddHH'), 300, 3600)) return json_({ ok: false, err: 'limit' });
+      // العلامات الخفيفة (سرعة XP) بتتراجع كل مرة؛ التعديل في الجهاز بس هو اللي بيفضل
       let sus = prev ? String(prev[C_SUS - 1] || '') : '';
+      if (sus && !/^تعديل|^عملات كتير جدًا/.test(sus)) sus = '';
       if (!sus) {
         const xp = num_(d.xp), coins = num_(d.coins);
         if (num_(d.tamper) > 0) sus = 'تعديل في بيانات الجهاز';
         else if (coins > 3000000) sus = 'عملات كتير جدًا';
         else if (num_(d.wxp) > 80000) sus = 'XP أسبوعي غير طبيعي';
         else if (prev) { const hrs = Math.max(0.05, (Date.now() - new Date(prev[9]).getTime()) / 36e5), dx = xp - num_(prev[4]), dc = coins - num_(prev[5]);
-          if (dx > 6000 + hrs * 4000) sus = 'XP زاد بسرعة غير طبيعية'; else if (dc > 40000 + hrs * 8000) sus = 'عملات زادت بسرعة غير طبيعية'; }
+          if (dx > 20000 + hrs * 6000) sus = 'XP زاد بسرعة غير طبيعية'; else if (dc > 40000 + hrs * 8000) sus = 'عملات زادت بسرعة غير طبيعية'; }
         else if (xp > 60000 || coins > 100000) sus = 'حساب جديد بأرقام كبيرة';
       }
       const data = chunks_(clip_(d.data, CHUNK * 5), 5);
@@ -210,19 +212,20 @@ function doGet(e) {
       wxp: num_(v[11]) === wk ? num_(v[12]) : 0, plays: { chain: num_(v[15]), rescue: num_(v[16]), light: num_(v[17]), mil: num_(v[18]), journey: num_(v[19]), speed: num_(v[20]), online: num_(v[21]), mix: num_(v[22]) } });
   }
   if (p.board) {
-    const wk = weekNow_(), s = ss_().getSheetByName(T_PR), cur = [], last = [];
+    const wk = weekNow_(), s = ss_().getSheetByName(T_PR), cur = [], last = [], all = [];
     if (s && s.getLastRow() > 1) {
       s.getRange(2, 1, s.getLastRow() - 1, H_PR.length).getValues().forEach(r => {
-        if (String(r[C_SUS - 1] || '').trim()) return;
+        if (/^تعديل|^عملات كتير جدًا/.test(String(r[C_SUS - 1] || '').trim())) return;
         const o = { id: String(r[0]), name: String(r[1]), avatar: String(r[2]), lv: num_(r[3]) };
+        if (num_(r[4]) > 0) all.push(Object.assign({ v: num_(r[4]) }, o));
         if (num_(r[11]) === wk && num_(r[12]) > 0) cur.push(Object.assign({ v: num_(r[12]) }, o));
         if (num_(r[11]) === wk - 1 && num_(r[12]) > 0) last.push(Object.assign({ v: num_(r[12]) }, o));
         else if (num_(r[13]) === wk - 1 && num_(r[14]) > 0) last.push(Object.assign({ v: num_(r[14]) }, o));
       });
     }
-    cur.sort((a, b) => b.v - a.v); last.sort((a, b) => b.v - a.v);
+    cur.sort((a, b) => b.v - a.v); last.sort((a, b) => b.v - a.v); all.sort((a, b) => b.v - a.v);
     const me = String(p.id || ''), myRank = cur.findIndex(x => x.id === me) + 1;
-    return json_({ wk, top: cur.slice(0, 50), n: cur.length, me: myRank, last: { wk: wk - 1, top: last.slice(0, 10) }, at: new Date() });
+    return json_({ wk, top: cur.slice(0, 50), n: cur.length, me: myRank, all: all.slice(0, 50), allN: all.length, allMe: all.findIndex(x => x.id === me) + 1, last: { wk: wk - 1, top: last.slice(0, 10) }, at: new Date() });
   }
   // قاموس اللاعبين
   const s = ss_().getSheetByName(T_W);

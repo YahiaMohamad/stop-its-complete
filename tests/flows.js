@@ -1,0 +1,23 @@
+/* اختبار مشاكل اتبلّغ عنها: انسحاب المليون بيوقف الوقت، الدفتر بيقول الكلمة جت منين، لوحة الترتيب حقيقية
+   التشغيل: cd www && python3 -m http.server 8766  ثم  node tests/flows.js */
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});let ok=0,bad=0;const log=(c,m,x='')=>{c?ok++:bad++;console.log((c?'✓ ':'✗ ')+m+(x?' — '+x:''))};
+const p=await b.newPage({viewport:{width:390,height:820}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{window.__fakePeer=window.__fakePeer||function(){}});
+await p.route('**/script.google.com/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":false}'}));
+await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(2200);await p.fill('#nm','فلو');await p.click('[data-act=create]');await p.waitForTimeout(400);
+const ev=s=>p.evaluate(s=>__ev(s),s);const act=async(a,g)=>{await p.evaluate(([a,g])=>{const b=document.createElement('button');b.dataset.act=a;if(g!=null)b.dataset.arg=g;document.body.appendChild(b);b.click();b.remove()},[a,g]);await p.waitForTimeout(400)};
+/* 1 المليون: الانسحاب بيوقف الوقت */
+await act('mil');await act('milgo');await p.waitForTimeout(800);
+const left=()=>ev('QQ?QQ.dl-Date.now():-1');const l0=await left();await act('milquit');await p.waitForTimeout(3000);const l1=await left();
+log(l0>0&&Math.abs(l0-l1)<700,'المليون: الوقت واقف وإنت بتفكر تنسحب',Math.round(l0/1000)+'ث → '+Math.round(l1/1000)+'ث');
+await p.evaluate(()=>document.querySelector('.cover.askc #kn').click());await p.waitForTimeout(1500);const l2=await left();log(l2>0&&l2<l1-800,'المليون: «كمّل» بيرجّع الوقت يمشي');
+await act('milquit');console.log(await ev('JSON.stringify({q:!!QQ,c:[...document.querySelectorAll(".cover.askc")].map(c=>c.innerText.slice(0,60))})'));await p.evaluate(()=>document.querySelector('.cover.askc #ky').click());await p.waitForTimeout(500);console.log(await ev('JSON.stringify({q:!!QQ,scr:SCR,cv:document.querySelectorAll(".cover").length,ml:!!ML,txt:document.querySelector("main").innerText.slice(0,80)})'));log(await ev('!QQ'),'المليون: الانسحاب بيخلص المحاولة');
+/* 2 الدفتر: كل كلمة مكتوب جت منين */
+await ev("nbAdd('كلمة تجربة','fruit','ك','hint')");await act('notebook');await p.waitForTimeout(300);
+await ev("nbInfo(P.nb[0].k)");await p.waitForTimeout(300);log(/من لمبة المساعدة/.test(await p.evaluate(()=>document.body.innerText)),'الدفتر: بيقول الكلمة جت منين');
+log(/مش إجاباتك/.test(await p.evaluate(()=>document.querySelector('main').innerText)),'الدفتر: موضّح إن دي اقتراحات اللعبة مش إجاباتك');
+/* 3 الترتيب: مفيش أسماء وهمية */
+for(const t of ['g','a','f']){await act('board');await act('btab',t);const tx=await p.evaluate(()=>document.querySelector('main').innerText);log(!/افتراضيين/.test(tx),'الترتيب ('+t+'): حقيقي مش وهمي')}
+log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
+console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
