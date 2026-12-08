@@ -2162,7 +2162,7 @@ async function freeJudge(cid,word,L){if(!CLOUD_URL||!navigator.onLine)return nul
 function validate(cid,ans,L){
   let a=String(ans||'').trim();
   if(!a)return{s:'empty'};
-  /* «سمك ذهبي» في حرف الذال = «ذهبي» */if((catOf(cid)||{}).d==='fish'){const b=a.replace(/^(سمك|سمكة|سمكه)\s+/,'');if(b.length>=2&&!starts(a,L))a=b}
+  /* «سمك ذهبي» في حرف الذال = «ذهبي» */if((catOf(cid)||{}).d==='fish'){const b=a.replace(/^(سمك|سمكة|سمكه|قرش|القرش)\s+/,'');if(b.length>=2&&!starts(a,L))a=b}
   const c=catOf(cid),lr=P.learned[cid]||[];
   if(!starts(a,L)){const kf=keyFull(a);
     if(norm(L)==='ا'&&isArt(a)&&((c.d&&IDX[c.d].has(kf))||lr.includes(kf)))return{s:'ok',canon:(c.d&&IDX[c.d].get(kf))||a,k:kf};
