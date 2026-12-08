@@ -1,10 +1,10 @@
 {
- "at": "2026-12-08T14:21:54.441Z",
+ "at": "2026-12-08T18:43:57.902Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "0 كلمة"
+   "last": "14 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -12,55 +12,57 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 2,
+   "ok": 3,
    "fail": 0,
    "last": "openai/gpt-4.1-mini: 6/6"
   },
+  "google": {
+   "ok": 19,
+   "fail": 0
+  },
   "duckduckgo": {
    "ok": 0,
-   "fail": 12,
+   "fail": 19,
    "last": "no results/blocked"
   },
-  "google": {
-   "ok": 12,
-   "fail": 0
-  },
   "wikidata": {
-   "ok": 12,
-   "fail": 0
-  },
-  "ar.wikipedia.org": {
-   "ok": 12,
+   "ok": 20,
    "fail": 0
   },
   "wikisearch": {
-   "ok": 12,
+   "ok": 19,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 20,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 12,
+   "ok": 20,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 12,
+   "ok": 20,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 6,
+   "fail": 10,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 1,
-   "fail": 5,
+   "ok": 3,
+   "fail": 7,
    "last": "no results/blocked"
   }
  },
- "got": 0,
- "approved": 0,
- "rejected": 3,
- "pending": 4,
+ "got": 14,
+ "approved": 7,
+ "rejected": 2,
+ "pending": 6,
+ "photos": 6,
  "requeued": 0,
+ "recheck": "7 اتراجعت، 1 اتشالت، فاضل 0",
  "selftest": [
   "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
   "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
