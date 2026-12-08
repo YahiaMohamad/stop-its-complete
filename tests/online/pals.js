@@ -21,7 +21,7 @@ const act=async(p,a,g)=>{await p.evaluate(([a,g])=>{const b=document.createEleme
    const u=await ev(p,'PG?[...PG.used]:[]');log(u.length===new Set(u).size,lbl+': مفيش سؤال اتكرر في نفس الماتش',u.length+' سؤال');
    await p.evaluate(()=>{const c=document.querySelector('.cover [data-x=back]');c&&c.click()});await p.waitForTimeout(300)};
 await win('tug','🪢 شد الحبل');await win('auction','🔨 مزاد الكلمات');
- log(await ev(p,'palSt().u')>=1,'كسبت زورب فاتفتح شهاب');
+ log(await ev(p,'palSt().u')===0,'كسبت زورب مرة واحدة ولسه شهاب مقفول (محتاج 3 مكسبات و4 نجوم)');
  /* أنقذه ضد الكمبيوتر: 14 سؤال من غير تكرار */
  let dup=0;for(let g=0;g<3;g++){await ev(p,"P.set.sbOpp=1;sbStart(false,'rescue')");const qs=[];for(let i=0;i<13;i++){qs.push(await ev(p,"SB.q.c+'|'+SB.q.L"));await ev(p,'sbNext()')}if(new Set(qs).size!==qs.length)dup++}
  log(dup===0,'أنقذه ضد الكمبيوتر: مفيش سؤال اتكرر في نفس الجيم (3 جيمات)');
