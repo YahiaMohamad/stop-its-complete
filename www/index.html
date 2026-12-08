@@ -2121,8 +2121,14 @@ const avIn=a=>/^x:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${legxSVG(+a.sli
 /* الصورة الشخصية في كل مكان: سجل بالصور حسب كود اللاعب، بيتملي من أي حتة الصورة توصل منها (الأصحاب، الغرفة، بداية الماتش) */
 const myPh=()=>P.photo?(P.phs&&P.phsOf===phSig(P.photo)?P.phs:(phOk(P.photo)?P.photo:(P.phs||''))):'';
 let PHD=0;function phReg(id,ph){if(!id||!fidOk(String(id))||id===P.id||!ph||!phOk(ph))return;P.phm=P.phm||{};if(P.phm[id]===ph)return;P.phm[id]=ph;const ks=Object.keys(P.phm);if(ks.length>80)delete P.phm[ks[0]];clearTimeout(PHD);PHD=setTimeout(save,1500)}
+/* صور كل اللاعيبة (للترتيب والمنافس العشوائي): كل لاعب بيبعت صورته الصغيرة للمراجع، وهو بيجمعها في ملف واحد بيوصل للكل */
+let PHG={};try{PHG=JSON.parse(localStorage.getItem('sic_phg')||'{}')||{}}catch(e){PHG={}}
+async function phgPull(){try{const j=await dxFetch('ph.json',15000);if(j&&j.ph&&typeof j.ph==='object'){const o={};for(const k in j.ph){if(fidOk(k)&&phOk(j.ph[k]))o[k]=j.ph[k]}PHG=o;try{localStorage.setItem('sic_phg',JSON.stringify(o))}catch(e){}}}catch(e){}}
+async function phPush(){try{if(!P.name||!fidOk(P.id||''))return;const ph=P.photo?(P.phs&&P.phsOf===phSig(P.photo)?P.phs:''):'';if(P.photo&&!ph)return;const sig=ph?phSig(ph):'none';if(P.phPub===sig)return;
+  if(await fbSend('SC-WORDBOT',{kind:'photo',ph})){P.phPub=sig;save()}}catch(e){}}
+setTimeout(phgPull,6000);setInterval(phgPull,3*3600e3);setTimeout(phPush,15000);setInterval(phPush,10*60e3);
 function phOf(p){if(!p)return'';if(p===P||p.me||(p.id&&p.id===P.id))return P.photo||'';const ph=p.photo||p.ph||'';if(ph&&(phOk(ph)||/^https:\/\//.test(ph))){if(p.id&&phOk(ph))phReg(p.id,ph);return ph}
-  if(p.bot)return'';const id=p.id||'';if(!id)return'';const f=(P.fr||[]).find(x=>x.id===id);if(f&&f.ph&&phOk(f.ph))return f.ph;return(P.phm||{})[id]||''}
+  if(p.bot)return'';const id=p.id||'';if(!id)return'';const f=(P.fr||[]).find(x=>x.id===id);if(f&&f.ph&&phOk(f.ph))return f.ph;return(P.phm||{})[id]||PHG[id]||''}
 const avP=p=>{const ph=phOf(p);return ph?`<img class="avimg" alt="" src="${esc(ph)}">`:avIn(p&&p.avatar)};
 const avHTML=(p,c='')=>{const ph=phOf(p);const h=`<span class="av ${c} ${!ph&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${ph?`<img alt="" src="${esc(ph)}">`:avIn(p.avatar)}</span>`;return p===P&&typeof curFrame==='function'?frWrap(h,curFrame()):h};
 let lastCoins=null;function drawMe(){if(P.name){const ln=lvl(P.xp).n;if(P.lvSeen&&ln>P.lvSeen)setTimeout(()=>toast('🎉 وصلت مستوى '+ln+'! هديتك مستنياك في 🛣 طريق المستويات'),900);if(!P.lvSeen||ln>P.lvSeen){P.lvSeen=ln;try{save()}catch(e){}}}const L=lvl(P.xp),up=lastCoins!=null&&P.coins>lastCoins;lastCoins=P.coins;$('#me').innerHTML=P.name?`<span class="coin ${up?'cup':''}">${P.coins}</span><span class="small">م${L.n}</span>${avHTML(P,'s')}`:''}
@@ -4648,7 +4654,7 @@ function probeFriend(f){return new Promise(async res=>{try{await ensurePeer()}ca
   try{c=NET.peer.connect(PFX+f.id.replace('SC-','').toLowerCase(),{metadata:{kind:'ping',name:P.name,id:P.id,avatar:P.avatar,frame:curFrame()},reliable:true})}catch(e){return res(null)}
   c.on('data',d=>{if(d&&d.t==='pong')fin(d.busy?'busy':'on',d)});c.on('open',()=>setTimeout(()=>fin('on',null),3500));c.on('error',()=>fin('off'));setTimeout(()=>fin('off'),7000)})}
 let PRBUSY=false;
-async function refreshPres(){if(PRBUSY||SCR!=='friends'||FTAB!=='list')return;PRBUSY=true;
+async function refreshPres(bg){if(PRBUSY||(!bg&&(SCR!=='friends'||FTAB!=='list'))||!(P.fr||[]).length)return;PRBUSY=true;
   try{await Promise.all(P.fr.map(async f=>{const r=await probeFriend(f);if(!r)return;FPRES[f.id]={st:r.st,t:Date.now()};
     if(r.st!=='off'){f.seen=Date.now();if(r.d){if(avOk(r.d.avatar))f.av=r.d.avatar;f.ph=phOk(r.d.ph)?r.d.ph:'';if(f.ph)phReg(f.id,f.ph);else if(P.phm&&P.phm[f.id]){delete P.phm[f.id]}if(typeof r.d.frame==='number')f.fr=r.d.frame}}
     if(SCR!=='friends'||FTAB!=='list')return;
@@ -4656,6 +4662,8 @@ async function refreshPres(){if(PRBUSY||SCR!=='friends'||FTAB!=='list')return;PR
     const p=card.querySelector('[data-pres]');if(p)p.innerHTML=presTxt(f);
     const av=card.querySelector('[data-fav]');if(av){const fa=avOk(f.av)?f.av:'',fr=typeof f.fr==='number'&&f.fr>=0&&f.fr<FRAMES.length?f.fr:-1;av.innerHTML=frWrap(`<span class="av l ${fa&&TIER[fa]?'t-'+TIER[fa]:''}">${f.ph&&phOk(f.ph)?`<img alt="" src="${f.ph}">`:fa?avIn(fa):'🙂'}</span>`,fr)+`<i class="pdot ${r.st}"></i>`}}));save()}catch(e){}PRBUSY=false}
 setInterval(()=>{if(!document.hidden)refreshPres()},25000);
+/* في الخلفية: صور وأفاتارات الأصحاب بتتحدث لوحدها كل كام دقيقة (مش لازم تفتح صفحة الأصدقاء) */
+setTimeout(()=>{try{if(!(G&&G.playing))refreshPres(1)}catch(e){}},9000);setInterval(()=>{try{if(!document.hidden&&!(G&&G.playing)&&!(SB&&SB.q))refreshPres(1)}catch(e){}},6*60e3);
 function fchal(i){const f=P.fr[+i];if(!f)return;const st=(FPRES[f.id]||{}).st;
   const d=document.createElement('div');d.className='cover';
   d.innerHTML=`<div class="card fpk"><h3>⚔ تحدّي ${esc(f.name)}</h3><div class="small" style="margin:4px 0 10px">${presTxt(f)}</div>

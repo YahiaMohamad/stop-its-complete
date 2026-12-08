@@ -71,6 +71,12 @@ const mine=(p,sel='main')=>p.evaluate(sel=>{const me=JSON.parse(localStorage.get
   await act(A,'ftab','list');await A.waitForTimeout(400);log(await other(A),'الأصدقاء: صورة بسمة عند أحمد');
   /* بعد ما الماتش خلص، لاعب ميعرفش الصورة من الأصدقاء بس من السجل */
   log(await A.evaluate(()=>{const m=JSON.parse(localStorage.getItem('stop_its_complete_v2')).phm||{};return!!m['SC-BBBB22']}),'سجل الصور عند أحمد فيه بسمة');
+  await A.waitForTimeout(16000);
+  log(Object.keys(FS).some(k=>k.startsWith('inbox/SC-WORDBOT/msgs/')&&FS[k].kind==='photo'&&FS[k].from==='SC-AAAA11'&&/^data:image/.test((FS[k].data||{}).ph||'')),'أحمد بعت صورته للمراجع عشان تظهر في الترتيب لكل الناس');
+  /* لاعب غريب صورته جاية من ملف الصور العام (ph.json) */
+  await A.evaluate(()=>localStorage.setItem('sic_phg',JSON.stringify({'SC-ZZZZ99':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='})));
+  await A.reload();await A.waitForTimeout(1800);
+  log(await A.evaluate(()=>{try{return String(window.__ev("phOf({id:'SC-ZZZZ99',avatar:'🦊'})")).startsWith('data:image')}catch(e){return 'err:'+e.message}})===true,'لاعب ملعبتش معاه: صورته بتيجي من ملف الصور العام');
   for(const p of players){if(p.errs.length)log(false,'أخطاء عند '+p.name,p.errs.slice(0,2).join(' | '))}
  }catch(e){log(false,'الاختبار وقع',e.message)}
  console.log(`\nنجح ${pass} · فشل ${fail}`);await b.close();process.exit(fail?1:0)})();

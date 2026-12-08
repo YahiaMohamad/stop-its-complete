@@ -68,6 +68,7 @@ async function fbIn() {
     for (const doc of j.documents || []) {
       const f = doc.fields || {}, dt = ((f.data || {}).mapValue || {}).fields || {}, s = x => (x && x.stringValue) || '';
       if (s(f.kind) === 'word') out.push({ c: s(dt.c), w: s(dt.w), how: s(dt.how), id: s(f.from) });
+      else if (s(f.kind) === 'photo') { const ph = s(dt.ph), id = s(f.from); if (/^SC-[A-Z0-9]{4,8}$/.test(id)) PHOTOS.push({ id, ph: /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(ph) && ph.length < 16000 ? ph : '' }) }
       else if (s(f.kind) === 'appeal') out.push({ c: s(dt.c), w: s(dt.w), how: 'appeal', note: s(dt.note).slice(0, 300), id: s(f.from) });
       await F('https://firestore.googleapis.com/v1/' + doc.name, { method: 'DELETE', headers: H }).catch(() => { });
     }
@@ -164,6 +165,8 @@ async function review(x) {
   return { v: 'wait', why };
 }
 
+/* صور اللاعيبة: كل لاعب بيبعت صورته الصغيرة، والمراجع بيحطها في ph.json على فرع dict (للترتيب والمنافس العشوائي) */
+const PHOTOS = [];
 /* ---------- التشغيل ---------- */
 (async () => {
   let inbox = [];
@@ -175,6 +178,7 @@ async function review(x) {
     if (r.note) { q.note = r.note; q.tries = 0 }
   }
   status.got = inbox.length;
+  if (PHOTOS.length) { const pj = rd('ph.json', { v: 1, ph: {} }); pj.ph = pj.ph || {}; for (const x of PHOTOS) { if (x.ph) pj.ph[x.id] = x.ph; else delete pj.ph[x.id] } pj.n = Object.keys(pj.ph).length; pj.at = new Date().toISOString(); wr('ph.json', pj); status.photos = PHOTOS.length }
   // الكلمات المعتمدة في شيت جوجل (الذكاء الاصطناعي هناك وافق عليها، أو المطور)
   try { const sw = await sheetIn(); let n = 0; for (const c in sw) { const d = (CATS[c] || {}).d; if (!d || !D[d] || CLOSED.has(c) || CLOSED.has(d)) continue; for (const k of sw[c]) { if (!have(d, k)) { (extra.words[d] = extra.words[d] || []).push(k); n++ } } } mark('appsscript', true, n + ' كلمة جديدة من الشيت') } catch (e) { mark('appsscript', false, e.message) }
   // كلمات اترفضت زمان والذكاء كان واقف: ترجع تتراجع تاني مرة واحدة بالذكاء
