@@ -211,7 +211,7 @@ body.playing #fbb{display:none}
 .fr-platinum{background:linear-gradient(135deg,#ffffff,#b8c4d6,#e5e4e2,#9aa7bd,#ffffff);box-shadow:0 0 14px #ffffffcc;animation:shim 4s linear infinite}
 .fr-meteor{background:radial-gradient(circle at 30% 30%,#ffb74d 0 8%,transparent 9%),radial-gradient(circle at 70% 75%,#ff7043 0 7%,transparent 8%),linear-gradient(135deg,#3a2a20,#6d4c41,#ff7a1a,#2b1d14);box-shadow:0 0 14px #ff7a1a99;animation:shim 5s linear infinite}
 .fr-stardust{background:conic-gradient(from 0deg,#7c4dff,#ff4fd8,#40c4ff,#b388ff,#7c4dff);box-shadow:0 0 16px #b388ffcc;animation:hue 6s linear infinite}
-.fr-stopium{background:conic-gradient(from 0deg,#e0392b,#ffc233,#c6ff3d,#40c4ff,#e0392b);box-shadow:0 0 0 2px #fff,0 0 20px #ffc233;animation:hue 3s linear infinite,pulse2 1.6s ease-in-out infinite alternate}
+.fr-stopium{background:conic-gradient(from 0deg,#e0392b,#ffc233,#e0392b,#ffc233,#e0392b);box-shadow:0 0 0 2px #fff,0 0 20px #ffc233;animation:hue 3s linear infinite,pulse2 1.6s ease-in-out infinite alternate}
 @keyframes shim{to{background-position:200% 200%}}@keyframes hue{to{filter:hue-rotate(360deg)}}@keyframes pulse2{to{box-shadow:0 0 0 2px #fff,0 0 34px #ff5ecf}}
 .frow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.frow:last-child{border:0}.frow:not(.ok){opacity:.7}.frow .av{width:52px;height:52px;font-size:28px}
 .cdw{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:8px 12px;text-align:start}
@@ -234,7 +234,7 @@ body.playing #fbb{display:none}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.step{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:2px solid var(--line);background:var(--soft);font-size:12px}
 .step b{font-family:Lalezar,LalezarL;font-size:18px}.step span{font-size:20px}.step.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--soft));cursor:pointer}.step.got{opacity:.55}.step i{position:absolute;top:2px;inset-inline-end:6px;font-style:normal;color:var(--ok);font-weight:800}
-.av.t-season{box-shadow:0 0 0 3px #fff,0 0 18px #ff5ecf;background:conic-gradient(from 0deg,#ff5e5e,#ffc233,#c6ff3d,#4fc3f7,#b388ff,#ff5e5e);animation:spin2 6s linear infinite}
+.av.t-season{box-shadow:0 0 0 3px #fff,0 0 18px #ffb300;background:conic-gradient(from 0deg,#ffd54a,#ff8f00,#fff3c4,#ff6f00,#ffd54a);animation:spin2 6s linear infinite}
 @keyframes spin2{to{filter:hue-rotate(360deg)}}
 .team{border-radius:16px;padding:10px;margin-bottom:10px}.team.t0{background:color-mix(in srgb,#e53935 14%,var(--card))}.team.t1{background:color-mix(in srgb,#1e88e5 14%,var(--card))}
 .tgl{width:58px;height:34px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none;cursor:pointer}.tgl i{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
@@ -1937,7 +1937,7 @@ const LEGX=[
   <path d="M26 46H74L70 58H30Z" fill="#160602"/><path d="M30 50H70L68 55H32Z" fill="url(#${k}c)"/><rect x="30" y="50" width="40" height="5" fill="url(#${k}c)" opacity=".5" filter="blur(2px)"/>
   <path d="M50 58V92M40 66V90M60 66V90" stroke="#3b1406" stroke-width="2"/><path d="M36 26Q50 20 64 26" stroke="#ffe0b0" stroke-width="2" fill="none" opacity=".7"/>
   <circle cx="24" cy="66" r="2" fill="#ffe0b0"/><circle cx="76" cy="66" r="2" fill="#ffe0b0"/><circle cx="26" cy="76" r="2" fill="#ffe0b0"/><circle cx="74" cy="76" r="2" fill="#ffe0b0"/>`],
- ['سمكة قوس قزح','myth',20000,'🐟',k=>`<defs>${LXD(k+'a',['#3b0764','#1e1b4b','#020617'])}${LXD(k+'b',['#ffd1f0','#f472b6','#9333ea','#4338ca'],'l','x1="0" y1="0" x2="1" y2="1"')}${LXD(k+'c',['#fbcfe8','#c084fc'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(26,5)}
+ ['سمكة اللؤلؤ','myth',20000,'🐟',k=>`<defs>${LXD(k+'a',['#3b0764','#1e1b4b','#020617'])}${LXD(k+'b',['#ffd1f0','#f472b6','#9333ea','#4338ca'],'l','x1="0" y1="0" x2="1" y2="1"')}${LXD(k+'c',['#fbcfe8','#c084fc'],'l')}</defs><rect width="100" height="100" fill="url(#${k}a)"/>${LXSTARS(26,5)}
   <path d="M76 30C92 20 96 40 84 50C96 60 92 80 76 70" fill="url(#${k}c)" opacity=".85"/>
   <path d="M14 50C14 30 40 18 64 30C74 36 80 44 80 50C80 56 74 64 64 70C40 82 14 70 14 50Z" fill="url(#${k}b)"/>
   ${LXSTARS(9,31,'#fff').replace(/<circle/g,'<circle clip-path="none"')}
@@ -2612,6 +2612,9 @@ function rarePrize(){const r=Math.random();if(r<.4){addCoins(100);return'+100 ع
 function rareCheck(r){if(!G||G.mode==='train'||!G.res[r])return;const me=G.res[r][G.meI];if(!me)return;G.rareGot=G.rareGot||{};let got=[];
   G.cats.forEach(c=>{const v=me[c];if(!v||v.s!=='ok'||v.free||!catOf(c).d)return;const kk=r+'|'+c;if(kk in G.rareGot)return;const n=wordsFor(c,LP(r,G.meI,c)).length;if(n>=1&&n<=2){G.rareGot[kk]=rarePrize();got.push(G.rareGot[kk]);bump('rareAns')}});
   if(got.length){save();setTimeout(()=>toast('💎 إجابة نادرة! '+got.join(' · ')),400)}}
+/* سؤال صعب = الخانة بالحرف ده مفيهاش ولا إجابة مشهورة (كل إجاباتها نادرة زي «سمك بالظاء») */
+const HQC=new Map();function hardQ(c,L){const k=c+'|'+L;if(HQC.has(k))return HQC.get(k);let h=false;try{const cat=catOf(c);if(cat&&cat.d&&D[cat.d]){const all=String(D[cat.d]).split('،').map(x=>x.trim()),top=Math.max(25,Math.min(80,Math.round(all.length*.22))),ws=wordsFor(c,L);
+  h=ws.length>0&&!ws.some(w=>{const i=all.indexOf(w);return i>=0&&i<top})}}catch(e){}HQC.set(k,h);return h}
 function score(r){
   const L=G.letters[r],res=G.players.map(()=>({}));
   for(const c of G.cats){const cnt={};
@@ -2619,8 +2622,9 @@ function score(r){
       if(o===true&&v.s!=='empty')v={...v,s:'ok',k:v.k||key(G.ans[r][i][c]),note:'قبلها اللاعبين',why:''};
       if(o===false&&v.s==='ok')v={...v,s:'no',why:'رفضها اللاعبين',note:''};
       if(v.s!=='ok'&&catOf(c).d&&!wordsFor(c,LL).length&&o!==false)v={s:'ok',free:true,k:'__free'+i,note:'🎁 السؤال ده ملهوش إجابة نموذجية، خدت الدرجة'};
+      const hq=catOf(c).d&&hardQ(c,LL);if(hq&&v.s==='ok'&&!v.free)v={...v,hard:true};else if(hq&&v.s!=='ok'&&o!==false)v={...v,s:'ok',mercy:true,k:'__hm'+i,note:'🧩 سؤال صعب ومحدش يعرفه بسهولة: خدت 5 تشجيع'};
       res[i][c]=v;if(v.s==='ok')cnt[v.k]=(cnt[v.k]||0)+1});
-    G.players.forEach((p,i)=>{const v=res[i][c];v.pts=v.s==='ok'?(G.players.length>1&&cnt[v.k]>1?(G.uniq?0:5):10):0;if(G.shield&&G.shield[r]&&i===G.meI&&v.s==='ok')v.pts=10;if(v.s==='ok'&&secretHit(r,c,G.ans[r][i][c])){v.pts+=50;v.note='🤫 الكلمة السرية! +50'}if(G.dbl&&G.dbl[r]&&i===G.meI)v.pts*=2;v.shared=v.s==='ok'&&cnt[v.k]>1})}
+    G.players.forEach((p,i)=>{const v=res[i][c];v.pts=v.mercy?5:v.s==='ok'?(G.players.length>1&&cnt[v.k]>1?(G.uniq?0:(v.hard?10:5)):(v.hard?15:10)):0;if(v.hard&&v.pts)v.note=(v.note?v.note+' · ':'')+'🧩 سؤال صعب وعرفته! +'+(v.pts-(cnt[v.k]>1?5:10));if(G.shield&&G.shield[r]&&i===G.meI&&v.s==='ok')v.pts=10;if(v.s==='ok'&&secretHit(r,c,G.ans[r][i][c])){v.pts+=50;v.note='🤫 الكلمة السرية! +50'}if(G.dbl&&G.dbl[r]&&i===G.meI)v.pts*=2;v.shared=v.s==='ok'&&cnt[v.k]>1})}
   G.res[r]=res;return res;
 }
 const total=i=>G.res.reduce((s,r)=>s+(r?G.cats.reduce((a,c)=>a+((r[i]&&r[i][c]&&r[i][c].pts)||0),0):0),0);
@@ -2630,7 +2634,7 @@ function review(){
   const r=G.r,L=G.letters[r];if(!isClient())score(r);try{rareCheck(r)}catch(e){}
   const pl=G.players,last=r===G.rounds-1,toggle=LOCM()||(G.mode==='online'&&NET.host);
   show(`<div class="row sp" style="margin-bottom:10px;flex-wrap:nowrap"><h2>تصحيح الجولة ${r+1}</h2><div class="mini">${G.mix?'🎲':G.plet?'🔤':showL(L)}</div></div>
-  <p class="small mute" style="margin-top:0">صح وفريدة = 10، صح ومكررة = 5، غلط أو فاضية = 0.${toggle?' اضغط «قبول» أو «رفض» لو اتفقتوا تغيّروا حكم اللعبة.':''}</p>
+  <p class="small mute" style="margin-top:0">صح وفريدة = 10، صح ومكررة = 5، غلط أو فاضية = 0. 🧩 السؤال الصعب: صح = 15، غلط أو فاضية = 5.${toggle?' اضغط «قبول» أو «رفض» لو اتفقتوا تغيّروا حكم اللعبة.':''}</p>
   ${G.uniq?'<p class="small" style="margin:0 0 8px"><b>🧠 دماغ تانية:</b> أي إجابة مكررة = صفر</p>':''}${secretBanner(r)}
   <div class="card scroll" style="padding:8px"><table><thead><tr><th>الخانة</th>${pl.map((p,i)=>`<th><span class="row" style="gap:6px;flex-wrap:nowrap">${p.me&&G.mode!=='online'?avHTML(P,'s'):`<span class="av s">${avP(p)}</span>`}${esc(p.name)}${G.plet?` <span class="lb2">${showL(G.plet[r][i])}</span>`:''}</span></th>`).join('')}</tr></thead>
   <tbody>${G.cats.map(c=>`<tr><td><b>${esc(catOf(c).name)}</b>${G.mix?`<br><span class="lb2">${showL(Lof(r,c))}</span>`:''}</td>${pl.map((p,i)=>{if(G.assign&&!G.assign[i].includes(c))return'<td class="mute center">·</td>';const v=(G.res[r][i]||{})[c]||{s:'empty',pts:0},a=G.ans[r][i][c]||'';
@@ -3250,14 +3254,18 @@ function nbAppeal(c,w){const d=document.createElement('div');d.className='cover'
   <textarea id="nbapt" maxlength="300" rows="4" style="width:100%;box-sizing:border-box" placeholder="مثلًا: الهلب هو المرساة اللي بتثبّت المركب"></textarea>
   <div class="grid2" style="margin-top:10px"><button class="btn y" id="nbaps">ابعت</button><button class="btn g" id="nbapx">إلغاء</button></div></div>`;document.body.appendChild(d);
   const t=d.querySelector('#nbapt');setTimeout(()=>t.focus({preventScroll:true}),80);d.querySelector('#nbapx').onclick=()=>d.remove();
-  d.querySelector('#nbaps').onclick=()=>{const v=t.value.trim();if(v.length<4)return toast('اكتب شرح أطول شوية');botQ(c,w,'appeal',v);P.appealed=(P.appealed||[]).concat(c+'|'+key(w)).slice(-200);save();d.remove();toast('📨 اتبعت للمراجع — هيرد عليك في الدفتر خلال ربع ساعة تقريبًا');[...document.querySelectorAll('[data-act=nbappeal]')].filter(b=>b.dataset.arg===c+'|'+w).forEach(b=>{b.outerHTML='<span class="small mute">📨 اتبعت للمراجع</span>'})}}
+  d.querySelector('#nbaps').onclick=()=>{const v=t.value.trim();if(v.length<4)return toast('اكتب شرح أطول شوية');botQ(c,w,'appeal',v);P.appealed=(P.appealed||[]).concat(c+'|'+key(w)).slice(-200);P.apl=[{c,w,at:Date.now()}].concat((P.apl||[]).filter(x=>!(x.c===c&&key(x.w)===key(w)))).slice(0,30);save();d.remove();toast('📨 اتبعت للمراجع — رده بيوصل هنا في الدفتر خلال كام ساعة');[...document.querySelectorAll('[data-act=nbappeal]')].filter(b=>b.dataset.arg===c+'|'+w).forEach(b=>{b.outerHTML='<span class="small mute">📨 اتبعت للمراجع</span>'})}}
 function nbBot(){const L=P.dxl||[],mine=new Set(P.sentk||[]),isMine=(c,w)=>mine.has(c+'|'+key(w));
   show(`<div class="row sp" style="margin-bottom:6px"><h2>📒 دفتر كلماتي</h2><span class="badge k">🤖 ${L.length}</span></div>${nbTabs()}
   <p class="small mute" style="margin-top:0">الكلمات اللي لاعيبة بعتوها بالاعتراض، والمراجع الآلي اتأكد منها (ذكاء اصطناعي + ويكيبيديا + جوجل) ودخّلها القاموس عند كل الناس. ⭐ = إنت اللي بعتها.</p>
   <div class="card"><h3 style="margin-bottom:8px">✅ وصلت لموبايلك</h3>${L.length?`<div class="nbbl">${L.slice(0,150).map(x=>{const c=CATS.find(y=>y.d===x.d);return`<div class="nbbr"><b>${c&&isMine(c.id,x.w)?'⭐ ':''}${esc(x.w)}</b><span>${esc(d2name(x.d))}</span><small>${nbAgo(x.at)}</small></div>`}).join('')}</div>`:'<p class="mute small" style="margin:0">لسه مفيش كلمات جديدة وصلت من ساعة ما حدّثت. أول ما المراجع يعتمد كلمة هتظهر هنا.</p>'}</div>
   <div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">📋 آخر قرارات المراجع</h3><div id="nblog"><p class="mute small" style="margin:0">⏳ بنجيب آخر القرارات…</p></div></div>`,'nb');
   dxFetch('log.json',15000).then(lg=>{const el=$('#nblog');if(!el)return;if(!lg||!lg.length){el.innerHTML='<p class="mute small" style="margin:0">مقدرناش نجيب القرارات دلوقتي، اتأكد من النت.</p>';return}
-    const ap=new Set(P.appealed||[]);el.innerHTML=`<div class="nbbl">${lg.slice(0,60).map(x=>`<div class="nbbr ${x.v==='✅'?'ok':'no'}"><b>${x.v} ${isMine(x.c,x.w)?'⭐ ':''}${esc(x.w)}</b><span>${esc(catOf(x.c).name)}</span>${/^اعتراض/.test(x.why||'')?`<em class="nbrep">🤖 ${esc(x.why)}</em>`:''}${x.v!=='✅'&&catOf(x.c).d?(ap.has(x.c+'|'+key(x.w))?'<em class="nbrep">⏳ بعتنا شرحك للمراجع</em>':`<button type="button" class="nbap" data-act="nbappeal" data-arg="${esc(x.c)}|${esc(x.w)}">💬 اشرحله</button>`):''}<small>${(t=>isNaN(t)?'':nbAgo(t))(Date.parse(x.t+':00Z'))}</small></div>`).join('')}</div><p class="small mute" style="margin:8px 0 0">✅ اتعتمدت · ❌ اترفضت · 🗑 اتشالت بعد مراجعة تانية</p>`}).catch(()=>{})}
+    const ap=new Set(P.appealed||[]),sn=new Set();lg=lg.filter(x=>{const k=x.c+'|'+key(x.w);if(sn.has(k))return false;sn.add(k);return true});
+    const apl=(P.apl||[]).map(a=>{const r=lg.find(x=>x.c===a.c&&key(x.w)===key(a.w)&&/^اعتراض/.test(x.why||''));const q=(P.bq||[]).some(x=>x.note&&x.c===a.c&&x.k===key(a.w));
+      return`<div class="nbbr ${r?(r.v==='✅'?'ok':'no'):''}"><b>${r?r.v:'💬'} ${esc(a.w)}</b><span>${esc(catOf(a.c).name)}</span><em class="nbrep">${r?'🤖 '+esc(r.why):q?'⏳ لسه مبعتش من موبايلك، هنحاول تاني أول ما النت يبقى كويس':'📨 وصل للمراجع ومستني دوره (المراجع بيشتغل كل كام ساعة)'}</em><small>${nbAgo(a.at)}</small></div>`}).join('');
+    if(apl)el.insertAdjacentHTML('beforebegin',`<div class="card" style="margin:0 0 12px;padding:10px"><h3 style="margin:0 0 6px">💬 شروحاتك للمراجع</h3><div class="nbbl">${apl}</div></div>`);
+    el.innerHTML=`<div class="nbbl">${lg.slice(0,60).map(x=>`<div class="nbbr ${x.v==='✅'?'ok':'no'}"><b>${x.v} ${isMine(x.c,x.w)?'⭐ ':''}${esc(x.w)}</b><span>${esc(catOf(x.c).name)}</span>${/^اعتراض/.test(x.why||'')?`<em class="nbrep">🤖 ${esc(x.why)}</em>`:''}${x.v!=='✅'&&catOf(x.c).d?(ap.has(x.c+'|'+key(x.w))?'<em class="nbrep">⏳ بعتنا شرحك للمراجع</em>':`<button type="button" class="nbap" data-act="nbappeal" data-arg="${esc(x.c)}|${esc(x.w)}">💬 اشرحله</button>`):''}<small>${(t=>isNaN(t)?'':nbAgo(t))(Date.parse(x.t+':00Z'))}</small></div>`).join('')}</div><p class="small mute" style="margin:8px 0 0">✅ اتعتمدت · ❌ اترفضت · 🗑 اتشالت بعد مراجعة تانية</p>`}).catch(()=>{})}
 function nbInfo(k){const x=(P.nb||[]).find(y=>y.k===k);if(!x)return;document.querySelectorAll('.cover.nbi').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover nbi';
   d.innerHTML=`<div class="card nbsheet"><div class="row sp"><span class="badge">${esc(catOf(x.c).name)}</span><button class="btn g sm" data-x="1">✕</button></div><h2 style="margin:10px 0 4px">${esc(x.w)}</h2><div id="nbinf">${wiCard(x.w,x.c)}</div>
    <div class="grid2" style="margin-top:12px"><button class="btn ${x.ok?'g':'k'}" data-ok="1">${x.ok?'↩︎ لسه بتعلمها':'✓ حفظتها'}</button><button class="btn g" data-x="1">تمام</button></div></div>`;
@@ -5668,7 +5676,7 @@ const PACKK={
  check:{n:'كيس شطرنج',t:'e',p:2200,ex:1,a:'#334155',b:'#111827',r:'#facc15',pt:'check'},
  zig:{n:'كيس زجزاج',t:'e',p:2200,ex:1,a:'#22c55e',b:'#14532d',r:'#dcfce7',pt:'zig'},
  gold:{n:'كيس الدهب',t:'l',p:5000,ex:1,a:'#fbbf24',b:'#92400e',r:'#fff7d6',pt:'stars'},
- nebula:{n:'كيس قوس قزح',t:'x',p:14000,a:'#9333ea',b:'#0e7490',r:'#f0abfc'}};
+ nebula:{n:'كيس البنفسج',t:'x',p:14000,a:'#9333ea',b:'#0e7490',r:'#f0abfc'}};
 /* علامات صفّها */
 const XOK={
  classic:{n:'✕ و ◯',t:'c',p:0,x:'',o:''},
@@ -6209,6 +6217,8 @@ setTimeout(()=>{try{liveBoot()}catch(e){}},300);
  * اللي بيتعتمد بيتنشر في extra.json، وكل الأجهزة بتسحبه لوحدها. والقاموس الكبير (big.json) بيتجمع من ويكي بيانات ويتخزن في الجهاز. */
 const DX_SRC=['https://raw.githubusercontent.com/YahiaMohamad/stop-its-complete/dict/','https://cdn.jsdelivr.net/gh/YahiaMohamad/stop-its-complete@dict/'];
 function botQ(c,w,how,note){try{const k=key(w);if(!k||k.length<2)return;P.bq=P.bq||[];if(!note&&P.bq.some(x=>x.c===c&&x.k===k&&!x.note))return;P.bq.push({c,k,w:String(w).trim().slice(0,40),how:String(how||'').slice(0,12),...(note?{note:String(note).slice(0,300)}:{})});P.bq=P.bq.slice(-200);save();setTimeout(botFlush,1500)}catch(e){}}
+/* الكلمات والشروحات اللي متبعتتش (نت ضعيف أو فايربيز لسه مجهزش) بتتبعت تاني لوحدها */
+setTimeout(()=>{try{botFlush()}catch(e){}},12000);setInterval(()=>{try{botFlush()}catch(e){}},8*60e3);addEventListener('online',()=>setTimeout(()=>{try{botFlush()}catch(e){}},3000));
 let BQB=0;async function botFlush(){if(BQB||!navigator.onLine||!P.name)return;const q=(P.bq||[]).filter(x=>!x.s).slice(0,25);if(!q.length)return;BQB=1;
   try{for(const x of q){if(await fbSend('SC-WORDBOT',x.note?{kind:'appeal',c:x.c,w:x.w,note:x.note}:{kind:'word',c:x.c,w:x.w,how:x.how})){x.s=1;P.sentk=(P.sentk||[]).concat(x.c+'|'+x.k).slice(-500)}else break}P.bq=(P.bq||[]).filter(x=>!x.s);save()}catch(e){}BQB=0}
 function idbOp(mode,fn){return new Promise((res,rej)=>{try{const o=indexedDB.open('sic',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>rej(o.error);o.onsuccess=()=>{const tx=o.result.transaction('kv',mode),st=tx.objectStore('kv'),r=fn(st);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)}}catch(e){rej(e)}})}
