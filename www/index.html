@@ -2436,9 +2436,9 @@ function trainOpts(){const s=P.set,tk=s.tk||'norm',dc=dictCats(),tc=dc.includes(
     :`<p class="small mute" style="margin:10px 0 0">كل خانة من الخانات اللي تحت هتيجي بحرف مختلف.</p>`}</div>`}
 function trainStart(){const s=P.set,tk=s.tk||'norm';
   if(tk==='oneb'){const dc=dictCats(),tc=dc.includes(s.tc)?s.tc:dc[0],ls=(s.tLs||[]).filter(l=>wordsFor(tc,l).length);const cs=oneBoard(tc,ls.length||ONEB);const mx=ls.length?Object.fromEntries(cs.map((c,i)=>[c,ls[i]])):null;
-    return newGame('train',{cats:cs,rounds:1,mix:mx?[mx]:[]})}
-  if(tk==='mix')return newGame('train',{mix:[]});
-  if(s.tL){const r=s.rounds||1,ls=[s.tL].concat(pickLetters(r+2).filter(x=>x!==s.tL)).slice(0,r);return newGame('train',{letters:ls})}
+    return newGame('train',{cats:cs,rounds:1,mix:mx?[mx]:[],noSpin:1})}
+  if(tk==='mix')return newGame('train',{mix:[],noSpin:1});
+  if(s.tL){const r=s.rounds||1,ls=[s.tL].concat(pickLetters(r+2).filter(x=>x!==s.tL)).slice(0,r);return newGame('train',{letters:ls,noSpin:1})}
   newGame('train')}
 setTimeout(()=>Object.assign(A,{tkind:k=>{P.set.tk=k;save();keep(()=>setup('train'))},tl1:l=>{P.set.tL=l;save();keep(()=>setup('train'))},tlet:l=>{const a=P.set.tLs=P.set.tLs||[];const i=a.indexOf(l);if(i>=0)a.splice(i,1);else if(a.length<15)a.push(l);save();keep(()=>setup('train'))}}),0);
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='tcsel'){P.set.tc=t.value;P.set.tLs=[];save();keep(()=>setup('train'))}});
@@ -2465,7 +2465,7 @@ function newGame(mode,ex={}){
   else if(mode==='mix'&&P.set.mixOpp)players=players.concat(makeBots(P.set.mixOpp,P.set.diff));
   if(mode==='local')players=P.locals.map((n,i)=>i===0?{...me,name:n.trim()||P.name}:{name:n.trim()||'لاعب '+(i+1),avatar:AVS[(i+3)%AVS.length]}).filter((p,i)=>i===0||p.name);
   const rounds=ex.rounds||P.set.rounds;
-  G={rcat:!ex.cats&&mode!=='teams'&&mode!=='mix'&&P.set.catMode==='random',lmix:mode==='mix'&&!!P.set.mixLoc,uniq:['bots','local','teams','mix'].includes(mode)&&!!P.set.uniq,secretOff:P.set.secret!==true||['train','chal','daily'].includes(mode),tmode:mode==='teams'?(P.set.teamMode||'split'):null,team:mode==='teams'?[0,0,1,1]:null,noWheel:ex.stage!=null||!!ex.chal,mix:mode==='mix'?[]:(ex.mix||null),stage:ex.stage,lpick:mode==='solo'&&P.set.lmode==='pick',mode,diff:P.set.diff,players,cats:cs,time:ex.time||resolveTime(cs),rounds,letters:ex.letters||pickLetters(rounds),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,chal:ex.chal||null};
+  G={rcat:!ex.cats&&mode!=='teams'&&mode!=='mix'&&P.set.catMode==='random',lmix:mode==='mix'&&!!P.set.mixLoc,uniq:['bots','local','teams','mix'].includes(mode)&&!!P.set.uniq,secretOff:P.set.secret!==true||['train','chal','daily'].includes(mode),tmode:mode==='teams'?(P.set.teamMode||'split'):null,team:mode==='teams'?[0,0,1,1]:null,noWheel:ex.stage!=null||!!ex.chal,mix:mode==='mix'?[]:(ex.mix||null),noSpin:!!ex.noSpin,stage:ex.stage,lpick:mode==='solo'&&P.set.lmode==='pick',mode,diff:P.set.diff,players,cats:cs,time:ex.time||resolveTime(cs),rounds,letters:ex.letters||pickLetters(rounds),r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,chal:ex.chal||null};
   nextRound();
 }
 const ONEB=8,oneBoard=(c,n)=>Array.from({length:n||ONEB},(_,i)=>c+'~'+(i+1));
@@ -2483,7 +2483,7 @@ function nextRound(){
   if(G.mix&&!G.mix[G.r]){if(G.r>0&&!(G.mode==='online'&&!NET.host))G.cats=mixCats(G.cats);G.rc=G.rc||[];G.rc[G.r]=G.cats;G.mix[G.r]=mixLetters(G.cats)}if(G.mix&&G.mix[G.r])G.letters[G.r]=G.mix[G.r][G.cats[0]];
   try{G.cats.forEach(c=>useMark(c,G.plet?G.plet[G.r][0]:Lof(G.r,c)));save()}catch(e){}
   if(!(G.mode==='online'&&!NET.host)&&!G.plet)pickSecret(G.r);
-  if(LOCM())turnIntro();else if(G.mode==='solo'&&G.lpick)pickLetter();else spin();
+  if(LOCM())turnIntro();else if(G.mode==='solo'&&G.lpick)pickLetter();else if(G.noSpin)reveal();else spin();
 }
 function turnIntro(){
   const p=G.players[G.turn];
@@ -3247,7 +3247,7 @@ function nbAppeal(c,w){const d=document.createElement('div');d.className='cover'
   <textarea id="nbapt" maxlength="300" rows="4" style="width:100%;box-sizing:border-box" placeholder="مثلًا: الهلب هو المرساة اللي بتثبّت المركب"></textarea>
   <div class="grid2" style="margin-top:10px"><button class="btn y" id="nbaps">ابعت</button><button class="btn g" id="nbapx">إلغاء</button></div></div>`;document.body.appendChild(d);
   const t=d.querySelector('#nbapt');setTimeout(()=>t.focus({preventScroll:true}),80);d.querySelector('#nbapx').onclick=()=>d.remove();
-  d.querySelector('#nbaps').onclick=()=>{const v=t.value.trim();if(v.length<4)return toast('اكتب شرح أطول شوية');botQ(c,w,'appeal',v);P.appealed=(P.appealed||[]).concat(c+'|'+key(w)).slice(-200);save();d.remove();toast('📨 اتبعت للمراجع — هيرد عليك في الدفتر خلال ربع ساعة تقريبًا');keep(notebook)}}
+  d.querySelector('#nbaps').onclick=()=>{const v=t.value.trim();if(v.length<4)return toast('اكتب شرح أطول شوية');botQ(c,w,'appeal',v);P.appealed=(P.appealed||[]).concat(c+'|'+key(w)).slice(-200);save();d.remove();toast('📨 اتبعت للمراجع — هيرد عليك في الدفتر خلال ربع ساعة تقريبًا');[...document.querySelectorAll('[data-act=nbappeal]')].filter(b=>b.dataset.arg===c+'|'+w).forEach(b=>{b.outerHTML='<span class="small mute">📨 اتبعت للمراجع</span>'})}}
 function nbBot(){const L=P.dxl||[],mine=new Set(P.sentk||[]),isMine=(c,w)=>mine.has(c+'|'+key(w));
   show(`<div class="row sp" style="margin-bottom:6px"><h2>📒 دفتر كلماتي</h2><span class="badge k">🤖 ${L.length}</span></div>${nbTabs()}
   <p class="small mute" style="margin-top:0">الكلمات اللي لاعيبة بعتوها بالاعتراض، والمراجع الآلي اتأكد منها (ذكاء اصطناعي + ويكيبيديا + جوجل) ودخّلها القاموس عند كل الناس. ⭐ = إنت اللي بعتها.</p>
