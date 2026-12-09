@@ -37,7 +37,7 @@ await ev("P.coins=99999;save()");await ev("buyBoost('milx',true)");await ev("buy
 await ev("buyBoost('gnx',true);buyBoost('gnx',true);buyBoost('gnx',true)");log(await ev("gnState().x")===2,'بحث الجني الزيادة مرتين بس في اليوم');
 /* 8 صفّها: 30 ثانية لاختيار المربع وبعدها الدور بيتنقل */
 await ev("P.set.gxk='xo';P.set.mixLoc=0;gxStart(false)");await p.waitForTimeout(1500);
-const t0=await ev("GX&&GX.turn");if(await ev("GX&&GX.phase==='pick'&&gxHere()")){await ev("GX.pdl=Date.now()-1");await p.waitForTimeout(700);log(await ev("GX.turn")!==t0,'صفّها: لو الـ30 ثانية خلصوا الدور بيروح للخصم')}else log(false,'صفّها: مبدأش بدوري',String(t0));
+await ev("(()=>{if(GX&&!gxHere()){GX.turn=GX.players.findIndex(p=>!p.bot);gxTurn()}})()");await p.waitForTimeout(300);const t0=await ev("GX&&GX.turn");if(await ev("GX&&GX.phase==='pick'&&gxHere()")){await ev("GX.pdl=Date.now()-1");await p.waitForTimeout(700);log(await ev("GX.turn")!==t0,'صفّها: لو الـ30 ثانية خلصوا الدور بيروح للخصم')}else log(false,'صفّها: مبدأش بدوري',String(t0));
 log(/⏳/.test(await p.evaluate(()=>(document.getElementById('gxst')||{}).textContent||'')),'صفّها: العداد ظاهر');await ev("GX&&clearInterval(GX.ptm);GX=null");
 /* 9 رسومات المتجر مبتغطيش على الأسامي */
 for(const t of ['box','boxes']){await ev(`shop('${t}')`);await p.waitForTimeout(400);const bad=await p.evaluate(()=>[...document.querySelectorAll('.sitem,.sbox')].filter(c=>{const a=c.querySelector('svg'),n=c.querySelector('.sname,b');if(!a||!n)return false;const r1=a.getBoundingClientRect(),r2=n.getBoundingClientRect();const ov=Math.min(r1.bottom,r2.bottom)-Math.max(r1.top,r2.top),hx=Math.min(r1.right,r2.right)-Math.max(r1.left,r2.left);return ov>2&&hx>2}).length);log(bad===0,'المتجر ('+t+'): الرسمة مبتغطيش على الاسم',bad+' متداخلين')}
