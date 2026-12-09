@@ -6560,7 +6560,9 @@ function rmName(){const f=Math.random()<.42,nm=rnd(f?RMF:RMM),nk=rnd(f?RMNF:RMNM
   else if(r<.88)s=rnd(RMW);else if(r<.92)s=rmStretch(rnd([nm,nk]));else if(r<.95)s=nk.replace(/و$/,'ووو').replace(/ي$/,'ييي');
   else s=rnd(['ـ ','♡ ','★ ','~ ','✌ '])+rnd([nm,nk])+rnd([' ـ',' ♡',' ★',' ~','']);
   if(Math.random()<.07)s+=' '+rnd(['🔥','⚡','👑','🖤','💙','😎','🌙']);s=s.replace(/\s+/g,' ').trim();return [...s].length>16?nm:s}
-function rmAvatar(lv){const shop=Math.random()<Math.min(.85,.45+lv*.02);if(!shop){const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
+/* المنافس العشوائي ميتلبسش أي حاجة تفضحه إنه كمبيوتر */
+function rmAvatar(lv){let a,k=0;do{a=rmAvatar0(lv)}while(/🤖|👾/.test(a)&&++k<20);return /🤖|👾/.test(a)?'🦊':a}
+function rmAvatar0(lv){const shop=Math.random()<Math.min(.85,.45+lv*.02);if(!shop){const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
   const pool=PREM.filter(x=>!x.lv||x.lv<=lv).map(x=>x.e).concat(RARES.map((x,i)=>'r:'+i),CAGE.map((x,i)=>'k:'+i),lv>10?MYSTAV.map((x,i)=>'m:'+i):[],lv>14?BOXR.map((x,i)=>'b:'+i):[],LVR.map((x,i)=>i).filter(i=>i+2<=lv).slice(0,lv).map(i=>'l:'+i),lv>24?LEGX.map((x,i)=>'x:'+i):[]).filter(a=>avOk(a));
   return pool.length?rnd(pool):rnd(AVS)}
 function rmLevel(){const me=lvl(P.xp).n;if(Math.random()<.35)return Math.max(1,me+Math.floor(Math.random()*7)-3);const r=Math.random();
