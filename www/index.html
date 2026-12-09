@@ -2172,11 +2172,13 @@ function freeBad(a,c){const t=norm(a).trim(),ws=t.split(/\s+/).filter(Boolean);i
   return''}
 async function freeJudge(cid,word,L){if(!CLOUD_URL||!navigator.onLine)return null;P.web=P.web||{};const c=catOf(cid),id='free:'+cbase(cid)+':'+key(word);if(id in P.web)return P.web[id];
   try{const j=await cloudCall({type:'judge',cat:c.name||String(cid),w:String(word).trim().slice(0,60),L:showL(L),id:P.id,free:1});if(j&&j.ok){P.web[id]=!!j.v;save();return!!j.v}}catch(e){}return null}
+const VPFX={fish:/^(سمك|سمكة|سمكه|سمكت|قرش|القرش)\s+/,fruit:/^(فاكهة|فاكهه|فاكه|فاكهت|ثمرة|ثمره|ثمرت)\s+/,game:/^(لعبة|لعبه|لعبت|اللعبة|اللعبه)\s+/,cheese:/^(جبنة|جبنه|جبنت|جبن)\s+/,tool:/^(عدة|عده)\s+/};
 function validate(cid,ans,L){
   let a=String(ans||'').trim();
   if(!a)return{s:'empty'};
-  /* «سمك ذهبي» في حرف الذال = «ذهبي» */if((catOf(cid)||{}).d==='fish'){const b=a.replace(/^(سمك|سمكة|سمكه|قرش|القرش)\s+/,'');if(b.length>=2&&!starts(a,L))a=b}
-  /* «فاكهة الثعبان» في حرف الثاء، و«ثمرة الكاكاو» في الكاف */if((catOf(cid)||{}).d==='fruit'){const b=a.replace(/^(فاكهة|فاكهه|ثمرة|ثمره)\s+/,'');if(b.length>=2&&!starts(a,L)&&starts(b,L)){if(IDX.fruit&&IDX.fruit.has(key(a))&&!IDX.fruit.has(key(b)))return{s:'ok',canon:a,k:key(a)};a=b}}
+  /* كلمة الصنف نفسها متتحسبش: «فاكهة موز» = «موز»، «لعبة الكراسي» = «الكراسي»، «سمك بلطي» = «بلطي».
+     إلا لو الاسم كله اسم حقيقي في القاموس (فاكهة النجمة، سمك موسى) فبيتحسب بحرفه هو كمان */
+  {const d=(catOf(cid)||{}).d,re=VPFX[d];if(re&&re.test(a)){const b=a.replace(re,'').trim();if(b.length>=2){const I=IDX[d],fin=I&&I.has(key(a));if(fin&&starts(a,L)&&!I.has(key(b)))return{s:'ok',canon:a,k:key(a)};a=b}}}
   const c=catOf(cid),lr=P.learned[cid]||[];
   if(!starts(a,L)){const kf=keyFull(a);
     if(norm(L)==='ا'&&isArt(a)&&((c.d&&IDX[c.d].has(kf))||lr.includes(kf)))return{s:'ok',canon:(c.d&&IDX[c.d].get(kf))||a,k:kf};
