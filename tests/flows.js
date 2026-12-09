@@ -23,5 +23,8 @@ for(const t of ['g','a','f']){await act('board');await act('btab',t);const tx=aw
 const V=(c,w,L)=>ev(`(()=>{const x=CATS.find(k=>k.d===${JSON.stringify(c)}||k.id===${JSON.stringify(c)});const id=x?x.id:${JSON.stringify(c)};return validate(id,${JSON.stringify(w)},${JSON.stringify(L)}).s})()`);
 const cases=[['fruit','فاكهة موز','ف','no'],['fruit','فاكهة موز','م','ok'],['fruit','فاكهة النجمة','ن','ok'],['game','لعبة الكراسي الموسيقية','ل','no'],['game','لعبة الكراسي الموسيقية','ك','ok'],['game','ماينكرافت','م','ok'],['fish','سمك بلطي','س','no'],['fish','سمك بلطي','ب','ok'],['cheese','جبنة رومي','ج','no'],['cheese','جبنة رومي','ر','ok'],['fish','حصان البحر','ح','ok'],['fruit','رامبوتان','ر','ok'],['tool','شاكوش','ش','ok']];
 for(const [c,w,L,e] of cases){let r;try{r=await V(c,w,L)}catch(x){r='err:'+x.message.slice(0,60)}log(e==='ok'?r==='ok':r!=='ok','«'+w+'» في حرف '+L+(e==='ok'?' صح':' غلط'),r)}
+/* 5 المزاد بيفهم الإجابات المتشابهة */
+const S=(a,b,c)=>ev(`(()=>{const x=CATS.find(k=>k.d===${JSON.stringify(c)});return auSame(${JSON.stringify(a)},${JSON.stringify(b)},x?x.id:${JSON.stringify(c)})})()`);
+for(const [a,b,c,e] of [['فوجو','الفوجو','fish',1],['بط','بط موسكوفي','bird',1],['قط','قط سيامي','animal',1],['استاكوزا','استاكوزا نيلي','fish',1],['بلطي مقلي','بلطي مشوي','fish',1],['فوجو','الأرنب الفوجو','fish',1],['سمك موسى','سمك بلطي','fish',0],['أبو فروة','أبو صندوق','fruit',0],['بطيخ','بلح','fruit',0],['حصان البحر','حصان','fish',1]]){let r;try{r=await S(a,b,c)}catch(x){r='err'}log(!!r===!!e,'المزاد: «'+a+'» و«'+b+'» '+(e?'نفس الإجابة':'إجابتين مختلفين'),String(r))}
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

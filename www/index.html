@@ -6049,7 +6049,16 @@ let PG=null;
 /* الكلمات اللي «بني آدم عادي» يعرفها: أول القايمة هي الأشهر، والنادر بيتعرف بنسبة صغيرة على حسب شطارة البوت */
 /* «بط» و«بطة» أو «قطة» و«قطط» = نفس الكلمة في المزاد */
 const stemK=w=>{let k=key(w);const b=k.replace(/(ات|ين|ون|ه)$/,'');return b.length>=2?b:k};
-function knownWords(c,L,acc){const sn=new Set(),ws=wordsFor(c,L).filter(w=>{const k=stemK(w);if(sn.has(k))return false;sn.add(k);return true});try{const cat=catOf(c);if(!cat||!cat.d)return ws;const all=String(D[cat.d]||'').split('،').map(x=>x.trim()),top=Math.max(25,Math.min(80,Math.round(all.length*.22)));
+/* المزاد بيفهم: «بط» و«بط موسكوفي»، «بلطي مقلي» و«بلطي مشوي»، «فوجو» و«الأرنب الفوجو» = نفس الإجابة */
+const auToks=(w,c)=>{const re=VPFX[(catOf(c)||{}).d];let x=String(w||'').trim();if(re)x=x.replace(re,'');return norm(x).split(' ').map(t=>stemK(t)).filter(t=>t.length>=2)};
+function auSame(a,b,c){if(stemK(a)===stemK(b))return true;const A=auToks(a,c),B=auToks(b,c);if(!A.length||!B.length)return false;if(A.join('|')===B.join('|'))return true;
+  const I=IDX[(catOf(c)||{}).d],dw=t=>!!(I&&(I.has(t)||I.has(t+'ه')||I.has(t+'ة')));const [S,Lg]=A.length<=B.length?[A,B]:[B,A];
+  if(S.every((t,i)=>Lg[i]===t))return true;                         // بط ← بط موسكوفي
+  if(A[0]===B[0]&&dw(A[0]))return true;                              // بلطي مقلي ← بلطي مشوي
+  if(S.length===1&&Lg.includes(S[0])&&dw(S[0]))return true;           // فوجو ← الأرنب الفوجو
+  return false}
+const auDup=(list,w,c)=>(list||[]).find(x=>auSame(x,w,c));
+function knownWords(c,L,acc){const kept=[],ws=wordsFor(c,L).filter(w=>{if(auDup(kept,w,c))return false;kept.push(w);return true});try{const cat=catOf(c);if(!cat||!cat.d)return ws;const all=String(D[cat.d]||'').split('،').map(x=>x.trim()),top=Math.max(25,Math.min(80,Math.round(all.length*.22)));
   return ws.filter(w=>{const i=all.indexOf(w);return(i>=0&&i<top)||Math.random()<.04+(acc||.5)*.1})}catch(e){return ws}}
 const palQ=(min=5)=>{for(let t=0;t<80;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=min&&(t>60||!qRecent(c,l))&&!(PG&&PG.used&&PG.used.has(c+'|'+l)));if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));useMark(c,L);if(PG&&PG.used)PG.used.add(c+'|'+L);return{c,L}}}return{c:'animal',L:'ق'}};
 const palAv=(p,cls='')=>`<span class="palav ${cls}" style="--a:${p.c1};--b:${p.c2}">${p.ic}</span>`;
@@ -6100,7 +6109,7 @@ function auDo(who){PG.phase='do';PG.who=-1;const need=PG.bid,q=PG.q;
     show(`${palHead()}<div class="card center auq"><span class="mini">${showL(q.L)}</span><b>${esc(catOf(q.c).name)}</b><div class="aubid">اكتب <b>${need}</b> كلمات · <span id="aut">${T}</span> ث</div></div><div class="auwords" id="auw"></div>
      <form id="auf" class="row" style="flex-wrap:nowrap" autocomplete="off"><input type="text" id="aui" maxlength="30" style="flex:1" placeholder="كلمة بحرف ${showL(q.L)}…" enterkeyhint="send"><button class="btn y">✓</button></form><p class="small mute" id="aum"></p>`,'pal');
     const i=$('#aui');if(i)i.focus({preventScroll:true});const add=w=>{PG.words.push(w);$('#auw').insertAdjacentHTML('beforeend',`<span class="auwd me">${esc(w)}</span>`);if(PG.words.length>=need){clearInterval(PG.iv);auRes(true,0)}};
-    $('#auf').addEventListener('submit',async e=>{e.preventDefault();const inp=$('#aui'),w=inp.value.trim(),m=$('#aum');if(!w)return;if(PG.words.some(x=>stemK(x)===stemK(w))){m.textContent='قلتها قبل كده';return inp.select()}
+    $('#auf').addEventListener('submit',async e=>{e.preventDefault();const inp=$('#aui'),w=inp.value.trim(),m=$('#aum');if(!w)return;{const dp=auDup(PG.words,w,PG.q&&PG.q.c);if(dp){m.textContent=key(dp)===key(w)?'قلتها قبل كده':`دي نفس «${dp}» اللي قلتها — هات نوع تاني`;return inp.select()}}
       const v=validate(q.c,w,q.L);inp.value='';if(v.s==='ok'){m.textContent='';return add(w)}if(!starts(w,q.L)){m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return}
       m.textContent='🔎 بندوّر عليها في النت…';const ok=await palWeb(q.c,w,q.L);if(!PG||PG.phase!=='do')return;if(ok){m.textContent='✅ لقيناها في النت';try{shareWord(q.c,w,'web')}catch(x){}add(w)}else{reportWord(q.c,w);m.innerHTML='✕ ملقيناهاش <button type="button" class="lnk objb" id="pobj">✋ اعتراض</button>';const b=$('#pobj');if(b)b.onclick=()=>{if(!PG||PG.phase!=='do')return;bump('objections');try{shareWord(q.c,w,'objection')}catch(x){}m.textContent='✅ حسبناهالك، وبعتناها تتراجع';add(w)}}});
     PG.iv=setInterval(()=>{if(!palAlive())return;const l=Math.max(0,Math.ceil((PG.dl-Date.now())/1000)),t=$('#aut');if(t)t.textContent=l;if(l<=0){clearInterval(PG.iv);auRes(false,0)}},250)}}
@@ -6168,7 +6177,7 @@ function duAct(a,i){if(!DU||DU.over)return;if(i==null)i=DU.local?(DU.g==='auctio
   if(DU.g==='auction'){
     if(a.k==='bid'&&DU.phase==='bid'&&DU.turn===i){const n=+a.n;if(!(n>DU.bid&&n<=DU.max))return;DU.bid=n;DU.by=i;DU.turn=1-i;return duSync()}
     if(a.k==='pass'&&DU.phase==='bid'&&DU.turn===i&&DU.bid>0){DU.phase='do';DU.doer=DU.by;DU.words=[];DU.dl=Date.now()+(10+DU.bid*7)*1000;return duSync()}
-    if(a.k==='word'&&DU.phase==='do'&&DU.doer===i){const w=str(a.w,30).trim();if(!w||DU.words.some(x=>stemK(x)===stemK(w)))return;DU.words.push(w);if(DU.words.length>=DU.bid)return duAuRes(true);return duSync()}
+    if(a.k==='word'&&DU.phase==='do'&&DU.doer===i){const w=str(a.w,30).trim();if(!w||auDup(DU.words,w,DU.q&&DU.q.c))return;DU.words.push(w);if(DU.words.length>=DU.bid)return duAuRes(true);return duSync()}
     if(a.k==='give'&&DU.phase==='do'&&DU.doer===i)return duAuRes(false)}
   else{if(DU.done)return;
     if(a.k==='pull'){const p=a.f?3:2;DU.pos+=i===0?p:-p;DU.cnt[i]++;if(DU.local){DU.tp=1-DU.tp;DU.qi[0]++;DU.tdl=Date.now()+12000}return Math.abs(DU.pos)>=10?duTgFin():duSync()}
@@ -6217,7 +6226,7 @@ function duFull(){const q=DU.q;let body='';
   show(`${duHead()}<div id="duw">${body}</div><button class="lnk" data-act="duquit" style="margin-top:10px">🏳 انسحاب</button>`,'du');
   const f=$('#duf');if(!f)return;const i=$('#dui');if(i)setTimeout(()=>i.focus({preventScroll:true}),60);DU.t0=Date.now();
   f.addEventListener('submit',async e=>{e.preventDefault();if(!DU||DU.over)return;const inp=$('#dui'),w=inp.value.trim(),m=$('#dum');if(!w)return;
-    const q=DU.g==='auction'?DU.q:DU.q;if(DU.g==='auction'&&(DU.words||[]).some(x=>key(x)===key(w))){if(m)m.textContent='قلتها قبل كده';return inp.select()}
+    const q=DU.g==='auction'?DU.q:DU.q;if(DU.g==='auction'){const dp=auDup(DU.words,w,q&&q.c);if(dp){if(m)m.textContent=key(dp)===key(w)?'قلتها قبل كده':`دي نفس «${dp}» اللي قلتها — هات نوع تاني`;return inp.select()}}
     const good=()=>{inp.value='';if(m)m.textContent='';if(DU.g==='auction'){duAct({k:'word',w});if(!DU.host){DU.words=(DU.words||[]).concat(w);duDraw()}}else{const fast=Date.now()-DU.t0<4000;duAct({k:'pull',f:fast});if(!DU.local){DU.qi[DU.meI]++;duNextQ()}}};
     const v=validate(q.c,w,q.L);if(v.s==='ok')return good();if(!starts(w,q.L)){if(m)m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return inp.select()}
     if(m)m.textContent='🔎 بندوّر عليها…';const id=DU.id,ok=await palWeb(q.c,w,q.L);if(!DU||DU.id!==id||DU.over)return;
