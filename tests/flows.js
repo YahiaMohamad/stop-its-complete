@@ -41,5 +41,9 @@ await ev("(()=>{if(GX&&!gxHere()){GX.turn=GX.players.findIndex(p=>!p.bot);gxTurn
 log(/⏳/.test(await p.evaluate(()=>(document.getElementById('gxst')||{}).textContent||'')),'صفّها: العداد ظاهر');await ev("GX&&clearInterval(GX.ptm);GX=null");
 /* 9 رسومات المتجر مبتغطيش على الأسامي */
 for(const t of ['box','boxes']){await ev(`shop('${t}')`);await p.waitForTimeout(400);const bad=await p.evaluate(()=>[...document.querySelectorAll('.sitem,.sbox')].filter(c=>{const a=c.querySelector('svg'),n=c.querySelector('.sname,b');if(!a||!n)return false;const r1=a.getBoundingClientRect(),r2=n.getBoundingClientRect();const ov=Math.min(r1.bottom,r2.bottom)-Math.max(r1.top,r2.top),hx=Math.min(r1.right,r2.right)-Math.max(r1.left,r2.left);return ov>2&&hx>2}).length);log(bad===0,'المتجر ('+t+'): الرسمة مبتغطيش على الاسم',bad+' متداخلين')}
+/* 10 ممنوعين في التصميم: نجوم جيميناي ✨ وقوس قزح (🌈 أو ألوان بتلف hue-rotate) */
+{const src=require('fs').readFileSync(require('path').join(__dirname,'../www/index.html'),'utf8');log(!/✨|🌈|hue-rotate\(360/.test(src),'مفيش ✨ ولا قوس قزح في أي حتة',(src.match(/.{0,30}(✨|🌈|hue-rotate\(360).{0,10}/)||[''])[0])}
+/* 11 مفيش ظل مربع ورا رسومات المتجر */
+await ev("shop('hot')");await p.waitForTimeout(400);log(await p.evaluate(()=>[...document.querySelectorAll('.spv')].every(e=>getComputedStyle(e).overflow==='visible')),'رسومات المتجر من غير ظل مربع (مش مقصوصة)');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
