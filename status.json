@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T23:46:53.166Z",
+ "at": "2026-12-09T08:49:19.200Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -17,50 +17,50 @@
    "last": "openai/gpt-4.1-mini: 3/3"
   },
   "google": {
-   "ok": 10,
+   "ok": 7,
    "fail": 0
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 10,
+   "fail": 7,
    "last": "no results/blocked"
   },
-  "wikisearch": {
-   "ok": 10,
+  "wikidata": {
+   "ok": 8,
    "fail": 0
   },
-  "wikidata": {
-   "ok": 11,
+  "wikisearch": {
+   "ok": 7,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 11,
+   "ok": 8,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 11,
-   "fail": 0
-  },
-  "wiktionary": {
-   "ok": 11,
+   "ok": 8,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 5,
+   "fail": 4,
    "last": "no results/blocked"
   },
+  "wiktionary": {
+   "ok": 8,
+   "fail": 0
+  },
   "bing": {
-   "ok": 1,
-   "fail": 4,
+   "ok": 3,
+   "fail": 1,
    "last": "no results/blocked"
   }
  },
  "got": 5,
  "approved": 3,
- "rejected": 3,
- "pending": 5,
- "photos": 3,
+ "rejected": 2,
+ "pending": 4,
+ "photos": 5,
  "requeued": 0,
  "recheck": "3 اتراجعت، 1 اتشالت، فاضل 0"
 }
