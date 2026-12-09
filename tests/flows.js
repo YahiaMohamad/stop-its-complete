@@ -26,5 +26,11 @@ for(const [c,w,L,e] of cases){let r;try{r=await V(c,w,L)}catch(x){r='err:'+x.mes
 /* 5 المزاد بيفهم الإجابات المتشابهة */
 const S=(a,b,c)=>ev(`(()=>{const x=CATS.find(k=>k.d===${JSON.stringify(c)});return auSame(${JSON.stringify(a)},${JSON.stringify(b)},x?x.id:${JSON.stringify(c)})})()`);
 for(const [a,b,c,e] of [['فوجو','الفوجو','fish',1],['بط','بط موسكوفي','bird',1],['قط','قط سيامي','animal',1],['استاكوزا','استاكوزا نيلي','fish',1],['بلطي مقلي','بلطي مشوي','fish',1],['فوجو','الأرنب الفوجو','fish',1],['سمك موسى','سمك بلطي','fish',0],['أبو فروة','أبو صندوق','fruit',0],['بطيخ','بلح','fruit',0],['حصان البحر','حصان','fish',1]]){let r;try{r=await S(a,b,c)}catch(x){r='err'}log(!!r===!!e,'المزاد: «'+a+'» و«'+b+'» '+(e?'نفس الإجابة':'إجابتين مختلفين'),String(r))}
+/* 6 تسجيل ماتشات الألعاب التانية + قفل خانة مشتراة + الترتيب ميعلقش */
+const h0=await ev('P.history.length');await ev("matchRec('wordle','win',2,[{id:'SC-ZZZZ99',name:'سامي'}],[1])");
+log(await ev('P.history.length')===h0+1&&await ev("!!(P.h2h&&P.h2h['SC-ZZZZ99']&&P.h2h['SC-ZZZZ99'].w===1)"),'ماتش حزّر فزّر بيتسجل في آخر المباريات ولعبت معاهم');
+const cid=await ev("Object.keys(CPACK)[0]");await ev(`shopInit();P.own.cat.push('${cid}');P.set.cats.push('${cid}');save()`);log(await ev(`dictCats().includes('${cid}')`),'الخانة المشتراة شغالة');
+await act('catoff',cid);log(!(await ev(`dictCats().includes('${cid}')`)),'قفل الخانة المشتراة بيشيلها من الألعاب');await act('catoff',cid);log(await ev(`dictCats().includes('${cid}')`),'فتحها تاني بيرجّعها');
+await act('board');await act('btab','a');await p.waitForTimeout(1500);const bt=await p.evaluate(()=>document.querySelector('main').innerText);log(!/بنجيب الترتيب/.test(bt),'الترتيب مبيفضلش معلق على «بنجيب الترتيب»',bt.slice(0,60).replace(/\s+/g,' '));
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
