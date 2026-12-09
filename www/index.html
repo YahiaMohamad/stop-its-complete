@@ -2619,7 +2619,7 @@ function mixLetters(cats){const out={};let used=[];const EZ=LETTERS.filter(l=>!H
 function sugFor(r,c,L=Lof(r,c)){G.sug=G.sug||{};const k=r+'|'+c+'|'+L;if(k in G.sug)return G.sug[k];const cc=catOf(c),pool=cc.d||cc.b;let w='';
   if(pool){const used=G.players.map((p,i)=>key((G.ans[r]&&G.ans[r][i]&&G.ans[r][i][c])||''));const list=D[pool].split('،').filter(x=>starts(x,L)&&!used.includes(key(x)));if(list.length)w=list[Math.floor(Math.random()**1.6*Math.min(list.length,50))]}
   return G.sug[k]=w}
-const sugTag=(r,c,i=0)=>{const L=LP(r,i,c),w=sugFor(r,c,L);if(w)nbAdd(w,c,L,'sug');return w?`<span class="sug">💡 كان ممكن: <b>${esc(w)}</b></span>`:''};
+const sugTag=(r,c,i=0)=>{const L=LP(r,i,c),w=sugFor(r,c,L);if(w&&G&&i===G.meI)nbAdd(w,c,L,'sug');return w?`<span class="sug">💡 كان ممكن: <b>${esc(w)}</b></span>`:''};
 
 const LOCM=()=>G&&(G.mode==='local'||G.mode==='teams'||(G.mode==='mix'&&G.players.length>1&&!G.players.some(p=>p.bot)&&G.lmix));
 /* ====== النقاط ====== */

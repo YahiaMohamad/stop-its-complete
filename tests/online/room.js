@@ -74,6 +74,9 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   const h1a=(await A.evaluate(()=>__ev('P.history.length'))),h1b=(await B.evaluate(()=>__ev('P.history.length')));
   log(h1a===h0a+1&&h1b===h0b+1,'الماتش اتسجل في «آخر المباريات» عند الاتنين رغم الخروج بدري',`${h0a}→${h1a} / ${h0b}→${h1b}`);
   log((await st(B,'games'))===g0b+1,'عدد الماتشات زاد');
+  const ha=await A.evaluate(()=>__ev('JSON.stringify(P.history[0])')).then(JSON.parse),hb=await B.evaluate(()=>__ev('JSON.stringify(P.history[0])')).then(JSON.parse);
+  log(hb.vs.includes('أحمد:'+ha.s)&&ha.vs.includes('بسمة:'+hb.s)&&({win:'loss',loss:'win',draw:'draw'})[ha.o]===hb.o,'النتيجة واحدة عند الاتنين (26 خانة)',ha.s+'/'+hb.s+' '+ha.o+'/'+hb.o);
+  log(await B.evaluate(()=>__ev("(()=>{G={meI:0,res:[],letters:['م'],mix:null,plet:null,players:[{},{}],cats:['fruit'],ans:[[{},{}]]};const n=(P.nb||[]).length;try{sugTag(0,'fruit',1)}catch(e){}const m=(P.nb||[]).length;G=null;return n===m})()")),'الدفتر مبيسجلش اقتراحات خانات الخصم عندك');
   const hh=await B.evaluate(()=>__ev("JSON.stringify(P.h2h||{})"));log(/SC-AAAA11/.test(hh),'إحصائيات «لعبت معاهم» اتحدثت');
   /* 6) صفّها أونلاين: الاتنين بيشوفوا نفس العلامات، والأغلى هي اللي بتتلعب */
   await A.evaluate(()=>__ev("P.eq=P.eq||{};P.eq.xo='storm';P.set.gxk='xo';save()"));await B.evaluate(()=>__ev("P.eq=P.eq||{};P.eq.xo='fire';save()"));
