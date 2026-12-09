@@ -2173,6 +2173,9 @@ function freeBad(a,c){const t=norm(a).trim(),ws=t.split(/\s+/).filter(Boolean);i
 async function freeJudge(cid,word,L){if(!CLOUD_URL||!navigator.onLine)return null;P.web=P.web||{};const c=catOf(cid),id='free:'+cbase(cid)+':'+key(word);if(id in P.web)return P.web[id];
   try{const j=await cloudCall({type:'judge',cat:c.name||String(cid),w:String(word).trim().slice(0,60),L:showL(L),id:P.id,free:1});if(j&&j.ok){P.web[id]=!!j.v;save();return!!j.v}}catch(e){}return null}
 const VPFX={fish:/^(سمك|سمكة|سمكه|سمكت|قرش|القرش)\s+/,fruit:/^(فاكهة|فاكهه|فاكه|فاكهت|ثمرة|ثمره|ثمرت)\s+/,game:/^(لعبة|لعبه|لعبت|اللعبة|اللعبه)\s+/,cheese:/^(جبنة|جبنه|جبنت|جبن)\s+/,tool:/^(عدة|عده)\s+/};
+setTimeout(()=>{try{if(P.lrnFix>=1)return;const bad=new Set();['nick','excuse','nerve','embar','wake','need','bored'].forEach(d=>{if(D[d])D[d].split('،').forEach(w=>bad.add(key(w)))});
+  for(const c in (P.learned||{})){const d=(catOf(c)||{}).d;if(!d||['nick','excuse','nerve','embar','wake','need','bored'].includes(d))continue;const I=IDX[d];P.learned[c]=P.learned[c].filter(k=>!(bad.has(k)&&!(I&&I.has(k))))}
+  for(const id in (P.web||{})){const [d,k]=id.split(':');if(k&&bad.has(k)&&!['nick','excuse','nerve','embar','wake','need','bored'].includes(d)&&!(IDX[d]&&IDX[d].has(k)))delete P.web[id]}P.lrnFix=1;save()}catch(e){}},3000);
 function validate(cid,ans,L){
   let a=String(ans||'').trim();
   if(!a)return{s:'empty'};
@@ -2186,7 +2189,7 @@ function validate(cid,ans,L){
   if(norm(a).replace(/ /g,'').length<2||/[0-9a-z]/i.test(a))return{s:'no',why:'إجابة غير صالحة'};
   const k=key(a);
   const cl=CLOSED.has(cbase(cid));
-  if(!cl&&lr.includes(k))return{s:'ok',canon:a,k,note:'من قاموسك'};
+  if(!cl&&lr.includes(k))return{s:'ok',canon:a,k,note:'اتقبلت قبل كده'};
   if(!cl&&P.shared&&(P.shared[cid]||[]).includes(k))return{s:'ok',canon:a,k,note:'📚 من قاموس اللاعبين'};
   if(!c.d){const inL=c.b&&IDX[c.b]&&IDX[c.b].has(k);if(inL)return{s:'ok',canon:a,k};const bad=freeBad(a,c);if(bad)return{s:'no',why:bad};
     const fv=(P.web||{})['free:'+cbase(cid)+':'+k];if(fv===false)return{s:'no',why:'الحكم الذكي شاف إنها مش مناسبة للخانة',obj:true};
@@ -2261,7 +2264,7 @@ async function webCheck(d,word){
 }
 async function verifyRound(r){
   const L=G.letters[r],todo=[];
-  const solo=G.players.filter(p=>!p.bot).length<=1;G.players.forEach((p,i)=>G.cats.forEach(c=>{const a=G.ans[r][i][c];const v=validate(c,a,LP(r,i,c));const d=catOf(c).d;if(v.s==='no'&&v.obj&&d)todo.push([d,a,i,c,LP(r,i,c)]);else if(solo&&!d&&v.s==='ok'&&v.open)todo.push(['',a,i,c,LP(r,i,c)])}));
+  const solo=G.players.filter(p=>!p.bot).length<=1;G.players.forEach((p,i)=>G.cats.forEach(c=>{if(p.bot)return;/* غلطات الكمبيوتر المقصودة متروحش للحكم الذكي ولا لقاموسك */const a=G.ans[r][i][c];const v=validate(c,a,LP(r,i,c));const d=catOf(c).d;if(v.s==='no'&&v.obj&&d)todo.push([d,a,i,c,LP(r,i,c)]);else if(solo&&!d&&v.s==='ok'&&v.open)todo.push(['',a,i,c,LP(r,i,c)])}));
   if(!todo.length)return;
   show(`<div class="card center vfy"><div class="vfyl"><span class="vfyr"></span><span class="vfyi">🔍</span></div><h2>بنتأكد من الإجابات</h2><p class="mute small" style="margin:4px 0 12px">${todo.length} إجابة مش في القاموس، بندوّر عليها في المصادر…</p>
    <div class="vfyw">${todo.slice(0,14).map(([d,a,i,c],j)=>`<span class="vfyc" id="vf${j}"><b>${esc(a)}</b><small>${esc(catOf(c).name)}</small><i></i></span>`).join('')}</div></div>`,'verify');
@@ -2717,7 +2720,7 @@ function finLeave(from,to){if(!G||G.done||!G.res||G.rounds==null)return;if(!['re
 window.addEventListener('pagehide',()=>{try{if(G&&!G.done&&G.res&&G.r===G.rounds-1&&G.res[G.r]&&['review','objection','reviewall'].includes(SCR))finRec()}catch(e){}});
 function final(){const {pl,me,multi}=finRec();
   const S=G.sum,head=G.mode==='train'?'🎓 خلص التدريب':{win:'كسبت! 🎉',loss:'خسرت المرة دي',draw:'تعادل!',solo:'خلصت المحاولة'}[S.outcome];
-  const podium=multi?`<div class="podium">${[1,0,2].map(k=>pl[k]?`<div class="pod pd${k+1}"><span class="av">${pl[k].i===G.meI&&!pl[k].photo?avP(P):avP(pl[k])}</span><div class="small"><b>${esc(pl[k].name)}</b></div><div class="blk">${pl[k].t}<div class="small" style="font-family:Cairo">المركز ${k+1}</div></div></div>`:'').join('')}</div>`:'';
+  const podium=multi?`<div class="podium">${[1,0,2].map(k=>pl[k]?`<div class="pod pd${pl.filter(x=>x.t>pl[k].t).length+1}"><span class="av">${pl[k].i===G.meI&&!pl[k].photo?avP(P):avP(pl[k])}</span><div class="small"><b>${esc(pl[k].name)}</b></div><div class="blk">${pl[k].t}<div class="small" style="font-family:Cairo">المركز ${pl.filter(x=>x.t>pl[k].t).length+1}</div></div></div>`:'').join('')}</div>`:'';
   let extra='';
   if(G.mode==='train')extra=`<div class="card center small">🎓 التدريب مش بيزوّد XP ولا عملات. كل الإجابات النموذجية اللي شفتها اتحفظت في 📒 دفتر كلماتك.</div>`;
   if(G.team)extra=`<div class="card"><div class="grid2">${[0,1].map(k=>`<div class="team t${k} center"><b>${k?'🔵 الأزرق':'🔴 الأحمر'}</b><div class="big" style="font-size:40px">${G.tt[k]}</div><span class="small">${G.players.filter((p,i)=>G.team[i]===k).map(p=>esc(p.name)).join(' + ')}</span></div>`).join('')}</div><h3 class="center" style="margin-top:10px">${G.tt[0]===G.tt[1]?'تعادل!':(G.tt[0]>G.tt[1]?'🔴 الفريق الأحمر':'🔵 الفريق الأزرق')+' كسب!'}</h3></div>`;
