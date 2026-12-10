@@ -53,5 +53,9 @@ await ev("P.qotd={};const q=qotdToday();P.qotd[today()]={a:'كلمةغريبة',
 log(await p.evaluate(()=>!!document.querySelector('[data-act=qobj]')),'سؤال اليوم: فيه زرار اعتراض لما الإجابة تتحسب غلط');const cq=await ev('P.coins');await act('qobj');log(await ev("P.qotd[today()].ok===true")&&await ev('P.coins')>cq,'الاعتراض بيحسبها وبيبعتها للمراجعة');
 /* 14 كيس الفتح من غير شرشرة */
 await ev("cardFX({title:'t',txt:'x',items:[{ic:'🃏',t:'كارت'}]})");await p.waitForTimeout(600);log(await p.evaluate(()=>{const f=document.querySelector('.p3front'),t=document.querySelector('.p3top');return!!f&&getComputedStyle(f).clipPath==='none'&&getComputedStyle(t).clipPath==='none'&&!!document.querySelector('.p3crimp.b')}),'أنيميشن الكيس: لحامات مستقيمة مش مشرشرة');await ev("fxClear();document.querySelectorAll('.cover').forEach(x=>x.remove())");
+/* 15 الإشعارات مبتجريش: كل واحد بياخد وقته والتاني بيستنى */
+await p.evaluate(()=>__ev("TQ.length=0;tOn=false;toast('رسالة أولى طويلة شوية عشان نتأكد إنها بتفضل وقت كفاية للقراية');toast('رسالة تانية')"));await p.waitForTimeout(2500);
+log(await p.evaluate(()=>/رسالة أولى/.test(document.getElementById('toast').textContent)&&document.getElementById('toast').classList.contains('on')),'الإشعار الأول لسه ظاهر بعد 2.5 ثانية رغم إن فيه واحد بعده');
+await p.evaluate(()=>document.getElementById('toast').click());await p.waitForTimeout(600);log(await p.evaluate(()=>/رسالة تانية/.test(document.getElementById('toast').textContent)),'الدوسة على الإشعار بتعدّيه للي بعده');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
