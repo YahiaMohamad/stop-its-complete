@@ -212,7 +212,7 @@ body.playing #fbb{display:none}
 .fr-meteor{background:radial-gradient(circle at 30% 30%,#ffb74d 0 8%,transparent 9%),radial-gradient(circle at 70% 75%,#ff7043 0 7%,transparent 8%),linear-gradient(135deg,#3a2a20,#6d4c41,#ff7a1a,#2b1d14);box-shadow:0 0 14px #ff7a1a99;animation:shim 5s linear infinite}
 .fr-stardust{background:conic-gradient(from 0deg,#7c4dff,#ff4fd8,#40c4ff,#b388ff,#7c4dff);box-shadow:0 0 16px #b388ffcc;animation:hue 6s linear infinite}
 .fr-stopium{background:conic-gradient(from 0deg,#e0392b,#ffc233,#e0392b,#ffc233,#e0392b);box-shadow:0 0 0 2px #fff,0 0 20px #ffc233;animation:hue 3s linear infinite,pulse2 1.6s ease-in-out infinite alternate}
-@keyframes shim{to{background-position:200% 200%}}@keyframes hue{to{filter:hue-rotate(360deg)}}@keyframes pulse2{to{box-shadow:0 0 0 2px #fff,0 0 34px #ff5ecf}}
+@keyframes shim{to{background-position:200% 200%}}@keyframes hue{50%{filter:brightness(1.18)}}@keyframes pulse2{to{box-shadow:0 0 0 2px #fff,0 0 34px #ff5ecf}}
 .frow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.frow:last-child{border:0}.frow:not(.ok){opacity:.7}.frow .av{width:52px;height:52px;font-size:28px}
 .cdw{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:8px 12px;text-align:start}
 .cdw .cdr{width:74px;height:74px;flex:none}.cdw.big{flex-direction:column;text-align:center;background:none;padding:0}.cdw.big .cdr{width:min(56vw,200px,40vh);height:auto}
@@ -235,7 +235,7 @@ body.playing #fbb{display:none}
 .track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.step{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:2px solid var(--line);background:var(--soft);font-size:12px}
 .step b{font-family:Lalezar,LalezarL;font-size:18px}.step span{font-size:20px}.step.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--soft));cursor:pointer}.step.got{opacity:.55}.step i{position:absolute;top:2px;inset-inline-end:6px;font-style:normal;color:var(--ok);font-weight:800}
 .av.t-season{box-shadow:0 0 0 3px #fff,0 0 18px #ffb300;background:conic-gradient(from 0deg,#ffd54a,#ff8f00,#fff3c4,#ff6f00,#ffd54a);animation:spin2 6s linear infinite}
-@keyframes spin2{to{filter:hue-rotate(360deg)}}
+@keyframes spin2{50%{filter:brightness(1.15)}}
 .team{border-radius:16px;padding:10px;margin-bottom:10px}.team.t0{background:color-mix(in srgb,#e53935 14%,var(--card))}.team.t1{background:color-mix(in srgb,#1e88e5 14%,var(--card))}
 .tgl{width:58px;height:34px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none;cursor:pointer}.tgl i{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
 .tgl.on{background:var(--ok)}.tgl.on i{inset-inline-start:28px}
@@ -1161,7 +1161,7 @@ html.fs2 .cdw.big .cdr,html.fs3 .cdw.big .cdr{width:min(50%,180px)}html.fs3 .big
 .w3.wvoid .wrim{filter:drop-shadow(0 0 14px #6366f1) drop-shadow(0 10px 8px rgba(0,0,0,.35))}
 .w3.wfire .wrim{filter:drop-shadow(0 0 16px #f97316) drop-shadow(0 10px 8px rgba(0,0,0,.35))}
 .w3.wneb .wrim{filter:drop-shadow(0 0 18px #c026d3) drop-shadow(0 0 30px #22d3ee);animation:wneb 6s linear infinite}
-@keyframes wneb{to{filter:drop-shadow(0 0 18px #22d3ee) drop-shadow(0 0 30px #c026d3) hue-rotate(360deg)}}
+@keyframes wneb{to{filter:drop-shadow(0 0 18px #22d3ee) drop-shadow(0 0 30px #c026d3)}}
 /* سكنات الصندوق والكيس */
 .bsk .b3front{background:linear-gradient(160deg,var(--ba),color-mix(in srgb,var(--ba) 60%,var(--bb)) 45%,var(--bb))!important}
 .bsk .b3side,.bsk .b3lside{background:linear-gradient(90deg,var(--bb),color-mix(in srgb,var(--bb) 70%,#000))!important}
@@ -1740,7 +1740,7 @@ body[data-scr=wordle] #fbb{display:none}
 .mbx{position:relative;width:76px;height:80px;flex:none}.b3g.sv .bxp{position:absolute;left:-28px;top:-44px;width:206px;height:206px;overflow:visible}
 .b3g.sv .b3lid{left:0;top:0;width:150px;height:150px;transform-origin:50% 22%}
 .b3g.sv .b3glow{top:34px;background:radial-gradient(circle,#fff,var(--gc,#ffd54f) 35%,transparent 70%)!important}
-.spv{overflow:hidden}.spv>svg,.spv .bxart,.spv .pkart{width:84px!important;height:84px!important;max-width:100%;max-height:100%}
+.spv>svg,.spv .bxart,.spv .pkart{width:84px!important;height:84px!important;max-width:100%;max-height:100%}
 .sbic .bxart{width:92px;height:92px}
 .bxart,.pkart{width:118px;height:118px;display:block;margin:0 auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}.trow .bxart,.trow .pkart{width:84px;height:84px}
 .mbx .b3g{animation:none!important;position:absolute;left:0;top:10px;margin:0;width:164px;height:150px;transform:scale(.46);transform-origin:0 0}
@@ -3478,7 +3478,7 @@ function updHTML(){const st=UPD.st,cur=APPVER;
   const body=st==='busy'?`<div class="updic spin">🔄</div><div class="updtx"><b>${UPD.dl?'بننزّل التحديث…':'بندوّر على تحديث…'}</b><small>ثواني بس</small></div>`
    :st==='new'?`<div class="updic glow">🌟</div><div class="updtx"><b>متاح تحديث جديد!</b><small>النسخة ${esc(UPD.v)} · إنت على ${esc(cur)}</small></div>`
    :st==='liveav'?`<div class="updic glow">🌟</div><div class="updtx"><b>متاح تحديث جديد!</b><small>النسخة ${esc(UPD.v)} · إنت على ${esc(cur)} · من غير تنزيل ولا تثبيت</small></div>`
-   :st==='live'?`<div class="updic glow">✨</div><div class="updtx"><b>التحديث ${esc(UPD.v)} جاهز!</b><small>اقفل اللعبة وافتحها عشان يشتغل</small></div>`
+   :st==='live'?`<div class="updic glow">✅</div><div class="updtx"><b>التحديث ${esc(UPD.v)} جاهز!</b><small>اقفل اللعبة وافتحها عشان يشتغل</small></div>`
    :st==='ok'?`<div class="updic">✅</div><div class="updtx"><b>إنت على آخر نسخة</b><small>النسخة ${esc(cur)}</small></div>`
    :st==='dlerr'?`<div class="updic">⚠️</div><div class="updtx"><b>التحديث متنزّلش</b><small>جرّب تاني، ولو فضل كده ابعت صورة الشاشة دي · ${esc(String(UPD.why||'').slice(0,90))}</small></div>`
    :st==='err'||st==='srv'?`<div class="updic">📡</div><div class="updtx"><b>${navigator.onLine?'سيرفر التحديثات مش بيرد دلوقتي':'إنت مش متصل بالنت'}</b><small>${navigator.onLine?'العيب مش عندك، جرّب كمان شوية':'شغّل النت وجرّب تاني'}${UPD.why?' · '+esc(String(UPD.why).slice(0,70)):''}</small></div>`
@@ -3495,7 +3495,7 @@ function updGet(){try{const w=window.open(APK_URL,'_blank');if(!w)location.href=
 function settings(){
   const R=(ic,c,t,d,ctl,act,arg)=>`<${act?`button type="button" data-act="${act}"${arg?` data-arg="${arg}"`:''}`:'div'} class="srw"><span class="sri" style="--c:${c}">${ic}</span><span class="srt"><b>${t}</b>${d?`<small>${d}</small>`:''}</span>${ctl||'<i class="srch">‹</i>'}</${act?'button':'div'}>`;
   const T=(on,act,arg,lbl)=>`<button class="tgl ${on?'on':''}" data-act="${act}"${arg?` data-arg="${arg}"`:''} aria-pressed="${!!on}" aria-label="${lbl}"><i></i></button>`;
-  show(`<h2>⚙️ الإعدادات</h2><p class="small mute">ظبّط اللعبة على مزاجك ✨</p>
+  show(`<h2>⚙️ الإعدادات</h2><p class="small mute">ظبّط اللعبة على مزاجك</p>
   <div class="updc" id="updc">${updHTML()}</div>
   <div class="sgrp"><div class="sgh">🎮 اللعب</div>
    ${R('🧸','#f59e0b','نظام الصغيرين','خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!».',T(P.kids,'kids','','نظام الصغيرين'))}
@@ -6477,7 +6477,7 @@ async function luApply(){if(!luSafe())return toast('خلّص اللي بتعمل
 async function liveGet(){UPD={st:'busy',dl:1};updDraw();const L=await liveCheck(true,true);
   UPD=L&&L.st==='live'?{st:'live',v:L.v}:L&&L.st==='apk'?{st:'new',v:L.v}:L&&L.st==='dlerr'?{st:'dlerr',v:L.v,why:L.why}:L&&L.st==='ok'?{st:'ok'}:{st:'srv',why:L&&L.why};updDraw();
   if(UPD.st==='live')toast('✅ التحديث نزل، اقفل اللعبة وافتحها عشان يشتغل');if(UPD.st==='dlerr')try{cloudPost({type:'feedback',kind:'⚠️ تحديث حي فشل',text:String(UPD.why||'').slice(0,900),name:P.name,id:P.id,scr:'settings',ver:APPVER,ua:navigator.userAgent.slice(0,120)})}catch(e){}}
-function liveBoot(){if(window.__LIVE&&LS.g('sic_lu_shown')!==String(window.__LIVE)){LS.s('sic_lu_shown',String(window.__LIVE));setTimeout(()=>toast('✨ اللعبة اتحدّثت لآخر نسخة ('+APPVER+')'),2600)}
+function liveBoot(){if(window.__LIVE&&LS.g('sic_lu_shown')!==String(window.__LIVE)){LS.s('sic_lu_shown',String(window.__LIVE));setTimeout(()=>toast('✅ اللعبة اتحدّثت لآخر نسخة ('+APPVER+')'),2600)}
   setTimeout(()=>LS.s('sic_live_try','0'),2500);
   const bg=()=>liveCheck().then(L=>{if(L&&(L.st==='liveav'||L.st==='live'||L.st==='apk')&&['idle','ok','err','srv'].includes(UPD.st)){UPD={st:L.st==='apk'?'new':L.st,v:L.v};updDraw()}}).catch(()=>{});setTimeout(bg,5000);setInterval(bg,30*60e3)}
 Object.assign(A,{liveapply:()=>luApply(),liveget:()=>liveGet()});

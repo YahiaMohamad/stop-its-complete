@@ -24,6 +24,8 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/run.js
       - name: Reported bugs (millionaire pause, notebook source, real leaderboard)
         run: NODE_PATH=/tmp/pw/node_modules node tests/flows.js
+      - name: Sudden scroll / keyboard jumps on every question (scrollaudit)
+        run: NODE_PATH=/tmp/pw/node_modules node tests/scrollaudit.js
       - name: Voice typing (native plugin, Google popup fallback, no stuck mic)
         run: NODE_PATH=/tmp/pw/node_modules node tests/voice.js
       - name: Rooms and friend challenges (invite, leave, start)
