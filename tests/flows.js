@@ -45,5 +45,13 @@ for(const t of ['box','boxes']){await ev(`shop('${t}')`);await p.waitForTimeout(
 {const src=require('fs').readFileSync(require('path').join(__dirname,'../www/index.html'),'utf8');log(!/✨|🌈|hue-rotate\(360/.test(src),'مفيش ✨ ولا قوس قزح في أي حتة',(src.match(/.{0,30}(✨|🌈|hue-rotate\(360).{0,10}/)||[''])[0])}
 /* 11 مفيش ظل مربع ورا رسومات المتجر */
 await ev("shop('hot')");await p.waitForTimeout(400);log(await p.evaluate(()=>[...document.querySelectorAll('.spv')].every(e=>getComputedStyle(e).overflow==='visible')),'رسومات المتجر من غير ظل مربع (مش مقصوصة)');
+/* 12 المفاتيح الزيادة بتتحول عملات لما الأقفاص كلها تتفتح */
+await ev("P.cgot=CAGE.map((_,i)=>i);P.keys=3;const c0=P.coins;window.__c0=c0;save()");log(await ev("P.keys")===0&&await ev("P.coins>window.__c0"),'فاتح كل الأقفاص: المفاتيح اتحولت عملات');
+await ev("P.keys=(P.keys||0)+2;save()");log(await ev("P.keys")===0,'مفاتيح جاية من صندوق أو هدية بتتحول لوحدها');
+/* 13 اعتراض سؤال اليوم */
+await ev("P.qotd={};const q=qotdToday();P.qotd[today()]={a:'كلمةغريبة',ok:false,c:q.c,L:q.L,obj:0};save();home()");await p.waitForTimeout(300);await ev("TDT='q';home()");await p.waitForTimeout(300);
+log(await p.evaluate(()=>!!document.querySelector('[data-act=qobj]')),'سؤال اليوم: فيه زرار اعتراض لما الإجابة تتحسب غلط');const cq=await ev('P.coins');await act('qobj');log(await ev("P.qotd[today()].ok===true")&&await ev('P.coins')>cq,'الاعتراض بيحسبها وبيبعتها للمراجعة');
+/* 14 كيس الفتح من غير شرشرة */
+await ev("cardFX({title:'t',txt:'x',items:[{ic:'🃏',t:'كارت'}]})");await p.waitForTimeout(600);log(await p.evaluate(()=>{const f=document.querySelector('.p3front'),t=document.querySelector('.p3top');return!!f&&getComputedStyle(f).clipPath==='none'&&getComputedStyle(t).clipPath==='none'&&!!document.querySelector('.p3crimp.b')}),'أنيميشن الكيس: لحامات مستقيمة مش مشرشرة');await ev("fxClear();document.querySelectorAll('.cover').forEach(x=>x.remove())");
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
