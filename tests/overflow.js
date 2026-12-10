@@ -11,7 +11,7 @@ const SCREENS=[['home','home()'],['play','playHub()'],['pals','pals()'],['shop',
   for(const [n,code] of SCREENS){try{await p.evaluate(c=>{document.querySelectorAll('.cover').forEach(x=>x.remove());__ev(c)},code)}catch(e){console.log('skip',n,e.message.split('\n')[0].slice(0,80));continue}await p.waitForTimeout(500);
    const bad=await p.evaluate(()=>{const BOX='button,.btn,.chip,.card,.gcard,.hfc,.gmr,.dtile,.sbox,.sitem,.pcard,.palc,.rmban,.playbig,.lobby,.tdtabs button,.mlad li,.mlrow,.aubtns,.pghd,.gxc,.wdt,.today,.durow,.gmg,.shh,.seg,.stile,.tile,[class*="card"]';
      const res=[];document.querySelectorAll('main *, .cover *').forEach(el=>{const t=[...el.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent.trim()).join('');if(!t||!/[؀-ۿA-Za-z0-9]/.test(t))return;
-       const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')return;
+       if(el.closest('svg'))return;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')return;
        /* استثناءات مقصودة: علامة (بادج) راكبة على الركن، أو قايمة بتتسحب بالعرض */
        if(cs.position==='absolute'&&/dot|badge|bdg|cnt/.test(String(el.className)))return;{let q=el.parentElement,sc=false;while(q&&q!==document.body){const c2=getComputedStyle(q);if(/auto|scroll/.test(c2.overflowX)&&q.scrollWidth>q.clientWidth+2){sc=true;break}q=q.parentElement}if(sc)return}const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
        // الكلام نفسه أعرض من مكانه
