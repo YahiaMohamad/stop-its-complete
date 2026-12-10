@@ -57,5 +57,9 @@ await ev("cardFX({title:'t',txt:'x',items:[{ic:'🃏',t:'كارت'}]})");await p
 await p.evaluate(()=>__ev("TQ.length=0;tOn=false;toast('رسالة أولى طويلة شوية عشان نتأكد إنها بتفضل وقت كفاية للقراية');toast('رسالة تانية')"));await p.waitForTimeout(2500);
 log(await p.evaluate(()=>/رسالة أولى/.test(document.getElementById('toast').textContent)&&document.getElementById('toast').classList.contains('on')),'الإشعار الأول لسه ظاهر بعد 2.5 ثانية رغم إن فيه واحد بعده');
 await p.evaluate(()=>document.getElementById('toast').click());await p.waitForTimeout(600);log(await p.evaluate(()=>/رسالة تانية/.test(document.getElementById('toast').textContent)),'الدوسة على الإشعار بتعدّيه للي بعده');
+/* 16 إشعار «صح» في المليون سريع ومبيتراكمش */
+await p.evaluate(()=>__ev("TQ.length=0;tOn=false;toast('✅ صح! وصلت 10 عملة',1);toast('✅ صح! وصلت 25 عملة',1);toast('✅ صح! وصلت 50 عملة',1)"));await p.waitForTimeout(1700);
+log(await p.evaluate(()=>/50 عملة/.test(document.getElementById('toast').textContent)||!document.getElementById('toast').classList.contains('on')),'المليون: إشعارات «صح» سريعة ومبتتراكمش');
+for(const [c,w,L] of [['juice','كنتالوب','ك'],['invention','رصاصة','ر'],['job','تباع','ت']]){const r=await ev(`(()=>{const x=CATS.find(k=>k.d==='${c}');return x?validate(x.id,'${w}','${L}').s:'nocat'})()`);log(r==='ok','«'+w+'» بتتقبل',r)}
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
