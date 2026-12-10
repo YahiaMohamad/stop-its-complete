@@ -61,5 +61,9 @@ await p.evaluate(()=>document.getElementById('toast').click());await p.waitForTi
 await p.evaluate(()=>__ev("TQ.length=0;tOn=false;toast('✅ صح! وصلت 10 عملة',1);toast('✅ صح! وصلت 25 عملة',1);toast('✅ صح! وصلت 50 عملة',1)"));await p.waitForTimeout(1700);
 log(await p.evaluate(()=>/50 عملة/.test(document.getElementById('toast').textContent)||!document.getElementById('toast').classList.contains('on')),'المليون: إشعارات «صح» سريعة ومبتتراكمش');
 for(const [c,w,L] of [['juice','كنتالوب','ك'],['invention','رصاصة','ر'],['job','تباع','ت']]){const r=await ev(`(()=>{const x=CATS.find(k=>k.d==='${c}');return x?validate(x.id,'${w}','${L}').s:'nocat'})()`);log(r==='ok','«'+w+'» بتتقبل',r)}
+/* 17 مفيش إشعارات فوق فتح الصندوق */
+await ev("TQ.length=0;tOn=false;boxFX({title:'t',items:[{ic:'🪙',t:'+5',n:'5'}]})");await p.waitForTimeout(400);await ev("toast('🎯 خلصت «مهمة أ» +50 عملة');toast('🎯 خلصت «مهمة ب» +70 عملة')");await p.waitForTimeout(700);
+log(await p.evaluate(()=>!document.getElementById('toast').classList.contains('on')),'أثناء فتح الصندوق مفيش إشعارات بتظهر فوقه');
+await ev("fxClear();document.querySelectorAll('.cover').forEach(x=>x.remove())");await p.waitForTimeout(1300);log(await p.evaluate(()=>/خلصت 2 مهام \+120/.test(document.getElementById('toast').textContent)),'بعد ما يتقفل: إشعار واحد بالمهام كلها',await p.evaluate(()=>document.getElementById('toast').textContent));
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
