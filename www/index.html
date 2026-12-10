@@ -266,7 +266,7 @@ body.kids{font-size:18px}body.kids .field input,body.kids #qi{font-size:21px;min
 :root[data-pal=black]{color-scheme:dark;--bg:#000;--card:#0f0f12;--ink:#f2f2f2;--mute:#a0a0a8;--line:#24242a;--soft:#1a1a20;--red:#12a150;--redd:#0b7a3a;--acc2:#eab308;--acc2d:#a16207}
 :root[data-pal=candy]{color-scheme:light;--bg:#ffe3ee;--card:#fff;--ink:#4a1330;--mute:#8d5c75;--line:#f6c5da;--soft:#ffd3e4;--red:#e91e8c;--redd:#a8105f;--yel:#ffb300;--acc2:#8b5cf6;--acc2d:#6d28d9}
 :root[data-pal=ocean]{color-scheme:light;--bg:#ddf4f6;--card:#fff;--ink:#0b3a42;--mute:#4f7c85;--line:#b8e3e8;--soft:#c9eef2;--red:#00838f;--redd:#005f69;--yel:#ffd54f;--acc2:#f97316;--acc2d:#c2410c}
-:root[data-pal=forest]{color-scheme:dark;--bg:#0d1f16;--card:#16301f;--ink:#e4f5e8;--mute:#9bbfa6;--line:#25503a;--soft:#1c3b2a;--red:#3d9a43;--redd:#2e7d32;--yel:#d4e157;--acc2:#a3e635;--acc2d:#65a30d}
+:root[data-pal=forest]{color-scheme:dark;--bad:#ff8a80;--bg:#0d1f16;--card:#16301f;--ink:#e4f5e8;--mute:#9bbfa6;--line:#25503a;--soft:#1c3b2a;--red:#3d9a43;--redd:#2e7d32;--yel:#d4e157;--acc2:#a3e635;--acc2d:#65a30d}
 :root[data-pal=sunset]{color-scheme:dark;--bg:#2a1210;--card:#3d1c17;--ink:#ffe8d6;--mute:#d2a58f;--line:#5e2f26;--soft:#4a241c;--red:#e8622b;--redd:#b0400f;--yel:#ffd166;--acc2:#f59e0b;--acc2d:#b45309}
 :root[data-pal=royal]{color-scheme:dark;--bg:#1a1033;--card:#271a4a;--ink:#f3ecff;--mute:#b9a9dd;--line:#3d2c70;--soft:#2f2058;--red:#8e44e8;--redd:#6a2bc4;--yel:#ffd54f;--acc2:#ec4899;--acc2d:#be185d}
 .fc2{flex-wrap:wrap;position:relative;border-radius:18px;padding:12px;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--soft) 60%,var(--card)));border:1.5px solid var(--line);box-shadow:0 2px 0 var(--line)}
@@ -1651,7 +1651,7 @@ html.fs2 .lgrid,html.fs3 .lgrid{grid-template-columns:repeat(6,minmax(0,1fr))}ht
 .pghd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin-bottom:10px;border-radius:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc2,#2563eb) 18%,var(--card)),var(--card),color-mix(in srgb,var(--a) 22%,var(--card)))}
 .pghd b{font-size:20px}.pgme,.pgop{display:flex;align-items:center;gap:6px}.pgvs{font-size:12px;font-weight:700;color:var(--mute);text-align:center}
 .auq{padding:14px}.auq .mini{display:inline-grid;width:58px;height:58px;font-size:38px;margin-bottom:6px}.auq b{display:block;font-size:22px}.aubid{margin-top:6px;font-size:14px;color:var(--mute)}.aubid b{display:inline;font-size:16px;color:var(--ink)}
-.aubtns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.aubtns .btn{margin:0;min-width:0;padding-inline:0}.aubtns .btn{min-width:52px;font-size:20px}
+.aubtns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}html.fs3 .aubtns,html.fs2 .aubtns{grid-template-columns:repeat(4,1fr)}html.fs3 .aubtns .btn{min-width:0;font-size:18px}.aubtns .btn{margin:0;min-width:0;padding-inline:0}.aubtns .btn{min-width:52px;font-size:20px}
 .auwords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;margin:10px 0}.auwd{padding:6px 12px;border-radius:99px;background:var(--soft);font-weight:700;animation:auin .35s cubic-bezier(.2,1.5,.5,1)}.auwd.bad{background:color-mix(in srgb,#ef4444 22%,var(--card));text-decoration:line-through}.auwd.me{background:color-mix(in srgb,#22c55e 25%,var(--card))}
 @keyframes auin{from{transform:scale(.4);opacity:0}}
 .tgbox{padding:8px 10px}.tgsvg{width:100%;height:auto;display:block;color:var(--ink)}
@@ -1743,8 +1743,8 @@ body[data-scr=wordle] #fbb{display:none}
 .spv>svg,.spv .bxart,.spv .pkart{width:84px!important;height:84px!important;max-width:100%;max-height:100%}
 .sbic .bxart{width:92px;height:92px}
 .kcfx{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:9999;background:linear-gradient(160deg,#1f2937,#111827);color:#fff;border-radius:22px;padding:16px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 2px #fbbf24 inset;animation:kcin .45s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none}
-.kcfx .kc{display:flex;gap:12px;align-items:center;justify-content:center;font:900 26px Lalezar,LalezarL,sans-serif}.kcfx .k{animation:kck 1.2s .3s ease-in-out forwards}.kcfx .ar{color:#fbbf24;animation:kca .6s .2s ease-in-out 3}.kcfx .c{color:#fde047;opacity:0;animation:kcc .5s 1s ease-out forwards}.kcfx small{display:block;margin-top:6px;opacity:.8;font-size:12px}
-.kcfx.out{animation:kcout .5s ease-in forwards}@keyframes kcin{to{transform:translate(-50%,-50%) scale(1)}}@keyframes kck{60%{transform:translateX(16px) rotate(20deg)}100%{transform:translateX(30px) scale(.6);opacity:.25}}@keyframes kca{50%{transform:translateX(6px)}}@keyframes kcc{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}@keyframes kcout{to{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+.kcfx{overflow:hidden;direction:ltr}.kcfx small{direction:rtl}.kcfx .kc{display:flex;gap:12px;align-items:center;justify-content:center;font:900 26px Lalezar,LalezarL,sans-serif}.kcfx .k{animation:kck 1.2s .3s ease-in-out forwards}.kcfx .ar{color:#fbbf24;animation:kca .6s .2s ease-in-out 3}.kcfx .c{color:#fde047;opacity:0;animation:kcc .5s 1s ease-out forwards}.kcfx small{display:block;margin-top:6px;opacity:.8;font-size:12px}
+.kcfx.out{animation:kcout .5s ease-in forwards}@keyframes kcin{to{transform:translate(-50%,-50%) scale(1)}}@keyframes kck{50%{transform:rotate(-18deg) scale(1.1)}100%{transform:scale(.7);opacity:.35}}@keyframes kca{50%{transform:translateX(6px)}}@keyframes kcc{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}@keyframes kcout{to{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
 @media (prefers-reduced-motion:reduce){.kcfx,.kcfx *{animation:none!important;opacity:1!important}}
 /* كيس الفتح بنفس شكل المتجر: لحامات مستقيمة مضلّعة فوق وتحت بدل الشرشرة، ونقشة الكيس، وشعار في دايرة */
 .p3front{clip-path:none!important;border-radius:6px 6px 12px 12px!important}.p3top{clip-path:none!important;border-radius:12px 12px 0 0!important}.p3edge{clip-path:none!important;height:4px!important;top:-2px!important;border-radius:3px}
@@ -1754,6 +1754,9 @@ body[data-scr=wordle] #fbb{display:none}
 .p3em{position:relative;z-index:2;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--pb,#2a0f4f) 65%,#000);box-shadow:0 0 0 4px var(--pr,#ffd54f),0 8px 18px rgba(0,0,0,.35)}.p3em .p3logo{font-size:64px}
 .p3stop{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;padding:2px 14px;border-radius:99px;background:color-mix(in srgb,var(--pb,#2a0f4f) 65%,#000);color:var(--pr,#ffd54f);font:900 15px Lalezar,LalezarL,sans-serif;letter-spacing:2px}
 .p3front::before{display:none}
+.achall{width:100%;margin:4px 0 12px;animation:achp 1.6s ease-in-out infinite}.achget{flex:none;animation:achp 1.6s ease-in-out infinite}@keyframes achp{50%{transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.achall,.achget{animation:none}}
+.cbst{position:fixed;left:50%;top:45%;z-index:9999;pointer-events:none}.cbst b{position:absolute;transform:translate(-50%,-50%);font:900 30px Lalezar,LalezarL,sans-serif;color:#f59e0b;text-shadow:0 2px 0 #fff;animation:cbb 1.4s ease-out forwards}.cbst i{position:absolute;font-style:normal;font-size:24px;animation:cbi .9s ease-out forwards}
+@keyframes cbb{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-140%)}}@keyframes cbi{to{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}
 .bxart,.pkart{width:118px;height:118px;display:block;margin:0 auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}.trow .bxart,.trow .pkart{width:84px;height:84px}
 .mbx .b3g{animation:none!important;position:absolute;left:0;top:10px;margin:0;width:164px;height:150px;transform:scale(.46);transform-origin:0 0}
 .sbic{animation:lgbob 3s ease-in-out infinite;font-size:0}
@@ -2168,7 +2171,10 @@ const bump=(k,n=1)=>{P.st=P.st||{};P.st[k]=(P.st[k]||0)+n};
 const maxSt=(k,v)=>{P.st=P.st||{};P.st[k]=Math.max(P.st[k]||0,v)};
 function stat(k){const st=P.st||{};return{games:P.games,wins:P.wins,streak:P.best,correct:P.correct,soloBest:P.soloBest,level:lvl(P.xp).n,dailyCount:Object.keys(P.daily).length,qotdCount:Object.values(P.qotd||{}).filter(q=>q.ok).length,friends:P.fr.length,avatarsBought:P.bought.length,customCats:P.customCats.length,letterCount:(P.letters||[]).length,nbWords:(P.nb||[]).length,jStars:typeof jStars==='function'?jStars():0}[k]??(st[k]||0)}
 function addCoins(n){n=Math.max(0,Math.min(6000,Math.floor(+n||0)));P.coins=Math.min(CAP.coins,P.coins+n);bump('coinsEarned',n)}
-function checkAch(){const got=[];for(const a of ACHS){if(P.ach.includes(a.id))continue;if(stat(a.st)>=a.n){P.ach.push(a.id);addCoins(a.c);P.xp+=a.c;got.push(a)}}
+/* 🏆 الإنجاز بيتفتح لوحده، بس هديته بتستلمها بإيدك من صفحة الإنجازات (واحدة واحدة أو «اجمع الكل») */
+function coinBurst(c){try{const d=document.createElement('div');d.className='cbst';d.innerHTML=`<b>+${c}</b>`+Array.from({length:8},(_,i)=>`<i style="--dx:${Math.round(Math.cos(i*.8)*70)}px;--dy:${-60-Math.round(Math.sin(i*1.3)*40)}px;animation-delay:${i*40}ms">🪙</i>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}catch(e){}}
+function achClaim(id){P.achR=P.achR||[];const i=P.achR.indexOf(id);if(i<0)return 0;const a=ACHS.find(x=>x.id===id);P.achR.splice(i,1);if(!a)return 0;addCoins(a.c);P.xp+=a.c;return a.c}
+function checkAch(){const got=[];P.achR=P.achR||[];for(const a of ACHS){if(P.ach.includes(a.id))continue;if(stat(a.st)>=a.n){P.ach.push(a.id);P.achR.push(a.id);got.push(a)}}if(got.length){save();try{toast(`🏆 ${got.length>1?got.length+' إنجازات جديدة':'إنجاز جديد: '+got[0].name} — ادخل «الإنجازات» واستلم هديتك`)}catch(e){}try{bnavDraw()}catch(e){}}
   if(got.length){save();let i=0;const nx=()=>{if(i<got.length){const a=got[i++];toast(`${a.ic} إنجاز: ${a.name}  +${a.c} عملة`);setTimeout(nx,2900)}};nx()}return got}
 const achName=id=>(ACHS.find(a=>a.id===id)||{}).name;
 
@@ -2629,7 +2635,7 @@ function play(){
     freezeOpp:()=>{if(!opp.length){toast('مفيش كمبيوتر تجمّده');return false}G.ofrz=Date.now()+20000;opp.forEach(p=>{if(p.fin)p.fin+=20})},
     time:()=>{T+=20000},freeze:()=>{frz=Date.now()+10000},double:()=>{G.dbl=G.dbl||{};G.dbl[G.r]=true},
     swap:()=>{if(G.mode==='journey'){toast('مينفعش في الرحلة');return false}if(G.mix&&G.mode==='online'){toast('مينفعش في المود العشوائي أونلاين');return false}if(G.mix){G.mix[G.r]=mixLetters(G.cats);G.letters[G.r]=G.mix[G.r][G.cats[0]];G.ans[G.r][pi]={};setTimeout(()=>{stopTimers();play()},50);return}const used=G.letters;const pool=LETTERS.filter(l=>(P.set.hard||!HARD.includes(l))&&!used.includes(l));G.letters[G.r]=rnd(pool);G.ans[G.r][pi]={};setTimeout(()=>{stopTimers();play()},50)},
-    reveal:()=>{let el=cur();if(!el||el.value.trim())el=[...document.querySelectorAll('#f input')].find(x=>!x.value.trim()&&wordsFor(x.dataset.cat,Lof(G.r,x.dataset.cat)).length);if(!el){toast('مفيش خانة فاضية ينفع تتكشف');return false}
+    reveal:()=>{/* الخانة اللي فيها حرف واحد أو إجابة مش صح تتحسب فاضية */const emp=x=>{const v=x.value.trim();if(norm(v).replace(/ /g,'').length<2)return true;try{return validate(x.dataset.cat,v,Lof(G.r,x.dataset.cat)).s!=='ok'}catch(e){return false}};let el=cur();if(!el||!emp(el))el=[...document.querySelectorAll('#f input')].find(x=>emp(x)&&wordsFor(x.dataset.cat,Lof(G.r,x.dataset.cat)).length);if(!el){toast('مفيش خانة فاضية ينفع تتكشف');return false}
       const used=Object.values(mine);const w=wordsFor(el.dataset.cat,Lof(G.r,el.dataset.cat)).filter(x=>!used.includes(x));el.value=rnd(w.slice(0,25));el.dispatchEvent(new Event('input',{bubbles:true}))}};
   if(G.mode==='train'||ntOn()){opp.forEach((p,i)=>{const b=$('#ob'+i),t=$('#on'+i);if(b)b.style.width=p.cnt/G.cats.length*100+'%';if(t)t.textContent=p.cnt+'/'+G.cats.length});$('#clk').textContent='∞';$('#tb').style.width='100%';return}
   TIMER=setInterval(()=>{const nowT=Date.now();if(frz&&nowT<frz){t0+=nowT-lastT;$('#clk')&&$('#clk').classList.add('frz')}else $('#clk')&&$('#clk').classList.remove('frz');lastT=nowT;const el=Date.now()-t0,left=Math.max(0,T-el),sec=Math.ceil(left/1000),clk=$('#clk');if(!clk)return;
@@ -2777,7 +2783,7 @@ function final(){const {pl,me,multi}=finRec();
   <div class="card"><h3 style="margin-bottom:8px">تفاصيل نقطك</h3><table><thead><tr><th>الخانة</th><th>النقاط</th></tr></thead><tbody>${G.cats.map(c=>`<tr><td>${esc(catOf(c).name)}</td><td><b>${S.perCat[c]||0}</b></td></tr>`).join('')}<tr><td><b>الإجمالي</b></td><td><b class="disp" style="font-size:24px;color:var(--red)">${me.t}</b></td></tr></tbody></table>
   <div class="stats" style="margin-top:12px"><div class="stat"><b class="w">${S.correct}</b><span>صح</span></div><div class="stat"><b class="l">${S.wrong}</b><span>غلط/فاضية</span></div><div class="stat"><b>+${S.xp}</b><span>XP</span></div><div class="stat"><b>+${S.coins}</b><span>عملة</span></div><div class="stat"><b>${P.wins}/${P.losses}</b><span>فوز/خسارة</span></div><div class="stat"><b>${P.streak}</b><span>سلسلة فوز</span></div></div>
   ${S.up?`<p class="center" style="margin:12px 0 0"><span class="badge">ترقية! المستوى ${lvl(P.xp).n}: ${esc(lvl(P.xp).t)}</span></p>`:''}</div>
-  ${G.newAch&&G.newAch.length?`<div class="card"><h3 style="margin-bottom:8px">إنجازات جديدة 🎉</h3>${G.newAch.map(a=>`<div class="row" style="margin-bottom:6px"><span class="achic on">${a.ic}</span><b style="flex:1">${esc(a.name)}</b><span class="coin">+${a.c}</span></div>`).join('')}</div>`:''}
+  ${G.newAch&&G.newAch.length?`<div class="card"><h3 style="margin-bottom:8px">إنجازات جديدة 🎉 <button type="button" class="btn sm y" style="float:left" data-act="achs">🎁 استلم</button></h3>${G.newAch.map(a=>`<div class="row" style="margin-bottom:6px"><span class="achic on">${a.ic}</span><b style="flex:1">${esc(a.name)}</b><span class="coin">+${a.c}</span></div>`).join('')}</div>`:''}
   <div class="grid2">${btns}</div>`,'final');
 }
 function reviewAll(){
@@ -3037,8 +3043,9 @@ function avatarsHTML(){
 }
 function achs(){
   const groups=[...new Set(ACHS.map(a=>a.grp))],done=P.ach.filter(id=>ACHS.some(a=>a.id===id)).length;
-  show(`<div class="row sp" style="margin-bottom:6px"><h2>الإنجازات</h2><span class="badge k">${done}/${ACHS.length}</span></div><p class="small mute" style="margin-top:0">كل إنجاز بيديك عملات و XP.</p>
-  ${groups.map(g=>{const list=ACHS.filter(a=>a.grp===g),v=stat(list[0].st);return`<div class="card"><h3 style="margin-bottom:8px">${list[0].ic} ${g}</h3>${list.map(a=>{const ok=P.ach.includes(a.id),pc=Math.min(100,Math.round(v/a.n*100));return`<div class="ach ${ok?'on':''}"><span class="achic ${ok?'on':''}">${ok?a.ic:'🔒'}</span><div style="flex:1"><b>${esc(a.name)}</b><div class="small mute">${esc(a.desc)}</div>${ok?'':`<div class="bar" style="height:7px;margin-top:4px"><i style="width:${pc}%"></i></div><div class="small mute">${Math.min(v,a.n)}/${a.n}</div>`}</div><span class="coin">${ok?'✓':'+'+a.c}</span></div>`}).join('')}</div>`}).join('')}`,'achs');
+  const rd=(P.achR||[]).filter(id=>ACHS.some(a=>a.id===id)),rsum=rd.reduce((t,id)=>t+(ACHS.find(a=>a.id===id)||{c:0}).c,0);
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>الإنجازات</h2><span class="badge k">${done}/${ACHS.length}</span></div><p class="small mute" style="margin-top:0">كل إنجاز بيديك عملات و XP — استلمها بإيدك.</p>${rd.length?`<button type="button" class="btn y achall" data-act="achall">🎁 اجمع هدايا الإنجازات (${rd.length}) · +${rsum} عملة</button>`:''}
+  ${groups.map(g=>{const list=ACHS.filter(a=>a.grp===g),v=stat(list[0].st);return`<div class="card"><h3 style="margin-bottom:8px">${list[0].ic} ${g}</h3>${list.map(a=>{const ok=P.ach.includes(a.id),pc=Math.min(100,Math.round(v/a.n*100));return`<div class="ach ${ok?'on':''}"><span class="achic ${ok?'on':''}">${ok?a.ic:'🔒'}</span><div style="flex:1"><b>${esc(a.name)}</b><div class="small mute">${esc(a.desc)}</div>${ok?'':`<div class="bar" style="height:7px;margin-top:4px"><i style="width:${pc}%"></i></div><div class="small mute">${Math.min(v,a.n)}/${a.n}</div>`}</div>${ok&&(P.achR||[]).includes(a.id)?`<button type="button" class="btn sm y achget" data-act="achget" data-arg="${a.id}">🎁 +${a.c}</button>`:`<span class="coin">${ok?'✓':'+'+a.c}</span>`}</div>`}).join('')}</div>`}).join('')}`,'achs');
 }
 
 /* ====== الألوان ====== */
@@ -3205,7 +3212,7 @@ let RS=null;
 function rescue(){if(P.kids)return toast('«أنقذه!» مقفول في نظام الصغيرين');const last=P.lastScn;let sc=rnd(SCN.filter(x=>x.id!==last));P.lastScn=sc.id;save();
   RS={sc,bad:0,good:0,log:[]};
   show(`<div class="card center"><h2>🆘 أنقذه!</h2><div class="scene">${sceneSVG(0,'play')}</div><h3 style="margin-top:8px">${esc(sc.n)}</h3><p class="mute">${esc(sc.s)}</p>
-  <p>جاوب <b>${NEED} إجابات صح</b> قبل ما تغلط <b>${LIVES} مرات</b>. كل سؤال خانة وحرف جديد و20 ثانية.</p>
+  <p style="line-height:1.9">جاوب <b>${NEED} إجابات صح</b> قبل ما تغلط <b>${LIVES} مرات</b>. كل سؤال خانة وحرف جديد و20 ثانية.</p>
   ${hubHTML('rescue','rgo',SOLOSVG+' يلا ننقذه لوحدي!','rsnt')}<p class="small mute" style="margin:8px 0 0">فيه ${SCN.length} نوع خطر مختلف، كل مرة واحد جديد.</p></div>`,'rescue');}
 const sceneSVG=(d,st)=>`<svg viewBox="0 0 300 180" class="scn ${st}">${RS.sc.f(st==='saved'?0:d,st)}${st==='saved'?'<text x="38" y="52" text-anchor="middle" font-size="26">🎉</text><text x="262" y="52" text-anchor="middle" font-size="26" transform="scale(-1 1) translate(-524 0)">🎉</text>':''}</svg>`;
 function rNext(){
@@ -4574,6 +4581,8 @@ const A={
   rematch:()=>{const g=G;newGame(g.mode,{cats:g.cats,time:g.time,rounds:g.rounds})},
   rematchnew:()=>{const g=G,n=g.cats.length;const save1=P.set.catMode,save2=P.set.rcount;P.set.catMode='random';P.set.rcount=n;const cs=resolveCats();P.set.catMode=save1;P.set.rcount=save2;newGame(g.mode,{cats:cs,time:P.set.time==='auto'?autoTime(n):g.time,rounds:g.rounds})},
   qobj:()=>qotdObj(),
+  achget:id=>{const c=achClaim(id);if(!c)return;save();drawMe();coinBurst(c);keep(achs)},
+  achall:()=>{let t=0;[...(P.achR||[])].forEach(id=>t+=achClaim(id));if(!t)return;save();drawMe();coinBurst(t);toast(`🎁 جمعت +${t} عملة من الإنجازات`);keep(achs)},
   btab:k=>{BTAB=k;if(BFAIL||(WB&&!WB.top&&!WB.all)){BFAIL=0;WB=null}board()},
   catoff:id=>{P.catOff=P.catOff||[];const i=P.catOff.indexOf(id);if(i>=0){P.catOff.splice(i,1);if(!P.set.cats.includes(id))P.set.cats.push(id);toast('🔓 الخانة رجعت تظهر')}else{P.catOff.push(id);P.set.cats=P.set.cats.filter(x=>x!==id);toast('🔒 الخانة مش هتظهر في الألعاب لحد ما تفتحها تاني')}save();keep(()=>shop())},
   copyid:()=>copy(shortId()),copypid:()=>copy(P.id),copybox:()=>copy($('#cbox').value),
@@ -5832,7 +5841,7 @@ const KBK={
  emerald:{n:'زمرد',t:'e',p:1000,a:'#059669',b:'#065f46',s:'#022c22',f:'#ecfdf5'},
  void:{n:'معدن فضائي',t:'l',p:2000,a:'#475569',b:'#1e293b',s:'#020617',f:'#f8fafc'},
  mint:{n:'نعناع',t:'r',p:700,ex:1,a:'#d1fae5',b:'#a7f3d0',s:'#059669',f:'#064e3b'},
- sunset:{n:'غروب النيل',t:'e',p:1400,ex:1,a:'#fb923c',b:'#ea580c',s:'#7c2d12',f:'#fff7ed'},
+ sunset:{n:'غروب النيل',t:'e',p:1400,ex:1,a:'#fb923c',b:'#ea580c',s:'#7c2d12',f:'#2a0a02'},
  royal:{n:'أزرق ملكي',t:'l',p:2800,ex:1,a:'#2563eb',b:'#1e3a8a',s:'#0b1437',f:'#fef3c7'},
  orichal:{n:'أوريكالكوم',t:'m',p:4000,a:'#c2410c',b:'#7c2d12',s:'#431407',f:'#fff7ed'}};
 /* شعارات العشيرة */
@@ -6177,13 +6186,13 @@ Object.assign(A,{pinfo:a=>pinfo(a)});
 const PALS2=[
  {id:'zorb',n:'زورب',ic:'👽',t:'فضائي لسه بيتعلم العربي',c1:'#22c55e',c2:'#14532d',acc:.42,spd:1.3,bid:.4,oops:.3,
   hi:'سلام يا أرضي! أنا زورب، وبتعلم العربي من المسلسلات 👽',win:'زورب فرحان! على كوكبي بنرقص كده لما نكسب 🕺',lose:'إنتو يا أرضيين أذكيا بزيادة! هرجع أذاكر وأجيلك تاني 🛸',
-  q:['استنى ثانية، بترجم الحرف ده في دماغي','الهوائي بتاعي لقط إشارة… جايلك 📡','الكلمة دي اتعلمتها من مسلسل امبارح'],miss:['بطاطس فضائية','زورباكس','حاجة خضرا','أمممم']},
+  qa:["على كوكبي بنعد لحد 3 بس… بس هزايد عليك برضو 👽", "الحرف ده عندنا في الفضاء ليه كلمات كتير… أظن", "هات رقم وأنا أزوده واحد، دي حكمة فضائية 🛸", "لو رسي عليّ المزاد هسأل المركبة الأم 📡"],qt:["الحبل ده أتقل من مركبتي 😵", "زورب بيشد بالأربع إيدين! 💪", "قوة الجاذبية في صفّي المرة دي 🌍", "استنى الهوائي اتلخبط وأنا بشد 📡"],q:['استنى ثانية، بترجم الحرف ده في دماغي','الهوائي بتاعي لقط إشارة… جايلك 📡','الكلمة دي اتعلمتها من مسلسل امبارح'],miss:['بطاطس فضائية','زورباكس','حاجة خضرا','أمممم']},
  {id:'shehab',n:'شهاب',ic:'⚡',t:'ولد سريع ومتسرّع',c1:'#f97316',c2:'#7c2d12',acc:.55,spd:.75,bid:.75,oops:.2,
-  hi:'يلا بسرعة، أنا ورايا ماتش كورة! ⚡',win:'مش قلتلك؟ أنا الأسرع في الشارع كله 😎',lose:'استنى بس… أنا كنت مستعجل، المرة الجاية هوريك 😤',q:['يلا بسرعة، مش فاضيلك!','أنا أسرع واحد في الشارع كله','مش هسيبهالك المرة دي'],miss:['استنى استنى','نسيتها والله','كانت هنا دلوقتي']},
+  hi:'يلا بسرعة، أنا ورايا ماتش كورة! ⚡',win:'مش قلتلك؟ أنا الأسرع في الشارع كله 😎',lose:'استنى بس… أنا كنت مستعجل، المرة الجاية هوريك 😤',qa:["زوّد زوّد! أنا عارف كلمات أكتر من كده بكتير ⚡", "مش هسيبلك المزاد، أنا بقول بسرعة", "يلا قول رقمك بسرعة، ورايا ماتش!", "الحرف ده سهل، هقولهم في ثانية 😎"],qt:["شدّة واحدة كمان والحبل عندي ⚡", "أنا أسرع واحد بيشد في الشارع كله!", "يلا يلا، مش هتلحقني 😤", "إيدي سخنت من الشد 🔥"],q:['يلا بسرعة، مش فاضيلك!','أنا أسرع واحد في الشارع كله','مش هسيبهالك المرة دي'],miss:['استنى استنى','نسيتها والله','كانت هنا دلوقتي']},
  {id:'hassan',n:'عم حسن',ic:'👴',t:'مدرس عربي على المعاش',c1:'#a16207',c2:'#422006',acc:.68,spd:1.35,bid:.45,oops:.08,
-  hi:'تعالى يا ابني، أنا درّست العربي أربعين سنة ولسه فاكر كل كلمة 👴',win:'دي الخبرة يا ابني، مش بالسرعة 😌',lose:'برافو عليك يا ابني، إنت فعلًا شاطر',q:['على مهلك يا ابني، الكلام مش بالسرعة','زمان في الفصل الكلمة دي كانت سهلة على العيال','خليني أفتكر… الذاكرة مش زي زمان'],miss:['راحت مني، كانت على طرف لساني','الذاكرة خانتني المرة دي']},
+  hi:'تعالى يا ابني، أنا درّست العربي أربعين سنة ولسه فاكر كل كلمة 👴',win:'دي الخبرة يا ابني، مش بالسرعة 😌',lose:'برافو عليك يا ابني، إنت فعلًا شاطر',qa:["يا ابني الحرف ده أنا حافظ كلماته من أيام الكتّاب 👴", "على مهلك في المزايدة، الكلام مش بالصوت العالي", "أربعين سنة تدريس يا ابني… زوّد لو تقدر", "خليني أعدّهم على صوابعي… آه أقدر 😌"],qt:["الحبل ده زي عصاية الفصل، متمسكة كويس 👴", "شدّة مدرّس على المعاش بس فيها خبرة", "على مهلك يا ابني، الشد مش بالعافية", "ركبي بتوجعني بس لسه بشد 😅"],q:['على مهلك يا ابني، الكلام مش بالسرعة','زمان في الفصل الكلمة دي كانت سهلة على العيال','خليني أفتكر… الذاكرة مش زي زمان'],miss:['راحت مني، كانت على طرف لساني','الذاكرة خانتني المرة دي']},
  {id:'nebu',n:'نيبو',ic:'🛸',t:'قائد أسطول الكلمات المجرّي',c1:'#e11d48',c2:'#1e1b4b',acc:.85,spd:.85,bid:.65,oops:.04,
-  hi:'أنا نيبو. محدش كسبني من 300 سنة ضوئية 🛸',win:'كوكبكم محتاج تدريب أكتر من كده 😈',lose:'مستحيل!! أول خسارة من 300 سنة! هعيد حساباتي',q:['الأسطول كله بيتفرج عليك دلوقتي','دي أسهل عندي من إني أعدّي مجرة','حاول تاني يا أرضي، يمكن تنفع'],miss:['الرادار عمل عطل، ده مش عدل!']}];
+  hi:'أنا نيبو. محدش كسبني من 300 سنة ضوئية 🛸',win:'كوكبكم محتاج تدريب أكتر من كده 😈',lose:'مستحيل!! أول خسارة من 300 سنة! هعيد حساباتي',qa:["أسطولي حافظ كل كلمات الحرف ده… زوّد لو تجرؤ 🛸", "المزاد ده محسوم من 300 سنة ضوئية", "رقمك ده صغير على قائد أسطول 😈", "هات أكبر رقم عندك، الرادار بيقولي إنك هتنسحب"],qt:["الأسطول كله بيشد معايا 🛸", "الحبل ده هيتشد لحد المجرة التانية 😈", "مقاومتك مسلية يا أرضي", "شدّة واحدة من نيبو تساوي عشرة منك"],q:['الأسطول كله بيتفرج عليك دلوقتي','دي أسهل عندي من إني أعدّي مجرة','حاول تاني يا أرضي، يمكن تنفع'],miss:['الرادار عمل عطل، ده مش عدل!']}];
 /* فتح الرفيق اللي بعده محتاج مجهود: تكسب اللي قبله 3 مرات وتجمع معاه 4 نجوم */
 const PALNEED={w:3,st:4};
 const palProg=(S,p)=>({w:((S.pw||{})[p.id]||0),st:Object.keys(PGAMES).reduce((a,g)=>a+(S.s[p.id+'|'+g]||0),0)});
@@ -6224,7 +6233,7 @@ function palPick(id){const p=PALS2.find(x=>x.id===id);if(!p)return;const S=palSt
   <button class="btn g w" data-act="pals">↩ كل الرفقاء</button>`,'palpick')}
 function palEnd(won,score,stars){const p=PG.p,S=palSt(),k=p.id+'|'+PG.g,i=PALS2.findIndex(x=>x.id===p.id);if(won){S.pw=S.pw||{};S.pw[p.id]=(S.pw[p.id]||0)+1}S.g=(S.g||0)+1;P.games++;
   let coins=0,unl='';if(won){S.w=(S.w||0)+1;coins=25+i*15;S.s[k]=Math.max(S.s[k]||0,stars);if(S.u===i&&i<PALS2.length-1){const pr=palProg(S,p);if(pr.w>=PALNEED.w&&pr.st>=PALNEED.st){S.u=i+1;unl=PALS2[i+1].n}else unl='';S.nextMsg=`عشان تفتح ${PALS2[i+1].n}: اكسب ${p.n} ${PALNEED.w} مرات (${Math.min(pr.w,PALNEED.w)}/${PALNEED.w}) واجمع ${PALNEED.st} نجوم (${Math.min(pr.st,PALNEED.st)}/${PALNEED.st})`}}else coins=5+i*2;
-  addCoins(coins);P.xp+=won?30+i*12:12;bump('palGames');if(won)bump('palWins');save();drawMe();const g=PGAMES[PG.g];
+  addCoins(coins);P.xp+=won?30+i*12:12;bump('palGames');if(won)bump('palWins');save();drawMe();try{checkAch()}catch(e){}const g=PGAMES[PG.g];
   const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:52px">${won?'🏆':'😅'}</div><h3>${won?'كسبت '+esc(p.n)+'!':esc(p.n)+' كسب'}</h3><p class="mute small" style="margin:0">${g.ic} ${g.n} · ${esc(score)}</p>
    ${won?`<div style="font-size:26px;margin:6px 0">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:''}<div class="palsay sm">${palAv(p,'s')}<span>${esc(won?p.lose:p.win)}</span></div><p>🪙 +${coins}</p>${unl?`<p class="palunl">🔓 فتحت رفيق جديد: <b>${esc(unl)}</b></p>`:won&&S.u===i&&i<PALS2.length-1?`<p class="small mute">🔒 ${esc(S.nextMsg||'')}</p>`:''}
    <div class="grid2"><button class="btn y" data-x="again">🔁 تاني</button><button class="btn g" data-x="back">الرفقاء</button></div></div>`;
@@ -6235,7 +6244,8 @@ function palGo(a){const [id,g]=String(a).split('|'),p=PALS2.find(x=>x.id===id);i
   PG={p:pp,g,used:new Set(),me:0,op:0,r:0};if(g==='auction')auNew();else tgNew()}
 const palHead=(extra='')=>{const p=PG.p;return`<div class="pghd" style="--a:${p.c1};--b:${p.c2}"><span class="pgme">${avHTML(P,'s')}<b>${PG.me}</b></span><span class="pgvs">${PGAMES[PG.g].ic} ${PGAMES[PG.g].n}${extra}</span><span class="pgop"><b>${PG.op}</b>${palAv(p,'s')}</span></div>`};
 const palSay=t=>`<div class="palsay sm">${palAv(PG.p,'s')}<span>${esc(t)}</span></div>`;
-const palQuip=()=>rnd(PG.p.q);
+/* كلام الرفيق على قد اللعبة: مزايدة في المزاد، وشد في شد الحبل */
+const palQuip=()=>rnd(PG.g==='tug'?(PG.p.qt||PG.p.q):(PG.p.qa||PG.p.q));
 /* ---------- 🔨 مزاد الكلمات ---------- */
 const AUR=3;
 const palAlive=()=>{if(PG&&SCR==='pal')return true;if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}return false};
@@ -6266,7 +6276,7 @@ function auRes(ok,who){if(PG.phase!=='do')return;const pts=PG.bid;if(ok){if(who=
   const t=who===0?(ok?`✅ قلت ${pts} كلمات! +${pts} ليك`:`❌ ماكملتش ${pts}، +${pts} لـ${PG.p.n}`):(ok?`😮 ${PG.p.n} قال ${pts} كلمات، +${pts} ليه`:`😂 ${PG.p.n} وقع! +${pts} ليك`);
   toast(t);PG.tm=setTimeout(()=>{if(palAlive()&&PG.g==='auction')auRound()},1700)}
 /* ---------- 🪢 شد الحبل ---------- */
-function tgNew(){PG.pos=0;PG.end=Date.now()+75000;tgQ();const loop=()=>{if(!palAlive()||PG.g!=='tug')return;const p=PG.p,t=(3200+Math.random()*6000)*p.spd/(.45+p.acc*.6);PG.tm=setTimeout(()=>{if(!palAlive()||PG.g!=='tug'||PG.done)return;if(Math.random()<p.acc){PG.pos-=2;PG.op++;tgPull('op')}loop()},t)};loop();
+function tgNew(){PG.pos=0;PG.end=Date.now()+75000;tgQ();const loop=()=>{if(!palAlive()||PG.g!=='tug')return;const p=PG.p,t=(3200+Math.random()*6000)*p.spd/(.45+p.acc*.6);PG.tm=setTimeout(()=>{if(!palAlive()||PG.g!=='tug'||PG.done)return;if(Math.random()<p.acc){PG.pos-=2;PG.op++;tgPull('op');if(Math.random()<.55){const m=$('#tgm');if(m){m.textContent=PG.p.ic+' '+palQuip();m.classList.add('tgsay')}}}loop()},t)};loop();
   PG.iv=setInterval(()=>{if(!palAlive()||PG.g!=='tug')return;const l=Math.max(0,Math.ceil((PG.end-Date.now())/1000)),e=$('#tgt');if(e)e.textContent=l;if(l<=0)tgFin()},250)}
 function tgQ(){const q=palQ(5);PG.q=q;PG.t0=Date.now();const b=$('#tgq');if(b&&$('#tgf')){b.innerHTML=`<span class="mini">${showL(q.L)}</span><b>${esc(catOf(q.c).name)}</b>`;const i=$('#tgi');if(i){i.value='';i.focus({preventScroll:true})}}else tgDraw()}
 /* أفاتار جوه رسمة شد الحبل (أفاتارك الحقيقي، مش إيموجي)، ومقصوص دايرة */

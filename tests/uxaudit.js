@@ -26,4 +26,4 @@ const chk=()=>{const out=[],W=innerWidth,inScroll=e=>{for(let a=e.parentElement;
    for(const [n,d] of res){const k=s+' | '+n;(all[k]=all[k]||new Set()).add(d+(w===360?' [موبايل صغير/خط كبير]':''))}}
   await p.close()}
  const keys=Object.keys(all).sort();let n=0;for(const k of keys){n++;console.log(n+'. '+k+' — '+[...all[k]].slice(0,3).join(' · '))}
- console.log('المجموع: '+keys.length);await b.close()})();
+ console.log('المجموع: '+keys.length);await b.close();process.exit(keys.length?1:0)})();

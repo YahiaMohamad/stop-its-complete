@@ -17,4 +17,4 @@ const SCREENS=[['home','home()'],['play','playHub()'],['settings','settings()'],
        const fg=lum(cs.color);if(!fg||fg.a<.3)return;const bg=bgOf(el);if(bg==null)return;const cr=(Math.max(fg.l,bg)+.05)/(Math.min(fg.l,bg)+.05);
        if(cr<2.6)res.push(t.slice(0,24)+' ['+(el.className||el.tagName).toString().slice(0,30)+'] '+cr.toFixed(1))});return res.slice(0,12)});
    if(bad.length){out[pal+'/'+n]=bad;total+=bad.length}}}
- for(const k in out)console.log('✗ '+k+': '+out[k].join(' | '));console.log('\nمشاكل وضوح: '+total);await b.close();process.exit(0)})();
+ for(const k in out)console.log('✗ '+k+': '+out[k].join(' | '));console.log('\nمشاكل وضوح: '+total);await b.close();process.exit(total?1:0)})();

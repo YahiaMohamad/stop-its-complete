@@ -29,7 +29,7 @@ const ALL=['home','playhub','lochub','setup:solo','setup:bots','setup:local','se
         if(own&&e.scrollWidth>e.clientWidth+2&&s.overflowX!=='auto'&&s.overflowX!=='scroll'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)){const k='cut|'+name(e);if(!seen.has(k)){seen.add(k);R.push(['نص متقصوص',name(e),txt(e)])}}
         if(own&&(r.right>W+1||r.left<-1)&&!e.closest('.stabs,.tdtabs,.rgch,.hsug,.wdmodes,.opps,.cards,.gtabs,.chips.scroll,.lgrid')){const k='out|'+name(e);if(!seen.has(k)){seen.add(k);R.push(['برا الشاشة',name(e),txt(e)+' ('+Math.round(r.left)+'→'+Math.round(r.right)+')'])}}}
       // نصوص راكبة على بعض: أي عنصرين بنص مختلفين متداخلين
-      const T=els.filter(e=>!e.closest('details:not([open]) > :not(summary)')&&!e.closest('.pvfx,.lblv')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&!e.closest('.okp,.flyL'));
+      const T=els.filter(e=>e.getClientRects().length<2&&!e.closest('details:not([open]) > :not(summary)')&&!e.closest('.pvfx,.lblv,svg')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&!e.closest('.okp,.flyL'));
       for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j];if(a.contains(b)||b.contains(a))continue;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
         const ix=Math.min(ra.right,rb.right)-Math.max(ra.left,rb.left),iy=Math.min(ra.bottom,rb.bottom)-Math.max(ra.top,rb.top);
         if(ix>4&&iy>4&&ix*iy>0.25*Math.min(ra.width*ra.height,rb.width*rb.height)){const fa=getComputedStyle(a).position==='fixed'||a.closest('#bnav,.top,#fbb'),fb=getComputedStyle(b).position==='fixed'||b.closest('#bnav,.top,#fbb');if(fa||fb)continue;

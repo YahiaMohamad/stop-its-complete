@@ -26,6 +26,12 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/flows.js
       - name: Sudden scroll / keyboard jumps on every question (scrollaudit)
         run: NODE_PATH=/tmp/pw/node_modules node tests/scrollaudit.js
+      - name: Text overflowing its box (all font sizes)
+        run: NODE_PATH=/tmp/pw/node_modules node tests/overflow.js
+      - name: Color contrast in every theme
+        run: NODE_PATH=/tmp/pw/node_modules node tests/contrast.js
+      - name: UX audit (dead buttons, missing back, etc.)
+        run: NODE_PATH=/tmp/pw/node_modules node tests/uxaudit.js
       - name: Voice typing (native plugin, Google popup fallback, no stuck mic)
         run: NODE_PATH=/tmp/pw/node_modules node tests/voice.js
       - name: Rooms and friend challenges (invite, leave, start)

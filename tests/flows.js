@@ -65,5 +65,16 @@ for(const [c,w,L] of [['juice','كنتالوب','ك'],['invention','رصاصة',
 await ev("TQ.length=0;tOn=false;boxFX({title:'t',items:[{ic:'🪙',t:'+5',n:'5'}]})");await p.waitForTimeout(400);await ev("toast('🎯 خلصت «مهمة أ» +50 عملة');toast('🎯 خلصت «مهمة ب» +70 عملة')");await p.waitForTimeout(700);
 log(await p.evaluate(()=>!document.getElementById('toast').classList.contains('on')),'أثناء فتح الصندوق مفيش إشعارات بتظهر فوقه');
 await ev("fxClear();document.querySelectorAll('.cover').forEach(x=>x.remove())");await p.waitForTimeout(1300);log(await p.evaluate(()=>/خلصت 2 مهام \+120/.test(document.getElementById('toast').textContent)),'بعد ما يتقفل: إشعار واحد بالمهام كلها',await p.evaluate(()=>document.getElementById('toast').textContent));
+/* 18 إنجازات بتتستلم بالإيد */
+await ev("P.achR=[];const a=ACHS.find(x=>!P.ach.includes(x.id)&&x.st==='games');P.games=Math.max(P.games,a.n);window.__aid=a.id;window.__c1=P.coins;checkAch()");
+log(await ev("P.ach.includes(window.__aid)&&P.achR.includes(window.__aid)&&P.coins===window.__c1"),'الإنجاز اتفتح بس الهدية مستنياك تستلمها');
+await ev("achs()");await p.waitForTimeout(300);log(await p.evaluate(()=>!!document.querySelector('[data-act=achall]')&&!!document.querySelector('[data-act=achget]')),'فيه زرار «اجمع هدايا الإنجازات» وزرار لكل إنجاز');
+await p.evaluate(()=>document.querySelector('[data-act=achall]').click());await p.waitForTimeout(300);log(await ev("P.achR.length===0&&P.coins>window.__c1"),'«اجمع الكل» استلم الهدايا');
+/* 19 كلام الرفقاء مناسب للعبة */
+log(await ev("(()=>{const p=PALS2[2];PG={p,g:'auction'};const a=palQuip();PG={p,g:'tug'};const t=palQuip();PG=null;return p.qa.includes(a)&&p.qt.includes(t)})()"),'الرفيق بيتكلم عن المزايدة في المزاد وعن الشد في شد الحبل');
+/* 20 الكشف: خانة فيها حرف واحد تتحسب فاضية */
+await ev("stopTimers();document.querySelectorAll('.cover,.cer').forEach(x=>x.remove());home()");await act('setup','solo');await act('rounds','1');await act('start');await p.waitForTimeout(4200);
+const rv=await p.evaluate(()=>{const ins=[...document.querySelectorAll('#f input')];if(!ins.length)return'noinp';const L=__ev('Lof(G.r,'+JSON.stringify(ins[0].dataset.cat)+')');ins.forEach(i=>{i.value=L});__ev('CUR.reveal()');return ins.some(i=>i.value.trim().length>=2)?'ok':'none'});
+log(rv==='ok','الكشف بيشتغل حتى لو كاتب حرف واحد في كل الخانات',rv);await ev("stopTimers();G=null;home()");
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
