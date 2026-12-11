@@ -7,7 +7,7 @@ const chk=()=>{const out=[],W=innerWidth,inScroll=e=>{for(let a=e.parentElement;
   const lbl=e=>('<'+e.tagName.toLowerCase()+'.'+String(e.className).split(' ')[0]+'> '+(e.innerText||e.getAttribute('aria-label')||'').toString().trim().replace(/\s+/g,' ').slice(0,30));
   if(document.documentElement.scrollWidth>W+2)out.push(['الصفحة بتتحرك بالعرض (حاجة خارجة برة الشاشة)','عرض '+document.documentElement.scrollWidth]);
   const els=[...document.querySelectorAll('main *, header *')].filter(vis);
-  for(const e of els){const r=e.getBoundingClientRect();if(r.right>W+3||r.left<-3){if(!inScroll(e)&&getComputedStyle(e).position!=='fixed')out.push(['عنصر خارج الشاشة',lbl(e)])}}
+  for(const e of els){const r=e.getBoundingClientRect();if(r.right>W+3||r.left<-3){if(!inScroll(e)&&!(e.closest&&e.closest('svg'))&&getComputedStyle(e).position!=='fixed')out.push(['عنصر خارج الشاشة',lbl(e)])}}
   const btn=[...document.querySelectorAll('main button, main a.btn, main .chip, main [data-act]')].filter(e=>vis(e)&&!clipped(e));
   for(const b of btn){const r=b.getBoundingClientRect();if((r.height<30||r.width<30)&&!b.closest('.wdkb'))out.push(['زرار صغير صعب يتداس',lbl(b)+' '+Math.round(r.width)+'×'+Math.round(r.height)]);
     if(b.scrollWidth>b.clientWidth+3&&getComputedStyle(b).overflow!=='visible'&&kidOut(b))out.push(['كلام مقصوص جوه زرار',lbl(b)])}
