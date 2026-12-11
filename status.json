@@ -1,10 +1,10 @@
 {
- "at": "2026-12-11T06:02:19.027Z",
+ "at": "2026-12-11T23:21:15.169Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "17 كلمة"
+   "last": "12 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -14,53 +14,52 @@
   "github-models": {
    "ok": 2,
    "fail": 0,
-   "last": "openai/gpt-4.1-mini: 1/1"
+   "last": "openai/gpt-4.1-mini: 3/3"
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 12,
+   "fail": 17,
    "last": "no results/blocked"
   },
   "google": {
-   "ok": 12,
-   "fail": 0
-  },
-  "wikidata": {
-   "ok": 12,
+   "ok": 17,
    "fail": 0
   },
   "wikisearch": {
-   "ok": 12,
+   "ok": 17,
+   "fail": 0
+  },
+  "wikidata": {
+   "ok": 19,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 12,
+   "ok": 19,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 12,
+   "ok": 19,
+   "fail": 0
+  },
+  "wiktionary": {
+   "ok": 19,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 5,
+   "fail": 9,
    "last": "no results/blocked"
   },
-  "wiktionary": {
-   "ok": 12,
-   "fail": 0
-  },
   "bing": {
-   "ok": 1,
+   "ok": 5,
    "fail": 4,
    "last": "no results/blocked"
   }
  },
- "got": 17,
- "approved": 1,
- "rejected": 5,
- "pending": 7,
- "photos": 22,
+ "got": 12,
+ "approved": 3,
+ "rejected": 2,
+ "pending": 12,
  "requeued": 0,
- "recheck": "1 اتراجعت، 0 اتشالت، فاضل 0"
+ "recheck": "3 اتراجعت، 2 اتشالت، فاضل 0"
 }
