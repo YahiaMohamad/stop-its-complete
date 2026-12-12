@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>/* ⚡ التحديث الحي: لو فيه نسخة أحدث متخزنة ومناسبة للتطبيق ده، بتشتغل بدل اللي جوه التطبيق. لو اتعطلت مرتين بنرجع للأصلية لوحدنا */
+(function(){if(window.__LIVE)return;try{var BV='1.0',NK='dev',L=localStorage,m=JSON.parse(L.getItem('sic_live')||'null');
+ function n(v){return String(v||'').split('.').map(Number)}function gt(a,b){a=n(a);b=n(b);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false}
+ if(!m||m.nk!==NK||!gt(m.v,BV))return;var h=L.getItem('sic_live_html');if(!h||h.length<5000)return;
+ var t=+(L.getItem('sic_live_try')||0);if(t>=2){L.setItem('sic_live_bad',m.v);L.removeItem('sic_live');L.removeItem('sic_live_html');L.removeItem('sic_live_try');return}
+ L.setItem('sic_live_try',String(t+1));window.__LIVE=m.v;var k=h.search(/<head[^>]*>/i);if(k>=0)h=h.slice(h.indexOf('>',k)+1);
+ document.write('<script>window.__LIVE='+JSON.stringify(m.v)+'<\/script>'+h+'<plaintext style="display:none">');
+}catch(e){}})();</script>
+<script>/* شيل الكاش القديم (Service Worker) جوه التطبيق عشان التحديث يظهر على طول */
+(function(){try{var nat=!!(window.Capacitor&&(window.Capacitor.isNativePlatform?window.Capacitor.isNativePlatform():window.Capacitor.platform!=='web'))||/^capacitor:|^https?:\/\/localhost/.test(location.href);window.__NATIVE=nat;
+ if(nat&&navigator.serviceWorker){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(function(){if(had&&!sessionStorage.getItem('swfix')){sessionStorage.setItem('swfix','1');location.reload()}})}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#e0392b">
+<title>Stop! It's Complete</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lalezar&family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">

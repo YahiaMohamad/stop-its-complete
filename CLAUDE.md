@@ -1,0 +1,27 @@
+# Stop! It's Complete (أتوبيس كومبليت) — notes for Claude
+
+The user writes Egyptian Arabic from a phone. Reply in short Egyptian Arabic. Do the work end-to-end with no manual steps for him.
+
+## Code layout
+- **Edit the parts in `src/`, never `www/index.html` directly.** After editing, run `python3 tools/build.py`. It joins the parts, in name order, into `www/index.html`, the same single file the game always used, and regenerates `src/MAP.md`.
+- CI runs `python3 tools/build.py --check` and fails if `index.html` doesn't match `src/`.
+- `src/MAP.md` is the function index: which part holds which function, and its lines in `index.html`. Read it first instead of searching the whole file.
+- The parts are plain text slices of one `<script>` block, so they share scope as one IIFE. A part does not have to be a valid file on its own. Keep the order.
+- Dictionaries: `www/words.js` (`window.SIC_WORDS`). Validation: `validate` / `VPFX` / `IDX` / `compoundOk` (see MAP).
+- Server: `tools/google-apps-script.gs`. Native voice: `tools/native/StopVoicePlugin.java`.
+
+## Testing (free, local)
+- `cd www && python3 -m http.server 8766 &`
+- `NODE_PATH=/opt/npm-tools/node_modules node tests/flows.js` (dictionary and logic, fast)
+- More expensive: `tests/smoke.js`, `tests/online/*.js`, `scrollaudit` / `layout` / `overflow` / `uxaudit` / `contrast`. Run them once at the end of a batch, or let GitHub CI run them.
+- Known flaky checks, which pass on rerun: smoke `cats` / `boxes` / `board`, and `rm.js` oneb start.
+
+## Release
+- Push to `main` and GitHub Actions builds the APK: `releases/download/v1.0.X/stop-its-complete.apk`.
+- The live update goes through the `live` branch (`version.json`). The user presses «حدّث اللعبة».
+- Never commit the keystore password; it lives in the `KEYSTORE_PASSWORD` secret. The Firebase web config is public, so committing it is fine.
+
+## Artifact preview
+- Slug `d674ae8d-dad2-4fd7-abc5-d692f884c8d2`.
+- Rebuild `artifact-demo.html` from `www/index.html`: insert the demo block before `if(P.name&&P.welcomed===undefined)`, and inline `words.js` in place of the `document.write` line.
+- Publish with `publish_files` and pass `base_version`.
