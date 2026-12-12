@@ -29,7 +29,7 @@ function duAct(a,i){if(!DU||DU.over)return;if(i==null)i=DU.local?(DU.g==='auctio
     if(a.k==='pull'){const p=a.f?3:2;DU.pos+=i===0?p:-p;DU.cnt[i]++;if(DU.local){DU.tp=1-DU.tp;DU.qi[0]++;DU.tdl=Date.now()+12000}return Math.abs(DU.pos)>=10?duTgFin():duSync()}
     if(a.k==='skip'){DU.pos+=i===0?-1:1;if(DU.local){DU.tp=1-DU.tp;DU.qi[0]++;DU.tdl=Date.now()+12000}return Math.abs(DU.pos)>=10?duTgFin():duSync()}}}
 /* --- 🔨 المزاد --- */
-function duAuRound(){if(!DU||DU.over)return;if(DU.r>=DU.R)return duFin();DU.r++;const q=(Math.random()<.3&&auEasyQ(DU.used))||duQ(6);DU.q=q;const n=wordsFor(q.c,q.L).length;DU.max=AUMAX;/* دايمًا لحد 15 عشان محدش يعرف القاموس فيه كام كلمة */DU.bid=0;DU.by=-1;DU.turn=DU.r%2?0:1;DU.phase='bid';DU.words=[];DU.res=null;DU.dl=0;DU.doer=-1;duSync()}
+function duAuRound(){if(!DU||DU.over)return;if(DU.r>=DU.R)return duFin();DU.r++;const q=(Math.random()<.6&&auEasyQ(DU.used))||duQ(10);DU.q=q;const n=wordsFor(q.c,q.L).length;DU.max=AUMAX;/* دايمًا لحد 15 عشان محدش يعرف القاموس فيه كام كلمة */DU.bid=0;DU.by=-1;DU.turn=DU.r%2?0:1;DU.phase='bid';DU.words=[];DU.res=null;DU.dl=0;DU.doer=-1;duSync()}
 function duAuRes(ok){if(DU.phase!=='do')return;const pts=DU.bid,w=ok?DU.doer:1-DU.doer;DU.sc[w]+=pts;DU.phase='res';DU.dl=0;DU.res={ok,doer:DU.doer,pts};duSync();clearTimeout(DU.tm);DU.tm=setTimeout(duAuRound,2600)}
 /* --- 🪢 شد الحبل --- */
 function duTgFin(){if(!DU||DU.done)return;DU.done=1;duFin()}

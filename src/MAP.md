@@ -69,17 +69,17 @@ MARAM, VOICEM, SWD, PICK, FONT, PAL, TC, SV, NEW, TC, NEW, TC, TIERS, WSK, FXK, 
 ## 20-skins-boxspec.js  (سطور 5906-6140 في index.html)
 SKN, BOOSTCAP, PTN, FRONT, BXKIND, SHOPTABS, PWC, skinPool, giveSkin, openShopBox, buySkin, buyBoost, buyCat, boxArt, boxSpec, packPat, packArt, clanEmb, skinCard, shopSec, shop, wdDuelOpen, wdDuelStart
 
-## 21-wdduel-pgames.js  (سطور 6141-6331 في index.html)
+## 21-wdduel-pgames.js  (سطور 6141-6333 في index.html)
 PINF, PALS2, PALNEED, PGAMES, AUR, AUEASY, wdDuelRound, wdDuelBar, wdDuelEndHTML, matchRec, wdDuelAward, wdNet, locHub, pFetch, pinfo, palWeb, auSame, knownWords, pals, palPick, palEnd, palGo, auNew, auRound, auDraw, auBot, auDo, auRes, tgNew, tgQ, tgRope, tgDraw, tgPull, tgFin, auEasyQ, duQ
 
-## 22-duels-idb.js  (سطور 6332-6608 في index.html)
+## 22-duels-idb.js  (سطور 6334-6610 في index.html)
 NATIVEKEY, LS, LIVE_SRC, DX_SRC, BOSS_HP, BOSSC, BOSSN1, duStart, duStop, duSync, duApply, duAct, duAuRound, duAuRes, duTgFin, duFin, duLoop, duRope, duDraw, duFull, duNextQ, duEnd, duNet, duHostMsg, duRChips, liveMeta, liveCheck, luApply, liveGet, liveBoot, botQ, idbOp, objWatch, dxFetch, dictBoot, bossWk, bossEnd, bossInfo, bossSVG, bossMax, bossState, bossDmg, bossSync, bossMini
 
-## 23-boss-bt.js  (سطور 6609-6731 في index.html)
+## 23-boss-bt.js  (سطور 6611-6733 في index.html)
 BTSVG, BTDUO, BT, BTP, BTN, RMM, RMF, bossLeftTxt, bossScreen, bossPrize, bossClaim, comebackCheck, refFP, refCard, refShare, refPrefill, onRefBonus, btConn, btListen, btOff, btReady, btScreen, btHost, btLobby, btJoin, btScanDraw, btPick
 
-## 24-random-bots.js  (سطور 6732-6933 في index.html)
+## 24-random-bots.js  (سطور 6734-6935 في index.html)
 RMNM, RMNF, RMAM, RMAF, RMPM, RMW, RMPER, NEAR, RMSIL, PGNO, PGIC, FRSVG, BNAV, BNSHOW, rmName, rmAvatar, rmAvVal, rmAvatar0, rmLevel, fakeOpp, rmVConn, rmBotAgent, rmFace, rmOpen, rmStop, rmTryJoin, rmTryHold, rmSeek, rmFakeSave, rmBotGo, rmReveal, rmMaybeBegin, rmWatch, rmClose, rmReset, rmPick, pgHead
 
-## 25-nav-end.js  (سطور 6934-6948 في index.html)
+## 25-nav-end.js  (سطور 6936-6950 في index.html)
 bnavDraw

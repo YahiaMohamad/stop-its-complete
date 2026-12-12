@@ -94,8 +94,10 @@ function auSame(a,b,c){if(stemK(a)===stemK(b))return true;const A=auToks(a,c),B=
   if(S.length===1&&Lg.includes(S[0])&&dw(S[0]))return true;           // فوجو ← الأرنب الفوجو
   return false}
 const auDup=(list,w,c)=>(list||[]).find(x=>auSame(x,w,c));
-function knownWords(c,L,acc){const kept=[],ws=wordsFor(c,L).filter(w=>{if(auDup(kept,w,c))return false;kept.push(w);return true});try{const cat=catOf(c);if(!cat||!cat.d)return ws;const all=String(D[cat.d]||'').split('،').map(x=>x.trim()),top=Math.max(25,Math.min(80,Math.round(all.length*.22)));
-  return ws.filter(w=>{const i=all.indexOf(w);return(i>=0&&i<top)||Math.random()<.04+(acc||.5)*.1})}catch(e){return ws}}
+/* البوت يعرف اللي البني آدم العادي يعرفه بس: القاموس مترتب من المشهور للنادر،
+   فبيعرف أول الكلمات المشهورة، وفرصة إنه يعرف كلمة نادرة بتقل بسرعة كل ما تبعد عن أولها، والكلمات النادرة جدًا مبيعرفهاش خالص */
+function knownWords(c,L,acc){const kept=[],ws=wordsFor(c,L).filter(w=>{if(auDup(kept,w,c))return false;kept.push(w);return true});try{const cat=catOf(c);if(!cat||!cat.d)return ws;const all=String(D[cat.d]||'').split('،').map(x=>x.trim()),top=Math.max(20,Math.min(70,Math.round(all.length*.18))),a=acc||.5;
+  return ws.filter(w=>{const i=all.indexOf(w);if(i<0)return false;if(i<top)return Math.random()<.75+a*.25;if(i>all.length*.55)return false;return Math.random()<a*.45*Math.exp(-(i-top)/(top*.6))})}catch(e){return ws}}
 const palQ=(min=5)=>{for(let t=0;t<80;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=min&&(t>60||!qRecent(c,l))&&!(PG&&PG.used&&PG.used.has(c+'|'+l)));if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));useMark(c,L);if(PG&&PG.used)PG.used.add(c+'|'+L);return{c,L}}}return{c:'animal',L:'ق'}};
 const palAv=(p,cls='')=>`<span class="palav ${cls}" style="--a:${p.c1};--b:${p.c2}">${p.ic}</span>`;
 function pals(){const S=palSt();
@@ -109,11 +111,11 @@ function palPick(id){const p=PALS2.find(x=>x.id===id);if(!p)return;const S=palSt
   show(`<div class="palme" style="--a:${p.c1};--b:${p.c2}">${palAv(p,'big')}<h2>${esc(p.n)}</h2><small>${esc(p.t)}</small><div class="palsay">${esc(p.hi)}</div></div>
   <div class="pglist">${Object.entries(PGAMES).map(([k,g])=>`<button type="button" class="pgc" data-act="palgo" data-arg="${p.id}|${k}"><span class="pgi">${g.ic}</span><span class="pgt"><b>${g.n}</b><small>${g.d}</small></span><span class="pgs">${'⭐'.repeat(S.s[p.id+'|'+k]||0)||'—'}</span></button>`).join('')}</div>
   <button class="btn g w" data-act="pals">↩ كل الرفقاء</button>`,'palpick')}
-function palEnd(won,score,stars){const p=PG.p,S=palSt(),k=p.id+'|'+PG.g,i=PALS2.findIndex(x=>x.id===p.id);if(won){S.pw=S.pw||{};S.pw[p.id]=(S.pw[p.id]||0)+1}S.g=(S.g||0)+1;P.games++;
-  let coins=0,unl='';if(won){S.w=(S.w||0)+1;coins=25+i*15;S.s[k]=Math.max(S.s[k]||0,stars);if(S.u===i&&i<PALS2.length-1){const pr=palProg(S,p);if(pr.w>=PALNEED.w&&pr.st>=PALNEED.st){S.u=i+1;unl=PALS2[i+1].n}else unl='';S.nextMsg=`عشان تفتح ${PALS2[i+1].n}: اكسب ${p.n} ${PALNEED.w} مرات (${Math.min(pr.w,PALNEED.w)}/${PALNEED.w}) واجمع ${PALNEED.st} نجوم (${Math.min(pr.st,PALNEED.st)}/${PALNEED.st})`}}else coins=5+i*2;
-  addCoins(coins);P.xp+=won?30+i*12:12;bump('palGames');if(won)bump('palWins');save();drawMe();try{checkAch()}catch(e){}const g=PGAMES[PG.g];
-  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:52px">${won?'🏆':'😅'}</div><h3>${won?'كسبت '+esc(p.n)+'!':esc(p.n)+' كسب'}</h3><p class="mute small" style="margin:0">${g.ic} ${g.n} · ${esc(score)}</p>
-   ${won?`<div style="font-size:26px;margin:6px 0">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:''}<div class="palsay sm">${palAv(p,'s')}<span>${esc(won?p.lose:p.win)}</span></div><p>🪙 +${coins}</p>${unl?`<p class="palunl">🔓 فتحت رفيق جديد: <b>${esc(unl)}</b></p>`:won&&S.u===i&&i<PALS2.length-1?`<p class="small mute">🔒 ${esc(S.nextMsg||'')}</p>`:''}
+function palEnd(won,score,stars,draw){if(draw)won=false;const p=PG.p,S=palSt(),k=p.id+'|'+PG.g,i=PALS2.findIndex(x=>x.id===p.id);if(won){S.pw=S.pw||{};S.pw[p.id]=(S.pw[p.id]||0)+1}S.g=(S.g||0)+1;P.games++;
+  let coins=0,unl='';if(won){S.w=(S.w||0)+1;coins=25+i*15;S.s[k]=Math.max(S.s[k]||0,stars);if(S.u===i&&i<PALS2.length-1){const pr=palProg(S,p);if(pr.w>=PALNEED.w&&pr.st>=PALNEED.st){S.u=i+1;unl=PALS2[i+1].n}else unl='';S.nextMsg=`عشان تفتح ${PALS2[i+1].n}: اكسب ${p.n} ${PALNEED.w} مرات (${Math.min(pr.w,PALNEED.w)}/${PALNEED.w}) واجمع ${PALNEED.st} نجوم (${Math.min(pr.st,PALNEED.st)}/${PALNEED.st})`}}else coins=draw?12+i*6:5+i*2;
+  addCoins(coins);P.xp+=won?30+i*12:draw?20+i*5:12;bump('palGames');if(won)bump('palWins');save();drawMe();try{checkAch()}catch(e){}const g=PGAMES[PG.g];
+  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:52px">${won?'🏆':draw?'🤝':'😅'}</div><h3>${won?'كسبت '+esc(p.n)+'!':draw?'تعادل مع '+esc(p.n)+'!':esc(p.n)+' كسب'}</h3><p class="mute small" style="margin:0">${g.ic} ${g.n} · ${esc(score)}</p>
+   ${won?`<div style="font-size:26px;margin:6px 0">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:''}<div class="palsay sm">${palAv(p,'s')}<span>${esc(won?p.lose:draw?(p.draw||'متعادلين… نعيدها ونشوف مين الأشطر؟'):p.win)}</span></div><p>🪙 +${coins}</p>${unl?`<p class="palunl">🔓 فتحت رفيق جديد: <b>${esc(unl)}</b></p>`:won&&S.u===i&&i<PALS2.length-1?`<p class="small mute">🔒 ${esc(S.nextMsg||'')}</p>`:''}
    <div class="grid2"><button class="btn y" data-x="again">🔁 تاني</button><button class="btn g" data-x="back">الرفقاء</button></div></div>`;
   document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;d.remove();if(b.dataset.x==='again')palGo(p.id+'|'+PG.g);else pals()});if(won)try{burst(d.querySelector('.card'),60,{r:200})}catch(e){}}
 function palGo(a){const [id,g]=String(a).split('|'),p=PALS2.find(x=>x.id===id);if(!p||!PGAMES[g])return;const i=PALS2.indexOf(p);if(i>palSt().u)return toast('🔒 لسه مقفول');stopTimers();clearTimeout(PG&&PG.tm);clearInterval(PG&&PG.iv);
@@ -128,7 +130,7 @@ const palQuip=()=>rnd(PG.g==='tug'?(PG.p.qt||PG.p.q):(PG.p.qa||PG.p.q));
 const AUR=3;
 const palAlive=()=>{if(PG&&SCR==='pal')return true;if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}return false};
 function auNew(){PG.r=0;auRound()}
-function auRound(){if(PG.r>=AUR)return palEnd(PG.me>PG.op,PG.me+' - '+PG.op,PG.me>=PG.op+4?3:PG.me>=PG.op+2?2:1);PG.r++;PG.used=PG.used||new Set();const q=(Math.random()<.3&&auEasyQ(PG.used))||palQ(6);PG.q=q;PG.bid=0;PG.by=-1;PG.phase='bid';
+function auRound(){if(PG.r>=AUR)return palEnd(PG.me>PG.op,PG.me+' - '+PG.op,PG.me>=PG.op+4?3:PG.me>=PG.op+2?2:1,PG.me===PG.op);PG.r++;PG.used=PG.used||new Set();const q=(Math.random()<.6&&auEasyQ(PG.used))||palQ(10)||palQ(6);PG.q=q;PG.bid=0;PG.by=-1;PG.phase='bid';
   const n=wordsFor(q.c,q.L).length,p=PG.p;PG.kw=knownWords(q.c,q.L,p.acc);PG.max=AUMAX;PG.cap=Math.max(1,Math.min(PG.max,Math.round(Math.min(PG.kw.length,16)*p.acc*.75*(.7+Math.random()*.6))));
   PG.who=PG.r%2?0:1;PG.say=PG.who===0?'إنت تبدأ المزاد':palQuip();auDraw();if(PG.who===1)PG.tm=setTimeout(auBot,1200+Math.random()*1000*p.spd)}
 function auDraw(){const q=PG.q;
@@ -174,7 +176,7 @@ function tgDraw(){const q=PG.q;show(`${palHead()}<div class="card tgbox">${tgRop
     if(m)m.textContent='🔎 بندوّر عليها في النت…';palWeb(q.c,w,q.L).then(ok=>{if(!PG||PG.done||PG.q!==q)return;if(ok){try{shareWord(q.c,w,'web')}catch(x){}hit()}else{reportWord(q.c,w);if(m){m.innerHTML='✕ ملقيناهاش <button type="button" class="lnk objb" id="pobj">✋ اعتراض</button>';const b=$('#pobj');if(b)b.onclick=()=>{if(!PG||PG.done||PG.q!==q)return;bump('objections');try{shareWord(q.c,w,'objection')}catch(x){}m.textContent='✅ حسبناهالك، وبعتناها تتراجع';hit()}}}})})}
 function tgPull(who){const svg=document.querySelector('.tgbox');if(svg)svg.outerHTML=`<div class="card tgbox">${tgRope()}<div class="row sp small"><span>ناحيتك ➡</span><b>⏱ <span id="tgt">${Math.max(0,Math.ceil((PG.end-Date.now())/1000))}</span></b><span>⬅ ناحية ${esc(PG.p.n)}</span></div></div>`;
   const h=$('.pghd');if(h)h.outerHTML=palHead();if(PG.pos>=10||PG.pos<=-10)tgFin()}
-function tgFin(){if(!PG||PG.done)return;PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv);const won=PG.pos>0;palEnd(won,PG.me+' شدّة ضد '+PG.op,PG.pos>=10&&Date.now()<PG.end-30000?3:PG.pos>=10?2:1)}
+function tgFin(){if(!PG||PG.done)return;PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv);const won=PG.pos>0;palEnd(won,PG.me+' شدّة ضد '+PG.op,PG.pos>=10&&Date.now()<PG.end-30000?3:PG.pos>=10?2:1,PG.pos===0)}
 Object.assign(A,{pals:()=>pals(),pal:id=>palPick(id),palgo:a=>palGo(a),pallock:id=>{const S=palSt(),i=PALS2.findIndex(x=>x.id===id),pv=PALS2[i-1];if(!pv)return;const pr=palProg(S,pv);toast(`🔒 اكسب ${pv.n} ${PALNEED.w} مرات (${Math.min(pr.w,PALNEED.w)}/${PALNEED.w}) واجمع معاه ${PALNEED.st} نجوم (${Math.min(pr.st,PALNEED.st)}/${PALNEED.st})`)},aubid:n=>{if(!PG||PG.g!=='auction'||PG.phase!=='bid'||PG.who!==0)return;n=+n;if(n<=PG.bid||n>PG.max)return;PG.bid=n;PG.by=0;PG.who=1;PG.say='';auDraw();PG.tm=setTimeout(auBot,900+Math.random()*1300*PG.p.spd)},aupass:()=>{if(!PG||PG.phase!=='bid'||PG.who!==0||!PG.bid)return;auDo(1)},tgskip:()=>{if(PG&&PG.g==='tug'&&!PG.done){PG.pos-=1;tgQ()}}});
 
 /* ====== 🔨🪢 المزاد وشد الحبل ضد صاحبك: أونلاين · بلوتوث · نفس الموبايل · منافس عشوائي ======
