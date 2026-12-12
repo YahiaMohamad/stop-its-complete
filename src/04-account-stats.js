@@ -85,7 +85,7 @@ function validate(cid,ans,L){
   if(!a)return{s:'empty'};
   /* كلمة الصنف نفسها متتحسبش: «فاكهة موز» = «موز»، «لعبة الكراسي» = «الكراسي»، «سمك بلطي» = «بلطي».
      إلا لو الاسم كله اسم حقيقي في القاموس (فاكهة النجمة، سمك موسى) فبيتحسب بحرفه هو كمان */
-  {const d=(catOf(cid)||{}).d,re=VPFX[d];if(re&&re.test(a)){const b=a.replace(re,'').trim();if(b.length>=2){a=b}}}
+  {const d=(catOf(cid)||{}).d,re=VPFX[d];if(re&&re.test(a)){const b=a.replace(re,'').trim();if(b.length>=2){a=b}}if((d==='fish'||d==='fruit')&&/^(سمك|سمكة|سمكه|اسماك|أسماك|فاكهة|فاكهه|فاكهه|فواكه)$/.test(a))return{s:'no',why:'اكتب اسم '+(d==='fish'?'السمكة':'الفاكهة')+' نفسها'}}
   const c=catOf(cid),lr=P.learned[cid]||[];
   if(!starts(a,L)){const kf=keyFull(a);
     if(norm(L)==='ا'&&isArt(a)&&((c.d&&IDX[c.d].has(kf))||lr.includes(kf)))return{s:'ok',canon:(c.d&&IDX[c.d].get(kf))||a,k:kf};

@@ -205,7 +205,9 @@ const norm=s=>String(s||'').replace(/[ً-ْـٰ]/g,'').replace(/[أإآٱ]/g,'ا
 const isArt=s=>/^ال/.test(String(s||'').trim())&&norm(s).length>3;
 const key=s=>{let n=norm(s);if(isArt(s))n=n.slice(2);return n.replace(/ /g,'')};
 const keyFull=s=>norm(s).replace(/ /g,'');
-const starts=(a,L)=>{const n=norm(a),l=norm(L);return isArt(a)?n[2]===l:n[0]===l};
+/* «سمك X» و«فاكهة X» بيتحسبوا بحرف X مش بالسين أو الفاء، في القاموس وفي الإجابات */
+const CPFX=/^(سمك|سمكة|سمكه|سمكت|فاكهة|فاكهه|فاكه|فاكهت)\s+(?=\S\S)/;
+const starts=(a,L)=>{a=String(a||'').trim().replace(CPFX,'');const n=norm(a),l=norm(L);return isArt(a)?n[2]===l:n[0]===l};
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 CATS.forEach(c=>{if(!c.d&&D[c.id])c.b=c.id});
 /* الفهارس بتتبني وقت ما تتطلب بس (بدل ما كلها تتبني مع فتح اللعبة) */
