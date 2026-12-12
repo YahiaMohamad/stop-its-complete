@@ -2935,7 +2935,7 @@ function lobby(){if(NET.bt)return btLobby();
   <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ المباراة</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');
   netUI();
 }
-function hostStart(){
+function hostStart(){/* لعبة جديدة: ننضّف بواقي الماتش اللي فات (نتيجة سلسلة متأخرة، تايمرز) عشان متظهرش فجأة */try{if(CH&&CH.par)CH=null;NET.chres=null}catch(e){}
   if(!NET.lobby.length)return;
   if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPh():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
@@ -3263,10 +3263,10 @@ function chCompare(rows,meI){const ord=rows.map((r,i)=>({...r,i})).sort((a,b)=>b
 function chParEnd(){markPlayed();bump('chainGames');maxSt('chainBest',CH.chain);const c=Math.round(CH.score/10);addCoins(c);P.xp+=CH.score;save();checkAch();const me={name:P.name,avatar:P.avatar,id:P.id,me:true,chain:CH.chain,score:CH.score};CH.par.mine=me;
   show(`<div class="card center"><h2>خلصت سلسلتك</h2><div class="big">🔗 ${CH.chain}</div><p class="mute">${CH.score} نقطة · +${c} عملة</p><p>⏳ مستنيين صاحبك يخلص…</p></div>`,'chwait');
   if(CH.par.host){NET.chres=NET.chres||{};NET.chres[0]=me;chCheck()}else netSend({t:'chres',chain:CH.chain,score:CH.score})}
-function chGot(conn,d){const i=(G0players().findIndex(p=>p.cid===conn.peer));if(i<1)return;const pl=G0players()[i];NET.chres=NET.chres||{};NET.chres[i]={name:pl.name,avatar:pl.avatar,chain:Math.max(0,Math.min(999,+d.chain||0)),score:Math.max(0,Math.min(99999,+d.score||0))};chCheck()}
+function chGot(conn,d){if(!CH||!CH.par)return;const i=(G0players().findIndex(p=>p.cid===conn.peer));if(i<1)return;const pl=G0players()[i];NET.chres=NET.chres||{};NET.chres[i]={name:pl.name,avatar:pl.avatar,id:pl.id||'',ph:pl.ph||pl.photo||'',chain:Math.max(0,Math.min(999,+d.chain||0)),score:Math.max(0,Math.min(99999,+d.score||0))};chCheck()}
 function chCheck(){if(!CH||!CH.par||!CH.par.host||!NET.chres||!NET.chres[0])return;const pl=G0players();const need=pl.map((p,i)=>i).filter(i=>i===0||NET.conns.some(c=>c.peer===pl[i].cid));if(need.some(i=>!NET.chres[i]))return;
-  const rows=need.map(i=>NET.chres[i]);netAll({t:'chfin',res:rows.map(r=>({name:r.name,avatar:r.avatar,chain:r.chain,score:r.score}))});chShowFin(rows,0)}
-function chShowFin(rows,meI){rows=rows.map(r=>({name:str(r.name,18),avatar:str(r.avatar,8),chain:+r.chain||0,score:+r.score||0}));const cmp=chCompare(rows,meI);if(cmp.won){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak);addCoins(20)}else{P.losses++;P.streak=0}P.games++;P.history.unshift({d:today(),m:'chain',o:cmp.won?'win':'loss',s:rows[meI].chain,vs:rows.filter((r,i)=>i!==meI).map(r=>r.name).join('، ')});P.history=P.history.slice(0,40);
+  const rows=need.map(i=>NET.chres[i]);netAll({t:'chfin',res:rows.map((r,j)=>({name:r.name,avatar:r.avatar,id:j===0?P.id:(r.id||''),ph:j===0?myPh():(phOk(r.ph)?r.ph:''),chain:r.chain,score:r.score}))});chShowFin(rows.map((r,j)=>j===0?{...r,id:P.id}:r),0)}
+function chShowFin(rows,meI){rows=rows.map((r,j)=>j===meI?{name:P.name,avatar:P.avatar,photo:P.photo||'',id:P.id,me:true,chain:+r.chain||0,score:+r.score||0}:{name:str(r.name,18),avatar:str(r.avatar,8),id:fidOk(r.id)?r.id:'',ph:phOk(r.ph)?r.ph:'',chain:+r.chain||0,score:+r.score||0});const cmp=chCompare(rows,meI);if(cmp.won){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak);addCoins(20)}else{P.losses++;P.streak=0}P.games++;P.history.unshift({d:today(),m:'chain',o:cmp.won?'win':'loss',s:rows[meI].chain,vs:rows.filter((r,i)=>i!==meI).map(r=>r.name).join('، ')});P.history=P.history.slice(0,40);
   rows.forEach((r,i)=>{const pl=(NET.host?G0players():NET.lobby)[i];if(i!==meI&&pl&&pl.id)h2hAdd(pl.id,rows[meI].chain>r.chain?'w':rows[meI].chain<r.chain?'l':'d')});save();
   show(`<div class="card center"><h2>🔗 نتيجة السلسلة</h2>${cmp.html}<div class="grid2" style="margin-top:12px">${NET.host?'<button class="btn y" data-act="lobbyback">جولة جديدة</button>':''}<button class="btn g" data-act="leave">خروج</button></div></div>`,'chfin')}
 function chEnd(){if(CH.par)return chParEnd();markPlayed();bump('chainGames');bump('chainWords',CH.chain);maxSt('chainBest',CH.chain);const c=Math.round(CH.score/10);addCoins(c);P.xp+=CH.score;save();const got=checkAch();
@@ -3952,7 +3952,7 @@ function marathon(){show(`<h2 style="margin-bottom:6px">🏃 ماراثون ال
    <div class="grid2"><button class="btn y sm" data-act="onebgo" data-arg="0">لوحدي</button>${[1,2,3].map(n=>`<button class="btn b sm" data-act="onebgo" data-arg="${n}">ضد ${n} كمبيوتر</button>`).join('')}</div><button class="btn g w sm" style="margin-top:8px" data-act="onebgo" data-arg="-1">👥 صحابي على نفس الموبايل</button>
    <button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="oneb"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('oneb','تحدّى صاحبك في لوحة الماراثون')}</div></div>`,'marathon')}
 function sbStart(online,ka){const kd=online?(DUELK.includes(P.set.omode)?P.set.omode:'speed'):(DUELK.includes(ka)?ka:'speed');SB={nt:!online&&kd==='rescue'&&!!P.set.rsnt,n:-1,total:kd==='rescue'?14:SBN,kind:kd,sc:(online&&NET.pendSc)||rnd(SCN).id,online,host:online?NET.host:true,scores:[],log:[],players:online?G0players():[{name:P.name,avatar:P.avatar,me:true}].concat(makeBots(+P.set.sbOpp||1,P.set.diff)),meI:0};
-  SB.scores=SB.players.map(()=>0);if(kd==='one'&&(!online||NET.host))SB.oc=oneCat();if(!online||NET.host)sbNext()}
+  SB.scores=SB.players.map(()=>0);if(kd==='one'&&(!online||NET.host))SB.oc=oneCat();if(!online||NET.host){if(online&&kd!=='one'){/* ثانيتين «استعد» قبل أول سؤال عشان وقته ميضيعش */show(`<div class="card center" style="margin-top:20px"><h2>${KIND_T[kd]||''}</h2><p class="sign pop" style="font-size:54px;margin:10px auto">⏳</p><p>استعد… أول سؤال جاي</p></div>`,'sb');SB.tm=setTimeout(sbNext,2400)}else sbNext()}}
 const G0players=()=>[{name:P.name,avatar:P.avatar,photo:P.photo||'',id:P.id,me:true}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,photo:p.photo||'',ph:p.ph||'',id:p.id,cid:p.cid})));
 const oneSpl=c=>show(`<div class="card center" style="margin-top:24px"><div class="sign pop" style="font-size:64px">🏃</div><p class="mute" style="margin:6px 0 2px">الخانة بتاعة الماراثون ده</p><h2 style="font-size:28px">${esc((catOf(c)||{}).name||'')}</h2><p class="small mute">${SBN} حروف ورا بعض… أسرع واحد ياخد النقطة</p></div>`,'sb');
 function sbNext(){clearTimeout(SB.tm);if(SB.kind==='one'&&SB.n===-1&&!SB.spl){SB.spl=1;if(!SB.oc)SB.oc=oneCat();oneSpl(SB.oc);if(SB.online)netAll({t:'sbspl',c:SB.oc});SB.tm=setTimeout(sbNext,2200);return}SB.n++;if(SB.n>=SB.total||SB.fin)return sbEnd();SB.used=SB.used||new Set();if(SB.kind==='one'&&!SB.oc)SB.oc=oneCat();let q=SB.kind==='one'?oneQ():sbQ(SB.kind,SB.prevW);SB.uc=SB.uc||new Set();for(let t=0;t<40&&SB.kind!=='one'&&(SB.used.has(q.c+'|'+q.L)||(SB.kind!=='chain'&&t<30&&SB.uc.has(q.c)));t++)q=sbQ(SB.kind,SB.prevW);SB.used.add(q.c+'|'+q.L);SB.uc.add(q.c);try{useMark(q.c,q.L)}catch(e){}SB.q=q;SB.win=null;SB.wrong={};
@@ -3987,7 +3987,7 @@ async function sbObj(a,n,b){if(!SB||SB.n!==n||SB.win!=null)return;if(b){b.disabl
   toast(j==='to'?'⏱ خصمك مردش، فاتحسبتلك':'✅ خصمك وافق');if(SB.host)sbResolve(SB.meI,a);else netSend({t:'sbobj',n,a})}
 function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0){SB.scores[i]++;SB.prevW=w;if(SB.kind==='rescue'&&SB.scores[i]>=NEED)SB.fin=true}SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
   if(SB.online&&NET.host)netAll({t:'sbw',n:SB.n,i,w,scores:SB.scores});sbShow();if(!SB.online||NET.host)SB.tm=setTimeout(sbNext,1800)}
-function sbEnd(){clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',scores:SB.scores});const me=SB.scores[SB.meI],top=Math.max(...SB.scores),won=me===top&&SB.scores.filter(x=>x===top).length===1;
+function sbEnd(){if(!SB||SB.ended)return;SB.ended=1;clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',scores:SB.scores});const me=SB.scores[SB.meI],top=Math.max(...SB.scores),won=me===top&&SB.scores.filter(x=>x===top).length===1;
   markPlayed();if(won){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak);bump('sbWins')}else if(me<top){P.losses++;P.streak=0}P.games++;bump('sbGames');if(SB.kind==='rescue'){bump('rescueGames');if(won)bump('rescues')}if(SB.kind==='mix')bump('mixGames');if(SB.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}addCoins(me*5+(won?20:0));P.xp+=me*10+(won?50:10);
   P.history.unshift({d:today(),m:SB.kind||'speed',o:won?'win':me<top?'loss':'draw',s:me,vs:SB.players.filter((p,i)=>i!==SB.meI).map(p=>p.name).join('، ')});P.history=P.history.slice(0,40);
   if(SB.online)SB.players.forEach((p,i)=>{if(i!==SB.meI&&p.id)h2hAdd(p.id,me>SB.scores[i]?'w':me<SB.scores[i]?'l':'d')});save();const got=checkAch();
@@ -6748,7 +6748,9 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
   const say=m=>{if(!vc.open)return;setTimeout(()=>{if(vc.open&&B.live)vc.emit('data',m)},45+Math.random()*160)};
   B.stop=()=>{B.live=false;B.T.forEach(clearTimeout);clearInterval(B.iv)};
   const loop=f=>{clearInterval(B.iv);B.iv=setInterval(()=>{if(!B.live)return clearInterval(B.iv);try{f()}catch(e){console.error(e)}},300)};
-  const wrongW=(c,L)=>{const ws=wordsFor(c,L);if(ws.length&&Math.random()<.5)return typo(rnd(ws.slice(0,40)));const o2=dictCats().filter(x=>x!==c).map(x=>wordsFor(x,L)).flat();return o2.length?rnd(o2):(L+'ـ')};
+  /* غلطة بني آدم: غلطة إملائية في كلمة صح، أو كلمة من خانة قريبة (حيوان بدل حشرة) — مش كلمة ملهاش علاقة */
+  const NEAR={insect:['animal','bird'],animal:['bird','insect'],bird:['animal'],fruit:['veg'],veg:['fruit','plant'],plant:['veg','fruit'],fish:['animal'],job:['celeb'],country:['capital','city'],capital:['country','city'],city:['country','egplace'],food:['popular','breakfast'],drink:['juice'],juice:['drink','fruit'],color:['object'],boy:['girl'],girl:['boy']};
+  const wrongW=(c,L)=>{const ws=wordsFor(c,L);if(ws.length&&Math.random()<.65)return typo(rnd(ws.slice(0,25)));const d=(catOf(c)||{}).d,nb=(NEAR[d]||[]).map(x=>dictCats().find(y=>(catOf(y)||{}).d===x)).filter(Boolean),o2=nb.map(x=>wordsFor(x,L)).flat().filter(w=>!ws.some(v=>key(v)===key(w)));return o2.length?rnd(o2.slice(0,30)):(ws.length?typo(rnd(ws.slice(0,25))):'')};
   B.recv=d=>{if(!B.live||!d||typeof d!=='object')return;const t=d.t;
     if(t==='start'){B.me=+d.you||1;B.cl={cats:(d.cats||[]).slice(),rc:Array.isArray(d.rc)?d.rc:null,letters:(d.letters||[]).slice(),mix:Array.isArray(d.mix)?d.mix:null,time:+d.time||60,nt:!!d.nt};B.clRound(0)}
     else if(t==='round')B.clRound(+d.r);
@@ -6781,15 +6783,15 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
   /* سرعة / أنقذه / عشوائي سريع */
   B.sbq=d=>{const n=+d.n,c=str(d.c,30),L=str(d.L,1);B.sbn=n;B.sbq0={c,L};B.sbk=0;const ws=wordsFor(c,L);
     const know=ws.length&&Math.random()<o.acc*(ws.length>=8?1.06:ws.length>=3?.9:.68);const live=()=>SB&&SB.n===n&&SB.win==null;
-    if(!know){if(Math.random()<.3)later(()=>{if(live())say({t:'sba',n,a:wrongW(c,L)})},(4500+Math.random()*8000)*o.spd);return}
+    if(!know){if(Math.random()<.3)later(()=>{const w=wrongW(c,L);if(live()&&w)say({t:'sba',n,a:w})},(4500+Math.random()*8000)*o.spd);return}
     B.sbk=1;const tt=((1-o.acc)*10500+2300+Math.random()*5200)*o.spd;
-    if(Math.random()<o.err*1.5)later(()=>{if(live())say({t:'sba',n,a:wrongW(c,L)})},tt*.6);
+    if(Math.random()<o.err*1.5)later(()=>{const w=wrongW(c,L);if(live()&&w)say({t:'sba',n,a:w})},tt*.6);
     later(()=>{if(live())say({t:'sba',n,a:rnd(ws.slice(0,40))})},tt)};
   /* صفّها: إكس أو / بينجو */
   B.gxPick=me=>{const C=GX.cells,op=1-me,free=C.map((c,i)=>i).filter(i=>C[i].o===-1);if(!free.length)return -1;const smart=.2+o.acc*.8;let best=free[0],bv=-1e9;
     for(const i of free){let v=0;for(const ln of GX.lines){if(!ln.includes(i))continue;const mine=ln.filter(k=>C[k].o===me).length,his=ln.filter(k=>C[k].o===op).length;
       if(his===0)v+=Math.pow(mine+1,2.4)*(mine===ln.length-1?6:1);if(mine===0)v+=Math.pow(his,2.3)*(his===ln.length-1?4.5:.8)}
-      v*=.55+Math.min(.95,wordsFor(C[i].c,C[i].L).length/14);v+=Math.random()*(1-smart)*14;if(v>bv){bv=v;best=i}}
+      v*=.55+Math.min(.95,wordsFor(C[i].c,C[i].L).length/14);/* مربع غلط فيه قبل كده؟ بيبعد عنه زي البني آدم */if((B.gxF||{})[GX.id+':'+i])v*=.12;v+=Math.random()*(1-smart)*14;if(v>bv){bv=v;best=i}}
     return Math.random()>smart?rnd(free):best};
   B.gxOn=()=>{let k0='';loop(()=>{if(!GX||!GX.online||GX.win!=null||GX.phase==='end')return;const me=1-GX.meI;if(GX.turn!==me)return;
     const key=GX.id+':'+GX.cells.map(c=>c.o+'.'+(c.f||0)).join(',');
@@ -6797,8 +6799,8 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     else if(GX.phase==='ans'&&k0!==key+'a'){k0=key+'a';const sel=GX.sel,x=GX.cells[sel],ws=wordsFor(x.c,x.L),n=ws.length,id=GX.id,T=GX.T?GX.T*1000:20000;
       const ch=Math.max(.12,Math.min(.96,o.acc*(n>=12?1.08:n>=6?.95:n>=3?.8:.62))),ok=n&&Math.random()<ch,still=()=>GX&&GX.id===id&&GX.sel===sel&&GX.phase==='ans'&&GX.turn===me;
       if(ok)later(()=>{if(still())say({t:'gxres',i:sel,ok:true,w:rnd(ws.slice(0,40)),nc:null,id,to:false})},Math.min(T-1600,(1900+Math.random()*Math.min(7500,T*.5))*o.spd));
-      else if(Math.random()<.45)later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:Math.random()<.7?wrongW(x.c,x.L):'',nc:null,id,to:false})},Math.min(T-1200,4000+Math.random()*7000));
-      else later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:'',nc:null,id,to:true})},T+150)}})};
+      else if((B.gxF=B.gxF||{},B.gxF[id+':'+sel]=1,Math.random()<.45))later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:Math.random()<.7?wrongW(x.c,x.L):'',nc:null,id,to:false})},Math.min(T-1200,4000+Math.random()*7000));
+      else{B.gxF=B.gxF||{};B.gxF[id+':'+sel]=1;later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:'',nc:null,id,to:true})},T+150)}}})};
   /* 🔨 المزاد / 🪢 شد الحبل */
   B.duSt=s=>{if(!B.du||s.g!=='auction')return;const q=s.q||{},k=s.r+'|'+s.phase+'|'+s.turn+'|'+s.bid;if(B.du.seen===k)return;B.du.seen=k;if(q.c&&B.du.kq!==q.c+q.L){B.du.kq=q.c+q.L;B.du.kw=knownWords(q.c,q.L,o.acc)}const ws=q.c?B.du.kw:[],n=ws.length;
     if(s.phase==='bid'&&s.turn===B.me){const cap=Math.max(1,Math.min(s.max,Math.round(Math.min(n,16)*o.acc*.55*(.7+Math.random()*.6)))),want=Math.max(1,Math.round(cap*(.75+Math.random()*.4)));
