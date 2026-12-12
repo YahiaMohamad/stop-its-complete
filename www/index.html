@@ -1738,8 +1738,8 @@ body[data-scr=wordle] #fbb{display:none}
 .bk-ms .b3emb{font-size:24px}
 /* الصندوق الصغير في المتجر */
 .mbx{position:relative;width:76px;height:80px;flex:none}.b3g.sv .bxp{position:absolute;left:-28px;top:-44px;width:206px;height:206px;overflow:visible}
-.b3g.sv .b3lid{left:0;top:0;width:150px;height:150px;transform-origin:50% 22%}
-.b3g.sv .b3glow{top:34px;background:radial-gradient(circle,#fff,var(--gc,#ffd54f) 35%,transparent 70%)!important}
+.b3g.sv .b3lid{left:0;top:0;width:150px;height:150px;transform-origin:50% 26%}
+.b3g.sv .b3glow{top:44px;background:radial-gradient(circle,#fff,var(--gc,#ffd54f) 35%,transparent 70%)!important}
 .spv>svg,.spv .bxart,.spv .pkart{width:84px!important;height:84px!important;max-width:100%;max-height:100%}
 .sbic .bxart{width:92px;height:92px}
 .kcfx{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:9999;background:linear-gradient(160deg,#1f2937,#111827);color:#fff;border-radius:22px;padding:16px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 2px #fbbf24 inset;animation:kcin .45s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none}
@@ -1757,6 +1757,8 @@ body[data-scr=wordle] #fbb{display:none}
 .achall{width:100%;margin:4px 0 12px;animation:achp 1.6s ease-in-out infinite}.achget{flex:none;animation:achp 1.6s ease-in-out infinite}@keyframes achp{50%{transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.achall,.achget{animation:none}}
 .cbst{position:fixed;left:50%;top:45%;z-index:9999;pointer-events:none}.cbst b{position:absolute;transform:translate(-50%,-50%);font:900 30px Lalezar,LalezarL,sans-serif;color:#f59e0b;text-shadow:0 2px 0 #fff;animation:cbb 1.4s ease-out forwards}.cbst i{position:absolute;font-style:normal;font-size:24px;animation:cbi .9s ease-out forwards}
 @keyframes cbb{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-140%)}}@keyframes cbi{to{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}
+.pits.xs .pit small{font-size:10px;line-height:1.15;max-width:72px;white-space:normal}.pits.xs .pit i{transform:scale(.86)}.pit small{overflow-wrap:anywhere}
+/* شمس وقمر العداد مرسومين (مش إيموجي) عشان يبقوا في نص الدايرة بالظبط على أي موبايل */.cdw .orsun circle{fill:#fbbf24}.cdw .orsun line{stroke:#f59e0b;stroke-width:1.6;stroke-linecap:round}.cdw .ormoon{fill:#fde68a;stroke:#d97706;stroke-width:.6;display:none}.cdw.night .orsun{display:none}.cdw.night .ormoon{display:inline}
 .bxart,.pkart{width:118px;height:118px;display:block;margin:0 auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}.trow .bxart,.trow .pkart{width:84px;height:84px}
 .mbx .b3g{animation:none!important;position:absolute;left:0;top:10px;margin:0;width:164px;height:150px;transform:scale(.46);transform-origin:0 0}
 .sbic{animation:lgbob 3s ease-in-out infinite;font-size:0}
@@ -2115,14 +2117,14 @@ function cdRing(label,big){const R=50,C=2*Math.PI*R;return`<div class="cdw ${big
   <defs><linearGradient id="cdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset="1" stop-color="#e0392b"/></linearGradient></defs>
   <circle cx="60" cy="60" r="${R}" class="trk"/>${Array.from({length:24},(_,i)=>`<line x1="60" y1="${i%6?8:5}" x2="60" y2="13" transform="rotate(${i*15} 60 60)" class="tick"/>`).join('')}
   <circle cx="60" cy="60" r="${R}" class="arc" stroke="url(#cdg)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" transform="rotate(-90 60 60)"/>
-  <g class="orb"><circle r="9" class="orbbg"/><text text-anchor="middle" dominant-baseline="central" font-size="12" class="orbi">☀️</text></g></svg>
+  <g class="orb"><circle r="9" class="orbbg"/><g class="orbi orsun"><line x1="0" y1="-5.2" x2="0" y2="-7.2" transform="rotate(0)"/><line x1="0" y1="-5.2" x2="0" y2="-7.2" transform="rotate(45)"/><line x1="0" y1="-5.2" x2="0" y2="-7.2" transform="rotate(90)"/><line x1="0" y1="-5.2" x2="0" y2="-7.2" transform="rotate(135)"/><line x1="0" y1="-5.2" x2="0" y2="-7.2" transform="rotate(180)"/><line x1="0" y1="-5.2" x2="0" y2="-7.2" transform="rotate(225)"/><line x1="0" y1="-5.2" x2="0" y2="-7.2" transform="rotate(270)"/><line x1="0" y1="-5.2" x2="0" y2="-7.2" transform="rotate(315)"/><circle r="3.8"/></g><path class="orbi ormoon" d="M2.6-5.6A6 6 0 1 0 2.6 5.6A4.6 4.6 0 1 1 2.6-5.6Z"/></g></svg>
   <div class="cdt"><span class="small">⏳ بيتفتح كمان</span><b data-cd>${hms(msLeft())}</b><small>${label}</small></div></div>`}
 const cdInline=()=>`<span class="cdin">⏳ <b data-cd>${hms(msLeft())}</b></span>`;
 function cdTick(){if(document.hidden)return;document.querySelectorAll('[data-cd12]').forEach(e=>{const l=typeof mystLeft==='function'?mystLeft():0;e.textContent=hms(l);if(!l&&SCR==='home'&&!cdTick.m12){cdTick.m12=1;setTimeout(()=>{cdTick.m12=0;if(SCR==='home')home()},800)}});const left=msLeft(),frac=1-left/864e5,now=new Date(),h=now.getHours()+now.getMinutes()/60;
   document.querySelectorAll('[data-cd]').forEach(e=>e.textContent=hms(left));
-  document.querySelectorAll('.cdw').forEach(w=>{const a=w.querySelector('.arc'),o=w.querySelector('.orb'),i=w.querySelector('.orbi');if(!a)return;const C=2*Math.PI*50;
+  document.querySelectorAll('.cdw').forEach(w=>{const a=w.querySelector('.arc'),o=w.querySelector('.orb'),i=1;if(!a)return;const C=2*Math.PI*50;
     a.style.strokeDashoffset=(C*(1-frac)).toFixed(1);const ang=(frac*360-90)*Math.PI/180;o.setAttribute('transform',`translate(${(60+50*Math.cos(ang)).toFixed(1)} ${(60+50*Math.sin(ang)).toFixed(1)})`);
-    i.textContent=h>=6&&h<18?'☀️':'🌙';w.classList.toggle('soon',left<36e5)});
+    w.classList.toggle('night',!(h>=6&&h<18));w.classList.toggle('soon',left<36e5)});
   if(left<1200&&!cdTick.fired){cdTick.fired=true;setTimeout(()=>{cdTick.fired=false;toast('🔓 يوم جديد! التحديات اليومية اتفتحت');if(['home','mil','dailyLocked'].includes(SCR))home()},1500)}}
 setInterval(cdTick,1000);
 const str=(v,n)=>String(v??'').slice(0,n);
@@ -2570,7 +2572,8 @@ function spin(){
   if(G.noWheel||G.mix)return reveal();
   const L=G.plet?G.plet[G.r][G.turn]:G.letters[G.r],pool=LETTERS.filter(l=>P.set.hard||!HARD.includes(l)||l===L);
   show(`<div class="center" style="padding-top:6px"><p class="mute" style="margin:0">الجولة ${G.r+1} من ${G.rounds}</p>${wheelHTML(pool)}<h2 id="wt">العجلة بتلف…</h2><p class="small mute wskip">اضغط على العجلة عشان توقفها</p>${invN('pick')>0&&['solo','bots','train'].includes(G.mode)&&!G.plet?`<button class="ubuy pickc" data-act="usepick"><span>✋</span><b>استخدم كارت «اختار الحرف»</b><em>معاك ${invN('pick')}</em></button>`:''}</div>`,'spin');
-  const idx=pool.indexOf(L),seg=360/pool.length,R=360*6-(idx+.5)*seg+(Math.random()-.5)*seg*.6,fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const idx=pool.indexOf(L),seg=360/pool.length,jt=(Math.random()-.5)*seg*.6,R=360*6-(idx+.5)*seg+jt,fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* الإضاءة حوالين الحرف المختار تلف مع مكان وقوف العجلة بالظبط */try{const ww=document.querySelector('.w3 .wwin');if(ww)ww.setAttribute('transform','rotate('+jt.toFixed(2)+')')}catch(e){}
   const w=$('#wh'),pin=$('#wpin'),box=$('.wheelbox');let stopped=false,lastSeg=0,raf=0;
   const ang=()=>{const m=getComputedStyle(w).transform;if(!m||m==='none')return 0;const v=m.match(/matrix\(([^)]+)\)/);if(!v)return 0;const [a,b]=v[1].split(',').map(Number);let d=Math.atan2(b,a)*180/Math.PI;return d<0?d+360:d};
   let acc=0,prev=0;const tick=()=>{const a=ang();let dlt=a-prev;if(dlt<-180)dlt+=360;prev=a;acc+=dlt;const sg=Math.floor((acc+seg/2)/seg);if(sg!==lastSeg){lastSeg=sg;pin.classList.remove('tk');void pin.offsetWidth;pin.classList.add('tk')}if(!stopped)raf=requestAnimationFrame(tick)};
@@ -4098,22 +4101,23 @@ function raysTo(d){try{const st=d.querySelector('.stg'),ry=st&&st.querySelector(
 /* مكان الجوايز على نص النور، بيتحسب قبل ما تطلع من الصندوق عشان تروح لمكانها النهائي على طول */
 function pitsPlace(d){try{const st=d.querySelector('.stg'),ps=st&&st.querySelector('.pits');if(!ps)return false;const ics=[...ps.querySelectorAll('.pit i')].filter(e=>e.offsetParent);if(!ics.length)return false;
   let t=1e9,b=-1e9;ics.forEach(e=>{let y=0,n=e;while(n&&n!==ps){y+=n.offsetTop;n=n.offsetParent}t=Math.min(t,y);b=Math.max(b,y+e.offsetHeight)});
-  const dy=st.clientHeight/2-(ps.offsetTop+(t+b)/2);ps.style.transition='none';ps.style.translate=`0px ${dy.toFixed(1)}px`;ps.style.zIndex=6;return true}catch(e){return false}}
+  /* جوايز كتير: بنصغّرها لحد ما تدخل في المسرح كلها، عشان متركبش على العنوان والكلام اللي تحت */
+  const H=ps.scrollHeight,av=st.clientHeight-6,sc=H>av?Math.max(.55,av/H):1;const dy=sc<1?st.clientHeight/2-(ps.offsetTop+ps.offsetHeight/2):st.clientHeight/2-(ps.offsetTop+(t+b)/2);ps.style.transition='none';ps.style.transformOrigin='50% 50%';ps.style.scale=String(sc);ps.style.translate=`0px ${dy.toFixed(1)}px`;ps.style.zIndex=6;return true}catch(e){return false}}
 function prizesDown(d){try{const st=d.querySelector('.stg'),box=st&&st.querySelector('.b3g,.pkg,.pkw');if(!box||!pitsPlace(d))return raysTo(d);
   box.style.transition='opacity .35s ease';box.style.opacity='0';box.style.pointerEvents='none'}catch(e){raysTo(d)}}
 function fxOut(d,title,html,btns,note){prizesDown(d);requestAnimationFrame(()=>prizesDown(d));const o=d.querySelector('.cerout');o.innerHTML=`<h2 class="certi">${title}</h2><div class="cerhtml">${html}</div>${note?`<p class="small mute">${note}</p>`:''}<div class="cerbtns">${btns.map((b,k)=>`<button class="btn ${b[1]}" data-k="${k}">${b[0]}</button>`).join('')}</div>`;
   o.classList.add('in');d.classList.add('cdone');const t=d.querySelector('.tapsk');if(t)t.remove();o.querySelectorAll('[data-k]').forEach(x=>x.onclick=e=>{e.stopPropagation();fxClear();d.remove();btns[+x.dataset.k][2]()})}
-function pitsHTML(it){if(!it||!it.length)return'';const sm=it.length>4?' sm':'';return`<div class="pits${sm}">${it.map((x,k)=>`<div class="pit" style="--d:${(k*.12).toFixed(2)}s"><i>${x.av?`<span class="av t-legend">${avIn(x.av)}</span>`:x.ic}</i><small>${esc(x.t||'')}</small></div>`).join('')}</div>`}
+function pitsHTML(it){if(!it||!it.length)return'';const sm=it.length>8?' sm xs':it.length>4?' sm':'';return`<div class="pits${sm}">${it.map((x,k)=>`<div class="pit" style="--d:${(k*.12).toFixed(2)}s"><i>${x.av?`<span class="av t-legend">${avIn(x.av)}</span>`:x.ic}</i><small>${esc(x.t||'')}</small></div>`).join('')}</div>`}
 const pitsTxt=it=>`<p class="pitxt">كسبت: ${(it||[]).map(x=>`<b>${esc(x.n||x.t)}</b>`).join(' · ')}</p>`;
 function boxFX(o){try{const need=keyNeed()-(P.keys||0);if(o.items&&need<=0&&o.items.some(it=>/🔑|🗝/.test(it.ic||'')))KCSKIP=Date.now();if(o.items&&need<=0)o.items=o.items.map(it=>/🔑|🗝/.test(it.ic||'')?{...it,ic:'🪙',t:'+'+((parseInt(String(it.t).replace(/\D/g,''))||1)*KEYC()),n:'مفاتيح اتحولت عملات'}:it)}catch(e){}const d=fxShell('bx b3x'+(o.big?' big':'')+(o.small?' sm':''));if(o.kind)d.classList.add('bsk','bk-'+o.kind);{const k=eqd('box');if(!o.kind&&P.eq&&P.eq.box&&P.eq.box!=='classic'){d.classList.add('bsk');d.style.cssText+=`;--ba:${k.a};--bb:${k.b};--br:${k.r}`}}const st=d.querySelector('.stg');
   const rib='<i class="b3rib"></i>';
-  const [bid,bsp]=boxSpec(o.kind,o.big),bp=boxArt(bid,bsp,o.emb,1);
+  const [bid,bsp]=boxSpec(o.kind,o.big),bp=boxArt(bid,bsp,o.emb,'front');
   st.insertAdjacentHTML('beforeend',`<div class="b3g b3rear sv">${bp.rear}<div class="b3glow" style="--gc:${bid==='pirate'?'#ffd54f':bsp.r}"></div></div>${pitsHTML(o.items)}
    <div class="b3g b3fore sv">${bp.fore}<div class="b3lid">${bp.lid}</div></div><div class="b3floor"></div>`);
   const gs=st.querySelectorAll('.b3g'),pits=[...st.querySelectorAll('.pit')];let done=false;
   const cls=(c,on=true)=>gs.forEach(g=>g.classList.toggle(c,on));
   // كل جايزة بتبدأ من جوه الصندوق (نقطة الفتحة) وبتطلع لمكانها
-  const aim=()=>{const sr=st.getBoundingClientRect(),z=parseFloat(getComputedStyle(st).zoom)||1,hx=sr.width/z/2+2,hy=st.querySelector('.b3g.sv')?190:172;
+  const aim=()=>{const sr=st.getBoundingClientRect(),z=parseFloat(getComputedStyle(st).zoom)||1,hx=sr.width/z/2+2,hy=st.querySelector('.b3g.sv')?200:172;
     pits.forEach((e,k)=>{const r=e.querySelector('i').getBoundingClientRect();const cx=(r.left+r.width/2-sr.left)/z,cy=(r.top+r.height/2-sr.top)/z;
       e.style.setProperty('--fx',(hx-cx).toFixed(1)+'px');e.style.setProperty('--fy',(hy-cy).toFixed(1)+'px');e.style.setProperty('--d',(k*.14).toFixed(2)+'s')})};
   const open=()=>{if(done)return;done=true;fxClear();cls('s1',false);pitsPlace(d);aim();cls('open');d.classList.add('lit');
@@ -5970,6 +5974,15 @@ function boxArt(id,s,emb,part){const u='ba'+(++ARTN),a=s.a,b=s.b,r=s.r,dk=shd(b,
   <path d="M81 70L107 58 107 48 81 60Z" fill="${shd(b,-.12)}"/><g transform="${LSIDE}">${lsRib}</g>
   <path d="M17 47L43 35 107 48 81 60Z" fill="${lt}"/><g transform="${TOP}" clip-path="url(#${u}ct)">${tm}${topRib}</g><path d="M17 47L43 35 107 48" fill="none" stroke="#fff" stroke-width="1" opacity=".45"/>${ex}${bowS}`;
   const S=(c,x)=>`<svg class="${c}" viewBox="0 0 124 124" aria-hidden="true">${defs}${x}</svg>`;
+  /* منظر من قدّام (لأنيميشن الفتح): نفس الزخرفة بس الصندوق مستقيم، والغطا باين من فوق شوية */
+  if(part==='front'){const embS=emb!=null&&emb!==''?`<circle cx="29" cy="21.5" r="10.5" fill="#fffaf0" stroke="${shd(r,-.3)}" stroke-width="2"/><text x="29" y="${String(emb).length>2?25:26}" text-anchor="middle" font-size="${String(emb).length>2?9:12}" font-family="Lalezar,LalezarL,sans-serif" fill="${shd(b,-.3)}">${esc(String(emb))}</text>`:'';
+    const F='matrix(1.379 0 0 1.163 22 62)',LF='matrix(1.375 0 0 1.2 18 50)',TP='matrix(1 0 0 .385 30 40)',d2=defs.replace('</defs>',`<clipPath id="${u}tp"><path d="M18 50L30 40H94L106 50Z"/></clipPath></defs>`),S2=x=>`<svg class="bxp" viewBox="0 0 124 124" aria-hidden="true">${d2}${x}</svg>`;
+    const fb=`<ellipse cx="62" cy="114" rx="46" ry="5" fill="#000" opacity=".2"/><path d="M22 62H102V109Q102 112 99 112H25Q22 112 22 109Z" fill="url(#${u}f)"/><g transform="${F}" clip-path="url(#${u}cf)">${fm}${frontRib}${embS}</g>
+      <path d="M95 62V112" stroke="#000" stroke-width="9" opacity=".09"/><path d="M27 62V112" stroke="#fff" stroke-width="3" opacity=".14"/><path d="M22 109Q22 112 25 112H99Q102 112 102 109V62M22 62V109" fill="none" stroke="${dk}" stroke-width="1.4"/>`;
+    const fl=`<path d="M18 50L30 40H94L106 50Z" fill="${lt}"/><g clip-path="url(#${u}tp)"><g transform="${TP}">${tm}${topRib}</g></g><path d="M18 50L30 40H94L106 50" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+      <path d="M18 50H106V60Q106 62 104 62H20Q18 62 18 60Z" fill="${shd(a,-.06)}"/><g transform="${LF}">${lfRib}</g><path d="M18 62H106" stroke="#000" stroke-width="1.2" opacity=".28"/><path d="M18 50H106V62H18Z" fill="none" stroke="${dk}" stroke-width="1"/>${bowS}`;
+    const hole=`<path d="M22 62L32 54H92L102 62Z" fill="${shd(b,-.62)}"/><path d="M32 54H92" stroke="${shd(b,-.3)}" stroke-width="2"/><path d="M22 62L32 54M102 62L92 54" stroke="${shd(b,-.45)}" stroke-width="1.2"/>`;
+    return{rear:S2(hole),fore:S2(fb),lid:S2(fl)}}
   if(part){const hole=`<path d="M20 57L46 45 104 57 78 69Z" fill="${shd(b,-.6)}"/><path d="M20 57L46 45 104 57" fill="none" stroke="${shd(b,-.3)}" stroke-width="3"/><path d="M46 45V58L20 57M46 58L104 57" stroke="${shd(b,-.45)}" stroke-width="1.2" fill="none"/>`;
     return{rear:S('bxp',hole),fore:S('bxp',body),lid:S('bxp',lid)}}
   return S('bxart',body+lid)}
