@@ -106,7 +106,7 @@ function fbInit(){if(FB)return Promise.resolve(FB);if(FBP)return FBP;if(!P.name|
     await db.collection('claims').doc(P.id).set({uid:u.uid,k:P.fbk});
     FB={db,uid:u.uid};fbListen();return FB})().catch(e=>{FBP=null;FB=null;console.warn('[firebase]',e&&e.code||e);throw e});return FBP}
 function fbListen(){if(!FB||FB.unsub)return;FB.unsub=FB.db.collection('inbox').doc(P.id).collection('msgs').onSnapshot(s=>{s.docChanges().forEach(ch=>{if(ch.type!=='added')return;const x=ch.doc.data()||{};
-    try{const m={...(x.data||{}),kind:x.kind,id:x.from,name:x.name,avatar:x.avatar};if(fidOk(String(m.id||''))){if(m.kind==='freq'||m.kind==='facc')onSocial(null,m);else if(String(m.kind).startsWith('clan_'))onClan(m);else if(m.kind==='chalnote')onChalNote(m)}}catch(e){}
+    try{const m={...(x.data||{}),kind:x.kind,id:x.from,name:x.name,avatar:x.avatar};if(fidOk(String(m.id||''))){if(m.kind==='freq'||m.kind==='facc')onSocial(null,m);else if(String(m.kind).startsWith('clan_'))onClan(m);else if(m.kind==='chalnote')onChalNote(m);else if(m.kind==='h2h')onH2H(m)}}catch(e){}
     ch.doc.ref.delete().catch(()=>{})})},e=>{console.warn('[firebase listen]',e&&e.code);if(FB)FB.unsub=null})}
 async function fbSend(id,meta){try{const f=await Promise.race([fbInit(),new Promise((_,r)=>setTimeout(()=>r('timeout'),9000))]);const data=JSON.parse(JSON.stringify(meta||{}));delete data.name;delete data.id;delete data.avatar;
   await f.db.collection('inbox').doc(id).collection('msgs').add({from:P.id,name:str(P.name,18),avatar:String(P.avatar||''),kind:String(meta.kind||''),data,t:Date.now()});return true}catch(e){return false}}
@@ -115,7 +115,7 @@ async function fbSend(id,meta){try{const f=await Promise.race([fbInit(),new Prom
 async function mailSend(id,meta){if(!CLOUD_URL||!navigator.onLine)return false;try{const j=await cloudCall({type:'mail',to:id,from:P.id,name:P.name,avatar:P.avatar,kind:meta.kind,data:meta});return !!(j&&j.ok)}catch(e){return false}}
 let MBBUSY=0;async function inboxPull(){if(!CLOUD_URL||!P.name||!P.id||MBBUSY||!navigator.onLine)return;MBBUSY=1;try{const j=await cloudCall({type:'inbox',id:P.id,since:P.mbAt||0});
   if(j&&j.ok){(j.msgs||[]).forEach(x=>{try{const m={...(x.data||{}),kind:x.kind,id:x.from,name:x.name,avatar:x.avatar};
-    if(m.kind==='freq'||m.kind==='facc')onSocial(null,m);else if(String(m.kind).startsWith('clan_'))onClan(m);else if(m.kind==='chalnote')onChalNote(m);else if(m.kind==='refbonus')onRefBonus(m)}catch(e){}
+    if(m.kind==='freq'||m.kind==='facc')onSocial(null,m);else if(String(m.kind).startsWith('clan_'))onClan(m);else if(m.kind==='chalnote')onChalNote(m);else if(m.kind==='h2h')onH2H(m);else if(m.kind==='refbonus')onRefBonus(m)}catch(e){}
     P.mbAt=Math.max(P.mbAt||0,x.t||0)});save()}}catch(e){}MBBUSY=0}
 async function requestFriend(id,name){const up=String(id||'').toUpperCase().replace(/\s/g,''),mm=up.match(/SC-([A-Z0-9]{4,8})(?![A-Z0-9])/)||up.match(/^(?:SC)?([A-Z0-9]{4,8})$/);id=mm?'SC-'+mm[1]:up;if(!fidOk(id))return toast('الكود شكله SC-XXXXXX');if(id===P.id)return toast('ده كودك إنت');
   if(P.fr.some(f=>f.id===id))return toast('ده صاحبك أصلًا');P.fout=P.fout||[];if(!P.fout.some(x=>x.id===id))P.fout.push({id,name:str(name,18)||'',d:today()});save();FTAB='req';friends();toast('⏳ بنبعت الطلب…');
@@ -201,8 +201,17 @@ function openBox(){if(boxAvail()<=0)return;const m=(P.boxes||0)+1,b=boxInfo(m);P
    btns:(av?[['استخدم الأفاتار','y',()=>{P.avatar=av;P.photo='';save();boxes()}]]:[]).concat([['تمام','g',boxes]])})}
 
 /* ====== سجل المواجهات ====== */
-function h2hAdd(id,res){if(!fidOk(id))return;P.h2h=P.h2h||{};const h=P.h2h[id]=P.h2h[id]||{w:0,l:0,d:0};h[res]++;save()}
-const h2hTxt=id=>{const h=(P.h2h||{})[id];if(!h||!(h.w+h.l+h.d))return'لسه ملعبتوش مع بعض';return`🏆 كسبته ${h.w} · 💔 كسبك ${h.l}${h.d?' · 🤝 تعادل '+h.d:''}`};
+function h2hAdd(id,res){if(!fidOk(id))return;P.h2h=P.h2h||{};const h=P.h2h[id]=P.h2h[id]||{w:0,l:0,d:0};h[res]++;save();h2hSync(id,1)}
+/* سجل المواجهات بيتسجل على كل موبايل لوحده، فلو ماتش ضاع عند واحد فيهم (فصل/علّق) الرقمين بيختلفوا.
+   الحل: كل موبايل بيبعت للتاني سجله، والتاني بياخد الأكبر في كل خانة (مكسبي = خسارتك)، فالاتنين بيبقوا نفس الأرقام */
+const H2HS={};
+function h2hSync(id,force){if(!fidOk(id)||id===P.id)return;const h=(P.h2h||{})[id];if(!h||!(h.w+h.l+h.d))return;if(!force&&H2HS[id])return;H2HS[id]=1;
+  clearTimeout(H2HS['t'+id]);H2HS['t'+id]=setTimeout(()=>{try{fbSend(id,{kind:'h2h',w:h.w|0,l:h.l|0,d:h.d|0})}catch(e){}},force?4000:1500)}
+function onH2H(m){const id=m.id;if(!fidOk(id))return;P.h2h=P.h2h||{};const h=P.h2h[id]=P.h2h[id]||{w:0,l:0,d:0},tw=Math.min(9999,+m.w|0),tl=Math.min(9999,+m.l|0),td=Math.min(9999,+m.d|0);
+  const nw=Math.max(h.w,tl),nl=Math.max(h.l,tw),nd=Math.max(h.d,td);if(nw!==h.w||nl!==h.l||nd!==h.d){h.w=nw;h.l=nl;h.d=nd;save();try{document.querySelectorAll('[data-h2h="'+id+'"]').forEach(e=>e.textContent=h2hTxt(id))}catch(e){}}
+  /* لو عندي أرقام أكبر من اللي وصلتني، أرجّعله سجلي عشان يتظبط عنده هو كمان */
+  if(h.w>tl||h.l>tw||h.d>td)h2hSync(id,1)}
+const h2hTxt=id=>{h2hSync(id);const h=(P.h2h||{})[id];if(!h||!(h.w+h.l+h.d))return'لسه ملعبتوش مع بعض';return`🏆 كسبته ${h.w} · 💔 كسبك ${h.l}${h.d?' · 🤝 تعادل '+h.d:''}`};
 
 /* ====== معركة السرعة ====== */
 let SB=null;

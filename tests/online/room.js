@@ -79,12 +79,14 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   log(await B.evaluate(()=>__ev("(()=>{G={meI:0,res:[],letters:['م'],mix:null,plet:null,players:[{},{}],cats:['fruit'],ans:[[{},{}]]};const n=(P.nb||[]).length;try{sugTag(0,'fruit',1)}catch(e){}const m=(P.nb||[]).length;G=null;return n===m})()")),'الدفتر مبيسجلش اقتراحات خانات الخصم عندك');
   const hh=await B.evaluate(()=>__ev("JSON.stringify(P.h2h||{})"));log(/SC-AAAA11/.test(hh),'إحصائيات «لعبت معاهم» اتحدثت');
   /* 6) صفّها أونلاين: الاتنين بيشوفوا نفس العلامات، والأغلى هي اللي بتتلعب */
-  await A.evaluate(()=>__ev("P.eq=P.eq||{};P.eq.xo='storm';P.set.gxk='xo';save()"));await B.evaluate(()=>__ev("P.eq=P.eq||{};P.eq.xo='fire';save()"));
+  await A.evaluate(()=>__ev("P.eq=P.eq||{};P.eq.xo='storm';P.set.gxk='xo';save()"));await B.evaluate(()=>__ev("P.eq=P.eq||{};P.eq.xo='fire';P.photo='data:image/webp;base64,UklGRhIAAABXRUJQVlA4TAYAAAAvAAAAAAA=';save()"));
   await act(A,'fpick','xo');{const f=await A.$('.cover [data-fi="0"]');if(f)await f.click()}
   if(await until(B,()=>/بيتحداك/.test(document.body.innerText),9000)){await yes(B);await until(A,()=>__ev('NET.lobby.length>0'),9000);if(await A.$('[data-act=hoststart]'))await act(A,'hoststart')}
   await until(B,()=>__ev('!!(GX&&GX.xo)'),12000);await A.waitForTimeout(1500);
   const xa=await A.evaluate(()=>__ev('GX&&GX.xo')),xb=await B.evaluate(()=>__ev('GX&&GX.xo'));
   log(xa==='storm'&&xb==='storm','علامات صفّها: الاتنين بيلعبوا بالأغلى (برق وتلج)',xa+' / '+xb);
+  /* صورة الضيف متتحطش مكان صورة المضيف عنده */
+  log(await B.evaluate(()=>__ev("(()=>{const a=document.querySelectorAll('.gxav');return GX.meI===1&&a.length===2&&!(a[0].innerHTML.includes(P.photo))&&a[1].innerHTML.includes(P.photo)})()")),'صفّها عند الضيف: صورته عند اسمه هو بس');
   /* 7) لوحة الترتيب: مفيش لاعيبة وهميين، وصورتي ظاهرة */
   await B.evaluate(()=>__ev("GX&&clearInterval(GX.tm);GX=null"));await A.evaluate(()=>__ev("GX&&clearInterval(GX.tm);GX=null;P.photo='data:image/webp;base64,UklGRhIAAABXRUJQVlA4TAYAAAAvAAAAAAA=';save()"));
   for(const t of ['a','f']){await act(A,'board');await act(A,'btab',t);await A.waitForTimeout(500);const bt=await txt(A);log(!/لاعبين افتراضيين/.test(bt),'الترتيب ('+t+') مفيهوش لاعيبة وهميين')}

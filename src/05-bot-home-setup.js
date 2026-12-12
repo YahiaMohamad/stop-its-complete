@@ -73,12 +73,17 @@ const GLOOK={'setup|bots':['🤖','ضد الكمبيوتر','5 مستويات','
  'journey|':['🗺','رحلة الخريطة','مدن ونجوم','#22d3ee','#0e7490'],'mil|':['💰','المليون','15 سؤال','#fbbf24','#a16207'],'daily|':['★','التحدي اليومي','مرة كل يوم','#a78bfa','#6d28d9'],'genie|':['🧞','الجني','كلمات بأي حرف','#c084fc','#7e22ce']};
 /* ====== تاريخ التنقل: زرار الرجوع بيرجعك للصفحة اللي كنت فيها فعلًا (مش للرئيسية على طول) ======
    كل صفحة بنفتكر الزرار اللي فتحها، ولما ترجع بنعيد فتحها بنفس الزرار */
+/* فيه ماتش أونلاين شغال دلوقتي؟ */
+const gBusy=()=>!!((G&&G.playing)||(typeof GX!=='undefined'&&GX&&GX.online&&GX.phase!=='end')||(typeof DU!=='undefined'&&DU&&DU.online&&DU.phase!=='end')||(typeof SB!=='undefined'&&SB&&SB.online&&!SB.ended));
 var NAVA=null,NAVT=0,HST=[],CURA=null,BACKING=0;
 const NOHIST=['play','spin','turn','review','wait','quick','sb','verify','joining','pickl','final','milend','sbend','chend','chfin','chwait','ltend','rend','reviewall','gxplay','du',''];
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(b&&!b.closest('.cover')){NAVA={a:b.dataset.act,g:b.dataset.arg||'',tab:!!b.closest('#bnav')};NAVT=Date.now()}},true);
 function navRec(from,to){try{finLeave(from,to)}catch(e){}const by=NAVA&&Date.now()-NAVT<2500?NAVA:null;NAVA=null;
   /* الضيف لو رجع أو راح الرئيسية من الغرفة: بيخرج من الغرفة فعلًا، عشان المضيف ميسحبوش للماتش غصب عنه */
   if(from==='clobby'&&to!=='clobby'&&NET.hostConn&&!NET.host&&!(G&&G.playing)&&(BACKING||to==='home'||(by&&by.tab))){const hc=NET.hostConn;NET.hostConn=null;NET.inLobby=false;NET.rm=null;try{hc.send({t:'leave'})}catch(e){}setTimeout(()=>{try{hc.close()}catch(e){}},250);setTimeout(()=>toast('🚪 خرجت من الغرفة'),120)}
+  /* الضيف لو خلص ماتش وراح الرئيسية أو أي تاب من شاشة النتيجة (مش من الغرفة): برضه بيخرج من الغرفة.
+     قبل كده كان فاضل متوصل في الخلفية، فالمضيف يدوس «ابدأ» ويتسحب للماتش وهو برّه، والماتش يعلّق */
+  else if(from!=='clobby'&&NET.hostConn&&!NET.host&&!gBusy()&&(to==='home'||(by&&by.tab))){const hc=NET.hostConn;NET.hostConn=null;NET.inLobby=false;NET.rm=null;try{hc.send({t:'leave'})}catch(e){}setTimeout(()=>{try{hc.close()}catch(e){}},250)}
   if(from==='lobby'&&!['lobby','setup'].includes(to)&&NET.host&&NET.inLobby&&!(G&&G.playing)&&(BACKING||to==='home'||(by&&by.tab))){netAll({t:'deny',why:'المضيف قفل الغرفة'});const cs=NET.conns;setTimeout(()=>cs.forEach(c=>{try{c.close()}catch(e){}}),300);NET.conns=[];NET.lobby=[];NET.inLobby=false;NET.host=false;NET.rm=null;setTimeout(()=>toast('🚪 قفلت الغرفة'),120)}
   if(to==='home'){HST=[];CURA=null;BACKING=0;return}
   if(BACKING){BACKING=0;const i=HST.map(h=>h.s).lastIndexOf(to);if(i>=0){CURA=HST[i].a;HST.length=i}return}

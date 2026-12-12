@@ -103,7 +103,7 @@ const gxMini=k=>k==='xo'?`<svg viewBox="0 0 30 30" class="gxmi"><path d="M10 0V3
 
 /* ---------- بداية اللعبة ---------- */
 function gxStart(online,ex){const kind=ex?ex.kind:(P.set.gxk||'xo'),diff=ex?ex.diff:(DIFF[P.set.diff]?P.set.diff:'mid'),T=ex?ex.T:(GXT.includes(P.set.gxt)?P.set.gxt:20);
-  const me={name:P.name,avatar:P.avatar,photo:P.photo,id:P.id};let players,meI=0,local=false;
+  const me={name:P.name,avatar:P.avatar,photo:P.photo,id:P.id,me:true};let players,meI=0,local=false;
   if(ex){players=ex.players;meI=ex.you}else if(online){const o=G0players()[1]||{name:'صاحبك',avatar:'🙂'};players=[me,{name:o.name,avatar:o.avatar,id:o.id,cid:o.cid,ph:o.ph||'',photo:o.photo||o.ph||''}]}
   else if(P.set.gxm==='local'){local=true;const n2=str(P.set.gxp2||'',16)||'صاحبك';players=[me,{name:n2,avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂',local:true}]}
   else{const b=makeBots(1,diff)[0];players=[me,{name:b.name,avatar:b.avatar,bot:true,acc:b.acc}]}
@@ -118,9 +118,11 @@ const GXPICK=30;
 function gxPickT(){clearInterval(GX.ptm);if(!GX||GX.win!=null||GX.phase!=='pick')return;const id=GX.id,t=GX.turn,n=GX.pn||0;GX.pdl=Date.now()+GXPICK*1000;
   GX.ptm=setInterval(()=>{if(!GX||GX.id!==id||GX.phase!=='pick'||GX.turn!==t||(GX.pn||0)!==n||GX.win!=null){clearInterval(GX&&GX.ptm);return}
     const left=Math.max(0,GX.pdl-Date.now()),e=$('#gxpk');if(e){e.textContent=`⏳ ${Math.ceil(left/1000)}`;e.classList.toggle('warn',left<8000)}
-    if(left<=0){clearInterval(GX.ptm);if(gxHere())gxPass()}},250)}
-function gxPass(remote){if(!GX||GX.phase!=='pick'||GX.win!=null)return;const who=GX.players[GX.turn],mine=!remote&&(!GX.online||GX.turn===GX.meI);GX.pn=(GX.pn||0)+1;GX.turn=1-GX.turn;
-  if(GX.online&&!remote)gxSend({t:'gxpass',id:GX.id});toast(mine&&!GX.local?'⏰ وقتك خلص — الدور راح لخصمك':'⏰ '+esc(who.name)+' اتأخر — الدور اتنقل');gxTurn()}
+    if(left<=0&&gxHere()){clearInterval(GX.ptm);gxPass()}
+    /* التاني مختارش ومفيش أي رسالة وصلت بعد وقته بـ10 ثواني: الدور يتنقل بدل ما الماتش يعلق */
+    else if(GX.online&&!gxHere()&&Date.now()-GX.pdl>10000){clearInterval(GX.ptm);gxPass(false,1)}},250)}
+function gxPass(remote,dog){if(!GX||GX.phase!=='pick'||GX.win!=null)return;const who=GX.players[GX.turn],mine=!remote&&(!GX.online||GX.turn===GX.meI);GX.pn=(GX.pn||0)+1;GX.turn=1-GX.turn;
+  if(GX.online&&!remote)gxSendR({t:'gxpass',id:GX.id,pn:GX.pn});toast(mine&&!GX.local?'⏰ وقتك خلص — الدور راح لخصمك':'⏰ '+esc(who.name)+' اتأخر — الدور اتنقل');gxTurn()}
 function gxTurn(first){if(!GX||GX.win!=null)return;GX.phase='pick';GX.sel=-1;gxDraw();gxPickT();
   const p=GX.players[GX.turn];
   if(GX.local&&!first)gxBanner(`دور ${esc(p.name)}`,GX.turn);
@@ -133,7 +135,7 @@ const xoPick=(a,b)=>{const A=XOK[a],B=XOK[b];if(!A)return B?b:'classic';if(!B)re
 function gxMark(o,anim){const XS=GX&&GX.online&&GX.xo&&XOK[GX.xo]||eqd('xo');if(GX.kind==='xo'&&XS.x)return`<span class="gxem p${o} ${anim?'draw':''}">${o===0?XS.x:XS.o}</span>`;if(GX.kind==='xo')return o===0?`<svg viewBox="0 0 60 60" class="gxx ${anim?'draw':''}"><path d="M15 15L45 45"/><path d="M45 15L15 45"/></svg>`:`<svg viewBox="0 0 60 60" class="gxo ${anim?'draw':''}"><circle cx="30" cy="30" r="16"/></svg>`;
   return`<span class="gxstamp p${o} ${anim?'draw':''}"><span class="av s">${avP(GX.players[o])}</span></span>`}
 function gxHead(){return`<div class="gxhd">${GX.players.map((p,i)=>`<div class="gxpl p${i} ${GX.turn===i&&GX.win==null?'now':''} ${GX.win===i?'won':''}">
-   <div class="gxav">${i===0?avHTML(P,'s'):`<span class="av s">${avP(p)}</span>`}<i class="gxring" id="gxr${i}"></i></div>
+   <div class="gxav">${i===(GX.local?0:GX.meI)?avHTML(P,'s'):`<span class="av s">${avP(p)}</span>`}<i class="gxring" id="gxr${i}"></i></div>
    <div class="gxpn"><b>${esc(i===GX.meI&&!GX.local?p.name+' (إنت)':p.name)}${p.bot&&!/🤖/.test(p.name)?' 🤖':''}</b><small>${GX.kind==='xo'?(eqd('xo').x?`<span>${i===0?eqd('xo').x:eqd('xo').o}</span>`:i===0?'<span class="cx">✕</span>':'<span class="co">◯</span>'):'<span class="dot p'+i+'"></span>'} ${GX.cells.filter(c=>c.o===i).length} مربع</small></div></div>`).join('<div class="gxvs">VS</div>')}</div>`}
 function gxDraw(first){if(!GX)return;const n=GX.n,here=gxHere(),pick=GX.phase==='pick'&&here&&GX.win==null,who=GX.players[GX.turn];
   const cell=(x,i)=>{const taken=x.o!==-1;return`<button type="button" class="gxc ${taken?'own p'+x.o+(x.fresh?' fresh':''):''} ${GX.sel===i?'sel':''} ${pick&&!taken?'can':''} ${GX.line&&GX.line.includes(i)?'wl':''} ${x.f?'tried':''}" data-act="gxpick" data-arg="${i}" ${pick&&!taken?'':'tabindex="-1"'} style="--i:${i}">
@@ -148,10 +150,10 @@ function gxDraw(first){if(!GX)return;const n=GX.n,here=gxHere(),pick=GX.phase===
   GX.cells.forEach(c=>c.fresh=false);if(GX.line)gxDrawLine(GX.line);if(GX.phase==='ans')gxPanel()}
 
 /* ---------- الاختيار والإجابة ---------- */
-function gxSelect(i,remote){if(!GX||GX.win!=null||GX.phase!=='pick'||!GX.cells[i]||GX.cells[i].o!==-1)return;
-  if(!remote&&!gxHere())return;
-  GX.sel=i;GX.phase='ans';GX.ansT0=Date.now();GX.dl=GX.T?Date.now()+GX.T*1000:0;
-  if(GX.online&&!remote)gxSend({t:'gxsel',i,id:GX.id});
+function gxSelect(i,remote,sc){if(!GX||GX.win!=null||GX.phase!=='pick'||!GX.cells[i]||GX.cells[i].o!==-1)return;
+  if(!remote&&!gxHere())return;if(remote&&sc!=null&&+sc!==(GX.sc||0)+1)return;
+  GX.sc=(GX.sc||0)+1;GX.sel=i;GX.phase='ans';GX.ansT0=Date.now();GX.dl=GX.T?Date.now()+GX.T*1000:0;
+  if(GX.online&&!remote)gxSendR({t:'gxsel',i,id:GX.id,sc:GX.sc});
   gxDraw();if(GX.players[GX.turn].bot&&!GX.online)gxBotAnswer();else gxTimer()}
 function gxPanel(){const pn=$('#gxpanel');if(!pn||GX.sel<0)return;const x=GX.cells[GX.sel],here=gxHere(),who=GX.players[GX.turn];
   pn.innerHTML=`<div class="gxq ${here?'me':'op'}"><div class="gxqh"><span class="gxqL">${showL(x.L)}</span><div style="flex:1"><small class="mute">${here?(GX.local?esc(who.name)+': اكتب':'اكتب'):esc(who.name)+' بيكتب'} كلمة بحرف «${showL(x.L)}»</small><b>${esc(catOf(x.c).name)}</b></div><span class="gxclk" id="gxclk">${GX.T?GX.T:'∞'}</span></div>
@@ -162,7 +164,9 @@ function gxTimer(){clearInterval(GX.tm);if(!GX.T)return;const T=GX.T*1000,id=GX.
   GX.tm=setInterval(()=>{if(!GX||GX.id!==id||GX.phase!=='ans'||GX.sel!==sel){clearInterval(GX&&GX.tm);return}const left=Math.max(0,GX.dl-Date.now()),c=$('#gxclk'),b=$('#gxtb'),r=$('#gxr'+GX.turn);
     if(c&&!GX.busy)c.textContent=Math.ceil(left/1000);if(b)b.style.width=(left/T*100)+'%';if(r)r.style.setProperty('--p',(left/T*100).toFixed(1));
     const q=$('.gxq');if(q)q.classList.toggle('warn',left<4000);
-    if(left<=0&&!GX.busy){clearInterval(GX.tm);if(gxHere())gxResolve(false,'',true)}},100)}
+    if(left<=0&&!GX.busy&&gxHere()){clearInterval(GX.tm);gxResolve(false,'',true)}
+    /* لو دور التاني ووقته خلص من 10 ثواني ومفيش أي رد وصل: نعتبره الوقت خلص عليه بدل ما الماتش يعلق */
+    else if(GX.online&&!gxHere()&&Date.now()-GX.dl>10000){clearInterval(GX.tm);gxResolve(false,'',true)}},100)}
 /* التحقق: القاموس + القواميس القريبة + البحث الذكي (كل المصادر) زي باقي الأوضاع */
 async function gxAnswer(a){if(!GX||GX.phase!=='ans'||!gxHere()||GX.busy)return;GX.busy=1;clearInterval(GX.tm);const x=GX.cells[GX.sel],inp=$('#gxi');if(inp)inp.readOnly=true;
   let v=validate(x.c,a,x.L);const d=catOf(x.c).d;
@@ -182,7 +186,7 @@ function gxObjBar(a,v){const pn=$('.gxq');if(!pn)return gxResolve(false,a);GX.bu
     if(j){bump('objections');toast(j==='to'?'⏱ خصمك مردش، فاتحسبتلك وبعتناها تتراجع':'✅ خصمك وافق، واتحسبت وبعتناها تتراجع');go(true,a)}else{toast('❌ خصمك قال متنفعش (وبعتناها تتراجع برضه)');go(false)}}}
 function gxResolve(ok,w,timeout){if(!GX||GX.phase!=='ans')return;clearInterval(GX.tm);const i=GX.sel,x=GX.cells[i],who=GX.turn;let nc=null;
   const msg={t:'gxres',i,ok:!!ok,w:String(w||'').slice(0,30),nc,id:GX.id,to:!!timeout};
-  if(GX.online)gxSend(msg);gxApply(msg,who)}
+  if(GX.online)gxSendR(msg);gxApply(msg,who)}
 function gxApply(m,who){const x=GX.cells[m.i];if(!x)return;GX.phase='done';
   try{const pl=GX.players[who];if(!m.ok&&pl&&(GX.online?who!==GX.meI:(pl.bot||GX.local))){const w=String(m.w||'').trim();setTimeout(()=>toast(w?`❌ ${pl.name} كتب «${w}» واتحسبت غلط`:(m.to?`⏰ ${pl.name} الوقت خلص عليه`:`🤷 ${pl.name} ماعرفش يجاوب`)),350)}}catch(e){}
   if(m.ok){x.o=who;x.w=m.w;x.fresh=true;x.f=0}else x.f=(x.f||0)+1;
@@ -231,14 +235,16 @@ function gxBotAnswer(){const x=GX.cells[GX.sel],ok=Math.random()<gxBotChance(x.c
 
 /* ---------- أونلاين ---------- */
 const gxSend=m=>{if(NET.host)netAll(m);else netSend(m)};
+/* الحركات المهمة بتتبعت 3 مرات: لو رسالة ضاعت في النت، الماتش ميعلقش عند التاني. التكرار بيتجاهل لوحده */
+const gxSendR=m=>{gxSend(m);const id=GX&&GX.id;[1200,3500].forEach(t=>setTimeout(()=>{if(GX&&GX.id===id&&GX.online&&GX.win==null)gxSend(m)},t))};
 function gxNet(d){if(!d||(!GX&&d.t!=='gxstart'))return false;
   if(d.t==='gxstart'){const cells=(d.cells||[]).slice(0,16).map(x=>({c:str(x.c,30),L:str(x.L,1),o:-1,w:'',f:0}));if(!GXK[d.kind]||cells.length!==GXK[d.kind].n**2)return true;
     gxStart(true,{kind:d.kind,diff:DIFF[d.diff]?d.diff:'mid',T:GXT.includes(+d.T)?+d.T:20,cells,first:+d.first?1:0,you:1,players:(d.players||[]).slice(0,2).map((p,j)=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:'',photo:j===(+d.you||1)?(P.photo||''):(phOk(p.ph)?p.ph:'')}))});addRecent(GX.players.filter((p,i)=>i!==GX.meI));if(GX){GX.xo=xoPick(str(d.xo,20),P.eq.xo||'classic');gxSend({t:'gxskin',xo:P.eq.xo||'classic'});try{gxDraw()}catch(e){}}return true}
   if(!GX.online)return false;
   if(d.t==='gxskin'){GX.xo=NET.host?xoPick(GX.xo||P.eq.xo||'classic',str(d.xo,20)):str(d.xo,20);if(NET.host&&GX.xo!==d.xo)gxSend({t:'gxskin',xo:GX.xo});try{gxDraw()}catch(e){}return true}
-  if(d.t==='gxsel'){if(GX.turn!==GX.meI)gxSelect(+d.i,true);return true}
-  if(d.t==='gxpass'){if(GX.phase==='pick'&&GX.turn!==GX.meI)gxPass(true);return true}
-  if(d.t==='gxres'){if(GX.turn===GX.meI||GX.phase!=='ans')return true;const nc=d.nc&&d.nc.c?{c:str(d.nc.c,30),L:str(d.nc.L,1)}:null;gxApply({i:+d.i,ok:!!d.ok,w:str(d.w,30),nc,to:!!d.to},GX.turn);return true}
+  if(d.t==='gxsel'){if(GX.turn!==GX.meI)gxSelect(+d.i,true,d.sc);return true}
+  if(d.t==='gxpass'){if(GX.phase==='pick'&&GX.turn!==GX.meI&&(d.pn==null||+d.pn===(GX.pn||0)+1))gxPass(true);return true}
+  if(d.t==='gxres'){if(GX.turn===GX.meI||GX.phase!=='ans'||+d.i!==GX.sel)return true;const nc=d.nc&&d.nc.c?{c:str(d.nc.c,30),L:str(d.nc.L,1)}:null;gxApply({i:+d.i,ok:!!d.ok,w:str(d.w,30),nc,to:!!d.to},GX.turn);return true}
   if(d.t==='gxend')return true;
   if(d.t==='gxquit'){toast('🏳 '+GX.players[1-GX.meI].name+' انسحب');gxEnd({w:GX.meI,line:null});return true}
   return false}

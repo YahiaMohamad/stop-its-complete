@@ -35,7 +35,7 @@ function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst of
 function friendCard(f,i){const rec=P.ch.filter(c=>c.vs===f.name&&c.o!=='wait'),w=rec.filter(c=>c.o==='win').length,l=rec.filter(c=>c.o==='loss').length;
   const st=(FPRES[f.id]||{}).st||'unk',fa=f.av&&avOk(f.av)?f.av:'',fr=typeof f.fr==='number'&&f.fr>=0&&f.fr<FRAMES.length?f.fr:-1;
   return`<div class="fcard fc2 ${st}" data-fid="${esc(f.id)}"><div class="favw" data-fav="${esc(f.id)}">${frWrap(`<span class="av l ${fa&&TIER[fa]?'t-'+TIER[fa]:''}">${f.ph&&phOk(f.ph)?`<img alt="" src="${f.ph}">`:fa?avIn(fa):'🙂'}</span>`,fr)}<i class="pdot ${st}"></i></div>
-  <div class="fmain"><b>${esc(f.name)}</b><span data-pres="${esc(f.id)}">${presTxt(f)}</span><span class="small mute" dir="ltr">${esc(f.id)}</span><span class="small">${h2hTxt(f.id)}</span></div>
+  <div class="fmain"><b>${esc(f.name)}</b><span data-pres="${esc(f.id)}">${presTxt(f)}</span><span class="small mute" dir="ltr">${esc(f.id)}</span><span class="small" data-h2h="${esc(f.id)}">${h2hTxt(f.id)}</span></div>
   <div class="fact"><button class="btn sm" data-act="fchal" data-arg="${i}">⚔ تحدي</button><button class="btn g sm" data-act="delfriend" data-arg="${i}" aria-label="حذف ${esc(f.name)}">🗑</button></div></div>`}
 function probeFriend(f){return new Promise(async res=>{try{await ensurePeer()}catch(e){return res(null)}
   let done=false,c;const fin=(st,d)=>{if(done)return;done=true;try{c&&c.close()}catch(e){}res({st,d})};
