@@ -81,7 +81,9 @@ function quickQ(o){{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='qui
       return}
     fin(v)});
   CUR={rewind:()=>{o.dl=Date.now()+(o.time?o.time*1000:20000)},time:()=>{o.dl+=20000},freeze:()=>{o.frz=Date.now()+10000},double:()=>{o.dbl=true},
-    reveal:()=>{const w=wordsFor(o.cat,o.L);if(!w.length)return false;$('#qi').value=rnd(w.slice(0,30))},
+    reveal:()=>{const w=wordsFor(o.cat,o.L);if(!w.length||o.sent||o.rv)return false;const i=$('#qi');if(!i)return false;o.rv=1;
+       /* كارت الكشف: بيكتب الإجابة ويوريهالك ثانية عشان تحفظها، وبعدين بيدوس ✓ لوحده. الوقت واقف في الثانية دي */
+       i.value=rnd(w.slice(0,30));i.readOnly=true;i.classList.add('rvl');o.dl+=1100;setTimeout(()=>{const f=$('#qf');if(QQ===o&&!o.sent&&f){i.readOnly=false;try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{cancelable:true}))}}},1000)},
     swap:o.swap?()=>{stopTimers();QQ=null;o.swap()}:null};
 }
 
