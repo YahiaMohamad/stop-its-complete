@@ -120,6 +120,8 @@ function lobby(){if(NET.bt)return btLobby();
 function hostStart(){/* لعبة جديدة: ننضّف بواقي الماتش اللي فات (نتيجة سلسلة متأخرة، تايمرز) عشان متظهرش فجأة */try{if(CH&&CH.par)CH=null;NET.chres=null}catch(e){}
   if(!NET.lobby.length)return;
   if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPh():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
+  /* قدام لاعب عشوائي: مستوى الأسئلة بيتنوع (أغلبه صعب، وساعات أسطوري أو متوسط أو سهل) بدل ما يبقى دايمًا مستواك المحفوظ */
+  if(NET.rm&&NET.host){const d0=P.set.diff,r=Math.random();P.set.diff=r<.45?'hard':r<.67?'mid':r<.82?'legend':r<.95?'easy':'beg';setTimeout(()=>{P.set.diff=d0;save()},50)}
   if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
   if(DUG[P.set.omode])return duStart(P.set.omode,'online');
   if(P.set.omode==='wd')return wdDuelStart(true);

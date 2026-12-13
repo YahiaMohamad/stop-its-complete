@@ -105,15 +105,18 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
   B.wdGuess=()=>{const n=WD.n,all=String(D[catOf(WD.c).d]||'').split('،').map(x=>x.trim()),lst0=all.filter(w=>w&&!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&wdLetters(w).length===n);
     /* البوت زي البني آدم: الكلمات المشهورة يعرفها، والنادرة نادرًا لما يفتكرها */
     const seed=w=>{let h=7;for(const ch of WD.w+'|'+w+'|'+(WDD?WDD.rnd:0))h=(h*31+ch.charCodeAt(0))>>>0;return h%1000/1000};
-    const knows=w=>{const i=all.indexOf(w);return i>=0&&i<WDCOM?seed(w)<.97:seed(w)<.06+o.acc*.12+(WD.rows.length>=5?.2:0)};
+    const knows=w=>{const i=all.indexOf(w);return i>=0&&i<WDCOM?seed(w)<.95:i<WDCOM*2.5?seed(w)<.04+o.acc*.08+(WD.rows.length>=6?.1:0):false};
     const lst=lst0.filter(knows);
     const tried=new Set(WD.rows.map(r=>r.g.map(wdEq).join(''))),fresh=w=>!tried.has(wdLetters(w).map(wdEq).join(''));
     const full=w=>WD.rows.every(r=>wdEval(r.g,wdLetters(w)).join('')===r.r.join('')),greens=w=>{const L=wdLetters(w).map(wdEq);return WD.rows.every(r=>r.r.every((x,i)=>x!=='g'||wdEq(r.g[i])===L[i]))};
     /* زي البني آدم: بيخمّن من كلمات كتير يعرفها، وكل ما اللوحة تتملي يستغلها أكتر. ومستحيل تقريبًا يجيبها من أول أو تاني محاولة */
-    const r=WD.rows.length,pf=[0,.08,.25,.45,.65,.8][Math.min(5,r)]*(.6+o.acc*.6),tgt=wdLetters(WD.w).map(wdEq).join('');let pool=[];
-    if(r&&Math.random()<pf)pool=lst0.filter(w=>fresh(w)&&full(w));if(!pool.length&&r>=2&&Math.random()<.45)pool=lst0.filter(w=>fresh(w)&&greens(w));if(!pool.length)pool=lst0.filter(fresh);
-    const pk=ps=>{const k=ps.filter(knows),u=ps.filter(w=>!knows(w));return(k.length&&(Math.random()<.7||!u.length))?rnd(k):rnd(u)};
-    let w=pool.length?pk(pool):(rnd(lst0.filter(x=>x!==WD.w))||WD.w);
+    /* البوت بيخمّن من الكلمات اللي يعرفها بس (المشهورة)، وبيستغل اللوحة على قد الحروف اللي اتكشفت فعلًا:
+       لو الحروف لسه مش واضحة مبيعرفش يوصل للكلمة، وكلمة نادرة زي «صيدا» غالبًا مبيعرفهاش خالص */
+    const r=WD.rows.length,info=WD.rows.reduce((m,x)=>Math.max(m,x.r.filter(c=>c==='g').length+x.r.filter(c=>c==='y').length*.5),0)/n,
+      pf=[0,.04,.12,.25,.4,.55,.65,.75][Math.min(7,r)]*(.6+o.acc*.5)*Math.min(1,.25+info),tgt=wdLetters(WD.w).map(wdEq).join('');let pool=[];
+    if(r&&Math.random()<pf)pool=lst.filter(w=>fresh(w)&&full(w));if(!pool.length&&r>=2&&Math.random()<.35)pool=lst.filter(w=>fresh(w)&&greens(w));if(!pool.length)pool=lst.filter(fresh);
+    const pk=ps=>rnd(ps);
+    let w=pool.length?pk(pool):(rnd(lst0.filter(x=>fresh(x)&&wdLetters(x).map(wdEq).join('')!==tgt))||rnd(lst0)||WD.w);
     const isT=x=>wdLetters(x).map(wdEq).join('')===tgt;
     if(isT(w)&&(r===0?Math.random()<.97:r===1?Math.random()<.85:r===2?Math.random()<.45:false)){const alt=pool.filter(x=>!isT(x)),alt2=lst0.filter(x=>fresh(x)&&!isT(x));if(alt.length||alt2.length)w=rnd(alt.length?alt:alt2)}
     return wdLetters(w)};
