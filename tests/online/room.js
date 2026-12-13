@@ -105,10 +105,15 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   log(await mover.evaluate(()=>__ev("(async()=>{WD.cur=Array(WD.n).fill('ظ');const n=WD.rows.length;await wdCheck();return WD.rows.length===n})()")),'كلمة مش حقيقية (ظظظ) مبتتقبلش');
   const t0=await other.evaluate(()=>__ev('WD.turn'));await mover.evaluate(()=>__ev('WD.tdl=Date.now()-50'));
   log(await until(other,t=>__ev('WD.turn')!==t,6000,t0),'الوقت خلص عند صاحب الدور فالدور اتنقل عند التاني كمان');
-  await A.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&k!==WD.ans.map(wdEq).join(''));for(let i=0;WD.rows.length<4;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
-  await B.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&k!==WD.ans.map(wdEq).join(''));for(let i=0;WD.rows.length<4;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
+  await A.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));for(let i=0;WD.rows.length<4;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
+  await B.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));for(let i=0;WD.rows.length<4;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
   const hp=await A.evaluate(()=>__ev('WD.turn===WDD.meI'))?A:B,ho=hp===A?B:A;await hp.evaluate(()=>__ev('wdHint()'));
   log(await until(ho,()=>__ev('!!WD.hinted&&WD.rows.some(x=>x.h)'),6000)&&await hp.evaluate(()=>__ev("WD.rows.find(x=>x.h).r.filter(x=>x==='p').length===1")),'تلميح الكمبيوتر البنفسجي وصل للاتنين وفيه حرف واحد بنفسجي');
+  /* 8ب) ريماتش مع نفس الصاحب: من غير ما تختار صاحب تاني */
+  await act(A,'fpick','xo');log(!(await A.$('.cover [data-fi="0"]'))&&await until(B,()=>__ev("!!(GX&&GX.online)"),12000),'«نفس اللعبة مع صاحبك» بعد الماتش بيبدأ مع نفس الصاحب على طول (إكس أو)');
+  await B.evaluate(()=>__ev("GX&&clearInterval(GX.tm)"));await act(B,'fragain','wd');
+  log(await until(A,()=>/عايز يلعب/.test(document.body.innerText),8000),'الضيف طلب ريماتش (حزّر فزّر) ووصل للمضيف');await yes(A);await A.waitForTimeout(500);if(await A.evaluate(()=>__ev("SCR==='lobby'")))await act(A,'hoststart');
+  log(await until(B,()=>__ev("!!(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&WD.rows.length===0)"),12000),'الريماتش بدأ عند الاتنين بعد ما المضيف وافق');
   /* 9) صاحبك شال صورته واختار أفاتار: الصورة القديمة متفضلش عندك */
   log(await A.evaluate(()=>__ev("(()=>{P.phm=P.phm||{};P.phm['SC-BBBB22']='data:image/webp;base64,UklGRhIAAABXRUJQVlA4TAYAAAAvAAAAAAA=';return phOf({id:'SC-BBBB22',ph:'-'})===''&&!P.phm['SC-BBBB22']})()")),'«-» من صاحبك بيمسح صورته القديمة المتخزنة');
   /* 10) سجل المواجهات بيتظبط عند الاتنين */

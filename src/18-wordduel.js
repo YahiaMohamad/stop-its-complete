@@ -270,7 +270,7 @@ function wdPass(remote,tn){if(!WD||WD.done||!WD.duel)return;if(tn!=null&&+tn!==(
 /* التلميح: بيتفتح مرة واحدة بس في الجولة بعد 4 محاولات غلط (2 لكل واحد).
    الكمبيوتر بيكتب كلمة حقيقية بنفس عدد الحروف، فيها حرف واحد بس من الكلمة المطلوبة (لونه بنفسجي: موجود بس مكانه مش معروف)،
    والحرف ده لسه محدش اكتشفه، وباقي حروفها مش في الإجابة ومش من الحروف اللي اتكشفت */
-const wdHintOk=()=>WD&&WD.duel&&!WD.done&&!WD.hinted&&WD.rows.filter(x=>!x.h).length>=4&&(!WDD.online||WD.turn===WDD.meI);
+const wdHintOk=()=>WD&&WD.duel&&!WD.done&&!WD.hinted&&WD.ans.map(wdEq).some(x=>!['g','y','p'].includes(WD.keys[x]))&&WD.rows.filter(x=>!x.h).length>=4&&(!WDD.online||WD.turn===WDD.meI);
 const wdHintBtn=()=>`<div class="wdtop"><span id="wdtm" class="wdtm">⏳ ${Math.max(0,Math.ceil(((WD.tdl||Date.now()+WDTT)-Date.now())/1000))}</span>${WD.hinted?'<span class="wdhu">🟪 التلميح اتستخدم</span>':WD.rows.filter(x=>!x.h).length<4?`<span class="wdhu">🔒 التلميح بعد ${4-WD.rows.filter(x=>!x.h).length} محاولات</span>`:`<button type="button" class="wdhint" data-act="wdhint" ${wdHintOk()?'':'disabled'}>🟪 تلميح الكمبيوتر</button>`}</div>`;
 function wdHintWord(){const A=WD.ans.map(wdEq),AS=new Set(A),ak=A.join('');const known=new Set(Object.keys(WD.keys).filter(k=>WD.keys[k]==='g'||WD.keys[k]==='y'||WD.keys[k]==='p').map(wdEq));
   const tried=new Set(Object.keys(WD.keys).map(wdEq));const hid=[...AS].filter(x=>!known.has(x));if(!hid.length)return null;
