@@ -109,7 +109,7 @@ function gxStart(online,ex){const kind=ex?ex.kind:(P.set.gxk||'xo'),diff=ex?ex.d
   else{const b=makeBots(1,diff)[0];players=[me,{name:b.name,avatar:b.avatar,bot:true,acc:b.acc}]}
   GX={kind,n:GXK[kind].n,diff,T,online:!!online,local,host:online?NET.host:true,players,meI,cells:ex?ex.cells:gxBoard(kind,diff),turn:ex?ex.first:(Math.random()<.5?0:1),phase:'pick',sel:-1,win:null,line:null,id:Date.now()};
   GX.lines=gxLines(GX.n);
-  if(online&&NET.host&&!ex){GX.xo=P.eq.xo||'classic';NET.inLobby=false;addRecent(NET.lobby);NET.conns.forEach(c=>{if(c.peer!==GX.players[1].cid)return;try{c.send({t:'gxstart',kind,diff,T,cells:GX.cells.map(x=>({c:x.c,L:x.L})),first:GX.turn,xo:P.eq.xo||'classic',you:1,players:GX.players.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPh():(p.ph||"")}))})}catch(e){}})}
+  if(online&&NET.host&&!ex){GX.xo=P.eq.xo||'classic';NET.inLobby=false;addRecent(NET.lobby);NET.conns.forEach(c=>{if(c.peer!==GX.players[1].cid)return;try{c.send({t:'gxstart',kind,diff,T,cells:GX.cells.map(x=>({c:x.c,L:x.L})),first:GX.turn,xo:P.eq.xo||'classic',you:1,players:GX.players.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||"")}))})}catch(e){}})}
   bump(kind==='xo'?'xoGames':'bingoGames');save();gxDraw(true);gxTurn(true)}
 /* اللاعب اللي عليه الدور بيلعب من الموبايل ده؟ */
 const gxHere=()=>{if(!GX)return false;const p=GX.players[GX.turn];return GX.online?GX.turn===GX.meI:!p.bot};

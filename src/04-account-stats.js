@@ -22,7 +22,10 @@ function save(){try{try{dxpHook()}catch(e){}try{keySweep()}catch(e){}sanitize(P)
 function lvl(xp){let i=0;while(i<LV.length-1&&xp>=LV[i+1][0])i++;const nx=LV[i+1]?LV[i+1][0]:null;return{n:i+1,t:LV[i][1],pct:nx?Math.round((xp-LV[i][0])/(nx-LV[i][0])*100):100,nx}}
 const avIn=a=>/^x:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${legxSVG(+a.slice(2))}</svg>`:/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${BART[+a.slice(2)]?RVDEF+BART[+a.slice(2)]():rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${CART[+a.slice(2)]?RVDEF+CART[+a.slice(2)]():rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${LART[+a.slice(2)]?RVDEF+LART[+a.slice(2)]():rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
 /* الصورة الشخصية في كل مكان: سجل بالصور حسب كود اللاعب، بيتملي من أي حتة الصورة توصل منها (الأصحاب، الغرفة، بداية الماتش) */
-const myPh=()=>P.photo?(P.phs&&P.phsOf===phSig(P.photo)?P.phs:(phOk(P.photo)?P.photo:(P.phs||''))):'';
+/* صورتي وأنا ببعتها للتانيين: «-» معناها «معنديش صورة دلوقتي» عشان التاني يمسح أي صورة قديمة متخزنة عنده لي */
+const myPhS=()=>myPh()||'-';
+/* مصغّرة قديمة لصورة قبل كده متتبعتش أبدًا (كانت بتخلي صاحبك يشوف صورتك القديمة) */
+const myPh=()=>P.photo?(P.phs&&P.phsOf===phSig(P.photo)?P.phs:(phOk(P.photo)?P.photo:'')):'';
 let PHD=0;function phReg(id,ph){if(!id||!fidOk(String(id))||id===P.id||!ph||!phOk(ph))return;P.phm=P.phm||{};if(P.phm[id]===ph)return;P.phm[id]=ph;const ks=Object.keys(P.phm);if(ks.length>80)delete P.phm[ks[0]];clearTimeout(PHD);PHD=setTimeout(save,1500)}
 /* صور كل اللاعيبة (للترتيب والمنافس العشوائي): كل لاعب بيبعت صورته الصغيرة للمراجع، وهو بيجمعها في ملف واحد بيوصل للكل */
 let PHG={};try{PHG=JSON.parse(localStorage.getItem('sic_phg')||'{}')||{}}catch(e){PHG={}}
@@ -30,7 +33,7 @@ async function phgPull(){try{const j=await dxFetch('ph.json',15000);if(j&&j.ph&&
 async function phPush(){try{if(!P.name||!fidOk(P.id||''))return;const ph=P.photo?(P.phs&&P.phsOf===phSig(P.photo)?P.phs:''):'';if(P.photo&&!ph)return;const sig=ph?phSig(ph):'none';if(P.phPub===sig)return;
   if(await fbSend('SC-WORDBOT',{kind:'photo',ph})){P.phPub=sig;save()}}catch(e){}}
 setTimeout(phgPull,6000);setInterval(phgPull,3*3600e3);setTimeout(phPush,15000);setInterval(phPush,10*60e3);
-function phOf(p){if(!p)return'';if(p===P||p.me||(p.id&&p.id===P.id))return P.photo||'';const ph=p.photo||p.ph||'';if(ph&&(phOk(ph)||/^https:\/\//.test(ph))){if(p.id&&phOk(ph))phReg(p.id,ph);return ph}
+function phOf(p){if(!p)return'';if(p===P||p.me||(p.id&&p.id===P.id))return P.photo||'';const ph=p.photo||p.ph||'';if(ph==='-'||p.ph==='-'){/* صاحبها شال صورته: ننسى أي صورة قديمة ليه */const id=p.id||'';if(id){try{if(P.phm&&P.phm[id]){delete P.phm[id];clearTimeout(PHD);PHD=setTimeout(save,1500)}if(typeof PHG==='object'&&PHG)delete PHG[id];const f=(P.fr||[]).find(x=>x.id===id);if(f&&f.ph)f.ph=''}catch(e){}}return''}if(ph&&(phOk(ph)||/^https:\/\//.test(ph))){if(p.id&&phOk(ph))phReg(p.id,ph);return ph}
   if(p.bot)return'';const id=p.id||'';if(!id)return'';const f=(P.fr||[]).find(x=>x.id===id);if(f&&f.ph&&phOk(f.ph))return f.ph;return(P.phm||{})[id]||PHG[id]||''}
 const avP=p=>{const ph=phOf(p);return ph?`<img class="avimg" alt="" src="${esc(ph)}">`:avIn(p&&p.avatar)};
 const avHTML=(p,c='')=>{const ph=phOf(p);const h=`<span class="av ${c} ${!ph&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${ph?`<img alt="" src="${esc(ph)}">`:avIn(p.avatar)}</span>`;return p===P&&typeof curFrame==='function'?frWrap(h,curFrame()):h};

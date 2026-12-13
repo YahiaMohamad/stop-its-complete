@@ -2,7 +2,7 @@ function wdDuelRound(ex){if(!WDD)return;
   if(ex){WDD.rnd=ex.rnd;WDD.sc=ex.sc;WDD.first=ex.first;WDD.over=false}else{WDD.rnd++;if(WDD.rnd>1)WDD.first=1-WDD.first}
   const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick(1);
   WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:8,keys:{},done:false,win:false,rev:{},more:true,duel:1,turn:WDD.first};
-  if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map((p,j)=>({name:p.name,avatar:p.avatar,id:j===0?P.id:(p.id||''),ph:j===0?myPh():(p.ph||p.photo||'')}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
+  if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map((p,j)=>({name:p.name,avatar:p.avatar,id:j===0?P.id:(p.id||''),ph:j===0?myPhS():(p.ph||p.photo||'')}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
   wdDraw(true);setTimeout(()=>toast('🎯 الجولة '+WDD.rnd+' · '+(WDD.online&&WD.turn===WDD.meI?'الدور عليك':'الدور على '+WDD.pl[WD.turn].name)),350)}
 function wdDuelBar(){const P2=WDD.pl;return`<div class="wddb">${P2.map((p,i)=>`<div class="wddp p${i} ${!WD.done&&WD.turn===i?'on':''}"><span class="av s">${avP(p)}</span><b>${esc(WDD.online&&i===WDD.meI?p.name+' (إنت)':p.name)}</b><em>${WDD.sc[i]}</em></div>`).join('<span class="wddv">VS</span>')}</div>
   <div class="wddr">الجولة ${WDD.rnd} من ${WDD.R}${!WD.done?` · ${WDD.online&&WD.turn!==WDD.meI?'⏳ دور '+esc(P2[WD.turn].name):(WDD.online?'✍️ الدور عليك':'✍️ الدور على '+esc(P2[WD.turn].name))}`:''}</div>`}

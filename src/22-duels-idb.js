@@ -3,7 +3,7 @@ function duStart(g,how,ex){if(!DUG[g])return;stopTimers();duStop();const me={nam
   else{const n2=str(P.set.gxp2||'',16)||'صاحبك';players=[me,{name:n2,avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂',local:true}]}
   DU={g,local:how==='local',online:how==='online',host:ex?false:true,meI,players,sc:[0,0],used:new Set(),id:Date.now(),over:false,R:NET.rm?1+Math.floor(Math.random()*3):duRounds()};
   if(DU.host){if(g==='tug'){DU.phase='play';DU.qs=Array.from({length:60},()=>duQ(5));DU.pos=0;DU.cnt=[0,0];DU.end=Date.now()+DUT*1000;DU.qi=[0,0];DU.tp=0;DU.t0=Date.now();if(DU.local)DU.tdl=Date.now()+12000}else{DU.r=0;DU.phase='';}
-    if(DU.online)duSend({t:'dustart',g,you:1,players:players.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPh():(p.ph||"")})),qs:DU.qs||null,id:DU.id});
+    if(DU.online)duSend({t:'dustart',g,you:1,players:players.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||"")})),qs:DU.qs||null,id:DU.id});
     bump(g==='tug'?'tugGames':'aucGames');
     /* المزاد كمان محتاج العدّاد عند صاحب الغرفة: من غيره الوقت كان واقف عنده ومحدش بيخسر لما وقته يخلص */
     if(g==='auction'){duAuRound();duLoop()}else{duSync();duLoop()}}

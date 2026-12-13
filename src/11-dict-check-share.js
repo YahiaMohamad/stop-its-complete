@@ -154,16 +154,18 @@ function friends(){
 /* ====== التنويع الذكي: كل حرف وخانة وسؤال (خانة+حرف) ليه «عمر» من آخر مرة اتسأل،
    واللي بقاله فترة أطول أو عمره ما اتسأل فرصته أكبر بكتير (وزن = (العمر+1)^1.5) ====== */
 function FRm(){if(!P.frs||typeof P.frs!=='object'||!P.frs.L){P.frs={n:0,L:{},C:{},Q:{}};try{const m=JSON.parse(localStorage.getItem('sic_frs')||'null');if(m&&m.L&&m.Q&&m.n>0)P.frs=m}catch(e){}}return P.frs}
-function freshW(map,k){const t=map[k];const age=t==null?3000:FRm().n-t;return Math.pow(Math.max(0,Math.min(age,3000))+1,1.5)}
+/* اللي عمره ما اتسأل بياخد وزن عادي (زي سؤال اتسأل من 400 سؤال) مش أكبر وزن خالص:
+   قبل كده أي خانة جديدة (زي الأمراض) كانت بتكسح وتيجي كل شوية لأن كل حروفها «جديدة» */
+function freshW(map,k){const t=map[k];const age=t==null?400:FRm().n-t;return Math.pow(Math.max(0,Math.min(age,3000))+1,1.5)}
 const BRANDF=new Set(['brand','carbrand','techbrand','fashbrand','foodbrand']),PLACEF=new Set(['country','capital','city','egplace']);
 const famNear=c=>{const f=FRm();return (BRANDF.has(c)&&f.bf!=null&&f.n-f.bf<3)||(PLACEF.has(c)&&f.pf!=null&&f.n-f.pf<2)};
-const wL=l=>freshW(FRm().L,l),wC=c=>freshW(FRm().C,c)*(famNear(c)?0.01:1)*(c==='movie'||c==='book'?.7:1)*(c==='tool'?.45:1),/* الأفلام والكتب صعبين: بيتسألوا أقل بـ30% */wQ=(c,l)=>Math.pow(freshW(FRm().Q,c+'|'+l),2);/* تربيع: السؤال اللي اتسأل قريب فرصته شبه صفر لحد ما الأقدم منه يخلص */
+const wL=l=>freshW(FRm().L,l)*(FRm().ll===l?.02:1),wC=c=>freshW(FRm().C,c)*(FRm().lc===cbase(c)?.02:1)*(famNear(c)?0.01:1)*(c==='movie'||c==='book'?.7:1)*(c==='tool'?.45:1),/* الأفلام والكتب صعبين: بيتسألوا أقل بـ30% */wQ=(c,l)=>Math.pow(freshW(FRm().Q,c+'|'+l),2);/* تربيع: السؤال اللي اتسأل قريب فرصته شبه صفر لحد ما الأقدم منه يخلص */
 function freshPick(arr,wf){if(!arr||!arr.length)return undefined;const w=arr.map(x=>Math.max(1e-6,wf(x)||0));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
 function freshOrder(arr,wf){const a=arr.slice(),out=[];while(a.length){const x=freshPick(a,wf);out.push(x);a.splice(a.indexOf(x),1)}return out}
 /* «اتسأل قريب»: نفس الخانة والحرف، أو خانة شبهها بنفس الحرف في نفس الجيم (ماركة موبايل وماركة تجارية بحرف واحد = نفس الإجابة) */
 function qRecent(c,L){c=cbase(c);const f=FRm(),t=f.Q[c+'|'+L];if(t!=null&&f.n-t<2500)return true;try{for(const g of CCLASH){if(!g.includes(c))continue;for(const x of g){if(x===c)continue;const u=f.Q[x+'|'+L];if(u!=null&&f.n-u<30)return true}}}catch(e){}return false}
 const noClash=l=>{const o=[];for(const c of l)if(!o.some(x=>catClash(x,c)))o.push(c);return o.length>=6?o:l};
-function useMark(c,L){if(c)c=cbase(c);const f=FRm();f.n++;if(BRANDF.has(c))f.bf=f.n;if(PLACEF.has(c))f.pf=f.n;if(L)f.L[L]=f.n;if(c)f.C[c]=f.n;if(c&&L){f.Q[c+'|'+L]=f.n;const ks=Object.keys(f.Q);if(ks.length>4000)ks.sort((a,b)=>f.Q[a]-f.Q[b]).slice(0,ks.length-3500).forEach(k=>delete f.Q[k])}if(f.n%10===0)try{localStorage.setItem('sic_frs',JSON.stringify(f))}catch(e){}}
+function useMark(c,L){if(c)c=cbase(c);const f=FRm();f.n++;if(c)f.lc=c;if(L)f.ll=L;if(BRANDF.has(c))f.bf=f.n;if(PLACEF.has(c))f.pf=f.n;if(L)f.L[L]=f.n;if(c)f.C[c]=f.n;if(c&&L){f.Q[c+'|'+L]=f.n;const ks=Object.keys(f.Q);if(ks.length>4000)ks.sort((a,b)=>f.Q[a]-f.Q[b]).slice(0,ks.length-3500).forEach(k=>delete f.Q[k])}if(f.n%10===0)try{localStorage.setItem('sic_frs',JSON.stringify(f))}catch(e){}}
 /* حروف الجيم العادي: «شنطة» فيها كل الحروف بترتيب عشوائي، وكل جيم بيسحب منها لحد ما تخلص وبعدين تتملي تاني.
    كده كل حرف لازم ييجي مرة قبل ما أي حرف يتكرر (قبل كده حروف زي الميم كانت بتستخدم كتير في الألعاب السريعة فكانت بتتأخر هنا) */
 function freshLetters(n,pool){const out=[];if(!Array.isArray(P.lbag))P.lbag=[];

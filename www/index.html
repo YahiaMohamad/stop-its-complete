@@ -2165,7 +2165,10 @@ function save(){try{try{dxpHook()}catch(e){}try{keySweep()}catch(e){}sanitize(P)
 function lvl(xp){let i=0;while(i<LV.length-1&&xp>=LV[i+1][0])i++;const nx=LV[i+1]?LV[i+1][0]:null;return{n:i+1,t:LV[i][1],pct:nx?Math.round((xp-LV[i][0])/(nx-LV[i][0])*100):100,nx}}
 const avIn=a=>/^x:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${legxSVG(+a.slice(2))}</svg>`:/^r:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2))}</svg>`:/^b:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${BART[+a.slice(2)]?RVDEF+BART[+a.slice(2)]():rareSVG(+a.slice(2),BOXR)}</svg>`:/^k:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${CART[+a.slice(2)]?RVDEF+CART[+a.slice(2)]():rareSVG(+a.slice(2),CAGE)}</svg>`:/^l:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${LART[+a.slice(2)]?RVDEF+LART[+a.slice(2)]():rareSVG(+a.slice(2),LVR)}</svg>`:/^m:\d+$/.test(a||'')?`<svg viewBox="0 0 100 100">${rareSVG(+a.slice(2),MYSTAV)}</svg>`:esc(a);
 /* الصورة الشخصية في كل مكان: سجل بالصور حسب كود اللاعب، بيتملي من أي حتة الصورة توصل منها (الأصحاب، الغرفة، بداية الماتش) */
-const myPh=()=>P.photo?(P.phs&&P.phsOf===phSig(P.photo)?P.phs:(phOk(P.photo)?P.photo:(P.phs||''))):'';
+/* صورتي وأنا ببعتها للتانيين: «-» معناها «معنديش صورة دلوقتي» عشان التاني يمسح أي صورة قديمة متخزنة عنده لي */
+const myPhS=()=>myPh()||'-';
+/* مصغّرة قديمة لصورة قبل كده متتبعتش أبدًا (كانت بتخلي صاحبك يشوف صورتك القديمة) */
+const myPh=()=>P.photo?(P.phs&&P.phsOf===phSig(P.photo)?P.phs:(phOk(P.photo)?P.photo:'')):'';
 let PHD=0;function phReg(id,ph){if(!id||!fidOk(String(id))||id===P.id||!ph||!phOk(ph))return;P.phm=P.phm||{};if(P.phm[id]===ph)return;P.phm[id]=ph;const ks=Object.keys(P.phm);if(ks.length>80)delete P.phm[ks[0]];clearTimeout(PHD);PHD=setTimeout(save,1500)}
 /* صور كل اللاعيبة (للترتيب والمنافس العشوائي): كل لاعب بيبعت صورته الصغيرة للمراجع، وهو بيجمعها في ملف واحد بيوصل للكل */
 let PHG={};try{PHG=JSON.parse(localStorage.getItem('sic_phg')||'{}')||{}}catch(e){PHG={}}
@@ -2173,7 +2176,7 @@ async function phgPull(){try{const j=await dxFetch('ph.json',15000);if(j&&j.ph&&
 async function phPush(){try{if(!P.name||!fidOk(P.id||''))return;const ph=P.photo?(P.phs&&P.phsOf===phSig(P.photo)?P.phs:''):'';if(P.photo&&!ph)return;const sig=ph?phSig(ph):'none';if(P.phPub===sig)return;
   if(await fbSend('SC-WORDBOT',{kind:'photo',ph})){P.phPub=sig;save()}}catch(e){}}
 setTimeout(phgPull,6000);setInterval(phgPull,3*3600e3);setTimeout(phPush,15000);setInterval(phPush,10*60e3);
-function phOf(p){if(!p)return'';if(p===P||p.me||(p.id&&p.id===P.id))return P.photo||'';const ph=p.photo||p.ph||'';if(ph&&(phOk(ph)||/^https:\/\//.test(ph))){if(p.id&&phOk(ph))phReg(p.id,ph);return ph}
+function phOf(p){if(!p)return'';if(p===P||p.me||(p.id&&p.id===P.id))return P.photo||'';const ph=p.photo||p.ph||'';if(ph==='-'||p.ph==='-'){/* صاحبها شال صورته: ننسى أي صورة قديمة ليه */const id=p.id||'';if(id){try{if(P.phm&&P.phm[id]){delete P.phm[id];clearTimeout(PHD);PHD=setTimeout(save,1500)}if(typeof PHG==='object'&&PHG)delete PHG[id];const f=(P.fr||[]).find(x=>x.id===id);if(f&&f.ph)f.ph=''}catch(e){}}return''}if(ph&&(phOk(ph)||/^https:\/\//.test(ph))){if(p.id&&phOk(ph))phReg(p.id,ph);return ph}
   if(p.bot)return'';const id=p.id||'';if(!id)return'';const f=(P.fr||[]).find(x=>x.id===id);if(f&&f.ph&&phOk(f.ph))return f.ph;return(P.phm||{})[id]||PHG[id]||''}
 const avP=p=>{const ph=phOf(p);return ph?`<img class="avimg" alt="" src="${esc(ph)}">`:avIn(p&&p.avatar)};
 const avHTML=(p,c='')=>{const ph=phOf(p);const h=`<span class="av ${c} ${!ph&&TIER[p.avatar]?'t-'+TIER[p.avatar]:''}">${ph?`<img alt="" src="${esc(ph)}">`:avIn(p.avatar)}</span>`;return p===P&&typeof curFrame==='function'?frWrap(h,curFrame()):h};
@@ -2879,7 +2882,7 @@ function onIncoming(conn){
     if(m.kind==='join'){if(NET.host&&NET.inLobby&&!NET.bt&&NET.lobby.length<7)hostBind(conn);else{conn.send({t:'deny',why:'الغرفة مقفولة أو اللعب بدأ'});setTimeout(()=>conn.close(),600)}}
     else if(String(m.kind||'').startsWith('clan_')){onClan(m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='freq'||m.kind==='facc'){onSocial(conn,m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
-    else if(m.kind==='ping'){if(P.frLost&&Date.now()-P.frLost<60*864e5&&fidOk(String(m.id||''))&&!P.fr.some(f=>f.id===m.id))addFriendAuto(m.name,String(m.id),m.avatar,'رجع لقائمة أصدقائك ✓');try{conn.send({t:'pong',ph:myPh(),avatar:P.avatar,frame:curFrame(),busy:!!(G&&G.playing)})}catch(e){}setTimeout(()=>{try{conn.close()}catch(e){}},900)}
+    else if(m.kind==='ping'){if(P.frLost&&Date.now()-P.frLost<60*864e5&&fidOk(String(m.id||''))&&!P.fr.some(f=>f.id===m.id))addFriendAuto(m.name,String(m.id),m.avatar,'رجع لقائمة أصدقائك ✓');try{conn.send({t:'pong',ph:myPhS(),avatar:P.avatar,frame:curFrame(),busy:!!(G&&G.playing)})}catch(e){}setTimeout(()=>{try{conn.close()}catch(e){}},900)}
     else if(m.kind==='chalnote'){onChalNote(m);setTimeout(()=>{try{conn.close()}catch(e){}},800)}
     else if(m.kind==='invite'){if(G&&G.playing){conn.send({t:'deny',why:P.name+' في مباراة دلوقتي'});return setTimeout(()=>conn.close(),600)}
       /* الاتنين بعتوا تحدي لبعض في نفس الوقت: واحد بس يبقى المضيف (عشان محدش يتحط ضيف غصب عنه) */
@@ -2891,7 +2894,7 @@ function hostBind(conn){if(!NET.conns.includes(conn))NET.conns.push(conn);conn.o
 function dropClient(conn){NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=='undefined'&&CH&&CH.par&&CH.par.host)setTimeout(chCheck,150);const gone=NET.lobby.find(p=>p.cid===conn.peer);NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);
   if(gone)toast(gone.name+' خرج');if(NET.inLobby){netAll(lobbyMsg());if(SCR==='lobby')lobby()}
   else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);checkAll()}}}
-const lobbyMsg=()=>({t:'lobby',players:[{name:P.name,avatar:P.avatar,host:true,id:P.id,ph:myPh()}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.ph||''}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
+const lobbyMsg=()=>({t:'lobby',players:[{name:P.name,avatar:P.avatar,host:true,id:P.id,ph:myPhS()}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.ph||''}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
 const resolveCatsPreview=()=>P.set.catMode==='manual'?P.set.cats.map(c=>catOf(c).name):['عشوائي ('+P.set.rcount+')'];
 function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='leave'){try{dropClient(conn)}catch(e){}try{conn.close()}catch(e){}return}if(d.t==='again'){if(G&&G.mode==='online'&&SCR==='final')ask('🔁 '+str(d.name,18)+' عايز يلعب تاني','نرجع الغرفة ونبدأ جولة جديدة بنفس الناس؟',()=>A.lobbyback(),'يلا','لأ');return}if(d.t==='rdy'){if(G&&G.mode==='online'&&+d.r===G.r){NET.rdy=NET.rdy||{};NET.rdy[conn.peer]=G.r;const pl=(G.players||[]).find(p=>p.cid===conn.peer)||{};G.rdyN=G.rdyN||{};G.rdyN[G.r]=(G.rdyN[G.r]?G.rdyN[G.r]+'، ':'')+(pl.name||'صاحبك');if(SCR==='review'){if(NET.conns.every(c=>NET.rdy[c.peer]===G.r)&&!G.vote)nextAct();else keep(review)}}return}if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(oaNet(d))return;if(gxHostMsg(conn,d))return;if(duHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
   if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({ph:phOk(d.ph)?d.ph:'',photo:phOk(d.ph)?d.ph:'',cats:(Array.isArray(d.cats)?d.cats:[]).filter(x=>typeof x==='string'&&CPACK[x]).slice(0,40),id:fidOk(d.id)&&d.id!==P.id?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkmlx]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id)&&!NET.rm)addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(NET.rm){rmMaybeBegin();return}if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
@@ -2906,7 +2909,7 @@ function checkAll(){if(G&&G.mode==='online'&&NET.host&&!G.res[G.r]&&G.got[G.r].s
 function finishOnlineRound(){if(!G||G.mode!=='online'||!NET.host||G.res[G.r])return;G.players.forEach((p,i)=>{if(i)G.got[G.r].add(i)});if(G.playing){endTurn('time');return}if(G.verifying)return;G.verifying=true;clearTimeout(NET.dl);afterRound(()=>{G.verifying=false;if(G.res[G.r])return;score(G.r);sendRes();review()})}
 const sendRes=()=>netAll({t:'res',r:G.r,ans:G.ans[G.r],res:G.res[G.r],secret:G.secret&&G.secret[G.r]||null});
 function clientBind(conn){if(NET.host){netAll({t:'deny',why:'المضيف قفل الغرفة'});NET.conns=[];NET.inLobby=false}NET.host=false;NET.hostConn=conn;conn.on('data',clientMsg);conn.on('close',()=>{if(NET.hostConn===conn){NET.hostConn=null;toast('الاتصال بالمضيف اتقطع');if(!(G&&G.done))home()}});
-  conn.send({t:'hello',ph:myPh(),name:P.name,avatar:P.avatar,id:P.id,cats:((P.own||{}).cat||[]).slice(0,40)});conn.send(wordsPack());NET.lobby=[];clientLobby()}
+  conn.send({t:'hello',ph:myPhS(),name:P.name,avatar:P.avatar,id:P.id,cats:((P.own||{}).cat||[]).slice(0,40)});conn.send(wordsPack());NET.lobby=[];clientLobby()}
 function clientMsg(d){if(!d||typeof d!=='object')return;/* لو الضيف خرج من الغرفة خلاص، ميتسحبش لماتش جديد من اتصال قديم لسه مفتوح */if(!NET.hostConn&&/start$/.test(String(d.t||'')))return;if(oaNet(d))return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   if(d.t==='chfin'){const meI=(CH&&CH.par&&CH.par.meI)||1;return chShowFin(d.res||[],meI)}
   if(wdNet(d))return;
@@ -2956,19 +2959,19 @@ function lobby(){if(NET.bt)return btLobby();
 }
 function hostStart(){/* لعبة جديدة: ننضّف بواقي الماتش اللي فات (نتيجة سلسلة متأخرة، تايمرز) عشان متظهرش فجأة */try{if(CH&&CH.par)CH=null;NET.chres=null}catch(e){}
   if(!NET.lobby.length)return;
-  if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPh():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
+  if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   /* قدام لاعب عشوائي: مستوى الأسئلة بيتنوع (أغلبه صعب، وساعات أسطوري أو متوسط أو سهل) بدل ما يبقى دايمًا مستواك المحفوظ */
   if(NET.rm&&NET.host){const d0=P.set.diff,r=Math.random();P.set.diff=r<.45?'hard':r<.67?'mid':r<.82?'legend':r<.95?'easy':'beg';setTimeout(()=>{P.set.diff=d0;save()},50)}
   if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
   if(DUG[P.set.omode])return duStart(P.set.omode,'online');
   if(P.set.omode==='wd')return wdDuelStart(true);
-  if(DUELK.includes(P.set.omode)){NET.inLobby=false;NET.pendSc=rnd(SCN).id;addRecent(NET.lobby);const pl=G0players();NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'sbstart',players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPh():(p.ph||'')})),you:i,total:P.set.omode==='rescue'?14:SBN,kind:P.set.omode,sc:NET.pendSc})}catch(e){}});return sbStart(true)}
+  if(DUELK.includes(P.set.omode)){NET.inLobby=false;NET.pendSc=rnd(SCN).id;addRecent(NET.lobby);const pl=G0players();NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'sbstart',players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||'')})),you:i,total:P.set.omode==='rescue'?14:SBN,kind:P.set.omode,sc:NET.pendSc})}catch(e){}});return sbStart(true)}
   XCAT=new Set((NET.lobby||[]).flatMap(p=>p.cats||[]));let cs;try{cs=P.set.omode==='oneb'?oneBoard(oneCat()):resolveCats()}finally{XCAT=null}const time=resolveTime(cs),rounds=P.set.rounds,rc=(P.set.omode==='rmix'||P.set.omode==='oneb'||(P.set.catMode==='random'&&['classic','uniq'].includes(P.set.omode||'classic')))?(()=>{const a=[cs];for(let k=1;k<rounds;k++){XCAT=new Set((NET.lobby||[]).flatMap(p=>p.cats||[]));try{a.push(P.set.omode==='oneb'||P.set.catMode==='random'?mixCats(a[k-1]):cs.slice())}finally{XCAT=null}}return a})():null,rmx=rc&&(P.set.omode==='rmix'||P.set.omode==='oneb')?rc.map(c=>{const m=mixLetters(c);c.forEach(x=>{try{useMark(x,m[x])}catch(e){}});return m}):null,letters=rmx?rmx.map((m,k)=>m[rc[k][0]]):pickLetters(rounds);
   const players=[{name:P.name,avatar:P.avatar,photo:P.photo,me:true}].concat(NET.lobby.map(p=>({...p})));
   NET.inLobby=false;addRecent(NET.lobby);
   G={mode:'online',uniq:P.set.omode==='uniq',secretOff:P.set.secret!==true,mix:rmx,rc,players,cats:cs,time,rounds,letters,r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,nt:!!P.set.notime};
   const custom=[...new Set((rc||[cs]).flat())].filter(c=>P.customCats.some(x=>x.id===c)).map(c=>({id:c,name:catOf(c).name}));
-  NET.conns.forEach(c=>{const i=players.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'start',players:players.map((p,j)=>({name:p.name,avatar:p.avatar,id:j?p.id:P.id,ph:j?(p.ph||''):myPh()})),cats:cs,custom,time,rounds,letters,mix:rmx,rc,you:i,uniq:G.uniq,nt:G.nt})}catch(e){}});
+  NET.conns.forEach(c=>{const i=players.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'start',players:players.map((p,j)=>({name:p.name,avatar:p.avatar,id:j?p.id:P.id,ph:j?(p.ph||''):myPhS()})),cats:cs,custom,time,rounds,letters,mix:rmx,rc,you:i,uniq:G.uniq,nt:G.nt})}catch(e){}});
   nextRound();
 }
 function clientLobby(){
@@ -3288,7 +3291,7 @@ function chParEnd(){markPlayed();bump('chainGames');maxSt('chainBest',CH.chain);
   if(CH.par.host){NET.chres=NET.chres||{};NET.chres[0]=me;chCheck()}else netSend({t:'chres',chain:CH.chain,score:CH.score})}
 function chGot(conn,d){if(!CH||!CH.par)return;const i=(G0players().findIndex(p=>p.cid===conn.peer));if(i<1)return;const pl=G0players()[i];NET.chres=NET.chres||{};NET.chres[i]={name:pl.name,avatar:pl.avatar,id:pl.id||'',ph:pl.ph||pl.photo||'',chain:Math.max(0,Math.min(999,+d.chain||0)),score:Math.max(0,Math.min(99999,+d.score||0))};chCheck()}
 function chCheck(){if(!CH||!CH.par||!CH.par.host||!NET.chres||!NET.chres[0])return;const pl=G0players();const need=pl.map((p,i)=>i).filter(i=>i===0||NET.conns.some(c=>c.peer===pl[i].cid));if(need.some(i=>!NET.chres[i]))return;
-  const rows=need.map(i=>NET.chres[i]);netAll({t:'chfin',res:rows.map((r,j)=>({name:r.name,avatar:r.avatar,id:j===0?P.id:(r.id||''),ph:j===0?myPh():(phOk(r.ph)?r.ph:''),chain:r.chain,score:r.score}))});chShowFin(rows.map((r,j)=>j===0?{...r,id:P.id}:r),0)}
+  const rows=need.map(i=>NET.chres[i]);netAll({t:'chfin',res:rows.map((r,j)=>({name:r.name,avatar:r.avatar,id:j===0?P.id:(r.id||''),ph:j===0?myPhS():(phOk(r.ph)?r.ph:''),chain:r.chain,score:r.score}))});chShowFin(rows.map((r,j)=>j===0?{...r,id:P.id}:r),0)}
 function chShowFin(rows,meI){rows=rows.map((r,j)=>j===meI?{name:P.name,avatar:P.avatar,photo:P.photo||'',id:P.id,me:true,chain:+r.chain||0,score:+r.score||0}:{name:str(r.name,18),avatar:str(r.avatar,8),id:fidOk(r.id)?r.id:'',ph:phOk(r.ph)?r.ph:'',chain:+r.chain||0,score:+r.score||0});const cmp=chCompare(rows,meI);if(cmp.won){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak);addCoins(20)}else{P.losses++;P.streak=0}P.games++;P.history.unshift({d:today(),m:'chain',o:cmp.won?'win':'loss',s:rows[meI].chain,vs:rows.filter((r,i)=>i!==meI).map(r=>r.name).join('، ')});P.history=P.history.slice(0,40);
   rows.forEach((r,i)=>{const pl=(NET.host?G0players():NET.lobby)[i];if(i!==meI&&pl&&pl.id)h2hAdd(pl.id,rows[meI].chain>r.chain?'w':rows[meI].chain<r.chain?'l':'d')});save();
   show(`<div class="card center"><h2>🔗 نتيجة السلسلة</h2>${cmp.html}<div class="grid2" style="margin-top:12px">${NET.host?'<button class="btn y" data-act="lobbyback">جولة جديدة</button>':''}<button class="btn g" data-act="leave">خروج</button></div></div>`,'chfin')}
@@ -3899,16 +3902,18 @@ function friends(){
 /* ====== التنويع الذكي: كل حرف وخانة وسؤال (خانة+حرف) ليه «عمر» من آخر مرة اتسأل،
    واللي بقاله فترة أطول أو عمره ما اتسأل فرصته أكبر بكتير (وزن = (العمر+1)^1.5) ====== */
 function FRm(){if(!P.frs||typeof P.frs!=='object'||!P.frs.L){P.frs={n:0,L:{},C:{},Q:{}};try{const m=JSON.parse(localStorage.getItem('sic_frs')||'null');if(m&&m.L&&m.Q&&m.n>0)P.frs=m}catch(e){}}return P.frs}
-function freshW(map,k){const t=map[k];const age=t==null?3000:FRm().n-t;return Math.pow(Math.max(0,Math.min(age,3000))+1,1.5)}
+/* اللي عمره ما اتسأل بياخد وزن عادي (زي سؤال اتسأل من 400 سؤال) مش أكبر وزن خالص:
+   قبل كده أي خانة جديدة (زي الأمراض) كانت بتكسح وتيجي كل شوية لأن كل حروفها «جديدة» */
+function freshW(map,k){const t=map[k];const age=t==null?400:FRm().n-t;return Math.pow(Math.max(0,Math.min(age,3000))+1,1.5)}
 const BRANDF=new Set(['brand','carbrand','techbrand','fashbrand','foodbrand']),PLACEF=new Set(['country','capital','city','egplace']);
 const famNear=c=>{const f=FRm();return (BRANDF.has(c)&&f.bf!=null&&f.n-f.bf<3)||(PLACEF.has(c)&&f.pf!=null&&f.n-f.pf<2)};
-const wL=l=>freshW(FRm().L,l),wC=c=>freshW(FRm().C,c)*(famNear(c)?0.01:1)*(c==='movie'||c==='book'?.7:1)*(c==='tool'?.45:1),/* الأفلام والكتب صعبين: بيتسألوا أقل بـ30% */wQ=(c,l)=>Math.pow(freshW(FRm().Q,c+'|'+l),2);/* تربيع: السؤال اللي اتسأل قريب فرصته شبه صفر لحد ما الأقدم منه يخلص */
+const wL=l=>freshW(FRm().L,l)*(FRm().ll===l?.02:1),wC=c=>freshW(FRm().C,c)*(FRm().lc===cbase(c)?.02:1)*(famNear(c)?0.01:1)*(c==='movie'||c==='book'?.7:1)*(c==='tool'?.45:1),/* الأفلام والكتب صعبين: بيتسألوا أقل بـ30% */wQ=(c,l)=>Math.pow(freshW(FRm().Q,c+'|'+l),2);/* تربيع: السؤال اللي اتسأل قريب فرصته شبه صفر لحد ما الأقدم منه يخلص */
 function freshPick(arr,wf){if(!arr||!arr.length)return undefined;const w=arr.map(x=>Math.max(1e-6,wf(x)||0));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
 function freshOrder(arr,wf){const a=arr.slice(),out=[];while(a.length){const x=freshPick(a,wf);out.push(x);a.splice(a.indexOf(x),1)}return out}
 /* «اتسأل قريب»: نفس الخانة والحرف، أو خانة شبهها بنفس الحرف في نفس الجيم (ماركة موبايل وماركة تجارية بحرف واحد = نفس الإجابة) */
 function qRecent(c,L){c=cbase(c);const f=FRm(),t=f.Q[c+'|'+L];if(t!=null&&f.n-t<2500)return true;try{for(const g of CCLASH){if(!g.includes(c))continue;for(const x of g){if(x===c)continue;const u=f.Q[x+'|'+L];if(u!=null&&f.n-u<30)return true}}}catch(e){}return false}
 const noClash=l=>{const o=[];for(const c of l)if(!o.some(x=>catClash(x,c)))o.push(c);return o.length>=6?o:l};
-function useMark(c,L){if(c)c=cbase(c);const f=FRm();f.n++;if(BRANDF.has(c))f.bf=f.n;if(PLACEF.has(c))f.pf=f.n;if(L)f.L[L]=f.n;if(c)f.C[c]=f.n;if(c&&L){f.Q[c+'|'+L]=f.n;const ks=Object.keys(f.Q);if(ks.length>4000)ks.sort((a,b)=>f.Q[a]-f.Q[b]).slice(0,ks.length-3500).forEach(k=>delete f.Q[k])}if(f.n%10===0)try{localStorage.setItem('sic_frs',JSON.stringify(f))}catch(e){}}
+function useMark(c,L){if(c)c=cbase(c);const f=FRm();f.n++;if(c)f.lc=c;if(L)f.ll=L;if(BRANDF.has(c))f.bf=f.n;if(PLACEF.has(c))f.pf=f.n;if(L)f.L[L]=f.n;if(c)f.C[c]=f.n;if(c&&L){f.Q[c+'|'+L]=f.n;const ks=Object.keys(f.Q);if(ks.length>4000)ks.sort((a,b)=>f.Q[a]-f.Q[b]).slice(0,ks.length-3500).forEach(k=>delete f.Q[k])}if(f.n%10===0)try{localStorage.setItem('sic_frs',JSON.stringify(f))}catch(e){}}
 /* حروف الجيم العادي: «شنطة» فيها كل الحروف بترتيب عشوائي، وكل جيم بيسحب منها لحد ما تخلص وبعدين تتملي تاني.
    كده كل حرف لازم ييجي مرة قبل ما أي حرف يتكرر (قبل كده حروف زي الميم كانت بتستخدم كتير في الألعاب السريعة فكانت بتتأخر هنا) */
 function freshLetters(n,pool){const out=[];if(!Array.isArray(P.lbag))P.lbag=[];
@@ -5232,7 +5237,7 @@ function gxStart(online,ex){const kind=ex?ex.kind:(P.set.gxk||'xo'),diff=ex?ex.d
   else{const b=makeBots(1,diff)[0];players=[me,{name:b.name,avatar:b.avatar,bot:true,acc:b.acc}]}
   GX={kind,n:GXK[kind].n,diff,T,online:!!online,local,host:online?NET.host:true,players,meI,cells:ex?ex.cells:gxBoard(kind,diff),turn:ex?ex.first:(Math.random()<.5?0:1),phase:'pick',sel:-1,win:null,line:null,id:Date.now()};
   GX.lines=gxLines(GX.n);
-  if(online&&NET.host&&!ex){GX.xo=P.eq.xo||'classic';NET.inLobby=false;addRecent(NET.lobby);NET.conns.forEach(c=>{if(c.peer!==GX.players[1].cid)return;try{c.send({t:'gxstart',kind,diff,T,cells:GX.cells.map(x=>({c:x.c,L:x.L})),first:GX.turn,xo:P.eq.xo||'classic',you:1,players:GX.players.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPh():(p.ph||"")}))})}catch(e){}})}
+  if(online&&NET.host&&!ex){GX.xo=P.eq.xo||'classic';NET.inLobby=false;addRecent(NET.lobby);NET.conns.forEach(c=>{if(c.peer!==GX.players[1].cid)return;try{c.send({t:'gxstart',kind,diff,T,cells:GX.cells.map(x=>({c:x.c,L:x.L})),first:GX.turn,xo:P.eq.xo||'classic',you:1,players:GX.players.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||"")}))})}catch(e){}})}
   bump(kind==='xo'?'xoGames':'bingoGames');save();gxDraw(true);gxTurn(true)}
 /* اللاعب اللي عليه الدور بيلعب من الموبايل ده؟ */
 const gxHere=()=>{if(!GX)return false;const p=GX.players[GX.turn];return GX.online?GX.turn===GX.meI:!p.bot};
@@ -5430,11 +5435,11 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===4?x:null}
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===5?x:null}
 function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===4)return P.winfo[k];
+async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===5)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=4;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=5;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -5443,16 +5448,18 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
   const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
   // المساعد الذكي ومصادر المعرفة بيشتغلوا مع بعض في نفس الوقت، واللي يرد بمعلومة كويسة الأول بيكسب
   const aiP=(async()=>{try{const a=await aiAsk(`عرّفني على «${w}» (المقصود بيها «${cn}») في جملتين قصيرين بالعامية المصرية: أول جملة إيه هي بالظبط، وتاني جملة معلومة مفيدة أو طريفة عنها${/(ولد|بنت)/.test(cn)?' (لو اسم: معناه وأصله)':''}. ركّز على معنى «${cn}» بس، من غير مقدمة ولا آيات ولا كلام عام. لو مش متأكد من المعلومة متألفش، قول المعنى العام المؤكد بس.`);const t=clean(a);if(t&&t.length>15&&!/(خلصت أسئلتك|مفيش إجابة|مش لاقي|مش عارف|لا أعرف|معنديش)/.test(t))return{t:t.slice(0,300),s:'المساعد الذكي 🌟'}}catch(e){}return null})();
-  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,8),nv=vars.map(x=>norm(x));
+  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
   // الكلمة لازم تكون هي موضوع الصفحة (أو تحويلة ليها)، ونفضّل الصفحة اللي كلامها من نوع الخانة (حيوان/بلد/أكلة…)
   const isPlaceCat=/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn),nameCat=['boy','girl'].includes(d)||/(اسم ولد|اسم بنت)/.test(cn),hit0=t=>/اسم/.test(norm(t))&&/(علم|مؤنث|مذكر|بنات|اولاد|ذكور|اناث|شخصي)/.test(norm(t)),hit=t=>nameCat?hit0(t):hints.some(h=>norm(t).includes(norm(h)))||(cn&&norm(t).includes(norm(cn.replace(/^(اسم|نوع|شيء)\s+/,''))));
+  const plHit=t=>/(مدينه|محافظه|دوله|عاصمه|بلده|قريه|تقع|منطقه|ولايه|اقليم|مركز|جزيره|سكان|نسمه)/.test(norm(t));
   const pick=(q)=>{const pages=(q||{}).pages||{},rd=new Set(((q||{}).redirects||[]).filter(r=>nv.includes(norm(r.from))).map(r=>norm(r.to)));
     const ps=Object.values(pages).filter(pg=>{if('missing' in pg||!pg.extract)return false;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));return(nv.includes(t)||rd.has(norm(pg.title)))&&!/(قد يشير|قد يقصد|قد تعني|يمكن ان يشير|صفحه توضيح|ما يلي)/.test(norm(pg.extract.slice(0,220)))});
-    const good=ps.find(pg=>hit(pg.extract))||(!nameCat&&(!hints.length||isPlaceCat)?ps[0]:null);if(!good)return null;return tidy(good.extract)};
+    /* الأماكن: لازم الصفحة تتكلم عن مكان فعلًا (واسط المدينة مش «الواسط» عمود الخيمة) */
+    const good=ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;return tidy(good.extract)};
   const wkP=(async()=>{
     const tries=[['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']].map(([host,src])=>wiki('action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exchars=700&exlimit=10&titles='+encodeURIComponent(vars.join('|')),7000,host).then(j=>{const t=pick(j.query);return t?{t,s:src}:null}).catch(()=>null));
     const wdd=Promise.all([w,bare].filter((x,i,a)=>a.indexOf(x)===i).map(s=>wiki('action=wbsearchentities&language=ar&uselang=ar&type=item&limit=12&search='+encodeURIComponent(s),6000,'www.wikidata.org').catch(()=>({})))).then(js=>{const it=js.flatMap(j=>j.search||[]).filter(x=>x.description&&/[\u0600-\u06FF]/.test(x.description)&&nv.includes(norm(String(x.label||'')))&&!(nameCat?/(صفحة توضيح|عائلة|لقب)/:/(صفحة توضيح|اسم علم|عائلة|لقب)/).test(x.description));
-      const g=it.find(x=>hit(x.description))||(isPlaceCat?it[0]:null);return g?{t:`«${w}»: ${clean(g.description)}.`,s:'ويكي بيانات'}:null}).catch(()=>null);
+      const g=it.find(x=>hit(x.description)&&(!isPlaceCat||plHit(x.description)))||(isPlaceCat?it.find(x=>plHit(x.description)):null);return g?{t:`«${w}»: ${clean(g.description)}.`,s:'ويكي بيانات'}:null}).catch(()=>null);
     const [a,b,c2]=await Promise.all([...tries,wdd]);return a||b||c2})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr&&!nameCat?2500:9000))]);
   if(ar||wr)return keepIt(ar||wr);
@@ -6174,7 +6181,7 @@ function wdDuelRound(ex){if(!WDD)return;
   if(ex){WDD.rnd=ex.rnd;WDD.sc=ex.sc;WDD.first=ex.first;WDD.over=false}else{WDD.rnd++;if(WDD.rnd>1)WDD.first=1-WDD.first}
   const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick(1);
   WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:8,keys:{},done:false,win:false,rev:{},more:true,duel:1,turn:WDD.first};
-  if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map((p,j)=>({name:p.name,avatar:p.avatar,id:j===0?P.id:(p.id||''),ph:j===0?myPh():(p.ph||p.photo||'')}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
+  if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map((p,j)=>({name:p.name,avatar:p.avatar,id:j===0?P.id:(p.id||''),ph:j===0?myPhS():(p.ph||p.photo||'')}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
   wdDraw(true);setTimeout(()=>toast('🎯 الجولة '+WDD.rnd+' · '+(WDD.online&&WD.turn===WDD.meI?'الدور عليك':'الدور على '+WDD.pl[WD.turn].name)),350)}
 function wdDuelBar(){const P2=WDD.pl;return`<div class="wddb">${P2.map((p,i)=>`<div class="wddp p${i} ${!WD.done&&WD.turn===i?'on':''}"><span class="av s">${avP(p)}</span><b>${esc(WDD.online&&i===WDD.meI?p.name+' (إنت)':p.name)}</b><em>${WDD.sc[i]}</em></div>`).join('<span class="wddv">VS</span>')}</div>
   <div class="wddr">الجولة ${WDD.rnd} من ${WDD.R}${!WD.done?` · ${WDD.online&&WD.turn!==WDD.meI?'⏳ دور '+esc(P2[WD.turn].name):(WDD.online?'✍️ الدور عليك':'✍️ الدور على '+esc(P2[WD.turn].name))}`:''}</div>`}
@@ -6368,7 +6375,7 @@ function duStart(g,how,ex){if(!DUG[g])return;stopTimers();duStop();const me={nam
   else{const n2=str(P.set.gxp2||'',16)||'صاحبك';players=[me,{name:n2,avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂',local:true}]}
   DU={g,local:how==='local',online:how==='online',host:ex?false:true,meI,players,sc:[0,0],used:new Set(),id:Date.now(),over:false,R:NET.rm?1+Math.floor(Math.random()*3):duRounds()};
   if(DU.host){if(g==='tug'){DU.phase='play';DU.qs=Array.from({length:60},()=>duQ(5));DU.pos=0;DU.cnt=[0,0];DU.end=Date.now()+DUT*1000;DU.qi=[0,0];DU.tp=0;DU.t0=Date.now();if(DU.local)DU.tdl=Date.now()+12000}else{DU.r=0;DU.phase='';}
-    if(DU.online)duSend({t:'dustart',g,you:1,players:players.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPh():(p.ph||"")})),qs:DU.qs||null,id:DU.id});
+    if(DU.online)duSend({t:'dustart',g,you:1,players:players.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||"")})),qs:DU.qs||null,id:DU.id});
     bump(g==='tug'?'tugGames':'aucGames');
     /* المزاد كمان محتاج العدّاد عند صاحب الغرفة: من غيره الوقت كان واقف عنده ومحدش بيخسر لما وقته يخلص */
     if(g==='auction'){duAuRound();duLoop()}else{duSync();duLoop()}}
