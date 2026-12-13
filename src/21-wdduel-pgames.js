@@ -1,7 +1,7 @@
 function wdDuelRound(ex){if(!WDD)return;
   if(ex){WDD.rnd=ex.rnd;WDD.sc=ex.sc;WDD.first=ex.first;WDD.over=false}else{WDD.rnd++;if(WDD.rnd>1)WDD.first=1-WDD.first}
   const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick(1);
-  WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:8,keys:{},done:false,win:false,rev:{},more:true,duel:1,turn:WDD.first};
+  WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:16,keys:{},done:false,win:false,rev:{},more:true,duel:1,turn:WDD.first,tn:0,tdl:Date.now()+WDTT};
   if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map((p,j)=>({name:p.name,avatar:p.avatar,id:j===0?P.id:(p.id||''),ph:j===0?myPhS():(p.ph||p.photo||'')}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
   wdDraw(true);setTimeout(()=>toast('🎯 الجولة '+WDD.rnd+' · '+(WDD.online&&WD.turn===WDD.meI?'الدور عليك':'الدور على '+WDD.pl[WD.turn].name)),350)}
 function wdDuelBar(){const P2=WDD.pl;return`<div class="wddb">${P2.map((p,i)=>`<div class="wddp p${i} ${!WD.done&&WD.turn===i?'on':''}"><span class="av s">${avP(p)}</span><b>${esc(WDD.online&&i===WDD.meI?p.name+' (إنت)':p.name)}</b><em>${WDD.sc[i]}</em></div>`).join('<span class="wddv">VS</span>')}</div>
@@ -20,6 +20,8 @@ function wdDuelAward(){const s=WDD.sc,mine=WDD.online?WDD.meI:0,won=s[mine]>s[1-
 function wdNet(d){if(!d||typeof d!=='object'||!String(d.t||'').startsWith('wd'))return false;if(d.t==='wdrdy'){if(WDD&&WDD.online&&WDD.host&&!WDD.over&&WD&&WD.done){toast('✋ صاحبك جاهز');wdDuelRound()}return true}
   if(d.t==='wdstart'){const c=str(d.c,30),w=str(d.w,30);if(!CATS.some(x=>x.id===c)||!w)return true;const ex={c,w,first:+d.first?1:0,rnd:Math.max(1,+d.rnd||1),R:[3,5].includes(+d.R)?+d.R:3,sc:[+(d.sc||[])[0]||0,+(d.sc||[])[1]||0],you:1,players:(d.players||[]).slice(0,2).map((p,j)=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(String(p.id||''))?p.id:'',me:j===(+d.you||1),photo:j===(+d.you||1)?(P.photo||''):(phOk(p.ph)?p.ph:'')}))};
     if(ex.players.length<2)return true;if(!WDD||!WDD.online||ex.rnd===1)wdDuelStart(true,ex);else wdDuelRound(ex);return true}
+  if(d.t==='wdpass'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&WD.turn!==WDD.meI)wdPass(1,d.tn);return true}
+  if(d.t==='wdhint'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&!WD.hinted){const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length===WD.n)wdHintApply(g)}return true}
   if(d.t==='wdg'){if(!WD||!WD.duel||!WDD||!WDD.online||WD.done||WD.turn===WDD.meI)return true;const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length!==WD.n)return true;WD.cur=g;WD.remote=1;wdSubmit();WD.remote=0;return true}
   return true}
 function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
@@ -29,7 +31,7 @@ function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" 
   ${G2('wdduel','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','مبارزة على نفس اللوحة','#6366f1')}${G2('btgo','',BTSVG,'بلوتوث','كل واحد من موبايله','#2563eb')}</div>`,'lochub')}
 
 (function(){try{const M=id=>MODES.find(m=>m.id===id),ad=(id,a)=>{const m=M(id);if(m)a.forEach(r=>{if(!m.rules.includes(r))m.rules.push(r)})};
- ad('wd',['👥 مبارزة: تقدر تلعب ضد صاحبك على نفس الموبايل أو أونلاين. نفس الكلمة ليكم، وكل واحد يخمّن في دوره على نفس اللوحة (8 محاولات)، واللي يحلّها الأول ياخد الجولة. المبارزة 3 أو 5 جولات، ومن غير أدوات مساعدة.']);
+ ad('wd',['👥 مبارزة: تقدر تلعب ضد صاحبك على نفس الموبايل أو أونلاين. نفس الكلمة ليكم، وكل واحد يخمّن في دوره على نفس اللوحة (16 محاولة، و40 ثانية لكل دور، وبعد 4 محاولات غلط يتفتح تلميح بنفسجي من الكمبيوتر)، واللي يحلّها الأول ياخد الجولة. المبارزة 3 أو 5 جولات، ومن غير أدوات مساعدة.']);
  ad('local',['🎮 من «العب ← على نفس الموبايل» تلاقي كل الألعاب اللي ينفع تلعبوها سوا: أتوبيس كومبليت، فرق 2 ضد 2، الجيم العشوائي، صفّها!، ومبارزة حزّر فزّر.']);
  ad('mix',['👥 تقدر تلعب الجيم العشوائي مع صحابك على نفس الموبايل: اختار «صحابي على نفس الموبايل» واكتبوا أساميكم.']);
  KB.unshift([['مبارزه','حزر فزر صاحبي','حزر فزر اونلاين','ضد صاحبي'],'🧩 في حزّر فزّر دوس «ضد صاحبك هنا» تلعبوا على نفس الموبايل، أو «ضد صاحبك أونلاين». نفس الكلمة ليكم وكل واحد يخمّن في دوره، واللي يحلّها الأول ياخد الجولة.',['🧩 حزّر فزّر','wordle']],

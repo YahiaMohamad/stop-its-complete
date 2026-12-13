@@ -611,3 +611,13 @@ main{overflow-x:clip}
 .avtab .ssec{padding:12px;border-radius:22px;background:linear-gradient(170deg,#1b1233,#0f0a1f);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .avtab .ssh small{color:#c4b5fd;opacity:1}
 #qi.rvl{background:#fff7d6;border-color:#f5b800;box-shadow:0 0 0 4px rgba(245,184,0,.35);font-weight:800;color:#1a1033}
+
+.wdt.p .wdb{background:linear-gradient(#a78bfa,#7c3aed);color:#fff;border-color:#6d28d9}
+.wdk.p{background:#8b5cf6;color:#fff}
+.wdr.wdhr{opacity:.95;outline:2px dashed #a78bfa;outline-offset:3px;border-radius:12px}
+.wdtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 4px 8px}
+.wdtm{font-weight:800;background:#fff3d6;border-radius:999px;padding:4px 12px;min-width:64px;text-align:center}
+.wdtm.low{background:#fee2e2;color:#b91c1c}
+.wdhint{border:0;border-radius:999px;padding:7px 14px;font-weight:800;background:linear-gradient(#a78bfa,#7c3aed);color:#fff;font-family:inherit}
+.wdhint[disabled]{opacity:.45}
+.wdhu{font-size:13px;color:#6b7280}

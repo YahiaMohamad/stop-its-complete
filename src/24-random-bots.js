@@ -120,7 +120,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     const isT=x=>wdLetters(x).map(wdEq).join('')===tgt;
     if(isT(w)&&(r===0?Math.random()<.97:r===1?Math.random()<.85:r===2?Math.random()<.45:false)){const alt=pool.filter(x=>!isT(x)),alt2=lst0.filter(x=>fresh(x)&&!isT(x));if(alt.length||alt2.length)w=rnd(alt.length?alt:alt2)}
     return wdLetters(w)};
-  B.wdOn=()=>{let k0='';loop(()=>{if(!WD||!WD.duel||!WDD||!WDD.online||WD.done)return;const me=1-WDD.meI;if(WD.turn!==me)return;const key=WDD.rnd+':'+WD.rows.length+':'+WD.w;if(k0===key)return;k0=key;
+  B.wdOn=()=>{let k0='';loop(()=>{if(!WD||!WD.duel||!WDD||!WDD.online||WD.done)return;const me=1-WDD.meI;if(WD.turn!==me)return;const key=WDD.rnd+':'+WD.rows.length+':'+(WD.tn||0)+':'+WD.w;if(k0===key)return;k0=key;
     const g=B.wdGuess(),rn=WD.rows.length;later(()=>{if(WD&&!WD.done&&WD.turn===me&&WD.rows.length===rn)say({t:'wdg',g})},(3800+Math.random()*7500+rn*800)*o.spd)})};
   return B}
 
