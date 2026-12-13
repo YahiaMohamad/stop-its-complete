@@ -2954,6 +2954,13 @@ async function createRoom(){
   if(NET.bt||NET.rm||!NET.host||!NET.inLobby){NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}btOff();NET.rm=null;
   NET.host=true;NET.inLobby=true;NET.hostConn=null;lobby();
 }
+/* إعدادات الغرفة للألعاب اللي بخانة واحدة (حزّر فزّر، لوحة وسباق الماراثون): عشوائي كامل، أو تختار الخانة بنفسك (وعدد الجولات في حزّر فزّر) */
+var CHC='';const CHM=['wd','one','oneb'];
+const chCats=m=>m==='wd'?dictCats().filter(c=>WDC.includes(c)):dictCats();
+function chSetHTML(){const m=P.set.omode;if(!CHM.includes(m))return'';const c=(P.set.chc||{})[m]||'',ok=c&&chCats(m).includes(c);
+  return`<div class="card small"><b>الخانة:</b><div class="chips" style="margin-top:6px"><button class="chip ${ok?'':'on'}" data-act="chcset" data-arg="">🎲 عشوائي كامل</button><button class="chip ${ok?'on':''}" data-act="chcpick">📌 ${ok?esc(catOf(c).name):'اختار خانة'}</button></div>
+   ${m==='wd'?`<b style="display:block;margin-top:8px">الجولات:</b><div class="chips" style="margin-top:6px">${ok?'':`<button class="chip ${P.set.wdrR!==false?'on':''}" data-act="wdrset" data-arg="r">🎲 عشوائي</button>`}${[1,3,5].map(n=>`<button class="chip ${(ok||P.set.wdrR===false)&&+P.set.wdr===n?'on':''}" data-act="wdrset" data-arg="${n}">${n}</button>`).join('')}</div>`:''}
+   <p class="mute" style="margin:6px 0 0">${ok?'كل الجولات هتبقى في خانة «'+esc(catOf(c).name)+'» والحرف/الكلمة عشوائي':'الخانة'+(m==='wd'?' وعدد الجولات بيتختاروا':' بتتختار')+' عشوائي'}</p></div>`}
 function lobby(){if(NET.bt)return btLobby();
   const msg=`تعالى العب معايا Stop! It's Complete 🛑✅\nافتح اللعبة ← أونلاين ← ادخل غرفة، والكود: ${shortId()}`;
   const s=P.set;
@@ -2963,7 +2970,7 @@ function lobby(){if(NET.bt)return btLobby();
    <ul class="lb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b><span class="dot on"></span></li>`).join('')}</ul>
    ${NET.lobby.length?'':'<p class="small mute">مستنيين حد يدخل بالكود…</p>'}
    ${P.fr.length?`<h3 style="margin:12px 0 6px">ادعي صاحب</h3><div class="chips">${P.fr.map((f,i)=>`<button class="chip" data-act="invite" data-arg="${i}">⚔ ${esc(f.name)}</button>`).join('')}</div>`:''}</div>
-  <div class="card small"><b>الإعدادات:</b> ${MODEN[P.set.omode||'classic']} · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>
+  ${CHM.includes(P.set.omode)?`<div class="card small"><b>اللعبة:</b> ${MODEN[P.set.omode]}</div>`+chSetHTML():`<div class="card small"><b>الإعدادات:</b> ${MODEN[P.set.omode||'classic']} · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>`}
   <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ المباراة</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');
   netUI();
 }
@@ -2971,6 +2978,7 @@ function hostStart(){/* لعبة جديدة: ننضّف بواقي الماتش 
   if(!NET.lobby.length)return;
   if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   /* قدام لاعب عشوائي: مستوى الأسئلة بيتنوع (أغلبه صعب، وساعات أسطوري أو متوسط أو سهل) بدل ما يبقى دايمًا مستواك المحفوظ */
+  {const m=P.set.omode,c=(P.set.chc||{})[m]||'';CHC=!NET.rm&&CHM.includes(m)&&c&&chCats(m).includes(c)?c:'';if(m==='wd'&&!NET.rm&&!CHC&&P.set.wdrR!==false){const w0=P.set.wdr;P.set.wdr=rnd([1,3,3,5]);setTimeout(()=>{P.set.wdr=w0;save()},50)}}
   if(NET.rm&&NET.host){const d0=P.set.diff,r=Math.random();P.set.diff=r<.45?'hard':r<.67?'mid':r<.82?'legend':r<.95?'easy':'beg';setTimeout(()=>{P.set.diff=d0;save()},50)}
   if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
   if(DUG[P.set.omode])return duStart(P.set.omode,'online');
@@ -3976,7 +3984,7 @@ const h2hTxt=id=>{h2hSync(id);const h=(P.h2h||{})[id];if(!h||!(h.w+h.l+h.d))retu
 /* ====== معركة السرعة ====== */
 let SB=null;
 const SBN=10,DUELK=['speed','rescue','mix','one'];
-function oneCat(){const rec=(P.oneRec||[]);let best='animal',bn=0;for(let t=0;t<70;t++){const c=freshPick(dictCats(),wC);if(t<50&&rec.includes(c))continue;const n=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=4).length;if(n>=SBN+2){best=c;break}if(n>bn){bn=n;best=c}}
+function oneCat(){if(CHC&&NET.host&&(NET.conns||[]).length&&['one','oneb'].includes(P.set.omode)&&catOf(CHC)&&catOf(CHC).d)return CHC;const rec=(P.oneRec||[]);let best='animal',bn=0;for(let t=0;t<70;t++){const c=freshPick(dictCats(),wC);if(t<50&&rec.includes(c))continue;const n=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=4).length;if(n>=SBN+2){best=c;break}if(n>bn){bn=n;best=c}}
   P.oneRec=[best].concat(rec.filter(x=>x!==best)).slice(0,10);return best}
 function oneQ(){const c=SB.oc||'animal',ul=SB.ul||(SB.ul=new Set());for(const k of [4,2,1]){const ls=LETTERS.filter(l=>!ul.has(l)&&wordsFor(c,l).length>=k&&(k<4||!HARD.includes(l)));if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));ul.add(L);return{c,L}}}return{c,L:rnd(LETTERS)}}
 const oneName=c=>'🏃 ماراثون «'+((catOf(c)||{}).name||'')+'»';
@@ -4920,6 +4928,11 @@ function friendPick(kind){if(!MODEN[kind])return;
   P.fr.forEach(async f=>{const r=await probeFriend(f);if(!r)return;FPRES[f.id]={st:r.st,t:Date.now()};if(r.st!=='off')f.seen=Date.now();const el=d.querySelector(`[data-pp="${f.id}"]`);if(el)el.innerHTML=presTxt(f)});
   netAskNotif()}
 Object.assign(A,{fpick:k=>friendPick(k)});
+Object.assign(A,{chcset:c=>{const m=P.set.omode;P.set.chc=P.set.chc||{};P.set.chc[m]=c&&chCats(m).includes(c)?c:'';if(m==='wd'&&!P.set.chc[m])P.set.wdrR=true;save();if(SCR==='lobby')lobby()},
+  wdrset:n=>{if(n==='r'){P.set.wdrR=true}else{P.set.wdr=[1,3,5].includes(+n)?+n:3;P.set.wdrR=false}save();if(SCR==='lobby')lobby()},
+  chcpick:()=>{const m=P.set.omode,d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card"><h3>📌 اختار الخانة</h3><div class="chips" style="max-height:55vh;overflow:auto;margin:8px 0">${chCats(m).map(c=>`<button class="chip" data-cc="${c}">${esc(catOf(c).name)}</button>`).join('')}</div><button class="btn g w" data-cc="x">إلغاء</button></div>`;
+    document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(e.target!==d&&!b)return;d.remove();if(b&&b.dataset.cc!=='x')A.chcset(b.dataset.cc)})}});
+
 
 Object.assign(A,{
   ntog:k=>{if(!['notime','chnt','rsnt'].includes(k))return;P.set[k]=!P.set[k];save();const f={chain:chain,rescue:rescue,light:lightning}[SCR];if(f)keep(f);else keep(()=>setup(MODE))},
@@ -5404,10 +5417,10 @@ const WDN='حزّر فزّر';
 const wdNorm=w=>String(w||'').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
 const wdLetters=w=>[...String(w||'').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/ٱ/g,'ا').trim()];
 const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',250],kill:['🧹','شيل 6 حروف غلط','بيلوّن في الكيبورد 6 حروف مش في الكلمة',150],more:['➕','محاولة زيادة','بتاخد سطر سابع (مرة واحدة)',300]};
-const WDC=['animal','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
+const WDC=['animal','fish','bird','insect','tool','sick','capital','color','body','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
 /* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
 const WDCOM=60;
-function wdPick(duel){const used=new Set(P.wdu||[]);const pool=dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
+function wdPick(duel){const used=new Set(P.wdu||[]);const pool=(duel&&CHC&&WDC.includes(CHC))?[CHC]:dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
   /* كل الخانات بتيجي بالتساوي تقريبًا، واللي اتسألت قريب بتستنى دورها */const fr=FRm(),wU=c=>Math.max(.05,Math.min(1,(fr.n-((fr.C||{})[c]??-1e9))/40));
   for(let t=0;t<400;t++){const c=freshPick(pool.length?pool:dictCats(),wU);const list=D[catOf(c).d].split('،').map(x=>x.trim()).slice(0,180);
     const okI=list.map((w,i)=>[w,i]).filter(([w])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=5)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));
@@ -6205,7 +6218,7 @@ function wdDuelOpen(){document.querySelectorAll('.cover.askc').forEach(c=>c.remo
   d.addEventListener('click',e=>{const r=e.target.closest('[data-wr]');if(r){P.set.wdr=+r.dataset.wr;d.querySelectorAll('[data-wr]').forEach(b=>b.classList.toggle('on',b===r));return}
     if(e.target===d||e.target.closest('[data-wx]')){d.remove();return}
     if(e.target.closest('[data-wgo]')){P.set.gxp2=str(($('#wdp2')||{}).value||'',16).trim();save();d.remove();wdDuelStart(false)}})}
-function wdDuelStart(online,ex){const me={name:P.name,avatar:P.avatar,id:P.id,me:true};let pl,meI=0;
+function wdDuelStart(online,ex){if(!online)CHC='';const me={name:P.name,avatar:P.avatar,id:P.id,me:true};let pl,meI=0;
   if(ex){pl=ex.players;meI=ex.you}
   else if(online){const o=G0players()[1]||{name:'صاحبك',avatar:'🙂'};pl=[me,{name:o.name,avatar:o.avatar,id:o.id,cid:o.cid,ph:o.ph||'',photo:o.photo||o.ph||''}];NET.inLobby=false;addRecent(NET.lobby)}
   else pl=[me,{name:P.set.gxp2||'صاحبك',avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂'}];

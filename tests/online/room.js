@@ -92,6 +92,28 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   for(const t of ['a','f']){await act(A,'board');await act(A,'btab',t);await A.waitForTimeout(500);const bt=await txt(A);log(!/لاعبين افتراضيين/.test(bt),'الترتيب ('+t+') مفيهوش لاعيبة وهميين')}
   await act(A,'btab','f');await A.waitForTimeout(400);log(await A.evaluate(()=>!!document.querySelector('.lb li.me img.avimg')),'صورتي ظاهرة في ترتيب الأصحاب');
   log(/بسمة/.test(await txt(A)),'صاحبتي ظاهرة في ترتيب الأصحاب');
+  /* 8) حزّر فزّر أونلاين بخانة مختارة: نفس الخانة عند الاتنين، ومفيش كلام مش حقيقي، والوقت بينقل الدور، والتلميح بيوصل للاتنين */
+  await act(A,'home');await yes(A);await B.evaluate(()=>__ev("WD=null;WDD=null"));await A.evaluate(()=>__ev("WD=null;WDD=null"));
+  await act(A,'fpick','wd');{const f=await A.$('.cover [data-fi="0"]');if(f)await f.click()}
+  if(await until(B,()=>/بيتحداك/.test(document.body.innerText),9000)){await yes(B);await until(A,()=>__ev('NET.lobby.length>0'),9000)}
+  log(/عشوائي كامل/.test(await txt(A)),'غرفة حزّر فزّر فيها «عشوائي كامل» و«اختار خانة»');
+  await act(A,'chcset','animal');await act(A,'wdrset','3');await act(A,'hoststart');
+  await until(B,()=>__ev('!!(WD&&WD.duel)'),12000);
+  const wa=await A.evaluate(()=>__ev("JSON.stringify({c:WD.c,w:WD.w,R:WDD.R,max:WD.max})")).then(JSON.parse),wb=await B.evaluate(()=>__ev("JSON.stringify({c:WD&&WD.c,w:WD&&WD.w})")).then(JSON.parse);
+  log(wa.c==='animal'&&wb.c==='animal'&&wa.w===wb.w&&wa.R===3&&wa.max===16,'الخانة اللي اخترتها (حيوان) والجولات 3 والمحاولات 16 عند الاتنين',JSON.stringify([wa,wb]));
+  const mover=await A.evaluate(()=>__ev('WD.turn===WDD.meI'))?A:B,other=mover===A?B:A;
+  log(await mover.evaluate(()=>__ev("(async()=>{WD.cur=Array(WD.n).fill('ظ');const n=WD.rows.length;await wdCheck();return WD.rows.length===n})()")),'كلمة مش حقيقية (ظظظ) مبتتقبلش');
+  const t0=await other.evaluate(()=>__ev('WD.turn'));await mover.evaluate(()=>__ev('WD.tdl=Date.now()-50'));
+  log(await until(other,t=>__ev('WD.turn')!==t,6000,t0),'الوقت خلص عند صاحب الدور فالدور اتنقل عند التاني كمان');
+  await A.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&k!==WD.ans.map(wdEq).join(''));for(let i=0;WD.rows.length<4;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
+  await B.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&k!==WD.ans.map(wdEq).join(''));for(let i=0;WD.rows.length<4;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
+  const hp=await A.evaluate(()=>__ev('WD.turn===WDD.meI'))?A:B,ho=hp===A?B:A;await hp.evaluate(()=>__ev('wdHint()'));
+  log(await until(ho,()=>__ev('!!WD.hinted&&WD.rows.some(x=>x.h)'),6000)&&await hp.evaluate(()=>__ev("WD.rows.find(x=>x.h).r.filter(x=>x==='p').length===1")),'تلميح الكمبيوتر البنفسجي وصل للاتنين وفيه حرف واحد بنفسجي');
+  /* 9) صاحبك شال صورته واختار أفاتار: الصورة القديمة متفضلش عندك */
+  log(await A.evaluate(()=>__ev("(()=>{P.phm=P.phm||{};P.phm['SC-BBBB22']='data:image/webp;base64,UklGRhIAAABXRUJQVlA4TAYAAAAvAAAAAAA=';return phOf({id:'SC-BBBB22',ph:'-'})===''&&!P.phm['SC-BBBB22']})()")),'«-» من صاحبك بيمسح صورته القديمة المتخزنة');
+  /* 10) سجل المواجهات بيتظبط عند الاتنين */
+  await A.evaluate(()=>__ev("(()=>{P.h2h=P.h2h||{};P.h2h['SC-BBBB22']={w:3,l:1,d:0};save();onH2H({id:'SC-BBBB22',w:0,l:5,d:1})})()"));
+  log(await A.evaluate(()=>__ev("JSON.stringify(P.h2h['SC-BBBB22'])"))==='{"w":5,"l":1,"d":1}','سجل المواجهات بياخد الأكبر من الناحيتين');
   for(const p of players){if(p.errs.length)log(false,'أخطاء عند '+p.name,p.errs.slice(0,2).join(' | '))}
  }catch(e){log(false,'الاختبار وقع',e.message)}
  console.log(`\nنجح ${pass} · فشل ${fail}`);await b.close();process.exit(fail?1:0)})();

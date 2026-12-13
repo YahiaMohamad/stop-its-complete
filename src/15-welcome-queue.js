@@ -175,6 +175,11 @@ function friendPick(kind){if(!MODEN[kind])return;
   P.fr.forEach(async f=>{const r=await probeFriend(f);if(!r)return;FPRES[f.id]={st:r.st,t:Date.now()};if(r.st!=='off')f.seen=Date.now();const el=d.querySelector(`[data-pp="${f.id}"]`);if(el)el.innerHTML=presTxt(f)});
   netAskNotif()}
 Object.assign(A,{fpick:k=>friendPick(k)});
+Object.assign(A,{chcset:c=>{const m=P.set.omode;P.set.chc=P.set.chc||{};P.set.chc[m]=c&&chCats(m).includes(c)?c:'';if(m==='wd'&&!P.set.chc[m])P.set.wdrR=true;save();if(SCR==='lobby')lobby()},
+  wdrset:n=>{if(n==='r'){P.set.wdrR=true}else{P.set.wdr=[1,3,5].includes(+n)?+n:3;P.set.wdrR=false}save();if(SCR==='lobby')lobby()},
+  chcpick:()=>{const m=P.set.omode,d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card"><h3>📌 اختار الخانة</h3><div class="chips" style="max-height:55vh;overflow:auto;margin:8px 0">${chCats(m).map(c=>`<button class="chip" data-cc="${c}">${esc(catOf(c).name)}</button>`).join('')}</div><button class="btn g w" data-cc="x">إلغاء</button></div>`;
+    document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(e.target!==d&&!b)return;d.remove();if(b&&b.dataset.cc!=='x')A.chcset(b.dataset.cc)})}});
+
 
 Object.assign(A,{
   ntog:k=>{if(!['notime','chnt','rsnt'].includes(k))return;P.set[k]=!P.set[k];save();const f={chain:chain,rescue:rescue,light:lightning}[SCR];if(f)keep(f);else keep(()=>setup(MODE))},

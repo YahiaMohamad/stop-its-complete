@@ -266,10 +266,10 @@ const WDN='حزّر فزّر';
 const wdNorm=w=>String(w||'').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
 const wdLetters=w=>[...String(w||'').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/ٱ/g,'ا').trim()];
 const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',250],kill:['🧹','شيل 6 حروف غلط','بيلوّن في الكيبورد 6 حروف مش في الكلمة',150],more:['➕','محاولة زيادة','بتاخد سطر سابع (مرة واحدة)',300]};
-const WDC=['animal','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
+const WDC=['animal','fish','bird','insect','tool','sick','capital','color','body','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
 /* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
 const WDCOM=60;
-function wdPick(duel){const used=new Set(P.wdu||[]);const pool=dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
+function wdPick(duel){const used=new Set(P.wdu||[]);const pool=(duel&&CHC&&WDC.includes(CHC))?[CHC]:dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
   /* كل الخانات بتيجي بالتساوي تقريبًا، واللي اتسألت قريب بتستنى دورها */const fr=FRm(),wU=c=>Math.max(.05,Math.min(1,(fr.n-((fr.C||{})[c]??-1e9))/40));
   for(let t=0;t<400;t++){const c=freshPick(pool.length?pool:dictCats(),wU);const list=D[catOf(c).d].split('،').map(x=>x.trim()).slice(0,180);
     const okI=list.map((w,i)=>[w,i]).filter(([w])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=5)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));

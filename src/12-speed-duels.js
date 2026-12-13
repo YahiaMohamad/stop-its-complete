@@ -1,5 +1,5 @@
 const SBN=10,DUELK=['speed','rescue','mix','one'];
-function oneCat(){const rec=(P.oneRec||[]);let best='animal',bn=0;for(let t=0;t<70;t++){const c=freshPick(dictCats(),wC);if(t<50&&rec.includes(c))continue;const n=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=4).length;if(n>=SBN+2){best=c;break}if(n>bn){bn=n;best=c}}
+function oneCat(){if(CHC&&NET.host&&(NET.conns||[]).length&&['one','oneb'].includes(P.set.omode)&&catOf(CHC)&&catOf(CHC).d)return CHC;const rec=(P.oneRec||[]);let best='animal',bn=0;for(let t=0;t<70;t++){const c=freshPick(dictCats(),wC);if(t<50&&rec.includes(c))continue;const n=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=4).length;if(n>=SBN+2){best=c;break}if(n>bn){bn=n;best=c}}
   P.oneRec=[best].concat(rec.filter(x=>x!==best)).slice(0,10);return best}
 function oneQ(){const c=SB.oc||'animal',ul=SB.ul||(SB.ul=new Set());for(const k of [4,2,1]){const ls=LETTERS.filter(l=>!ul.has(l)&&wordsFor(c,l).length>=k&&(k<4||!HARD.includes(l)));if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));ul.add(L);return{c,L}}}return{c,L:rnd(LETTERS)}}
 const oneName=c=>'🏃 ماراثون «'+((catOf(c)||{}).name||'')+'»';

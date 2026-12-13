@@ -104,6 +104,13 @@ async function createRoom(){
   if(NET.bt||NET.rm||!NET.host||!NET.inLobby){NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}btOff();NET.rm=null;
   NET.host=true;NET.inLobby=true;NET.hostConn=null;lobby();
 }
+/* إعدادات الغرفة للألعاب اللي بخانة واحدة (حزّر فزّر، لوحة وسباق الماراثون): عشوائي كامل، أو تختار الخانة بنفسك (وعدد الجولات في حزّر فزّر) */
+var CHC='';const CHM=['wd','one','oneb'];
+const chCats=m=>m==='wd'?dictCats().filter(c=>WDC.includes(c)):dictCats();
+function chSetHTML(){const m=P.set.omode;if(!CHM.includes(m))return'';const c=(P.set.chc||{})[m]||'',ok=c&&chCats(m).includes(c);
+  return`<div class="card small"><b>الخانة:</b><div class="chips" style="margin-top:6px"><button class="chip ${ok?'':'on'}" data-act="chcset" data-arg="">🎲 عشوائي كامل</button><button class="chip ${ok?'on':''}" data-act="chcpick">📌 ${ok?esc(catOf(c).name):'اختار خانة'}</button></div>
+   ${m==='wd'?`<b style="display:block;margin-top:8px">الجولات:</b><div class="chips" style="margin-top:6px">${ok?'':`<button class="chip ${P.set.wdrR!==false?'on':''}" data-act="wdrset" data-arg="r">🎲 عشوائي</button>`}${[1,3,5].map(n=>`<button class="chip ${(ok||P.set.wdrR===false)&&+P.set.wdr===n?'on':''}" data-act="wdrset" data-arg="${n}">${n}</button>`).join('')}</div>`:''}
+   <p class="mute" style="margin:6px 0 0">${ok?'كل الجولات هتبقى في خانة «'+esc(catOf(c).name)+'» والحرف/الكلمة عشوائي':'الخانة'+(m==='wd'?' وعدد الجولات بيتختاروا':' بتتختار')+' عشوائي'}</p></div>`}
 function lobby(){if(NET.bt)return btLobby();
   const msg=`تعالى العب معايا Stop! It's Complete 🛑✅\nافتح اللعبة ← أونلاين ← ادخل غرفة، والكود: ${shortId()}`;
   const s=P.set;
@@ -113,7 +120,7 @@ function lobby(){if(NET.bt)return btLobby();
    <ul class="lb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b><span class="dot on"></span></li>`).join('')}</ul>
    ${NET.lobby.length?'':'<p class="small mute">مستنيين حد يدخل بالكود…</p>'}
    ${P.fr.length?`<h3 style="margin:12px 0 6px">ادعي صاحب</h3><div class="chips">${P.fr.map((f,i)=>`<button class="chip" data-act="invite" data-arg="${i}">⚔ ${esc(f.name)}</button>`).join('')}</div>`:''}</div>
-  <div class="card small"><b>الإعدادات:</b> ${MODEN[P.set.omode||'classic']} · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>
+  ${CHM.includes(P.set.omode)?`<div class="card small"><b>اللعبة:</b> ${MODEN[P.set.omode]}</div>`+chSetHTML():`<div class="card small"><b>الإعدادات:</b> ${MODEN[P.set.omode||'classic']} · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>`}
   <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ المباراة</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');
   netUI();
 }
@@ -121,6 +128,7 @@ function hostStart(){/* لعبة جديدة: ننضّف بواقي الماتش 
   if(!NET.lobby.length)return;
   if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   /* قدام لاعب عشوائي: مستوى الأسئلة بيتنوع (أغلبه صعب، وساعات أسطوري أو متوسط أو سهل) بدل ما يبقى دايمًا مستواك المحفوظ */
+  {const m=P.set.omode,c=(P.set.chc||{})[m]||'';CHC=!NET.rm&&CHM.includes(m)&&c&&chCats(m).includes(c)?c:'';if(m==='wd'&&!NET.rm&&!CHC&&P.set.wdrR!==false){const w0=P.set.wdr;P.set.wdr=rnd([1,3,3,5]);setTimeout(()=>{P.set.wdr=w0;save()},50)}}
   if(NET.rm&&NET.host){const d0=P.set.diff,r=Math.random();P.set.diff=r<.45?'hard':r<.67?'mid':r<.82?'legend':r<.95?'easy':'beg';setTimeout(()=>{P.set.diff=d0;save()},50)}
   if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
   if(DUG[P.set.omode])return duStart(P.set.omode,'online');
