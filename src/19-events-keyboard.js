@@ -244,7 +244,7 @@ const BOOST={
  milx:['💰','محاولة زيادة في المليون','محاولة تالتة النهارده (الجايزة لحد 3000) · مرة واحدة في اليوم',800],
  jun:['🔓','فك قفل الرحلة','تكمّل الرحلة على طول من غير ما تستنى',250]};
 /* باكات الخانات المقفولة (قواميس خاصة) */
-const CPACK={club:['⚽','أندية كرة القدم',500],capital:['🏛','عاصمة',500],egplace:['🇪🇬','مكان في مصر',500],instrument:['🎻','آلة موسيقية',500],body:['🫀','عضو في الجسم',500],fish:['🐟','أسماك وبحريات وأكلات بحرية',500],bird:['🐦','طيور',500],insect:['🐞','حشرات',500],color:['🎨','ألوان',500],egplayer:['🇪🇬','لاعب مصري',500],grain:['🌾','حبوب وعطارة',500],game:['🎮','لعبة',500],tool:['🔧','أداة أو عِدة',500]};
+const CPACK={club:['⚽','أندية كرة القدم',500],capital:['🏛','عاصمة',500],egplace:['🇪🇬','مكان في مصر',500],instrument:['🎻','آلة موسيقية',500],body:['🫀','عضو في الجسم',500],fish:['🐟','أسماك وبحريات وأكلات بحرية',500],bird:['🐦','طيور',500],insect:['🐞','حشرات',500],color:['🎨','ألوان',500],egplayer:['🇪🇬','لاعب مصري',500],grain:['🌾','حبوب وعطارة',500],game:['🎮','لعبة',500],tool:['🔧','أداة أو عِدة',500],sick:['🤒','مرض أو عرض',500]};
 const SBK={basic:'wood',legend:'royal',cosmic:'cosmic'};
 /* شكل الصندوق صغير وثابت (للمتجر) — نفس رسمة الصندوق اللي بيتفتح */
 const miniBox=(k,emb)=>`<div class="mbx bsk bk-${k}" aria-hidden="true"><div class="b3g b3fore"><div class="b3side"><i class="b3shade"></i></div><div class="b3front"><i class="b3rib"></i>${emb?`<i class="b3emb">${emb}</i>`:''}</div><div class="b3lid"><div class="b3ltop"><i class="b3rib"></i><i class="b3rib b3rib2"></i></div><div class="b3lside"></div><div class="b3lfront"><i class="b3rib"></i></div><div class="b3bow"><i></i><i></i><b></b></div></div></div></div>`;

@@ -44,7 +44,7 @@ function useCard(k){if(!CUR||!((P.cards||{})[k]>0))return;if(!CUR[k])return toas
   if(CUR[k]()===false)return;P.cards[k]--;bump('cardsUsed');save();checkAch();const b=$('#cbar');if(b)b.outerHTML=cardsBar(1);toast(CARDS[k][0]+' '+CARDS[k][1])}
 function buyCard(k){const c=CARDS[k];if(P.coins<c[3])return toast('محتاج '+c[3]+' عملة');P.coins-=c[3];P.cards=P.cards||{};P.cards[k]=(P.cards[k]||0)+1;save();keep(avatars);toast('اشتريت '+c[1])}
 const dictCats=()=>CATS.filter(c=>c.d&&catOn(c)).map(c=>c.id);
-const WFC=new Map();const wordsFor=(c,L)=>{const d=catOf(c).d||catOf(c).b;if(!d||!D[d])return[];const k=d+'|'+L+'|'+D[d].length;let r=WFC.get(k);if(!r){r=D[d].split('،').filter(w=>starts(w,L));WFC.set(k,r)}return r.slice()};
+const WFC=new Map();const wordsFor=(c,L)=>{const d=catOf(c).d||catOf(c).b;if(!d||!D[d])return[];const k=d+'|'+L+'|'+D[d].length;let r=WFC.get(k);if(!r){r=D[d].split('،').filter(w=>starts(w,L)||(SECD.has(d)&&secStarts(w,L)));WFC.set(k,r)}return r.slice()};
 function pickQ(L,avoid){let cs=dictCats().filter(c=>c!==avoid&&wordsFor(c,L).length>=3);if(!cs.length)return null;const nr=cs.filter(c=>!qRecent(c,L));return freshPick(nr.length?nr:cs,c=>wC(c)*wQ(c,L))}
 function goodLetter(min=12){const ok=LETTERS.filter(l=>!HARD.includes(l)&&dictCats().filter(c=>wordsFor(c,l).length>=2).length>=min);return freshPick(ok.length?ok:LETTERS.filter(l=>!HARD.includes(l)),wL)}
 
