@@ -71,7 +71,8 @@ async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(
 async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);if(g.some(x=>!x))return;WD.busy=1;const row=$('#wdr'+WD.rows.length);if(row)row.classList.add('chk');
   const ok=await wdReal(g);WD.busy=0;if(row)row.classList.remove('chk');
   if(ok===false){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast('🤔 «'+g.join('')+'» مش كلمة معروفة، جرّب كلمة حقيقية')}
-  if(ok!==true){if(WD.duel){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast('🤔 «'+g.join('')+'» مش في القاموس، في المبارزة لازم كلمة حقيقية معروفة')}toast('👍 مالقيناهاش في المصادر دلوقتي، بس قبلناها')}
+  /* مش لاقيينها في القاموس ومقدرناش نتأكد منها من النت (مثلًا من غير نت): مبنقبلهاش، عشان أي حروف ملهاش معنى متعدّيش */
+  if(ok!==true){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast('🤔 «'+g.join('')+'» مش في القاموس'+(navigator.onLine===false?' ومفيش نت نتأكد منها':'')+'، جرّب كلمة حقيقية معروفة')}
   wdSubmit()}
 function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans),who=WD.duel?WD.turn:0;if(WD.duel&&WDD&&WDD.online&&!WD.remote&&who===WDD.meI)gxSend({t:'wdg',g});WD.rows.push({g,r,p:who});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]];[x].concat({'ه':['ة'],'ة':['ه'],'ي':['ى'],'ى':['ي']}[x]||[]).forEach(k=>{const cur={g:3,y:2,r:1}[WD.keys[k]]||0;if(o>cur&&!(o===1&&WD.ans.map(wdEq).includes(wdEq(k))))WD.keys[k]=r[i]})});
