@@ -182,7 +182,7 @@ function finRec(){
     if(G.mode==='bots'){P.vsLvl=P.vsLvl||{};const vv=P.vsLvl[G.diff]=P.vsLvl[G.diff]||{w:0,l:0,d:0};vv[outcome==='win'?'w':outcome==='loss'?'l':'d']++}
     if(G.mode==='bots'&&outcome==='win'){bump('botWins');if(['hard','legend'].includes(G.diff))bump('hardWins');if(G.diff==='legend')bump('legendWins')}
     if(G.chal&&outcome==='win')bump('chalWins');if(G.mode==='chal'&&!G.chal)bump('chalSent');P.games++;P.points+=me.t;P.correct+=correct;P.wrong+=wrong;
-    if(outcome==='win'){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak)}else if(outcome==='loss'){P.losses++;P.streak=0}else if(outcome==='draw')P.draws++;
+    if(outcome==='win'){P.wins++;boxWin(G.mode==='online'?!!NET.rm:!['local','teams','chal'].includes(G.mode));P.streak++;P.best=Math.max(P.best,P.streak)}else if(outcome==='loss'){P.losses++;P.streak=0}else if(outcome==='draw')P.draws++;
     if(G.mode==='solo')P.soloBest=Math.max(P.soloBest,me.t);
     if(G.mode==='daily')P.daily[today()]=me.t;
     G.letters.forEach((L,r)=>{if(!G.res[r]||!G.res[r][G.meI])return;const s=P.lS[L]=P.lS[L]||{g:0,p:0};s.g++;s.p+=G.cats.reduce((a,c)=>a+((G.res[r][G.meI][c]||{}).pts||0),0)});

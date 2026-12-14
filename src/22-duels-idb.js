@@ -87,13 +87,18 @@ function duNextQ(){const me=DU.meI,qq=DU.qs[DU.qi[me]%DU.qs.length];DU.q=qq;DU.t
 function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w===D2.meI,draw=w===-1;
   P.games++;let coins=0,xp=0;if(!D2.local){coins=mine?40:draw?20:10;xp=mine?45:draw?25:15;addCoins(coins);P.xp+=xp;if(mine)bump(D2.g==='tug'?'tugWins':'aucWins');
     if(NET.bt){bump('btGames');if(mine)bump('btWins')}if(NET.rm){bump('rmGames');if(mine)bump('rmWins')}
-    if(D2.online){if(mine)P.wins++;const op=D2.players[1-D2.meI];matchRec(D2.g,mine?'win':draw?'draw':'loss',D2.sc[D2.meI],[op],[D2.sc[1-D2.meI]])}}
+    if(D2.online){if(mine){P.wins++;boxWin(!!NET.rm)}const op=D2.players[1-D2.meI];matchRec(D2.g,mine?'win':draw?'draw':'loss',D2.sc[D2.meI],[op],[D2.sc[1-D2.meI]])}}
   save();drawMe();checkAch();
   const t=D2.local?(draw?'🤝 تعادل!':`🏆 ${esc(D2.players[w].name)} كسب!`):draw?'🤝 تعادل!':mine?'🏆 كسبت!':`😅 ${esc(D2.players[w].name)} كسب`;
   const sc=D2.g==='tug'?`${D2.cnt[0]} شدّة ضد ${D2.cnt[1]}`:`${D2.sc[0]} - ${D2.sc[1]}`;
-  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:52px">${draw?'🤝':D2.local||mine?'🏆':'😅'}</div><h3>${t}</h3><p class="mute small" style="margin:0">${DUG[D2.g].ic} ${DUG[D2.g].n} · ${sc}</p>${coins?`<p>🪙 +${coins} · ⭐ +${xp} XP</p>`:''}
-   <div class="grid2">${D2.local?`<button class="btn y" data-x="again">🔁 تاني</button>`:`<button class="btn y" data-x="online">🌐 ماتش تاني</button>`}<button class="btn g" data-x="home">الرئيسية</button></div>${D2.local?'':`<div style="margin-top:10px;text-align:start">${postCard(D2.g==='tug'?'tug':D2.g==='auction'?'auction':'classic')}</div>`}</div>`;
-  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-act]')){setTimeout(()=>d.remove(),0);return}const b=e.target.closest('[data-x]');if(!b)return;d.remove();if(b.dataset.x==='again')duStart(D2.g,'local');else if(b.dataset.x==='online')friendPick(D2.g);else home()});
+  /* النتيجة صفحة لوحدها (مش رسالة فوق آخر سؤال)، عشان لما تقفلها متلاقيش نفسك في آخر صفحة كنت بتجاوب فيها. الماتش بيتسجّل في السجل فوق (matchRec) */
+  const room=!D2.local&&D2.online,host=room&&NET.host&&(NET.conns||[]).some(c=>c.open),guest=room&&!NET.host&&NET.hostConn&&NET.hostConn.open;
+  const btns=D2.local?`<button class="btn y" data-act="dufin" data-arg="again">🔁 تاني</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`
+   :host&&!NET.rm?`<button class="btn y" data-act="lobbyback">🔁 ماتش تاني</button><button class="btn g" data-act="leave">خروج</button>`
+   :guest&&!NET.rm?`<button class="btn y" data-act="toroom">🏠 الغرفة</button><button class="btn g" data-act="leave">خروج</button>`
+   :`<button class="btn y" data-act="dufin" data-arg="online">🌐 ماتش جديد</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`;
+  show(`<div class="card center"><div style="font-size:52px">${draw?'🤝':D2.local||mine?'🏆':'😅'}</div><h3>${t}</h3><p class="mute small" style="margin:0">${DUG[D2.g].ic} ${DUG[D2.g].n} · ${sc}</p>${coins?`<p>🪙 +${coins} · ⭐ +${xp} XP</p>`:''}
+   <div class="grid2">${btns}</div>${D2.local?'':`<p class="small mute" style="margin:8px 0 0">📜 الماتش اتسجّل في سجل ماتشاتك</p><div style="margin-top:10px;text-align:start">${postCard(D2.g==='tug'?'tug':D2.g==='auction'?'auction':'classic')}</div>`}</div>`,'dufin');
   if(!draw&&(D2.local||mine))try{burst(d.querySelector('.card'),60,{r:200})}catch(e){}}
 /* --- الشبكة --- */
 function duNet(d){if(!d||!String(d.t||'').startsWith('du'))return false;

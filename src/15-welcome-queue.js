@@ -181,10 +181,20 @@ function friendPick(kind){if(!MODEN[kind])return;
   P.fr.forEach(async f=>{const r=await probeFriend(f);if(!r)return;FPRES[f.id]={st:r.st,t:Date.now()};if(r.st!=='off')f.seen=Date.now();const el=d.querySelector(`[data-pp="${f.id}"]`);if(el)el.innerHTML=presTxt(f)});
   netAskNotif()}
 Object.assign(A,{fpick:k=>frOpp()?frAgain(k):friendPick(k)});
-Object.assign(A,{chcset:c=>{const m=P.set.omode;P.set.chc=P.set.chc||{};P.set.chc[m]=c&&chCats(m).includes(c)?c:'';if(m==='wd'&&!P.set.chc[m])P.set.wdrR=true;save();if(SCR==='lobby')lobby()},
-  wdrset:n=>{if(n==='r'){P.set.wdrR=true}else{P.set.wdr=[1,3,5].includes(+n)?+n:3;P.set.wdrR=false}save();if(SCR==='lobby')lobby()},
-  chcpick:()=>{const m=P.set.omode,d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card"><h3>📌 اختار الخانة</h3><div class="chips" style="max-height:55vh;overflow:auto;margin:8px 0">${chCats(m).map(c=>`<button class="chip" data-cc="${c}">${esc(catOf(c).name)}</button>`).join('')}</div><button class="btn g w" data-cc="x">إلغاء</button></div>`;
-    document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(e.target!==d&&!b)return;d.remove();if(b&&b.dataset.cc!=='x')A.chcset(b.dataset.cc)})}});
+Object.assign(A,{chcset:c=>{const m=P.set.omode,ok=chCats(m);P.set.chc=P.set.chc||{};const l=(Array.isArray(c)?c:c?[c]:[]).filter(x=>ok.includes(x)).slice(0,m==='wd'?8:1);P.set.chc[m]=m==='wd'?l:(l[0]||'');if(m==='wd'&&!l.length)P.set.wdrR=true;save();if(SCR==='lobby')lobby();else if(SCR==='setup')keep(()=>setup(MODE))},
+  /* إعدادات الغرفة من جوه الغرفة نفسها (المضيف بس)، وبتتحفظ للمرة الجاية */
+  dufin:x=>{const g=D2&&D2.g;if(x==='again'&&g)duStart(g,'local');else if(x==='online'&&g){NET.rm=null;friendPick(g)}else home()},
+  /* الضيف بعد ماتش: يرجع للغرفة يستنى المضيف يبدأ اللي بعده */
+  toroom:()=>{document.querySelectorAll('.cover.mres').forEach(c=>c.remove());if(NET.hostConn&&NET.hostConn.open){finSave();G=null;clientLobby()}else home()},
+  rset:a=>{const [k,v]=String(a).split(':');const s=P.set;
+    if(k==='catsR'&&['same','first'].includes(v))s.catsR=v;else if(k==='diff'&&DIFF[v])s.diff=v;else if(k==='gxt'&&GXT.includes(+v))s.gxt=+v;else if(k==='duR'&&['r','1','2','3','5'].includes(v))s.duR=v;else return;
+    save();if(SCR==='lobby')lobby();else if(SCR==='setup')keep(()=>setup(MODE))},
+  wdrset:n=>{if(n==='r'){P.set.wdrR=true}else{P.set.wdr=[1,3,5].includes(+n)?+n:3;P.set.wdrR=false}save();if(SCR==='lobby')lobby();else if(SCR==='setup')keep(()=>setup(MODE))},
+  chcpick:()=>{const m=P.set.omode,multi=m==='wd',sel=new Set(chcList(m)),d=document.createElement('div');d.className='cover';
+    const draw=()=>{d.innerHTML=`<div class="card"><h3>📌 ${multi?'اختار الخانات':'اختار الخانة'}</h3>${multi?`<p class="small mute" style="margin:4px 0 0">اختار لحد 8 خانات، وكل جولة هتيجي في واحدة منهم عشوائي (اخترت ${sel.size})</p>`:''}<div class="chips" style="max-height:52vh;overflow:auto;margin:8px 0">${chCats(m).map(c=>`<button class="chip ${sel.has(c)?'on':''}" data-cc="${c}">${esc(catOf(c).name)}</button>`).join('')}</div>${multi?`<div class="grid2"><button class="btn y" data-cc="ok" ${sel.size?'':'disabled'}>تمام</button><button class="btn g" data-cc="x">إلغاء</button></div>`:'<button class="btn g w" data-cc="x">إلغاء</button>'}</div>`};draw();
+    document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(e.target!==d&&!b)return;const v=b&&b.dataset.cc;
+      if(multi&&v&&v!=='x'&&v!=='ok'){if(sel.has(v))sel.delete(v);else if(sel.size<8)sel.add(v);else toast('أقصى حاجة 8 خانات');return draw()}
+      d.remove();if(multi&&v==='ok')A.chcset([...sel]);else if(!multi&&v&&v!=='x')A.chcset(v)})}});
 
 
 Object.assign(A,{

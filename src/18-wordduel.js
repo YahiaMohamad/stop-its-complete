@@ -55,15 +55,19 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
   if(ar||wr)return keepIt(ar||wr);
   return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
-async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const r=await wordInfo(w,c);const e2=$(sel);if(!e2)return;if(!r){e2.innerHTML='';return}
+async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c)}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;if(!r){e2.innerHTML='';return}
   e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
+const WIF=new Set();
+/* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
+{const _d=wdDraw;wdDraw=function(f){const r=_d.apply(this,arguments);try{if(WD&&$('#wdinfo .wic.wait'))wiLoad(WD.w,WD.c,'#wdinfo')}catch(e){}return r}}
 /* التخمين لازم يكون كلمة حقيقية (أي كلمة ليها معنى، حتى لو من خانة تانية) */
 let WDSET=null;const wdKey=w=>wdNorm(w).replace(/ة/g,'ه').replace(/ى/g,'ي');
 function wdSet(){if(WDSET)return WDSET;WDSET=new Set();for(const d in XW)XW[d].forEach(t=>{const k=wdKey(t);if(k.length>=2&&!/\s/.test(t))WDSET.add(k)});for(const d in D)String(D[d]).split('،').forEach(x=>String(x).split(/\s+/).forEach(t=>{t=t.replace(/^(و|ب)?ال(?=...)/,m=>m);const k=wdKey(t);if(k.length>=2)WDSET.add(k);if(/^ال../.test(k))WDSET.add(k.slice(2))}));
   'كبير صغير جميل حلو وحش طويل قصير سريع بطيء جديد قديم سعيد حزين قوي ضعيف غني فقير حار بارد سخن ساقع نظيف وسخ قريب بعيد كتير قليل عالي واطي واسع ضيق تقيل خفيف غالي رخيص صعب سهل ذكي شاطر كسلان جوعان عطشان تعبان فرحان زعلان نايم صاحي مبسوط هادي عصبي طيب شرير صادق كداب كريم بخيل شجاع جبان أبيض أسود أحمر أخضر أصفر أزرق بني رمادي وردي بنفسجي برتقالي ذهبي فضي يوم ليل نهار صبح ضهر عصر مغرب عشا ساعة دقيقة ثانية أسبوع شهر سنة امبارح النهارده بكرة دلوقتي بيت شارع مدينة قرية بلد دنيا عالم سما أرض بحر نهر جبل صحرا شجرة ورد زرع مطر شمس قمر نجمة سحاب هوا نار مية تراب حجر رمل ثلج برق رعد ريح أب أم أخ أخت ابن بنت جد جدة عم خال عمة خالة ولد راجل ست طفل صاحب حبيب جار عيلة ناس قلب عين ودن أنف بق سنة لسان إيد رجل راس شعر وش ضهر بطن كتف صباع ركبة دم عضم جلد كلام صوت كلمة حرف رقم اسم سؤال جواب حب فرح حزن خوف غضب أمل حلم فكرة سر قصة حكاية لعبة كورة جري مشي نوم أكل شرب لبس بيع شرا كتب قرا لعب ضحك عيط رسم غنا رقص سفر شغل علم درس امتحان نجاح باب شباك حيطة سقف أوضة مطبخ حمام سلم كرسي ترابيزة سرير مكتب كتاب قلم ورقة شنطة موبايل تليفون فلوس عربية قطر طيارة مركب عجلة طريق كوبري محطة مدرسة جامعة مستشفى جامع كنيسة سوق محل مطعم قهوة نادي ملعب حديقة جنينة سجن قصر برج خير شر حق عدل سلام حرب نصر صبر شكر ذنب عيد فرح زفاف هدية جايزة كنز ذهب فضة ملح سكر عسل لبن عيش رز لحمة فراخ سمك بيض جبنة فول طعمية شاي قهوة عصير ميه كاس فنجان طبق معلقة شوكة سكينة حلة'.split(' ').forEach(t=>WDSET.add(wdKey(t)));
   for(const c in (P.learned||{}))(P.learned[c]||[]).forEach(k=>String(k).split(/\s+/).forEach(t=>WDSET.add(wdKey(t))));return WDSET}
 const WDWEB={};
-async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(WD.w)===k)return true;if(k in WDWEB)return WDWEB[k];
+async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(WD.w)===k)return true;
+  /* اسم الواحدة: «كحكة» من «كحك»، «بسكوتة» من «بسكوت»، «ليمونة» من «ليمون» */if(k.length>=4&&/ه$/.test(k)&&wdSet().has(k.slice(0,-1)))return true;if(k in WDWEB)return WDWEB[k];
   const vars=[...new Set([w,w.replace(/ه$/,'ة'),w.replace(/ة$/,'ه'),w.replace(/ي$/,'ى'),'ال'+w])].map(encodeURIComponent).join('|');
   const hit=async host=>{const j=await wiki('action=query&redirects=1&titles='+vars,4500,host);return Object.values((j.query||{}).pages||{}).some(pg=>!('missing' in pg)&&!('invalid' in pg))};
   const r=await anyTrue([hit('ar.wiktionary.org').then(v=>v||Promise.reject()),hit('ar.wikipedia.org').then(v=>v||Promise.reject()),hit('arz.wikipedia.org').then(v=>v||Promise.reject())]);
@@ -281,12 +285,18 @@ function wdPass(remote,tn){if(!WD||WD.done||!WD.duel)return;if(tn!=null&&+tn!==(
    والحرف ده لسه محدش اكتشفه، وباقي حروفها مش في الإجابة ومش من الحروف اللي اتكشفت */
 const wdHintOk=()=>WD&&WD.duel&&!WD.done&&!WD.hinted&&WD.ans.map(wdEq).some(x=>!['g','y','p'].includes(WD.keys[x]))&&WD.rows.filter(x=>!x.h).length>=4&&(!WDD.online||WD.turn===WDD.meI);
 const wdHintBtn=()=>`<div class="wdtop"><span id="wdtm" class="wdtm">⏳ ${Math.max(0,Math.ceil(((WD.tdl||Date.now()+WDTT)-Date.now())/1000))}</span>${WD.hinted?'<span class="wdhu">🟪 التلميح اتستخدم</span>':WD.rows.filter(x=>!x.h).length<4?`<span class="wdhu">🔒 التلميح بعد ${4-WD.rows.filter(x=>!x.h).length} محاولات</span>`:`<button type="button" class="wdhint" data-act="wdhint" ${wdHintOk()?'':'disabled'}>🟪 تلميح الكمبيوتر</button>`}</div>`;
-function wdHintWord(){const A=WD.ans.map(wdEq),AS=new Set(A),ak=A.join('');const known=new Set(Object.keys(WD.keys).filter(k=>WD.keys[k]==='g'||WD.keys[k]==='y'||WD.keys[k]==='p').map(wdEq));
-  const tried=new Set(Object.keys(WD.keys).map(wdEq));const hid=[...AS].filter(x=>!known.has(x));if(!hid.length)return null;
-  let best=[],bs=-1;for(const k of wdSet()){const L=[...k].map(wdEq);if(L.length!==WD.n||L.join('')===ak)continue;const inA=L.filter(x=>AS.has(x));if(inA.length!==1||!hid.includes(inA[0]))continue;if(L.some(x=>known.has(x)))continue;
-    const sc=L.filter(x=>!tried.has(x)).length*2+(L[A.indexOf(inA[0])]===inA[0]?0:1);if(sc>bs){bs=sc;best=[k]}else if(sc===bs)best.push(k)}
-  return best.length?[...rnd(best)]:null}
-function wdHintApply(g){const A=WD.ans.map(wdEq),r=g.map(x=>A.includes(wdEq(x))?'p':'r');WD.rows.push({g,r,p:-1,h:1});WD.hinted=1;WD.just=WD.rows.length-1;
-  g.forEach((x,i)=>{if(r[i]==='p'){if(!WD.keys[x]||WD.keys[x]==='r')WD.keys[x]='p'}else if(!WD.keys[x])WD.keys[x]='r'});wdDraw();WD.just=-1;
-  const L=g[r.indexOf('p')];toast('🟪 الكمبيوتر كتب «'+g.join('')+'»: حرف «'+L+'» موجود في الكلمة، بس مكانه مش معروف')}
-function wdHint(){if(!wdHintOk())return;const g=wdHintWord();if(!g){WD.hinted=1;wdDraw();return toast('مفيش تلميح مناسب للكلمة دي')}if(WDD&&WDD.online)gxSend({t:'wdhint',g});wdHintApply(g)}
+/* كلمة المساعدة: كلمة حقيقية ومعروفة من القاموس (مش أي حروف)، وبتكشف حرف واحد بس من الكلمة لسه محدش لقاه (بنفسجي).
+   ممكن يبقى فيها حروف تانية من الكلمة (اتكشفت قبل كده أو لأ)، بس دي بتفضل رمادي من غير ما تكشف حاجة */
+let WDHW=null;function wdHintPool(){if(WDHW)return WDHW;WDHW=[];const seen=new Set();for(const c of dictCats()){const d=catOf(c).d;if(!d||!D[d])continue;String(D[d]).split('،').slice(0,150).forEach(t=>{t=t.trim();if(t&&!/\s/.test(t)&&/^[ء-ي]+$/.test(t)&&!seen.has(t)){seen.add(t);WDHW.push(t)}})}return WDHW}
+function wdHintWord(){const A=WD.ans.map(wdEq),AS=new Set(A),ak=A.join('');const known=new Set(Object.keys(WD.keys).filter(k=>['g','y','p'].includes(WD.keys[k])).map(wdEq));
+  const tried=new Set(Object.keys(WD.keys).map(wdEq)),used=new Set(WD.rows.map(r=>r.g.map(wdEq).join('')));const hid=[...AS].filter(x=>!known.has(x));if(!hid.length)return null;
+  let best=[],bs=-1e9;for(const w of wdHintPool()){const g=wdLetters(w);if(g.length!==WD.n)continue;const L=g.map(wdEq),k=L.join('');if(k===ak||used.has(k))continue;
+    const hs=[...new Set(L.filter(x=>hid.includes(x)))];if(!hs.length)continue;
+    const sc=L.filter(x=>!AS.has(x)&&!tried.has(x)).length*2-(hs.length-1)-L.filter(x=>AS.has(x)&&!hs.includes(x)).length*.5;
+    if(sc>bs){bs=sc;best=[[g,hs]]}else if(sc===bs)best.push([g,hs])}
+  if(!best.length)return null;const [g,hs]=rnd(best);return{g,p:rnd(hs)}}
+function wdHintApply(g,p){const A=WD.ans.map(wdEq);if(!p||!A.includes(wdEq(p)))p=(g.find(x=>A.includes(wdEq(x)))||'');const pe=wdEq(p);let shown=false;
+  const r=g.map(x=>{const e=wdEq(x);if(e===pe&&!shown){shown=true;return'p'}return A.includes(e)?'n':'r'});WD.rows.push({g,r,p:-1,h:1});WD.hinted=1;WD.just=WD.rows.length-1;
+  g.forEach((x,i)=>{if(r[i]==='p'){if(!WD.keys[x]||WD.keys[x]==='r')WD.keys[x]='p'}else if(r[i]==='r'&&!WD.keys[x])WD.keys[x]='r'});wdDraw();WD.just=-1;
+  toast('🟪 الكمبيوتر كتب «'+g.join('')+'»: حرف «'+g[r.indexOf('p')]+'» موجود في الكلمة، بس مكانه مش معروف'+(r.includes('n')?' (والرمادي ملوش تلميح)':''))}
+function wdHint(){if(!wdHintOk())return;const h=wdHintWord();if(!h){WD.hinted=1;wdDraw();return toast('مفيش تلميح مناسب للكلمة دي')}if(WDD&&WDD.online)gxSend({t:'wdhint',g:h.g,p:h.p});wdHintApply(h.g,h.p)}

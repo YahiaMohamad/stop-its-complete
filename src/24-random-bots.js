@@ -74,7 +74,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     const tk=()=>{const now=Date.now();if(!hd&&NET.chres&&NET.chres[0])hd=now+4500+Math.random()*12000;if(now-t0>=dur||(hd&&now>=hd)){const k=hd&&now-t0<dur?(now-t0)/dur:1,ch=Math.max(0,Math.round(res.chain*k));say({t:'chres',chain:ch,score:Math.round(res.score*(res.chain?ch/res.chain:0))});return}later(tk,500)};tk()};
   /* سرعة / أنقذه / عشوائي سريع */
   B.sbq=d=>{const n=+d.n,c=str(d.c,30),L=str(d.L,1);B.sbn=n;B.sbq0={c,L};B.sbk=0;const ws=wordsFor(c,L);
-    const know=ws.length&&Math.random()<o.acc*(ws.length>=8?1.06:ws.length>=3?.9:.68);const live=()=>SB&&SB.n===n&&SB.win==null;
+    const know=ws.length&&Math.random()<o.acc*(ws.length>=8?1.06:ws.length>=5?.9:ws.length>=3?.55:ws.length===2?.3:.18);const live=()=>SB&&SB.n===n&&SB.win==null;
     if(!know){if(Math.random()<.3)later(()=>{const w=wrongW(c,L);if(live()&&w)say({t:'sba',n,a:w})},(4500+Math.random()*8000)*o.spd);return}
     B.sbk=1;const tt=((1-o.acc)*10500+2300+Math.random()*5200)*o.spd;
     if(Math.random()<o.err*1.5)later(()=>{const w=wrongW(c,L);if(live()&&w)say({t:'sba',n,a:w})},tt*.6);
@@ -89,7 +89,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     const key=GX.id+':'+GX.cells.map(c=>c.o+'.'+(c.f||0)).join(',');
     if(GX.phase==='pick'&&k0!==key+'p'){k0=key+'p';const i=B.gxPick(me);if(i<0)return;const id=GX.id;later(()=>{if(GX&&GX.id===id&&GX.turn===me&&GX.phase==='pick')say({t:'gxsel',i,id})},(1100+Math.random()*2800)*o.spd)}
     else if(GX.phase==='ans'&&k0!==key+'a'){k0=key+'a';const sel=GX.sel,x=GX.cells[sel],ws=wordsFor(x.c,x.L),n=ws.length,id=GX.id,T=GX.T?GX.T*1000:20000;
-      const ch=Math.max(.12,Math.min(.96,o.acc*(n>=12?1.08:n>=6?.95:n>=3?.8:.62))),ok=n&&Math.random()<ch,still=()=>GX&&GX.id===id&&GX.sel===sel&&GX.phase==='ans'&&GX.turn===me;
+      /* زي أي بني آدم: السؤال اللي إجاباته قليلة جدًا (مستوى صعب/أسطوري) نادرًا لما يعرفه */const ch=Math.max(.05,Math.min(.96,o.acc*(n>=12?1.08:n>=6?.92:n>=4?.6:n===3?.42:n===2?.28:.16)*({legend:.65,hard:.85}[GX.diff]||1))),ok=n&&Math.random()<ch,still=()=>GX&&GX.id===id&&GX.sel===sel&&GX.phase==='ans'&&GX.turn===me;
       if(ok)later(()=>{if(still())say({t:'gxres',i:sel,ok:true,w:rnd(ws.slice(0,40)),nc:null,id,to:false})},Math.min(T-1600,(1900+Math.random()*Math.min(7500,T*.5))*o.spd));
       else if((B.gxF=B.gxF||{},B.gxF[id+':'+sel]=1,Math.random()<.45))later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:Math.random()<.7?wrongW(x.c,x.L):'',nc:null,id,to:false})},Math.min(T-1200,4000+Math.random()*7000));
       else{B.gxF=B.gxF||{};B.gxF[id+':'+sel]=1;later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:'',nc:null,id,to:true})},T+150)}}})};
@@ -108,7 +108,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     const knows=w=>{const i=all.indexOf(w);return i>=0&&i<WDCOM?seed(w)<.95:i<WDCOM*2.5?seed(w)<.04+o.acc*.08+(WD.rows.length>=6?.1:0):false};
     const lst=lst0.filter(knows);
     const tried=new Set(WD.rows.map(r=>r.g.map(wdEq).join(''))),fresh=w=>!tried.has(wdLetters(w).map(wdEq).join(''));
-    const full=w=>WD.rows.every(r=>wdEval(r.g,wdLetters(w)).join('')===r.r.join('')),greens=w=>{const L=wdLetters(w).map(wdEq);return WD.rows.every(r=>r.r.every((x,i)=>x!=='g'||wdEq(r.g[i])===L[i]))};
+    const hOk=(r,w)=>{const L=wdLetters(w).map(wdEq);return r.g.every((x,i)=>r.r[i]==='p'?L.includes(wdEq(x)):r.r[i]==='r'?!L.includes(wdEq(x)):true)},full=w=>WD.rows.every(r=>r.h?hOk(r,w):wdEval(r.g,wdLetters(w)).join('')===r.r.join('')),greens=w=>{const L=wdLetters(w).map(wdEq);return WD.rows.every(r=>r.r.every((x,i)=>x!=='g'||wdEq(r.g[i])===L[i]))};
     /* زي البني آدم: بيخمّن من كلمات كتير يعرفها، وكل ما اللوحة تتملي يستغلها أكتر. ومستحيل تقريبًا يجيبها من أول أو تاني محاولة */
     /* البوت بيخمّن من الكلمات اللي يعرفها بس (المشهورة)، وبيستغل اللوحة على قد الحروف اللي اتكشفت فعلًا:
        لو الحروف لسه مش واضحة مبيعرفش يوصل للكلمة، وكلمة نادرة زي «صيدا» غالبًا مبيعرفهاش خالص */

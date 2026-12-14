@@ -82,7 +82,8 @@ function gxQ(diff,avoidC,avoidL){const [mn,mx]=GXBAND[diff]||GXBAND.mid;const al
     let ls=LETTERS.filter(l=>(diff==='hard'||diff==='legend'||!HARD.includes(l))&&!(pass<2&&(avoidL||[]).includes(l))&&(k=>k>=mn&&k<=mx)(wordsFor(c,l).length));
     if(pass===0)ls=ls.filter(l=>!qRecent(c,l));
     if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));useMark(c,L);return{c,L}}}
-  const c=rnd(['animal','country','boy','girl','food','fruit']);return{c,L:rnd(LETTERS.filter(l=>wordsFor(c,l).length>=3))}}
+  /* مالقيناش سؤال في مستوى الصعوبة بالظبط: أي خانة تانية (مش دايمًا نفس الخانات المشهورة) */
+  const ok=all.filter(c=>!(avoidC||[]).includes(c)&&LETTERS.some(l=>wordsFor(c,l).length>=3)),c=freshPick(ok.length?ok:['animal','country','food'],wC),L=rnd(LETTERS.filter(l=>wordsFor(c,l).length>=3));useMark(c,L);return{c,L}}
 function gxBoard(kind,diff){const n=GXK[kind].n,cells=[],uc=[],ul=[];for(let i=0;i<n*n;i++){const q=gxQ(diff,uc,ul);uc.push(q.c);ul.push(q.L);cells.push({c:q.c,L:q.L,o:-1,w:'',f:0})}save();return cells}
 
 /* ---------- الشاشة الأولى ---------- */
@@ -208,15 +209,15 @@ function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,cs=d
 /* ---------- النهاية ---------- */
 function gxEnd(r){clearInterval(GX.tm);GX.win=r.w;GX.line=r.line;GX.phase='end';GX.sel=-1;if(GX.online&&NET.host)netAll({t:'gxend',w:r.w,line:r.line,id:GX.id});
   gxDraw();const won=r.w===GX.meI,draw=r.w===-1,loc=GX.local;const mult={beg:.6,easy:.8,mid:1,hard:1.4,legend:2}[GX.diff]||1;
-  const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;bump(GX.kind==='xo'?'xoWins':'bingoWins')}
+  const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;boxWin(!GX.online||!!NET.rm);bump(GX.kind==='xo'?'xoWins':'bingoWins')}
   const op=GX.players[1-GX.meI];if(!loc)matchRec(GX.kind||'gx',won?'win':draw?'draw':'loss',won?1:0,[op]);if(GX.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}save();drawMe();checkAch();
   const host=$('.gxstage');if(host&&(won||loc&&!draw))burst(host,70,{r:220});
-  const gid=GX.id;setTimeout(()=>{if(!GX||GX.id!==gid||SCR!=='gxplay')return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres';
+  const gid=GX.id;setTimeout(()=>{if(!GX||GX.id!==gid||SCR!=='gxplay')return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres mres';
     const title=draw?'تعادل!':loc?`${esc(wn.name)} كسب! 🎉`:won?'كسبت!':esc(wn.name)+' كسب';
     d.innerHTML=`<div class="card center"><div class="gxtro ${won||loc&&!draw?'w':draw?'d':'l'}">${draw?'🤝':won||loc?'🏆':'😤'}</div><h2>${title}</h2>
      <p class="mute">${r.stuck?'المربعات الفاضية محدش عرف يجاوبها، فالأكتر مربعات كسب.':r.blocked?'مفيش خط ممكن يكمل، فالأكتر مربعات كسب.':r.full&&!draw?'اللوحة خلصت والأكتر مربعات كسب.':draw?'اللوحة اتملت من غير خط.':'صفّها '+(GX.kind==='xo'?'3':'4')+' ورا بعض 🔥'}</p>
      <p><span class="badge k">+${coins} عملة</span> <span class="badge">+${xp} XP</span></p>
-     <div class="grid2">${GX.online?(NET.host?'<button class="btn y" data-act="lobbyback">ماتش تاني</button>':'')+'<button class="btn g" data-act="leave">خروج</button>':`<button class="btn y" data-act="gxagain">ماتش تاني</button><button class="btn g" data-act="gxhome">رجوع</button>`}</div></div>`;
+     <div class="grid2">${GX.online?(NET.host?'<button class="btn y" data-act="lobbyback">ماتش تاني</button>':(NET.hostConn&&NET.hostConn.open&&!NET.rm?'<button class="btn y" data-act="toroom">🏠 الغرفة</button>':''))+'<button class="btn g" data-act="leave">خروج</button>':`<button class="btn y" data-act="gxagain">ماتش تاني</button><button class="btn g" data-act="gxhome">رجوع</button>`}</div></div>`;
     d.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)d.remove()});document.body.appendChild(d)},1500)}
 
 /* ---------- الكمبيوتر ---------- */
@@ -269,7 +270,7 @@ const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',
 const WDC=['animal','fish','bird','insect','tool','sick','capital','color','body','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
 /* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
 const WDCOM=60;
-function wdPick(duel){const used=new Set(P.wdu||[]);const pool=(duel&&CHC&&WDC.includes(CHC))?[CHC]:dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
+function wdPick(duel){const used=new Set(P.wdu||[]);const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>WDC.includes(c)):[],pool=cl.length?cl:dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
   /* كل الخانات بتيجي بالتساوي تقريبًا، واللي اتسألت قريب بتستنى دورها */const fr=FRm(),wU=c=>Math.max(.05,Math.min(1,(fr.n-((fr.C||{})[c]??-1e9))/40));
   for(let t=0;t<400;t++){const c=freshPick(pool.length?pool:dictCats(),wU);const list=D[catOf(c).d].split('،').map(x=>x.trim()).slice(0,180);
     const okI=list.map((w,i)=>[w,i]).filter(([w])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=5)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));

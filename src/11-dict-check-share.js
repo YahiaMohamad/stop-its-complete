@@ -188,11 +188,15 @@ const secretBanner=r=>{const s=G.secret&&G.secret[r];if(!s)return'';const hits=G
 const BOXR=[['تنين الحروف','#2b0f3a','#7c4dff','tuft','big','muzzle','spots'],['العنقاء','#3a0d0d','#ff7043','point','big','nose','sun'],['الغريفين','#1a237e','#ffca28','tuft','big','bill','white'],['ذئب القمر','#0d1b2a','#90a4ae','point','big','muzzle','white'],['أسد الكريستال','#004d40','#80deea','round','big','muzzle','ring'],['قط النيون','#1a0033','#ff4fd8','point','huge','nose','stripes'],['روبوت الحروف','#212121','#b0bec5','tiny','big','flat','scales'],['يونيكورن الذهب','#3e2723','#ffd54f','long','big','muzzle','fluff']];
 BOXR.forEach((_,i)=>{TIER['b:'+i]='legend'});
 const boxInfo=m=>({coins:40+m*30,xp:20+m*8,cards:1+Math.floor(m/2),special:m%2===0,av:m%2===0?(m/2-1)%BOXR.length:-1,big:m%4===0});
-const boxAvail=()=>Math.floor(P.wins/5)-(P.boxes||0);
+/* صناديق الفوز بتتحسب من الفوز ضد الكمبيوتر أو أونلاين عشوائي بس، مش من اللعب مع صحابك (عشان محدش يتفق مع صاحبه يخسر له ويفتح صناديق).
+   P.bw: عداد الفوز ده. أول مرة بيبدأ من عدد مرات الفوز القديمة، عشان محدش يخسر صناديق كانت من حقه. */
+const bwInit=()=>{if(P.bw==null)P.bw=P.wins||0;return P.bw};
+function boxWin(ok){bwInit();if(ok)P.bw++}
+const boxAvail=()=>Math.floor(bwInit()/5)-(P.boxes||0);
 function boxes(){const got=P.boxes||0,next=(got+1)*5;
-  show(`<div class="row sp" style="margin-bottom:6px"><h2>🎁 صناديق الفوز</h2><span class="badge k">${P.wins} فوز</span></div>
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>🎁 صناديق الفوز</h2><span class="badge k">${bwInit()} فوز</span></div>
   <p class="small mute" style="margin-top:0">صندوق كل 5 انتصارات، وكل صندوق أكبر من اللي قبله. عند 10 و20 و30… فيه أفاتار حصري، وعند 20 و40… جايزة ضخمة.</p>
-  ${boxAvail()>0?`<div class="card center boxready"><div class="bigbox">🎁</div><h3>عندك ${boxAvail()} صندوق جاهز!</h3><button class="btn y w" data-act="openbox">افتح الصندوق</button></div>`:`<div class="card center"><div class="bigbox" style="filter:grayscale(.6)">🎁</div><p>فاضلك <b>${next-P.wins}</b> فوز على الصندوق الجاي</p><div class="bar"><i style="width:${(P.wins%5)/5*100}%"></i></div></div>`}
+  ${boxAvail()>0?`<div class="card center boxready"><div class="bigbox">🎁</div><h3>عندك ${boxAvail()} صندوق جاهز!</h3><button class="btn y w" data-act="openbox">افتح الصندوق</button></div>`:`<div class="card center"><div class="bigbox" style="filter:grayscale(.6)">🎁</div><p>فاضلك <b>${next-bwInit()}</b> فوز على الصندوق الجاي</p><p class="small mute" style="margin-top:4px">بيتحسب الفوز على الكمبيوتر أو في الأونلاين العشوائي بس، مش مع صحابك</p><div class="bar"><i style="width:${(bwInit()%5)/5*100}%"></i></div></div>`}
   <div class="card"><h3 style="margin-bottom:8px">الجوايز الجاية</h3>${Array.from({length:8},(_,j)=>{const m=got+1+j,b=boxInfo(m);return`<div class="frow ${j===0&&boxAvail()>0?'ok':''}"><span class="av" style="font-size:26px">${b.av>=0?avIn("b:"+b.av):'🎁'}</span><div style="flex:1"><b>بعد ${m*5} فوز</b><div class="small mute">${b.coins} عملة · ${b.cards} كارت${b.special?' (منهم قدرة خاصة)':''}${b.av>=0?' · أفاتار حصري: '+BOXR[b.av][0]:''}${b.big?' · 💎 جايزة ضخمة':''}</div></div></div>`}).join('')}</div>`,'boxes')}
 function openBox(){if(boxAvail()<=0)return;const m=(P.boxes||0)+1,b=boxInfo(m);P.boxes=m;addCoins(b.coins);P.xp+=b.xp;let extra=b.big?300:0;if(extra)addCoins(extra);
   P.cards=P.cards||{};const got=[];for(let i=0;i<b.cards;i++){const pool=i===0&&b.special?SPECIAL:Object.keys(CARDS);const k=rnd(pool);P.cards[k]=(P.cards[k]||0)+1;got.push(CARDS[k][0]+' '+CARDS[k][1])}

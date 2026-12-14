@@ -1877,6 +1877,9 @@ body.gkon #toast{bottom:calc(var(--gkh,250px) + 12px)}body.gkon #fbb{display:non
 body.gkon #bnav{display:none}
 .wdpv{animation:none!important}.wdk{touch-action:manipulation}.wdk:active{filter:brightness(.88);transform:translateY(1px)}.wdpv[hidden]{display:none}
 #gkb .wdk{transition:none}
+.rinfo{margin:8px 0 0;padding:0 18px 0 0;display:grid;gap:4px}.rinfo li{line-height:1.5}
+.wdt.n .wdb{background:linear-gradient(160deg,#9ca3af,#6b7280);box-shadow:0 4px 0 #4b5563;color:#fff}
+/* فقاعة الملاحظات مبتغطيش على زراير الغرفة ولوحة إكس أو ونتيجة الماتش */body[data-scr=lobby] #fbb,body[data-scr=clobby] #fbb,body[data-scr=gxplay] #fbb,body[data-scr=dufin] #fbb,body[data-scr=final] #fbb{display:none}
 </style>
 </head>
 <body>
@@ -2379,7 +2382,9 @@ function resolveCats(){const s=P.set;if(s.catMode==='manual')return s.cats.slice
   const withD=freshOrder(CATS.filter(c=>c.d&&catOn(c)).map(c=>c.id),wC),open=freshOrder(CATS.filter(c=>!c.d).map(c=>c.id).concat(P.customCats.map(c=>c.id)),wC);
   const n=s.rcount,a=Math.ceil(n*.7),got=[];const take=(l,k)=>{for(const c of l){if(got.length>=k)break;if(!got.some(x=>catClash(x,c)))got.push(c)}};
   take(withD,a);take(open,n);if(got.length<n)take(withD.concat(open).filter(c=>!got.includes(c)),n);
-  /* لو مفيش كفاية خانات من غير تعارض نكمّل بأي خانة */for(const c of withD.concat(open)){if(got.length>=n)break;if(!got.includes(c))got.push(c)}return shuffle(got)}
+  /* لو مفيش كفاية خانات من غير تعارض نكمّل بأي خانة */for(const c of withD.concat(open)){if(got.length>=n)break;if(!got.includes(c))got.push(c)}
+  /* نعلّم الخانات دي إنها اتسألت، عشان الجيم الجاي ييجي بخانات تانية ومنقعدش نلف على نفس الخانات */if(!RCNM)try{got.forEach(c=>useMark(c,''))}catch(e){}return shuffle(got)}
+var RCNM=0;
 /* خانات ينفع لها نفس الإجابة (مشروب وعصير، فاكهة ونبات…) متجيش مع بعض في الاختيار العشوائي */
 const CCLASH=[['grain','spice'],['grain','plant','fruit'],['grain','veg'],['grain','food','breakfast','popular'],['grain','sweet'],['drink','juice'],['fruit','plant','veg','red','juice'],['food','popular','breakfast','bakery'],['sweet','bakery'],['city','gov','capital','egplace','country'],['brand','carbrand','techbrand','fashbrand','foodbrand'],['celeb','actor','singer','player','egplayer'],['player','egplayer'],['animal','sea','fly','fear','sound','room','fish','bird','insect'],['bird','fly'],['insect','fly','fear','room'],['object','kitchen','school','street','house','daily','tool','travel','bag'],['instrument','sound'],['sport','game'],['space','fly'],['color','red']];
 const catClash=(a,b)=>a!==b&&CCLASH.some(g=>g.includes(a)&&g.includes(b));
@@ -2458,7 +2463,7 @@ function navBack(){while(HST.length){const h=HST.pop();if(h.s===SCR||NOHIST.incl
 function recPlayed(){return(P.recm||[]).map(k=>{const g=GLOOK[k];if(!g)return null;const [a,arg]=k.split('|');return{a,g:arg,ic:g[0],n:g[1],s:g[2],c1:g[3],c2:g[4]}}).filter(Boolean)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b||!P||!P.name)return;const k=b.dataset.act+'|'+(b.dataset.arg||'');if(!GLOOK[k])return;P.recm=[k].concat((P.recm||[]).filter(x=>x!==k)).slice(0,6)},true);
 function gameMap(){const sp=(()=>{try{seasonInit();return sPts()+'/100'}catch(e){return''}})(),nf=(P.freq||[]).length,ach=(()=>{try{return ACHS.filter(a=>achLv(a)<a[3].length).length}catch(e){return 0}})();
-  const G=[['🎁','جمّع واكسب','#f59e0b',[['cages','','🎒','مجموعتي','أقفاص وصناديق وإطارات'],['boxes','','🎁','صناديق الفوز',boxAvail()>0?'🔔 جاهز تفتحه':'فاضل '+(5-P.wins%5)+' فوز'],['season','','🏆','الموسم',sp],['achs','','🏅','الإنجازات','اكسب عملات من كل حاجة'],['notebook','','📒','الدفتر',(P.nb||[]).length+' كلمة اتعلمتها'],['frames','','🖼','الإطارات','حوالين صورتك']]],
+  const G=[['🎁','جمّع واكسب','#f59e0b',[['cages','','🎒','مجموعتي','أقفاص وصناديق وإطارات'],['boxes','','🎁','صناديق الفوز',boxAvail()>0?'🔔 جاهز تفتحه':'فاضل '+(5-bwInit()%5)+' فوز'],['season','','🏆','الموسم',sp],['achs','','🏅','الإنجازات','اكسب عملات من كل حاجة'],['notebook','','📒','الدفتر',(P.nb||[]).length+' كلمة اتعلمتها'],['frames','','🖼','الإطارات','حوالين صورتك']]],
    ['👥','مع الناس','#14b8a6',[['friends','',FRSVG,'أصدقائي',(nf?'🔔 '+nf+' طلب · ':'')+P.fr.length+' أصدقاء'],['clan','',P.clan&&P.clan.logo&&CLK[P.clan.logo]?clanEmb(P.clan.logo,26):P.clan?esc(P.clan.em):'🛡',P.clan?esc(P.clan.name):'العشيرة',P.clan?P.clan.members.length+' أعضاء':(P.cinv||[]).length?'🔔 دعوة':'جروب صحابك'],['board','','🌍','الترتيب','دوري الأسبوع']]],
    ['🎨','ظبّط اللعبة على مزاجك','#8b5cf6',[['themes','','🎨','الألوان','13 لون للعبة'],['cats','home','🗂','الخانات','اختار الخانات اللي بتحبها'],['settings','','⚙️','الإعدادات','الصوت والكيبورد والبطارية']]],
    ['🧭','لو تايه','#3b82f6',[['tutlist','','🎬','الشرح','فيديوهات قصيرة لكل لعبة'],['rules','','📜','القواعد','كل لعبة بتتلعب إزاي'],['help','','💬','المساعد','اسأله أي حاجة']]]];
@@ -2506,7 +2511,7 @@ function setup(mode){
   ${mode==='local'||(mode==='mix'&&s.mixLoc)?`<div class="card"><h3 style="margin-bottom:6px">اللاعبين</h3><p class="small mute" style="margin-top:0">كل واحد يكتب اسمه. في دوره بس هيشوف الحرف، والباقيين ميعرفوش.</p>
    ${P.locals.map((f,i)=>`<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="av s">${i===0?avP(P):AVS[(i+3)%AVS.length]}</span><input type="text" value="${esc(f)}" data-loc="${i}" maxlength="16" placeholder="اسم اللاعب ${i+1}" style="flex:1">${i>0?`<button class="btn g sm" data-act="delloc" data-arg="${i}" aria-label="حذف">✕</button>`:''}</div>`).join('')}
    ${P.locals.length<8?`<button class="btn g sm" data-act="addloc">+ إضافة لاعب</button>`:''}</div>`:''}
-  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['rmix','🎲 مود عشوائي'],['mix','🔀 منوّعات سريعة'],['one','🏃 ماراثون الخانة'],['oneb','📋 لوحة الماراثون'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر'],['auction','🔨 المزاد'],['tug','🪢 شد الحبل']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس). الوقت والمستوى من شاشة بينجو و إكس أو.',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.',one:'خانة مفاجأة واحدة طول الماتش، وكل سؤال بحرف جديد. أسرع واحد ياخد النقطة.',oneb:'زي الكلاسيك: نفس الخانة مرصوصة '+ONEB+' مرات بحروف مختلفة، وأول واحد يقول اتوبيس كومبليت يوقّف الباقيين.'}[s.omode||'classic']}</p></div>`:''}
+  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['rmix','🎲 مود عشوائي'],['mix','🔀 منوّعات سريعة'],['one','🏃 ماراثون الخانة'],['oneb','📋 لوحة الماراثون'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر'],['auction','🔨 المزاد'],['tug','🪢 شد الحبل']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس).',rmix:'كل جولة خانات عشوائية، وكل خانة ليها حرف مختلف عن التانية.',wd:'مبارزة حزّر فزّر: كل واحد بدوره يخمّن كلمة، واللي يجيبها الأول ياخد الجولة (لاعبين بس).',auction:'كل واحد يزايد بعدد كلمات يقدر يقولها في الخانة، واللي يكسب المزايدة لازم يكتبهم (لاعبين بس).',tug:'كل إجابة صح بتشد الحبل ناحيتك، واللي يوصل الحبل لناحيته يكسب (لاعبين بس).',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.',one:'خانة مفاجأة واحدة طول الماتش، وكل سؤال بحرف جديد. أسرع واحد ياخد النقطة.',oneb:'زي الكلاسيك: نفس الخانة مرصوصة '+ONEB+' مرات بحروف مختلفة، وأول واحد يقول اتوبيس كومبليت يوقّف الباقيين.'}[s.omode||'classic']}</p></div>`:''}
   ${['bots','local','teams','mix'].includes(mode)?`<div class="card"><h3 style="margin-bottom:8px">قواعد إضافية</h3><div class="chips"><button class="chip ${s.uniq?'on':''}" data-act="uniqtg">🧠 دماغ تانية: المكرر = صفر</button><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${['solo','journey'].includes(mode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${mode==='online'&&!DUELK.includes(s.omode||'classic')&&!['wd','xo','bingo'].includes(s.omode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
@@ -2530,6 +2535,9 @@ function setup(mode){
    </div><h3 style="margin:14px 0 8px">عدد الجولات</h3><div class="chips">${[1,3,5,7].map(r=>`<button class="chip ${s.rounds===r?'on':''}" data-act="rounds" data-arg="${r}">${r}</button>`).join('')}</div>
    <h3 style="margin:14px 0 8px">الحروف</h3><button class="chip ${s.hard?'on':''}" data-act="hard">${s.hard?'تشمل':'بدون'} الحروف الصعبة (ث ذ ض ظ)</button></div>
   <button class="btn w y" data-act="start" ${nC?'':'disabled'}>${startLbl}</button>`,'setup');
+  /* إعدادات الغرفة لألعاب زي إكس أو وحزّر فزّر والمزاد: من غير خانات ومدة جولة الكلاسيك اللي ملهاش لازمة فيها، وبدالها إعدادات اللعبة نفسها */
+  if(mode==='online'&&!['classic','uniq','rmix','oneb'].includes(s.omode||'classic')){const m=$('main');if(m){m.querySelectorAll('.card').forEach(c=>{const h=c.querySelector('h3');if(h&&/^(الخانات|مدة الجولة)/.test(h.textContent.trim()))c.remove()});
+    const st=m.querySelector('[data-act=start]');if(st){st.disabled=false;const o=roomOptsHTML();if(o)st.insertAdjacentHTML('beforebegin',o)}}}
 }
 
 /* ====== شاشة الخانات ====== */
@@ -2578,7 +2586,7 @@ function newGame(mode,ex={}){
 }
 const ONEB=8,oneBoard=(c,n)=>Array.from({length:n||ONEB},(_,i)=>c+'~'+(i+1));
 function mixCats(prev){if(prev&&prev.length&&/~\d+$/.test(prev[0]))return oneBoard(oneCat(),prev.length);const n=prev.length,m=P.set.catMode,rc=P.set.rcount;P.set.catMode='random';P.set.rcount=n;let best=null,bo=99;
-  try{prev.forEach(c=>{try{useMark(c,'')}catch(e){}});for(let t=0;t<8;t++){const r=resolveCats(),ov=r.filter(c=>prev.includes(c)).length;if(ov<bo){bo=ov;best=r}if(ov<=Math.floor(n/4))break}}finally{P.set.catMode=m;P.set.rcount=rc}return best||prev}
+  RCNM=1;try{prev.forEach(c=>{try{useMark(c,'')}catch(e){}});for(let t=0;t<8;t++){const r=resolveCats(),ov=r.filter(c=>prev.includes(c)).length;if(ov<bo){bo=ov;best=r}if(ov<=Math.floor(n/4))break}}finally{RCNM=0;P.set.catMode=m;P.set.rcount=rc}if(best)try{best.forEach(c=>useMark(c,''))}catch(e){}return best||prev}
 function nextRound(){
   G.r++;G.ans[G.r]=G.players.map(()=>({}));G.ov[G.r]=G.players.map(()=>({}));G.got[G.r]=new Set();G.turn=0;
   if(G.mode==='online'&&NET.host){clearTimeout(NET.dl);NET.dl=setTimeout(finishOnlineRound,(G.time+15)*1000)}
@@ -2790,7 +2798,7 @@ function finRec(){
     if(G.mode==='bots'){P.vsLvl=P.vsLvl||{};const vv=P.vsLvl[G.diff]=P.vsLvl[G.diff]||{w:0,l:0,d:0};vv[outcome==='win'?'w':outcome==='loss'?'l':'d']++}
     if(G.mode==='bots'&&outcome==='win'){bump('botWins');if(['hard','legend'].includes(G.diff))bump('hardWins');if(G.diff==='legend')bump('legendWins')}
     if(G.chal&&outcome==='win')bump('chalWins');if(G.mode==='chal'&&!G.chal)bump('chalSent');P.games++;P.points+=me.t;P.correct+=correct;P.wrong+=wrong;
-    if(outcome==='win'){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak)}else if(outcome==='loss'){P.losses++;P.streak=0}else if(outcome==='draw')P.draws++;
+    if(outcome==='win'){P.wins++;boxWin(G.mode==='online'?!!NET.rm:!['local','teams','chal'].includes(G.mode));P.streak++;P.best=Math.max(P.best,P.streak)}else if(outcome==='loss'){P.losses++;P.streak=0}else if(outcome==='draw')P.draws++;
     if(G.mode==='solo')P.soloBest=Math.max(P.soloBest,me.t);
     if(G.mode==='daily')P.daily[today()]=me.t;
     G.letters.forEach((L,r)=>{if(!G.res[r]||!G.res[r][G.meI])return;const s=P.lS[L]=P.lS[L]||{g:0,p:0};s.g++;s.p+=G.cats.reduce((a,c)=>a+((G.res[r][G.meI][c]||{}).pts||0),0)});
@@ -2908,14 +2916,39 @@ function onIncoming(conn){
     else if(m.kind==='invite'){if(G&&G.playing){conn.send({t:'deny',why:P.name+' في مباراة دلوقتي'});return setTimeout(()=>conn.close(),600)}
       /* الاتنين بعتوا تحدي لبعض في نفس الوقت: واحد بس يبقى المضيف (عشان محدش يتحط ضيف غصب عنه) */
       if(NET.inviting&&NET.invF&&NET.invF.f&&fidOk(String(m.id||''))&&NET.invF.f.id===m.id){if(String(P.id)<String(m.id)){try{conn.close()}catch(e){}return}try{NET.inviting.close()}catch(e){}NET.inviting=null;NET.invF=null;toast('⚔ '+str(m.name,18)+' كان بيتحداك في نفس اللحظة، دخلنا غرفته');NET.wantLobby=1;return clientBind(conn)}
-      ask(`${str(m.name,18)} بيتحداك! ⚔`,'عايز تدخل غرفته وتلعبوا دلوقتي؟',()=>{NET.wantLobby=1;if(G&&!G.playing)G=null;clientBind(conn);if(NET.linfo&&NET.lobby.length){NET.wantLobby=0;clientLobby()}},'يلا','مش دلوقتي',()=>{conn.send({t:'deny',why:P.name+' مش فاضي دلوقتي'});setTimeout(()=>conn.close(),600)});{const cv=[...document.querySelectorAll('.cover.askc')].pop();if(cv){cv.classList.remove('askc');cv.classList.add('invc')}conn.on('close',()=>{if(cv&&cv.isConnected&&!NET.hostConn){cv.remove();toast('الدعوة اتلغت')}})}}
+      ask(`${str(m.name,18)} بيتحداك! ⚔`,'عايز تدخل غرفته وتلعبوا دلوقتي؟',()=>{/* وافقت على التحدي: أي ماتش قديم أو رسالة نتيجة بتتقفل، وبتدخل الغرفة على طول */NET.wantLobby=1;try{stopTimers()}catch(e){}G=null;document.querySelectorAll('.cover.mres').forEach(c=>c.remove());clientBind(conn);if(NET.linfo&&NET.lobby.length){NET.wantLobby=0;clientLobby()}},'يلا','مش دلوقتي',()=>{conn.send({t:'deny',why:P.name+' مش فاضي دلوقتي'});setTimeout(()=>conn.close(),600)});{const cv=[...document.querySelectorAll('.cover.askc')].pop();if(cv){cv.classList.remove('askc');cv.classList.add('invc')}conn.on('close',()=>{if(cv&&cv.isConnected&&!NET.hostConn){cv.remove();toast('الدعوة اتلغت')}})}}
   });
 }
 function hostBind(conn){if(!NET.conns.includes(conn))NET.conns.push(conn);conn.on('data',d=>hostMsg(conn,d));conn.on('close',()=>dropClient(conn))}
 function dropClient(conn){NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=='undefined'&&CH&&CH.par&&CH.par.host)setTimeout(chCheck,150);const gone=NET.lobby.find(p=>p.cid===conn.peer);NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);
   if(gone)toast(gone.name+' خرج');if(NET.inLobby){netAll(lobbyMsg());if(SCR==='lobby')lobby()}
   else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);checkAll()}}}
-const lobbyMsg=()=>({t:'lobby',players:[{name:P.name,avatar:P.avatar,host:true,id:P.id,ph:myPhS()}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.ph||''}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
+const lobbyMsg=()=>({t:'lobby',...roomInfo(),players:[{name:P.name,avatar:P.avatar,host:true,id:P.id,ph:myPhS()}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.ph||''}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
+/* إعدادات الغرفة الحقيقية حسب اللعبة اللي المضيف مختارها: بتتبعت للضيوف وبتتحدث مع أي تغيير */
+const CATSM=['classic','uniq'];
+function roomInfo(){const s=P.set,m=MODEN[s.omode]?s.omode:'classic',L=[],nm=c=>catOf(c).name;
+  if(CATSM.includes(m)||m==='rmix'){L.push(m!=='rmix'&&s.catMode==='manual'?'الخانات: '+s.cats.map(nm).join('، '):'الخانات: عشوائي ('+s.rcount+')');
+    if(CATSM.includes(m)&&s.catMode==='manual'&&s.rounds>1)L.push(s.catsR==='first'?'خانات المضيف في الجولة الأولى، والباقي عشوائي':'نفس الخانات في كل الجولات');
+    L.push(s.notime?'من غير وقت':s.time==='auto'?'وقت تلقائي':s.time+' ث');L.push(s.rounds+(+s.rounds===1?' جولة':' جولات'))}
+  else if(CHM.includes(m)){const l=chcList(m);L.push(l.length?'الخانة: '+l.map(nm).join('، ')+(l.length>1?' (كل جولة واحدة منهم)':''):'الخانة: عشوائي');if(m==='wd'){const r=+s.wdr||3;L.push(l.length||s.wdrR===false?r+(r===1?' جولة':' جولات'):'عدد الجولات عشوائي')}}
+  else if(GXK[m]){L.push('صعوبة الأسئلة: '+(DIFF[s.diff]||DIFF.mid)[0]);const T=GXT.includes(s.gxt)?s.gxt:20;L.push(T?T+' ث للإجابة':'من غير وقت')}
+  else if(DUG[m]){const r=String(s.duR||'r');L.push(r==='r'?'عدد الجولات عشوائي':r+(r==='1'?' جولة':' جولات'));L.push('صعوبة الأسئلة: '+(DIFF[s.diff]||DIFF.mid)[0])}
+  else if(m==='chain')L.push(s.chnt?'من غير وقت':'بالوقت');
+  else if(m==='rescue')L.push('14 سؤال · الأسرع يكسب');
+  return{mode:m,mname:MODEN[m],info:L}}
+const chcList=m=>{const v=(P.set.chc||{})[m],ok=chCats(m);return(Array.isArray(v)?v:v?[v]:[]).filter(c=>ok.includes(c)).slice(0,m==='wd'?8:1)};
+/* بنبعت للضيوف الإعدادات الجديدة لما تتغير بس */
+function roomPush(){if(!NET.host||!NET.inLobby||!(NET.conns||[]).length)return;const m=lobbyMsg(),k=JSON.stringify(m);if(k===NET.lsent)return;NET.lsent=k;netAll(m)}
+var RSOPT=0;/* RSOPT: الاختيارات بس (من غير عنوان اللعبة) لصفحة إعدادات الغرفة */
+function roomOptsHTML(){RSOPT=1;try{return roomSetHTML()}finally{RSOPT=0}}
+function roomSetHTML(){const s=P.set,m=MODEN[s.omode]?s.omode:'classic',ch=(a,v,t,on)=>`<button class="chip ${on?'on':''}" data-act="rset" data-arg="${a}:${v}">${t}</button>`,info=roomInfo().info.filter(t=>!/في كل الجولات|والباقي عشوائي/.test(t));
+  let x='';
+  if(CATSM.includes(m)&&s.catMode==='manual'&&s.rounds>1)x+=`<b style="display:block;margin-top:8px">خاناتك:</b><div class="chips" style="margin-top:6px">${ch('catsR','same','📌 نفس خاناتي كل الجولات',s.catsR!=='first')}${ch('catsR','first','🎲 خاناتي في الأولى والباقي عشوائي',s.catsR==='first')}</div>`;
+  if(GXK[m])x+=`<b style="display:block;margin-top:8px">صعوبة الأسئلة:</b><div class="chips" style="margin-top:6px">${Object.entries(DIFF).map(([k,v])=>ch('diff',k,v[0],s.diff===k)).join('')}</div><b style="display:block;margin-top:8px">وقت الإجابة:</b><div class="chips" style="margin-top:6px">${GXT.map(t=>ch('gxt',t,t?t+' ث':'من غير وقت',(GXT.includes(s.gxt)?s.gxt:20)===t)).join('')}</div>`;
+  if(DUG[m])x+=`<b style="display:block;margin-top:8px">عدد الجولات:</b><div class="chips" style="margin-top:6px">${[['r','🎲 عشوائي'],['1','1'],['2','2'],['3','3'],['5','5']].map(([k,t])=>ch('duR',k,t,String(s.duR||'r')===k)).join('')}</div><b style="display:block;margin-top:8px">صعوبة الأسئلة:</b><div class="chips" style="margin-top:6px">${Object.entries(DIFF).map(([k,v])=>ch('diff',k,v[0],s.diff===k)).join('')}</div>`;
+  if(RSOPT)return (x?`<div class="card small">${x.replace(/^<b style="display:block;margin-top:8px">/,'<b style="display:block">')}</div>`:'')+chSetHTML();
+  const ed=CATSM.includes(m)||m==='rmix'||m==='oneb'?' <button class="lnk" data-act="setup" data-arg="online">تعديل الخانات والوقت</button>':'';
+  return`<div class="card small"><div class="row sp"><b>${MODEN[m]}</b><button class="lnk" data-act="setup" data-arg="online">تغيير اللعبة</button></div>${CHM.includes(m)||GXK[m]||DUG[m]?'':`<p class="mute" style="margin:6px 0 0">${info.map(esc).join(' · ')}${ed}</p>`}${x}</div>${chSetHTML()}`}
 const resolveCatsPreview=()=>P.set.catMode==='manual'?P.set.cats.map(c=>catOf(c).name):['عشوائي ('+P.set.rcount+')'];
 function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='leave'){try{dropClient(conn)}catch(e){}try{conn.close()}catch(e){}return}if(d.t==='again'&&MODEN[d.mode]){const m=d.mode;ask('🔁 '+str(d.name,18)+' عايز يلعب '+MODEN[m],'يلا نبدأ على طول؟',()=>frAgain(m),'يلا','لأ');return}if(d.t==='again'){if(G&&G.mode==='online'&&SCR==='final')ask('🔁 '+str(d.name,18)+' عايز يلعب تاني','نرجع الغرفة ونبدأ جولة جديدة بنفس الناس؟',()=>A.lobbyback(),'يلا','لأ');return}if(d.t==='rdy'){if(G&&G.mode==='online'&&+d.r===G.r){NET.rdy=NET.rdy||{};NET.rdy[conn.peer]=G.r;const pl=(G.players||[]).find(p=>p.cid===conn.peer)||{};G.rdyN=G.rdyN||{};G.rdyN[G.r]=(G.rdyN[G.r]?G.rdyN[G.r]+'، ':'')+(pl.name||'صاحبك');if(SCR==='review'){if(NET.conns.every(c=>NET.rdy[c.peer]===G.r)&&!G.vote)nextAct();else keep(review)}}return}if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(oaNet(d))return;if(gxHostMsg(conn,d))return;if(duHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
   if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({ph:phOk(d.ph)?d.ph:'',photo:phOk(d.ph)?d.ph:'',cats:(Array.isArray(d.cats)?d.cats:[]).filter(x=>typeof x==='string'&&CPACK[x]).slice(0,40),id:fidOk(d.id)&&d.id!==P.id?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkmlx]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id)&&!NET.rm)addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(NET.rm){rmMaybeBegin();return}if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
@@ -2931,14 +2964,14 @@ function finishOnlineRound(){if(!G||G.mode!=='online'||!NET.host||G.res[G.r])ret
 const sendRes=()=>netAll({t:'res',r:G.r,ans:G.ans[G.r],res:G.res[G.r],secret:G.secret&&G.secret[G.r]||null});
 function clientBind(conn){if(NET.host){netAll({t:'deny',why:'المضيف قفل الغرفة'});NET.conns=[];NET.inLobby=false}NET.host=false;NET.hostConn=conn;conn.on('data',clientMsg);conn.on('close',()=>{if(NET.hostConn===conn){NET.hostConn=null;toast('الاتصال بالمضيف اتقطع');if(!(G&&G.done))home()}});
   conn.send({t:'hello',ph:myPhS(),name:P.name,avatar:P.avatar,id:P.id,cats:((P.own||{}).cat||[]).slice(0,40)});conn.send(wordsPack());NET.lobby=[];clientLobby()}
-function clientMsg(d){if(!d||typeof d!=='object')return;/* لو الضيف خرج من الغرفة خلاص، ميتسحبش لماتش جديد من اتصال قديم لسه مفتوح */if(!NET.hostConn&&/start$/.test(String(d.t||'')))return;if(oaNet(d))return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
+function clientMsg(d){if(!d||typeof d!=='object')return;/* المضيف رجع للغرفة أو بدأ ماتش جديد: رسالة نتيجة الماتش اللي فات تختفي عند الضيف */if(d.t==='lobbyBack'||/start$/.test(String(d.t||'')))document.querySelectorAll('.cover.mres').forEach(c=>c.remove());/* لو الضيف خرج من الغرفة خلاص، ميتسحبش لماتش جديد من اتصال قديم لسه مفتوح */if(!NET.hostConn&&/start$/.test(String(d.t||'')))return;if(oaNet(d))return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   if(d.t==='chfin'){const meI=(CH&&CH.par&&CH.par.meI)||1;return chShowFin(d.res||[],meI)}
   if(wdNet(d))return;
   if(gxNet(d))return;
   if(duNet(d))return;
   if(sbClientMsg(d))return;
   if(d.t==='words')mergeWords(d);
-  else if(d.t==='lobby'){NET.lobby=(d.players||[]).slice(0,8).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),host:!!p.host,id:fidOk(p.id)?p.id:'',ph:phOk(p.ph)?p.ph:'',photo:phOk(p.ph)?p.ph:''}));const h=NET.lobby.find(p=>p.host);if(h&&NET.joinCode&&!NET.rm&&h.id==='SC-'+NET.joinCode){addFriendAuto(h.name,h.id,h.avatar,'بقى صاحبك 🤝');NET.joinCode=null}NET.linfo=d;if(SCR==='clobby'||SCR==='final'||(NET.wantLobby&&!(G&&G.playing))){NET.wantLobby=0;clientLobby()}}
+  else if(d.t==='lobby'){NET.lobby=(d.players||[]).slice(0,8).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),host:!!p.host,id:fidOk(p.id)?p.id:'',ph:phOk(p.ph)?p.ph:'',photo:phOk(p.ph)?p.ph:''}));const h=NET.lobby.find(p=>p.host);if(h&&NET.joinCode&&!NET.rm&&h.id==='SC-'+NET.joinCode){addFriendAuto(h.name,h.id,h.avatar,'بقى صاحبك 🤝');NET.joinCode=null}NET.linfo=d;/* رسالة الغرفة بتيجي بس والمضيف في الغرفة (يعني مفيش ماتش شغال)، فالضيف لازم يبقى في الغرفة هو كمان */if(true){NET.wantLobby=0;document.querySelectorAll('.cover.mres').forEach(c=>c.remove());clientLobby()}}
   else if(d.t==='deny'){toast(str(d.why,60));NET.joining=null;if(NET.bt){btOff();btScreen()}else online()}
   else if(d.t==='start'){const cs=(d.cats||[]).map(c=>str(c,40)).slice(0,40);
     (d.custom||[]).forEach(c=>{if(!catOf(c.id).d&&!P.customCats.some(x=>x.id===c.id)&&!CATS.some(x=>x.id===c.id))NET.tmpCats.push({id:str(c.id,30),name:str(c.name,24)})});
@@ -2968,10 +3001,10 @@ async function createRoom(){
 /* إعدادات الغرفة للألعاب اللي بخانة واحدة (حزّر فزّر، لوحة وسباق الماراثون): عشوائي كامل، أو تختار الخانة بنفسك (وعدد الجولات في حزّر فزّر) */
 var CHC='';const CHM=['wd','one','oneb'];
 const chCats=m=>m==='wd'?dictCats().filter(c=>WDC.includes(c)):dictCats();
-function chSetHTML(){const m=P.set.omode;if(!CHM.includes(m))return'';const c=(P.set.chc||{})[m]||'',ok=c&&chCats(m).includes(c);
-  return`<div class="card small"><b>الخانة:</b><div class="chips" style="margin-top:6px"><button class="chip ${ok?'':'on'}" data-act="chcset" data-arg="">🎲 عشوائي كامل</button><button class="chip ${ok?'on':''}" data-act="chcpick">📌 ${ok?esc(catOf(c).name):'اختار خانة'}</button></div>
-   ${m==='wd'?`<b style="display:block;margin-top:8px">الجولات:</b><div class="chips" style="margin-top:6px">${ok?'':`<button class="chip ${P.set.wdrR!==false?'on':''}" data-act="wdrset" data-arg="r">🎲 عشوائي</button>`}${[1,3,5].map(n=>`<button class="chip ${(ok||P.set.wdrR===false)&&+P.set.wdr===n?'on':''}" data-act="wdrset" data-arg="${n}">${n}</button>`).join('')}</div>`:''}
-   <p class="mute" style="margin:6px 0 0">${ok?'كل الجولات هتبقى في خانة «'+esc(catOf(c).name)+'» والحرف/الكلمة عشوائي':'الخانة'+(m==='wd'?' وعدد الجولات بيتختاروا':' بتتختار')+' عشوائي'}</p></div>`}
+function chSetHTML(){const m=P.set.omode;if(!CHM.includes(m))return'';const l=chcList(m),ok=l.length>0,nm=l.map(c=>catOf(c).name);
+  return`<div class="card small"><b>${m==='wd'?'الخانات':'الخانة'}:</b><div class="chips" style="margin-top:6px"><button class="chip ${ok?'':'on'}" data-act="chcset" data-arg="">🎲 عشوائي كامل</button><button class="chip ${ok?'on':''}" data-act="chcpick">📌 ${ok?(l.length>2?l.length+' خانات':esc(nm.join(' و '))):m==='wd'?'اختار خانات (لحد 8)':'اختار خانة'}</button></div>
+   ${m==='wd'?`<b style="display:block;margin-top:8px">الجولات:</b><div class="chips" style="margin-top:6px">${ok?'':`<button class="chip ${P.set.wdrR!==false?'on':''}" data-act="wdrset" data-arg="r">🎲 عشوائي</button>`}${[1,3,5].map(n=>`<button class="chip ${(ok||P.set.wdrR===false)&&(+P.set.wdr||3)===n?'on':''}" data-act="wdrset" data-arg="${n}">${n}</button>`).join('')}</div>`:''}
+   <p class="mute" style="margin:6px 0 0">${ok?(l.length>1?'كل جولة هتيجي في خانة عشوائية من دول: '+esc(nm.join('، ')):'كل الجولات هتبقى في خانة «'+esc(nm[0])+'» والحرف/الكلمة عشوائي'):'الخانة'+(m==='wd'?' وعدد الجولات بيتختاروا':' بتتختار')+' عشوائي'}</p></div>`}
 function lobby(){if(NET.bt)return btLobby();
   const msg=`تعالى العب معايا Stop! It's Complete 🛑✅\nافتح اللعبة ← أونلاين ← ادخل غرفة، والكود: ${shortId()}`;
   const s=P.set;
@@ -2981,21 +3014,21 @@ function lobby(){if(NET.bt)return btLobby();
    <ul class="lb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b><span class="dot on"></span></li>`).join('')}</ul>
    ${NET.lobby.length?'':'<p class="small mute">مستنيين حد يدخل بالكود…</p>'}
    ${P.fr.length?`<h3 style="margin:12px 0 6px">ادعي صاحب</h3><div class="chips">${P.fr.map((f,i)=>`<button class="chip" data-act="invite" data-arg="${i}">⚔ ${esc(f.name)}</button>`).join('')}</div>`:''}</div>
-  ${CHM.includes(P.set.omode)?`<div class="card small"><b>اللعبة:</b> ${MODEN[P.set.omode]}</div>`+chSetHTML():`<div class="card small"><b>الإعدادات:</b> ${MODEN[P.set.omode||'classic']} · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>`}
+  ${roomSetHTML()}
   <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ المباراة</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');
-  netUI();
+  netUI();roomPush();
 }
 function hostStart(){/* لعبة جديدة: ننضّف بواقي الماتش اللي فات (نتيجة سلسلة متأخرة، تايمرز) عشان متظهرش فجأة */try{if(CH&&CH.par)CH=null;NET.chres=null}catch(e){}
   if(!NET.lobby.length)return;
   if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   /* قدام لاعب عشوائي: مستوى الأسئلة بيتنوع (أغلبه صعب، وساعات أسطوري أو متوسط أو سهل) بدل ما يبقى دايمًا مستواك المحفوظ */
-  {const m=P.set.omode,c=(P.set.chc||{})[m]||'';CHC=!NET.rm&&CHM.includes(m)&&c&&chCats(m).includes(c)?c:'';if(m==='wd'&&!NET.rm&&!CHC&&P.set.wdrR!==false){const w0=P.set.wdr;P.set.wdr=rnd([1,3,3,5]);setTimeout(()=>{P.set.wdr=w0;save()},50)}}
+  {const m=P.set.omode,l=CHM.includes(m)?chcList(m):[];CHC=!NET.rm&&l.length?(m==='wd'?l:l[0]):'';if(m==='wd'&&!NET.rm&&!CHC&&P.set.wdrR!==false){const w0=P.set.wdr;P.set.wdr=rnd([1,3,3,5]);setTimeout(()=>{P.set.wdr=w0;save()},50)}}
   if(NET.rm&&NET.host){const d0=P.set.diff,r=Math.random();P.set.diff=r<.45?'hard':r<.67?'mid':r<.82?'legend':r<.95?'easy':'beg';setTimeout(()=>{P.set.diff=d0;save()},50)}
   if(GXK[P.set.omode]){P.set.gxk=P.set.omode;return gxStart(true)}
   if(DUG[P.set.omode])return duStart(P.set.omode,'online');
   if(P.set.omode==='wd')return wdDuelStart(true);
   if(DUELK.includes(P.set.omode)){NET.inLobby=false;NET.pendSc=rnd(SCN).id;addRecent(NET.lobby);const pl=G0players();NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'sbstart',players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||'')})),you:i,total:P.set.omode==='rescue'?14:SBN,kind:P.set.omode,sc:NET.pendSc})}catch(e){}});return sbStart(true)}
-  XCAT=new Set((NET.lobby||[]).flatMap(p=>p.cats||[]));let cs;try{cs=P.set.omode==='oneb'?oneBoard(oneCat()):resolveCats()}finally{XCAT=null}const time=resolveTime(cs),rounds=P.set.rounds,rc=(P.set.omode==='rmix'||P.set.omode==='oneb'||(P.set.catMode==='random'&&['classic','uniq'].includes(P.set.omode||'classic')))?(()=>{const a=[cs];for(let k=1;k<rounds;k++){XCAT=new Set((NET.lobby||[]).flatMap(p=>p.cats||[]));try{a.push(P.set.omode==='oneb'||P.set.catMode==='random'?mixCats(a[k-1]):cs.slice())}finally{XCAT=null}}return a})():null,rmx=rc&&(P.set.omode==='rmix'||P.set.omode==='oneb')?rc.map(c=>{const m=mixLetters(c);c.forEach(x=>{try{useMark(x,m[x])}catch(e){}});return m}):null,letters=rmx?rmx.map((m,k)=>m[rc[k][0]]):pickLetters(rounds);
+  XCAT=new Set((NET.lobby||[]).flatMap(p=>p.cats||[]));let cs;try{cs=P.set.omode==='oneb'?oneBoard(oneCat()):resolveCats()}finally{XCAT=null}const time=resolveTime(cs),rounds=P.set.rounds,mf=P.set.catMode==='manual'&&P.set.catsR==='first'&&['classic','uniq'].includes(P.set.omode||'classic'),rc=(P.set.omode==='rmix'||P.set.omode==='oneb'||mf||(P.set.catMode==='random'&&['classic','uniq'].includes(P.set.omode||'classic')))?(()=>{const a=[cs];for(let k=1;k<rounds;k++){XCAT=new Set((NET.lobby||[]).flatMap(p=>p.cats||[]));try{a.push(P.set.omode==='oneb'||P.set.catMode==='random'||mf?mixCats(a[k-1]):cs.slice())}finally{XCAT=null}}return a})():null,rmx=rc&&(P.set.omode==='rmix'||P.set.omode==='oneb')?rc.map(c=>{const m=mixLetters(c);c.forEach(x=>{try{useMark(x,m[x])}catch(e){}});return m}):null,letters=rmx?rmx.map((m,k)=>m[rc[k][0]]):pickLetters(rounds);
   const players=[{name:P.name,avatar:P.avatar,photo:P.photo,me:true}].concat(NET.lobby.map(p=>({...p})));
   NET.inLobby=false;addRecent(NET.lobby);
   G={mode:'online',uniq:P.set.omode==='uniq',secretOff:P.set.secret!==true,mix:rmx,rc,players,cats:cs,time,rounds,letters,r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0,nt:!!P.set.notime};
@@ -3007,7 +3040,7 @@ function clientLobby(){
   const L=NET.linfo;
   show(`<div class="card center"><h2>إنت في الغرفة ✓</h2><p class="mute">مستنيين المضيف يبدأ المباراة…</p></div>
   <div class="card"><h3 style="margin-bottom:8px">اللاعبين</h3><ul class="lb">${NET.lobby.map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b>${p.host?'<span class="badge">المضيف</span>':''}</li>`).join('')||'<li class="mute">جاري التحميل…</li>'}</ul>
-  ${L?`<p class="small mute">الخانات: ${(L.cats||[]).map(esc).join('، ')} · ${L.time==='auto'?'وقت تلقائي':esc(L.time)+' ث'} · ${esc(L.rounds)} جولات</p>`:''}</div>
+  </div>${L&&L.mname?`<div class="card small"><b style="font-size:1.05em">${esc(L.mname)}</b>${(L.info||[]).length?`<ul class="rinfo">${L.info.slice(0,6).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<p class="mute" style="margin:6px 0 0">المضيف هو اللي بيختار الإعدادات، وأي تغيير بيظهر هنا على طول</p></div>`:L?`<div class="card small"><p class="mute" style="margin:0">الخانات: ${(L.cats||[]).map(esc).join('، ')} · ${L.time==='auto'?'وقت تلقائي':esc(L.time)+' ث'} · ${esc(L.rounds)} جولات</p></div>`:''}
   <button class="btn g w" data-act="leave">خروج</button>`,'clobby');
 }
 async function joinRoom(code){
@@ -3321,14 +3354,14 @@ function chParEnd(){markPlayed();bump('chainGames');maxSt('chainBest',CH.chain);
 function chGot(conn,d){if(!CH||!CH.par)return;const i=(G0players().findIndex(p=>p.cid===conn.peer));if(i<1)return;const pl=G0players()[i];NET.chres=NET.chres||{};NET.chres[i]={name:pl.name,avatar:pl.avatar,id:pl.id||'',ph:pl.ph||pl.photo||'',chain:Math.max(0,Math.min(999,+d.chain||0)),score:Math.max(0,Math.min(99999,+d.score||0))};chCheck()}
 function chCheck(){if(!CH||!CH.par||!CH.par.host||!NET.chres||!NET.chres[0])return;const pl=G0players();const need=pl.map((p,i)=>i).filter(i=>i===0||NET.conns.some(c=>c.peer===pl[i].cid));if(need.some(i=>!NET.chres[i]))return;
   const rows=need.map(i=>NET.chres[i]);netAll({t:'chfin',res:rows.map((r,j)=>({name:r.name,avatar:r.avatar,id:j===0?P.id:(r.id||''),ph:j===0?myPhS():(phOk(r.ph)?r.ph:''),chain:r.chain,score:r.score}))});chShowFin(rows.map((r,j)=>j===0?{...r,id:P.id}:r),0)}
-function chShowFin(rows,meI){rows=rows.map((r,j)=>j===meI?{name:P.name,avatar:P.avatar,photo:P.photo||'',id:P.id,me:true,chain:+r.chain||0,score:+r.score||0}:{name:str(r.name,18),avatar:str(r.avatar,8),id:fidOk(r.id)?r.id:'',ph:phOk(r.ph)?r.ph:'',chain:+r.chain||0,score:+r.score||0});const cmp=chCompare(rows,meI);if(cmp.won){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak);addCoins(20)}else{P.losses++;P.streak=0}P.games++;P.history.unshift({d:today(),m:'chain',o:cmp.won?'win':'loss',s:rows[meI].chain,vs:rows.filter((r,i)=>i!==meI).map(r=>r.name).join('، ')});P.history=P.history.slice(0,40);
+function chShowFin(rows,meI){rows=rows.map((r,j)=>j===meI?{name:P.name,avatar:P.avatar,photo:P.photo||'',id:P.id,me:true,chain:+r.chain||0,score:+r.score||0}:{name:str(r.name,18),avatar:str(r.avatar,8),id:fidOk(r.id)?r.id:'',ph:phOk(r.ph)?r.ph:'',chain:+r.chain||0,score:+r.score||0});const cmp=chCompare(rows,meI);if(cmp.won){P.wins++;boxWin(!!NET.rm);P.streak++;P.best=Math.max(P.best,P.streak);addCoins(20)}else{P.losses++;P.streak=0}P.games++;P.history.unshift({d:today(),m:'chain',o:cmp.won?'win':'loss',s:rows[meI].chain,vs:rows.filter((r,i)=>i!==meI).map(r=>r.name).join('، ')});P.history=P.history.slice(0,40);
   rows.forEach((r,i)=>{const pl=(NET.host?G0players():NET.lobby)[i];if(i!==meI&&pl&&pl.id)h2hAdd(pl.id,rows[meI].chain>r.chain?'w':rows[meI].chain<r.chain?'l':'d')});save();
   show(`<div class="card center"><h2>🔗 نتيجة السلسلة</h2>${cmp.html}<div class="grid2" style="margin-top:12px">${NET.host?'<button class="btn y" data-act="lobbyback">جولة جديدة</button>':''}<button class="btn g" data-act="leave">خروج</button></div></div>`,'chfin')}
 function chEnd(){if(CH.par)return chParEnd();markPlayed();bump('chainGames');bump('chainWords',CH.chain);maxSt('chainBest',CH.chain);const c=Math.round(CH.score/10);addCoins(c);P.xp+=CH.score;save();const got=checkAch();
   show(`<div class="card center"><h2>خلصت السلسلة</h2><div class="big">🔗 ${CH.chain}</div><p class="mute">أطول سلسلة ليك: ${P.st.chainBest}</p>
   ${CH.words.length?`<div class="trail" style="justify-content:center">${CH.words.map(w=>`<span>${esc(w)}</span>`).join('<i>←</i>')}</div>`:''}
   <p>${CH.score} نقطة · +${c} عملة</p>${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
-  ${CH.vs?(()=>{const b=CH.vs.bot,c=chCompare([{name:P.name,avatar:P.avatar,chain:CH.chain,score:CH.score},{name:'الكمبيوتر 🤖 ('+DIFF[CH.vs.diff][0]+')',avatar:'🤖',chain:b.chain,score:b.score}],0);if(c.won){addCoins(20);P.wins++}else P.losses++;save();return c.html})():''}<div class="grid2"><button class="btn y" data-act="chain">سلسلة جديدة</button><button class="btn g" data-act="home">الرئيسية</button></div>${frBtn('chain','سابق صاحبك في السلسلة')}</div>`,'chend');}
+  ${CH.vs?(()=>{const b=CH.vs.bot,c=chCompare([{name:P.name,avatar:P.avatar,chain:CH.chain,score:CH.score},{name:'الكمبيوتر 🤖 ('+DIFF[CH.vs.diff][0]+')',avatar:'🤖',chain:b.chain,score:b.score}],0);if(c.won){addCoins(20);P.wins++;boxWin(1)}else P.losses++;save();return c.html})():''}<div class="grid2"><button class="btn y" data-act="chain">سلسلة جديدة</button><button class="btn g" data-act="home">الرئيسية</button></div>${frBtn('chain','سابق صاحبك في السلسلة')}</div>`,'chend');}
 
 /* ====== سرعة البرق ====== */
 let LT=null;
@@ -3350,7 +3383,7 @@ function ltNext(){
 }
 function ltEnd(){stopTimers();QQ=null;markPlayed();bump('lightPts',LT.score);maxSt('lightBest',LT.score);const c=Math.round(LT.score/10);addCoins(c);P.xp+=LT.score;save();const got=checkAch();
   show(`<div class="card center"><h2>⚡ خلص الوقت!</h2><div class="big">${LT.score}</div><p class="mute">${LT.ok} إجابة صح بحرف «${showL(LT.L)}» · أعلى نتيجة: ${P.st.lightBest}</p><p>+${c} عملة</p>
-  ${LT.vs?(()=>{const b=botLightning(LT.vs),w=LT.score>b,tie=LT.score===b;if(w){addCoins(20);P.wins++}else if(!tie)P.losses++;save();return`<div class="card" style="margin:8px 0"><h3 style="color:${w?'var(--ok)':tie?'inherit':'var(--red)'}">${w?'🏆 كسبت الكمبيوتر!':tie?'تعادل':'الكمبيوتر كسبك'}</h3><p style="margin:4px 0 0">إنت <b>${LT.score}</b> · 🤖 الكمبيوتر (${DIFF[LT.vs][0]}) <b>${b}</b></p></div>`})():''}
+  ${LT.vs?(()=>{const b=botLightning(LT.vs),w=LT.score>b,tie=LT.score===b;if(w){addCoins(20);P.wins++;boxWin(1)}else if(!tie)P.losses++;save();return`<div class="card" style="margin:8px 0"><h3 style="color:${w?'var(--ok)':tie?'inherit':'var(--red)'}">${w?'🏆 كسبت الكمبيوتر!':tie?'تعادل':'الكمبيوتر كسبك'}</h3><p style="margin:4px 0 0">إنت <b>${LT.score}</b> · 🤖 الكمبيوتر (${DIFF[LT.vs][0]}) <b>${b}</b></p></div>`})():''}
   ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
   <div class="grid2"><button class="btn y" data-act="ltgo">تاني!</button><button class="btn g" data-act="home">الرئيسية</button></div></div>`,'ltend');}
 
@@ -3966,11 +3999,15 @@ const secretBanner=r=>{const s=G.secret&&G.secret[r];if(!s)return'';const hits=G
 const BOXR=[['تنين الحروف','#2b0f3a','#7c4dff','tuft','big','muzzle','spots'],['العنقاء','#3a0d0d','#ff7043','point','big','nose','sun'],['الغريفين','#1a237e','#ffca28','tuft','big','bill','white'],['ذئب القمر','#0d1b2a','#90a4ae','point','big','muzzle','white'],['أسد الكريستال','#004d40','#80deea','round','big','muzzle','ring'],['قط النيون','#1a0033','#ff4fd8','point','huge','nose','stripes'],['روبوت الحروف','#212121','#b0bec5','tiny','big','flat','scales'],['يونيكورن الذهب','#3e2723','#ffd54f','long','big','muzzle','fluff']];
 BOXR.forEach((_,i)=>{TIER['b:'+i]='legend'});
 const boxInfo=m=>({coins:40+m*30,xp:20+m*8,cards:1+Math.floor(m/2),special:m%2===0,av:m%2===0?(m/2-1)%BOXR.length:-1,big:m%4===0});
-const boxAvail=()=>Math.floor(P.wins/5)-(P.boxes||0);
+/* صناديق الفوز بتتحسب من الفوز ضد الكمبيوتر أو أونلاين عشوائي بس، مش من اللعب مع صحابك (عشان محدش يتفق مع صاحبه يخسر له ويفتح صناديق).
+   P.bw: عداد الفوز ده. أول مرة بيبدأ من عدد مرات الفوز القديمة، عشان محدش يخسر صناديق كانت من حقه. */
+const bwInit=()=>{if(P.bw==null)P.bw=P.wins||0;return P.bw};
+function boxWin(ok){bwInit();if(ok)P.bw++}
+const boxAvail=()=>Math.floor(bwInit()/5)-(P.boxes||0);
 function boxes(){const got=P.boxes||0,next=(got+1)*5;
-  show(`<div class="row sp" style="margin-bottom:6px"><h2>🎁 صناديق الفوز</h2><span class="badge k">${P.wins} فوز</span></div>
+  show(`<div class="row sp" style="margin-bottom:6px"><h2>🎁 صناديق الفوز</h2><span class="badge k">${bwInit()} فوز</span></div>
   <p class="small mute" style="margin-top:0">صندوق كل 5 انتصارات، وكل صندوق أكبر من اللي قبله. عند 10 و20 و30… فيه أفاتار حصري، وعند 20 و40… جايزة ضخمة.</p>
-  ${boxAvail()>0?`<div class="card center boxready"><div class="bigbox">🎁</div><h3>عندك ${boxAvail()} صندوق جاهز!</h3><button class="btn y w" data-act="openbox">افتح الصندوق</button></div>`:`<div class="card center"><div class="bigbox" style="filter:grayscale(.6)">🎁</div><p>فاضلك <b>${next-P.wins}</b> فوز على الصندوق الجاي</p><div class="bar"><i style="width:${(P.wins%5)/5*100}%"></i></div></div>`}
+  ${boxAvail()>0?`<div class="card center boxready"><div class="bigbox">🎁</div><h3>عندك ${boxAvail()} صندوق جاهز!</h3><button class="btn y w" data-act="openbox">افتح الصندوق</button></div>`:`<div class="card center"><div class="bigbox" style="filter:grayscale(.6)">🎁</div><p>فاضلك <b>${next-bwInit()}</b> فوز على الصندوق الجاي</p><p class="small mute" style="margin-top:4px">بيتحسب الفوز على الكمبيوتر أو في الأونلاين العشوائي بس، مش مع صحابك</p><div class="bar"><i style="width:${(bwInit()%5)/5*100}%"></i></div></div>`}
   <div class="card"><h3 style="margin-bottom:8px">الجوايز الجاية</h3>${Array.from({length:8},(_,j)=>{const m=got+1+j,b=boxInfo(m);return`<div class="frow ${j===0&&boxAvail()>0?'ok':''}"><span class="av" style="font-size:26px">${b.av>=0?avIn("b:"+b.av):'🎁'}</span><div style="flex:1"><b>بعد ${m*5} فوز</b><div class="small mute">${b.coins} عملة · ${b.cards} كارت${b.special?' (منهم قدرة خاصة)':''}${b.av>=0?' · أفاتار حصري: '+BOXR[b.av][0]:''}${b.big?' · 💎 جايزة ضخمة':''}</div></div></div>`}).join('')}</div>`,'boxes')}
 function openBox(){if(boxAvail()<=0)return;const m=(P.boxes||0)+1,b=boxInfo(m);P.boxes=m;addCoins(b.coins);P.xp+=b.xp;let extra=b.big?300:0;if(extra)addCoins(extra);
   P.cards=P.cards||{};const got=[];for(let i=0;i<b.cards;i++){const pool=i===0&&b.special?SPECIAL:Object.keys(CARDS);const k=rnd(pool);P.cards[k]=(P.cards[k]||0)+1;got.push(CARDS[k][0]+' '+CARDS[k][1])}
@@ -4055,7 +4092,7 @@ async function sbObj(a,n,b){if(!SB||SB.n!==n||SB.win!=null)return;if(b){b.disabl
 function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0){SB.scores[i]++;SB.prevW=w;if(SB.kind==='rescue'&&SB.scores[i]>=NEED)SB.fin=true}SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
   if(SB.online&&NET.host)netAll({t:'sbw',n:SB.n,i,w,scores:SB.scores});sbShow();if(!SB.online||NET.host)SB.tm=setTimeout(sbNext,1800)}
 function sbEnd(){if(!SB||SB.ended)return;SB.ended=1;clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',scores:SB.scores});const me=SB.scores[SB.meI],top=Math.max(...SB.scores),won=me===top&&SB.scores.filter(x=>x===top).length===1;
-  markPlayed();if(won){P.wins++;P.streak++;P.best=Math.max(P.best,P.streak);bump('sbWins')}else if(me<top){P.losses++;P.streak=0}P.games++;bump('sbGames');if(SB.kind==='rescue'){bump('rescueGames');if(won)bump('rescues')}if(SB.kind==='mix')bump('mixGames');if(SB.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}addCoins(me*5+(won?20:0));P.xp+=me*10+(won?50:10);
+  markPlayed();if(won){P.wins++;boxWin(!SB.online||!!NET.rm);P.streak++;P.best=Math.max(P.best,P.streak);bump('sbWins')}else if(me<top){P.losses++;P.streak=0}P.games++;bump('sbGames');if(SB.kind==='rescue'){bump('rescueGames');if(won)bump('rescues')}if(SB.kind==='mix')bump('mixGames');if(SB.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}addCoins(me*5+(won?20:0));P.xp+=me*10+(won?50:10);
   P.history.unshift({d:today(),m:SB.kind||'speed',o:won?'win':me<top?'loss':'draw',s:me,vs:SB.players.filter((p,i)=>i!==SB.meI).map(p=>p.name).join('، ')});P.history=P.history.slice(0,40);
   if(SB.online)SB.players.forEach((p,i)=>{if(i!==SB.meI&&p.id)h2hAdd(p.id,me>SB.scores[i]?'w':me<SB.scores[i]?'l':'d')});save();const got=checkAch();
   const order=SB.players.map((p,i)=>({p,i,s:SB.scores[i]})).sort((a,b)=>b.s-a.s);
@@ -4946,10 +4983,20 @@ function friendPick(kind){if(!MODEN[kind])return;
   P.fr.forEach(async f=>{const r=await probeFriend(f);if(!r)return;FPRES[f.id]={st:r.st,t:Date.now()};if(r.st!=='off')f.seen=Date.now();const el=d.querySelector(`[data-pp="${f.id}"]`);if(el)el.innerHTML=presTxt(f)});
   netAskNotif()}
 Object.assign(A,{fpick:k=>frOpp()?frAgain(k):friendPick(k)});
-Object.assign(A,{chcset:c=>{const m=P.set.omode;P.set.chc=P.set.chc||{};P.set.chc[m]=c&&chCats(m).includes(c)?c:'';if(m==='wd'&&!P.set.chc[m])P.set.wdrR=true;save();if(SCR==='lobby')lobby()},
-  wdrset:n=>{if(n==='r'){P.set.wdrR=true}else{P.set.wdr=[1,3,5].includes(+n)?+n:3;P.set.wdrR=false}save();if(SCR==='lobby')lobby()},
-  chcpick:()=>{const m=P.set.omode,d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card"><h3>📌 اختار الخانة</h3><div class="chips" style="max-height:55vh;overflow:auto;margin:8px 0">${chCats(m).map(c=>`<button class="chip" data-cc="${c}">${esc(catOf(c).name)}</button>`).join('')}</div><button class="btn g w" data-cc="x">إلغاء</button></div>`;
-    document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(e.target!==d&&!b)return;d.remove();if(b&&b.dataset.cc!=='x')A.chcset(b.dataset.cc)})}});
+Object.assign(A,{chcset:c=>{const m=P.set.omode,ok=chCats(m);P.set.chc=P.set.chc||{};const l=(Array.isArray(c)?c:c?[c]:[]).filter(x=>ok.includes(x)).slice(0,m==='wd'?8:1);P.set.chc[m]=m==='wd'?l:(l[0]||'');if(m==='wd'&&!l.length)P.set.wdrR=true;save();if(SCR==='lobby')lobby();else if(SCR==='setup')keep(()=>setup(MODE))},
+  /* إعدادات الغرفة من جوه الغرفة نفسها (المضيف بس)، وبتتحفظ للمرة الجاية */
+  dufin:x=>{const g=D2&&D2.g;if(x==='again'&&g)duStart(g,'local');else if(x==='online'&&g){NET.rm=null;friendPick(g)}else home()},
+  /* الضيف بعد ماتش: يرجع للغرفة يستنى المضيف يبدأ اللي بعده */
+  toroom:()=>{document.querySelectorAll('.cover.mres').forEach(c=>c.remove());if(NET.hostConn&&NET.hostConn.open){finSave();G=null;clientLobby()}else home()},
+  rset:a=>{const [k,v]=String(a).split(':');const s=P.set;
+    if(k==='catsR'&&['same','first'].includes(v))s.catsR=v;else if(k==='diff'&&DIFF[v])s.diff=v;else if(k==='gxt'&&GXT.includes(+v))s.gxt=+v;else if(k==='duR'&&['r','1','2','3','5'].includes(v))s.duR=v;else return;
+    save();if(SCR==='lobby')lobby();else if(SCR==='setup')keep(()=>setup(MODE))},
+  wdrset:n=>{if(n==='r'){P.set.wdrR=true}else{P.set.wdr=[1,3,5].includes(+n)?+n:3;P.set.wdrR=false}save();if(SCR==='lobby')lobby();else if(SCR==='setup')keep(()=>setup(MODE))},
+  chcpick:()=>{const m=P.set.omode,multi=m==='wd',sel=new Set(chcList(m)),d=document.createElement('div');d.className='cover';
+    const draw=()=>{d.innerHTML=`<div class="card"><h3>📌 ${multi?'اختار الخانات':'اختار الخانة'}</h3>${multi?`<p class="small mute" style="margin:4px 0 0">اختار لحد 8 خانات، وكل جولة هتيجي في واحدة منهم عشوائي (اخترت ${sel.size})</p>`:''}<div class="chips" style="max-height:52vh;overflow:auto;margin:8px 0">${chCats(m).map(c=>`<button class="chip ${sel.has(c)?'on':''}" data-cc="${c}">${esc(catOf(c).name)}</button>`).join('')}</div>${multi?`<div class="grid2"><button class="btn y" data-cc="ok" ${sel.size?'':'disabled'}>تمام</button><button class="btn g" data-cc="x">إلغاء</button></div>`:'<button class="btn g w" data-cc="x">إلغاء</button>'}</div>`};draw();
+    document.body.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(e.target!==d&&!b)return;const v=b&&b.dataset.cc;
+      if(multi&&v&&v!=='x'&&v!=='ok'){if(sel.has(v))sel.delete(v);else if(sel.size<8)sel.add(v);else toast('أقصى حاجة 8 خانات');return draw()}
+      d.remove();if(multi&&v==='ok')A.chcset([...sel]);else if(!multi&&v&&v!=='x')A.chcset(v)})}});
 
 
 Object.assign(A,{
@@ -5251,7 +5298,8 @@ function gxQ(diff,avoidC,avoidL){const [mn,mx]=GXBAND[diff]||GXBAND.mid;const al
     let ls=LETTERS.filter(l=>(diff==='hard'||diff==='legend'||!HARD.includes(l))&&!(pass<2&&(avoidL||[]).includes(l))&&(k=>k>=mn&&k<=mx)(wordsFor(c,l).length));
     if(pass===0)ls=ls.filter(l=>!qRecent(c,l));
     if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));useMark(c,L);return{c,L}}}
-  const c=rnd(['animal','country','boy','girl','food','fruit']);return{c,L:rnd(LETTERS.filter(l=>wordsFor(c,l).length>=3))}}
+  /* مالقيناش سؤال في مستوى الصعوبة بالظبط: أي خانة تانية (مش دايمًا نفس الخانات المشهورة) */
+  const ok=all.filter(c=>!(avoidC||[]).includes(c)&&LETTERS.some(l=>wordsFor(c,l).length>=3)),c=freshPick(ok.length?ok:['animal','country','food'],wC),L=rnd(LETTERS.filter(l=>wordsFor(c,l).length>=3));useMark(c,L);return{c,L}}
 function gxBoard(kind,diff){const n=GXK[kind].n,cells=[],uc=[],ul=[];for(let i=0;i<n*n;i++){const q=gxQ(diff,uc,ul);uc.push(q.c);ul.push(q.L);cells.push({c:q.c,L:q.L,o:-1,w:'',f:0})}save();return cells}
 
 /* ---------- الشاشة الأولى ---------- */
@@ -5377,15 +5425,15 @@ function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,cs=d
 /* ---------- النهاية ---------- */
 function gxEnd(r){clearInterval(GX.tm);GX.win=r.w;GX.line=r.line;GX.phase='end';GX.sel=-1;if(GX.online&&NET.host)netAll({t:'gxend',w:r.w,line:r.line,id:GX.id});
   gxDraw();const won=r.w===GX.meI,draw=r.w===-1,loc=GX.local;const mult={beg:.6,easy:.8,mid:1,hard:1.4,legend:2}[GX.diff]||1;
-  const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;bump(GX.kind==='xo'?'xoWins':'bingoWins')}
+  const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;boxWin(!GX.online||!!NET.rm);bump(GX.kind==='xo'?'xoWins':'bingoWins')}
   const op=GX.players[1-GX.meI];if(!loc)matchRec(GX.kind||'gx',won?'win':draw?'draw':'loss',won?1:0,[op]);if(GX.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}save();drawMe();checkAch();
   const host=$('.gxstage');if(host&&(won||loc&&!draw))burst(host,70,{r:220});
-  const gid=GX.id;setTimeout(()=>{if(!GX||GX.id!==gid||SCR!=='gxplay')return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres';
+  const gid=GX.id;setTimeout(()=>{if(!GX||GX.id!==gid||SCR!=='gxplay')return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres mres';
     const title=draw?'تعادل!':loc?`${esc(wn.name)} كسب! 🎉`:won?'كسبت!':esc(wn.name)+' كسب';
     d.innerHTML=`<div class="card center"><div class="gxtro ${won||loc&&!draw?'w':draw?'d':'l'}">${draw?'🤝':won||loc?'🏆':'😤'}</div><h2>${title}</h2>
      <p class="mute">${r.stuck?'المربعات الفاضية محدش عرف يجاوبها، فالأكتر مربعات كسب.':r.blocked?'مفيش خط ممكن يكمل، فالأكتر مربعات كسب.':r.full&&!draw?'اللوحة خلصت والأكتر مربعات كسب.':draw?'اللوحة اتملت من غير خط.':'صفّها '+(GX.kind==='xo'?'3':'4')+' ورا بعض 🔥'}</p>
      <p><span class="badge k">+${coins} عملة</span> <span class="badge">+${xp} XP</span></p>
-     <div class="grid2">${GX.online?(NET.host?'<button class="btn y" data-act="lobbyback">ماتش تاني</button>':'')+'<button class="btn g" data-act="leave">خروج</button>':`<button class="btn y" data-act="gxagain">ماتش تاني</button><button class="btn g" data-act="gxhome">رجوع</button>`}</div></div>`;
+     <div class="grid2">${GX.online?(NET.host?'<button class="btn y" data-act="lobbyback">ماتش تاني</button>':(NET.hostConn&&NET.hostConn.open&&!NET.rm?'<button class="btn y" data-act="toroom">🏠 الغرفة</button>':''))+'<button class="btn g" data-act="leave">خروج</button>':`<button class="btn y" data-act="gxagain">ماتش تاني</button><button class="btn g" data-act="gxhome">رجوع</button>`}</div></div>`;
     d.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)d.remove()});document.body.appendChild(d)},1500)}
 
 /* ---------- الكمبيوتر ---------- */
@@ -5438,7 +5486,7 @@ const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',
 const WDC=['animal','fish','bird','insect','tool','sick','capital','color','body','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
 /* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
 const WDCOM=60;
-function wdPick(duel){const used=new Set(P.wdu||[]);const pool=(duel&&CHC&&WDC.includes(CHC))?[CHC]:dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
+function wdPick(duel){const used=new Set(P.wdu||[]);const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>WDC.includes(c)):[],pool=cl.length?cl:dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
   /* كل الخانات بتيجي بالتساوي تقريبًا، واللي اتسألت قريب بتستنى دورها */const fr=FRm(),wU=c=>Math.max(.05,Math.min(1,(fr.n-((fr.C||{})[c]??-1e9))/40));
   for(let t=0;t<400;t++){const c=freshPick(pool.length?pool:dictCats(),wU);const list=D[catOf(c).d].split('،').map(x=>x.trim()).slice(0,180);
     const okI=list.map((w,i)=>[w,i]).filter(([w])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=5)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));
@@ -5506,15 +5554,19 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
   if(ar||wr)return keepIt(ar||wr);
   return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
-async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const r=await wordInfo(w,c);const e2=$(sel);if(!e2)return;if(!r){e2.innerHTML='';return}
+async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c)}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;if(!r){e2.innerHTML='';return}
   e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
+const WIF=new Set();
+/* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
+{const _d=wdDraw;wdDraw=function(f){const r=_d.apply(this,arguments);try{if(WD&&$('#wdinfo .wic.wait'))wiLoad(WD.w,WD.c,'#wdinfo')}catch(e){}return r}}
 /* التخمين لازم يكون كلمة حقيقية (أي كلمة ليها معنى، حتى لو من خانة تانية) */
 let WDSET=null;const wdKey=w=>wdNorm(w).replace(/ة/g,'ه').replace(/ى/g,'ي');
 function wdSet(){if(WDSET)return WDSET;WDSET=new Set();for(const d in XW)XW[d].forEach(t=>{const k=wdKey(t);if(k.length>=2&&!/\s/.test(t))WDSET.add(k)});for(const d in D)String(D[d]).split('،').forEach(x=>String(x).split(/\s+/).forEach(t=>{t=t.replace(/^(و|ب)?ال(?=...)/,m=>m);const k=wdKey(t);if(k.length>=2)WDSET.add(k);if(/^ال../.test(k))WDSET.add(k.slice(2))}));
   'كبير صغير جميل حلو وحش طويل قصير سريع بطيء جديد قديم سعيد حزين قوي ضعيف غني فقير حار بارد سخن ساقع نظيف وسخ قريب بعيد كتير قليل عالي واطي واسع ضيق تقيل خفيف غالي رخيص صعب سهل ذكي شاطر كسلان جوعان عطشان تعبان فرحان زعلان نايم صاحي مبسوط هادي عصبي طيب شرير صادق كداب كريم بخيل شجاع جبان أبيض أسود أحمر أخضر أصفر أزرق بني رمادي وردي بنفسجي برتقالي ذهبي فضي يوم ليل نهار صبح ضهر عصر مغرب عشا ساعة دقيقة ثانية أسبوع شهر سنة امبارح النهارده بكرة دلوقتي بيت شارع مدينة قرية بلد دنيا عالم سما أرض بحر نهر جبل صحرا شجرة ورد زرع مطر شمس قمر نجمة سحاب هوا نار مية تراب حجر رمل ثلج برق رعد ريح أب أم أخ أخت ابن بنت جد جدة عم خال عمة خالة ولد راجل ست طفل صاحب حبيب جار عيلة ناس قلب عين ودن أنف بق سنة لسان إيد رجل راس شعر وش ضهر بطن كتف صباع ركبة دم عضم جلد كلام صوت كلمة حرف رقم اسم سؤال جواب حب فرح حزن خوف غضب أمل حلم فكرة سر قصة حكاية لعبة كورة جري مشي نوم أكل شرب لبس بيع شرا كتب قرا لعب ضحك عيط رسم غنا رقص سفر شغل علم درس امتحان نجاح باب شباك حيطة سقف أوضة مطبخ حمام سلم كرسي ترابيزة سرير مكتب كتاب قلم ورقة شنطة موبايل تليفون فلوس عربية قطر طيارة مركب عجلة طريق كوبري محطة مدرسة جامعة مستشفى جامع كنيسة سوق محل مطعم قهوة نادي ملعب حديقة جنينة سجن قصر برج خير شر حق عدل سلام حرب نصر صبر شكر ذنب عيد فرح زفاف هدية جايزة كنز ذهب فضة ملح سكر عسل لبن عيش رز لحمة فراخ سمك بيض جبنة فول طعمية شاي قهوة عصير ميه كاس فنجان طبق معلقة شوكة سكينة حلة'.split(' ').forEach(t=>WDSET.add(wdKey(t)));
   for(const c in (P.learned||{}))(P.learned[c]||[]).forEach(k=>String(k).split(/\s+/).forEach(t=>WDSET.add(wdKey(t))));return WDSET}
 const WDWEB={};
-async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(WD.w)===k)return true;if(k in WDWEB)return WDWEB[k];
+async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(WD.w)===k)return true;
+  /* اسم الواحدة: «كحكة» من «كحك»، «بسكوتة» من «بسكوت»، «ليمونة» من «ليمون» */if(k.length>=4&&/ه$/.test(k)&&wdSet().has(k.slice(0,-1)))return true;if(k in WDWEB)return WDWEB[k];
   const vars=[...new Set([w,w.replace(/ه$/,'ة'),w.replace(/ة$/,'ه'),w.replace(/ي$/,'ى'),'ال'+w])].map(encodeURIComponent).join('|');
   const hit=async host=>{const j=await wiki('action=query&redirects=1&titles='+vars,4500,host);return Object.values((j.query||{}).pages||{}).some(pg=>!('missing' in pg)&&!('invalid' in pg))};
   const r=await anyTrue([hit('ar.wiktionary.org').then(v=>v||Promise.reject()),hit('ar.wikipedia.org').then(v=>v||Promise.reject()),hit('arz.wikipedia.org').then(v=>v||Promise.reject())]);
@@ -5732,15 +5784,21 @@ function wdPass(remote,tn){if(!WD||WD.done||!WD.duel)return;if(tn!=null&&+tn!==(
    والحرف ده لسه محدش اكتشفه، وباقي حروفها مش في الإجابة ومش من الحروف اللي اتكشفت */
 const wdHintOk=()=>WD&&WD.duel&&!WD.done&&!WD.hinted&&WD.ans.map(wdEq).some(x=>!['g','y','p'].includes(WD.keys[x]))&&WD.rows.filter(x=>!x.h).length>=4&&(!WDD.online||WD.turn===WDD.meI);
 const wdHintBtn=()=>`<div class="wdtop"><span id="wdtm" class="wdtm">⏳ ${Math.max(0,Math.ceil(((WD.tdl||Date.now()+WDTT)-Date.now())/1000))}</span>${WD.hinted?'<span class="wdhu">🟪 التلميح اتستخدم</span>':WD.rows.filter(x=>!x.h).length<4?`<span class="wdhu">🔒 التلميح بعد ${4-WD.rows.filter(x=>!x.h).length} محاولات</span>`:`<button type="button" class="wdhint" data-act="wdhint" ${wdHintOk()?'':'disabled'}>🟪 تلميح الكمبيوتر</button>`}</div>`;
-function wdHintWord(){const A=WD.ans.map(wdEq),AS=new Set(A),ak=A.join('');const known=new Set(Object.keys(WD.keys).filter(k=>WD.keys[k]==='g'||WD.keys[k]==='y'||WD.keys[k]==='p').map(wdEq));
-  const tried=new Set(Object.keys(WD.keys).map(wdEq));const hid=[...AS].filter(x=>!known.has(x));if(!hid.length)return null;
-  let best=[],bs=-1;for(const k of wdSet()){const L=[...k].map(wdEq);if(L.length!==WD.n||L.join('')===ak)continue;const inA=L.filter(x=>AS.has(x));if(inA.length!==1||!hid.includes(inA[0]))continue;if(L.some(x=>known.has(x)))continue;
-    const sc=L.filter(x=>!tried.has(x)).length*2+(L[A.indexOf(inA[0])]===inA[0]?0:1);if(sc>bs){bs=sc;best=[k]}else if(sc===bs)best.push(k)}
-  return best.length?[...rnd(best)]:null}
-function wdHintApply(g){const A=WD.ans.map(wdEq),r=g.map(x=>A.includes(wdEq(x))?'p':'r');WD.rows.push({g,r,p:-1,h:1});WD.hinted=1;WD.just=WD.rows.length-1;
-  g.forEach((x,i)=>{if(r[i]==='p'){if(!WD.keys[x]||WD.keys[x]==='r')WD.keys[x]='p'}else if(!WD.keys[x])WD.keys[x]='r'});wdDraw();WD.just=-1;
-  const L=g[r.indexOf('p')];toast('🟪 الكمبيوتر كتب «'+g.join('')+'»: حرف «'+L+'» موجود في الكلمة، بس مكانه مش معروف')}
-function wdHint(){if(!wdHintOk())return;const g=wdHintWord();if(!g){WD.hinted=1;wdDraw();return toast('مفيش تلميح مناسب للكلمة دي')}if(WDD&&WDD.online)gxSend({t:'wdhint',g});wdHintApply(g)}
+/* كلمة المساعدة: كلمة حقيقية ومعروفة من القاموس (مش أي حروف)، وبتكشف حرف واحد بس من الكلمة لسه محدش لقاه (بنفسجي).
+   ممكن يبقى فيها حروف تانية من الكلمة (اتكشفت قبل كده أو لأ)، بس دي بتفضل رمادي من غير ما تكشف حاجة */
+let WDHW=null;function wdHintPool(){if(WDHW)return WDHW;WDHW=[];const seen=new Set();for(const c of dictCats()){const d=catOf(c).d;if(!d||!D[d])continue;String(D[d]).split('،').slice(0,150).forEach(t=>{t=t.trim();if(t&&!/\s/.test(t)&&/^[ء-ي]+$/.test(t)&&!seen.has(t)){seen.add(t);WDHW.push(t)}})}return WDHW}
+function wdHintWord(){const A=WD.ans.map(wdEq),AS=new Set(A),ak=A.join('');const known=new Set(Object.keys(WD.keys).filter(k=>['g','y','p'].includes(WD.keys[k])).map(wdEq));
+  const tried=new Set(Object.keys(WD.keys).map(wdEq)),used=new Set(WD.rows.map(r=>r.g.map(wdEq).join('')));const hid=[...AS].filter(x=>!known.has(x));if(!hid.length)return null;
+  let best=[],bs=-1e9;for(const w of wdHintPool()){const g=wdLetters(w);if(g.length!==WD.n)continue;const L=g.map(wdEq),k=L.join('');if(k===ak||used.has(k))continue;
+    const hs=[...new Set(L.filter(x=>hid.includes(x)))];if(!hs.length)continue;
+    const sc=L.filter(x=>!AS.has(x)&&!tried.has(x)).length*2-(hs.length-1)-L.filter(x=>AS.has(x)&&!hs.includes(x)).length*.5;
+    if(sc>bs){bs=sc;best=[[g,hs]]}else if(sc===bs)best.push([g,hs])}
+  if(!best.length)return null;const [g,hs]=rnd(best);return{g,p:rnd(hs)}}
+function wdHintApply(g,p){const A=WD.ans.map(wdEq);if(!p||!A.includes(wdEq(p)))p=(g.find(x=>A.includes(wdEq(x)))||'');const pe=wdEq(p);let shown=false;
+  const r=g.map(x=>{const e=wdEq(x);if(e===pe&&!shown){shown=true;return'p'}return A.includes(e)?'n':'r'});WD.rows.push({g,r,p:-1,h:1});WD.hinted=1;WD.just=WD.rows.length-1;
+  g.forEach((x,i)=>{if(r[i]==='p'){if(!WD.keys[x]||WD.keys[x]==='r')WD.keys[x]='p'}else if(r[i]==='r'&&!WD.keys[x])WD.keys[x]='r'});wdDraw();WD.just=-1;
+  toast('🟪 الكمبيوتر كتب «'+g.join('')+'»: حرف «'+g[r.indexOf('p')]+'» موجود في الكلمة، بس مكانه مش معروف'+(r.includes('n')?' (والرمادي ملوش تلميح)':''))}
+function wdHint(){if(!wdHintOk())return;const h=wdHintWord();if(!h){WD.hinted=1;wdDraw();return toast('مفيش تلميح مناسب للكلمة دي')}if(WDD&&WDD.online)gxSend({t:'wdhint',g:h.g,p:h.p});wdHintApply(h.g,h.p)}
 const MARAM={id:'marathon',ic:'🏃',n:'ماراثون الخانة',rules:['لعبة بخانة واحدة مفاجأة طول الماتش، وكل سؤال بحرف جديد.','⚡ سؤال ورا سؤال: 10 أسئلة، وأول واحد يجاوب صح ياخد النقطة.','📋 لوحة الماراثون: 8 خانات من نفس النوع مرصوصين تحت بعض، كل واحدة بحرف، وأول واحد يخلّص ويدوس «اتوبيس كومبليت» يوقّف الباقيين.','بتتلعب ضد الكمبيوتر، وأونلاين مع صاحبك أو منافس عشوائي، وبلوتوث.','في 🎓 التدريب تقدر تختار الخانة والحروف بنفسك وتتمرن لوحدك.'],
  vars:[{n:'🏃 ماراثون الخانة',steps:[['الخانة','كل ماتش خانة مفاجأة زي «أسماك» أو «ماركات».',TXC(['🐟 أسماك'])],['الحروف','كل سؤال أو كل سطر بحرف مختلف.',TXC(['ب','ق','م','ش'])],['الفوز','الأسرع ياخد النقطة، أو اللي يخلّص اللوحة الأول.',TXC(['🏆'])]]}]};
 const VOICEM={id:'voice',ic:'🎤',n:'الكتابة بالصوت',rules:['في أول أي لعبة فيها خانات هتلاقي زرار «🎤 فعّل الكتابة بالصوت».','فعّله مرة واحدة، وبعدها أي خانة تدوس عليها المايك بيسمع فيها على طول.','لو دوست على خانة تانية المايك بينقل لها لوحده.','تقدر تقفله في أي وقت من نفس الزرار، أو تخفي الزرار من الإعدادات.'],vars:[{n:'🎤 الكتابة بالصوت',steps:[['فعّل','دوس على زرار 🎤 في أول اللعبة.',TXC(['🎤 فعّل الكتابة بالصوت'])],['اتكلم','دوس على الخانة وقول الكلمة.',TXC(['🎤 … قطة'])]]}]};
@@ -6320,7 +6378,8 @@ function wdDuelBar(){const P2=WDD.pl;return`<div class="wddb">${P2.map((p,i)=>`<
   <div class="wddr">الجولة ${WDD.rnd} من ${WDD.R}${!WD.done?` · ${WDD.online&&WD.turn!==WDD.meI?'⏳ دور '+esc(P2[WD.turn].name):(WDD.online?'✍️ الدور عليك':'✍️ الدور على '+esc(P2[WD.turn].name))}`:''}</div>`}
 function wdDuelEndHTML(){const s=WDD.sc,w=s[0]===s[1]?-1:s[0]>s[1]?0:1;
   const t=WD.rw>=0?(WDD.online&&WD.rw===WDD.meI?'🏆 إنت حلّيتها!':'🏆 الكلمة من نصيب '+esc(WDD.pl[WD.rw].name)):'محدش حلّها 😅';
-  return`<div class="wdend ${WD.rw>=0?'w':'l'}"><b>${t}</b><span class="wdans">${esc(WD.w)}</span><div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div>
+  const lg=WD.rows.filter(x=>!x.h).slice(-1)[0],why=WD.rw>=0?'':`<p class="small mute" style="margin:4px 0 0">خلصت الـ${WD.max} محاولة ومحدش جاب الكلمة${lg?' · آخر تخمين «'+esc(lg.g.join(''))+'» كان غلط':''}، فدي كانت الكلمة الصح:</p>`;
+  return`<div class="wdend ${WD.rw>=0?'w':'l'}"><b>${t}</b>${why}<span class="wdans">${esc(WD.w)}</span><div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div>
    ${WDD.over?`<div class="wddfin"><b>${w<0?'🤝 تعادل':'👑 '+esc(WDD.online&&w===WDD.meI?'إنت كسبت المبارزة!':'المبارزة من نصيب '+WDD.pl[w].name+'!')}</b><span>${s[0]} - ${s[1]}</span></div>
      ${!WDD.online||WDD.host?`<button class="btn y w" data-act="wdagain" style="margin-top:10px">🔁 مبارزة تانية</button>`:''}<button class="btn g w" data-act="wdsolo" style="margin-top:8px">🧩 العب لوحدك</button><div style="margin-top:10px;text-align:start">${postCard('wd')}</div>`
    :WDD.online&&!WDD.host?(WDD.rdy===WDD.rnd?`<p class="small mute" style="margin:10px 0 0">✓ إنت جاهز… مستنيين صاحبك</p>`:`<button class="btn y w" data-act="wdrdy" style="margin-top:10px">✋ أنا جاهز للجولة الجاية</button>`):`<button class="btn y w" data-act="wdnext" style="margin-top:10px">▶ الجولة الجاية</button>`}</div>`}
@@ -6328,12 +6387,12 @@ function wdDuelEndHTML(){const s=WDD.sc,w=s[0]===s[1]?-1:s[0]>s[1]?0:1;
 function matchRec(m,o,s,opps,vsS){try{markPlayed();P.history.unshift({d:today(),m,o,s:+s||0,vs:(opps||[]).map((p,i)=>(p&&p.name||'')+(vsS&&vsS[i]!=null?':'+vsS[i]:'')).join('، ')});P.history=P.history.slice(0,40);
   (opps||[]).forEach(p=>{if(p&&p.id&&p.id!==P.id)h2hAdd(p.id,o==='win'?'w':o==='loss'?'l':'d')});if(o==='loss'){P.losses++;P.streak=0}save()}catch(e){}}
 function wdDuelAward(){const s=WDD.sc,mine=WDD.online?WDD.meI:0,won=s[mine]>s[1-mine],draw=s[0]===s[1];
-  const c=WDD.online?(won?60:draw?20:10):25;addCoins(c);P.xp+=WDD.online?(won?80:30):30;if(WDD.online&&won){P.wins++;bump('wdDuelWins')}if(WDD.online){P.games++;matchRec('wordle',won?'win':draw?'draw':'loss',s[mine],[WDD.pl[1-mine]],[s[1-mine]]);if(NET.rm){bump('rmGames');if(won)bump('rmWins')}}save();drawMe();checkAch();setTimeout(()=>toast('🪙 +'+c+' عملة'),900)}
+  const c=WDD.online?(won?60:draw?20:10):25;addCoins(c);P.xp+=WDD.online?(won?80:30):30;if(WDD.online&&won){P.wins++;boxWin(!!NET.rm);bump('wdDuelWins')}if(WDD.online){P.games++;matchRec('wordle',won?'win':draw?'draw':'loss',s[mine],[WDD.pl[1-mine]],[s[1-mine]]);if(NET.rm){bump('rmGames');if(won)bump('rmWins')}}save();drawMe();checkAch();setTimeout(()=>toast('🪙 +'+c+' عملة'),900)}
 function wdNet(d){if(!d||typeof d!=='object'||!String(d.t||'').startsWith('wd'))return false;if(d.t==='wdrdy'){if(WDD&&WDD.online&&WDD.host&&!WDD.over&&WD&&WD.done){toast('✋ صاحبك جاهز');wdDuelRound()}return true}
   if(d.t==='wdstart'){const c=str(d.c,30),w=str(d.w,30);if(!CATS.some(x=>x.id===c)||!w)return true;const ex={c,w,first:+d.first?1:0,rnd:Math.max(1,+d.rnd||1),R:[3,5].includes(+d.R)?+d.R:3,sc:[+(d.sc||[])[0]||0,+(d.sc||[])[1]||0],you:1,players:(d.players||[]).slice(0,2).map((p,j)=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(String(p.id||''))?p.id:'',me:j===(+d.you||1),photo:j===(+d.you||1)?(P.photo||''):(phOk(p.ph)?p.ph:'')}))};
     if(ex.players.length<2)return true;if(!WDD||!WDD.online||ex.rnd===1)wdDuelStart(true,ex);else wdDuelRound(ex);return true}
   if(d.t==='wdpass'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&WD.turn!==WDD.meI)wdPass(1,d.tn);return true}
-  if(d.t==='wdhint'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&!WD.hinted){const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length===WD.n)wdHintApply(g)}return true}
+  if(d.t==='wdhint'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&!WD.hinted){const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length===WD.n)wdHintApply(g,str(d.p||'',2))}return true}
   if(d.t==='wdg'){if(!WD||!WD.duel||!WDD||!WDD.online||WD.done||WD.turn===WDD.meI)return true;const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length!==WD.n)return true;WD.cur=g;WD.remote=1;wdSubmit();WD.remote=0;return true}
   return true}
 function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
@@ -6594,13 +6653,18 @@ function duNextQ(){const me=DU.meI,qq=DU.qs[DU.qi[me]%DU.qs.length];DU.q=qq;DU.t
 function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w===D2.meI,draw=w===-1;
   P.games++;let coins=0,xp=0;if(!D2.local){coins=mine?40:draw?20:10;xp=mine?45:draw?25:15;addCoins(coins);P.xp+=xp;if(mine)bump(D2.g==='tug'?'tugWins':'aucWins');
     if(NET.bt){bump('btGames');if(mine)bump('btWins')}if(NET.rm){bump('rmGames');if(mine)bump('rmWins')}
-    if(D2.online){if(mine)P.wins++;const op=D2.players[1-D2.meI];matchRec(D2.g,mine?'win':draw?'draw':'loss',D2.sc[D2.meI],[op],[D2.sc[1-D2.meI]])}}
+    if(D2.online){if(mine){P.wins++;boxWin(!!NET.rm)}const op=D2.players[1-D2.meI];matchRec(D2.g,mine?'win':draw?'draw':'loss',D2.sc[D2.meI],[op],[D2.sc[1-D2.meI]])}}
   save();drawMe();checkAch();
   const t=D2.local?(draw?'🤝 تعادل!':`🏆 ${esc(D2.players[w].name)} كسب!`):draw?'🤝 تعادل!':mine?'🏆 كسبت!':`😅 ${esc(D2.players[w].name)} كسب`;
   const sc=D2.g==='tug'?`${D2.cnt[0]} شدّة ضد ${D2.cnt[1]}`:`${D2.sc[0]} - ${D2.sc[1]}`;
-  const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:52px">${draw?'🤝':D2.local||mine?'🏆':'😅'}</div><h3>${t}</h3><p class="mute small" style="margin:0">${DUG[D2.g].ic} ${DUG[D2.g].n} · ${sc}</p>${coins?`<p>🪙 +${coins} · ⭐ +${xp} XP</p>`:''}
-   <div class="grid2">${D2.local?`<button class="btn y" data-x="again">🔁 تاني</button>`:`<button class="btn y" data-x="online">🌐 ماتش تاني</button>`}<button class="btn g" data-x="home">الرئيسية</button></div>${D2.local?'':`<div style="margin-top:10px;text-align:start">${postCard(D2.g==='tug'?'tug':D2.g==='auction'?'auction':'classic')}</div>`}</div>`;
-  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-act]')){setTimeout(()=>d.remove(),0);return}const b=e.target.closest('[data-x]');if(!b)return;d.remove();if(b.dataset.x==='again')duStart(D2.g,'local');else if(b.dataset.x==='online')friendPick(D2.g);else home()});
+  /* النتيجة صفحة لوحدها (مش رسالة فوق آخر سؤال)، عشان لما تقفلها متلاقيش نفسك في آخر صفحة كنت بتجاوب فيها. الماتش بيتسجّل في السجل فوق (matchRec) */
+  const room=!D2.local&&D2.online,host=room&&NET.host&&(NET.conns||[]).some(c=>c.open),guest=room&&!NET.host&&NET.hostConn&&NET.hostConn.open;
+  const btns=D2.local?`<button class="btn y" data-act="dufin" data-arg="again">🔁 تاني</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`
+   :host&&!NET.rm?`<button class="btn y" data-act="lobbyback">🔁 ماتش تاني</button><button class="btn g" data-act="leave">خروج</button>`
+   :guest&&!NET.rm?`<button class="btn y" data-act="toroom">🏠 الغرفة</button><button class="btn g" data-act="leave">خروج</button>`
+   :`<button class="btn y" data-act="dufin" data-arg="online">🌐 ماتش جديد</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`;
+  show(`<div class="card center"><div style="font-size:52px">${draw?'🤝':D2.local||mine?'🏆':'😅'}</div><h3>${t}</h3><p class="mute small" style="margin:0">${DUG[D2.g].ic} ${DUG[D2.g].n} · ${sc}</p>${coins?`<p>🪙 +${coins} · ⭐ +${xp} XP</p>`:''}
+   <div class="grid2">${btns}</div>${D2.local?'':`<p class="small mute" style="margin:8px 0 0">📜 الماتش اتسجّل في سجل ماتشاتك</p><div style="margin-top:10px;text-align:start">${postCard(D2.g==='tug'?'tug':D2.g==='auction'?'auction':'classic')}</div>`}</div>`,'dufin');
   if(!draw&&(D2.local||mine))try{burst(d.querySelector('.card'),60,{r:200})}catch(e){}}
 /* --- الشبكة --- */
 function duNet(d){if(!d||!String(d.t||'').startsWith('du'))return false;
@@ -6999,8 +7063,8 @@ function btLobby(){const s=P.set,k=MODEN[s.omode]?s.omode:'classic',mx=btMax(),n
   <div class="card"><p class="small mute" style="margin-top:0">صحابك يفتحوا اللعبة ← 📶 بلوتوث ← «ادخل غرفة» ويختاروا <b>«${esc(BT.name||'موبايلك')}»</b></p>
    <h3 style="margin-bottom:8px">اللاعبين (${n}/${mx})</h3><ul class="lb btlb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.slice(0,mx-1).map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b><span class="btok">${BTSVG}</span></li>`).join('')}${Array.from({length:Math.max(0,mx-n)},()=>`<li class="btempty"><span class="av s">⏳</span><b style="flex:1">مستني لاعب…</b></li>`).join('')}</ul>
    ${duo&&NET.lobby.length>1?'<p class="small" style="color:var(--red)">اللعبة دي لاعبين بس، أول واحد دخل هو اللي هيلعب.</p>':''}</div>
-  <div class="card small"><b>اللعبة:</b> ${MODEN[k]}${['classic','uniq'].includes(k)?` · ${s.catMode==='manual'?s.cats.length+' خانات مختارة':s.rcount+' خانات عشوائية'} · ${s.time==='auto'?'وقت تلقائي':s.time+' ث'} · ${s.rounds} جولات`:''} <button class="lnk" data-act="setup" data-arg="online">تعديل</button></div>
-  <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby')}
+  ${roomSetHTML()}
+  <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');roomPush()}
 async function btJoin(){if(!await btReady())return;const p=BTP();BT.found={};BT.scanning=true;btScanDraw();
   try{const r=await p.scan();(r.paired||[]).forEach(d=>{if(d&&d.addr&&!BT.found[d.addr])BT.found[d.addr]=Object.assign({t:0},d)});if(r.ok===false)BT.scanning=false}catch(e){BT.scanning=false}
   if(SCR==='btscan')btScanDraw();clearTimeout(BT.st);BT.st=setTimeout(()=>{if(BT.scanning){BT.scanning=false;if(SCR==='btscan')btScanDraw()}},16000)}
@@ -7100,7 +7164,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     const tk=()=>{const now=Date.now();if(!hd&&NET.chres&&NET.chres[0])hd=now+4500+Math.random()*12000;if(now-t0>=dur||(hd&&now>=hd)){const k=hd&&now-t0<dur?(now-t0)/dur:1,ch=Math.max(0,Math.round(res.chain*k));say({t:'chres',chain:ch,score:Math.round(res.score*(res.chain?ch/res.chain:0))});return}later(tk,500)};tk()};
   /* سرعة / أنقذه / عشوائي سريع */
   B.sbq=d=>{const n=+d.n,c=str(d.c,30),L=str(d.L,1);B.sbn=n;B.sbq0={c,L};B.sbk=0;const ws=wordsFor(c,L);
-    const know=ws.length&&Math.random()<o.acc*(ws.length>=8?1.06:ws.length>=3?.9:.68);const live=()=>SB&&SB.n===n&&SB.win==null;
+    const know=ws.length&&Math.random()<o.acc*(ws.length>=8?1.06:ws.length>=5?.9:ws.length>=3?.55:ws.length===2?.3:.18);const live=()=>SB&&SB.n===n&&SB.win==null;
     if(!know){if(Math.random()<.3)later(()=>{const w=wrongW(c,L);if(live()&&w)say({t:'sba',n,a:w})},(4500+Math.random()*8000)*o.spd);return}
     B.sbk=1;const tt=((1-o.acc)*10500+2300+Math.random()*5200)*o.spd;
     if(Math.random()<o.err*1.5)later(()=>{const w=wrongW(c,L);if(live()&&w)say({t:'sba',n,a:w})},tt*.6);
@@ -7115,7 +7179,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     const key=GX.id+':'+GX.cells.map(c=>c.o+'.'+(c.f||0)).join(',');
     if(GX.phase==='pick'&&k0!==key+'p'){k0=key+'p';const i=B.gxPick(me);if(i<0)return;const id=GX.id;later(()=>{if(GX&&GX.id===id&&GX.turn===me&&GX.phase==='pick')say({t:'gxsel',i,id})},(1100+Math.random()*2800)*o.spd)}
     else if(GX.phase==='ans'&&k0!==key+'a'){k0=key+'a';const sel=GX.sel,x=GX.cells[sel],ws=wordsFor(x.c,x.L),n=ws.length,id=GX.id,T=GX.T?GX.T*1000:20000;
-      const ch=Math.max(.12,Math.min(.96,o.acc*(n>=12?1.08:n>=6?.95:n>=3?.8:.62))),ok=n&&Math.random()<ch,still=()=>GX&&GX.id===id&&GX.sel===sel&&GX.phase==='ans'&&GX.turn===me;
+      /* زي أي بني آدم: السؤال اللي إجاباته قليلة جدًا (مستوى صعب/أسطوري) نادرًا لما يعرفه */const ch=Math.max(.05,Math.min(.96,o.acc*(n>=12?1.08:n>=6?.92:n>=4?.6:n===3?.42:n===2?.28:.16)*({legend:.65,hard:.85}[GX.diff]||1))),ok=n&&Math.random()<ch,still=()=>GX&&GX.id===id&&GX.sel===sel&&GX.phase==='ans'&&GX.turn===me;
       if(ok)later(()=>{if(still())say({t:'gxres',i:sel,ok:true,w:rnd(ws.slice(0,40)),nc:null,id,to:false})},Math.min(T-1600,(1900+Math.random()*Math.min(7500,T*.5))*o.spd));
       else if((B.gxF=B.gxF||{},B.gxF[id+':'+sel]=1,Math.random()<.45))later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:Math.random()<.7?wrongW(x.c,x.L):'',nc:null,id,to:false})},Math.min(T-1200,4000+Math.random()*7000));
       else{B.gxF=B.gxF||{};B.gxF[id+':'+sel]=1;later(()=>{if(still())say({t:'gxres',i:sel,ok:false,w:'',nc:null,id,to:true})},T+150)}}})};
@@ -7134,7 +7198,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     const knows=w=>{const i=all.indexOf(w);return i>=0&&i<WDCOM?seed(w)<.95:i<WDCOM*2.5?seed(w)<.04+o.acc*.08+(WD.rows.length>=6?.1:0):false};
     const lst=lst0.filter(knows);
     const tried=new Set(WD.rows.map(r=>r.g.map(wdEq).join(''))),fresh=w=>!tried.has(wdLetters(w).map(wdEq).join(''));
-    const full=w=>WD.rows.every(r=>wdEval(r.g,wdLetters(w)).join('')===r.r.join('')),greens=w=>{const L=wdLetters(w).map(wdEq);return WD.rows.every(r=>r.r.every((x,i)=>x!=='g'||wdEq(r.g[i])===L[i]))};
+    const hOk=(r,w)=>{const L=wdLetters(w).map(wdEq);return r.g.every((x,i)=>r.r[i]==='p'?L.includes(wdEq(x)):r.r[i]==='r'?!L.includes(wdEq(x)):true)},full=w=>WD.rows.every(r=>r.h?hOk(r,w):wdEval(r.g,wdLetters(w)).join('')===r.r.join('')),greens=w=>{const L=wdLetters(w).map(wdEq);return WD.rows.every(r=>r.r.every((x,i)=>x!=='g'||wdEq(r.g[i])===L[i]))};
     /* زي البني آدم: بيخمّن من كلمات كتير يعرفها، وكل ما اللوحة تتملي يستغلها أكتر. ومستحيل تقريبًا يجيبها من أول أو تاني محاولة */
     /* البوت بيخمّن من الكلمات اللي يعرفها بس (المشهورة)، وبيستغل اللوحة على قد الحروف اللي اتكشفت فعلًا:
        لو الحروف لسه مش واضحة مبيعرفش يوصل للكلمة، وكلمة نادرة زي «صيدا» غالبًا مبيعرفهاش خالص */

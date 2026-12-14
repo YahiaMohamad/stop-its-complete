@@ -97,7 +97,10 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   await act(A,'fpick','wd');{const f=await A.$('.cover [data-fi="0"]');if(f)await f.click()}
   if(await until(B,()=>/بيتحداك/.test(document.body.innerText),9000)){await yes(B);await until(A,()=>__ev('NET.lobby.length>0'),9000)}
   log(/عشوائي كامل/.test(await txt(A)),'غرفة حزّر فزّر فيها «عشوائي كامل» و«اختار خانة»');
-  await act(A,'chcset','animal');await act(A,'wdrset','3');await act(A,'hoststart');
+  log(await until(B,()=>/مبارزة حزّر فزّر/.test(document.querySelector('main').innerText),6000),'الضيف شايف اللعبة اللي اتحدّاه فيها جوه الغرفة',await B.evaluate(()=>__ev("SCR+' | '+JSON.stringify({gx:GX&&GX.phase,gxo:GX&&GX.online,hc:!!NET.hostConn,wl:NET.wantLobby,ask:!!document.querySelector('.cover')})")+' | '+document.querySelector('main').innerText.slice(0,200)));
+  await act(A,'chcset','animal');await act(A,'wdrset','3');
+  log(await until(B,()=>/حيوان/.test(document.querySelector('main').innerText)&&/3 جولات/.test(document.querySelector('main').innerText),6000),'إعدادات الغرفة اتحدثت عند الضيف على طول (الخانة والجولات)');
+  await act(A,'hoststart');
   await until(B,()=>__ev('!!(WD&&WD.duel)'),12000);
   const wa=await A.evaluate(()=>__ev("JSON.stringify({c:WD.c,w:WD.w,R:WDD.R,max:WD.max})")).then(JSON.parse),wb=await B.evaluate(()=>__ev("JSON.stringify({c:WD&&WD.c,w:WD&&WD.w})")).then(JSON.parse);
   log(wa.c==='animal'&&wb.c==='animal'&&wa.w===wb.w&&wa.R===3&&wa.max===16,'الخانة اللي اخترتها (حيوان) والجولات 3 والمحاولات 16 عند الاتنين',JSON.stringify([wa,wb]));
