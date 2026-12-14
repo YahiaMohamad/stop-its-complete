@@ -104,7 +104,7 @@ const BOSSART=[
 `},
 
  /* 3 ─ الأخطبوط */
- {name:'أم الحِبر',title:'ملكة الأعماق السودا',C:{d:'#13052a',m:'#5e2a8c',l:'#c094ea',g:'#22f0c4',e:'#c4fff0'},art:(p,dead,C)=>{
+ {name:'أبو الحِبر',title:'ملك الأعماق السودا',C:{d:'#13052a',m:'#5e2a8c',l:'#c094ea',g:'#22f0c4',e:'#c4fff0'},art:(p,dead,C)=>{
   const T=[[84,108,60,130,20,120,8,150],[88,112,70,150,40,170,30,196],[94,114,90,150,70,170,72,198],[106,114,110,150,130,170,128,198],[112,112,130,150,160,170,170,196],[116,108,140,130,180,120,192,150]];
   const tent=(P,i)=>{let s=`<path d="${baTaper(P,16,3,20)}" fill="url(#${p}v)" stroke="${C.d}" stroke-width="1.4"/>`;for(let k=3;k<14;k+=2){const [x,y]=baPt(P,k/16);s+=`<circle cx="${baF(x)}" cy="${baF(y+2)}" r="${baF(2.6-k*.13)}" fill="#f2c6e8" stroke="${C.d}" stroke-width=".6"/>`}return s};
   return`<ellipse cx="100" cy="90" rx="94" ry="86" fill="url(#${p}a)" opacity=".3"/>${dead?'':baDots([[24,40,2.4],[176,52,3],[160,24,1.6],[36,80,1.4],[150,96,1.8]],'none','bsgl').replace(/fill="none"/g,`fill="none" stroke="${C.e}" stroke-width="1"`)}
@@ -115,8 +115,8 @@ const BOSSART=[
   ${baMir(`<path d="M50 70C62 62 80 66 92 78L90 84C78 76 64 74 52 78Z" fill="${C.d}"/>`+baEye(p,74,86,12,8.5,10,dead,'h'))}
   <path d="M92 100L100 112L108 100Q100 96 92 100Z" fill="#1a0a10" stroke="#000"/><path d="M95 104L100 110L105 104" stroke="#e8d8b0" stroke-width="1.6" fill="none"/>`}},
 
- /* 4 ─ العنكبوتة */
- {name:'شَبَكوت',title:'ناسجة الخانات الفاضية',C:{d:'#050308',m:'#2c1532',l:'#7e4e8e',g:'#ff2bd6',e:'#ffc6f4'},art:(p,dead,C)=>{
+ /* 4 ─ العنكبوت */
+ {name:'شَبَكوت',title:'ناسج الخانات الفاضية',C:{d:'#050308',m:'#2c1532',l:'#7e4e8e',g:'#ff2bd6',e:'#ffc6f4'},art:(p,dead,C)=>{
   const web=[];for(let k=0;k<12;k++){const a=k/12*Math.PI*2;web.push(`M100 70L${baF(100+Math.cos(a)*130)} ${baF(70+Math.sin(a)*130)}`)}
   for(const r of [26,48,72,98]){let s='';for(let k=0;k<=12;k++){const a=k/12*Math.PI*2;s+=(k?'Q'+baF(100+Math.cos(a-.26)*r*.86)+' '+baF(70+Math.sin(a-.26)*r*.86)+' ':'M')+baF(100+Math.cos(a)*r)+' '+baF(70+Math.sin(a)*r)}web.push(s)}
   const leg=(a,b,c,w)=>`<path d="M${a}L${b}L${c}" stroke="${C.d}" stroke-width="${w+2.6}" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M${a}L${b}L${c}" stroke="url(#${p}v)" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${b.split(' ')[0]}" cy="${b.split(' ')[1]}" r="${w*.7}" fill="${C.l}" opacity=".6"/>`;
@@ -152,7 +152,7 @@ const BOSSART=[
   ${dead?'':`<path class="bsgl" d="M88 160c-1 6 0 10 2 10c2-1 2-5-2-10z" fill="#d8e8ff" opacity=".7"/>`}`}},
 
  /* 6 ─ المومياء الفرعونية */
- {name:'مِنخِت',title:'المومياء اللي صحيت من المقبرة',C:{d:'#1c1206',m:'#a88a58',l:'#f1e2bf',g:'#18e6c2',e:'#c8fff6'},art:(p,dead,C)=>{
+ {name:'مِنخِت',title:'الفرعون اللي صحي من المقبرة',C:{d:'#1c1206',m:'#a88a58',l:'#f1e2bf',g:'#18e6c2',e:'#c8fff6'},art:(p,dead,C)=>{
   const band=(y,x0,x1,tw)=>`<path d="M${x0} ${y}Q100 ${y+tw} ${x1} ${y}" stroke="${C.d}" stroke-width="1" fill="none" opacity=".4"/>`;
   return`<ellipse cx="100" cy="100" rx="94" ry="90" fill="url(#${p}a)" opacity=".28"/>
   ${dead?'':baDots([[26,60,1.6],[174,40,1.4],[16,130,1.8],[184,120,1.3],[40,24,1.1],[160,160,1.6]],C.g,'bsgl')}
