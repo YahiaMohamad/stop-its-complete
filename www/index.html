@@ -1875,6 +1875,8 @@ html.fs2 #bnav button b{font-size:9.5px}html.fs3 #bnav button b{font-size:8.6px;
 body.gkon{padding-bottom:calc(var(--gkh,250px) + 8px)}
 body.gkon #fbb,body.gkon #toast{bottom:calc(var(--gkh,250px) + 12px)}
 body.gkon #bnav{display:none}
+.wdpv{animation:none!important}.wdk{touch-action:manipulation}.wdk:active{filter:brightness(.88);transform:translateY(1px)}.wdpv[hidden]{display:none}
+#gkb .wdk{transition:none}
 </style>
 </head>
 <body>
@@ -5538,8 +5540,16 @@ function wdHelp(k){if(!WD||WD.done||!WDH[k])return;const cost=WDH[k][3];if(k==='
   if(k==='kill'){const AE=WD.ans.map(wdEq);const pool=WDK.flat().filter(x=>!AE.includes(wdEq(x))&&!WD.keys[x]);if(!pool.length)return toast('مفيش حروف غلط تانية');shuffle(pool).slice(0,6).forEach(x=>WD.keys[x]='r')}
   if(k==='more'){WD.max=7;WD.more=true}
   P.coins-=cost;bump('wdHelps');save();drawMe();toast(`${WDH[k][0]} ${WDH[k][1]} (−${cost} عملة)`);wdDraw()}
-document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk');if(!k)return;k.classList.remove('prs');void k.offsetWidth;k.classList.add('prs');try{navigator.vibrate&&navigator.vibrate(7)}catch(x){}
-  if(k.dataset.arg&&k.dataset.arg.length===1){const r=k.getBoundingClientRect(),b=document.createElement('div');b.className='wdpv';b.textContent=k.dataset.arg;b.style.left=(r.left+r.width/2)+'px';b.style.top=r.top+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),420)}},{passive:true});
+/* ضغطة الزرار: من غير أنيميشن تقيل، وفقاعة الحرف عنصر واحد بيتعاد استخدامه (أسرع بكتير في الكتابة السريعة) */
+let WDPV=null,WDPVT=0,WDPU=0;const WDPD=new Map();
+document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk');if(!k)return;WDPD.set(e.pointerId,k);try{navigator.vibrate&&navigator.vibrate(5)}catch(x){}
+  if(k.dataset.arg&&k.dataset.arg.length===1){const r=k.getBoundingClientRect();if(!WDPV){WDPV=document.createElement('div');WDPV.className='wdpv';document.body.appendChild(WDPV)}
+    WDPV.textContent=k.dataset.arg;WDPV.style.left=(r.left+r.width/2)+'px';WDPV.style.top=r.top+'px';WDPV.hidden=false;clearTimeout(WDPVT);WDPVT=setTimeout(()=>{WDPV.hidden=true},260)}},{passive:true});
+/* كيبورد حزّر فزّر: الحرف بيتكتب أول ما صباعك يترفع من على الزرار، من غير ما نستنى الـclick (اللي بيضيع في الكتابة السريعة) */
+document.addEventListener('pointerup',e=>{const k=WDPD.get(e.pointerId);WDPD.delete(e.pointerId);if(!k||WDLPS||!k.isConnected||!k.closest('.wdbot')||k.dataset.act!=='wdkey')return;
+  const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.closest('.wdk')!==k)return;WDPU=Date.now();A.wdkey(k.dataset.arg)},true);
+document.addEventListener('pointercancel',e=>WDPD.delete(e.pointerId),true);
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.wdbot .wdk[data-act=wdkey]');if(k&&Date.now()-WDPU<700){e.stopPropagation();e.preventDefault()}},true);
 /* ضغطة مطوّلة زي كيبورد الموبايل: دوس وسيب صباعك → يطلع الحرف الأول، أو اسحب على الحرف اللي عايزه وسيب */
 let WDLPT=0,WDLPX=0,WDLPK='',WDLPS=null;
 function wdLpSel(x){if(!WDLPS)return;let best=WDLPS.sel,bd=1e9;WDLPS.btns.forEach((b,i)=>{const r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);if(d<bd){bd=d;best=i}});if(best!==WDLPS.sel){WDLPS.sel=best;try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}WDLPS.btns.forEach((b,i)=>b.classList.toggle('on',i===best))}
@@ -6040,18 +6050,22 @@ function gkEnter(t){const ev=new KeyboardEvent('keydown',{key:'Enter',code:'Ente
   const f=t.form;if(f){try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))}return}
   const b=t.parentElement&&t.parentElement.querySelector('button[data-act]');if(b)b.click()}
 function gkType(c){const t=gkTarget();if(!t||t.readOnly)return;if(document.activeElement!==t)try{t.focus({preventScroll:true})}catch(e){}
-  if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}
+  if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);}
 function gkBind(el){
-  /* الزرار مياخدش الفوكس من الخانة، فالمؤشر يفضل مكانه */
-  el.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-gk]');e.preventDefault();if(!b)return;b.classList.remove('prs');void b.offsetWidth;b.classList.add('prs');
-    if(b.dataset.gk==='del'){gkType('del');clearTimeout(GKDEL);const rep=()=>{gkType('del');GKDEL=setTimeout(rep,70)};GKDEL=setTimeout(rep,420)}});
-  ['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,()=>clearTimeout(GKDEL)));
+  /* الزرار مياخدش الفوكس من الخانة، والحرف بيتكتب أول ما الصباع يترفع (زي كيبورد الموبايل)، وكل صباع لوحده فالكتابة بصباعين سريعة */
+  const down=new Map();
+  el.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-gk]');e.preventDefault();if(!b)return;down.set(e.pointerId,b);
+    if(b.dataset.gk==='del'){gkType('del');clearTimeout(GKDEL);const rep=()=>{gkType('del');GKDEL=setTimeout(rep,60)};GKDEL=setTimeout(rep,380)}});
+  el.addEventListener('pointerup',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);if(!b||b.dataset.gk==='del'||(WDLPS&&WDLPS.k===b))return;
+    const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.closest('[data-gk]')!==b&&!b.contains(t))return;gkType(b.dataset.gk)});
+  el.addEventListener('pointercancel',e=>{down.delete(e.pointerId);clearTimeout(GKDEL)});
   el.addEventListener('mousedown',e=>e.preventDefault());
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;const c=b.dataset.gk;if(c==='del')return;
-    if(c===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}gkType(c)})}
+  el.addEventListener('contextmenu',e=>e.preventDefault())}
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS))GKT=t;gkSoon()});
 document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
-try{new MutationObserver(gkSoon).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* بنراجع الكيبورد لما الصفحة تتغير بس، مش مع كل عداد وقت أو فقاعة حرف */
+const gkMut=rs=>{for(const r of rs){if(r.target.closest&&r.target.closest('#gkb'))continue;for(const n of [...r.addedNodes,...r.removedNodes])if(n.nodeType===1&&!n.classList.contains('wdpv')&&!n.classList.contains('wdlpop'))return gkSoon()}};
+try{new MutationObserver(gkMut).observe(document.body,{childList:true,subtree:true})}catch(e){}
 function skinPool(maxP,minT){const order='crelmx';const out=[];for(const k in SKINS)for(const id in SKINS[k]){const it=SKINS[k][id];if(!it.ex&&it.p>0&&it.p<=maxP&&order.indexOf(it.t)>=order.indexOf(minT||'c')&&!P.own[k].includes(id))out.push([k,id])}return out}
 function giveSkin(k,id){shopInit();if(!P.own[k].includes(id))P.own[k].push(id)}
 const SKN={wheel:'عجلة',fx:'تأثير',box:'صندوق',pack:'كيس',xo:'علامات',kb:'كيبورد',clan:'شعار'};

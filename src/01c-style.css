@@ -618,4 +618,6 @@ html.fs2 #bnav button b{font-size:9.5px}html.fs3 #bnav button b{font-size:8.6px;
 body.gkon{padding-bottom:calc(var(--gkh,250px) + 8px)}
 body.gkon #fbb,body.gkon #toast{bottom:calc(var(--gkh,250px) + 12px)}
 body.gkon #bnav{display:none}
+.wdpv{animation:none!important}.wdk{touch-action:manipulation}.wdk:active{filter:brightness(.88);transform:translateY(1px)}.wdpv[hidden]{display:none}
+#gkb .wdk{transition:none}
 </style>

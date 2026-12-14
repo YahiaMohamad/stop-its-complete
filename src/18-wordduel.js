@@ -89,8 +89,16 @@ function wdHelp(k){if(!WD||WD.done||!WDH[k])return;const cost=WDH[k][3];if(k==='
   if(k==='kill'){const AE=WD.ans.map(wdEq);const pool=WDK.flat().filter(x=>!AE.includes(wdEq(x))&&!WD.keys[x]);if(!pool.length)return toast('مفيش حروف غلط تانية');shuffle(pool).slice(0,6).forEach(x=>WD.keys[x]='r')}
   if(k==='more'){WD.max=7;WD.more=true}
   P.coins-=cost;bump('wdHelps');save();drawMe();toast(`${WDH[k][0]} ${WDH[k][1]} (−${cost} عملة)`);wdDraw()}
-document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk');if(!k)return;k.classList.remove('prs');void k.offsetWidth;k.classList.add('prs');try{navigator.vibrate&&navigator.vibrate(7)}catch(x){}
-  if(k.dataset.arg&&k.dataset.arg.length===1){const r=k.getBoundingClientRect(),b=document.createElement('div');b.className='wdpv';b.textContent=k.dataset.arg;b.style.left=(r.left+r.width/2)+'px';b.style.top=r.top+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),420)}},{passive:true});
+/* ضغطة الزرار: من غير أنيميشن تقيل، وفقاعة الحرف عنصر واحد بيتعاد استخدامه (أسرع بكتير في الكتابة السريعة) */
+let WDPV=null,WDPVT=0,WDPU=0;const WDPD=new Map();
+document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk');if(!k)return;WDPD.set(e.pointerId,k);try{navigator.vibrate&&navigator.vibrate(5)}catch(x){}
+  if(k.dataset.arg&&k.dataset.arg.length===1){const r=k.getBoundingClientRect();if(!WDPV){WDPV=document.createElement('div');WDPV.className='wdpv';document.body.appendChild(WDPV)}
+    WDPV.textContent=k.dataset.arg;WDPV.style.left=(r.left+r.width/2)+'px';WDPV.style.top=r.top+'px';WDPV.hidden=false;clearTimeout(WDPVT);WDPVT=setTimeout(()=>{WDPV.hidden=true},260)}},{passive:true});
+/* كيبورد حزّر فزّر: الحرف بيتكتب أول ما صباعك يترفع من على الزرار، من غير ما نستنى الـclick (اللي بيضيع في الكتابة السريعة) */
+document.addEventListener('pointerup',e=>{const k=WDPD.get(e.pointerId);WDPD.delete(e.pointerId);if(!k||WDLPS||!k.isConnected||!k.closest('.wdbot')||k.dataset.act!=='wdkey')return;
+  const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.closest('.wdk')!==k)return;WDPU=Date.now();A.wdkey(k.dataset.arg)},true);
+document.addEventListener('pointercancel',e=>WDPD.delete(e.pointerId),true);
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.wdbot .wdk[data-act=wdkey]');if(k&&Date.now()-WDPU<700){e.stopPropagation();e.preventDefault()}},true);
 /* ضغطة مطوّلة زي كيبورد الموبايل: دوس وسيب صباعك → يطلع الحرف الأول، أو اسحب على الحرف اللي عايزه وسيب */
 let WDLPT=0,WDLPX=0,WDLPK='',WDLPS=null;
 function wdLpSel(x){if(!WDLPS)return;let best=WDLPS.sel,bd=1e9;WDLPS.btns.forEach((b,i)=>{const r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);if(d<bd){bd=d;best=i}});if(best!==WDLPS.sel){WDLPS.sel=best;try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}WDLPS.btns.forEach((b,i)=>b.classList.toggle('on',i===best))}

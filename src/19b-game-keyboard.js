@@ -32,15 +32,19 @@ function gkEnter(t){const ev=new KeyboardEvent('keydown',{key:'Enter',code:'Ente
   const f=t.form;if(f){try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))}return}
   const b=t.parentElement&&t.parentElement.querySelector('button[data-act]');if(b)b.click()}
 function gkType(c){const t=gkTarget();if(!t||t.readOnly)return;if(document.activeElement!==t)try{t.focus({preventScroll:true})}catch(e){}
-  if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}
+  if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);}
 function gkBind(el){
-  /* الزرار مياخدش الفوكس من الخانة، فالمؤشر يفضل مكانه */
-  el.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-gk]');e.preventDefault();if(!b)return;b.classList.remove('prs');void b.offsetWidth;b.classList.add('prs');
-    if(b.dataset.gk==='del'){gkType('del');clearTimeout(GKDEL);const rep=()=>{gkType('del');GKDEL=setTimeout(rep,70)};GKDEL=setTimeout(rep,420)}});
-  ['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,()=>clearTimeout(GKDEL)));
+  /* الزرار مياخدش الفوكس من الخانة، والحرف بيتكتب أول ما الصباع يترفع (زي كيبورد الموبايل)، وكل صباع لوحده فالكتابة بصباعين سريعة */
+  const down=new Map();
+  el.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-gk]');e.preventDefault();if(!b)return;down.set(e.pointerId,b);
+    if(b.dataset.gk==='del'){gkType('del');clearTimeout(GKDEL);const rep=()=>{gkType('del');GKDEL=setTimeout(rep,60)};GKDEL=setTimeout(rep,380)}});
+  el.addEventListener('pointerup',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);if(!b||b.dataset.gk==='del'||(WDLPS&&WDLPS.k===b))return;
+    const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.closest('[data-gk]')!==b&&!b.contains(t))return;gkType(b.dataset.gk)});
+  el.addEventListener('pointercancel',e=>{down.delete(e.pointerId);clearTimeout(GKDEL)});
   el.addEventListener('mousedown',e=>e.preventDefault());
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;const c=b.dataset.gk;if(c==='del')return;
-    if(c===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}gkType(c)})}
+  el.addEventListener('contextmenu',e=>e.preventDefault())}
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS))GKT=t;gkSoon()});
 document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
-try{new MutationObserver(gkSoon).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* بنراجع الكيبورد لما الصفحة تتغير بس، مش مع كل عداد وقت أو فقاعة حرف */
+const gkMut=rs=>{for(const r of rs){if(r.target.closest&&r.target.closest('#gkb'))continue;for(const n of [...r.addedNodes,...r.removedNodes])if(n.nodeType===1&&!n.classList.contains('wdpv')&&!n.classList.contains('wdlpop'))return gkSoon()}};
+try{new MutationObserver(gkMut).observe(document.body,{childList:true,subtree:true})}catch(e){}
