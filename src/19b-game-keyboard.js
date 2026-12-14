@@ -4,7 +4,7 @@
    GKA: خانات الإجابة في الألعاب (الكيبورد ظاهر طول ما هي على الشاشة)
    GKF: خانات تانية فيها إجابة (سؤال اليوم وتجارب الشرح): الكيبورد بيظهر لما تدوس عليها بس */
 const GKA='#qi,#sbi,#gxi,#aui,#tgi,#dui,#fa,input[data-cat]:not(.tryin)',GKF='#qa,input.tryin',GKS=GKA+','+GKF;
-let GKT=null,GKR=0,GKDEL=0;
+let GKT=null,GKR=0,GKDEL=0,GKLR=null;
 const gkOn=()=>!(P.set&&P.set.nativeKb);
 const gkVis=e=>e&&e.isConnected&&!e.disabled&&e.getClientRects().length>0&&!e.closest('[hidden]');
 function gkHTML(){const k=eqd('kb'),kb=c=>`<button type="button" tabindex="-1" class="wdk ${WDLP[c]?'lp':''}" data-gk="${c}" data-arg="${c}">${c}${WDLP[c]?`<i class="lpd">${WDLP[c][0]}</i>`:''}</button>`;
@@ -21,7 +21,16 @@ function gkSync(){GKR=0;const on=gkOn(),inp=[...document.querySelectorAll(GKS)];
   const sk=(P.eq&&P.eq.kb||'classic')+(document.documentElement.dataset.dark!=null?'d':'');
   if(!el){el=document.createElement('div');el.id='gkb';document.body.appendChild(el);gkBind(el)}
   if(el.dataset.sk!==sk){el.innerHTML=gkHTML();el.dataset.sk=sk}
-  const was=el.hidden;el.hidden=false;document.body.classList.add('gkon');const h=el.offsetHeight;if(was||h!==+el.dataset.h){el.dataset.h=h;document.body.style.setProperty('--gkh',h+'px')}}
+  const was=el.hidden;el.hidden=false;document.body.classList.add('gkon');const h=el.offsetHeight;if(was||h!==+el.dataset.h){el.dataset.h=h;document.body.style.setProperty('--gkh',h+'px')}
+  const t=gkTarget();if(t&&(was||t!==GKLR)){GKLR=t;requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,true)))}}
+/* خانة الكتابة لازم تبقى باينة فوق الكيبورد (ومعاها السؤال لو فيه مكان)، وتحت الشريط اللي فوق */
+function gkTopLim(){let b=0;for(const e of document.body.children){if(e.id==='gkb'||e.hidden)continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;const r=e.getBoundingClientRect();if(r.top<=2&&r.height<innerHeight/3)b=Math.max(b,r.bottom)}return b+8}
+function gkScroller(e){for(let x=e.parentElement;x&&x!==document.body;x=x.parentElement){if(x.scrollHeight>x.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(x).overflowY))return x}return document.scrollingElement||document.documentElement}
+function gkReveal(t,force){const kb=$('#gkb');if(!t||!gkVis(t)||!kb||kb.hidden)return;
+  const top=gkTopLim(),bot=kb.getBoundingClientRect().top-10,ir=t.getBoundingClientRect(),box=t.closest('.gxq,.qq,.qcard,.card,form')||t,r=box.getBoundingClientRect();
+  if(!force&&ir.top>=top&&ir.bottom<=bot)return;
+  let dy=0;if(r.bottom>bot)dy=r.bottom-bot;if(r.top-dy<top)dy=Math.max(ir.bottom-bot,0)||(ir.top<top?ir.top-top:0);if(ir.top-dy<top)dy=ir.top-top;
+  if(Math.abs(dy)>2)gkScroller(t).scrollBy({top:dy,behavior:'smooth'})}
 const gkSoon=()=>{if(!GKR)GKR=requestAnimationFrame(gkSync)};
 function gkIns(t,s){const v=t.value,a=t.selectionStart??v.length,b=t.selectionEnd??a;if(t.maxLength>0&&v.length-(b-a)+s.length>t.maxLength)return;
   t.value=v.slice(0,a)+s+v.slice(b);try{t.setSelectionRange(a+s.length,a+s.length)}catch(e){}t.dispatchEvent(new Event('input',{bubbles:true}))}
@@ -32,7 +41,7 @@ function gkEnter(t){const ev=new KeyboardEvent('keydown',{key:'Enter',code:'Ente
   const f=t.form;if(f){try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))}return}
   const b=t.parentElement&&t.parentElement.querySelector('button[data-act]');if(b)b.click()}
 function gkType(c){const t=gkTarget();if(!t||t.readOnly)return;if(document.activeElement!==t)try{t.focus({preventScroll:true})}catch(e){}
-  if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);}
+  if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);if(c!=='ok')gkReveal(t)}
 function gkBind(el){
   /* الزرار مياخدش الفوكس من الخانة، والحرف بيتكتب أول ما الصباع يترفع (زي كيبورد الموبايل)، وكل صباع لوحده فالكتابة بصباعين سريعة */
   const down=new Map();
@@ -43,7 +52,7 @@ function gkBind(el){
   el.addEventListener('pointercancel',e=>{down.delete(e.pointerId);clearTimeout(GKDEL)});
   el.addEventListener('mousedown',e=>e.preventDefault());
   el.addEventListener('contextmenu',e=>e.preventDefault())}
-document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS))GKT=t;gkSoon()});
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS)){GKT=t;requestAnimationFrame(()=>gkReveal(t))}gkSoon()});
 document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
 /* بنراجع الكيبورد لما الصفحة تتغير بس، مش مع كل عداد وقت أو فقاعة حرف */
 const gkMut=rs=>{for(const r of rs){if(r.target.closest&&r.target.closest('#gkb'))continue;for(const n of [...r.addedNodes,...r.removedNodes])if(n.nodeType===1&&!n.classList.contains('wdpv')&&!n.classList.contains('wdlpop'))return gkSoon()}};

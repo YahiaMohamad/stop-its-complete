@@ -616,7 +616,7 @@ html.fs2 #bnav button b{font-size:9.5px}html.fs3 #bnav button b{font-size:8.6px;
 #gkb .wdk.wide.ok,.wdbot .wdk.wide.ok{display:flex;align-items:center;justify-content:center;gap:6px}
 .wdbot .wdkr4 .wdk.wide.ok{flex:1;max-width:none}
 body.gkon{padding-bottom:calc(var(--gkh,250px) + 8px)}
-body.gkon #fbb,body.gkon #toast{bottom:calc(var(--gkh,250px) + 12px)}
+body.gkon #toast{bottom:calc(var(--gkh,250px) + 12px)}body.gkon #fbb{display:none}
 body.gkon #bnav{display:none}
 .wdpv{animation:none!important}.wdk{touch-action:manipulation}.wdk:active{filter:brightness(.88);transform:translateY(1px)}.wdpv[hidden]{display:none}
 #gkb .wdk{transition:none}
