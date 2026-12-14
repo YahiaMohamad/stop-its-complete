@@ -25,8 +25,8 @@ const until=async(p,fn,ms=8000)=>{const t=Date.now();while(Date.now()-t<ms){try{
   log(await ev(A,'bossMax()')===2200,'صحة الوحش لوحدك 2200');
   await ev(A,'home()');log(await A.evaluate(()=>!!document.querySelector('.bossb')&&!!document.querySelector('.refc')),'الوحش ورابط الدعوة ظاهرين في الرئيسية');
   await ev(A,'bossScreen()');log(await A.evaluate(()=>!!document.querySelector('.bsst svg')&&/ضرباتك/.test(document.body.innerText)),'صفحة الوحش فتحت');
-  const eyes=await ev(A,"(()=>{const s=new Set();for(let i=0;i<60;i++){const r=bossRng(i*7919);const pick=a=>a[Math.floor(r()*a.length)];pick(BOSSN1);pick(BOSSN2);pick(BOSSC);Math.floor(r()*4);s.add(pick([2,2,3,4,4,6]))}return [...s].sort().join(',')})()");
-  log(!/(^|,)1(,|$)/.test(eyes),'مفيش وحش بعين واحدة',eyes);
+  const art=await ev(A,"(()=>{const bad=[];BOSSART.forEach((a,k)=>{for(const d of [0,1]){const s=bossSVG({kind:k},d);if(/NaN|undefined/.test(s)||s.length<800)bad.push(k+':'+d)}});return {n:BOSSART.length,names:new Set(BOSSART.map(a=>a.name)).size,bad:bad.join(',')}})()");
+  log(art.n>=8&&art.names===art.n&&!art.bad,'كل وحوش الأسبوع بترسم صح (حي وميت) وأساميهم مختلفة',JSON.stringify(art));
   /* الوحش يموت + الجايزة */
   await ev(A,'bossState();P.boss.d=5000;save();bossScreen()');log(/خد جايزة الوحش/.test(await A.evaluate(()=>document.body.innerText)),'الوحش وقع وزرار الجايزة ظهر');
   const c0=await ev(A,'P.coins');await A.click('[data-act=bossclaim]');await A.waitForTimeout(400);log(await ev(A,'P.coins')-c0===700&&await ev(A,'P.boss.got')===1,'الجايزة اتاخدت مرة واحدة (700 عملة)');

@@ -1,7 +1,7 @@
 function bossLeftTxt(){const ms=Math.max(0,bossEnd()-tnow()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d?`${d} يوم${h?' و'+h+' ساعة':''}`:h?h+' ساعة':'أقل من ساعة'}
 function bossScreen(){const s=bossState(),b=bossInfo(),pct=Math.round(s.left/s.max*100),fresh=Math.max(0,s.B.d-(s.B.seen||0));s.B.seen=s.B.d;save();
   const mem=P.clan?[{id:P.id,name:P.name,d:s.B.d}].concat(P.clan.members.filter(m=>m.id!==P.id).map(m=>({id:m.id,name:m.name,d:(s.B.cd[m.id]&&s.B.cd[m.id].wk===s.B.wk)?s.B.cd[m.id].d:0}))).sort((x,y)=>y.d-x.d):null;
-  show(`<div class="bossar" style="--g:${b.pal[2]};--c1:${b.pal[0]};--c2:${b.pal[1]}"><div class="bsfog"></div><small class="bstg">👹 وحش الأسبوع${P.clan?' · عشيرة '+esc(P.clan.name):''}</small><h2>${esc(b.name)}</h2>
+  show(`<div class="bossar" style="--g:${b.pal[2]};--c1:${b.pal[0]};--c2:${b.pal[1]}"><div class="bsfog"></div><small class="bstg">👹 وحش الأسبوع${P.clan?' · عشيرة '+esc(P.clan.name):''}</small><h2>${esc(b.name)}</h2>${b.title?`<small class="bsttl">${esc(b.title)}</small>`:""}
    <div class="bsst ${fresh&&!s.dead?'hit':''}">${bossSVG(b,s.dead)}${fresh&&!s.dead?`<b class="bsdmg">−${fresh.toLocaleString('en')}</b>`:''}</div>
    <div class="bshp"><i style="width:${pct}%"></i><span>${s.dead?'💀 اتهزم!':`❤️ ${s.left.toLocaleString('en')} / ${s.max.toLocaleString('en')}`}</span></div>
    <p class="bsin">${s.dead?'':`⏳ باقي ${bossLeftTxt()} · `}ضرباتك: <b>${s.B.d.toLocaleString('en')}</b></p></div>
