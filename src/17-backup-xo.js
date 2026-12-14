@@ -192,7 +192,7 @@ function gxApply(m,who){const x=GX.cells[m.i];if(!x)return;GX.phase='done';
   if(m.ok){x.o=who;x.w=m.w;x.fresh=true;x.f=0}else x.f=(x.f||0)+1;
   gxDraw();const el=document.querySelectorAll('.gxc')[m.i];if(!m.ok&&el)el.classList.add('bad');if(m.ok&&el)okFX(el);
   const nm=who===GX.meI&&!GX.local?'إنت':GX.players[who].name;
-  const st=$('#gxst');if(st)st.innerHTML=m.ok?`✅ ${esc(nm)}: <b>${esc(m.w)}</b>`:`${m.to?'⏰ الوقت خلص':nm==='إنت'?'❌ مجاوبتش صح':'❌ '+esc(nm)+' مجاوبش صح'} · المربع لسه فاضي${m.nc?' · واتغير سؤاله':''}`;
+  const st=$('#gxst');if(st)st.innerHTML=m.ok?`✅ ${nm==='إنت'?'إجابتك':esc(nm)}: <b>${esc(m.w)}</b>`:`${m.to?'⏰ الوقت خلص':nm==='إنت'?'❌ مجاوبتش صح':'❌ '+esc(nm)+' مجاوبش صح'} · المربع لسه فاضي${m.nc?' · واتغير سؤاله':''}`;
   if(who===0&&!GX.players[0].bot){qStat(x.c,!!m.ok,Date.now()-(GX.ansT0||Date.now()));if(m.ok)bump('gxOk')}
   setTimeout(()=>{if(!GX)return;if(!m.ok&&m.nc){x.c=m.nc.c;x.L=m.nc.L;x.f=0}const w=gxCheck();if(w)return gxEnd(w);GX.turn=1-GX.turn;gxTurn()},m.ok?1150:1500)}
 function gxCheck(){const C=GX.cells;for(const ln of GX.lines){const o=C[ln[0]].o;if(o!==-1&&ln.every(k=>C[k].o===o))return{w:o,line:ln}}

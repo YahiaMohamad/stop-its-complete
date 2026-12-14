@@ -121,7 +121,7 @@ function score(r){
       if(o===true&&v.s!=='empty')v={...v,s:'ok',k:v.k||key(G.ans[r][i][c]),note:'قبلها اللاعبين',why:''};
       if(o===false&&v.s==='ok')v={...v,s:'no',why:'رفضها اللاعبين',note:''};
       if(v.s!=='ok'&&catOf(c).d&&!wordsFor(c,LL).length&&o!==false)v={s:'ok',free:true,k:'__free'+i,note:'🎁 السؤال ده ملهوش إجابة نموذجية، خدت الدرجة'};
-      const hq=catOf(c).d&&hardQ(c,LL);if(hq&&v.s==='ok'&&!v.free)v={...v,hard:true};else if(hq&&v.s!=='ok'&&o!==false)v={...v,s:'ok',mercy:true,k:'__hm'+i,note:'سؤال صعب ومحدش يعرفه بسهولة، فخدت 5 تشجيع بدل صفر'};
+      const hq=catOf(c).d&&hardQ(c,LL);if(hq&&v.s==='ok'&&!v.free)v={...v,hard:true};else if(hq&&v.s!=='ok'&&o!==false)v={...v,s:'ok',mercy:true,k:'__hm'+i,note:'سؤال صعب ومحدش يعرفه بسهولة، فخدت 5 تشجيع بدل صفر'+(v.obj&&G.ans[r][i][c]?' · ولو متأكد من إجابتك اعترض وتتحسبلك كاملة':'')};
       res[i][c]=v;if(v.s==='ok')cnt[v.k]=(cnt[v.k]||0)+1});
     G.players.forEach((p,i)=>{const v=res[i][c];v.pts=v.mercy?5:v.s==='ok'?(G.players.length>1&&cnt[v.k]>1?(G.uniq?0:(v.hard?10:5)):(v.hard?15:10)):0;if(v.hard&&v.pts)v.note=(v.note?v.note+' · ':'')+'🧩 سؤال صعب وعرفته! +'+(v.pts-(cnt[v.k]>1?5:10));if(G.shield&&G.shield[r]&&i===G.meI&&v.s==='ok')v.pts=10;if(v.s==='ok'&&secretHit(r,c,G.ans[r][i][c])){v.pts+=50;v.note='🤫 الكلمة السرية! +50'}if(G.dbl&&G.dbl[r]&&i===G.meI)v.pts*=2;v.shared=v.s==='ok'&&cnt[v.k]>1})}
   G.res[r]=res;return res;
@@ -140,8 +140,8 @@ function review(){
     const tag=v.mercy?`<span class="st hm">🧩 ${v.pts} تشجيع</span>`:v.s==='ok'?`<span class="st ${v.pts?'ok':'no'}">✓ ${v.pts}${v.shared?' مكررة':''}</span>`:v.s==='empty'?`<span class="st em">✕ فاضية</span>`:`<span class="st no">✕ 0</span>`;
     let ctl='';
     if(toggle&&v.s!=='empty')ctl=`<button class="lnk" data-act="ovr" data-arg="${i}|${esc(c)}">${v.s==='ok'?'رفض':'قبول'}</button>`;
-    if((LOCM()||G.mode==='online')&&v.s==='no'&&v.obj&&a&&!p.bot&&G.ov[r][i][c]===undefined&&!(G.vote&&G.vote.r===r&&G.vote.i===i&&G.vote.c===c))ctl+=`<button class="lnk vote" data-act="vote" data-arg="${i}|${esc(c)}">${i===G.meI?'✋ اعتراض':'🗳 صوّتوا'}</button>`;
-    else if(!LOCM()&&G.mode!=='online'&&i===G.meI&&v.s==='no'&&v.obj&&a&&G.ov[r][i][c]===undefined)ctl=`<button class="lnk objb" data-act="object" data-arg="${esc(c)}">✋ اعتراض</button>`;
+    if((LOCM()||G.mode==='online')&&(v.s==='no'||v.mercy)&&v.obj&&a&&!p.bot&&G.ov[r][i][c]===undefined&&!(G.vote&&G.vote.r===r&&G.vote.i===i&&G.vote.c===c))ctl+=`<button class="lnk vote" data-act="vote" data-arg="${i}|${esc(c)}">${i===G.meI?'✋ اعتراض':'🗳 صوّتوا'}</button>`;
+    else if(!LOCM()&&G.mode!=='online'&&i===G.meI&&(v.s==='no'||v.mercy)&&v.obj&&a&&G.ov[r][i][c]===undefined)ctl=`<button class="lnk objb" data-act="object" data-arg="${esc(c)}">✋ اعتراض</button>`;
     return`<td><div class="ans"><b>${G.mode==='journey'&&p.bot&&a?'🔒':esc(a)||'—'}</b>${tag}${i===G.meI&&G.rareGot&&G.rareGot[r+'|'+c]?`<span class="rarep">💎 إجابة نادرة! ${G.rareGot[r+'|'+c]}</span>`:''}${v.note?`<span class="small mute">${esc(v.note)}</span>`:''}${v.why?`<span class="small mute">${esc(v.why)}</span>`:''}${ctl}${v.s!=='ok'&&!p.bot?(G.mode==='journey'?(a?'':'<span class="sug nosug">🚫 لا يوجد إجابة</span>'):sugTag(r,c,i)):''}</div></td>`}).join('')}</tr>`).join('')}
   <tr><td><b>الجولة</b></td>${pl.map((p,i)=>`<td><b class="disp" style="font-size:22px">${G.cats.reduce((a,c)=>a+(((G.res[r][i]||{})[c]||{}).pts||0),0)}</b></td>`).join('')}</tr>
   <tr><td><b>المجموع</b></td>${pl.map((p,i)=>`<td><b class="disp" style="font-size:22px;color:var(--red)">${total(i)}</b></td>`).join('')}</tr></tbody></table></div>

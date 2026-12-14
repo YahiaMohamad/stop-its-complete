@@ -119,6 +119,9 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     let w=pool.length?pk(pool):(rnd(lst0.filter(x=>fresh(x)&&wdLetters(x).map(wdEq).join('')!==tgt))||rnd(lst0)||WD.w);
     const isT=x=>wdLetters(x).map(wdEq).join('')===tgt;
     if(isT(w)&&(r===0?Math.random()<.97:r===1?Math.random()<.85:r===2?Math.random()<.45:false)){const alt=pool.filter(x=>!isT(x)),alt2=lst0.filter(x=>fresh(x)&&!isT(x));if(alt.length||alt2.length)w=rnd(alt.length?alt:alt2)}
+    /* لو الحروف اللي اتكشفت لسه قليلة والكلمات اللي ممكن تنفع كتير، مينفعش يجيبها بالصدفة: غالبًا بيخمّن كلمة تانية مناسبة للوحة */
+    if(isT(w)&&r>=3){const c0=lst0.filter(x=>fresh(x)&&full(x)),c=c0.length,keep=info<.35?.12:Math.min(1,1.4/Math.max(1,c)+Math.max(0,info-.4)*1.2);
+      if(Math.random()>keep){const alt=c0.filter(x=>!isT(x));if(alt.length)w=rnd(alt)}}
     return wdLetters(w)};
   B.wdOn=()=>{let k0='';loop(()=>{if(!WD||!WD.duel||!WDD||!WDD.online||WD.done)return;const me=1-WDD.meI;if(WD.turn!==me)return;const key=WDD.rnd+':'+WD.rows.length+':'+(WD.tn||0)+':'+WD.w;if(k0===key)return;k0=key;
     const g=B.wdGuess(),rn=WD.rows.length;later(()=>{if(WD&&!WD.done&&WD.turn===me&&WD.rows.length===rn)say({t:'wdg',g})},(3800+Math.random()*7500+rn*800)*o.spd)})};

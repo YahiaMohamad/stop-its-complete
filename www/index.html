@@ -1867,6 +1867,14 @@ html.fs2 #bnav button b{font-size:9.5px}html.fs3 #bnav button b{font-size:8.6px;
 .wdkb:not(.kbs) .wdk.bk{background:var(--red)!important;color:#fff!important;box-shadow:0 2px 0 var(--redd)!important}
 .wdkb:not(.kbs) .wdk.wide.ok,.wdkb:not(.kbs) .wdk.ok{background:var(--yel)!important;color:#3a2600!important;box-shadow:0 2px 0 #c98f00!important}
 .wdkb:not(.kbs) .wdk.g,.wdkb:not(.kbs) .wdk.y,.wdkb:not(.kbs) .wdk.r{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 2px 0 rgba(0,0,0,.25)!important}
+/* ⌨️ كيبورد اللعبة الثابت */
+#gkb{position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:560px;margin:0 auto;padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 10px);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#gkb[hidden]{display:none}#gkb .wdkb{margin:0}
+#gkb .wdk.wide.ok,.wdbot .wdk.wide.ok{display:flex;align-items:center;justify-content:center;gap:6px}
+.wdbot .wdkr4 .wdk.wide.ok{flex:1;max-width:none}
+body.gkon{padding-bottom:calc(var(--gkh,250px) + 8px)}
+body.gkon #fbb,body.gkon #toast{bottom:calc(var(--gkh,250px) + 12px)}
+body.gkon #bnav{display:none}
 </style>
 </head>
 <body>
@@ -2209,7 +2217,7 @@ const PHM={'ث':'س','ذ':'ز','ظ':'ز','ص':'س','ط':'ت','ض':'د','ق':'ك'
 function phon(w,q){const raw=String(w||'').trim(),n=key(raw);let o=n[0]||'';for(let i=1;i<n.length;i++){if(q&&'ق'.includes(n[i]))continue;let c=PHM[n[i]]||n[i];if('اويهء'.includes(c))continue;if(c!==o[o.length-1])o+=c}return o}
 const PQ={};function pqidx(d){if(PQ[d])return PQ[d];const m=new Map();D[d].split('،').forEach(w=>{const p=phon(w,1);if(p.length>=3&&!m.has(p))m.set(p,w.trim())});return PQ[d]=m}
 const PIDX={};function pidx(d){if(PIDX[d])return PIDX[d];const m=new Map();D[d].split('،').forEach(w=>{const p=phon(w);if(p.length>=2&&!m.has(p))m.set(p,w.trim())});return PIDX[d]=m}
-const ALSO={food:['sweet','bakery','breakfast','cheese','popular'],popular:['food','bakery','breakfast'],breakfast:['food','bakery','cheese','sweet'],sweet:['bakery'],bakery:['sweet'],drink:['juice'],juice:['drink'],plant:['fruit','veg','spice'],fruit:[],veg:['spice'],city:['gov','region'],gov:['region'],country:[],celeb:['actor','singer','player'],actor:[],singer:[],brand:['carbrand','techbrand','fashbrand','foodbrand'],object:['kitchen','school','house','daily']};
+const ALSO={food:['sweet','bakery','breakfast','cheese','popular'],popular:['food','bakery','breakfast'],breakfast:['food','bakery','cheese','sweet'],sweet:['bakery'],bakery:['sweet'],drink:['juice'],juice:['drink'],plant:['fruit','veg','spice'],fruit:[],veg:['spice'],city:['gov','region'],gov:['region'],country:[],celeb:['actor','singer','player'],actor:[],singer:[],brand:['carbrand','techbrand','fashbrand','foodbrand'],object:['kitchen','school','house','daily'],invention:['tool','instrument']};
 const FOODC=['food','breakfast','sweet','bakery','juice','drink','popular','cheese'];
 const CHEADS={food:['food','veg','breakfast','bakery','cheese','popular'],breakfast:['breakfast','food','bakery','cheese','sweet','drink'],sweet:['sweet','bakery','fruit','breakfast'],bakery:['bakery','sweet','breakfast'],juice:['juice','drink','fruit','spice'],drink:['drink','juice','fruit','spice'],cheese:['cheese','breakfast'],popular:['food','popular','breakfast','bakery','sweet','veg']};
 const FOODD=['veg','fruit','food','spice','cheese','sweet','drink','juice','bakery','breakfast'];
@@ -2288,7 +2296,7 @@ const HINTS={sick:['مرض','أمراض','عدوى','عرض','أعراض','ال�
  country:['دولة','بلد','جمهورية','مملكة','إمارة','سلطنة'],city:['مدينة','محافظة','قرية','عاصمة','بلدة','مركز','ولاية','منطقة','مدن'],job:['مهنة','وظيفة','عمل','يعمل','حرفة','مهن'],
  sweet:['حلوى','حلويات','حلو','كعك','سكر','عجينة'],drink:['مشروب','شراب','عصير','يشرب','مشروبات'],fruit:['فاكهة','ثمرة','ثمار','فواكه'],veg:['خضار','خضروات','خضراوات','نبات','بقول'],
  cheese:['جبن','جبنة','أجبان','حليب'],spice:['توابل','تابل','بهار','بهارات','نبات'],breakfast:['طعام','أكلة','طبق','فطور','إفطار','وجبة'],juice:['عصير','فاكهة','مشروب'],bakery:['خبز','مخبوزات','معجنات','عجين','فطيرة','فطائر'],
- player:['لاعب','كرة القدم','نادي','منتخب'],invention:['اختراع','جهاز','آلة','اخترع','تقنية'],carbrand:['سيارات','شركة سيارات','ماركة','موتوسيكل'],techbrand:['شركة','إلكترونيات','موبايل','أجهزة'],fashbrand:['ماركة','أزياء','ملابس','ساعات'],foodbrand:['ماركة','شركة','أغذية','مشروبات','مطاعم'],brand:['شركة','علامة تجارية','ماركة','مؤسسة'],lang:['لغة','لغات','لهجة'],sport:['رياضة','لعبة','رياضات','بطولة']};
+ player:['لاعب','كرة القدم','نادي','منتخب'],invention:['اختراع','جهاز','آلة','اخترع','تقنية','أداة','أدوات','يستخدم','تستخدم','ابتكر','وسيلة','معدات','ميكانيكية','كهربائي'],carbrand:['سيارات','شركة سيارات','ماركة','موتوسيكل'],techbrand:['شركة','إلكترونيات','موبايل','أجهزة'],fashbrand:['ماركة','أزياء','ملابس','ساعات'],foodbrand:['ماركة','شركة','أغذية','مشروبات','مطاعم'],brand:['شركة','علامة تجارية','ماركة','مؤسسة'],lang:['لغة','لغات','لهجة'],sport:['رياضة','لعبة','رياضات','بطولة']};
 async function wiki(params,ms=5000,host='ar.wikipedia.org'){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
   try{const r=await fetch('https://'+host+'/w/api.php?format=json&origin=*&'+params,{signal:ctl.signal});return await r.json()}finally{clearTimeout(t)}}
 async function webCheck(d,word){
@@ -2719,7 +2727,7 @@ function score(r){
       if(o===true&&v.s!=='empty')v={...v,s:'ok',k:v.k||key(G.ans[r][i][c]),note:'قبلها اللاعبين',why:''};
       if(o===false&&v.s==='ok')v={...v,s:'no',why:'رفضها اللاعبين',note:''};
       if(v.s!=='ok'&&catOf(c).d&&!wordsFor(c,LL).length&&o!==false)v={s:'ok',free:true,k:'__free'+i,note:'🎁 السؤال ده ملهوش إجابة نموذجية، خدت الدرجة'};
-      const hq=catOf(c).d&&hardQ(c,LL);if(hq&&v.s==='ok'&&!v.free)v={...v,hard:true};else if(hq&&v.s!=='ok'&&o!==false)v={...v,s:'ok',mercy:true,k:'__hm'+i,note:'سؤال صعب ومحدش يعرفه بسهولة، فخدت 5 تشجيع بدل صفر'};
+      const hq=catOf(c).d&&hardQ(c,LL);if(hq&&v.s==='ok'&&!v.free)v={...v,hard:true};else if(hq&&v.s!=='ok'&&o!==false)v={...v,s:'ok',mercy:true,k:'__hm'+i,note:'سؤال صعب ومحدش يعرفه بسهولة، فخدت 5 تشجيع بدل صفر'+(v.obj&&G.ans[r][i][c]?' · ولو متأكد من إجابتك اعترض وتتحسبلك كاملة':'')};
       res[i][c]=v;if(v.s==='ok')cnt[v.k]=(cnt[v.k]||0)+1});
     G.players.forEach((p,i)=>{const v=res[i][c];v.pts=v.mercy?5:v.s==='ok'?(G.players.length>1&&cnt[v.k]>1?(G.uniq?0:(v.hard?10:5)):(v.hard?15:10)):0;if(v.hard&&v.pts)v.note=(v.note?v.note+' · ':'')+'🧩 سؤال صعب وعرفته! +'+(v.pts-(cnt[v.k]>1?5:10));if(G.shield&&G.shield[r]&&i===G.meI&&v.s==='ok')v.pts=10;if(v.s==='ok'&&secretHit(r,c,G.ans[r][i][c])){v.pts+=50;v.note='🤫 الكلمة السرية! +50'}if(G.dbl&&G.dbl[r]&&i===G.meI)v.pts*=2;v.shared=v.s==='ok'&&cnt[v.k]>1})}
   G.res[r]=res;return res;
@@ -2738,8 +2746,8 @@ function review(){
     const tag=v.mercy?`<span class="st hm">🧩 ${v.pts} تشجيع</span>`:v.s==='ok'?`<span class="st ${v.pts?'ok':'no'}">✓ ${v.pts}${v.shared?' مكررة':''}</span>`:v.s==='empty'?`<span class="st em">✕ فاضية</span>`:`<span class="st no">✕ 0</span>`;
     let ctl='';
     if(toggle&&v.s!=='empty')ctl=`<button class="lnk" data-act="ovr" data-arg="${i}|${esc(c)}">${v.s==='ok'?'رفض':'قبول'}</button>`;
-    if((LOCM()||G.mode==='online')&&v.s==='no'&&v.obj&&a&&!p.bot&&G.ov[r][i][c]===undefined&&!(G.vote&&G.vote.r===r&&G.vote.i===i&&G.vote.c===c))ctl+=`<button class="lnk vote" data-act="vote" data-arg="${i}|${esc(c)}">${i===G.meI?'✋ اعتراض':'🗳 صوّتوا'}</button>`;
-    else if(!LOCM()&&G.mode!=='online'&&i===G.meI&&v.s==='no'&&v.obj&&a&&G.ov[r][i][c]===undefined)ctl=`<button class="lnk objb" data-act="object" data-arg="${esc(c)}">✋ اعتراض</button>`;
+    if((LOCM()||G.mode==='online')&&(v.s==='no'||v.mercy)&&v.obj&&a&&!p.bot&&G.ov[r][i][c]===undefined&&!(G.vote&&G.vote.r===r&&G.vote.i===i&&G.vote.c===c))ctl+=`<button class="lnk vote" data-act="vote" data-arg="${i}|${esc(c)}">${i===G.meI?'✋ اعتراض':'🗳 صوّتوا'}</button>`;
+    else if(!LOCM()&&G.mode!=='online'&&i===G.meI&&(v.s==='no'||v.mercy)&&v.obj&&a&&G.ov[r][i][c]===undefined)ctl=`<button class="lnk objb" data-act="object" data-arg="${esc(c)}">✋ اعتراض</button>`;
     return`<td><div class="ans"><b>${G.mode==='journey'&&p.bot&&a?'🔒':esc(a)||'—'}</b>${tag}${i===G.meI&&G.rareGot&&G.rareGot[r+'|'+c]?`<span class="rarep">💎 إجابة نادرة! ${G.rareGot[r+'|'+c]}</span>`:''}${v.note?`<span class="small mute">${esc(v.note)}</span>`:''}${v.why?`<span class="small mute">${esc(v.why)}</span>`:''}${ctl}${v.s!=='ok'&&!p.bot?(G.mode==='journey'?(a?'':'<span class="sug nosug">🚫 لا يوجد إجابة</span>'):sugTag(r,c,i)):''}</div></td>`}).join('')}</tr>`).join('')}
   <tr><td><b>الجولة</b></td>${pl.map((p,i)=>`<td><b class="disp" style="font-size:22px">${G.cats.reduce((a,c)=>a+(((G.res[r][i]||{})[c]||{}).pts||0),0)}</b></td>`).join('')}</tr>
   <tr><td><b>المجموع</b></td>${pl.map((p,i)=>`<td><b class="disp" style="font-size:22px;color:var(--red)">${total(i)}</b></td>`).join('')}</tr></tbody></table></div>
@@ -3511,7 +3519,8 @@ function settings(){
    ${R('🧸','#f59e0b','نظام الصغيرين','خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!».',T(P.kids,'kids','','نظام الصغيرين'))}
    ${R('🔤','#3b82f6','الحروف الصعبة','ث ذ ض ظ في الجولات العشوائية.',T(P.set.hard,'hardtg','','الحروف الصعبة'))}
    ${R('🤫','#8b5cf6','الكلمة السرية','كلمة مخفية في كل جولة، واللي يكتبها ياخد +50.',`<button class="chip ${P.set.secret===true?'on':''}" data-act="secretset">${P.set.secret===true?'مفتوحة':'مقفولة'}</button>`)}
-   ${R('🎤','#ef4444','زرار الكتابة بالصوت','بيظهر زرار 🎤 في أول اللعبة: تفعّله مرة، وبعدها تدوس على أي خانة وتتكلم.',T(P.set.voice!==false,'settg','voice','الإجابة بالصوت'))}</div>
+   ${R('🎤','#ef4444','زرار الكتابة بالصوت','بيظهر زرار 🎤 في أول اللعبة: تفعّله مرة، وبعدها تدوس على أي خانة وتتكلم.',T(P.set.voice!==false,'settg','voice','الإجابة بالصوت'))}
+    ${R('⌨️','#2563eb','كيبورد اللعبة','كيبورد ثابت تحت زي حزّر فزّر في كل الألعاب، بثيم المتجر. لو قفلته هيرجع كيبورد الموبايل.',T(!P.set.nativeKb,'settg','nativeKb','كيبورد اللعبة'))}</div>
   <div class="sgrp"><div class="sgh">👀 الشكل والقراية</div>
    ${R('🎨','#ec4899','ألوان اللعبة',(PALS.find(x=>x[0]===(P.pal||'auto'))||PALS[0])[1],'','themes')}
    <div class="srw col"><span class="sri" style="--c:#14b8a6">🔠</span><span class="srt"><b>حجم الخط</b><small>بيكبّر اللعبة كلها عشان القراية تبقى أسهل.</small></span><div class="seg">${[['1','عادي'],['2','كبير'],['3','كبير جدًا']].map(([k,t])=>`<button type="button" class="${String(P.set.fs||1)===k?'on':''}" data-act="fsset" data-arg="${k}" style="font-size:${12+(+k)*2}px">${t}</button>`).join('')}</div></div>
@@ -5050,7 +5059,7 @@ async function micStart(inp){if(MIC)return;const m=MIC={inp,last:''};
 async function micStop(quiet){const m=MIC;if(!m)return;clearTimeout(m.to);try{if(m.v){await m.v.cancel()}if(m.native){await m.native.stop();try{await m.native.removeAllListeners()}catch(e){}}if(m.web)m.web.abort?m.web.abort():m.web.stop()}catch(e){}micEnd(m);if(quiet)await new Promise(r=>setTimeout(r,180))}
 function micEnd(m){m=m||MIC;if(!m)return;clearTimeout(m.to);clearTimeout(m.cap);micMark(m,0);if(MIC===m)MIC=null}
 function micPick(list){const w=(list||[]).map(x=>String(x||'').trim()).filter(Boolean);return w[0]||''}
-Object.assign(A,{settg:k=>{if(!['compact','voice'].includes(k))return;P.set[k]=k==='voice'?P.set.voice===false:!P.set[k];save();applyView();keep(settings)},fsset:k=>{P.set.fs=Math.max(1,Math.min(3,+k||1));save();applyView();keep(settings)}});
+Object.assign(A,{settg:k=>{if(!['compact','voice','nativeKb'].includes(k))return;P.set[k]=k==='voice'?P.set.voice===false:!P.set[k];save();applyView();keep(settings)},fsset:k=>{P.set.fs=Math.max(1,Math.min(3,+k||1));save();applyView();keep(settings)}});
 applyView();
 
 /* ====== مزامنة الوقت الحقيقي ====== */
@@ -5350,7 +5359,7 @@ function gxApply(m,who){const x=GX.cells[m.i];if(!x)return;GX.phase='done';
   if(m.ok){x.o=who;x.w=m.w;x.fresh=true;x.f=0}else x.f=(x.f||0)+1;
   gxDraw();const el=document.querySelectorAll('.gxc')[m.i];if(!m.ok&&el)el.classList.add('bad');if(m.ok&&el)okFX(el);
   const nm=who===GX.meI&&!GX.local?'إنت':GX.players[who].name;
-  const st=$('#gxst');if(st)st.innerHTML=m.ok?`✅ ${esc(nm)}: <b>${esc(m.w)}</b>`:`${m.to?'⏰ الوقت خلص':nm==='إنت'?'❌ مجاوبتش صح':'❌ '+esc(nm)+' مجاوبش صح'} · المربع لسه فاضي${m.nc?' · واتغير سؤاله':''}`;
+  const st=$('#gxst');if(st)st.innerHTML=m.ok?`✅ ${nm==='إنت'?'إجابتك':esc(nm)}: <b>${esc(m.w)}</b>`:`${m.to?'⏰ الوقت خلص':nm==='إنت'?'❌ مجاوبتش صح':'❌ '+esc(nm)+' مجاوبش صح'} · المربع لسه فاضي${m.nc?' · واتغير سؤاله':''}`;
   if(who===0&&!GX.players[0].bot){qStat(x.c,!!m.ok,Date.now()-(GX.ansT0||Date.now()));if(m.ok)bump('gxOk')}
   setTimeout(()=>{if(!GX)return;if(!m.ok&&m.nc){x.c=m.nc.c;x.L=m.nc.L;x.f=0}const w=gxCheck();if(w)return gxEnd(w);GX.turn=1-GX.turn;gxTurn()},m.ok?1150:1500)}
 function gxCheck(){const C=GX.cells;for(const ln of GX.lines){const o=C[ln[0]].o;if(o!==-1&&ln.every(k=>C[k].o===o))return{w:o,line:ln}}
@@ -5453,7 +5462,7 @@ function wdDraw(first){if(!WD)return;const n=WD.n,rows=[];const hc=WD.rows.filte
    <div class="wdgrid ${first?'intro':''}" style="--n:${n}">${rows.join('')}</div>
    ${WD.done&&WD.duel&&WDD?wdDuelEndHTML():WD.done?`<div class="wdend ${WD.win?'w':'l'}"><b>${WD.win?['🤯 عبقري!','🔥 جامد!','👏 حلو!','👍 كويس!','😅 لحقت!','😮‍💨 في آخر لحظة!','😮‍💨 في آخر لحظة!'][WD.rows.length-1]:'الكلمة كانت'}</b>${WD.win?`<span>+${WD.prize} عملة</span>`:`<span class="wdans">${esc(WD.w)}</span>`}<div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div><button class="btn y w" data-act="wdnext" style="margin-top:10px">🧩 كلمة جديدة</button></div>`
    :`<div class="wdbot">${WD.duel?wdHintBtn():''}<div class="wdhelps" ${WD.duel?'hidden':''}>${Object.entries(WDH).map(([k,v])=>`<button type="button" class="wdhb" data-act="wdhelp" data-arg="${k}" ${k==='more'&&WD.more?'disabled':''}><span>${v[0]}</span><i><b>${{rev:'اكشف حرف',kill:'امسح 6 حروف',more:'محاولة +1'}[k]}</b><small>🪙 ${v[3]}</small></i></button>`).join('')}</div>
-   <div class="wdkb ${P.eq&&P.eq.kb&&P.eq.kb!=='classic'?'kbs':''}" style="${(k=>`--ka:${k.a};--kb2:${k.b};--ks:${k.s};--kf:${k.f}`)(eqd('kb'))}">${WDK.map((r,i)=>`<div class="wdkr">${r.map(key).join('')}${i===2?`<button type="button" class="wdk bk" data-act="wdkey" data-arg="del" aria-label="مسح"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5h12a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H8l-6-7z"/><path d="M11 9l6 6M17 9l-6 6"/></svg></button>`:''}</div>`).join('')}<div class="wdkr wdkr4"><button type="button" class="wdk sp" data-act="wdkey" data-arg="ok">إدخال</button><button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok" aria-label="إدخال"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></button></div></div></div>`}
+   <div class="wdkb ${P.eq&&P.eq.kb&&P.eq.kb!=='classic'?'kbs':''}" style="${(k=>`--ka:${k.a};--kb2:${k.b};--ks:${k.s};--kf:${k.f}`)(eqd('kb'))}">${WDK.map((r,i)=>`<div class="wdkr">${r.map(key).join('')}${i===2?`<button type="button" class="wdk bk" data-act="wdkey" data-arg="del" aria-label="مسح"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5h12a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H8l-6-7z"/><path d="M11 9l6 6M17 9l-6 6"/></svg></button>`:''}</div>`).join('')}<div class="wdkr wdkr4"><button type="button" class="wdk wide ok" data-act="wdkey" data-arg="ok" aria-label="إدخال">إدخال <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M10 6l-6 6 6 6"/></svg></button></div></div></div>`}
    <p class="small mute center" style="margin:10px 0 0">🟩 صح في مكانه · 🟨 موجود في مكان تاني · 🟥 مش في الكلمة${WD.duel?' · 🟪 موجود بس مكانه مش معروف':''}</p></div>`,'wordle');if(WD.duel)wdTurnTimer()}
 const wdLogo=()=>`<svg viewBox="0 0 64 64" class="wdlg"><rect x="2" y="6" width="60" height="56" rx="14" fill="#123"/><rect x="2" y="2" width="60" height="56" rx="14" fill="#1f2a44"/>${[['#22c55e','ح'],['#f5b301','ز'],['#ef4444','ر']].map(([c,l],i)=>`<g transform="translate(${44-i*17} 18)"><rect x="-7" y="-1" width="15" height="17" rx="4" fill="#0b1220" opacity=".5"/><rect x="-7.5" y="-3" width="15" height="17" rx="4" fill="${c}"/><text x="0" y="9.5" text-anchor="middle" font-family="Lalezar,LalezarL" font-size="12" fill="#fff">${l}</text></g>`).join('')}<rect x="10" y="40" width="44" height="8" rx="4" fill="#2f3b5c"/><rect x="10" y="40" width="26" height="8" rx="4" fill="#22c55e"/></svg>`;
 function wdNextPos(from){const n=WD.n;for(let d=1;d<=n;d++){const j=(from+d)%n;if(!WD.cur[j])return j}return Math.min(from+1,n-1)}
@@ -5539,7 +5548,7 @@ document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.c
     pp.innerHTML=ops.map((o,i)=>`<b data-o="${o}" class="${i?'':'on'}">${o}</b>`).join('');document.body.appendChild(pp);const w=pp.offsetWidth;pp.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';pp.style.top=(r.top-pp.offsetHeight-6)+'px';
     WDLPS={pp,k,btns:[...pp.children],sel:0};k.classList.add('lpon');wdLpSel(x0);try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},330)},{passive:true});
 document.addEventListener('pointermove',e=>{if(WDLPS)wdLpSel(e.clientX)},{passive:true});
-document.addEventListener('pointerup',e=>{clearTimeout(WDLPT);if(!WDLPS)return;const o=WDLPS.btns[WDLPS.sel].dataset.o;wdLpClose();WDLPX=Date.now();wdType(o)},{passive:true});
+document.addEventListener('pointerup',e=>{clearTimeout(WDLPT);if(!WDLPS)return;const o=WDLPS.btns[WDLPS.sel].dataset.o,g=WDLPS.k.closest('#gkb');wdLpClose();WDLPX=Date.now();g?gkType(o):wdType(o)},{passive:true});
 document.addEventListener('pointercancel',()=>wdLpClose(),{passive:true});
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.wdkb'))e.preventDefault()});
 Object.assign(A,{nbappeal:a=>{const i=a.indexOf('|'),c=a.slice(0,i),w=a.slice(i+1);nbAppeal(c,w)},nbtab:t=>{NBT=t;notebook()},nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}WDLPK='';wdType(k)},wdrdy:()=>{if(!WDD)return;WDD.rdy=WDD.rnd;try{netSend({t:'wdrdy'})}catch(e){}toast('✓ بلّغنا صاحبك إنك جاهز')},wdnext:()=>WD&&WD.duel&&WDD&&!WDD.over?wdDuelRound():wdNew(),wdduel:()=>wdDuelOpen(),wdonl:()=>friendPick('wd'),wdagain:()=>wdDuelStart(!!(WDD&&WDD.online)),wdsolo:()=>wdNew(),lochub:()=>locHub(),locmix:()=>{P.set.mixLoc=true;if(P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();setup('mix')},locgx:()=>{P.set.gxm='local';save();gx()},mixloc:v=>{syncLoc();P.set.mixLoc=v==='1';if(P.set.mixLoc&&P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();keep(()=>setup('mix'))},wdhelp:k=>wdHelp(k),wdhint:()=>wdHint()});
@@ -5698,15 +5707,15 @@ const ARENAM={id:'arena',ic:'🏁',n:'معركة السرعة',rules:['10 أسئ
 const UNIQM={id:'uniqhub',ic:'🧠',n:'دماغ تانية',rules:['جيم عادي بخانات وحرف، بس لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.','الكلمة السرية (لو فتحتها من الإعدادات): كل جولة فيها كلمة سرية في خانة، واللي يكتبها بالظبط ياخد +50.'],vars:[{n:'🧠 دماغ تانية',steps:[['القاعدة','لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',TXC(['قطة = قطة → 0'])],['فكّر مختلف','دوّر على إجابات محدش هيفكر فيها.',TXC(['قنفذ 🦔 → 10'])]]},
 {n:'🤫 الكلمة السرية',steps:[['شغّلها','من الإعدادات أو إعدادات أي جيم.',TXS('🤫 الكلمة السرية')],['+50','لو كتبت الكلمة السرية بالظبط في خانتها بتاخد 50 نقطة زيادة.',TXC(['🤫 +50'])]]}]};
 
-/* ===== مبارزة حزّر فزّر: 40 ثانية لكل دور، وتلميح الكمبيوتر البنفسجي ===== */
-const WDTT=40000;
+/* ===== مبارزة حزّر فزّر: دقيقة لكل دور، وتلميح الكمبيوتر البنفسجي ===== */
+const WDTT=60000;
 /* عداد الدور: لو الوقت خلص الدور بيروح للتاني. صاحب الدور هو اللي بيعلن، والتاني بيستنى 10 ثواني زيادة لو الرسالة ضاعت */
 function wdTurnTimer(){clearInterval(WD.ttm);if(!WD||!WD.duel||WD.done||!WDD)return;if(!WD.tdl)WD.tdl=Date.now()+WDTT;const id=WD.w+'|'+(WDD.rnd||0);
   WD.ttm=setInterval(()=>{if(!WD||WD.done||!WD.duel||WD.w+'|'+(WDD&&WDD.rnd||0)!==id){clearInterval(WD&&WD.ttm);return}const left=Math.ceil((WD.tdl-Date.now())/1000),el=$('#wdtm');if(el){el.textContent='⏳ '+Math.max(0,left);el.classList.toggle('low',left<=10)}
     const mine=!WDD.online||WD.turn===WDD.meI;if(left<=0&&mine&&!WD.busy)wdPass();else if(left<=-10&&!mine)wdPass(1)},250)}
 function wdPass(remote,tn){if(!WD||WD.done||!WD.duel)return;if(tn!=null&&+tn!==(WD.tn||0))return;const who=WD.turn;
   if(WDD.online&&!remote&&who===WDD.meI)gxSend({t:'wdpass',tn:WD.tn||0});WD.tn=(WD.tn||0)+1;WD.cur=Array(WD.n).fill('');WD.pos=0;WD.turn=1-who;WD.tdl=Date.now()+WDTT;
-  toast('⏰ الوقت خلص على '+(WDD.online&&who===WDD.meI?'إنت':WDD.pl[who].name)+' · الدور على '+(WDD.online&&WD.turn===WDD.meI?'إنت':WDD.pl[WD.turn].name));wdDraw()}
+  toast((WDD.online&&who===WDD.meI?'⏰ وقتك خلص':'⏰ وقت '+WDD.pl[who].name+' خلص')+' · '+(WDD.online&&WD.turn===WDD.meI?'دورك دلوقتي':'الدور على '+WDD.pl[WD.turn].name));wdDraw()}
 /* التلميح: بيتفتح مرة واحدة بس في الجولة بعد 4 محاولات غلط (2 لكل واحد).
    الكمبيوتر بيكتب كلمة حقيقية بنفس عدد الحروف، فيها حرف واحد بس من الكلمة المطلوبة (لونه بنفسجي: موجود بس مكانه مش معروف)،
    والحرف ده لسه محدش اكتشفه، وباقي حروفها مش في الإجابة ومش من الحروف اللي اتكشفت */
@@ -5996,6 +6005,52 @@ function okFX(el){try{const f=eqd('fx');if(!f.parts||!f.parts.length||!el||match
     p.style.cssText=`left:${cx}px;top:${cy}px;color:${f.col[i%f.col.length]};--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(f.up?-Math.abs(Math.sin(a)*d)-30:Math.sin(a)*d).toFixed(0)}px;--rt:${(Math.random()*540-270).toFixed(0)}deg;font-size:${12+Math.random()*12}px;animation-delay:${(Math.random()*.12).toFixed(2)}s`;
     document.body.appendChild(p);setTimeout(()=>p.remove(),1300)}}catch(e){}}
 /* ---- الصناديق اللي بتتشتري ---- */
+/* ===== ⌨️ كيبورد اللعبة الثابت =====
+   نفس كيبورد حزّر فزّر (وبنفس ثيم المتجر) تحت في كل خانات الإجابة. كيبورد الموبايل مبيفتحش خالص،
+   فمفيش قفل وفتح ولا سكرول غريب كل ما تجاوب أو تدوس على خانة تانية: تدوس على الخانة وتكتب من تحت على طول.
+   GKA: خانات الإجابة في الألعاب (الكيبورد ظاهر طول ما هي على الشاشة)
+   GKF: خانات تانية فيها إجابة (سؤال اليوم وتجارب الشرح): الكيبورد بيظهر لما تدوس عليها بس */
+const GKA='#qi,#sbi,#gxi,#aui,#tgi,#dui,#fa,input[data-cat]:not(.tryin)',GKF='#qa,input.tryin',GKS=GKA+','+GKF;
+let GKT=null,GKR=0,GKDEL=0;
+const gkOn=()=>!(P.set&&P.set.nativeKb);
+const gkVis=e=>e&&e.isConnected&&!e.disabled&&e.getClientRects().length>0&&!e.closest('[hidden]');
+function gkHTML(){const k=eqd('kb'),kb=c=>`<button type="button" tabindex="-1" class="wdk ${WDLP[c]?'lp':''}" data-gk="${c}" data-arg="${c}">${c}${WDLP[c]?`<i class="lpd">${WDLP[c][0]}</i>`:''}</button>`;
+  return`<div class="wdkb ${P.eq&&P.eq.kb&&P.eq.kb!=='classic'?'kbs':''}" style="--ka:${k.a};--kb2:${k.b};--ks:${k.s};--kf:${k.f}">${WDK.map((r,i)=>`<div class="wdkr">${r.map(kb).join('')}${i===2?`<button type="button" tabindex="-1" class="wdk bk" data-gk="del" aria-label="مسح"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5h12a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H8l-6-7z"/><path d="M11 9l6 6M17 9l-6 6"/></svg></button>`:''}</div>`).join('')}
+   <div class="wdkr wdkr4"><button type="button" tabindex="-1" class="wdk sp" data-gk="sp">مسافة</button><button type="button" tabindex="-1" class="wdk wide ok" data-gk="ok" aria-label="إدخال">إدخال <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M10 6l-6 6 6 6"/></svg></button></div></div>`}
+/* الخانة اللي هنكتب فيها: اللي واقف عليها، وإلا آخر واحدة دوست عليها، وإلا أول خانة فاضية */
+function gkTarget(){const a=document.activeElement;if(a&&a.matches&&a.matches(GKS)&&gkVis(a))return GKT=a;if(gkVis(GKT))return GKT;
+  const all=[...document.querySelectorAll(GKA)].filter(gkVis);return GKT=all.find(x=>!x.value)||all[0]||null}
+function gkSync(){GKR=0;const on=gkOn(),inp=[...document.querySelectorAll(GKS)];
+  inp.forEach(i=>{if(on){if(i.getAttribute('inputmode')!=='none'){i.dataset.im=i.getAttribute('inputmode')||'';i.setAttribute('inputmode','none')}}else if(i.dataset.im!=null){i.dataset.im?i.setAttribute('inputmode',i.dataset.im):i.removeAttribute('inputmode');delete i.dataset.im}});
+  const a=document.activeElement,show=on&&!document.querySelector('.cover')&&(inp.some(i=>i.matches(GKA)&&gkVis(i))||(a&&a.matches&&a.matches(GKF)&&gkVis(a)));
+  let el=$('#gkb');
+  if(!show){if(el&&!el.hidden){el.hidden=true;document.body.classList.remove('gkon')}return}
+  const sk=(P.eq&&P.eq.kb||'classic')+(document.documentElement.dataset.dark!=null?'d':'');
+  if(!el){el=document.createElement('div');el.id='gkb';document.body.appendChild(el);gkBind(el)}
+  if(el.dataset.sk!==sk){el.innerHTML=gkHTML();el.dataset.sk=sk}
+  const was=el.hidden;el.hidden=false;document.body.classList.add('gkon');const h=el.offsetHeight;if(was||h!==+el.dataset.h){el.dataset.h=h;document.body.style.setProperty('--gkh',h+'px')}}
+const gkSoon=()=>{if(!GKR)GKR=requestAnimationFrame(gkSync)};
+function gkIns(t,s){const v=t.value,a=t.selectionStart??v.length,b=t.selectionEnd??a;if(t.maxLength>0&&v.length-(b-a)+s.length>t.maxLength)return;
+  t.value=v.slice(0,a)+s+v.slice(b);try{t.setSelectionRange(a+s.length,a+s.length)}catch(e){}t.dispatchEvent(new Event('input',{bubbles:true}))}
+function gkBack(t){const v=t.value;let a=t.selectionStart??v.length,b=t.selectionEnd??a;if(a===b){if(!a)return;a--}
+  t.value=v.slice(0,a)+v.slice(b);try{t.setSelectionRange(a,a)}catch(e){}t.dispatchEvent(new Event('input',{bubbles:true}))}
+/* إدخال: نفس اللي بيحصل لما تدوس Enter في كيبورد الموبايل (الخانة اللي بعدها في الجولة، أو إرسال الإجابة) */
+function gkEnter(t){const ev=new KeyboardEvent('keydown',{key:'Enter',code:'Enter',bubbles:true,cancelable:true});if(!t.dispatchEvent(ev))return;
+  const f=t.form;if(f){try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))}return}
+  const b=t.parentElement&&t.parentElement.querySelector('button[data-act]');if(b)b.click()}
+function gkType(c){const t=gkTarget();if(!t||t.readOnly)return;if(document.activeElement!==t)try{t.focus({preventScroll:true})}catch(e){}
+  if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}
+function gkBind(el){
+  /* الزرار مياخدش الفوكس من الخانة، فالمؤشر يفضل مكانه */
+  el.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-gk]');e.preventDefault();if(!b)return;b.classList.remove('prs');void b.offsetWidth;b.classList.add('prs');
+    if(b.dataset.gk==='del'){gkType('del');clearTimeout(GKDEL);const rep=()=>{gkType('del');GKDEL=setTimeout(rep,70)};GKDEL=setTimeout(rep,420)}});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,()=>clearTimeout(GKDEL)));
+  el.addEventListener('mousedown',e=>e.preventDefault());
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;const c=b.dataset.gk;if(c==='del')return;
+    if(c===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}gkType(c)})}
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS))GKT=t;gkSoon()});
+document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
+try{new MutationObserver(gkSoon).observe(document.body,{childList:true,subtree:true})}catch(e){}
 function skinPool(maxP,minT){const order='crelmx';const out=[];for(const k in SKINS)for(const id in SKINS[k]){const it=SKINS[k][id];if(!it.ex&&it.p>0&&it.p<=maxP&&order.indexOf(it.t)>=order.indexOf(minT||'c')&&!P.own[k].includes(id))out.push([k,id])}return out}
 function giveSkin(k,id){shopInit();if(!P.own[k].includes(id))P.own[k].push(id)}
 const SKN={wheel:'عجلة',fx:'تأثير',box:'صندوق',pack:'كيس',xo:'علامات',kb:'كيبورد',clan:'شعار'};
@@ -6264,7 +6319,7 @@ function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" 
   ${G2('wdduel','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','مبارزة على نفس اللوحة','#6366f1')}${G2('btgo','',BTSVG,'بلوتوث','كل واحد من موبايله','#2563eb')}</div>`,'lochub')}
 
 (function(){try{const M=id=>MODES.find(m=>m.id===id),ad=(id,a)=>{const m=M(id);if(m)a.forEach(r=>{if(!m.rules.includes(r))m.rules.push(r)})};
- ad('wd',['👥 مبارزة: تقدر تلعب ضد صاحبك على نفس الموبايل أو أونلاين. نفس الكلمة ليكم، وكل واحد يخمّن في دوره على نفس اللوحة (16 محاولة، و40 ثانية لكل دور، وبعد 4 محاولات غلط يتفتح تلميح بنفسجي من الكمبيوتر)، واللي يحلّها الأول ياخد الجولة. المبارزة 3 أو 5 جولات، ومن غير أدوات مساعدة.']);
+ ad('wd',['👥 مبارزة: تقدر تلعب ضد صاحبك على نفس الموبايل أو أونلاين. نفس الكلمة ليكم، وكل واحد يخمّن في دوره على نفس اللوحة (16 محاولة، ودقيقة لكل دور، وبعد 4 محاولات غلط يتفتح تلميح بنفسجي من الكمبيوتر)، واللي يحلّها الأول ياخد الجولة. المبارزة 3 أو 5 جولات، ومن غير أدوات مساعدة.']);
  ad('local',['🎮 من «العب ← على نفس الموبايل» تلاقي كل الألعاب اللي ينفع تلعبوها سوا: أتوبيس كومبليت، فرق 2 ضد 2، الجيم العشوائي، صفّها!، ومبارزة حزّر فزّر.']);
  ad('mix',['👥 تقدر تلعب الجيم العشوائي مع صحابك على نفس الموبايل: اختار «صحابي على نفس الموبايل» واكتبوا أساميكم.']);
  KB.unshift([['مبارزه','حزر فزر صاحبي','حزر فزر اونلاين','ضد صاحبي'],'🧩 في حزّر فزّر دوس «ضد صاحبك هنا» تلعبوا على نفس الموبايل، أو «ضد صاحبك أونلاين». نفس الكلمة ليكم وكل واحد يخمّن في دوره، واللي يحلّها الأول ياخد الجولة.',['🧩 حزّر فزّر','wordle']],
@@ -7066,6 +7121,9 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     let w=pool.length?pk(pool):(rnd(lst0.filter(x=>fresh(x)&&wdLetters(x).map(wdEq).join('')!==tgt))||rnd(lst0)||WD.w);
     const isT=x=>wdLetters(x).map(wdEq).join('')===tgt;
     if(isT(w)&&(r===0?Math.random()<.97:r===1?Math.random()<.85:r===2?Math.random()<.45:false)){const alt=pool.filter(x=>!isT(x)),alt2=lst0.filter(x=>fresh(x)&&!isT(x));if(alt.length||alt2.length)w=rnd(alt.length?alt:alt2)}
+    /* لو الحروف اللي اتكشفت لسه قليلة والكلمات اللي ممكن تنفع كتير، مينفعش يجيبها بالصدفة: غالبًا بيخمّن كلمة تانية مناسبة للوحة */
+    if(isT(w)&&r>=3){const c0=lst0.filter(x=>fresh(x)&&full(x)),c=c0.length,keep=info<.35?.12:Math.min(1,1.4/Math.max(1,c)+Math.max(0,info-.4)*1.2);
+      if(Math.random()>keep){const alt=c0.filter(x=>!isT(x));if(alt.length)w=rnd(alt)}}
     return wdLetters(w)};
   B.wdOn=()=>{let k0='';loop(()=>{if(!WD||!WD.duel||!WDD||!WDD.online||WD.done)return;const me=1-WDD.meI;if(WD.turn!==me)return;const key=WDD.rnd+':'+WD.rows.length+':'+(WD.tn||0)+':'+WD.w;if(k0===key)return;k0=key;
     const g=B.wdGuess(),rn=WD.rows.length;later(()=>{if(WD&&!WD.done&&WD.turn===me&&WD.rows.length===rn)say({t:'wdg',g})},(3800+Math.random()*7500+rn*800)*o.spd)})};

@@ -92,7 +92,7 @@ async function micStart(inp){if(MIC)return;const m=MIC={inp,last:''};
 async function micStop(quiet){const m=MIC;if(!m)return;clearTimeout(m.to);try{if(m.v){await m.v.cancel()}if(m.native){await m.native.stop();try{await m.native.removeAllListeners()}catch(e){}}if(m.web)m.web.abort?m.web.abort():m.web.stop()}catch(e){}micEnd(m);if(quiet)await new Promise(r=>setTimeout(r,180))}
 function micEnd(m){m=m||MIC;if(!m)return;clearTimeout(m.to);clearTimeout(m.cap);micMark(m,0);if(MIC===m)MIC=null}
 function micPick(list){const w=(list||[]).map(x=>String(x||'').trim()).filter(Boolean);return w[0]||''}
-Object.assign(A,{settg:k=>{if(!['compact','voice'].includes(k))return;P.set[k]=k==='voice'?P.set.voice===false:!P.set[k];save();applyView();keep(settings)},fsset:k=>{P.set.fs=Math.max(1,Math.min(3,+k||1));save();applyView();keep(settings)}});
+Object.assign(A,{settg:k=>{if(!['compact','voice','nativeKb'].includes(k))return;P.set[k]=k==='voice'?P.set.voice===false:!P.set[k];save();applyView();keep(settings)},fsset:k=>{P.set.fs=Math.max(1,Math.min(3,+k||1));save();applyView();keep(settings)}});
 applyView();
 
 /* ====== مزامنة الوقت الحقيقي ====== */
