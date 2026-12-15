@@ -52,6 +52,7 @@ function profile(){
   const MN={one:'ماراثون الخانة',oneb:'لوحة الماراثون',rescue:'أنقذه',speed:'معركة السرعة',solo:'ضد الوقت',bots:'ضد الكمبيوتر',local:'مع الصحاب',online:'أونلاين',daily:'التحدي اليومي',chal:'تحدي بكود',journey:'الرحلة',mix:'العشوائي',teams:'الفرق',train:'التدريب'};
   const vs=Object.entries(DIFF).map(([k,v])=>{const s=(P.vsLvl||{})[k]||{w:0,l:0,d:0};return[v[0],s]});
   const best=Math.max(0,...(P.history||[]).map(h=>+h.s||0)),uq=(P.st||{}).unique||0;
+  /* لقب واحد بس: آخر لقب خدته (مينفعش تبقى «مبتدئ» و«أسطورة الشارع» في نفس الوقت) */
   const titles=[...new Set(LV.slice(0,L.n).map(x=>x[1]))].concat(P.ach.map(achName).filter(Boolean).slice(-10));
   const bars=(arr,bad)=>arr.map(([c,v,t,ms])=>`<div class="sbar"><span>${esc(catOf(c).name)}</span><div class="bar ${bad?'bad':''}"><i style="width:${Math.round(v*100)}%"></i></div><b>${Math.round(v*100)}%</b></div><div class="small mute sbsub">${t} مرة${ms?` · ⏱ ${(ms/1000).toFixed(1)} ث`:''}</div>`).join('');
   show(`<div class="phead"><div class="pring" style="--p:${L.pct}">${avHTML(P,'l')}</div><h2>${esc(P.name)}</h2><div class="small">${esc(L.t)} · مستوى ${L.n} · ${P.xp} XP</div>
@@ -71,7 +72,7 @@ function profile(){
    ${(P.oldNames||[]).length?`<p class="small" style="margin:6px 0 0">أسمائك القديمة: ${P.oldNames.slice(0,10).map(o=>`<span class="badge off">${esc(o.n)} <span class="mute">${o.d}</span></span>`).join('')}</p>`:''}
    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="rn" value="${esc(P.name)}" maxlength="18" style="flex:1" ${P.nameAt&&Date.now()-P.nameAt<14*864e5?'disabled':''}><button class="btn g sm" data-act="rename">حفظ</button></div></div>
   <div class="card"><h3 style="margin-bottom:8px">صورتك</h3><div class="row"><label class="btn k sm" for="up">📷 صورة من الموبايل</label><input type="file" id="up" accept="image/*" hidden>${P.photo?`<button class="btn g sm" data-act="nophoto">ارجع للأفاتار</button>`:''}</div></div>
-  <div class="card"><h3 style="margin-bottom:8px">الألقاب</h3>${titles.map(t=>`<span class="badge">${esc(t)}</span>`).join('')}</div>
+  ${titles.length?`<div class="card"><h3 style="margin-bottom:8px">لقبك</h3><span class="badge" style="font-size:16px">${esc(titles[titles.length-1])}</span></div>`:''}
   <div class="card"><h3 style="margin-bottom:8px">آخر المباريات</h3>${P.history.length?`<ul class="hist">${P.history.slice(0,20).map(h=>`<li><span><span class="${h.o==='win'?'w':h.o==='loss'?'l':''}">${{win:'فوز',loss:'خسارة',draw:'تعادل',solo:'فردي'}[h.o]||''}</span> · ${h.s} نقطة · ${esc(MN[h.m]||'')}<br><span class="small mute">${esc(h.vs||'')}${h.L?' · حروف: '+esc(h.L):''}</span></span><span class="small mute">${h.d}</span></li>`).join('')}</ul>`:'<p class="mute" style="margin:0">مفيش مباريات لسه.</p>'}</div>
   <button class="btn g w" data-act="reset">مسح الحساب</button>`,'profile');
   $('#up').addEventListener('change',e=>loadPhoto(e.target.files[0],profile));

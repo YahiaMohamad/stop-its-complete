@@ -278,11 +278,12 @@ function wdPool(){if(WDPOOL)return WDPOOL;WDPOOL={};for(const c of CATS){if(!c.d
 /* الكلمة متتكررش تاني ولو في خانة تانية (تونس في بلد وعاصمة)، والمبارزات بتتسجل هي كمان */
 function wdUse(c,w){P.wdu=(P.wdu||[]).concat(c+'|'+wdNorm(w)).slice(-3000)}
 function wdPick(duel){const pl=wdPool(),usedW=new Set((P.wdu||[]).map(x=>x.slice(x.indexOf('|')+1)));const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>pl[c]):[],pool=cl.length?cl:Object.keys(pl);const rareP=duel?.04:.1;
-  /* 15% من الكلمات 6 حروف، والباقي من 3 لـ5 */let six=Math.random()<.15;
+  /* حوالي 15% من الكلمات 6 حروف، والباقي من 3 لـ5. ومفيش كلمتين 6 حروف ورا بعض (ولا اتنين في نفس المبارزة) */
+  const last6=(P.wdl||0)>=6||!!(duel&&WDD&&WDD.had6);let six=!last6&&Math.random()<.17;
   /* كل الخانات بتيجي بالتساوي تقريبًا، واللي اتسألت قريب بتستنى دورها */const fr=FRm(),wU=c=>Math.max(.05,Math.min(1,(fr.n-((fr.C||{})[c]??-1e9))/40));
   for(let t=0;t<400;t++){if(t===200)six=false;const c=freshPick(pool,wU);const okI=(pl[c]||[]).filter(([w,,n])=>(six?n===6:n<=5)&&!usedW.has(wdNorm(w)));
     if(!okI.length)continue;const com=okI.filter(x=>x[1]<WDCOM),rare=okI.filter(x=>x[1]>=WDCOM);
-    const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=rnd(src)[0];useMark(c,null);return{c,w,ans:wdLetters(w)}}
+    const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=rnd(src)[0];useMark(c,null);const ans=wdLetters(w);P.wdl=ans.length;if(duel&&WDD&&ans.length>=6)WDD.had6=1;return{c,w,ans}}
   P.wdu=[];return wdPick(duel)}
 /* «حزّر فزّر» من الرئيسية = اللعب لوحدك دايمًا: لو كان فيه مبارزة أونلاين شغالة بنقفلها ونبلّغ صاحبك، وبنرجّع كلمتك اللي كنت فيها */
 function wordle(){if(WD&&WD.duel){clearInterval(WD.ttm);if(WDD&&WDD.online&&!WDD.over)try{gxSend({t:'wdbye'})}catch(e){}WD=WDSOLO;WDSOLO=null;WDD=null}if(!WD||WD.done)wdNew();else wdDraw()}
