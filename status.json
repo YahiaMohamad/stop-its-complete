@@ -1,10 +1,10 @@
 {
- "at": "2026-12-14T08:46:11.023Z",
+ "at": "2026-12-15T05:57:18.451Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "15 كلمة"
+   "last": "25 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -12,55 +12,60 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 2,
-   "fail": 0,
-   "last": "openai/gpt-4.1-mini: 5/5"
-  },
-  "google": {
-   "ok": 18,
-   "fail": 0
-  },
-  "wikidata": {
-   "ok": 19,
-   "fail": 0
+   "ok": 0,
+   "fail": 2,
+   "last": "text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o"
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 18,
+   "fail": 22,
    "last": "no results/blocked"
   },
+  "wikidata": {
+   "ok": 22,
+   "fail": 0
+  },
+  "google": {
+   "ok": 22,
+   "fail": 0
+  },
   "wikisearch": {
-   "ok": 18,
+   "ok": 22,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 19,
+   "ok": 22,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 19,
+   "ok": 22,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 19,
+   "ok": 22,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 9,
+   "fail": 12,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 6,
-   "fail": 3,
+   "ok": 7,
+   "fail": 5,
    "last": "no results/blocked"
+  },
+  "ai": {
+   "ok": 0,
+   "fail": 10,
+   "last": "This operation was aborted"
   }
  },
- "got": 15,
- "approved": 5,
- "rejected": 4,
- "pending": 9,
- "photos": 24,
+ "got": 25,
+ "approved": 6,
+ "rejected": 0,
+ "pending": 16,
+ "photos": 21,
  "requeued": 0,
- "recheck": "5 اتراجعت، 1 اتشالت، فاضل 0"
+ "recheck": "6 اتراجعت، 0 اتشالت، فاضل 0"
 }
