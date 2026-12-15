@@ -99,7 +99,7 @@ function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w=
    :`<button class="btn y" data-act="dufin" data-arg="online">🌐 ماتش جديد</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`;
   show(`<div class="card center"><div style="font-size:52px">${draw?'🤝':D2.local||mine?'🏆':'😅'}</div><h3>${t}</h3><p class="mute small" style="margin:0">${DUG[D2.g].ic} ${DUG[D2.g].n} · ${sc}</p>${coins?`<p>🪙 +${coins} · ⭐ +${xp} XP</p>`:''}
    <div class="grid2">${btns}</div>${D2.local?'':`<p class="small mute" style="margin:8px 0 0">📜 الماتش اتسجّل في سجل ماتشاتك</p><div style="margin-top:10px;text-align:start">${postCard(D2.g==='tug'?'tug':D2.g==='auction'?'auction':'classic')}</div>`}</div>`,'dufin');
-  if(!draw&&(D2.local||mine))try{burst(d.querySelector('.card'),60,{r:200})}catch(e){}}
+  if(!draw&&(D2.local||mine))try{burst(document.querySelector('main .card'),60,{r:200})}catch(e){}}
 /* --- الشبكة --- */
 function duNet(d){if(!d||!String(d.t||'').startsWith('du'))return false;
   if(d.t==='dustart'){if(!DUG[d.g])return true;duStart(d.g,'online',{you:+d.you||1,players:(d.players||[]).slice(0,2).map((p,j)=>({name:str(p.name,18),avatar:avOk(p.avatar)?p.avatar:'🙂',id:fidOk(p.id)?p.id:'',photo:j===(+d.you||1)?(P.photo||''):(phOk(p.ph)?p.ph:'')})),qs:Array.isArray(d.qs)?d.qs.slice(0,80).map(x=>({c:str(x.c,30),L:str(x.L,1)})).filter(x=>catOf(x.c)&&x.L):null,id:d.id});addRecent(DU.players.filter((p,i)=>i!==DU.meI));return true}

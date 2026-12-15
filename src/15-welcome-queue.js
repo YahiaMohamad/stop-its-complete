@@ -183,7 +183,7 @@ function friendPick(kind){if(!MODEN[kind])return;
 Object.assign(A,{fpick:k=>frOpp()?frAgain(k):friendPick(k)});
 Object.assign(A,{chcset:c=>{const m=P.set.omode,ok=chCats(m);P.set.chc=P.set.chc||{};const l=(Array.isArray(c)?c:c?[c]:[]).filter(x=>ok.includes(x)).slice(0,m==='wd'?8:1);P.set.chc[m]=m==='wd'?l:(l[0]||'');if(m==='wd'&&!l.length)P.set.wdrR=true;save();if(SCR==='lobby')lobby();else if(SCR==='setup')keep(()=>setup(MODE))},
   /* إعدادات الغرفة من جوه الغرفة نفسها (المضيف بس)، وبتتحفظ للمرة الجاية */
-  dufin:x=>{const g=D2&&D2.g;if(x==='again'&&g)duStart(g,'local');else if(x==='online'&&g){NET.rm=null;friendPick(g)}else home()},
+  dufin:x=>{const g=DU&&DU.g;if(x==='again'&&g)duStart(g,'local');else if(x==='online'&&g){NET.rm=null;friendPick(g)}else home()},
   /* الضيف بعد ماتش: يرجع للغرفة يستنى المضيف يبدأ اللي بعده */
   toroom:()=>{document.querySelectorAll('.cover.mres').forEach(c=>c.remove());if(NET.hostConn&&NET.hostConn.open){finSave();G=null;clientLobby()}else home()},
   rset:a=>{const [k,v]=String(a).split(':');const s=P.set;

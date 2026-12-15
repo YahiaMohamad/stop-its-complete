@@ -42,6 +42,8 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/pause.js
       - name: Pause vs random opponent (bot waits, leaves after a long pause)
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/rmpause.js
+      - name: Auction/tug result page Home button works
+        run: NODE_PATH=/tmp/pw/node_modules node tests/online/dufin.js
       - name: Profile photos show everywhere
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/photo.js
       - name: Random opponent matchmaking test (all games)

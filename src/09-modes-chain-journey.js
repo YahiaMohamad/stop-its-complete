@@ -182,18 +182,23 @@ function seasonInit(){const id=seasonId();if(!P.season||P.season.id!==id){P.seas
   /* تحدي جديد اتضاف في نص الموسم: بيبدأ من دلوقتي */const b=P.season.base=P.season.base||{};let ch=0;SEASON_T.forEach(([k])=>{if(b[k]==null){b[k]=stat(k);ch=1}});if(ch)save()}
 const sProg=([k,n])=>Math.min(n,Math.max(0,stat(k)-((P.season.base||{})[k]||0)));
 const sPts=()=>Math.min(100,SEASON_T.filter(t=>sProg(t)>=t[1]).length*10);
-function season(){seasonInit();const pts=sPts(),av=seasonAv(),left=Math.max(0,seasonEnd()-tnow()),dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5),got=P.season.got,owned=(P.sav||[]).includes(av[0]),can=SEASON_R.filter((_,i)=>pts>=(i+1)*10&&!got.includes(i)).length;
+function season(){seasonInit();const pts=sPts(),av=seasonAv(),left=Math.max(0,seasonEnd()-tnow()),dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5),got=P.season.got,owned=(P.sav||[]).includes(av[0]),can=SEASON_R.filter((_,i)=>pts>=(i+1)*10&&!got.includes(i)).length,canAll=SEASON_R.filter((_,i)=>i<9&&pts>=(i+1)*10&&!got.includes(i)).length;
   show(`<div class="sz-hero"><div class="sz-top"><span class="sz-chip">🏆 الموسم</span><span class="sz-chip">⏳ ${dd?dd+' يوم و':''}${hh} ساعة</span></div>
    <div class="sz-av">${avIn(av[0])}</div><h2>${esc(av[1])}</h2><p>أفاتار أسطوري للموسم ده بس. مش موجود في المتجر، ومحدش يقدر يجيبه غير لما يكمّل 100 نقطة في الموسم.</p>
    <div class="sz-bar"><i style="width:${pts}%"></i><b>${pts} من 100 نقطة</b></div>${owned?'<p class="sz-own">✅ الأفاتار معاك</p>':''}</div>
-  <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>الجوايز</h3>${can>1?`<button class="btn y sm" data-act="sclaim" data-arg="all">🎁 استلم الكل (${can})</button>`:can?`<span class="badge k">جايزة مستنياك</span>`:''}</div><div class="sz-track">${SEASON_R.map(([c,k],i)=>{const need=(i+1)*10,ok=pts>=need,g=got.includes(i),last=i===9;
+  <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>الجوايز</h3>${canAll>1?`<button class="btn y sm" data-act="sclaim" data-arg="all">🎁 استلم الكل (${canAll})</button>`:can?`<span class="badge k">جايزة مستنياك</span>`:''}</div><div class="sz-track">${SEASON_R.map(([c,k],i)=>{const need=(i+1)*10,ok=pts>=need,g=got.includes(i),last=i===9;
     return`<div class="sz-r ${g?'got':ok?'ok':''} ${last?'last':''}"><small>${need} نقطة</small><span class="sz-ic">${last?avIn(av[0]):'🪙'}</span><b>${last?'الأفاتار + '+c:c+' عملة'}</b>${k?`<em>+ ${k} كارت قوة</em>`:''}${g?'<span class="sz-done">✓ استلمتها</span>':ok?`<button class="btn y sm" data-act="sclaim" data-arg="${i}">استلم</button>`:`<span class="sz-lock">🔒</span>`}</div>`}).join('')}</div></div>
   <div class="card"><h3 style="margin-bottom:8px">تحديات الموسم</h3><p class="small mute" style="margin:0 0 8px">كل تحدي بيديك 10 نقط، والعشرة مع بعض = 100.</p>${SEASON_T.map(t=>{const v=sProg(t),ok=v>=t[1];return`<div class="sz-t ${ok?'on':''}"><span class="sz-ti">${ok?'✅':'🎯'}</span><div style="flex:1;min-width:0"><b>${esc(t[2])}</b><div class="sz-tb"><i style="width:${Math.round(v/t[1]*100)}%"></i></div><small>${v} من ${t[1]}</small></div><span class="coin">+10</span></div>`}).join('')}</div>`,'season');}
 /* كل جايزة بتستلمها بإيدك، أو «استلم الكل» تاخدهم مرة واحدة */
-function sClaim(i){seasonInit();if(i==='all'){const L=SEASON_R.map((_,j)=>j).filter(j=>!P.season.got.includes(j)&&sPts()>=(j+1)*10);if(!L.length)return;let c=0,cs=[];L.forEach(j=>{P.season.got.push(j);c+=SEASON_R[j][0];if(SEASON_R[j][1])cs=cs.concat(giveCards(SEASON_R[j][1]))});addCoins(c);save();checkAch();
-  if(L.includes(9)){const av=seasonAv();P.sav=P.sav||[];if(!P.sav.includes(av[0]))P.sav.push(av[0]);save();setTimeout(()=>ask('🏆 خدت '+av[1]+' و'+c+' عملة!','تحب تلبس الأفاتار دلوقتي؟',()=>{P.avatar=av[0];P.photo='';save();keep(season)},'استخدمه','بعدين'),300)}else toast(`🎁 استلمت ${L.length} جوايز: +${c} عملة${cs.length?' و'+cs.join(' '):''}`);return keep(season)}
+/* كل جايزة بتستلمها بإيدك. «استلم الكل» بياخد العملات والكروت بس، والأفاتار ليه زرار لوحده.
+   بعد أي استلام الزراير بتستنى لحظة (عشان ضغطتين ورا بعض متستلمش جايزة تانية بالغلط)، والشريط بيفضل في نفس مكانه */
+let SZCT=0;
+function sReDraw(){const tr=document.querySelector('.sz-track'),x=tr?tr.scrollLeft:0;keep(season);const t2=document.querySelector('.sz-track');if(t2)t2.scrollLeft=x}
+function sClaim(i){if(Date.now()-SZCT<700)return;SZCT=Date.now();seasonInit();
+  if(i==='all'){const L=SEASON_R.map((_,j)=>j).filter(j=>j<9&&!P.season.got.includes(j)&&sPts()>=(j+1)*10);if(!L.length)return;let c=0,cs=[];L.forEach(j=>{P.season.got.push(j);c+=SEASON_R[j][0];if(SEASON_R[j][1])cs=cs.concat(giveCards(SEASON_R[j][1]))});addCoins(c);save();checkAch();
+    toast(`🎁 استلمت ${L.length} جوايز: +${c} عملة${cs.length?' و'+cs.join(' '):''}`);return sReDraw()}
   i=+i;if(P.season.got.includes(i)||sPts()<(i+1)*10)return;const [c,k]=SEASON_R[i];P.season.got.push(i);addCoins(c);const cs=k?giveCards(k):[];
-  if(i===9){const av=seasonAv();P.sav=P.sav||[];if(!P.sav.includes(av[0]))P.sav.push(av[0]);setTimeout(()=>ask('🏆 خدت '+av[1]+'!','تحب تلبسه دلوقتي؟',()=>{P.avatar=av[0];P.photo='';save();keep(season)},'استخدمه','بعدين'),300)}else toast(`+${c} عملة${cs.length?' و'+cs.join(' '):''}`);save();checkAch();keep(season)}
+  if(i===9){const av=seasonAv();P.sav=P.sav||[];if(!P.sav.includes(av[0]))P.sav.push(av[0]);setTimeout(()=>ask('🏆 خدت '+av[1]+'!','تحب تلبسه دلوقتي؟',()=>{P.avatar=av[0];P.photo='';save();sReDraw()},'استخدمه','بعدين'),300)}else toast(`+${c} عملة${cs.length?' و'+cs.join(' '):''}`);save();checkAch();sReDraw()}
 
 /* ====== مين هيكسب المليون؟ ====== */
 const MPRIZE=[10,20,30,40,50,75,100,125,150,200,250,300,400,500,1500];
