@@ -167,22 +167,27 @@ function claimGift(){giftInit();const g=P.gift;if(g.last===today())return;const 
 function claimBack(){if(!P.backGift)return;P.backGift=0;addCoins(200);const c=giveCards(2);save();toast('👋 أهلًا بيك تاني! +200 عملة و'+c.join(' '));home()}
 
 /* ====== الموسم الشهري ====== */
-const SEASON_AV=[['🦝','راكون الشتاء'],['🐈‍⬛','القط الأسود'],['🧙','ساحر الحروف'],['🧚','جنية الربيع'],['🐇','أرنب الحقول'],['🐎','الحصان العربي'],['🦸','البطل الخارق'],['🧝','حارس الغابة'],['🦮','الكلب الوفي'],['🐂','الثور القوي'],['🐅','النمر الملكي'],['🦭','فقمة الجليد']];
-SEASON_AV.forEach(a=>TIER[a[0]]='season');
-const SEASON_T=[['games',10,'العب 10 مباريات'],['wins',5,'اكسب 5 مباريات'],['correct',80,'جاوب 80 إجابة صح'],['qotdCount',5,'جاوب سؤال اليوم صح 5 مرات'],['rescues',3,'أنقذ 3 أشخاص'],['lightGames',3,'العب سرعة البرق 3 مرات'],['chainGames',3,'العب سلسلة الكلمات 3 مرات'],['jStars',6,'اكسب 6 نجوم في الرحلة'],['milGames',3,'العب مين هيكسب المليون 3 مرات'],['nbWords',15,'ضيف 15 كلمة لدفتر كلماتك'],['cardsUsed',3,'استخدم 3 كروت قوة'],['unique',20,'جاوب 20 إجابة فريدة']];
-const SEASON_R=[[30,0],[40,0],[50,1],[60,0],[70,1],[80,0],[100,1],[120,1],[150,2],[200,0]];
+/* أفاتارات المواسم القديمة (إيموجي): لسه شغالة عند اللي خدها */
+['🦝','🐈‍⬛','🧙','🧚','🐇','🐎','🦸','🧝','🦮','🐂','🐅','🦭'].forEach(a=>TIER[a]='season');
+/* أفاتار كل موسم: كائن أسطوري مرسوم (s:0 … s:11) */
+const seasonAvs=()=>MYS.map(([n],i)=>['s:'+i,n]);
+/* 10 تحديات صعبة، كل واحد 10 نقط = 100 بالظبط. الفوز بيتحسب ضد الكمبيوتر أو أونلاين عشوائي بس */
+const SEASON_T=[['games',40,'العب 40 ماتش'],['bw',20,'اكسب 20 ماتش (ضد الكمبيوتر أو أونلاين عشوائي)'],['correct',400,'جاوب 400 إجابة صح'],['unique',100,'جاوب 100 إجابة فريدة'],['qotdCount',10,'جاوب سؤال اليوم صح 10 مرات'],['rescues',15,'أنقذ 15 شخص'],['lightGames',10,'العب سرعة البرق 10 مرات'],['chainGames',10,'العب سلسلة الكلمات 10 مرات'],['jStars',25,'اكسب 25 نجمة في الرحلة'],['milGames',8,'العب مين هيكسب المليون 8 مرات']];
+const SEASON_R=[[50,0],[60,1],[80,0],[100,1],[120,0],[150,1],[180,1],[220,1],[260,2],[300,0]];
 const seasonId=()=>{const d=+today().slice(8,10);return today().slice(0,7)+(d<=15?'a':'b')};
 const seasonEnd=()=>{const id=seasonId(),y=+id.slice(0,4),m=+id.slice(5,7);return id.endsWith('a')?Date.UTC(y,m-1,16):Date.UTC(y,m,1)};
-const seasonAv=()=>SEASON_AV[((+seasonId().slice(5,7)-1)*2+(seasonId().endsWith('b')?1:0))%SEASON_AV.length];
-function seasonInit(){const id=seasonId();if(!P.season||P.season.id!==id){P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}}
+const seasonAv=()=>{const L=seasonAvs();return L[((+seasonId().slice(5,7)-1)*2+(seasonId().endsWith('b')?1:0))%L.length]};
+function seasonInit(){const id=seasonId();if(!P.season||P.season.id!==id){P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}
+  /* تحدي جديد اتضاف في نص الموسم: بيبدأ من دلوقتي */const b=P.season.base=P.season.base||{};let ch=0;SEASON_T.forEach(([k])=>{if(b[k]==null){b[k]=stat(k);ch=1}});if(ch)save()}
 const sProg=([k,n])=>Math.min(n,Math.max(0,stat(k)-((P.season.base||{})[k]||0)));
-const sPts=()=>SEASON_T.filter(t=>sProg(t)>=t[1]).length*10;
-function season(){seasonInit();const pts=sPts(),av=seasonAv(),days=seasonEnd()-tnow();
-  show(`<div class="row sp" style="margin-bottom:6px"><h2>🏆 موسم الـ15 يوم</h2><span class="badge k">${pts}/100</span></div><p class="small mute" style="margin-top:0">الموسم بيخلص بعد ${Math.max(1,Math.ceil(days/864e5))} يوم. كل تحدي بيديك 10 نقط موسم.</p>
-  <div class="card center season"><span class="av l t-season">${av[0]}</span><h3 style="margin-top:8px">${esc(av[1])}</h3><p class="small mute" style="margin:4px 0 0">أفاتار أسطوري حصري للموسم ده بس، مش في المتجر ومينفعش يتشتري. خده لما توصل 100 نقطة.</p></div>
-  <div class="card"><h3 style="margin-bottom:8px">الجوايز</h3><div class="track">${SEASON_R.map(([c,k],i)=>{const need=(i+1)*10,ok=pts>=need,got=P.season.got.includes(i);
-    return`<button class="step ${ok?'ok':''} ${got?'got':''}" data-act="sclaim" data-arg="${i}" ${ok&&!got?'':'disabled'}><b>${need}</b><span>${i===9?av[0]:'🪙'}</span><small>${i===9?'الأفاتار + 200':c+(k?' + '+k+'🃏':'')}</small>${got?'<i>✓</i>':''}</button>`}).join('')}</div></div>
-  <div class="card"><h3 style="margin-bottom:8px">تحديات الموسم</h3>${SEASON_T.map(t=>{const v=sProg(t),ok=v>=t[1];return`<div class="ach ${ok?'on':''}"><span class="achic ${ok?'on':''}">${ok?'✅':'🎯'}</span><div style="flex:1"><b>${esc(t[2])}</b>${ok?'':`<div class="bar" style="height:7px;margin-top:4px"><i style="width:${v/t[1]*100}%"></i></div>`}<div class="small mute">${v}/${t[1]}</div></div><span class="coin">+10</span></div>`}).join('')}</div>`,'season');}
+const sPts=()=>Math.min(100,SEASON_T.filter(t=>sProg(t)>=t[1]).length*10);
+function season(){seasonInit();const pts=sPts(),av=seasonAv(),left=Math.max(0,seasonEnd()-tnow()),dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5),got=P.season.got,owned=(P.sav||[]).includes(av[0]),can=SEASON_R.filter((_,i)=>pts>=(i+1)*10&&!got.includes(i)).length;
+  show(`<div class="sz-hero"><div class="sz-top"><span class="sz-chip">🏆 الموسم</span><span class="sz-chip">⏳ ${dd?dd+' يوم و':''}${hh} ساعة</span></div>
+   <div class="sz-av">${avIn(av[0])}</div><h2>${esc(av[1])}</h2><p>أفاتار أسطوري للموسم ده بس. مش موجود في المتجر، ومحدش يقدر يجيبه غير لما يكمّل 100 نقطة في الموسم.</p>
+   <div class="sz-bar"><i style="width:${pts}%"></i><b>${pts} من 100 نقطة</b></div>${owned?'<p class="sz-own">✅ الأفاتار معاك</p>':''}</div>
+  <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>الجوايز</h3>${can?`<span class="badge k">${can} مستنية تستلمها</span>`:''}</div><div class="sz-track">${SEASON_R.map(([c,k],i)=>{const need=(i+1)*10,ok=pts>=need,g=got.includes(i),last=i===9;
+    return`<div class="sz-r ${g?'got':ok?'ok':''} ${last?'last':''}"><small>${need} نقطة</small><span class="sz-ic">${last?avIn(av[0]):'🪙'}</span><b>${last?'الأفاتار + '+c:c+' عملة'}</b>${k?`<em>+ ${k} كارت قوة</em>`:''}${g?'<span class="sz-done">✓ اتستلمت</span>':ok?`<button class="btn y sm" data-act="sclaim" data-arg="${i}">استلم</button>`:`<span class="sz-lock">🔒</span>`}</div>`}).join('')}</div></div>
+  <div class="card"><h3 style="margin-bottom:8px">تحديات الموسم</h3><p class="small mute" style="margin:0 0 8px">كل تحدي بيديك 10 نقط، والعشرة مع بعض = 100.</p>${SEASON_T.map(t=>{const v=sProg(t),ok=v>=t[1];return`<div class="sz-t ${ok?'on':''}"><span class="sz-ti">${ok?'✅':'🎯'}</span><div style="flex:1;min-width:0"><b>${esc(t[2])}</b><div class="sz-tb"><i style="width:${Math.round(v/t[1]*100)}%"></i></div><small>${v} من ${t[1]}</small></div><span class="coin">+10</span></div>`}).join('')}</div>`,'season');}
 function sClaim(i){i=+i;seasonInit();if(P.season.got.includes(i)||sPts()<(i+1)*10)return;const [c,k]=SEASON_R[i];P.season.got.push(i);addCoins(c);const cs=k?giveCards(k):[];
   if(i===9){const av=seasonAv();P.sav=P.sav||[];if(!P.sav.includes(av[0]))P.sav.push(av[0]);setTimeout(()=>ask('🏆 خدت '+av[1]+'!','تحب تلبسه دلوقتي؟',()=>{P.avatar=av[0];P.photo='';save();keep(season)},'استخدمه','بعدين'),300)}else toast(`+${c} عملة${cs.length?' و'+cs.join(' '):''}`);save();checkAch();keep(season)}
 

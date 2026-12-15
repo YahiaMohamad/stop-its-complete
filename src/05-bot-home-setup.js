@@ -44,7 +44,7 @@ function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>
   if(kbKeep){const ni=[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent);if(ni)ni.focus({preventScroll:true});setTimeout(()=>{const a2=document.activeElement;if(a2===kbKeep){const n2=[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent);if(n2)n2.focus({preventScroll:true});else kbKeep.blur()}kbKeep.remove()},400)}mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{if(MIC&&!MIC.inp.isConnected)micStop();micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}if(hold)window.scrollTo(0,y0);else window.scrollTo(0,0)}
 
 let TDT='';
-function home(){
+function home(){try{boxAvMig()}catch(e){}
   if(!P.name)return onboard();
   const L=lvl(P.xp),gc=giftCard(),ms=msInit(),msOk=ms.ids.some((id,j)=>!ms.got[j]&&mProg(j)>=MPOOL[id].n)||(ms.got.every(Boolean)&&!ms.bonus);
   const T=[['gift','🎁','الهدية',gc,P.gift&&P.gift.last!==today()],['myst','🃏','الكارت',mystCard(),!mystLeft()],['msn','🎯','المهام',missionCard(),msOk],['q','❓','السؤال',qotdCard(),!(P.qotd||{})[today()]],['f','💡','المعلومة',factCard(),!(P.fact||{})[today()]]];
