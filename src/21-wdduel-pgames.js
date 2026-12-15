@@ -7,11 +7,11 @@ function wdDuelRound(ex){if(!WDD)return;
 function wdDuelBar(){const P2=WDD.pl;return`<div class="wddb">${P2.map((p,i)=>`<div class="wddp p${i} ${!WD.done&&WD.turn===i?'on':''}"><span class="av s">${avP(p)}</span><b>${esc(WDD.online&&i===WDD.meI?p.name+' (إنت)':p.name)}</b><em>${WDD.sc[i]}</em></div>`).join('<span class="wddv">VS</span>')}</div>
   <div class="wddr">الجولة ${WDD.rnd} من ${WDD.R}${!WD.done?` · ${WDD.online&&WD.turn!==WDD.meI?'⏳ دور '+esc(P2[WD.turn].name):(WDD.online?'✍️ الدور عليك':'✍️ الدور على '+esc(P2[WD.turn].name))}`:''}</div>`}
 function wdDuelEndHTML(){const s=WDD.sc,w=s[0]===s[1]?-1:s[0]>s[1]?0:1;
-  const t=WD.rw>=0?(WDD.online&&WD.rw===WDD.meI?'🏆 إنت حلّيتها!':'🏆 الكلمة من نصيب '+esc(WDD.pl[WD.rw].name)):'محدش حلّها 😅';
-  const lg=WD.rows.filter(x=>!x.h).slice(-1)[0],why=WD.rw>=0?'':`<p class="small mute" style="margin:4px 0 0">خلصت الـ${WD.max} محاولة ومحدش جاب الكلمة${lg?' · آخر تخمين «'+esc(lg.g.join(''))+'» كان غلط':''}، فدي كانت الكلمة الصح:</p>`;
+  const t=WDD.left?'🚪 '+esc(WDD.pl[1-WDD.meI].name)+' خرج من المبارزة':WD.rw>=0?(WDD.online&&WD.rw===WDD.meI?'🏆 إنت حلّيتها!':'🏆 الكلمة من نصيب '+esc(WDD.pl[WD.rw].name)):'محدش حلّها 😅';
+  const lg=WD.rows.filter(x=>!x.h).slice(-1)[0],why=WD.rw>=0||WDD.left?'':`<p class="small mute" style="margin:4px 0 0">خلصت الـ${WD.max} محاولة ومحدش جاب الكلمة${lg?' · آخر تخمين «'+esc(lg.g.join(''))+'» كان غلط':''}، فدي كانت الكلمة الصح:</p>`;
   return`<div class="wdend ${WD.rw>=0?'w':'l'}"><b>${t}</b>${why}<span class="wdans">${esc(WD.w)}</span><div class="wdinfo" id="wdinfo">${wiCard(WD.w,WD.c)}</div>
    ${WDD.over?`<div class="wddfin"><b>${w<0?'🤝 تعادل':'👑 '+esc(WDD.online&&w===WDD.meI?'إنت كسبت المبارزة!':'المبارزة من نصيب '+WDD.pl[w].name+'!')}</b><span>${s[0]} - ${s[1]}</span></div>
-     ${!WDD.online||WDD.host?`<button class="btn y w" data-act="wdagain" style="margin-top:10px">🔁 مبارزة تانية</button>`:''}<button class="btn g w" data-act="wdsolo" style="margin-top:8px">🧩 العب لوحدك</button><div style="margin-top:10px;text-align:start">${postCard('wd')}</div>`
+     ${(!WDD.online||WDD.host)&&!WDD.left?`<button class="btn y w" data-act="wdagain" style="margin-top:10px">🔁 مبارزة تانية</button>`:''}<button class="btn g w" data-act="wdsolo" style="margin-top:8px">🧩 العب لوحدك</button><div style="margin-top:10px;text-align:start">${postCard('wd')}</div>`
    :WDD.online&&!WDD.host?(WDD.rdy===WDD.rnd?`<p class="small mute" style="margin:10px 0 0">✓ إنت جاهز… مستنيين صاحبك</p>`:`<button class="btn y w" data-act="wdrdy" style="margin-top:10px">✋ أنا جاهز للجولة الجاية</button>`):`<button class="btn y w" data-act="wdnext" style="margin-top:10px">▶ الجولة الجاية</button>`}</div>`}
 /* تسجيل أي ماتش أونلاين (حزّر فزّر، المزاد/شد الحبل، صفّها...) في «آخر المباريات» و«لعبت معاهم» */
 function matchRec(m,o,s,opps,vsS){try{markPlayed();P.history.unshift({d:today(),m,o,s:+s||0,vs:(opps||[]).map((p,i)=>(p&&p.name||'')+(vsS&&vsS[i]!=null?':'+vsS[i]:'')).join('، ')});P.history=P.history.slice(0,40);
@@ -20,7 +20,11 @@ function wdDuelAward(){const s=WDD.sc,mine=WDD.online?WDD.meI:0,won=s[mine]>s[1-
   const c=WDD.online?(won?60:draw?20:10):25;addCoins(c);P.xp+=WDD.online?(won?80:30):30;if(WDD.online&&won){P.wins++;boxWin(!!NET.rm);bump('wdDuelWins')}if(WDD.online){P.games++;matchRec('wordle',won?'win':draw?'draw':'loss',s[mine],[WDD.pl[1-mine]],[s[1-mine]]);if(NET.rm){bump('rmGames');if(won)bump('rmWins')}}save();drawMe();checkAch();setTimeout(()=>toast('🪙 +'+c+' عملة'),900)}
 function wdNet(d){if(!d||typeof d!=='object'||!String(d.t||'').startsWith('wd'))return false;if(d.t==='wdrdy'){if(WDD&&WDD.online&&WDD.host&&!WDD.over&&WD&&WD.done){toast('✋ صاحبك جاهز');wdDuelRound()}return true}
   if(d.t==='wdstart'){const c=str(d.c,30),w=str(d.w,30);if(!CATS.some(x=>x.id===c)||!w)return true;const ex={c,w,first:+d.first?1:0,rnd:Math.max(1,+d.rnd||1),R:[3,5].includes(+d.R)?+d.R:3,sc:[+(d.sc||[])[0]||0,+(d.sc||[])[1]||0],you:1,players:(d.players||[]).slice(0,2).map((p,j)=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(String(p.id||''))?p.id:'',me:j===(+d.you||1),photo:j===(+d.you||1)?(P.photo||''):(phOk(p.ph)?p.ph:'')}))};
-    if(ex.players.length<2)return true;if(!WDD||!WDD.online||ex.rnd===1)wdDuelStart(true,ex);else wdDuelRound(ex);return true}
+    if(ex.players.length<2)return true;
+    /* لو صاحبك طلب مبارزة تانية وإنت خرجت (بتلعب لوحدك أو سبت الشاشة) مبنسحبكش غصب عنك */
+    if(ex.rnd===1&&((SCR==='wordle'&&WD&&!WD.duel)||(WDD&&WDD.online&&WDD.over&&SCR!=='wordle'))){try{gxSend({t:'wdbye'})}catch(e){}return true}
+    if(!WDD||!WDD.online||ex.rnd===1)wdDuelStart(true,ex);else wdDuelRound(ex);return true}
+  if(d.t==='wdbye'){if(WD&&WD.duel&&WDD&&WDD.online&&!WDD.left){WDD.left=1;clearInterval(WD.ttm);if(!WD.done){WD.done=true;WD.rw=-1;WD.doneAt=Date.now()}WDD.over=true;if(SCR==='wordle')wdDraw();toast('🚪 '+WDD.pl[1-WDD.meI].name+' خرج من حزّر فزّر')}return true}
   if(d.t==='wdpass'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&WD.turn!==WDD.meI)wdPass(1,d.tn);return true}
   if(d.t==='wdhint'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&!WD.hinted){const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length===WD.n)wdHintApply(g,str(d.p||'',2))}return true}
   if(d.t==='wdg'){if(!WD||!WD.duel||!WDD||!WDD.online||WD.done||WD.turn===WDD.meI)return true;const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length!==WD.n)return true;WD.cur=g;WD.remote=1;wdSubmit();WD.remote=0;return true}

@@ -260,7 +260,7 @@ Object.assign(A,{
 /* ====== 🧩 حزّر فزّر (وردل بالعربي) ======
    خانة من خانات القاموس + مربعات فاضية بعدد حروف الكلمة. خمّن الكلمة:
    🟩 حرف صح في مكانه · 🟨 حرف موجود بس في مكان تاني · 🟥 حرف مش موجود. 6 محاولات، مفتوحة طول اليوم */
-let WD=null;
+let WD=null,WDSOLO=null;/* WDSOLO: كلمة اللعب لوحدك اللي كانت شغالة قبل ما تدخل مبارزة، عشان ترجعلها زي ما هي */
 const WDK=['ض ص ث ق ف غ ع ه خ ح ج','ش س ي ب ل ا ت ن م ك ط','ذ ء ؤ ر ى ة و ز ظ د'].map(r=>r.split(' '));
 const WDLP={'ا':['أ','إ','آ'],'ي':['ئ'],'ى':['ئ'],'و':['ؤ'],'ء':['ئ','ؤ','أ','إ'],'ه':['ة'],'ة':['ه']};
 const WDN='حزّر فزّر';
@@ -277,7 +277,8 @@ function wdPick(duel){const used=new Set(P.wdu||[]);const cl=duel&&CHC?(Array.is
     if(!okI.length)continue;const com=okI.filter(x=>x[1]<WDCOM),rare=okI.filter(x=>x[1]>=WDCOM);
     const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=src[Math.floor(Math.random()**1.3*src.length)][0];useMark(c,null);return{c,w,ans:wdLetters(w)}}
   P.wdu=[];return wdPick(duel)}
-function wordle(){if(!WD||WD.done)wdNew();else wdDraw()}
-function wdNew(){WDD=null;const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};
+/* «حزّر فزّر» من الرئيسية = اللعب لوحدك دايمًا: لو كان فيه مبارزة أونلاين شغالة بنقفلها ونبلّغ صاحبك، وبنرجّع كلمتك اللي كنت فيها */
+function wordle(){if(WD&&WD.duel){clearInterval(WD.ttm);if(WDD&&WDD.online&&!WDD.over)try{gxSend({t:'wdbye'})}catch(e){}WD=WDSOLO;WDSOLO=null;WDD=null}if(!WD||WD.done)wdNew();else wdDraw()}
+function wdNew(){if(WD&&WD.duel)clearInterval(WD.ttm);WDD=null;WDSOLO=null;const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};
   P.wdu=(P.wdu||[]).concat(q.c+'|'+wdNorm(q.w)).slice(-3000);save();wdDraw(true)}
 const wdEq=c=>({'ة':'ه','ى':'ي','ئ':'ي','ؤ':'و','أ':'ا','إ':'ا','آ':'ا'}[c]||c);

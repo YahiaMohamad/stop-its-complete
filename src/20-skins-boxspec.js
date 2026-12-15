@@ -227,7 +227,7 @@ function wdDuelOpen(){document.querySelectorAll('.cover.askc').forEach(c=>c.remo
   d.addEventListener('click',e=>{const r=e.target.closest('[data-wr]');if(r){P.set.wdr=+r.dataset.wr;d.querySelectorAll('[data-wr]').forEach(b=>b.classList.toggle('on',b===r));return}
     if(e.target===d||e.target.closest('[data-wx]')){d.remove();return}
     if(e.target.closest('[data-wgo]')){P.set.gxp2=str(($('#wdp2')||{}).value||'',16).trim();save();d.remove();wdDuelStart(false)}})}
-function wdDuelStart(online,ex){if(!online)CHC='';const me={name:P.name,avatar:P.avatar,id:P.id,me:true};let pl,meI=0;
+function wdDuelStart(online,ex){if(!online)CHC='';if(WD&&!WD.duel&&!WD.done)WDSOLO=WD;if(WD&&WD.duel)clearInterval(WD.ttm);const me={name:P.name,avatar:P.avatar,id:P.id,me:true};let pl,meI=0;
   if(ex){pl=ex.players;meI=ex.you}
   else if(online){const o=G0players()[1]||{name:'صاحبك',avatar:'🙂'};pl=[me,{name:o.name,avatar:o.avatar,id:o.id,cid:o.cid,ph:o.ph||'',photo:o.photo||o.ph||''}];NET.inLobby=false;addRecent(NET.lobby)}
   else pl=[me,{name:P.set.gxp2||'صاحبك',avatar:AVS[(AVS.indexOf(P.avatar)+5)%AVS.length]||'🙂'}];

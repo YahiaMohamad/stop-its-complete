@@ -636,4 +636,7 @@ body.gkon #bnav{display:none}
 .sz-done{font-size:12px;font-weight:800;color:var(--ok)}.sz-lock{opacity:.5}.sz-r .btn.sm{padding:6px 14px;margin-top:2px}
 .sz-t{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line,rgba(0,0,0,.06))}.sz-t:first-of-type{border-top:0}.sz-ti{font-size:22px;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--soft)}.sz-t.on .sz-ti{background:color-mix(in srgb,var(--ok) 20%,var(--soft))}
 .sz-t b{display:block;font-size:14.5px}.sz-tb{height:7px;border-radius:9px;background:var(--soft);margin:5px 0 2px;overflow:hidden}.sz-tb i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#c084fc);border-radius:9px;margin-inline-start:0}.sz-t.on .sz-tb i{background:var(--ok)}.sz-t small{opacity:.65}
+/* وإنت بتكتب الإشعار بيطلع فوق بدل ما يغطي الكيبورد وياكل الضغطات، ومبيتلمسش */
+body[data-scr=wordle] #toast{bottom:auto;top:calc(76px + env(safe-area-inset-top));transform:translateY(-320%);pointer-events:none}
+body[data-scr=wordle] #toast.on{transform:none}
 </style>

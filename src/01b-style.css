@@ -320,7 +320,7 @@
 .wdr.chk .wdt .wdf{animation:wdchk .6s ease-in-out infinite alternate}@keyframes wdchk{to{border-color:#ffb300;box-shadow:0 4px 0 #ffb300}}
 
 /* حزّر فزّر: كيبورد ثابت تحت + إحساس الضغط */
-.wdbot{position:sticky;bottom:0;z-index:20;margin:0 -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 14px);backdrop-filter:blur(2px)}
+.wdbot .wdkb{touch-action:none;-webkit-user-select:none;user-select:none}.wdbot{position:sticky;bottom:0;z-index:20;margin:0 -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 14px);backdrop-filter:blur(2px)}
 .wdhelps{grid-template-columns:repeat(3,1fr);gap:6px}
 .wdhb{flex-direction:row;justify-content:center;gap:5px;padding:7px 4px;border-radius:14px}
 .wdhb span{font-size:17px}.wdhb b{font-size:11.5px}.wdhb small{font-size:10.5px}

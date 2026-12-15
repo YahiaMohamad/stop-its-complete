@@ -43,7 +43,7 @@ function gkEnter(t){const ev=new KeyboardEvent('keydown',{key:'Enter',code:'Ente
 function gkType(c){const t=gkTarget();if(!t||t.readOnly)return;if(document.activeElement!==t)try{t.focus({preventScroll:true})}catch(e){}
   if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);if(c!=='ok')gkReveal(t)}
 /* أقرب زرار لمكان الصباع: الضغطة في الفراغ بين الزراير أو على طرف الشاشة بتروح للزرار اللي جنبها، زي كيبورد الموبايل */
-function gkKeyAt(el,x,y){let best=null,bd=1e9;for(const k of el.querySelectorAll('[data-gk]')){const r=k.getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),d=dx*dx+dy*dy*2.2;if(d<bd){bd=d;best=k}if(!d)break}return bd<=34*34?best:null}
+function gkKeyAt(el,x,y,sel){let best=null,bd=1e9;for(const k of el.querySelectorAll(sel||'[data-gk]')){const r=k.getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),d=dx*dx+dy*dy*2.2;if(d<bd){bd=d;best=k}if(!d)break}return bd<=34*34?best:null}
 function gkBind(el){
   /* الزرار مياخدش الفوكس من الخانة. الحرف بيتكتب لما الصباع يترفع، ولو الصباع اتزحلق لزرار جنبه بيتكتب اللي اترفع عليه (زي كيبورد الموبايل)،
      ومفيش ضغطة بتضيع. كل صباع لوحده فالكتابة بصباعين سريعة */
@@ -52,7 +52,7 @@ function gkBind(el){
     const old=down.get(e.pointerId);if(old)dn(old,false);down.set(e.pointerId,b);dn(b,true);try{el.setPointerCapture(e.pointerId)}catch(x){}
     if(b.dataset.gk==='del'){gkType('del');clearTimeout(GKDEL);const rep=()=>{gkType('del');GKDEL=setTimeout(rep,60)};GKDEL=setTimeout(rep,380)}});
   el.addEventListener('pointermove',e=>{const b=down.get(e.pointerId);if(!b||b.dataset.gk==='del'||WDLPS)return;const k=gkKeyAt(el,e.clientX,e.clientY);if(k&&k!==b&&k.dataset.gk!=='del'){dn(b,false);dn(k,true);down.set(e.pointerId,k)}});
-  el.addEventListener('pointerup',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);dn(b,false);if(!b||b.dataset.gk==='del'||WDLPS)return;gkType(b.dataset.gk)});
+  el.addEventListener('pointerup',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);dn(b,false);if(!b||b.dataset.gk==='del'||WDLPS)return;ghostArm(e.clientX,e.clientY);gkType(b.dataset.gk)});
   /* لو الموبايل لغى اللمسة (مثلاً اتحسبت سحبة) بنكتب الحرف برضه بدل ما يضيع */
   el.addEventListener('pointercancel',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);dn(b,false);if(b&&b.dataset.gk!=='del'&&b.dataset.gk!=='ok'&&!WDLPS)gkType(b.dataset.gk)});
   el.addEventListener('mousedown',e=>e.preventDefault());

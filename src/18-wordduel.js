@@ -80,7 +80,7 @@ async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);if(g.som
   wdSubmit()}
 function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans),who=WD.duel?WD.turn:0;if(WD.duel&&WDD&&WDD.online&&!WD.remote&&who===WDD.meI)gxSend({t:'wdg',g});WD.rows.push({g,r,p:who});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]];[x].concat({'ه':['ة'],'ة':['ه'],'ي':['ى'],'ى':['ي']}[x]||[]).forEach(k=>{const cur={g:3,y:2,r:1}[WD.keys[k]]||0;if(o>cur&&!(o===1&&WD.ans.map(wdEq).includes(wdEq(k))))WD.keys[k]=r[i]})});
-  const win=r.every(x=>x==='g'),out=WD.rows.filter(x=>!x.h).length>=WD.max;WD.tn=(WD.tn||0)+1;WD.tdl=Date.now()+WDTT;
+  const win=r.every(x=>x==='g'),out=WD.rows.filter(x=>!x.h).length>=WD.max;WD.tn=(WD.tn||0)+1;WD.tdl=Date.now()+WDTT;if(win||out)WD.doneAt=Date.now();
   if(WD.duel&&WDD){if(win||out){WD.done=true;WD.win=win;WD.rw=win?who:-1;if(win)WDD.sc[who]++;const need=Math.floor(WDD.R/2)+1;WDD.over=WDD.rnd>=WDD.R||WDD.sc.some(x=>x>=need);if(WDD.over)wdDuelAward()}else{WD.turn=1-who;setTimeout(()=>toast(WDD.online&&WD.turn===WDD.meI?'🔁 الدور عليك':'🔁 الدور على '+WDD.pl[WD.turn].name),WD.n*260+150)}}
   else if(win||out){WD.done=true;WD.win=win;P.st=P.st||{};
     if(win){WD.prize=[120,90,70,50,35,25,20][WD.rows.length-1]||20;addCoins(WD.prize);P.xp+=30+(7-WD.rows.length)*10;bump('wdWins');P.st.wdStreak=(P.st.wdStreak||0)+1;maxSt('wdBest',P.st.wdStreak)}
@@ -94,15 +94,24 @@ function wdHelp(k){if(!WD||WD.done||!WDH[k])return;const cost=WDH[k][3];if(k==='
   if(k==='more'){WD.max=7;WD.more=true}
   P.coins-=cost;bump('wdHelps');save();drawMe();toast(`${WDH[k][0]} ${WDH[k][1]} (−${cost} عملة)`);wdDraw()}
 /* ضغطة الزرار: من غير أنيميشن تقيل، وفقاعة الحرف عنصر واحد بيتعاد استخدامه (أسرع بكتير في الكتابة السريعة) */
+/* زراير آخر الجولة متشتغلش في أول 0.8 ثانية، عشان محدش يدوسها بالغلط وهو لسه بيكتب */
+const wdJust=()=>!!(WD&&WD.doneAt&&Date.now()-WD.doneAt<800);
 let WDPV=null,WDPVT=0,WDPU=0;const WDPD=new Map();
-document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk');if(!k)return;WDPD.set(e.pointerId,k);try{navigator.vibrate&&navigator.vibrate(5)}catch(x){}
+/* الضغطة في الفراغ بين الزراير أو على الطرف بتروح لأقرب زرار */
+const wdKbKey=(t,x,y)=>{const kb=t&&t.closest&&t.closest('.wdbot .wdkb');return kb?gkKeyAt(kb,x,y,'.wdk'):null};
+document.addEventListener('pointerdown',e=>{const k=(e.target.closest&&e.target.closest('.wdk'))||wdKbKey(e.target,e.clientX,e.clientY);if(!k)return;WDPD.set(e.pointerId,k);try{navigator.vibrate&&navigator.vibrate(5)}catch(x){}
   if(k.dataset.arg&&k.dataset.arg.length===1){const r=k.getBoundingClientRect();if(!WDPV){WDPV=document.createElement('div');WDPV.className='wdpv';document.body.appendChild(WDPV)}
     WDPV.textContent=k.dataset.arg;WDPV.style.left=(r.left+r.width/2)+'px';WDPV.style.top=r.top+'px';WDPV.hidden=false;clearTimeout(WDPVT);WDPVT=setTimeout(()=>{WDPV.hidden=true},260)}},{passive:true});
 /* كيبورد حزّر فزّر: الحرف بيتكتب أول ما صباعك يترفع من على الزرار، من غير ما نستنى الـclick (اللي بيضيع في الكتابة السريعة) */
 document.addEventListener('pointerup',e=>{const k=WDPD.get(e.pointerId);WDPD.delete(e.pointerId);if(!k||WDLPS||!k.isConnected||!k.closest('.wdbot')||k.dataset.act!=='wdkey')return;
-  const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.closest('.wdk')!==k)return;WDPU=Date.now();A.wdkey(k.dataset.arg)},true);
-document.addEventListener('pointercancel',e=>WDPD.delete(e.pointerId),true);
+  /* لو الصباع اتزحلق لزرار جنبه بيتكتب اللي اترفع عليه، ومفيش ضغطة بتضيع */
+  const u=wdKbKey(k,e.clientX,e.clientY)||k;WDPU=Date.now();ghostArm(e.clientX,e.clientY);A.wdkey(u.dataset.arg)},true);
+document.addEventListener('pointercancel',e=>{const k=WDPD.get(e.pointerId);WDPD.delete(e.pointerId);if(k&&!WDLPS&&k.isConnected&&k.closest('.wdbot')&&k.dataset.act==='wdkey'&&k.dataset.arg!=='ok'){WDPU=Date.now();A.wdkey(k.dataset.arg)}},true);
 document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.wdbot .wdk[data-act=wdkey]');if(k&&Date.now()-WDPU<700){e.stopPropagation();e.preventDefault()}},true);
+/* الكليك الشبح: بعد «إدخال» الشاشة بتتغيّر فورًا، والكليك اللي الموبايل بيبعته بعدها بيقع على الزرار الجديد اللي في نفس المكان
+   (الجولة الجاية / مبارزة تانية / العب لوحدك) فيتداس لوحده. بنلغي أي كليك في نفس المكان بعد الكتابة بلحظة */
+let GHT=0,GHX=0,GHY=0;function ghostArm(x,y){GHT=Date.now();GHX=x;GHY=y}
+document.addEventListener('click',e=>{if(Date.now()-GHT<700&&Math.hypot(e.clientX-GHX,e.clientY-GHY)<48&&!(e.target.closest&&e.target.closest('.wdk,#gkb'))){e.stopPropagation();e.preventDefault()}},true);
 /* ضغطة مطوّلة زي كيبورد الموبايل: دوس وسيب صباعك → يطلع الحرف الأول، أو اسحب على الحرف اللي عايزه وسيب */
 let WDLPT=0,WDLPX=0,WDLPK='',WDLPS=null;
 function wdLpSel(x){if(!WDLPS)return;let best=WDLPS.sel,bd=1e9;WDLPS.btns.forEach((b,i)=>{const r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);if(d<bd){bd=d;best=i}});if(best!==WDLPS.sel){WDLPS.sel=best;try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}WDLPS.btns.forEach((b,i)=>b.classList.toggle('on',i===best))}
@@ -115,7 +124,7 @@ document.addEventListener('pointermove',e=>{if(WDLPS)wdLpSel(e.clientX)},{passiv
 document.addEventListener('pointerup',e=>{clearTimeout(WDLPT);if(!WDLPS)return;const o=WDLPS.btns[WDLPS.sel].dataset.o,g=WDLPS.k.closest('#gkb');wdLpClose();WDLPX=Date.now();g?gkType(o):wdType(o)},{passive:true});
 document.addEventListener('pointercancel',()=>wdLpClose(),{passive:true});
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.wdkb'))e.preventDefault()});
-Object.assign(A,{nbappeal:a=>{const i=a.indexOf('|'),c=a.slice(0,i),w=a.slice(i+1);nbAppeal(c,w)},nbtab:t=>{NBT=t;notebook()},nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}WDLPK='';wdType(k)},wdrdy:()=>{if(!WDD)return;WDD.rdy=WDD.rnd;try{netSend({t:'wdrdy'})}catch(e){}toast('✓ بلّغنا صاحبك إنك جاهز')},wdnext:()=>WD&&WD.duel&&WDD&&!WDD.over?wdDuelRound():wdNew(),wdduel:()=>wdDuelOpen(),wdonl:()=>friendPick('wd'),wdagain:()=>wdDuelStart(!!(WDD&&WDD.online)),wdsolo:()=>wdNew(),lochub:()=>locHub(),locmix:()=>{P.set.mixLoc=true;if(P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();setup('mix')},locgx:()=>{P.set.gxm='local';save();gx()},mixloc:v=>{syncLoc();P.set.mixLoc=v==='1';if(P.set.mixLoc&&P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();keep(()=>setup('mix'))},wdhelp:k=>wdHelp(k),wdhint:()=>wdHint()});
+Object.assign(A,{nbappeal:a=>{const i=a.indexOf('|'),c=a.slice(0,i),w=a.slice(i+1);nbAppeal(c,w)},nbtab:t=>{NBT=t;notebook()},nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}WDLPK='';wdType(k)},wdrdy:()=>{if(!WDD||wdJust())return;WDD.rdy=WDD.rnd;try{netSend({t:'wdrdy'})}catch(e){}toast('✓ بلّغنا صاحبك إنك جاهز')},wdnext:()=>{if(wdJust())return;WD&&WD.duel&&WDD&&!WDD.over?wdDuelRound():wdNew()},wdduel:()=>wdDuelOpen(),wdonl:()=>friendPick('wd'),wdagain:()=>{if(!wdJust())wdDuelStart(!!(WDD&&WDD.online))},wdsolo:()=>{if(!wdJust())wordle()},lochub:()=>locHub(),locmix:()=>{P.set.mixLoc=true;if(P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();setup('mix')},locgx:()=>{P.set.gxm='local';save();gx()},mixloc:v=>{syncLoc();P.set.mixLoc=v==='1';if(P.set.mixLoc&&P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();keep(()=>setup('mix'))},wdhelp:k=>wdHelp(k),wdhint:()=>wdHint()});
 
 
 /* ====== شروحات إضافية + شروحات بأكتر من طريقة لعب (سويتش فوق الشرح) ====== */
@@ -275,8 +284,9 @@ const UNIQM={id:'uniqhub',ic:'🧠',n:'دماغ تانية',rules:['جيم عا�
 const WDTT=60000;
 /* عداد الدور: لو الوقت خلص الدور بيروح للتاني. صاحب الدور هو اللي بيعلن، والتاني بيستنى 10 ثواني زيادة لو الرسالة ضاعت */
 function wdTurnTimer(){clearInterval(WD.ttm);if(!WD||!WD.duel||WD.done||!WDD)return;if(!WD.tdl)WD.tdl=Date.now()+WDTT;const id=WD.w+'|'+(WDD.rnd||0);
-  WD.ttm=setInterval(()=>{if(!WD||WD.done||!WD.duel||WD.w+'|'+(WDD&&WDD.rnd||0)!==id){clearInterval(WD&&WD.ttm);return}const left=Math.ceil((WD.tdl-Date.now())/1000),el=$('#wdtm');if(el){el.textContent='⏳ '+Math.max(0,left);el.classList.toggle('low',left<=10)}
-    const mine=!WDD.online||WD.turn===WDD.meI;if(left<=0&&mine&&!WD.busy)wdPass();else if(left<=-10&&!mine)wdPass(1)},250)}
+  /* كل عداد بيقفل نفسه هو بس (قبل كده كان بيقفل عداد الجولة الجديدة فالوقت يقف عند 60) */
+  const me=WD,h=setInterval(()=>{if(WD!==me||!WD||WD.done||!WD.duel||WD.w+'|'+(WDD&&WDD.rnd||0)!==id){clearInterval(h);return}const left=Math.ceil((WD.tdl-Date.now())/1000),el=$('#wdtm');if(el){el.textContent='⏳ '+Math.max(0,left);el.classList.toggle('low',left<=10)}
+    const mine=!WDD.online||WD.turn===WDD.meI;if(left<=0&&mine&&!WD.busy)wdPass();else if(left<=-10&&!mine)wdPass(1)},250);WD.ttm=h}
 function wdPass(remote,tn){if(!WD||WD.done||!WD.duel)return;if(tn!=null&&+tn!==(WD.tn||0))return;const who=WD.turn;
   if(WDD.online&&!remote&&who===WDD.meI)gxSend({t:'wdpass',tn:WD.tn||0});WD.tn=(WD.tn||0)+1;WD.cur=Array(WD.n).fill('');WD.pos=0;WD.turn=1-who;WD.tdl=Date.now()+WDTT;
   toast((WDD.online&&who===WDD.meI?'⏰ وقتك خلص':'⏰ وقت '+WDD.pl[who].name+' خلص')+' · '+(WDD.online&&WD.turn===WDD.meI?'دورك دلوقتي':'الدور على '+WDD.pl[WD.turn].name));wdDraw()}
