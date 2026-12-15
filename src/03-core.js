@@ -1,5 +1,9 @@
 <script>
 (()=>{
+/* ⏸ توقيف الجيم: ساعة اللعبة نفسها بتقف وقت التوقيف. كل عدادات الألعاب بتحسب من Date.now، فكلها بتقف مع بعض.
+   ده Date خاص بكود اللعبة بس، والمكتبات اللي برّه (الأونلاين وفايربيز) بتفضل على الساعة الحقيقية */
+const RDate=window.Date,RNOW=()=>RDate.now(),PZ={on:0,t0:0,off:0,by:'',who:''};
+const Date=class extends RDate{static now(){return RNOW()-PZ.off-(PZ.on?RNOW()-PZ.t0:0)}};
 /* ====== البيانات ====== */
 const SK='stop_its_complete_v2',OLD='autobus_complete_v1';
 const LETTERS='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
@@ -240,7 +244,7 @@ function tNext(){const e=$('#toast');const t=TQ.shift();if(t==null){tOn=false;e.
   e._t=setTimeout(()=>{if(TQ.length)tFlip();else{e.classList.remove('on');tOn=false}},TFAST.has(t)?1300:tRead(t))}
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let TOFF=+(localStorage.getItem('sic_toff')||0)||0;
-const tnow=()=>{const t=Date.now()+TOFF;let m=0;try{m=+(localStorage.getItem('sic_tmax')||0)}catch(e){}if(m&&t<m-5*60e3)return m;if(t>m)try{localStorage.setItem('sic_tmax',String(t))}catch(e){}return t};
+const tnow=()=>{const t=RNOW()+TOFF;let m=0;try{m=+(localStorage.getItem('sic_tmax')||0)}catch(e){}if(m&&t<m-5*60e3)return m;if(t>m)try{localStorage.setItem('sic_tmax',String(t))}catch(e){}return t};
 const today=()=>{const d=new Date(tnow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 /* ====== ساعة اليوم: العد التنازلي لحد ما التحديات اليومية تتفتح ====== */
 const msLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n};

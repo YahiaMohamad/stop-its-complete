@@ -1,0 +1,48 @@
+/* ====== ⏸ توقيف الجيم (أوفلاين وأونلاين) ======
+   زرار ⏸ بيظهر في أي جيم شغال. لما توقّف: الساعة بتقف (شوف PZ و Date في أول الكود) وبتطلع صفحة «الجيم متوقف».
+   أونلاين: صاحبك بيوصله «فلان وقّف الجيم» وساعته بتقف هو كمان، ولو غبت أكتر من 45 ثانية يقدر ينسحب من غير ما تتحسب عليه خسارة.
+   اللي وقّف بس هو اللي يقدر يكمّل. لو الاتصال اتقطع وانت مستني، التوقيف بيتلغي لوحده. */
+let PZWAIT=45;
+function pzGame(){try{
+  if(SCR==='play')return !!(G&&G.playing);
+  if(SCR==='quick')return !!QQ;
+  if(SCR==='wordle')return !!(WD&&WD.duel&&!WD.done);
+  return['gxplay','pal','du','sb','mil'].includes(SCR)}catch(e){return false}}
+const pzNet=()=>!!((NET.host&&NET.conns&&NET.conns.length&&!NET.inLobby)||(!NET.host&&NET.hostConn&&NET.hostConn.open));
+function pzSend(m){try{if(NET.host)netAll(m);else netSend(m)}catch(e){}}
+function pzBtn(){let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pzMine()});document.body.appendChild(b)}
+  const on=!PZ.on&&pzGame()&&!document.querySelector('.cover.askc');b.hidden=!on;
+  if(on){const h=document.querySelector('header.top'),y=h?Math.max(0,h.getBoundingClientRect().bottom):0;b.style.top=Math.max(4,y-19)+'px'}}
+setInterval(pzBtn,400);
+function pzMine(){if(PZ.on||!pzGame())return;const net=pzNet();pzStart('me',P.name);if(net)pzSend({t:'pz',on:1,name:P.name})}
+function pzStart(by,who){if(PZ.on)return;PZ.on=1;PZ.t0=RNOW();PZ.by=by;PZ.who=who||'';PZ.net=pzNet();PZ.qd=0;try{document.activeElement&&document.activeElement.blur()}catch(e){}
+  document.querySelectorAll('.cover.pzc').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover pzc';document.body.appendChild(d);pzDraw();
+  clearInterval(PZ.iv);PZ.iv=setInterval(pzTick,500);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}pzBtn()}
+function pzStop(msg){if(!PZ.on)return;PZ.off+=RNOW()-PZ.t0;PZ.on=0;clearInterval(PZ.iv);document.querySelectorAll('.cover.pzc').forEach(c=>c.remove());if(msg)toast(msg,1);
+  /* نرجّع الكتابة للخانة اللي كنت فيها */setTimeout(()=>{const i=$('#qi')||document.querySelector('#f input:not([readonly])');if(i&&SCR!=='wordle')try{i.focus({preventScroll:true})}catch(e){}},80);pzBtn()}
+const pzSec=()=>Math.floor((RNOW()-PZ.t0)/1000),pzClock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function pzDraw(){const d=document.querySelector('.cover.pzc');if(!d)return;const s=pzSec(),mine=PZ.by==='me',net=pzNet();
+  d.innerHTML=`<div class="card pzcard"><div class="pzic">⏸</div><h3>${mine?'الجيم متوقف':esc(PZ.who||'خصمك')+' وقّف الجيم'}</h3>
+   <p class="small mute">${mine?(net?'صاحبك شايف إن الجيم واقف ومستنيك. لو غبت أكتر من '+PZWAIT+' ثانية يقدر ينسحب.':'الوقت واقف، خد راحتك.'):'الوقت واقف عندك وعنده لحد ما يرجع.'}</p>
+   <div class="pzt" id="pzt">${pzClock(s)}</div>
+   ${mine?`<button class="btn y w" data-pz="go">▶ كمّل</button>`:s>=PZWAIT?`<button class="btn g w" data-pz="quit">🏳️ انسحب من الماتش</button><p class="small mute" style="margin:6px 0 0">مش هتتحسب عليك خسارة.</p>`:`<p class="small mute pzw" id="pzw">تقدر تنسحب بعد ${PZWAIT-s} ثانية لو مرجعش</p>`}</div>`;
+  d.onclick=e=>{const b=e.target.closest('[data-pz]');if(!b)return;if(b.dataset.pz==='go'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}
+    else if(b.dataset.pz==='quit')ask('تنسحب من الماتش؟','الماتش هيخلص عندك ومش هتتحسب عليك خسارة.',pzQuit,'انسحب','استنى')}}
+function pzTick(){if(!PZ.on)return clearInterval(PZ.iv);
+  /* خصمك قفل أو النت قطع: مفيش حد نستناه */
+  if(PZ.by==='opp'&&!pzNet())return pzStop('🔌 الاتصال بخصمك اتقطع');
+  if(PZ.by==='opp'&&!pzGame())return pzStop();
+  if(PZ.by==='me'&&PZ.net&&!pzNet())return pzStop('🔌 خصمك خرج من الماتش');
+  const s=pzSec(),t=$('#pzt');if(t)t.textContent=pzClock(s);const w=$('#pzw'),q=s>=PZWAIT;if(PZ.by!=='me'&&(q!==!!PZ.qd||!t)){PZ.qd=q;pzDraw()}else if(w)w.textContent=`تقدر تنسحب بعد ${Math.max(0,PZWAIT-s)} ثانية لو مرجعش`}
+/* الانسحاب: بنقفل الاتصال وبنرجع للرئيسية من غير ما نسجّل خسارة */
+function pzQuit(){pzStop();try{stopTimers()}catch(e){}
+  if(NET.host){try{netAll({t:'deny',why:'خصمك انسحب لأنك وقّفت الجيم وغبت'})}catch(e){}const cs=NET.conns||[];setTimeout(()=>cs.forEach(c=>{try{c.close()}catch(e){}}),300);NET.conns=[];NET.lobby=[];NET.inLobby=false;NET.host=false;NET.rm=null}
+  else if(NET.hostConn){const hc=NET.hostConn;NET.hostConn=null;NET.inLobby=false;NET.rm=null;try{hc.send({t:'leave'})}catch(e){}setTimeout(()=>{try{hc.close()}catch(e){}},250)}
+  try{if(G)G.playing=false}catch(e){}try{if(WD&&WD.duel){clearInterval(WD.ttm);WD.done=true;if(WDD)WDD.over=true}}catch(e){}try{QQ=null}catch(e){}
+  home();setTimeout(()=>toast('🏳️ انسحبت من الماتش، ومتتحسبتش عليك خسارة'),200)}
+/* رسالة التوقيف من الطرف التاني. المضيف بيبعتها لباقي اللاعيبة */
+function pzNetMsg(d,conn){if(!d||d.t!=='pz')return false;
+  if(NET.host&&conn)try{NET.conns.forEach(c=>{if(c!==conn)try{c.send(d)}catch(e){}})}catch(e){}
+  if(+d.on){if(!PZ.on&&pzGame())pzStart('opp',str(d.name||'',18))}else if(PZ.on&&PZ.by==='opp')pzStop('▶ '+(PZ.who||'خصمك')+' رجع، كمّلنا');
+  return true}

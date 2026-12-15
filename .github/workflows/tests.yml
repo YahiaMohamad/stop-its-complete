@@ -38,6 +38,8 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/voice.js
       - name: Rooms and friend challenges (invite, leave, start)
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/room.js
+      - name: Pause game online (opponent sees it, clocks stop, withdraw after 45s)
+        run: NODE_PATH=/tmp/pw/node_modules node tests/online/pause.js
       - name: Profile photos show everywhere
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/photo.js
       - name: Random opponent matchmaking test (all games)

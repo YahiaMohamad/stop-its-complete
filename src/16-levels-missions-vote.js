@@ -97,7 +97,7 @@ applyView();
 
 /* ====== مزامنة الوقت الحقيقي ====== */
 async function timeSync(){if(!CLOUD_URL)return;try{const t0=Date.now();const r=await fetch(CLOUD_URL+'?time=1',{cache:'no-store'});const j=await r.json();const st=Date.parse(j.at||j.time);if(!st)return;const rtt=Date.now()-t0;
-  TOFF=st+rtt/2-Date.now();localStorage.setItem('sic_toff',String(Math.round(TOFF)));localStorage.setItem('sic_tmax',String(Math.round(st)));P.tsyncAt=st;
+  TOFF=st+rtt/2-RNOW();localStorage.setItem('sic_toff',String(Math.round(TOFF)));localStorage.setItem('sic_tmax',String(Math.round(st)));P.tsyncAt=st;
   if(Math.abs(TOFF)>10*60e3&&!window.__twarn){window.__twarn=1;toast('⏰ ساعة موبايلك مش مظبوطة، اللعبة شغالة بالوقت الحقيقي')}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)timeSync()});
 /* ====== مهام يومية ====== */

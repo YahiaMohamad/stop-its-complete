@@ -1896,6 +1896,13 @@ body.gkon #bnav{display:none}
 /* وإنت بتكتب الإشعار بيطلع فوق بدل ما يغطي الكيبورد وياكل الضغطات، ومبيتلمسش */
 body[data-scr=wordle] #toast{bottom:auto;top:calc(76px + env(safe-area-inset-top));transform:translateY(-320%);pointer-events:none}
 body[data-scr=wordle] #toast.on{transform:none}
+/* ⏸ زرار توقيف الجيم وصفحة التوقيف */
+#pzb{position:fixed;inset-inline-end:12px;top:110px;z-index:45;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#17111d;color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;padding:0}
+#pzb[hidden]{display:none}#pzb:active{transform:scale(.92)}
+.cover.pzc{background:rgba(10,5,20,.86);backdrop-filter:blur(6px)}
+.pzcard{text-align:center;max-width:340px;width:100%}.pzic{font-size:44px;line-height:1;margin-bottom:6px}
+.pzt{font-size:40px;font-weight:900;margin:10px 0 14px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.pzw{margin:0}
 </style>
 </head>
 <body>
@@ -1916,6 +1923,10 @@ body[data-scr=wordle] #toast.on{transform:none}
 <script>document.write('<script src="words.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (()=>{
+/* ⏸ توقيف الجيم: ساعة اللعبة نفسها بتقف وقت التوقيف. كل عدادات الألعاب بتحسب من Date.now، فكلها بتقف مع بعض.
+   ده Date خاص بكود اللعبة بس، والمكتبات اللي برّه (الأونلاين وفايربيز) بتفضل على الساعة الحقيقية */
+const RDate=window.Date,RNOW=()=>RDate.now(),PZ={on:0,t0:0,off:0,by:'',who:''};
+const Date=class extends RDate{static now(){return RNOW()-PZ.off-(PZ.on?RNOW()-PZ.t0:0)}};
 /* ====== البيانات ====== */
 const SK='stop_its_complete_v2',OLD='autobus_complete_v1';
 const LETTERS='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
@@ -2156,7 +2167,7 @@ function tNext(){const e=$('#toast');const t=TQ.shift();if(t==null){tOn=false;e.
   e._t=setTimeout(()=>{if(TQ.length)tFlip();else{e.classList.remove('on');tOn=false}},TFAST.has(t)?1300:tRead(t))}
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let TOFF=+(localStorage.getItem('sic_toff')||0)||0;
-const tnow=()=>{const t=Date.now()+TOFF;let m=0;try{m=+(localStorage.getItem('sic_tmax')||0)}catch(e){}if(m&&t<m-5*60e3)return m;if(t>m)try{localStorage.setItem('sic_tmax',String(t))}catch(e){}return t};
+const tnow=()=>{const t=RNOW()+TOFF;let m=0;try{m=+(localStorage.getItem('sic_tmax')||0)}catch(e){}if(m&&t<m-5*60e3)return m;if(t>m)try{localStorage.setItem('sic_tmax',String(t))}catch(e){}return t};
 const today=()=>{const d=new Date(tnow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 /* ====== ساعة اليوم: العد التنازلي لحد ما التحديات اليومية تتفتح ====== */
 const msLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n};
@@ -2966,7 +2977,7 @@ function roomSetHTML(){const s=P.set,m=MODEN[s.omode]?s.omode:'classic',ch=(a,v,
   const ed=CATSM.includes(m)||m==='rmix'||m==='oneb'?' <button class="lnk" data-act="setup" data-arg="online">تعديل الخانات والوقت</button>':'';
   return`<div class="card small"><div class="row sp"><b>${MODEN[m]}</b><button class="lnk" data-act="setup" data-arg="online">تغيير اللعبة</button></div>${CHM.includes(m)||GXK[m]||DUG[m]?'':`<p class="mute" style="margin:6px 0 0">${info.map(esc).join(' · ')}${ed}</p>`}${x}</div>${chSetHTML()}`}
 const resolveCatsPreview=()=>P.set.catMode==='manual'?P.set.cats.map(c=>catOf(c).name):['عشوائي ('+P.set.rcount+')'];
-function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(d.t==='leave'){try{dropClient(conn)}catch(e){}try{conn.close()}catch(e){}return}if(d.t==='again'&&MODEN[d.mode]){const m=d.mode;ask('🔁 '+str(d.name,18)+' عايز يلعب '+MODEN[m],'يلا نبدأ على طول؟',()=>frAgain(m),'يلا','لأ');return}if(d.t==='again'){if(G&&G.mode==='online'&&SCR==='final')ask('🔁 '+str(d.name,18)+' عايز يلعب تاني','نرجع الغرفة ونبدأ جولة جديدة بنفس الناس؟',()=>A.lobbyback(),'يلا','لأ');return}if(d.t==='rdy'){if(G&&G.mode==='online'&&+d.r===G.r){NET.rdy=NET.rdy||{};NET.rdy[conn.peer]=G.r;const pl=(G.players||[]).find(p=>p.cid===conn.peer)||{};G.rdyN=G.rdyN||{};G.rdyN[G.r]=(G.rdyN[G.r]?G.rdyN[G.r]+'، ':'')+(pl.name||'صاحبك');if(SCR==='review'){if(NET.conns.every(c=>NET.rdy[c.peer]===G.r)&&!G.vote)nextAct();else keep(review)}}return}if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(oaNet(d))return;if(gxHostMsg(conn,d))return;if(duHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
+function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(pzNetMsg(d,conn))return;if(d.t==='leave'){try{dropClient(conn)}catch(e){}try{conn.close()}catch(e){}return}if(d.t==='again'&&MODEN[d.mode]){const m=d.mode;ask('🔁 '+str(d.name,18)+' عايز يلعب '+MODEN[m],'يلا نبدأ على طول؟',()=>frAgain(m),'يلا','لأ');return}if(d.t==='again'){if(G&&G.mode==='online'&&SCR==='final')ask('🔁 '+str(d.name,18)+' عايز يلعب تاني','نرجع الغرفة ونبدأ جولة جديدة بنفس الناس؟',()=>A.lobbyback(),'يلا','لأ');return}if(d.t==='rdy'){if(G&&G.mode==='online'&&+d.r===G.r){NET.rdy=NET.rdy||{};NET.rdy[conn.peer]=G.r;const pl=(G.players||[]).find(p=>p.cid===conn.peer)||{};G.rdyN=G.rdyN||{};G.rdyN[G.r]=(G.rdyN[G.r]?G.rdyN[G.r]+'، ':'')+(pl.name||'صاحبك');if(SCR==='review'){if(NET.conns.every(c=>NET.rdy[c.peer]===G.r)&&!G.vote)nextAct();else keep(review)}}return}if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(oaNet(d))return;if(gxHostMsg(conn,d))return;if(duHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
   if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({ph:phOk(d.ph)?d.ph:'',photo:phOk(d.ph)?d.ph:'',cats:(Array.isArray(d.cats)?d.cats:[]).filter(x=>typeof x==='string'&&CPACK[x]).slice(0,40),id:fidOk(d.id)&&d.id!==P.id?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkmlx]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id)&&!NET.rm)addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(NET.rm){rmMaybeBegin();return}if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
   else if(d.t==='words')mergeWords(d)
   else if(d.t==='deny'){toast(str(d.why,60));NET.inviting=null;dropClient(conn);conn.close()}
@@ -2980,7 +2991,7 @@ function finishOnlineRound(){if(!G||G.mode!=='online'||!NET.host||G.res[G.r])ret
 const sendRes=()=>netAll({t:'res',r:G.r,ans:G.ans[G.r],res:G.res[G.r],secret:G.secret&&G.secret[G.r]||null});
 function clientBind(conn){if(NET.host){netAll({t:'deny',why:'المضيف قفل الغرفة'});NET.conns=[];NET.inLobby=false}NET.host=false;NET.hostConn=conn;conn.on('data',clientMsg);conn.on('close',()=>{if(NET.hostConn===conn){NET.hostConn=null;toast('الاتصال بالمضيف اتقطع');if(!(G&&G.done))home()}});
   conn.send({t:'hello',ph:myPhS(),name:P.name,avatar:P.avatar,id:P.id,cats:((P.own||{}).cat||[]).slice(0,40)});conn.send(wordsPack());NET.lobby=[];clientLobby()}
-function clientMsg(d){if(!d||typeof d!=='object')return;/* المضيف رجع للغرفة أو بدأ ماتش جديد: رسالة نتيجة الماتش اللي فات تختفي عند الضيف */if(d.t==='lobbyBack'||/start$/.test(String(d.t||'')))document.querySelectorAll('.cover.mres').forEach(c=>c.remove());/* لو الضيف خرج من الغرفة خلاص، ميتسحبش لماتش جديد من اتصال قديم لسه مفتوح */if(!NET.hostConn&&/start$/.test(String(d.t||'')))return;if(oaNet(d))return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
+function clientMsg(d){if(!d||typeof d!=='object')return;if(pzNetMsg(d))return;/* المضيف رجع للغرفة أو بدأ ماتش جديد: رسالة نتيجة الماتش اللي فات تختفي عند الضيف */if(d.t==='lobbyBack'||/start$/.test(String(d.t||'')))document.querySelectorAll('.cover.mres').forEach(c=>c.remove());/* لو الضيف خرج من الغرفة خلاص، ميتسحبش لماتش جديد من اتصال قديم لسه مفتوح */if(!NET.hostConn&&/start$/.test(String(d.t||'')))return;if(oaNet(d))return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   if(d.t==='chfin'){const meI=(CH&&CH.par&&CH.par.meI)||1;return chShowFin(d.res||[],meI)}
   if(wdNet(d))return;
   if(gxNet(d))return;
@@ -3508,10 +3519,13 @@ function season(){seasonInit();const pts=sPts(),av=seasonAv(),left=Math.max(0,se
   show(`<div class="sz-hero"><div class="sz-top"><span class="sz-chip">🏆 الموسم</span><span class="sz-chip">⏳ ${dd?dd+' يوم و':''}${hh} ساعة</span></div>
    <div class="sz-av">${avIn(av[0])}</div><h2>${esc(av[1])}</h2><p>أفاتار أسطوري للموسم ده بس. مش موجود في المتجر، ومحدش يقدر يجيبه غير لما يكمّل 100 نقطة في الموسم.</p>
    <div class="sz-bar"><i style="width:${pts}%"></i><b>${pts} من 100 نقطة</b></div>${owned?'<p class="sz-own">✅ الأفاتار معاك</p>':''}</div>
-  <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>الجوايز</h3>${can?`<span class="badge k">${can} مستنية تستلمها</span>`:''}</div><div class="sz-track">${SEASON_R.map(([c,k],i)=>{const need=(i+1)*10,ok=pts>=need,g=got.includes(i),last=i===9;
+  <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>الجوايز</h3>${can>1?`<button class="btn y sm" data-act="sclaim" data-arg="all">🎁 استلم الكل (${can})</button>`:can?`<span class="badge k">جايزة مستنياك</span>`:''}</div><div class="sz-track">${SEASON_R.map(([c,k],i)=>{const need=(i+1)*10,ok=pts>=need,g=got.includes(i),last=i===9;
     return`<div class="sz-r ${g?'got':ok?'ok':''} ${last?'last':''}"><small>${need} نقطة</small><span class="sz-ic">${last?avIn(av[0]):'🪙'}</span><b>${last?'الأفاتار + '+c:c+' عملة'}</b>${k?`<em>+ ${k} كارت قوة</em>`:''}${g?'<span class="sz-done">✓ استلمتها</span>':ok?`<button class="btn y sm" data-act="sclaim" data-arg="${i}">استلم</button>`:`<span class="sz-lock">🔒</span>`}</div>`}).join('')}</div></div>
   <div class="card"><h3 style="margin-bottom:8px">تحديات الموسم</h3><p class="small mute" style="margin:0 0 8px">كل تحدي بيديك 10 نقط، والعشرة مع بعض = 100.</p>${SEASON_T.map(t=>{const v=sProg(t),ok=v>=t[1];return`<div class="sz-t ${ok?'on':''}"><span class="sz-ti">${ok?'✅':'🎯'}</span><div style="flex:1;min-width:0"><b>${esc(t[2])}</b><div class="sz-tb"><i style="width:${Math.round(v/t[1]*100)}%"></i></div><small>${v} من ${t[1]}</small></div><span class="coin">+10</span></div>`}).join('')}</div>`,'season');}
-function sClaim(i){i=+i;seasonInit();if(P.season.got.includes(i)||sPts()<(i+1)*10)return;const [c,k]=SEASON_R[i];P.season.got.push(i);addCoins(c);const cs=k?giveCards(k):[];
+/* كل جايزة بتستلمها بإيدك، أو «استلم الكل» تاخدهم مرة واحدة */
+function sClaim(i){seasonInit();if(i==='all'){const L=SEASON_R.map((_,j)=>j).filter(j=>!P.season.got.includes(j)&&sPts()>=(j+1)*10);if(!L.length)return;let c=0,cs=[];L.forEach(j=>{P.season.got.push(j);c+=SEASON_R[j][0];if(SEASON_R[j][1])cs=cs.concat(giveCards(SEASON_R[j][1]))});addCoins(c);save();checkAch();
+  if(L.includes(9)){const av=seasonAv();P.sav=P.sav||[];if(!P.sav.includes(av[0]))P.sav.push(av[0]);save();setTimeout(()=>ask('🏆 خدت '+av[1]+' و'+c+' عملة!','تحب تلبس الأفاتار دلوقتي؟',()=>{P.avatar=av[0];P.photo='';save();keep(season)},'استخدمه','بعدين'),300)}else toast(`🎁 استلمت ${L.length} جوايز: +${c} عملة${cs.length?' و'+cs.join(' '):''}`);return keep(season)}
+  i=+i;if(P.season.got.includes(i)||sPts()<(i+1)*10)return;const [c,k]=SEASON_R[i];P.season.got.push(i);addCoins(c);const cs=k?giveCards(k):[];
   if(i===9){const av=seasonAv();P.sav=P.sav||[];if(!P.sav.includes(av[0]))P.sav.push(av[0]);setTimeout(()=>ask('🏆 خدت '+av[1]+'!','تحب تلبسه دلوقتي؟',()=>{P.avatar=av[0];P.photo='';save();keep(season)},'استخدمه','بعدين'),300)}else toast(`+${c} عملة${cs.length?' و'+cs.join(' '):''}`);save();checkAch();keep(season)}
 
 /* ====== مين هيكسب المليون؟ ====== */
@@ -5545,7 +5559,7 @@ applyView();
 
 /* ====== مزامنة الوقت الحقيقي ====== */
 async function timeSync(){if(!CLOUD_URL)return;try{const t0=Date.now();const r=await fetch(CLOUD_URL+'?time=1',{cache:'no-store'});const j=await r.json();const st=Date.parse(j.at||j.time);if(!st)return;const rtt=Date.now()-t0;
-  TOFF=st+rtt/2-Date.now();localStorage.setItem('sic_toff',String(Math.round(TOFF)));localStorage.setItem('sic_tmax',String(Math.round(st)));P.tsyncAt=st;
+  TOFF=st+rtt/2-RNOW();localStorage.setItem('sic_toff',String(Math.round(TOFF)));localStorage.setItem('sic_tmax',String(Math.round(st)));P.tsyncAt=st;
   if(Math.abs(TOFF)>10*60e3&&!window.__twarn){window.__twarn=1;toast('⏰ ساعة موبايلك مش مظبوطة، اللعبة شغالة بالوقت الحقيقي')}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)timeSync()});
 /* ====== مهام يومية ====== */
@@ -6581,6 +6595,54 @@ document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
 /* بنراجع الكيبورد لما الصفحة تتغير بس، مش مع كل عداد وقت أو فقاعة حرف */
 const gkMut=rs=>{for(const r of rs){if(r.target.closest&&r.target.closest('#gkb'))continue;for(const n of [...r.addedNodes,...r.removedNodes])if(n.nodeType===1&&!n.classList.contains('wdpv')&&!n.classList.contains('wdlpop'))return gkSoon()}};
 try{new MutationObserver(gkMut).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* ====== ⏸ توقيف الجيم (أوفلاين وأونلاين) ======
+   زرار ⏸ بيظهر في أي جيم شغال. لما توقّف: الساعة بتقف (شوف PZ و Date في أول الكود) وبتطلع صفحة «الجيم متوقف».
+   أونلاين: صاحبك بيوصله «فلان وقّف الجيم» وساعته بتقف هو كمان، ولو غبت أكتر من 45 ثانية يقدر ينسحب من غير ما تتحسب عليه خسارة.
+   اللي وقّف بس هو اللي يقدر يكمّل. لو الاتصال اتقطع وانت مستني، التوقيف بيتلغي لوحده. */
+let PZWAIT=45;
+function pzGame(){try{
+  if(SCR==='play')return !!(G&&G.playing);
+  if(SCR==='quick')return !!QQ;
+  if(SCR==='wordle')return !!(WD&&WD.duel&&!WD.done);
+  return['gxplay','pal','du','sb','mil'].includes(SCR)}catch(e){return false}}
+const pzNet=()=>!!((NET.host&&NET.conns&&NET.conns.length&&!NET.inLobby)||(!NET.host&&NET.hostConn&&NET.hostConn.open));
+function pzSend(m){try{if(NET.host)netAll(m);else netSend(m)}catch(e){}}
+function pzBtn(){let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pzMine()});document.body.appendChild(b)}
+  const on=!PZ.on&&pzGame()&&!document.querySelector('.cover.askc');b.hidden=!on;
+  if(on){const h=document.querySelector('header.top'),y=h?Math.max(0,h.getBoundingClientRect().bottom):0;b.style.top=Math.max(4,y-19)+'px'}}
+setInterval(pzBtn,400);
+function pzMine(){if(PZ.on||!pzGame())return;const net=pzNet();pzStart('me',P.name);if(net)pzSend({t:'pz',on:1,name:P.name})}
+function pzStart(by,who){if(PZ.on)return;PZ.on=1;PZ.t0=RNOW();PZ.by=by;PZ.who=who||'';PZ.net=pzNet();PZ.qd=0;try{document.activeElement&&document.activeElement.blur()}catch(e){}
+  document.querySelectorAll('.cover.pzc').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover pzc';document.body.appendChild(d);pzDraw();
+  clearInterval(PZ.iv);PZ.iv=setInterval(pzTick,500);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}pzBtn()}
+function pzStop(msg){if(!PZ.on)return;PZ.off+=RNOW()-PZ.t0;PZ.on=0;clearInterval(PZ.iv);document.querySelectorAll('.cover.pzc').forEach(c=>c.remove());if(msg)toast(msg,1);
+  /* نرجّع الكتابة للخانة اللي كنت فيها */setTimeout(()=>{const i=$('#qi')||document.querySelector('#f input:not([readonly])');if(i&&SCR!=='wordle')try{i.focus({preventScroll:true})}catch(e){}},80);pzBtn()}
+const pzSec=()=>Math.floor((RNOW()-PZ.t0)/1000),pzClock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function pzDraw(){const d=document.querySelector('.cover.pzc');if(!d)return;const s=pzSec(),mine=PZ.by==='me',net=pzNet();
+  d.innerHTML=`<div class="card pzcard"><div class="pzic">⏸</div><h3>${mine?'الجيم متوقف':esc(PZ.who||'خصمك')+' وقّف الجيم'}</h3>
+   <p class="small mute">${mine?(net?'صاحبك شايف إن الجيم واقف ومستنيك. لو غبت أكتر من '+PZWAIT+' ثانية يقدر ينسحب.':'الوقت واقف، خد راحتك.'):'الوقت واقف عندك وعنده لحد ما يرجع.'}</p>
+   <div class="pzt" id="pzt">${pzClock(s)}</div>
+   ${mine?`<button class="btn y w" data-pz="go">▶ كمّل</button>`:s>=PZWAIT?`<button class="btn g w" data-pz="quit">🏳️ انسحب من الماتش</button><p class="small mute" style="margin:6px 0 0">مش هتتحسب عليك خسارة.</p>`:`<p class="small mute pzw" id="pzw">تقدر تنسحب بعد ${PZWAIT-s} ثانية لو مرجعش</p>`}</div>`;
+  d.onclick=e=>{const b=e.target.closest('[data-pz]');if(!b)return;if(b.dataset.pz==='go'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}
+    else if(b.dataset.pz==='quit')ask('تنسحب من الماتش؟','الماتش هيخلص عندك ومش هتتحسب عليك خسارة.',pzQuit,'انسحب','استنى')}}
+function pzTick(){if(!PZ.on)return clearInterval(PZ.iv);
+  /* خصمك قفل أو النت قطع: مفيش حد نستناه */
+  if(PZ.by==='opp'&&!pzNet())return pzStop('🔌 الاتصال بخصمك اتقطع');
+  if(PZ.by==='opp'&&!pzGame())return pzStop();
+  if(PZ.by==='me'&&PZ.net&&!pzNet())return pzStop('🔌 خصمك خرج من الماتش');
+  const s=pzSec(),t=$('#pzt');if(t)t.textContent=pzClock(s);const w=$('#pzw'),q=s>=PZWAIT;if(PZ.by!=='me'&&(q!==!!PZ.qd||!t)){PZ.qd=q;pzDraw()}else if(w)w.textContent=`تقدر تنسحب بعد ${Math.max(0,PZWAIT-s)} ثانية لو مرجعش`}
+/* الانسحاب: بنقفل الاتصال وبنرجع للرئيسية من غير ما نسجّل خسارة */
+function pzQuit(){pzStop();try{stopTimers()}catch(e){}
+  if(NET.host){try{netAll({t:'deny',why:'خصمك انسحب لأنك وقّفت الجيم وغبت'})}catch(e){}const cs=NET.conns||[];setTimeout(()=>cs.forEach(c=>{try{c.close()}catch(e){}}),300);NET.conns=[];NET.lobby=[];NET.inLobby=false;NET.host=false;NET.rm=null}
+  else if(NET.hostConn){const hc=NET.hostConn;NET.hostConn=null;NET.inLobby=false;NET.rm=null;try{hc.send({t:'leave'})}catch(e){}setTimeout(()=>{try{hc.close()}catch(e){}},250)}
+  try{if(G)G.playing=false}catch(e){}try{if(WD&&WD.duel){clearInterval(WD.ttm);WD.done=true;if(WDD)WDD.over=true}}catch(e){}try{QQ=null}catch(e){}
+  home();setTimeout(()=>toast('🏳️ انسحبت من الماتش، ومتتحسبتش عليك خسارة'),200)}
+/* رسالة التوقيف من الطرف التاني. المضيف بيبعتها لباقي اللاعيبة */
+function pzNetMsg(d,conn){if(!d||d.t!=='pz')return false;
+  if(NET.host&&conn)try{NET.conns.forEach(c=>{if(c!==conn)try{c.send(d)}catch(e){}})}catch(e){}
+  if(+d.on){if(!PZ.on&&pzGame())pzStart('opp',str(d.name||'',18))}else if(PZ.on&&PZ.by==='opp')pzStop('▶ '+(PZ.who||'خصمك')+' رجع، كمّلنا');
+  return true}
 function skinPool(maxP,minT){const order='crelmx';const out=[];for(const k in SKINS)for(const id in SKINS[k]){const it=SKINS[k][id];if(!it.ex&&it.p>0&&it.p<=maxP&&order.indexOf(it.t)>=order.indexOf(minT||'c')&&!P.own[k].includes(id))out.push([k,id])}return out}
 function giveSkin(k,id){shopInit();if(!P.own[k].includes(id))P.own[k].push(id)}
 const SKN={wheel:'عجلة',fx:'تأثير',box:'صندوق',pack:'كيس',xo:'علامات',kb:'كيبورد',clan:'شعار'};
