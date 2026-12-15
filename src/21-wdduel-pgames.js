@@ -1,6 +1,6 @@
 function wdDuelRound(ex){if(!WDD)return;
   if(ex){WDD.rnd=ex.rnd;WDD.sc=ex.sc;WDD.first=ex.first;WDD.over=false}else{WDD.rnd++;if(WDD.rnd>1)WDD.first=1-WDD.first}
-  const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick(1);
+  const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick(1);wdUse(q.c,q.w);save();
   WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:16,keys:{},done:false,win:false,rev:{},more:true,duel:1,turn:WDD.first,tn:0,tdl:Date.now()+WDTT};
   if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map((p,j)=>({name:p.name,avatar:p.avatar,id:j===0?P.id:(p.id||''),ph:j===0?myPhS():(p.ph||p.photo||'')}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
   wdDraw(true);setTimeout(()=>toast('🎯 الجولة '+WDD.rnd+' · '+(WDD.online&&WD.turn===WDD.meI?'الدور عليك':'الدور على '+WDD.pl[WD.turn].name)),350)}
@@ -26,7 +26,7 @@ function wdNet(d){if(!d||typeof d!=='object'||!String(d.t||'').startsWith('wd'))
     if(!WDD||!WDD.online||ex.rnd===1)wdDuelStart(true,ex);else wdDuelRound(ex);return true}
   if(d.t==='wdbye'){if(WD&&WD.duel&&WDD&&WDD.online&&!WDD.left){WDD.left=1;clearInterval(WD.ttm);if(!WD.done){WD.done=true;WD.rw=-1;WD.doneAt=Date.now()}WDD.over=true;if(SCR==='wordle')wdDraw();toast('🚪 '+WDD.pl[1-WDD.meI].name+' خرج من حزّر فزّر')}return true}
   if(d.t==='wdpass'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&WD.turn!==WDD.meI)wdPass(1,d.tn);return true}
-  if(d.t==='wdhint'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&!WD.hinted){const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length===WD.n)wdHintApply(g,str(d.p||'',2))}return true}
+  if(d.t==='wdhint'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&!WD.hinted){const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length===WD.n)wdHintApply(g,(Array.isArray(d.p)?d.p:[d.p]).slice(0,2).map(x=>str(x||'',2)))}return true}
   if(d.t==='wdg'){if(!WD||!WD.duel||!WDD||!WDD.online||WD.done||WD.turn===WDD.meI)return true;const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length!==WD.n)return true;WD.cur=g;WD.remote=1;wdSubmit();WD.remote=0;return true}
   return true}
 function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;

@@ -1927,6 +1927,12 @@ body[data-scr=wordle] #toast.on{transform:none}
    ده Date خاص بكود اللعبة بس، والمكتبات اللي برّه (الأونلاين وفايربيز) بتفضل على الساعة الحقيقية */
 const RDate=window.Date,RNOW=()=>RDate.now(),PZ={on:0,t0:0,off:0,by:'',who:''};
 const Date=class extends RDate{static now(){return RNOW()-PZ.off-(PZ.on?RNOW()-PZ.t0:0)}};
+/* وكمان setTimeout بتاع كود اللعبة ماشي على نفس الساعة: أي حاجة متأجلة (حركة الكمبيوتر، نهاية سؤال، الجولة الجاية) بتستنى لحد ما الجيم يكمّل.
+   الأرقام بتبدأ من مليار عشان متتلخبطش مع تايمرات المتصفح الحقيقية */
+const RST=window.setTimeout.bind(window),RCT=window.clearTimeout.bind(window),PZTM=new Map();let PZTN=1e9;
+const setTimeout=(f,ms,...a)=>{if(typeof f!=='function')return RST(f,ms);const id=++PZTN,w=Math.max(0,+ms||0),due=Date.now()+w;
+  const go=()=>{const l=due-Date.now();if(PZ.on||l>4){PZTM.set(id,RST(go,PZ.on?250:l));return}PZTM.delete(id);f(...a)};PZTM.set(id,RST(go,w));return id};
+const clearTimeout=id=>{const r=PZTM.get(id);if(r!=null){RCT(r);PZTM.delete(id)}else if(!(id>1e9))RCT(id)};
 /* ====== البيانات ====== */
 const SK='stop_its_complete_v2',OLD='autobus_complete_v1';
 const LETTERS='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
@@ -2656,7 +2662,7 @@ function spin(){
     const t=$('#wt'),c=$('#wc');if(c){c.textContent=showL(L);c.classList.add('pop')}if(t)t.innerHTML=`الحرف <span style="color:var(--red)">«${showL(L)}»</span>`;const sk=$('.wskip');if(sk)sk.style.visibility='hidden';
     FX=setTimeout(()=>flyLetter(c,L,play),900)};
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!w)return;w.style.transform=`rotate(${R}deg)`;box.classList.add('spinning');if(!fast)raf=requestAnimationFrame(tick)}));
-  if(box)box.addEventListener('click',()=>{if(stopped)return;w.style.transition='transform .55s cubic-bezier(.2,.8,.3,1)';w.style.transform=`rotate(${R}deg)`;clearTimeout(FX);FX=setTimeout(land,560)});
+  /* أول ضغطة بس هي اللي بتوقف العجلة (الضغطات الزيادة كانت بتأخر وقوفها) */let tapped=false;if(box)box.addEventListener('click',()=>{if(stopped||tapped)return;tapped=true;w.style.transition='transform .55s cubic-bezier(.2,.8,.3,1)';w.style.transform=`rotate(${R}deg)`;clearTimeout(FX);FX=setTimeout(land,560)});
   FX=setTimeout(land,fast?150:3100);
 }
 /* الحرف بيطير من نص العجلة لمكانه فوق في ورقة اللعب */
@@ -3027,7 +3033,7 @@ async function createRoom(){
 }
 /* إعدادات الغرفة للألعاب اللي بخانة واحدة (حزّر فزّر، لوحة وسباق الماراثون): عشوائي كامل، أو تختار الخانة بنفسك (وعدد الجولات في حزّر فزّر) */
 var CHC='';const CHM=['wd','one','oneb'];
-const chCats=m=>m==='wd'?dictCats().filter(c=>WDC.includes(c)):dictCats();
+const chCats=m=>m==='wd'?Object.keys(wdPool()):dictCats();
 function chSetHTML(){const m=P.set.omode;if(!CHM.includes(m))return'';const l=chcList(m),ok=l.length>0,nm=l.map(c=>catOf(c).name);
   return`<div class="card small"><b>${m==='wd'?'الخانات':'الخانة'}:</b><div class="chips" style="margin-top:6px"><button class="chip ${ok?'':'on'}" data-act="chcset" data-arg="">🎲 عشوائي كامل</button><button class="chip ${ok?'on':''}" data-act="chcpick">📌 ${ok?(l.length>2?l.length+' خانات':esc(nm.join(' و '))):m==='wd'?'اختار خانات (لحد 8)':'اختار خانة'}</button></div>
    ${m==='wd'?`<b style="display:block;margin-top:8px">الجولات:</b><div class="chips" style="margin-top:6px">${ok?'':`<button class="chip ${P.set.wdrR!==false?'on':''}" data-act="wdrset" data-arg="r">🎲 عشوائي</button>`}${[1,3,5].map(n=>`<button class="chip ${(ok||P.set.wdrR===false)&&(+P.set.wdr||3)===n?'on':''}" data-act="wdrset" data-arg="${n}">${n}</button>`).join('')}</div>`:''}
@@ -5932,17 +5938,24 @@ const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',
 const WDC=['animal','fish','bird','insect','tool','sick','capital','color','body','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
 /* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
 const WDCOM=60;
-function wdPick(duel){const used=new Set(P.wdu||[]);const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>WDC.includes(c)):[],pool=cl.length?cl:dictCats().filter(c=>WDC.includes(c));const rareP=duel?.04:.1;
+/* كل الخانات اللي ليها قاموس بتشارك (حتى اللي في المتجر: آلة موسيقية، عضو، لون، مرض، لاعب...)، الكلمات من 3 لـ6 حروف ومن غير «ال» في أولها */
+let WDPOOL=null;
+function wdPool(){if(WDPOOL)return WDPOOL;WDPOOL={};for(const c of CATS){if(!c.d||!D[c.d])continue;
+  const ok=String(D[c.d]).split('،').map(x=>x.trim()).slice(0,180).map((w,i)=>[w,i,wdLetters(w).length]).filter(([w,,n])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&!/^ال/.test(w)&&n>=3&&n<=6);
+  if(ok.filter(x=>x[2]<=5).length>=6)WDPOOL[c.id]=ok}return WDPOOL}
+/* الكلمة متتكررش تاني ولو في خانة تانية (تونس في بلد وعاصمة)، والمبارزات بتتسجل هي كمان */
+function wdUse(c,w){P.wdu=(P.wdu||[]).concat(c+'|'+wdNorm(w)).slice(-3000)}
+function wdPick(duel){const pl=wdPool(),usedW=new Set((P.wdu||[]).map(x=>x.slice(x.indexOf('|')+1)));const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>pl[c]):[],pool=cl.length?cl:Object.keys(pl);const rareP=duel?.04:.1;
+  /* 15% من الكلمات 6 حروف، والباقي من 3 لـ5 */let six=Math.random()<.15;
   /* كل الخانات بتيجي بالتساوي تقريبًا، واللي اتسألت قريب بتستنى دورها */const fr=FRm(),wU=c=>Math.max(.05,Math.min(1,(fr.n-((fr.C||{})[c]??-1e9))/40));
-  for(let t=0;t<400;t++){const c=freshPick(pool.length?pool:dictCats(),wU);const list=D[catOf(c).d].split('،').map(x=>x.trim()).slice(0,180);
-    const okI=list.map((w,i)=>[w,i]).filter(([w])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&(n=>n>=3&&n<=5)(wdLetters(w).length)&&!used.has(c+'|'+wdNorm(w)));
+  for(let t=0;t<400;t++){if(t===200)six=false;const c=freshPick(pool,wU);const okI=(pl[c]||[]).filter(([w,,n])=>(six?n===6:n<=5)&&!usedW.has(wdNorm(w)));
     if(!okI.length)continue;const com=okI.filter(x=>x[1]<WDCOM),rare=okI.filter(x=>x[1]>=WDCOM);
-    const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=src[Math.floor(Math.random()**1.3*src.length)][0];useMark(c,null);return{c,w,ans:wdLetters(w)}}
+    const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=rnd(src)[0];useMark(c,null);return{c,w,ans:wdLetters(w)}}
   P.wdu=[];return wdPick(duel)}
 /* «حزّر فزّر» من الرئيسية = اللعب لوحدك دايمًا: لو كان فيه مبارزة أونلاين شغالة بنقفلها ونبلّغ صاحبك، وبنرجّع كلمتك اللي كنت فيها */
 function wordle(){if(WD&&WD.duel){clearInterval(WD.ttm);if(WDD&&WDD.online&&!WDD.over)try{gxSend({t:'wdbye'})}catch(e){}WD=WDSOLO;WDSOLO=null;WDD=null}if(!WD||WD.done)wdNew();else wdDraw()}
 function wdNew(){if(WD&&WD.duel)clearInterval(WD.ttm);WDD=null;WDSOLO=null;const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};
-  P.wdu=(P.wdu||[]).concat(q.c+'|'+wdNorm(q.w)).slice(-3000);save();wdDraw(true)}
+  wdUse(q.c,q.w);save();wdDraw(true)}
 const wdEq=c=>({'ة':'ه','ى':'ي','ئ':'ي','ؤ':'و','أ':'ا','إ':'ا','آ':'ا'}[c]||c);
 function wdEval(g0,a0){const g=g0.map(wdEq),ans=a0.map(wdEq),n=ans.length,res=Array(n).fill('r'),left={};
   ans.forEach((a,i)=>{if(g[i]===a)res[i]='g';else left[a]=(left[a]||0)+1});
@@ -6243,18 +6256,20 @@ const wdHintOk=()=>WD&&WD.duel&&!WD.done&&!WD.hinted&&WD.ans.map(wdEq).some(x=>!
 const wdHintBtn=()=>`<div class="wdtop"><span id="wdtm" class="wdtm">⏳ ${Math.max(0,Math.ceil(((WD.tdl||Date.now()+WDTT)-Date.now())/1000))}</span>${WD.hinted?'<span class="wdhu">🟪 التلميح اتستخدم</span>':WD.rows.filter(x=>!x.h).length<4?`<span class="wdhu">🔒 التلميح بعد ${4-WD.rows.filter(x=>!x.h).length} محاولات</span>`:`<button type="button" class="wdhint" data-act="wdhint" ${wdHintOk()?'':'disabled'}>🟪 تلميح الكمبيوتر</button>`}</div>`;
 /* كلمة المساعدة: كلمة حقيقية ومعروفة من القاموس (مش أي حروف)، وبتكشف حرف واحد بس من الكلمة لسه محدش لقاه (بنفسجي).
    ممكن يبقى فيها حروف تانية من الكلمة (اتكشفت قبل كده أو لأ)، بس دي بتفضل رمادي من غير ما تكشف حاجة */
-let WDHW=null;function wdHintPool(){if(WDHW)return WDHW;WDHW=[];const seen=new Set();for(const c of dictCats()){const d=catOf(c).d;if(!d||!D[d])continue;String(D[d]).split('،').slice(0,150).forEach(t=>{t=t.trim();if(t&&!/\s/.test(t)&&/^[ء-ي]+$/.test(t)&&!seen.has(t)){seen.add(t);WDHW.push(t)}})}return WDHW}
-function wdHintWord(){const A=WD.ans.map(wdEq),AS=new Set(A),ak=A.join('');const known=new Set(Object.keys(WD.keys).filter(k=>['g','y','p'].includes(WD.keys[k])).map(wdEq));
+/* كلمة التلميح: كلمة حقيقية بنفس عدد الحروف. في الكلمات اللي أقل من 6 حروف بتكشف حرف واحد (بنفسجي)، وفي الـ6 حروف بتكشف حرفين */
+let WDHW=null;function wdHintPool(){if(WDHW)return WDHW;WDHW=[];const seen=new Set();for(const c of CATS){const d=c.d;if(!d||!D[d])continue;String(D[d]).split('،').slice(0,150).forEach(t=>{t=t.trim();if(t&&!/\s/.test(t)&&/^[ء-ي]+$/.test(t)&&!seen.has(t)){seen.add(t);WDHW.push(t)}})}return WDHW}
+const wdHintN=()=>WD&&WD.n>=6?2:1;
+function wdHintWord(){const A=WD.ans.map(wdEq),AS=new Set(A),ak=A.join(''),want=wdHintN();const known=new Set(Object.keys(WD.keys).filter(k=>['g','y','p'].includes(WD.keys[k])).map(wdEq));
   const tried=new Set(Object.keys(WD.keys).map(wdEq)),used=new Set(WD.rows.map(r=>r.g.map(wdEq).join('')));const hid=[...AS].filter(x=>!known.has(x));if(!hid.length)return null;
   let best=[],bs=-1e9;for(const w of wdHintPool()){const g=wdLetters(w);if(g.length!==WD.n)continue;const L=g.map(wdEq),k=L.join('');if(k===ak||used.has(k))continue;
     const hs=[...new Set(L.filter(x=>hid.includes(x)))];if(!hs.length)continue;
-    const sc=L.filter(x=>!AS.has(x)&&!tried.has(x)).length*2-(hs.length-1)-L.filter(x=>AS.has(x)&&!hs.includes(x)).length*.5;
+    const sc=-Math.abs(Math.min(want,hid.length)-hs.length)*6+L.filter(x=>!AS.has(x)&&!tried.has(x)).length*2-L.filter(x=>AS.has(x)&&!hs.includes(x)).length*.5;
     if(sc>bs){bs=sc;best=[[g,hs]]}else if(sc===bs)best.push([g,hs])}
-  if(!best.length)return null;const [g,hs]=rnd(best);return{g,p:rnd(hs)}}
-function wdHintApply(g,p){const A=WD.ans.map(wdEq);if(!p||!A.includes(wdEq(p)))p=(g.find(x=>A.includes(wdEq(x)))||'');const pe=wdEq(p);let shown=false;
-  const r=g.map(x=>{const e=wdEq(x);if(e===pe&&!shown){shown=true;return'p'}return A.includes(e)?'n':'r'});WD.rows.push({g,r,p:-1,h:1});WD.hinted=1;WD.just=WD.rows.length-1;
+  if(!best.length)return null;const [g,hs]=rnd(best);return{g,p:hs.slice().sort(()=>Math.random()-.5).slice(0,want)}}
+function wdHintApply(g,p){const A=WD.ans.map(wdEq);p=(Array.isArray(p)?p:[p]).filter(x=>x&&A.includes(wdEq(x)));if(!p.length){const f=g.find(x=>A.includes(wdEq(x)));if(f)p=[f]}const pe=new Set(p.map(wdEq)),done=new Set();
+  const r=g.map(x=>{const e=wdEq(x);if(pe.has(e)&&!done.has(e)){done.add(e);return'p'}return A.includes(e)?'n':'r'});WD.rows.push({g,r,p:-1,h:1});WD.hinted=1;WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{if(r[i]==='p'){if(!WD.keys[x]||WD.keys[x]==='r')WD.keys[x]='p'}else if(r[i]==='r'&&!WD.keys[x])WD.keys[x]='r'});wdDraw();WD.just=-1;
-  toast('🟪 الكمبيوتر كتب «'+g.join('')+'»: حرف «'+g[r.indexOf('p')]+'» موجود في الكلمة، بس مكانه مش معروف'+(r.includes('n')?' (والرمادي ملوش تلميح)':''))}
+  const ps=g.filter((_,i)=>r[i]==='p');toast('🟪 الكمبيوتر كتب «'+g.join('')+'»: '+(ps.length>1?'الحرفين «'+ps.join('» و«')+'» موجودين في الكلمة، بس مكانهم مش معروف':'حرف «'+ps[0]+'» موجود في الكلمة، بس مكانه مش معروف')+(r.includes('n')?' (والرمادي ملوش تلميح)':''))}
 function wdHint(){if(!wdHintOk())return;const h=wdHintWord();if(!h){WD.hinted=1;wdDraw();return toast('مفيش تلميح مناسب للكلمة دي')}if(WDD&&WDD.online)gxSend({t:'wdhint',g:h.g,p:h.p});wdHintApply(h.g,h.p)}
 const MARAM={id:'marathon',ic:'🏃',n:'ماراثون الخانة',rules:['لعبة بخانة واحدة مفاجأة طول الماتش، وكل سؤال بحرف جديد.','⚡ سؤال ورا سؤال: 10 أسئلة، وأول واحد يجاوب صح ياخد النقطة.','📋 لوحة الماراثون: 8 خانات من نفس النوع مرصوصين تحت بعض، كل واحدة بحرف، وأول واحد يخلّص ويدوس «اتوبيس كومبليت» يوقّف الباقيين.','بتتلعب ضد الكمبيوتر، وأونلاين مع صاحبك أو منافس عشوائي، وبلوتوث.','في 🎓 التدريب تقدر تختار الخانة والحروف بنفسك وتتمرن لوحدك.'],
  vars:[{n:'🏃 ماراثون الخانة',steps:[['الخانة','كل ماتش خانة مفاجأة زي «أسماك» أو «ماركات».',TXC(['🐟 أسماك'])],['الحروف','كل سؤال أو كل سطر بحرف مختلف.',TXC(['ب','ق','م','ش'])],['الفوز','الأسرع ياخد النقطة، أو اللي يخلّص اللوحة الأول.',TXC(['🏆'])]]}]};
@@ -6880,7 +6895,7 @@ function wdDuelStart(online,ex){if(!online)CHC='';if(WD&&!WD.duel&&!WD.done)WDSO
   wdDuelRound(ex)}
 function wdDuelRound(ex){if(!WDD)return;
   if(ex){WDD.rnd=ex.rnd;WDD.sc=ex.sc;WDD.first=ex.first;WDD.over=false}else{WDD.rnd++;if(WDD.rnd>1)WDD.first=1-WDD.first}
-  const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick(1);
+  const q=ex?{c:ex.c,w:ex.w,ans:wdLetters(ex.w)}:wdPick(1);wdUse(q.c,q.w);save();
   WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:16,keys:{},done:false,win:false,rev:{},more:true,duel:1,turn:WDD.first,tn:0,tdl:Date.now()+WDTT};
   if(WDD.online&&WDD.host&&!ex){const msg={t:'wdstart',c:q.c,w:q.w,first:WDD.first,rnd:WDD.rnd,R:WDD.R,sc:WDD.sc,you:1,players:WDD.pl.map((p,j)=>({name:p.name,avatar:p.avatar,id:j===0?P.id:(p.id||''),ph:j===0?myPhS():(p.ph||p.photo||'')}))};NET.conns.forEach(c=>{if(c.peer===WDD.pl[1].cid)try{c.send(msg)}catch(e){}})}
   wdDraw(true);setTimeout(()=>toast('🎯 الجولة '+WDD.rnd+' · '+(WDD.online&&WD.turn===WDD.meI?'الدور عليك':'الدور على '+WDD.pl[WD.turn].name)),350)}
@@ -6906,7 +6921,7 @@ function wdNet(d){if(!d||typeof d!=='object'||!String(d.t||'').startsWith('wd'))
     if(!WDD||!WDD.online||ex.rnd===1)wdDuelStart(true,ex);else wdDuelRound(ex);return true}
   if(d.t==='wdbye'){if(WD&&WD.duel&&WDD&&WDD.online&&!WDD.left){WDD.left=1;clearInterval(WD.ttm);if(!WD.done){WD.done=true;WD.rw=-1;WD.doneAt=Date.now()}WDD.over=true;if(SCR==='wordle')wdDraw();toast('🚪 '+WDD.pl[1-WDD.meI].name+' خرج من حزّر فزّر')}return true}
   if(d.t==='wdpass'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&WD.turn!==WDD.meI)wdPass(1,d.tn);return true}
-  if(d.t==='wdhint'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&!WD.hinted){const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length===WD.n)wdHintApply(g,str(d.p||'',2))}return true}
+  if(d.t==='wdhint'){if(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&!WD.hinted){const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length===WD.n)wdHintApply(g,(Array.isArray(d.p)?d.p:[d.p]).slice(0,2).map(x=>str(x||'',2)))}return true}
   if(d.t==='wdg'){if(!WD||!WD.duel||!WDD||!WDD.online||WD.done||WD.turn===WDD.meI)return true;const g=(d.g||[]).slice(0,WD.n).map(x=>str(x,2));if(g.length!==WD.n)return true;WD.cur=g;WD.remote=1;wdSubmit();WD.remote=0;return true}
   return true}
 function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
@@ -7637,12 +7652,14 @@ function fakeOpp(){const lv=rmLevel(),pk=rnd(lv>15?['fast','calm','pro','pro','c
 function rmVConn(o){const h={};let bot=null;const vc={peer:'stopic-'+Math.random().toString(36).slice(2,8),open:true,metadata:{kind:'join'},reliable:true,
   on(t,f){(h[t]=h[t]||[]).push(f);return vc},emit(t,x){(h[t]||[]).slice().forEach(f=>{try{f(x)}catch(e){console.error(e)}})},
   send(m){if(!vc.open)return;let d;try{d=JSON.parse(JSON.stringify(m))}catch(e){return}setTimeout(()=>{if(vc.open&&bot)bot.recv(d)},35+Math.random()*120)},
-  close(){if(!vc.open)return;vc.open=false;if(bot)bot.stop();setTimeout(()=>vc.emit('close'),0)}};
+  close(){if(!vc.open)return;vc.open=false;if(bot)bot.stop();RST(()=>vc.emit('close'),0)}};
   bot=rmBotAgent(o,vc);vc.bot=bot;return vc}
 function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
   const later=(f,ms)=>{const t=setTimeout(()=>{if(B.live)try{f()}catch(e){console.error(e)}},Math.max(0,ms));B.T.push(t);if(B.T.length>400)B.T=B.T.slice(-200)};
   const say=m=>{if(!vc.open)return;setTimeout(()=>{if(vc.open&&B.live)vc.emit('data',m)},45+Math.random()*160)};
-  B.stop=()=>{B.live=false;B.T.forEach(clearTimeout);clearInterval(B.iv)};
+  /* لو وقّفت الجيم: الكمبيوتر بيستنى زي أي لاعب (كل حركاته متأجلة لحد ما تكمّل). ولو غبت كتير (من دقيقة ونص لـ4 دقايق حسب صبره) بينسحب */
+  const pat=window.__rmPat||(90+Math.random()*150)*1000*(o.leaveP>.3?.7:1);B.pzw=window.setInterval(()=>{if(!B.live||!vc.open)return window.clearInterval(B.pzw);if(!(PZ.on&&PZ.by==='me')){B.pzAt=0;return}if(!B.pzAt)B.pzAt=RNOW()+pat;else if(RNOW()>B.pzAt)vc.close()},1000);
+  B.stop=()=>{B.live=false;B.T.forEach(clearTimeout);clearInterval(B.iv);window.clearInterval(B.pzw)};
   const loop=f=>{clearInterval(B.iv);B.iv=setInterval(()=>{if(!B.live)return clearInterval(B.iv);try{f()}catch(e){console.error(e)}},300)};
   /* غلطة بني آدم: غلطة إملائية في كلمة صح، أو كلمة من خانة قريبة (حيوان بدل حشرة) — مش كلمة ملهاش علاقة */
   const NEAR={insect:['animal','bird'],animal:['bird','insect'],bird:['animal'],fruit:['veg'],veg:['fruit','plant'],plant:['veg','fruit'],fish:['animal'],job:['celeb'],country:['capital','city'],capital:['country','city'],city:['country','egplace'],food:['popular','breakfast'],drink:['juice'],juice:['drink','fruit'],color:['object'],boy:['girl'],girl:['boy']};

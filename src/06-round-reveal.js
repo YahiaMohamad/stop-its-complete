@@ -13,7 +13,7 @@ function spin(){
     const t=$('#wt'),c=$('#wc');if(c){c.textContent=showL(L);c.classList.add('pop')}if(t)t.innerHTML=`الحرف <span style="color:var(--red)">«${showL(L)}»</span>`;const sk=$('.wskip');if(sk)sk.style.visibility='hidden';
     FX=setTimeout(()=>flyLetter(c,L,play),900)};
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!w)return;w.style.transform=`rotate(${R}deg)`;box.classList.add('spinning');if(!fast)raf=requestAnimationFrame(tick)}));
-  if(box)box.addEventListener('click',()=>{if(stopped)return;w.style.transition='transform .55s cubic-bezier(.2,.8,.3,1)';w.style.transform=`rotate(${R}deg)`;clearTimeout(FX);FX=setTimeout(land,560)});
+  /* أول ضغطة بس هي اللي بتوقف العجلة (الضغطات الزيادة كانت بتأخر وقوفها) */let tapped=false;if(box)box.addEventListener('click',()=>{if(stopped||tapped)return;tapped=true;w.style.transition='transform .55s cubic-bezier(.2,.8,.3,1)';w.style.transform=`rotate(${R}deg)`;clearTimeout(FX);FX=setTimeout(land,560)});
   FX=setTimeout(land,fast?150:3100);
 }
 /* الحرف بيطير من نص العجلة لمكانه فوق في ورقة اللعب */

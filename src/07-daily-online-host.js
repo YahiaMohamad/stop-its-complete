@@ -131,7 +131,7 @@ async function createRoom(){
 }
 /* إعدادات الغرفة للألعاب اللي بخانة واحدة (حزّر فزّر، لوحة وسباق الماراثون): عشوائي كامل، أو تختار الخانة بنفسك (وعدد الجولات في حزّر فزّر) */
 var CHC='';const CHM=['wd','one','oneb'];
-const chCats=m=>m==='wd'?dictCats().filter(c=>WDC.includes(c)):dictCats();
+const chCats=m=>m==='wd'?Object.keys(wdPool()):dictCats();
 function chSetHTML(){const m=P.set.omode;if(!CHM.includes(m))return'';const l=chcList(m),ok=l.length>0,nm=l.map(c=>catOf(c).name);
   return`<div class="card small"><b>${m==='wd'?'الخانات':'الخانة'}:</b><div class="chips" style="margin-top:6px"><button class="chip ${ok?'':'on'}" data-act="chcset" data-arg="">🎲 عشوائي كامل</button><button class="chip ${ok?'on':''}" data-act="chcpick">📌 ${ok?(l.length>2?l.length+' خانات':esc(nm.join(' و '))):m==='wd'?'اختار خانات (لحد 8)':'اختار خانة'}</button></div>
    ${m==='wd'?`<b style="display:block;margin-top:8px">الجولات:</b><div class="chips" style="margin-top:6px">${ok?'':`<button class="chip ${P.set.wdrR!==false?'on':''}" data-act="wdrset" data-arg="r">🎲 عشوائي</button>`}${[1,3,5].map(n=>`<button class="chip ${(ok||P.set.wdrR===false)&&(+P.set.wdr||3)===n?'on':''}" data-act="wdrset" data-arg="${n}">${n}</button>`).join('')}</div>`:''}

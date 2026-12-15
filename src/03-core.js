@@ -4,6 +4,12 @@
    ده Date خاص بكود اللعبة بس، والمكتبات اللي برّه (الأونلاين وفايربيز) بتفضل على الساعة الحقيقية */
 const RDate=window.Date,RNOW=()=>RDate.now(),PZ={on:0,t0:0,off:0,by:'',who:''};
 const Date=class extends RDate{static now(){return RNOW()-PZ.off-(PZ.on?RNOW()-PZ.t0:0)}};
+/* وكمان setTimeout بتاع كود اللعبة ماشي على نفس الساعة: أي حاجة متأجلة (حركة الكمبيوتر، نهاية سؤال، الجولة الجاية) بتستنى لحد ما الجيم يكمّل.
+   الأرقام بتبدأ من مليار عشان متتلخبطش مع تايمرات المتصفح الحقيقية */
+const RST=window.setTimeout.bind(window),RCT=window.clearTimeout.bind(window),PZTM=new Map();let PZTN=1e9;
+const setTimeout=(f,ms,...a)=>{if(typeof f!=='function')return RST(f,ms);const id=++PZTN,w=Math.max(0,+ms||0),due=Date.now()+w;
+  const go=()=>{const l=due-Date.now();if(PZ.on||l>4){PZTM.set(id,RST(go,PZ.on?250:l));return}PZTM.delete(id);f(...a)};PZTM.set(id,RST(go,w));return id};
+const clearTimeout=id=>{const r=PZTM.get(id);if(r!=null){RCT(r);PZTM.delete(id)}else if(!(id>1e9))RCT(id)};
 /* ====== البيانات ====== */
 const SK='stop_its_complete_v2',OLD='autobus_complete_v1';
 const LETTERS='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
