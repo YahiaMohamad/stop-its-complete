@@ -52,8 +52,8 @@ function profile(){
   const MN={one:'ماراثون الخانة',oneb:'لوحة الماراثون',rescue:'أنقذه',speed:'معركة السرعة',solo:'ضد الوقت',bots:'ضد الكمبيوتر',local:'مع الصحاب',online:'أونلاين',daily:'التحدي اليومي',chal:'تحدي بكود',journey:'الرحلة',mix:'العشوائي',teams:'الفرق',train:'التدريب'};
   const vs=Object.entries(DIFF).map(([k,v])=>{const s=(P.vsLvl||{})[k]||{w:0,l:0,d:0};return[v[0],s]});
   const best=Math.max(0,...(P.history||[]).map(h=>+h.s||0)),uq=(P.st||{}).unique||0;
-  /* لقب واحد بس: آخر لقب خدته (مينفعش تبقى «مبتدئ» و«أسطورة الشارع» في نفس الوقت) */
-  const titles=[...new Set(LV.slice(0,L.n).map(x=>x[1]))].concat(P.ach.map(achName).filter(Boolean).slice(-10));
+  /* لقبك = لقب مستواك بس (أسطورة، ملك…). أسامي الإنجازات زي «اتحديت حد» مكانها صفحة الإنجازات مش هنا */
+  const titles=[L.t];
   const bars=(arr,bad)=>arr.map(([c,v,t,ms])=>`<div class="sbar"><span>${esc(catOf(c).name)}</span><div class="bar ${bad?'bad':''}"><i style="width:${Math.round(v*100)}%"></i></div><b>${Math.round(v*100)}%</b></div><div class="small mute sbsub">${t} مرة${ms?` · ⏱ ${(ms/1000).toFixed(1)} ث`:''}</div>`).join('');
   show(`<div class="phead"><div class="pring" style="--p:${L.pct}">${avHTML(P,'l')}</div><h2>${esc(P.name)}</h2><div class="small">${esc(L.t)} · مستوى ${L.n} · ${P.xp} XP</div>
    <div class="row" style="justify-content:center;margin-top:6px"><span class="pid" dir="ltr">${P.id}</span><button class="lnk" style="color:#fff" data-act="copypid">نسخ</button></div>

@@ -13,7 +13,7 @@ function pzSend(m){try{if(NET.host)netAll(m);else netSend(m)}catch(e){}}
 function pzBtn(){let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pzMine()});document.body.appendChild(b)}
   const on=!PZ.on&&pzGame()&&!document.querySelector('.cover.askc');b.hidden=!on;
-  if(on){const h=document.querySelector('header.top'),y=h?Math.max(0,h.getBoundingClientRect().bottom):0;b.style.top=Math.max(4,y-19)+'px'}}
+  if(on){const h=document.querySelector('header.top'),y=h?Math.max(0,h.getBoundingClientRect().bottom):0;b.style.top=Math.max(4,y-6)+'px'}}
 setInterval(pzBtn,400);
 function pzMine(){if(PZ.on||!pzGame())return;const net=pzNet();pzStart('me',P.name);if(net)pzSend({t:'pz',on:1,name:P.name})}
 function pzStart(by,who){if(PZ.on)return;PZ.on=1;PZ.t0=RNOW();PZ.by=by;PZ.who=who||'';PZ.net=pzNet();PZ.qd=0;try{document.activeElement&&document.activeElement.blur()}catch(e){}
