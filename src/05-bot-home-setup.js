@@ -195,8 +195,8 @@ setTimeout(()=>Object.assign(A,{tkind:k=>{P.set.tk=k;save();keep(()=>setup('trai
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='tcsel'){P.set.tc=t.value;P.set.tLs=[];save();keep(()=>setup('train'))}});
 function cats(){
   const s=P.set,all=CATS.concat(P.customCats.map(c=>({...c,group:G6})));
-  show(`<div class="row sp" style="margin-bottom:12px"><h2>الخانات</h2><button class="btn sm" data-act="catdone">تم (${s.cats.length})</button></div>
-  <div class="card"><h3 style="margin-bottom:8px">مجموعات جاهزة</h3><div class="chips">${Object.keys(PRESETS).map(p=>`<button class="chip" data-act="preset" data-arg="${p}">${p}</button>`).join('')}<button class="chip" data-act="rndcats">عشوائي</button><button class="chip" data-act="clearcats">مسح الكل</button></div>
+  show(`<div class="row sp" style="margin-bottom:12px"><h2>الخانات</h2><div class="row" style="gap:8px;flex-wrap:nowrap">${s.cats.length?`<button class="btn g sm" data-act="clearcats">✕ إلغاء الكل</button>`:''}<button class="btn sm" data-act="catdone">تم (${s.cats.length})</button></div></div>
+  <div class="card"><h3 style="margin-bottom:8px">مجموعات جاهزة</h3><div class="chips">${Object.keys(PRESETS).map(p=>`<button class="chip" data-act="preset" data-arg="${p}">${p}</button>`).join('')}<button class="chip" data-act="rndcats">عشوائي</button></div>
   ${P.sets.length?`<h3 style="margin:14px 0 8px">المفضلة</h3><div class="chips">${P.sets.map((x,i)=>`<span class="row" style="gap:2px"><button class="chip" data-act="loadset" data-arg="${i}">${esc(x.name)}</button><button class="lnk" data-act="delset" data-arg="${i}" aria-label="حذف">✕</button></span>`).join('')}</div>`:''}
   <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input type="text" id="setname" placeholder="احفظ الاختيار الحالي باسم…" maxlength="20" style="flex:1"><button class="btn g sm" data-act="saveset">حفظ</button></div></div>
   <p class="small mute">اضغط لتفعيل أو إلغاء أي خانة، مفيش خانة إجبارية.</p>
