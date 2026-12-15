@@ -161,6 +161,10 @@ const A={
   usecard:k=>useCard(k),buycard:k=>buyCard(k),
   rgo:()=>rNext(),chgo:()=>{CH.vs=null;CH.nt=!!P.set.chnt;chNext()},ltgo:()=>{ltVs=null;ltStart()},qskip:()=>{if(QQ){const o=QQ;stopTimers();QQ=null;o.done({ok:false,skip:true,sug:qSug(o)})}},
   jstage:i=>jStage(i),jplay:i=>jPlay(i),
+  /* شراء أفاتار موسم فات */
+  buysav:a=>{const x=seasonPast().find(([k])=>k===a);if(!x)return;P.sav=P.sav||[];if(P.sav.includes(a)){P.avatar=a;P.photo='';save();return keep(avatars)}
+    if(P.coins<SZBUY)return toast('محتاج '+SZBUY.toLocaleString('en')+' عملة، معاك '+P.coins.toLocaleString('en'));
+    ask('تشتري '+x[1]+'؟',`أفاتار موسم فات · هيتخصم ${SZBUY.toLocaleString('en')} عملة.`,()=>{if(P.coins<SZBUY||P.sav.includes(a))return;P.coins-=SZBUY;P.sav.push(a);save();checkAch();keep(avatars);setTimeout(()=>ask('اشتريت '+x[1]+'! 🎉','تحب تلبسه دلوقتي؟',()=>{P.avatar=a;P.photo='';save();keep(avatars)},'استخدمه','بعدين'),250)},'اشتري')},
   rare:e=>{const x=PREM.find(r=>r.e===e);if(rareOk(x)){P.avatar=e;P.photo='';save();return keep(avatars)}
     if(x.lv&&lvl(P.xp).n<x.lv)return toast('يتفتح في المستوى '+x.lv);
     if(x.price){if(P.coins<x.price)return toast('محتاج '+x.price+' عملة، معاك '+P.coins);ask('تشتري '+x.n+'؟',`هيتخصم ${x.price} عملة.`,()=>{P.coins-=x.price;P.bought.push(e);save();checkAch();keep(avatars);setTimeout(()=>ask('اشتريت '+x.n+'! 🎉','تحب تلبسه دلوقتي؟',()=>{P.avatar=e;P.photo='';save();keep(avatars)},'استخدمه','بعدين'),250)},'اشتري')}

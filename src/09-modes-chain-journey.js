@@ -177,14 +177,20 @@ const SEASON_T=[['games',40,'العب 40 ماتش'],['bw',20,'اكسب 20 مات
 const SEASON_R=[[50,0],[60,1],[80,0],[100,1],[120,0],[150,1],[180,1],[220,1],[260,2],[300,0]];
 const seasonId=()=>{const d=+today().slice(8,10);return today().slice(0,7)+(d<=15?'a':'b')};
 const seasonEnd=()=>{const id=seasonId(),y=+id.slice(0,4),m=+id.slice(5,7);return id.endsWith('a')?Date.UTC(y,m-1,16):Date.UTC(y,m,1)};
-const seasonAv=()=>{const L=seasonAvs();return L[((+seasonId().slice(5,7)-1)*2+(seasonId().endsWith('b')?1:0))%L.length]};
+/* كل موسم ليه أفاتار خاص بيه ومبيرجعش تاني: رقم الموسم من يوليو 2026 (أول موسم = s:0).
+   الأفاتارات اللي موسمها خلص بتنزل المتجر بـ50,000 عملة. لو الأفاتارات الجاية خلصت قبل ما نرسم غيرها بنعيد من الأول كحل احتياطي */
+const SZBUY=50000;
+const seasonNo=id=>{id=id||seasonId();const y=+id.slice(0,4),m=+id.slice(5,7);return(y-2026)*24+(m-1)*2+(id.endsWith('b')?1:0)-12};
+const seasonAv=()=>{const L=seasonAvs(),n=Math.max(0,seasonNo());return L[n%L.length]};
+/* أفاتارات المواسم اللي فاتت (محدش يقدر يكسبها تاني من الموسم) */
+const seasonPast=()=>{const L=seasonAvs(),n=Math.max(0,seasonNo());return n>=L.length?[]:L.slice(0,n)};
 function seasonInit(){const id=seasonId();if(!P.season||P.season.id!==id){P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}
   /* تحدي جديد اتضاف في نص الموسم: بيبدأ من دلوقتي */const b=P.season.base=P.season.base||{};let ch=0;SEASON_T.forEach(([k])=>{if(b[k]==null){b[k]=stat(k);ch=1}});if(ch)save()}
 const sProg=([k,n])=>Math.min(n,Math.max(0,stat(k)-((P.season.base||{})[k]||0)));
 const sPts=()=>Math.min(100,SEASON_T.filter(t=>sProg(t)>=t[1]).length*10);
 function season(){seasonInit();const pts=sPts(),av=seasonAv(),left=Math.max(0,seasonEnd()-tnow()),dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5),got=P.season.got,owned=(P.sav||[]).includes(av[0]),can=SEASON_R.filter((_,i)=>pts>=(i+1)*10&&!got.includes(i)).length,canAll=SEASON_R.filter((_,i)=>i<9&&pts>=(i+1)*10&&!got.includes(i)).length;
   show(`<div class="sz-hero"><div class="sz-top"><span class="sz-chip">🏆 الموسم</span><span class="sz-chip">⏳ ${dd?dd+' يوم و':''}${hh} ساعة</span></div>
-   <div class="sz-av">${avIn(av[0])}</div><h2>${esc(av[1])}</h2><p>أفاتار أسطوري للموسم ده بس. مش موجود في المتجر، ومحدش يقدر يجيبه غير لما يكمّل 100 نقطة في الموسم.</p>
+   <div class="sz-av">${avIn(av[0])}</div><h2>${esc(av[1])}</h2><p>أفاتار أسطوري للموسم ده بس، ومبيرجعش تاني. ببلاش لو كمّلت 100 نقطة في الموسم، وبعد ما الموسم يخلص هينزل المتجر بـ${SZBUY.toLocaleString("en")} عملة.</p>
    <div class="sz-bar"><i style="width:${pts}%"></i><b>${pts} من 100 نقطة</b></div>${owned?'<p class="sz-own">✅ الأفاتار معاك</p>':''}</div>
   <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>الجوايز</h3>${canAll>1?`<button class="btn y sm" data-act="sclaim" data-arg="all">🎁 استلم الكل (${canAll})</button>`:can?`<span class="badge k">جايزة مستنياك</span>`:''}</div><div class="sz-track">${SEASON_R.map(([c,k],i)=>{const need=(i+1)*10,ok=pts>=need,g=got.includes(i),last=i===9;
     return`<div class="sz-r ${g?'got':ok?'ok':''} ${last?'last':''}"><small>${need} نقطة</small><span class="sz-ic">${last?avIn(av[0]):'🪙'}</span><b>${last?'الأفاتار + '+c:c+' عملة'}</b>${k?`<em>+ ${k} كارت قوة</em>`:''}${g?'<span class="sz-done">✓ استلمتها</span>':ok?`<button class="btn y sm" data-act="sclaim" data-arg="${i}">استلم</button>`:`<span class="sz-lock">🔒</span>`}</div>`}).join('')}</div></div>

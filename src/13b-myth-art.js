@@ -401,5 +401,316 @@ const MYS=[
 ];
 function baDotsMa(pts,c){return pts.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".55"/>`).join('')}
 /* بنضيف أفاتارات الصناديق الجديدة لنفس قائمة صناديق الفوز */
+/* ===== أفاتارات المواسم الجديدة (من s:11 لـ s:23) — كلهم ذكور ومفيش فكرة متكررة ===== */
+const saBat=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s||1})" d="M0 0Q-3 -3 -7 -1Q-5 0 -5 2Q-2 0 0 2Q2 0 5 2Q5 0 7 -1Q3 -3 0 0Z" fill="#0a0614"/>`;
+const MYS2=[
+ /* 11 */ ['الجارجويل',p=>{const head='M50 26C66 26 74 36 73 50C72 62 64 72 50 74C36 72 28 62 27 50C26 36 34 26 50 26Z',
+  wing=`<path d="M36 62C24 46 12 34 2 10C9 20 13 23 17 23C15 29 18 33 23 33C21 39 25 43 29 43C29 49 33 53 37 55Z" fill="url(#${p}M)" ${saO('#1a1e26',.9)}/><path d="M36 60L17 23M33 56L23 33M34 57L29 43" stroke="#2a2e38" stroke-width=".9" fill="none"/>`;
+  return saDefs(p,{bg:['#7a8aac','#2a3450','#080c18'],sk:['#d4d8e0','#7e8494','#262a34'],eye:['#ffb02a','#c83a00']})+
+  `<circle cx="76" cy="20" r="11" fill="#eef0f6" opacity=".8"/>
+  <path d="M0 100V72L6 72L6 58L9 52L12 58L12 72L20 72L20 64L24 56L28 64L28 76H72V64L76 56L80 64L80 72L88 72L88 58L91 52L94 58L94 72L100 72V100Z" fill="#141a2a"/>
+  ${saMir(wing)}
+  ${saShoulders(p,`url(#${p}M)`,74)}${saSt([[22,86,1.6],[30,92,1.2],[74,88,1.4],[66,94,1.1]],'#4a6a3a',.7)}
+  <path d="M40 64L60 64L62 80L38 80Z" fill="url(#${p}M)"/>
+  ${saMir(`<path d="M28.5 44L9 33L26 57Z" fill="url(#${p}K)" ${saO('#262a34',.8)}/><path d="${saTp([38,29,33,19,26,14,21,21],5.5,1.2)}" fill="url(#${p}M)" ${saO('#262a34',.7)}/>`)}
+  <path d="${head}" fill="url(#${p}K)" ${saO('#262a34',1)}/>${saSh(p,head)}
+  ${saMir(`<path d="M29 44L48 48.5L46.5 52.5L31 50.5Z" fill="#3a3e4a"/>`+saEye(p,39,51.5,4,2.6,12,'s'))}
+  <path d="M45.5 55Q50 53 54.5 55L53.5 61Q50 63 46.5 61Z" fill="#5a606e"/><circle cx="48" cy="59.5" r=".9" fill="#1a1e26"/><circle cx="52" cy="59.5" r=".9" fill="#1a1e26"/>
+  <path d="M34 64Q50 71 66 64Q62 73 50 75Q38 73 34 64Z" fill="#14161c"/>${[[38,66,1],[44,68,1],[56,68,-1],[62,66,-1]].map(([x,y])=>`<path d="M${x-1.6} ${y-.6}L${x} ${y+3.6}L${x+1.6} ${y-.6}Z" fill="#f4f0e8"/>`).join('')}
+  <path d="M58 30L56 36L59.5 40L57 45M40 68L37 73M64 56L67 60" stroke="#3a3e4a" stroke-width=".7" fill="none"/>
+  ${saSt([[36,32,2.2],[63,36,1.6],[70,48,1.4]],'#5a7a3a',.65)}`+saEnd(p)}],
+
+ /* 12 */ ['ملك الهياكل',p=>{const cr='M50 22C66 22 74 34 72 50C71 58 66 62 64 66L36 66C34 62 29 58 28 50C26 34 34 22 50 22Z';
+  return saDefs(p,{bg:['#6a46a0','#221236','#06030c'],sk:['#fffbee','#ddd2b6','#6a5c42'],eye:['#8aff9a','#0a8a3a'],glow:'#7aff9a',cl:['#7a2ab0','#3e0e6a','#14031f']})+
+  `<ellipse cx="50" cy="48" rx="34" ry="36" fill="url(#${p}W)" opacity=".35"/>${saSt([[12,16],[88,14],[8,44,.6],[92,40,.7],[20,30,.5]],'#c8ffd0',.7)}
+  ${saShoulders(p,`url(#${p}C)`,76)}
+  <path d="M8 100C10 86 26 78 40 78L44 86L36 100ZM92 100C90 86 74 78 60 78L56 86L64 100Z" fill="#f6f2ec" ${saO('#8a8478',.5)}/>${saSt([[18,88,1.1],[26,84,1],[22,95,1],[82,88,1.1],[74,84,1],[78,95,1]],'#1a1a1a',1)}
+  <circle cx="50" cy="88" r="4.4" fill="url(#${p}A)" ${saO('#6a3e04',.6)}/><circle cx="50" cy="88" r="2" fill="#2aff8a"/>
+  ${[66,71,76].map(y=>`<rect x="45" y="${y}" width="10" height="4" rx="1.6" fill="url(#${p}K)" ${saO('#6a5c42',.5)}/>`).join('')}
+  <path d="M38 64L62 64L60.5 76Q50 80 39.5 76Z" fill="url(#${p}K)" ${saO('#4a3e2a',.9)}/>
+  ${[...Array(7)].map((_,i)=>`<rect x="${41.2+i*2.6}" y="64.6" width="2.2" height="4.6" rx=".6" fill="#fffbea" stroke="#6a5c42" stroke-width=".35"/>`).join('')}
+  <path d="${cr}" fill="url(#${p}K)" ${saO('#4a3e2a',1)}/>${saSh(p,cr)}
+  ${[...Array(7)].map((_,i)=>`<rect x="${41.2+i*2.6}" y="61.6" width="2.2" height="4.4" rx=".6" fill="#fffbea" stroke="#6a5c42" stroke-width=".35"/>`).join('')}
+  ${saMir(`<path d="M34 42C38 37.5 47 39 47 46C46.5 52 40 53.5 36 50.5C33 48 32.5 44.5 34 42Z" fill="#060806"/>`+saEye(p,40.8,46.2,2.1,2.1,0,'n'))}
+  <path d="M50 52C47.6 54 47 57.5 48.8 59.6L50 58.4L51.2 59.6C53 57.5 52.4 54 50 52Z" fill="#0a0806"/>
+  <path d="M60 28L62 34L58.5 38M38 30L36 35" stroke="#6a5c42" stroke-width=".7" fill="none"/>
+  <path d="M30 31L32 13L39 22L44.5 8L50 19L55.5 8L61 22L68 13L70 31Q50 26 30 31Z" fill="url(#${p}A)" ${saO('#6a3e04',.8)}/>
+  <path d="M30.5 31Q50 26 69.5 31" stroke="#6a3e04" stroke-width="2.4" fill="none"/><circle cx="50" cy="24" r="2.6" fill="#2aff8a" ${saO('#0a5a2a',.5)}/><circle cx="39.5" cy="26" r="1.7" fill="#e0283a"/><circle cx="60.5" cy="26" r="1.7" fill="#e0283a"/>
+  ${saSt([[32,13,1.2],[44.5,8,1.2],[55.5,8,1.2],[68,13,1.2]],'#fff6c8',1)}`+saEnd(p)}],
+
+ /* 13 */ ['قرصان الأشباح',p=>{const head='M50 30C62 30 69 38 68 50C67 60 61 68 50 70C39 68 33 60 32 50C31 38 38 30 50 30Z';
+  return saDefs(p,{bg:['#36a890','#0c3e3e','#020e10'],sk:['#e8fff8','#7ae0c8','#0e4a42'],eye:['#f0fff8','#2affc0'],glow:'#6affd8',cl:['#2a3a4a','#141e2a','#05080e']})+
+  `<path d="M70 0V70M70 10Q90 18 96 34Q84 30 70 34M70 40Q86 46 92 58Q82 56 70 58" stroke="#062420" stroke-width="2" fill="#0a2e2a" opacity=".85"/>
+  <path d="M0 88Q20 82 40 88T80 86T100 88V100H0Z" fill="#bff8ea" opacity=".16"/>
+  <ellipse cx="50" cy="52" rx="30" ry="34" fill="url(#${p}W)" opacity=".3"/>
+  ${saShoulders(p,`url(#${p}C)`,76)}
+  <path d="M40 76L50 100L60 76" stroke="url(#${p}A)" stroke-width="2" fill="none"/>${[84,90,96].map(y=>`<circle cx="${50+(y-76)*.42}" cy="${y}" r="1.2" fill="url(#${p}A)"/><circle cx="${50-(y-76)*.42}" cy="${y}" r="1.2" fill="url(#${p}A)"/>`).join('')}
+  ${saMir(`<path d="M8 86Q14 76 28 78L30 84Q18 82 10 90Z" fill="url(#${p}A)" ${saO('#6a3e04',.5)}/>${[0,1,2,3].map(i=>`<path d="M${11+i*4.6} ${87-i*1.6}v5" stroke="url(#${p}A)" stroke-width="1.2"/>`).join('')}`)}
+  <path d="M43 62L57 62L58 80L42 80Z" fill="url(#${p}M)" opacity=".9"/>
+  <path d="${head}" fill="url(#${p}K)" ${saO('#0a3a34',.9)}/>${saSh(p,head)}
+  <path d="M34 56C34 70 40 82 46 92C48 96 52 96 54 92C60 82 66 70 66 56C60 64 54 66 50 66C46 66 40 64 34 56Z" fill="#c8fff0" opacity=".9" ${saO('#5ac8b0',.6)}/>
+  ${[[40,70,36,90],[46,72,44,96],[54,72,56,96],[60,70,64,90]].map(([a,b,c,d])=>`<path d="M${a} ${b}Q${a-3} ${(b+d)/2} ${c} ${d}" stroke="#7ad8c4" stroke-width=".8" fill="none"/>`).join('')}
+  <path d="M44 92Q40 98 34 99M56 92Q60 98 66 99" stroke="#c8fff0" stroke-width="1.4" fill="none" opacity=".6" stroke-linecap="round"/>
+  <path d="M41 60Q50 57 59 60Q55 63 50 62Q45 63 41 60Z" fill="#9af0dc"/>
+  ${saEye(p,58.5,47.5,3.6,2.4,-8,'n')}<path d="M54 42.5L63 44" stroke="#0a3a34" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M35 38L66 56" stroke="#08100e" stroke-width="1.4"/><ellipse cx="41.5" cy="47.5" rx="5.6" ry="4.6" fill="#08100e"/><path d="M38.5 45.5Q41.5 44 44.5 45.5" stroke="#2a3a38" stroke-width=".7" fill="none"/>
+  <path d="M34 34C36 18 64 18 66 34Z" fill="#101418" ${saO('#000',.8)}/>
+  <path d="M14 36Q50 12 86 36Q76 31 68 35Q50 27 32 35Q24 31 14 36Z" fill="#161c22" ${saO('#000',.8)}/><path d="M14 36Q50 12 86 36" stroke="url(#${p}A)" stroke-width="1.6" fill="none"/>
+  <g transform="translate(50 26)"><circle r="3.4" fill="#f4f0e8"/><circle cx="-1.2" cy="-.4" r=".9" fill="#101418"/><circle cx="1.2" cy="-.4" r=".9" fill="#101418"/><path d="M-4.5 3.5L4.5 6.5M4.5 3.5L-4.5 6.5" stroke="#f4f0e8" stroke-width="1.2"/></g>`+saEnd(p)}],
+
+ /* 14 */ ['روح العاصفة',p=>{const cl=(pts,f)=>pts.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('');
+  const head=[[50,40,17],[36,44,12],[64,44,12],[40,30,11],[60,30,11],[50,24,11],[34,56,11],[66,56,11],[50,58,16],[42,66,10],[58,66,10]],
+   body=[[14,92,14],[30,84,14],[50,82,15],[70,84,14],[86,92,14],[6,100,10],[94,100,10],[50,96,14],[38,74,9],[62,74,9]];
+  return saDefs(p,{bg:['#6a7aaa','#222c4e','#060a18'],sk:['#eef2fa','#9aa6c0','#3a4460'],eye:['#f4fcff','#3ac8ff'],glow:'#8ad8ff'})+
+  `${[[10,8,18,30,12,30,22,52],[84,4,78,24,86,24,76,48]].map(([a,b,c,d,e,f,g,h])=>`<path d="M${a} ${b}L${c} ${d}L${e} ${f}L${g} ${h}" stroke="#bfeaff" stroke-width="1.6" fill="none" opacity=".7"/>`).join('')}
+  <ellipse cx="50" cy="50" rx="36" ry="38" fill="url(#${p}W)" opacity=".35"/>
+  <g>${cl(body,'#3a4460')}</g><g transform="translate(0 -1.6)">${cl(body,`url(#${p}K)`)}</g>
+  <g>${cl(head,'#3a4460')}</g><g transform="translate(0 -1.4)">${cl(head,`url(#${p}K)`)}</g>
+  ${saSh(p,'M22 40C22 18 78 18 78 40C78 66 64 76 50 76C36 76 22 66 22 40Z')}
+  <path d="M22 88L30 80L28 86L36 80M78 88L70 80L72 86L64 80" stroke="#ffe66a" stroke-width="1.4" fill="none"/>
+  <path d="M33 41L47 45.5L45.5 49.5L34 46.5ZM67 41L53 45.5L54.5 49.5L66 46.5Z" fill="#2a3450"/>
+  ${saMir(saEye(p,40.5,50,4.4,2.8,10,'n'))}
+  <path d="M38 60Q50 56 62 60Q60 70 50 72Q40 70 38 60Z" fill="#141c34"/><path d="M42 61L47 66L45 62L52 68L50 63L57 66L58 61" stroke="#fff6a0" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  <path d="M60 14L56 24L61 24L54 38" stroke="#fff6a0" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M60 14L56 24L61 24L54 38" stroke="#fff" stroke-width=".8" fill="none"/>`+saEnd(p)}],
+
+ /* 15 */ ['عملاق الحمم',p=>{const head='M50 18L64 22L74 34L76 50L70 66L60 76L40 76L30 66L24 50L26 34L36 22Z';
+  const crack=d=>`<path d="${d}" stroke="#ff7a1a" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#ffe46a" stroke-width=".9" fill="none" stroke-linejoin="round"/>`;
+  return saDefs(p,{bg:['#ffa04a','#9a2206','#1a0402'],sk:['#6e5e56','#2e2420','#0a0604'],eye:['#fff6a0','#ff6a00'],glow:'#ff7a1a'})+
+  `<path d="M0 74L22 44L32 50L40 34L50 28L60 34L68 50L78 44L100 74V100H0Z" fill="#2a0a04" opacity=".85"/><path d="M44 30Q50 14 56 30" fill="#ff8a2a" opacity=".8"/>${saSt([[46,10,1.6],[54,6,1.2],[58,16,1.1],[40,18,1]],'#ffd06a',.9)}
+  <ellipse cx="50" cy="56" rx="36" ry="34" fill="url(#${p}W)" opacity=".4"/>
+  <path d="M2 100L6 84L16 78L28 74L40 76L50 72L60 76L72 74L84 78L94 84L98 100Z" fill="url(#${p}M)" ${saO('#000',.9)}/>
+  ${crack('M10 92L18 86L24 90L32 82M90 92L82 86L76 90L68 82M44 88L50 80L56 88')}
+  <path d="${head}" fill="url(#${p}K)" ${saO('#000',1)}/>${saSh(p,head)}
+  ${saMir(`<path d="M36 22L32 8L42 20Z" fill="url(#${p}M)" ${saO('#000',.7)}/><path d="M28 32L18 24L27 38Z" fill="url(#${p}M)" ${saO('#000',.7)}/>`)}<path d="M46 19L50 6L54 19Z" fill="url(#${p}M)" ${saO('#000',.7)}/>
+  ${crack('M50 20L48 30L53 36L49 42M30 40L36 46L33 52M70 40L64 46L67 52M40 70L44 64M60 70L56 64')}
+  <path d="M29 42L47 46L46 50.5L31 48Z M71 42L53 46L54 50.5L69 48Z" fill="#120a06"/>
+  ${saMir(saEye(p,39.5,51,4.2,2.6,10,'n'))}
+  <path d="M37 60L44 58L50 61L56 58L63 60L60 70L50 73L40 70Z" fill="url(#${p}G)" ${saO('#000',.8)}/><path d="M40 61L42 65L45 60.5L48 65L50 61.5L52 65L55 60.5L58 65L60 61" stroke="#3a1a0a" stroke-width="1" fill="none"/>`+saEnd(p)}],
+
+ /* 16 */ ['ساحر الحروف',p=>{const head='M50 34C61 34 67 42 66 52C65 60 59 66 50 67C41 66 35 60 34 52C33 42 39 34 50 34Z';
+  return saDefs(p,{bg:['#5a4ac0','#1c1258','#05031a'],sk:['#f8d4b0','#d09a70','#6a3a1e'],eye:['#bff0ff','#2a8aff'],glow:'#8ab8ff',cl:['#3a5ad8','#1a2a8a','#080e3a']})+
+  `${saSt([[10,12],[22,6,.6],[86,8],[92,26,.7],[8,36,.6],[16,60,.6],[90,58,.6]],'#fff4c0')}
+  ${[['أ',14,28,10,-15],['ب',84,40,9,12],['ج',20,72,8,8],['د',80,74,8,-10]].map(([c,x,y,s,r])=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" fill="#ffd86a" opacity=".85" text-anchor="middle" transform="rotate(${r} ${x} ${y})">${c}</text>`).join('')}
+  <path d="M84 100L90 44" stroke="#6a3e1e" stroke-width="3.2" stroke-linecap="round"/><circle cx="90.5" cy="40" r="6" fill="url(#${p}W)"/><circle cx="90.5" cy="40" r="3.6" fill="#bff0ff" ${saO('#2a8aff',.8)}/>
+  ${saShoulders(p,`url(#${p}C)`,76)}${saSt([[18,90,1.2],[28,84,1],[72,86,1.2],[80,94,1],[62,94,1]],'#ffd86a',.9)}
+  <path d="M30 80L36 74L50 84L64 74L70 80L50 92Z" fill="#14206a" ${saO('#ffd86a',.6)}/>
+  <path d="M43 62L57 62L58 80L42 80Z" fill="url(#${p}M)"/>
+  <path d="${head}" fill="url(#${p}K)" ${saO('#5a2e14',.8)}/>${saSh(p,head)}
+  <path d="M35 58C36 72 42 88 50 99C58 88 64 72 65 58C60 64 54 66 50 66C46 66 40 64 35 58Z" fill="#f4f4f6" ${saO('#a0a0aa',.6)}/>${[[42,70,44,86],[50,68,50,94],[58,70,56,86]].map(([a,b,c,d])=>`<path d="M${a} ${b}Q${a-2} ${(b+d)/2} ${c} ${d}" stroke="#c8c8d2" stroke-width=".7" fill="none"/>`).join('')}
+  <path d="M40 58Q50 54 60 58Q56 62 50 61Q44 62 40 58Z" fill="#fafafc" ${saO('#a0a0aa',.5)}/>
+  ${saMir(`<path d="M36 44Q41 39.5 47.5 43.5Q41 42 36.5 46.5Z" fill="#fafafc" ${saO('#a0a0aa',.5)}/>`+saEye(p,41.5,48.5,3,1.9,6,'r'))}
+  <path d="M48.5 49L47.5 55Q50 56.5 52.5 55" stroke="#9a5a34" stroke-width=".9" fill="none"/>
+  <path d="M26 40Q50 30 74 40Q66 44 50 42Q34 44 26 40Z" fill="#1a2a8a" ${saO('#080e3a',.8)}/>
+  <path d="M33 39C36 26 42 12 52 2C54 10 60 16 66 18C58 22 62 30 67 39Q50 33 33 39Z" fill="url(#${p}C)" ${saO('#080e3a',.8)}/>
+  <path d="M33.5 38Q50 32.5 66.5 38" stroke="#ffd86a" stroke-width="2" fill="none"/>
+  <path d="M51 22a4.4 4.4 0 1 0 3.4 6.6a3.4 3.4 0 1 1 -3.4 -6.6Z" fill="#ffd86a"/>${saSt([[44,30,.9],[60,28,.8],[48,14,.8]],'#ffd86a',1)}`+saEnd(p)}],
+
+ /* 17 */ ['الفايكنج',p=>{const head='M50 32C62 32 68 40 67 52C66 60 60 66 50 68C40 66 34 60 33 52C32 40 38 32 50 32Z';
+  return saDefs(p,{bg:['#9abcd8','#2e5070','#0a1622'],sk:['#f8cca4','#c8855a','#5a2e14'],eye:['#c8f4ff','#1a7aa8'],cl:['#a8784a','#6a4422','#24140a']})+
+  `<path d="M0 70L16 44L26 54L40 36L54 52L66 40L82 56L100 42V100H0Z" fill="#3a5a78" opacity=".7"/><path d="M16 44L20 50L24 48L26 54M40 36L44 44L48 42L54 52M66 40L70 46L74 45L82 56" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/>
+  <g transform="rotate(-24 22 60)"><rect x="20.4" y="30" width="3.2" height="70" rx="1.4" fill="#6a3e1e"/><path d="M22 32C12 30 8 40 10 50C14 46 18 44 22 44Z" fill="url(#${p}T)" ${saO('#1a1e28',.7)}/></g>
+  <path d="M2 100L4 84L10 86L14 76L20 80L26 72L34 76L42 70L50 74L58 70L66 76L74 72L80 80L86 76L90 86L96 84L98 100Z" fill="url(#${p}C)"/>
+  <path d="M30 100C32 88 40 80 50 80C60 80 68 88 70 100Z" fill="#5a6070"/>${[84,88,92,96].map(y=>`<path d="M34 ${y}H66" stroke="#3a3e4a" stroke-width=".8" stroke-dasharray="1.4 .8"/>`).join('')}
+  <path d="M43 62L57 62L58 80L42 80Z" fill="url(#${p}M)"/>
+  <path d="${head}" fill="url(#${p}K)" ${saO('#5a2e14',.8)}/>${saSh(p,head)}
+  ${saMir(`<path d="M41 62C38 72 38 84 40 96L46 96C44 84 44 72 45 64Z" fill="#c8501a" ${saO('#6a2a0a',.6)}/>${[72,80,88].map(y=>`<rect x="${39.6+(y-72)*.02}" y="${y}" width="6" height="2.4" rx="1" fill="url(#${p}A)"/>`).join('')}`)}
+  <path d="M36 56C38 66 44 70 50 70C56 70 62 66 64 56C60 62 56 63 50 63C44 63 40 62 36 56Z" fill="#d0601e"/>
+  <path d="M39 60Q44 56 50 58.5Q56 56 61 60Q56 62.5 50 61Q44 62.5 39 60Z" fill="#b84a14"/>
+  ${saMir(`<path d="M37 45.5L47 47" stroke="#8a3a10" stroke-width="2" stroke-linecap="round"/>`+saEye(p,42,50,3,1.9,4,'r')+`<path d="M39 53.5L43 56" stroke="#2a4ab0" stroke-width="1.2" opacity=".7"/>`)}
+  <path d="M33 44C32 28 40 22 50 22C60 22 68 28 67 44Q50 38 33 44Z" fill="url(#${p}T)" ${saO('#14161e',.9)}/><path d="M33 44Q50 38 67 44" stroke="#8a6a3a" stroke-width="3" fill="none"/>${saSt([[38,42.6,.9],[44,41,.9],[50,40.6,.9],[56,41,.9],[62,42.6,.9]],'#d8c08a',1)}
+  <path d="M48.5 40L51.5 40L51 54L49 54Z" fill="url(#${p}T)" ${saO('#14161e',.6)}/>
+  ${saMir(`<path d="${saTp([35,34,26,30,18,22,20,8],6,1.2)}" fill="url(#${p}N)" ${saO('#5a4428',.7)}/>`)}`+saEnd(p)}],
+
+ /* 18 */ ['الدب المدرّع',p=>{const head='M50 28C66 28 76 40 75 54C74 66 64 76 50 77C36 76 26 66 25 54C24 40 34 28 50 28Z';
+  return saDefs(p,{bg:['#dceaf6','#56789a','#0e1a2a'],sk:['#d8a478','#86502c','#2a1408'],eye:['#ffd86a','#8a4a04']})+
+  `${saSt([[10,10,1],[24,22,.8],[80,12,1.1],[90,30,.9],[14,44,.8],[86,50,.8],[60,6,.8]],'#fff',.9)}
+  <path d="M0 80Q30 72 60 78T100 74V100H0Z" fill="#eef4fa" opacity=".7"/>
+  ${saShoulders(p,`url(#${p}M)`,74)}
+  ${saMir(`<path d="M2 100C2 86 10 76 26 74C36 73 40 80 40 88L38 100Z" fill="url(#${p}T)" ${saO('#14161e',.9)}/><path d="M6 90C10 82 18 79 28 80" stroke="#fff" stroke-width="1" opacity=".35" fill="none"/>${[[12,86],[22,81],[32,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2" fill="url(#${p}A)"/>`).join('')}`)}
+  <path d="M38 72L62 72L64 82L36 82Z" fill="url(#${p}M)"/>
+  ${saMir(`<circle cx="29" cy="33" r="8" fill="url(#${p}K)" ${saO('#2a1408',.8)}/><circle cx="29" cy="33" r="4.2" fill="#5a2e14"/>`)}
+  <path d="${head}" fill="url(#${p}K)" ${saO('#2a1408',1)}/>${saSh(p,head)}
+  <path d="M33 40C34 26 66 26 67 40Q50 34 33 40Z" fill="url(#${p}T)" ${saO('#14161e',.9)}/><path d="M48 28L50 14L52 28Z" fill="url(#${p}T)" ${saO('#14161e',.7)}/><path d="M33 40Q50 34 67 40" stroke="url(#${p}A)" stroke-width="1.6" fill="none"/>
+  ${saMir(`<path d="M25 46L34 44L33 58L25 55Z" fill="url(#${p}T)" ${saO('#14161e',.7)}/>`)}
+  <path d="M38 58C38 50 62 50 62 58C62 70 56 74 50 74C44 74 38 70 38 58Z" fill="#e8c49a" ${saO('#5a2e14',.6)}/>
+  ${saMir(saEye(p,43.5,47.5,2.6,2,0,'r'))}
+  <path d="M45 55Q50 52 55 55Q54 59 50 60Q46 59 45 55Z" fill="#1a0c06"/><ellipse cx="48.5" cy="55" rx="1.4" ry=".7" fill="#fff" opacity=".4"/>
+  <path d="M43 65Q50 61 57 65Q54 71 50 71Q46 71 43 65Z" fill="#3a0c06"/><path d="M44.5 65.2L45.6 68L46.8 65M55.5 65.2L54.4 68L53.2 65" fill="#fff"/>
+  <path d="M58 32L64 46M60 32L66 44" stroke="#4a1a0a" stroke-width="1" opacity=".7"/>`+saEnd(p)}],
+
+ /* 19 */ ['الخرتيت المحارب',p=>{const head='M50 26C64 26 72 36 72 50C72 62 66 72 58 78L42 78C34 72 28 62 28 50C28 36 36 26 50 26Z';
+  return saDefs(p,{bg:['#ffcf80','#b06a2a','#2a1406'],sk:['#c8c4bc','#76726a','#26241f'],eye:['#ffb84a','#8a3a00']})+
+  `<circle cx="50" cy="56" r="26" fill="#fff0b0" opacity=".55"/><path d="M0 78L100 78V100H0Z" fill="#5a3010" opacity=".6"/>
+  ${[[10,78,8],[90,78,7]].map(([x,y,h])=>`<path d="M${x} ${y}V${y-h*2}M${x-6} ${y-h*2}Q${x} ${y-h*3} ${x+6} ${y-h*2}Z" stroke="#2a1406" stroke-width="1.4" fill="#2a1406"/>`).join('')}
+  ${saShoulders(p,`url(#${p}M)`,74)}
+  ${saMir(`<path d="M4 100C4 86 12 78 26 76C34 76 38 82 38 90L36 100Z" fill="url(#${p}A)" ${saO('#5a3006',.8)}/>${[[12,88],[22,82],[30,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#5a3006"/>`).join('')}`)}
+  ${[...Array(9)].map((_,i)=>`<circle cx="${34+i*4}" cy="${86+Math.sin(Math.PI*i/8)*4}" r="2" fill="${i%2?'#e04a2a':'#f4ecd4'}" ${saO('#3a1a0a',.4)}/>`).join('')}
+  <path d="M40 70L60 70L62 82L38 82Z" fill="url(#${p}M)"/>
+  ${saMir(`<path d="M31 36L24 22L36 32Z" fill="url(#${p}K)" ${saO('#26241f',.8)}/><path d="M30.5 33L27 26L33 31Z" fill="#c88a7a"/>`)}
+  <path d="${head}" fill="url(#${p}K)" ${saO('#26241f',1)}/>${saSh(p,head)}
+  ${['M32 40Q40 44 48 40','M52 40Q60 44 68 40','M34 66Q42 70 46 76','M66 66Q58 70 54 76','M36 56Q40 60 44 58','M64 56Q60 60 56 58'].map(d=>`<path d="${d}" stroke="#4a4640" stroke-width=".9" fill="none"/>`).join('')}
+  ${saMir(`<path d="M34 46L42 48" stroke="#c8301a" stroke-width="2.2" stroke-linecap="round"/><path d="M33 50L41 52" stroke="#c8301a" stroke-width="2.2" stroke-linecap="round"/>`+saEye(p,40,46,2.4,1.7,8,'r'))}
+  <path d="${saTp([50,70,50,62,52,54,57,46],13,1.6)}" fill="url(#${p}N)" ${saO('#5a4428',.8)}/><path d="${saTp([50,54,50,50,51,46,53,42],7,1.2)}" fill="url(#${p}N)" ${saO('#5a4428',.7)}/>
+  <ellipse cx="43" cy="71" rx="1.8" ry="1.1" fill="#26241f"/><ellipse cx="57" cy="71" rx="1.8" ry="1.1" fill="#26241f"/>
+  <circle cx="50" cy="74" r="3.6" fill="none" stroke="url(#${p}A)" stroke-width="1.6"/>`+saEnd(p)}],
+
+ /* 20 */ ['السايكلوب',p=>{const head='M50 22C68 22 78 34 78 50C78 64 68 76 50 78C32 76 22 64 22 50C22 34 32 22 50 22Z';
+  return saDefs(p,{bg:['#9ccbe8','#3a6a8c','#0c1a26'],sk:['#f0b494','#b8664c','#4a1a10'],eye:['#fff','#2a7a3a'],cl:['#a87a4a','#6a4422','#24140a']})+
+  `<path d="M0 72L14 56L24 60L34 50L44 60L0 100ZM100 66L86 52L74 58L64 54L56 62L100 100Z" fill="#2a4a5a" opacity=".8"/><path d="M0 88Q30 80 60 86T100 84V100H0Z" fill="#1a3a4a"/>
+  <path d="M2 100L4 84L10 86L14 76L20 80L26 72L34 76L42 70L50 74L58 70L66 76L74 72L80 80L86 76L90 86L96 84L98 100Z" fill="url(#${p}C)"/>${saSt([[20,90,1.6],[32,84,1.4],[68,84,1.4],[80,90,1.6]],'#3a2410',.8)}
+  <path d="M40 70L60 70L62 82L38 82Z" fill="url(#${p}M)"/>
+  ${saMir(`<path d="M23 50C16 46 14 56 20 60C22 61 23 58 23 56Z" fill="url(#${p}K)" ${saO('#4a1a10',.7)}/>`)}
+  <path d="${head}" fill="url(#${p}K)" ${saO('#4a1a10',1)}/>${saSh(p,head)}
+  <path d="M30 34Q50 26 70 34" stroke="#c88a6a" stroke-width="1" fill="none" opacity=".7"/>
+  <path d="M30 38Q50 30 70 38L68 43Q50 36 32 43Z" fill="#3a1a0a"/>
+  <ellipse cx="50" cy="48" rx="12" ry="8.6" fill="#fffdf6" ${saO('#4a1a10',1)}/>${['M39 46L43 47','M40 51L43.5 50','M61 46L57 47','M60 51L56.5 50'].map(d=>`<path d="${d}" stroke="#e05050" stroke-width=".5"/>`).join('')}
+  <circle cx="50" cy="48" r="6" fill="url(#${p}E)"/><circle cx="50" cy="48" r="3" fill="#0a0a0a"/><circle cx="48" cy="46" r="1.4" fill="#fff"/>
+  <path d="M38.5 44Q50 38 61.5 44" stroke="#8a3a20" stroke-width="1.4" fill="none"/>
+  <path d="M46 56Q44 64 47 66Q50 68 53 66Q56 64 54 56" fill="#d88a6c" ${saO('#4a1a10',.6)}/>
+  <path d="M36 68Q50 76 64 68Q60 74 50 75Q40 74 36 68Z" fill="#3a0c06"/><rect x="42" y="68.6" width="4" height="3.4" rx=".8" fill="#fffbea"/><rect x="51" y="69" width="4.6" height="3.6" rx=".8" fill="#fffbea"/>`+saEnd(p)}],
+
+ /* 21 */ ['محارب الكشكشة',p=>{const head='M50 32C60 32 66 40 65 52C64 62 58 72 50 76C42 72 36 62 35 52C34 40 40 32 50 32Z';
+  const frill=[...Array(13)].map((_,i)=>{const a=Math.PI*(.92+i*.097),x=50+Math.cos(a)*36,y=54+Math.sin(a)*34;return[x,y]});
+  return saDefs(p,{bg:['#a8de78','#2a6e3e','#06180c'],sk:['#c8f07a','#4e9e2e','#123a08'],eye:['#ffe24a','#c07a00'],cl:['#8a5a2a','#5a3416','#1e1006']})+
+  `${[[6,4,30],[18,0,40],[86,0,36],[94,6,26]].map(([x,y,h])=>`<path d="M${x} ${y}Q${x+6} ${y+h/2} ${x-2} ${y+h}" stroke="#1e4a1e" stroke-width="3" fill="none"/>`).join('')}
+  <path d="M84 100L64 10" stroke="#6a3e1e" stroke-width="2.6"/><path d="M64 10L61 20L66 18Z" fill="url(#${p}T)" ${saO('#14161e',.6)}/>
+  <path d="M${frill.map(([x,y])=>saF(x)+' '+saF(y)).join('L')}L50 62Z" fill="#ff7a2a" ${saO('#7a1a04',.8)}/>
+  <path d="${saJag(50,54,30,28,Math.PI*.92,Math.PI*2.08,12,0)}" fill="#ffc84a" opacity=".55"/>
+  ${frill.map(([x,y])=>`<path d="M50 56L${saF(x)} ${saF(y)}" stroke="#7a1a04" stroke-width="1"/>`).join('')}
+  ${saShoulders(p,`url(#${p}C)`,76)}${[0,1,2,3,4,5,6].map(i=>`<path d="M${16+i*11} ${84+Math.abs(3-i)*1.6}l4 4l-4 4l-4 -4Z" fill="url(#${p}A)"/>`).join('')}
+  <path d="M42 64L58 64L60 80L40 80Z" fill="url(#${p}M)"/>
+  <path d="${head}" fill="url(#${p}K)" ${saO('#123a08',1)}/>${saSh(p,head)}
+  ${[[44,38],[50,36],[56,38],[41,44],[59,44],[47,42],[53,42]].map(([x,y])=>`<path d="M${x-2.2} ${y}A2.2 2.2 0 0 1 ${x+2.2} ${y}" stroke="#2a6a12" stroke-width=".7" fill="none"/>`).join('')}
+  <path d="M36 40Q50 34 64 40L63 44Q50 38.5 37 44Z" fill="url(#${p}A)" ${saO('#6a3e04',.6)}/>
+  ${saMir(`<path d="M37 47L47 49.5" stroke="#123a08" stroke-width="1.6" stroke-linecap="round"/>`+saEye(p,42,52,3.4,2.6,10,'s'))}
+  <ellipse cx="47.5" cy="66" rx="1" ry=".6" fill="#123a08"/><ellipse cx="52.5" cy="66" rx="1" ry=".6" fill="#123a08"/>
+  <path d="M41 70Q50 74 59 70" stroke="#123a08" stroke-width="1.2" fill="none"/>`+saEnd(p)}],
+
+ /* 22 */ ['الضفدع الملك',p=>{const head='M50 38C70 38 80 48 80 58C80 70 66 78 50 78C34 78 20 70 20 58C20 48 30 38 50 38Z';
+  return saDefs(p,{bg:['#b8ecd4','#2a8a6a','#06241c'],sk:['#c4f48a','#5aa83a','#1a4a12'],eye:['#fff6a0','#c8a000'],cl:['#d8303a','#981822','#3a0408']})+
+  `${[[16,88,8],[84,86,7],[8,70,5]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r*1.4}" ry="${r*.6}" fill="#2a7a4a"/><path d="M${x} ${y}L${x+r*1.4} ${y-1}" stroke="#1a5a3a" stroke-width=".8"/>`).join('')}
+  ${saSt([[14,20,1.4],[86,16,1.2],[24,40,1],[78,36,1.1],[90,56,1]],'#f4ff8a',.9)}
+  ${saShoulders(p,`url(#${p}C)`,76)}
+  <path d="M10 100C12 88 26 80 40 80L44 88L36 100ZM90 100C88 88 74 80 60 80L56 88L64 100Z" fill="#f8f6f2" ${saO('#8a8478',.5)}/>${saSt([[20,90,1.1],[28,86,1],[24,96,1],[80,90,1.1],[72,86,1],[76,96,1]],'#1a1a1a',1)}
+  <path d="M40 80Q50 74 60 80L58 92Q50 96 42 92Z" fill="#e8f8b0" ${saO('#5aa83a',.5)}/>
+  <path d="${head}" fill="url(#${p}K)" ${saO('#1a4a12',1)}/>${saSh(p,head)}
+  ${saMir(`<circle cx="36" cy="42" r="10" fill="url(#${p}K)" ${saO('#1a4a12',1)}/><circle cx="36" cy="42" r="7" fill="url(#${p}E)"/><rect x="31" y="40.8" width="10" height="2.6" rx="1.3" fill="#100404"/><ellipse cx="33.6" cy="39" rx="1.8" ry="1.2" fill="#fff"/><path d="M27 36Q36 30 45 36" stroke="#1a4a12" stroke-width="1.4" fill="none"/>`)}
+  <circle cx="64" cy="42" r="8.6" fill="none" stroke="url(#${p}A)" stroke-width="1.4"/><path d="M72 46Q76 56 74 66" stroke="url(#${p}A)" stroke-width=".7" fill="none"/>
+  <path d="M30 62Q50 72 70 62" stroke="#1a4a12" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M66 61Q70 60 72 63" stroke="#1a4a12" stroke-width="1.4" fill="none"/>
+  <ellipse cx="46" cy="54" rx="1.3" ry=".8" fill="#1a4a12"/><ellipse cx="54" cy="54" rx="1.3" ry=".8" fill="#1a4a12"/>
+  ${saMir(`<ellipse cx="28" cy="64" rx="4" ry="2.4" fill="#ff8a8a" opacity=".45"/>`)}
+  <g transform="rotate(-10 50 30)"><path d="M38 34L38 22L43 27L50 18L57 27L62 22L62 34Z" fill="url(#${p}A)" ${saO('#6a3e04',.7)}/><circle cx="50" cy="29" r="2" fill="#d8303a"/><circle cx="43" cy="31" r="1.2" fill="#2a8aff"/><circle cx="57" cy="31" r="1.2" fill="#2a8aff"/></g>`+saEnd(p)}],
+
+ /* 23 */ ['فارس الجاغوار',p=>{const head='M50 40C61 40 67 48 66 58C65 66 59 72 50 74C41 72 35 66 34 58C33 48 39 40 50 40Z',jag='M22 50C20 30 34 16 50 16C66 16 80 30 78 50C72 44 62 41 50 41C38 41 28 44 22 50Z';
+  return saDefs(p,{bg:['#4ac8a8','#0a5a4a','#021a14'],sk:['#dca070','#a0603a','#3a1a0a'],eye:['#ffd23a','#a86a00'],cl:['#ffc24a','#e0901a','#6a3a04']})+
+  `<path d="M0 90L14 90L14 78L24 78L24 66L34 66L34 56L66 56L66 66L76 66L76 78L86 78L86 90L100 90V100H0Z" fill="#06362c" opacity=".85"/>
+  ${saMir([...Array(6)].map((_,i)=>{const a=Math.PI*(1.06+i*.07),L=40;return`<path d="${saTp([50,44,50+Math.cos(a)*L*.4,44+Math.sin(a)*L*.4,50+Math.cos(a)*L*.8,44+Math.sin(a)*L*.8,50+Math.cos(a)*L,44+Math.sin(a)*L],6,1.6,10)}" fill="${['#1aa86a','#1a7ac8','#2ac88a'][i%3]}" ${saO('#043a24',.5)}/>`}).join(''))}
+  ${saShoulders(p,`url(#${p}C)`,76)}${saSt([[16,88,1.8],[26,82,1.6],[22,95,1.5],[36,90,1.3],[84,88,1.8],[74,82,1.6],[78,95,1.5],[64,90,1.3]],'#5a3006',.85)}
+  ${[...Array(11)].map((_,i)=>`<circle cx="${30+i*4}" cy="${82+Math.sin(Math.PI*i/10)*6}" r="2" fill="#2ac88a" ${saO('#0a5a3a',.5)}/>`).join('')}
+  <path d="M42 66L58 66L60 82L40 82Z" fill="url(#${p}M)"/>
+  ${saMir(`<circle cx="34" cy="60" r="3" fill="url(#${p}A)" ${saO('#6a3e04',.5)}/>`)}
+  <path d="${head}" fill="url(#${p}K)" ${saO('#3a1a0a',.9)}/>${saSh(p,head)}
+  ${saMir(`<path d="M37 60L45 62M38 64L45 65" stroke="#e0302a" stroke-width="1.4" stroke-linecap="round"/>`+saEye(p,43,55,2.8,1.8,6,'r')+`<path d="M38.5 51.5L47 53" stroke="#1a0a04" stroke-width="1.6" stroke-linecap="round"/>`)}
+  <path d="M48.5 56L47.5 62Q50 63.5 52.5 62" stroke="#6a3a1e" stroke-width=".9" fill="none"/><path d="M45 67Q50 69 55 67" stroke="#5a2a14" stroke-width="1.2" fill="none"/>
+  <path d="${jag}" fill="url(#${p}Q)" ${saO('#5a3006',1)}/>${saSh(p,jag)}
+  ${saSt([[32,34,1.6],[40,26,1.8],[60,26,1.8],[68,34,1.6],[50,22,1.5],[30,44,1.3],[70,44,1.3]],'#5a3006',.9)}
+  ${saMir(`<path d="M31 26L28 14L38 22Z" fill="url(#${p}Q)" ${saO('#5a3006',.7)}/>`+`<ellipse cx="40" cy="33" rx="3.6" ry="2" fill="#fff6a0" ${saO('#5a3006',.6)}/><ellipse cx="40" cy="33" rx=".8" ry="1.8" fill="#1a0a04"/>`)}
+  <path d="M45 34Q50 31 55 34L53 37Q50 38 47 37Z" fill="#3a1a0a"/>
+  ${saMir(`<path d="M38 44L40 50.5L42 44.5Z" fill="#fffbea" ${saO('#5a4428',.4)}/>`)}`+saEnd(p)}],
+];
+
+/* ===== صناديق الفوز: إعادة رسم 7 أفاتارات (نفس الأسامي عشان اللي معاه يفضل معاه) ===== */
+const BXN={
+ 2: p=>{const head='M50 22C64 22 72 32 71 46C70 54 64 60 58 62L42 62C36 60 30 54 29 46C28 32 36 22 50 22Z',
+   wing=[...Array(7)].map((_,i)=>{const a=Math.PI*(1.05+i*.07),L=44+i*1.4,x0=30,y0=72;return`<path d="${saTp([x0,y0,x0+Math.cos(a)*L*.35,y0+Math.sin(a)*L*.35,x0+Math.cos(a)*L*.75,y0+Math.sin(a)*L*.75,x0+Math.cos(a)*L,y0+Math.sin(a)*L],9,2.6,10)}" fill="${i%2?'#d8b06a':'#f4dca0'}" ${saO('#6a4a1a',.6)}/>`}).join('');
+   return saDefs(p,{bg:['#4a7ad8','#1a3488','#060e30'],sk:['#ffffff','#e6e2dc','#8a8478'],eye:['#ffcf4a','#b06a00'],cl:['#f0c070','#c08a3a','#5a3a10']})+
+   `${saSt([[12,12],[88,10],[50,4,.6],[8,40,.6],[92,44,.7]],'#fff4c0')}${saMir(wing)}
+   ${saShoulders(p,`url(#${p}C)`,74)}${[22,32,42,58,68,78].map(x=>`<path d="M${x} 100C${x+2} 92 ${x-1} 86 ${x+1} 80" stroke="#8a5a2a" stroke-width=".9" fill="none" opacity=".7"/>`).join('')}
+   <path d="M34 60C36 72 44 82 50 84C56 82 64 72 66 60Z" fill="url(#${p}K)" ${saO('#8a8478',.6)}/>${[66,72,78].map(y=>`<path d="M${40+(y-60)*.3} ${y}Q50 ${y+3} ${60-(y-60)*.3} ${y}" stroke="#c8c2b8" stroke-width=".8" fill="none"/>`).join('')}
+   ${saMir(`<path d="M34 30L28 14L40 26Z" fill="url(#${p}K)" ${saO('#8a8478',.7)}/>`)}
+   <path d="${head}" fill="url(#${p}K)" ${saO('#8a8478',.9)}/>${saSh(p,head)}
+   ${[[36,36],[44,32],[56,32],[64,36],[40,52],[60,52]].map(([x,y])=>`<path d="M${x-3} ${y}Q${x} ${y+2.4} ${x+3} ${y}" stroke="#d0cac0" stroke-width=".7" fill="none"/>`).join('')}
+   ${saMir(`<path d="M33 41L47 44.5L45.5 48L34 45.5Z" fill="#3a3430"/>`+saEye(p,40.5,46,3.4,2.6,10,'r'))}
+   <path d="M43 50Q50 46 57 50Q58 58 54 64Q51 70 48 71Q49 64 46 60Q42 56 43 50Z" fill="url(#${p}A)" ${saO('#6a3e04',.8)}/><path d="M46 60Q50 61 54 58" stroke="#6a3e04" stroke-width=".8" fill="none"/><ellipse cx="47.5" cy="52.5" rx="1" ry=".7" fill="#6a3e04"/>`+saEnd(p)},
+ 5: p=>{const head='M50 30C64 30 72 40 71 54C70 64 62 72 50 74C38 72 30 64 29 54C28 40 36 30 50 30Z',
+   neon=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${(w||1.4)*3}" fill="none" opacity=".25" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="${w||1.4}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+   return saDefs(p,{bg:['#3a1460','#14062a','#040108'],sk:['#3a3a50','#1c1c2a','#08080e'],eye:['#9affff','#00b8d8'],glow:'#ff2bd6'})+
+   `${[[4,30,14,60],[18,20,12,72],[70,26,14,66],[86,14,12,78]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0c0618"/>${[...Array(5)].map((_,i)=>`<rect x="${x+3}" y="${y+6+i*9}" width="${w-6}" height="3" fill="${i%2?'#ff2bd6':'#2ae8ff'}" opacity=".45"/>`).join('')}`).join('')}
+   <ellipse cx="50" cy="56" rx="32" ry="30" fill="url(#${p}W)" opacity=".35"/>
+   ${saShoulders(p,'#14141e',76)}${neon('M6 98C10 86 26 78 42 78M94 98C90 86 74 78 58 78','#2ae8ff',1.2)}
+   <path d="M42 64L58 64L60 80L40 80Z" fill="#14141e"/>
+   ${saMir(`<path d="M31 42L26 18L44 33Z" fill="url(#${p}K)"/>`+neon('M31 42L26 18L44 33','#ff2bd6',1.3)+`<path d="M31.5 36L28.5 23L39 32Z" fill="#ff2bd6" opacity=".35"/>`)}
+   <path d="${head}" fill="url(#${p}K)"/>${neon(head,'#ff2bd6',1.4)}
+   ${saMir(saEye(p,41,51,4.4,3,8,'s'))}
+   <path d="M47.5 58L52.5 58L50 61Z" fill="#ff2bd6"/>${neon('M50 61Q47 65 43 64M50 61Q53 65 57 64','#ff2bd6',.9)}
+   ${saMir(neon('M38 60L22 58M38 63L23 65','#2ae8ff',.7))}
+   <path d="M30 34Q50 28 70 34" stroke="#2ae8ff" stroke-width="2.6" fill="none"/><path d="M28 36V46M72 36V46" stroke="#2ae8ff" stroke-width="5" stroke-linecap="round"/>${neon('M28 36V46M72 36V46','#9affff',1)}`+saEnd(p)},
+ 6: p=>{const head='M30 34C30 24 38 20 50 20C62 20 70 24 70 34L70 60C70 68 64 72 50 72C36 72 30 68 30 60Z',scr='M35 36H65V58Q65 63 60 63H40Q35 63 35 58Z';
+   return saDefs(p,{bg:['#4ab8e8','#14507a','#04142a'],sk:['#f4f8fc','#a8b4c4','#3a4454'],eye:['#9affc8','#00c870'],glow:'#5affb0'})+
+   `${[...Array(6)].map((_,i)=>`<path d="M0 ${12+i*16}H100" stroke="#7ad8ff" stroke-width=".4" opacity=".25"/><path d="M${10+i*16} 0V100" stroke="#7ad8ff" stroke-width=".4" opacity=".25"/>`).join('')}
+   ${saShoulders(p,`url(#${p}K)`,76)}<rect x="40" y="84" width="20" height="10" rx="2" fill="#1a2030"/>${[0,1,2].map(i=>`<circle cx="${45+i*5}" cy="89" r="1.6" fill="${['#ff4a4a','#ffd23a','#5affb0'][i]}"/>`).join('')}
+   ${saMir(`<circle cx="20" cy="86" r="2" fill="#5a6474"/>`)}
+   <rect x="42" y="66" width="16" height="14" rx="2" fill="url(#${p}M)" ${saO('#3a4454',.7)}/>${[69,73,77].map(y=>`<path d="M42 ${y}H58" stroke="#5a6474" stroke-width=".8"/>`).join('')}
+   <path d="M50 20V10" stroke="#5a6474" stroke-width="2"/><circle cx="50" cy="8" r="3.4" fill="#ff4a4a"/><circle cx="50" cy="8" r="6" fill="#ff4a4a" opacity=".25"/>
+   ${saMir(`<rect x="24" y="40" width="7" height="16" rx="3" fill="url(#${p}M)" ${saO('#3a4454',.7)}/>`)}
+   <path d="${head}" fill="url(#${p}K)" ${saO('#3a4454',1)}/>${saSh(p,head)}${saSt([[34,26,1.1],[66,26,1.1],[34,67,1.1],[66,67,1.1]],'#7a8494',1)}
+   <path d="${scr}" fill="#0a1a1a" ${saO('#000',.8)}/><ellipse cx="50" cy="49" rx="13" ry="12" fill="url(#${p}W)" opacity=".4"/>
+   ${saMir(`<rect x="38.5" y="42" width="7" height="5" rx="1.6" fill="#5affb0"/><rect x="39.5" y="43" width="2" height="1.6" fill="#fff" opacity=".8"/>`)}
+   <path d="M42 54Q50 59 58 54" stroke="#5affb0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+   <path d="M33 28H67" stroke="#fff" stroke-width="1.4" opacity=".4"/>
+   <text x="50" y="69.5" font-size="4.6" font-weight="900" fill="#3a4454" text-anchor="middle">أ ب ج</text>`+saEnd(p)},
+ 16: p=>{const neck=(P,w0,w1)=>saTp(P,w0,w1,16),hd=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 -10C9 -10 13 -4 12 3C11 9 6 12 0 13C-6 12 -11 9 -12 3C-13 -4 -9 -10 0 -10Z" fill="url(#${p}K)" ${saO('#0a2a0a',1.1)}/><path d="M-10 -6L-14 -14L-6 -9ZM10 -6L14 -14L6 -9Z" fill="url(#${p}N)" ${saO('#3a2a14',.6)}/><path d="M-9 -3L-2 -1M9 -3L2 -1" stroke="#0a2a0a" stroke-width="1.6" stroke-linecap="round"/>${saEye(p,-5,1,2.4,1.5,10,'s')}${saEye(p,5,1,2.4,1.5,-10,'s')}<path d="M-6 7Q0 11 6 7Q4 12 0 12.4Q-4 12 -6 7Z" fill="#2a0404"/><path d="M-4 7.6L-3.2 10.4L-2.4 7.9M4 7.6L3.2 10.4L2.4 7.9" fill="#fff"/></g>`;
+   return saDefs(p,{bg:['#5a8a6a','#1a3a2a','#040e08'],sk:['#8adc6a','#2e7a2a','#0a2a0a'],eye:['#ffe24a','#c07a00']})+
+   `<path d="M0 84Q25 78 50 84T100 82V100H0Z" fill="#0a1a12" opacity=".8"/>${saSt([[12,14,1],[88,10,1],[8,40,.7],[94,44,.7]],'#c8ffd0',.6)}
+   <path d="M6 100C8 84 26 74 50 74C74 74 92 84 94 100Z" fill="url(#${p}M)" ${saO('#0a2a0a',1)}/>${saSh(p,'M6 100C8 84 26 74 50 74C74 74 92 84 94 100Z')}
+   ${[[30,88],[40,84],[50,82],[60,84],[70,88],[36,94],[50,92],[64,94]].map(([x,y])=>`<path d="M${x-3} ${y}A3 3 0 0 1 ${x+3} ${y}" stroke="#1a5a1a" stroke-width=".8" fill="none"/>`).join('')}
+   <path d="${neck([30,82,24,64,14,50,20,34],13,8)}" fill="url(#${p}M)" ${saO('#0a2a0a',1)}/><path d="${neck([70,82,76,64,86,50,80,34],13,8)}" fill="url(#${p}M)" ${saO('#0a2a0a',1)}/>
+   <path d="${neck([50,82,48,66,52,50,50,36],15,10)}" fill="url(#${p}M)" ${saO('#0a2a0a',1)}/>
+   ${['M22 70Q26 66 30 70','M80 70Q76 66 72 70','M45 70Q50 66 55 70','M45 58Q50 54 55 58'].map(d=>`<path d="${d}" stroke="#d8f0a0" stroke-width="1" fill="none" opacity=".7"/>`).join('')}
+   ${hd(20,30,.92,-14)}${hd(80,30,.92,14)}${hd(50,28,1.12,0)}`+saEnd(p)},
+ 19: p=>{const head='M60 16C70 18 74 30 70 40C68 46 64 50 60 54L46 58C38 59 26 59 19 55C16 53 16 48 20 47C28 46 36 44 41 40C40 28 48 15 60 16Z',neck='M48 52C58 54 68 52 70 48C74 62 72 76 74 100L42 100C42 86 40 70 48 52Z';
+   return saDefs(p,{bg:['#3ad0e0','#0a5a8a','#021a2e'],sk:['#9af4e4','#2aa8a8','#0a3a4a'],eye:['#fff6a0','#d08a00'],glow:'#8afff0'})+
+   `${[[14,16,2.6],[24,30,1.4],[86,22,2],[90,40,1.2],[78,8,1]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e0faff" stroke-width=".6" opacity=".6"/>`).join('')}
+   ${[0,1,2,3].map(i=>`<path d="M${i*28} 0L${i*28+14} 0L${i*28+36} 100L${i*28+22} 100Z" fill="#fff" opacity=".06"/>`).join('')}
+   <path d="M0 92Q50 86 100 92V100H0Z" fill="#e8d4a0" opacity=".45"/>${saMir(`<path d="M6 100Q2 84 8 70Q12 84 10 100" fill="#2a8a5a"/>`)}
+   ${[...Array(7)].map((_,i)=>`<path d="${saTp([64+i*.6,22+i*10,74+i,20+i*10,82+i,24+i*10,88,30+i*10],8,1.4,10)}" fill="${i%2?'#ff9a6a':'#ffc08a'}" ${saO('#a8401a',.6)}/>`).join('')}
+   <path d="${neck}" fill="url(#${p}M)" ${saO('#0a3a4a',1)}/>${[62,70,78,86,94].map(y=>`<path d="M${44+(y-60)*.05} ${y}Q58 ${y+3} ${72} ${y-1}" stroke="#0a5a6a" stroke-width=".8" fill="none"/>`).join('')}
+   <path d="M46 62C40 70 40 82 44 92" stroke="#d8fff4" stroke-width="2" fill="none" opacity=".35"/>
+   <path d="${head}" fill="url(#${p}K)" ${saO('#0a3a4a',1)}/>${saSh(p,head)}
+   ${[[52,24],[58,24],[64,30],[48,40],[56,44]].map(([x,y])=>`<path d="M${x-2.4} ${y}A2.4 2.4 0 0 1 ${x+2.4} ${y}" stroke="#1a7a7a" stroke-width=".7" fill="none"/>`).join('')}
+   ${saEye(p,56,33,3.6,2.8,-10,'r')}<path d="M50 28.5L60 29" stroke="#0a3a4a" stroke-width="1.5" stroke-linecap="round"/>
+   <ellipse cx="22" cy="50" rx="1" ry=".7" fill="#0a3a4a"/><path d="M20 55Q30 57 40 55" stroke="#0a3a4a" stroke-width=".9" fill="none"/>
+   <path d="M56 17L52 4L64 15Z" fill="url(#${p}K)" ${saO('#0a3a4a',.8)}/><path d="${saTp([62,17,63,10,66,5,70,2],4,.8)}" fill="url(#${p}N)" ${saO('#5a4428',.6)}/>`+saEnd(p)},
+ 21: p=>{const body='M50 20C70 20 82 34 82 54C82 76 68 94 50 96C32 94 18 76 18 54C18 34 30 20 50 20Z';
+   return saDefs(p,{bg:['#4a2a9a','#180a48','#04020e'],sk:['#9a7ae8','#5a3ab0','#1a0c4a'],eye:['#fff6a0','#ff9a00'],glow:'#c8a8ff'})+
+   `${saSt([[8,10],[18,24,.6],[90,12],[84,30,.6],[6,52,.6],[94,60,.6],[12,84,.7],[90,88,.7]],'#fff4c0')}
+   <path d="M86 16a8 8 0 1 0 6 13a6.4 6.4 0 1 1 -6 -13Z" fill="#ffe8a0"/>
+   <path d="M2 82Q30 72 50 80Q70 72 98 82V100H2Z" fill="#2a1a0a"/><path d="M2 82Q30 72 50 80Q70 72 98 82" stroke="#5a3a1a" stroke-width="2" fill="none"/>
+   ${saMir(`<path d="M22 50C10 58 8 76 14 92L30 86C24 74 24 62 26 54Z" fill="url(#${p}M)" ${saO('#1a0c4a',.8)}/>${[60,68,76,84].map(y=>`<path d="M${14+(y-60)*.05} ${y}Q20 ${y+3} ${26} ${y-1}" stroke="#2a1a6a" stroke-width=".8" fill="none"/>`).join('')}`)}
+   <path d="${body}" fill="url(#${p}K)" ${saO('#1a0c4a',1)}/>${saSh(p,body)}
+   <path d="M34 62C34 52 66 52 66 62C66 80 58 90 50 92C42 90 34 80 34 62Z" fill="#c8b0ff" opacity=".5"/>${saSt([[44,66,.9],[54,70,.8],[48,76,.9],[58,80,.7],[42,82,.7],[50,86,.8],[56,62,.7]],'#fff',1)}
+   ${[[40,68],[50,72],[60,68],[45,80],[55,80]].map(([x,y])=>`<path d="M${x-3.4} ${y}Q${x} ${y+3} ${x+3.4} ${y}" stroke="#3a2a8a" stroke-width=".8" fill="none"/>`).join('')}
+   ${saMir(`<path d="M30 26L22 8L40 22Z" fill="url(#${p}K)" ${saO('#1a0c4a',.9)}/>`)}
+   ${saMir(`<circle cx="37" cy="44" r="11" fill="#2a1a6a" ${saO('#1a0c4a',.8)}/><circle cx="37" cy="44" r="9" fill="#e8dcff"/>`+saEye(p,37,44,7,7,0,'')+`<circle cx="37" cy="44" r="3.4" fill="#100404"/><path d="M37 41.4L37.8 43.2L39.6 44L37.8 44.8L37 46.6L36.2 44.8L34.4 44L36.2 43.2Z" fill="#fff6a0"/>`)}
+   <path d="M46 50L54 50L50 58Z" fill="url(#${p}A)" ${saO('#6a3e04',.7)}/>
+   ${saMir(`<path d="M8 82L20 82L22 86" stroke="url(#${p}A)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`)}`+saEnd(p)},
+ 23: p=>{const cara='M50 40C64 40 72 50 72 62C72 74 62 82 50 82C38 82 28 74 28 62C28 50 36 40 50 40Z',
+   arm=`<path d="${saTp([34,66,24,62,18,54,16,44],6,4.4,8)}" fill="url(#${p}M)" ${saO('#3a1a04',.8)}/><path d="M8 40C2 30 6 20 14 18C22 18 24 26 20 32L14 30L18 38C16 42 12 44 8 40Z" fill="url(#${p}K)" ${saO('#3a1a04',.9)}/><path d="M9 26Q12 21 16 21" stroke="#fff" stroke-width="1" opacity=".4" fill="none"/>`;
+   return saDefs(p,{bg:['#8a4a9a','#2e1240','#0a0410'],sk:['#ffb05a','#c0501a','#3a1004'],eye:['#ff4a4a','#8a0000'],glow:'#ffd86a'})+
+   `<circle cx="22" cy="22" r="9" fill="#ffe8b0" opacity=".85"/>${saSt([[70,8],[86,16,.6],[10,46,.6],[92,52,.6]],"#fff4c0")}<path d="M0 80Q20 70 40 78T80 74T100 76V100H0Z" fill="#7a3a1a"/><path d="M0 90Q30 84 60 90T100 88V100H0Z" fill="#5a2a12"/>
+   <path d="M50 76C80 74 92 50 84 26C80 14 68 8 60 12" stroke="#4a1a04" stroke-width="10.4" fill="none" stroke-linecap="round"/><path d="M50 76C80 74 92 50 84 26C80 14 68 8 60 12" stroke="url(#${p}M)" stroke-width="8" fill="none" stroke-linecap="round"/>
+   ${[0,1,2,3,4,5].map(i=>{const t=.12+i*.15,x=(1-t)**3*50+3*(1-t)**2*t*80+3*(1-t)*t*t*92+t**3*84,y=(1-t)**3*76+3*(1-t)**2*t*74+3*(1-t)*t*t*50+t**3*26;return`<circle cx="${saF(x)}" cy="${saF(y)}" r="1" fill="#4a1a04"/>`}).join('')}
+   <path d="M60 12C54 10 48 14 48 20C52 18 56 18 58 20Z" fill="url(#${p}N)" ${saO('#3a1a04',.7)}/><circle cx="48" cy="20" r="4" fill="url(#${p}W)"/>
+   ${saMir(arm)}
+   ${saMir([0,1,2].map(i=>`<path d="${saTp([32,72+i*4,24,74+i*5,16,80+i*5,10,90+i*2],3.4,1.4,8)}" fill="url(#${p}M)" ${saO('#3a1a04',.5)}/>`).join(''))}
+   <path d="${cara}" fill="url(#${p}K)" ${saO('#3a1a04',1)}/>${saSh(p,cara)}
+   ${[64,70,76].map(y=>`<path d="M${32+(y-60)*.4} ${y}Q50 ${y+3} ${68-(y-60)*.4} ${y}" stroke="#8a3a0a" stroke-width=".9" fill="none"/>`).join('')}
+   ${saMir(saEye(p,43,52,2.6,2.2,0,'n')+`<circle cx="37" cy="48" r="1.4" fill="#ff4a4a"/>`)}
+   ${saMir(`<path d="M44.5 57Q46 60 48 63L49 59Z" fill="url(#${p}N)" ${saO('#3a1004',.6)}/>`)}<path d="M38 50L46 53M62 50L54 53" stroke="#3a1004" stroke-width="1.4" stroke-linecap="round"/>`+saEnd(p)},
+};
 MYB.forEach(([n,f],i)=>{const k=BOXR.length;BOXR.push([n,'#000','#fff','point','big','nose','plain']);BART[k]=()=>f('mb'+k);TIER['b:'+k]='legend'});
+/* الرسومات الجديدة لصناديق الفوز بتاخد مكان القديمة بنفس الرقم (اللي معاه الأفاتار بيفضل معاه) */
+for(const k in BXN)BART[k]=()=>BXN[k]('bx'+k);
+/* المومياء اتشالت (فكرتها شبه وحش الأسبوع «منخت») ومكانها الجارجويل، وبعدها 12 أفاتار لمواسم 2027 */
+MYS.splice(11,1,...MYS2);
 const SART=MYS.map(([n,f],i)=>()=>f('ms'+i));MYS.forEach((_,i)=>TIER['s:'+i]='season');
