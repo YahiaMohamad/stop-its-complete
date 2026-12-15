@@ -46,7 +46,8 @@ function buyCard(k){const c=CARDS[k];if(P.coins<c[3])return toast('محتاج '+
 const dictCats=()=>CATS.filter(c=>c.d&&catOn(c)).map(c=>c.id);
 const WFC=new Map();const wordsFor=(c,L)=>{const d=catOf(c).d||catOf(c).b;if(!d||!D[d])return[];const k=d+'|'+L+'|'+D[d].length;let r=WFC.get(k);if(!r){r=D[d].split('،').filter(w=>starts(w,L)||(SECD.has(d)&&secStarts(w,L)));WFC.set(k,r)}return r.slice()};
 function pickQ(L,avoid){let cs=dictCats().filter(c=>c!==avoid&&wordsFor(c,L).length>=3);if(!cs.length)return null;const nr=cs.filter(c=>!qRecent(c,L));return freshPick(nr.length?nr:cs,c=>wC(c)*wQ(c,L))}
-function goodLetter(min=12){const ok=LETTERS.filter(l=>!HARD.includes(l)&&dictCats().filter(c=>wordsFor(c,l).length>=2).length>=min);return freshPick(ok.length?ok:LETTERS.filter(l=>!HARD.includes(l)),wL)}
+/* not: حرف ممنوع (عشان الحرف الجديد ميبقاش هو نفس اللي قبله) */
+function goodLetter(min=12,not){const ok=LETTERS.filter(l=>l!==not&&!HARD.includes(l)&&dictCats().filter(c=>wordsFor(c,l).length>=2).length>=min);return freshPick(ok.length?ok:LETTERS.filter(l=>l!==not&&!HARD.includes(l)),wL)}
 
 /* ====== محرك السؤال السريع ====== */
 let QQ=null;

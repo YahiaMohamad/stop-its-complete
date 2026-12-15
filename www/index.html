@@ -1868,7 +1868,7 @@ html.fs2 #bnav button b{font-size:9.5px}html.fs3 #bnav button b{font-size:8.6px;
 .wdkb:not(.kbs) .wdk.wide.ok,.wdkb:not(.kbs) .wdk.ok{background:var(--yel)!important;color:#3a2600!important;box-shadow:0 2px 0 #c98f00!important}
 .wdkb:not(.kbs) .wdk.g,.wdkb:not(.kbs) .wdk.y,.wdkb:not(.kbs) .wdk.r{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 2px 0 rgba(0,0,0,.25)!important}
 /* ⌨️ كيبورد اللعبة الثابت */
-#gkb{position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:560px;margin:0 auto;padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 10px);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#gkb{position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:560px;margin:0 auto;padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 10px);touch-action:none;-webkit-user-select:none;user-select:none}
 #gkb[hidden]{display:none}#gkb .wdkb{margin:0}
 #gkb .wdk.wide.ok,.wdbot .wdk.wide.ok{display:flex;align-items:center;justify-content:center;gap:6px}
 .wdbot .wdkr4 .wdk.wide.ok{flex:1;max-width:none}
@@ -1876,7 +1876,7 @@ body.gkon{padding-bottom:calc(var(--gkh,250px) + 8px)}
 body.gkon #toast{bottom:calc(var(--gkh,250px) + 12px)}body.gkon #fbb{display:none}
 body.gkon #bnav{display:none}
 .wdpv{animation:none!important}.wdk{touch-action:manipulation}.wdk:active{filter:brightness(.88);transform:translateY(1px)}.wdpv[hidden]{display:none}
-#gkb .wdk{transition:none}
+#gkb .wdk{transition:none;max-width:none;touch-action:none}#gkb .wdkr{gap:5px}#gkb .wdk.dn{transform:translateY(3px);box-shadow:0 1px 0 #cfc4b0;filter:brightness(.93)}#gkb .wdk.ok.dn{box-shadow:0 1px 0 #b07800}
 .rinfo{margin:8px 0 0;padding:0 18px 0 0;display:grid;gap:4px}.rinfo li{line-height:1.5}
 .wdt.n .wdb{background:linear-gradient(160deg,#9ca3af,#6b7280);box-shadow:0 4px 0 #4b5563;color:#fff}
 /* فقاعة الملاحظات مبتغطيش على زراير الغرفة ولوحة إكس أو ونتيجة الماتش */body[data-scr=lobby] #fbb,body[data-scr=clobby] #fbb,body[data-scr=gxplay] #fbb,body[data-scr=dufin] #fbb,body[data-scr=final] #fbb{display:none}
@@ -3196,7 +3196,8 @@ function buyCard(k){const c=CARDS[k];if(P.coins<c[3])return toast('محتاج '+
 const dictCats=()=>CATS.filter(c=>c.d&&catOn(c)).map(c=>c.id);
 const WFC=new Map();const wordsFor=(c,L)=>{const d=catOf(c).d||catOf(c).b;if(!d||!D[d])return[];const k=d+'|'+L+'|'+D[d].length;let r=WFC.get(k);if(!r){r=D[d].split('،').filter(w=>starts(w,L)||(SECD.has(d)&&secStarts(w,L)));WFC.set(k,r)}return r.slice()};
 function pickQ(L,avoid){let cs=dictCats().filter(c=>c!==avoid&&wordsFor(c,L).length>=3);if(!cs.length)return null;const nr=cs.filter(c=>!qRecent(c,L));return freshPick(nr.length?nr:cs,c=>wC(c)*wQ(c,L))}
-function goodLetter(min=12){const ok=LETTERS.filter(l=>!HARD.includes(l)&&dictCats().filter(c=>wordsFor(c,l).length>=2).length>=min);return freshPick(ok.length?ok:LETTERS.filter(l=>!HARD.includes(l)),wL)}
+/* not: حرف ممنوع (عشان الحرف الجديد ميبقاش هو نفس اللي قبله) */
+function goodLetter(min=12,not){const ok=LETTERS.filter(l=>l!==not&&!HARD.includes(l)&&dictCats().filter(c=>wordsFor(c,l).length>=2).length>=min);return freshPick(ok.length?ok:LETTERS.filter(l=>l!==not&&!HARD.includes(l)),wL)}
 
 /* ====== محرك السؤال السريع ====== */
 let QQ=null;
@@ -3350,15 +3351,16 @@ function chain(){CH={chain:0,score:0,lives:3,L:goodLetter(10),words:[],cat:null}
   <p class="mute">مثال: <b>سمك</b> ← <b>كرسي</b> ← <b>يوسف</b> ← <b>فراولة</b>…</p><p>عندك ❤️❤️❤️ وكل كلمة ليها 15 ثانية. كل ما السلسلة تطول النقط بتزيد.</p>
   <p class="small mute">أطول سلسلة ليك: ${(P.st||{}).chainBest||0}</p>${hubHTML('chain','chgo',SOLOSVG+'ابدأ لوحدك','chnt')}</div>`,'chain');}
 function chNext(note){
-  let cat=pickQ(CH.L,CH.cat);if(!cat){CH.L=goodLetter(8);cat=pickQ(CH.L);note='الحرف صعب، اتغير لـ«'+showL(CH.L)+'»'}CH.cat=cat;
+  let cat=pickQ(CH.L,CH.cat);if(!cat){CH.L=goodLetter(8,CH.L);cat=pickQ(CH.L);note='الحرف صعب، اتغير لـ«'+showL(CH.L)+'»'}CH.cat=cat;
   const top=`<div class="card" style="padding:10px"><div class="row sp"><b>🔗 ${CH.chain}</b><span>${'❤️'.repeat(CH.lives)}${'🖤'.repeat(3-CH.lives)}</span><b>${CH.score} نقطة</b></div>
    ${CH.words.length?`<div class="trail">${CH.words.slice(-6).map(w=>`<span>${esc(w)}</span>`).join('<i>←</i>')}</div>`:''}${note?`<div class="small mute">${note}</div>`:''}</div>`;
-  quickQ({L:CH.L,cat,time:15,nt:CH.nt,top,swap:()=>{CH.L=goodLetter(10);chNext('حرف جديد 🔄')},done:r=>{
+  quickQ({L:CH.L,cat,time:15,nt:CH.nt,top,swap:()=>{CH.L=goodLetter(10,CH.L);chNext('حرف جديد 🔄')},done:r=>{
     if(r.ok){CH.chain++;CH.score+=(10+CH.chain*2)*(r.dbl?2:1);CH.words.push(r.a);const nl=lastLetter(r.a);let msg='';
-      if(nl&&!HARD.includes(nl)||nl&&pickQ(nl)){CH.L=nl}else{CH.L=goodLetter(10);msg='آخر حرف صعب، كمّل بـ«'+showL(CH.L)+'»'}FX=setTimeout(()=>chNext(msg),300)}
-    else{if(invN('shield')>0&&!CH.shUsed){CH.shUsed=1;P.inv.shield--;save();toast('🛡 درع السلسلة حماك! متخسرتش روح')}else CH.lives--;if(CH.lives<=0)return chEnd();FX=setTimeout(()=>chNext((r.timeout?'⏰ الوقت خلص':'❌ «'+esc(r.a||'')+'» مش صح')+sugTxt(r)+' · جرب خانة تانية'),300)}}});
+      /* مفيش حرف بيتكرر ورا بعض: لو الكلمة آخرها نفس أولها بنجيب حرف تاني */
+      if(nl&&nl!==CH.L&&(!HARD.includes(nl)||pickQ(nl))){CH.L=nl}else{const was=CH.L;CH.L=goodLetter(10,was);msg=nl===was?'آخر حرف هو نفس الحرف، كمّل بـ«'+showL(CH.L)+'»':'آخر حرف صعب، كمّل بـ«'+showL(CH.L)+'»'}FX=setTimeout(()=>chNext(msg),300)}
+    else{if(invN('shield')>0&&!CH.shUsed){CH.shUsed=1;P.inv.shield--;save();toast('🛡 درع السلسلة حماك! متخسرتش روح')}else CH.lives--;if(CH.lives<=0)return chEnd();/* حرف جديد بعد الغلط، عشان الإجابة النموذجية اللي ظهرت متنفعش في السؤال اللي بعده */CH.L=goodLetter(10,CH.L);FX=setTimeout(()=>chNext((r.timeout?'⏰ الوقت خلص':'❌ «'+esc(r.a||'')+'» مش صح')+sugTxt(r)+' · كمّل بحرف «'+showL(CH.L)+'»'),300)}}});
 }
-function botChain(diff){const acc=DIFF[diff][1];let L=goodLetter(10),lives=3,ch=0,sc=0,cat=null;for(let g=0;g<60&&lives>0&&ch<40;g++){const c=pickQ(L,cat);if(!c){L=goodLetter(10);continue}cat=c;if(Math.random()<acc){const ws=wordsFor(c,L);if(!ws.length){lives--;continue}const w=rnd(ws.slice(0,40));ch++;sc+=10+ch*2;const nl=lastLetter(w);L=nl&&pickQ(nl)?nl:goodLetter(10)}else lives--}return{chain:ch,score:sc}}
+function botChain(diff){const acc=DIFF[diff][1];let L=goodLetter(10),lives=3,ch=0,sc=0,cat=null;for(let g=0;g<60&&lives>0&&ch<40;g++){const c=pickQ(L,cat);if(!c){L=goodLetter(10,L);continue}cat=c;if(Math.random()<acc){const ws=wordsFor(c,L);if(!ws.length){lives--;L=goodLetter(10,L);continue}const w=rnd(ws.slice(0,40));ch++;sc+=10+ch*2;const nl=lastLetter(w);L=nl&&nl!==L&&pickQ(nl)?nl:goodLetter(10,L)}else{lives--;L=goodLetter(10,L)}}return{chain:ch,score:sc}}
 function chCompare(rows,meI){const ord=rows.map((r,i)=>({...r,i})).sort((a,b)=>b.chain-a.chain||b.score-a.score),won=ord[0].i===meI&&(ord.length<2||ord[0].chain>ord[1].chain||ord[0].score>ord[1].score);
   return{won,html:`<div class="card" style="margin-top:10px"><h3 style="color:${won?'var(--ok)':'var(--red)'}">${won?'🏆 سلسلتك أطول! كسبت':ord[0].chain===(rows[meI]||{}).chain&&ord[0].score===(rows[meI]||{}).score?'تعادل':'سلسلة خصمك أطول'}</h3><ol class="lb" style="text-align:start">${ord.map((r,k)=>`<li class="${r.i===meI?'me':''}"><span class="n">${k+1}</span>${r.i===meI||r.me?avHTML(P,'s'):`<span class="av s">${avP(r)}</span>`}<b style="flex:1">${esc(r.name)}</b><b>🔗 ${r.chain}</b><span class="small mute">${r.score}</span></li>`).join('')}</ol></div>`}}
 function chParEnd(){markPlayed();bump('chainGames');maxSt('chainBest',CH.chain);const c=Math.round(CH.score/10);addCoins(c);P.xp+=CH.score;save();checkAch();const me={name:P.name,avatar:P.avatar,id:P.id,me:true,chain:CH.chain,score:CH.score};CH.par.mine=me;
@@ -6545,14 +6547,19 @@ function gkEnter(t){const ev=new KeyboardEvent('keydown',{key:'Enter',code:'Ente
   const b=t.parentElement&&t.parentElement.querySelector('button[data-act]');if(b)b.click()}
 function gkType(c){const t=gkTarget();if(!t||t.readOnly)return;if(document.activeElement!==t)try{t.focus({preventScroll:true})}catch(e){}
   if(c==='del')gkBack(t);else if(c==='ok')gkEnter(t);else gkIns(t,c==='sp'?' ':c);if(c!=='ok')gkReveal(t)}
+/* أقرب زرار لمكان الصباع: الضغطة في الفراغ بين الزراير أو على طرف الشاشة بتروح للزرار اللي جنبها، زي كيبورد الموبايل */
+function gkKeyAt(el,x,y){let best=null,bd=1e9;for(const k of el.querySelectorAll('[data-gk]')){const r=k.getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),d=dx*dx+dy*dy*2.2;if(d<bd){bd=d;best=k}if(!d)break}return bd<=34*34?best:null}
 function gkBind(el){
-  /* الزرار مياخدش الفوكس من الخانة، والحرف بيتكتب أول ما الصباع يترفع (زي كيبورد الموبايل)، وكل صباع لوحده فالكتابة بصباعين سريعة */
-  const down=new Map();
-  el.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-gk]');e.preventDefault();if(!b)return;down.set(e.pointerId,b);
+  /* الزرار مياخدش الفوكس من الخانة. الحرف بيتكتب لما الصباع يترفع، ولو الصباع اتزحلق لزرار جنبه بيتكتب اللي اترفع عليه (زي كيبورد الموبايل)،
+     ومفيش ضغطة بتضيع. كل صباع لوحده فالكتابة بصباعين سريعة */
+  const down=new Map(),dn=(b,on)=>b&&b.classList.toggle('dn',on);
+  el.addEventListener('pointerdown',e=>{e.preventDefault();const b=gkKeyAt(el,e.clientX,e.clientY);if(!b)return;
+    const old=down.get(e.pointerId);if(old)dn(old,false);down.set(e.pointerId,b);dn(b,true);try{el.setPointerCapture(e.pointerId)}catch(x){}
     if(b.dataset.gk==='del'){gkType('del');clearTimeout(GKDEL);const rep=()=>{gkType('del');GKDEL=setTimeout(rep,60)};GKDEL=setTimeout(rep,380)}});
-  el.addEventListener('pointerup',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);if(!b||b.dataset.gk==='del'||(WDLPS&&WDLPS.k===b))return;
-    const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.closest('[data-gk]')!==b&&!b.contains(t))return;gkType(b.dataset.gk)});
-  el.addEventListener('pointercancel',e=>{down.delete(e.pointerId);clearTimeout(GKDEL)});
+  el.addEventListener('pointermove',e=>{const b=down.get(e.pointerId);if(!b||b.dataset.gk==='del'||WDLPS)return;const k=gkKeyAt(el,e.clientX,e.clientY);if(k&&k!==b&&k.dataset.gk!=='del'){dn(b,false);dn(k,true);down.set(e.pointerId,k)}});
+  el.addEventListener('pointerup',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);dn(b,false);if(!b||b.dataset.gk==='del'||WDLPS)return;gkType(b.dataset.gk)});
+  /* لو الموبايل لغى اللمسة (مثلاً اتحسبت سحبة) بنكتب الحرف برضه بدل ما يضيع */
+  el.addEventListener('pointercancel',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);dn(b,false);if(b&&b.dataset.gk!=='del'&&b.dataset.gk!=='ok'&&!WDLPS)gkType(b.dataset.gk)});
   el.addEventListener('mousedown',e=>e.preventDefault());
   el.addEventListener('contextmenu',e=>e.preventDefault())}
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS)){GKT=t;requestAnimationFrame(()=>gkReveal(t))}gkSoon()});

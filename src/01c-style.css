@@ -611,7 +611,7 @@ html.fs2 #bnav button b{font-size:9.5px}html.fs3 #bnav button b{font-size:8.6px;
 .wdkb:not(.kbs) .wdk.wide.ok,.wdkb:not(.kbs) .wdk.ok{background:var(--yel)!important;color:#3a2600!important;box-shadow:0 2px 0 #c98f00!important}
 .wdkb:not(.kbs) .wdk.g,.wdkb:not(.kbs) .wdk.y,.wdkb:not(.kbs) .wdk.r{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 2px 0 rgba(0,0,0,.25)!important}
 /* ⌨️ كيبورد اللعبة الثابت */
-#gkb{position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:560px;margin:0 auto;padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 10px);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#gkb{position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:560px;margin:0 auto;padding:4px 4px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 10px);touch-action:none;-webkit-user-select:none;user-select:none}
 #gkb[hidden]{display:none}#gkb .wdkb{margin:0}
 #gkb .wdk.wide.ok,.wdbot .wdk.wide.ok{display:flex;align-items:center;justify-content:center;gap:6px}
 .wdbot .wdkr4 .wdk.wide.ok{flex:1;max-width:none}
@@ -619,7 +619,7 @@ body.gkon{padding-bottom:calc(var(--gkh,250px) + 8px)}
 body.gkon #toast{bottom:calc(var(--gkh,250px) + 12px)}body.gkon #fbb{display:none}
 body.gkon #bnav{display:none}
 .wdpv{animation:none!important}.wdk{touch-action:manipulation}.wdk:active{filter:brightness(.88);transform:translateY(1px)}.wdpv[hidden]{display:none}
-#gkb .wdk{transition:none}
+#gkb .wdk{transition:none;max-width:none;touch-action:none}#gkb .wdkr{gap:5px}#gkb .wdk.dn{transform:translateY(3px);box-shadow:0 1px 0 #cfc4b0;filter:brightness(.93)}#gkb .wdk.ok.dn{box-shadow:0 1px 0 #b07800}
 .rinfo{margin:8px 0 0;padding:0 18px 0 0;display:grid;gap:4px}.rinfo li{line-height:1.5}
 .wdt.n .wdb{background:linear-gradient(160deg,#9ca3af,#6b7280);box-shadow:0 4px 0 #4b5563;color:#fff}
 /* فقاعة الملاحظات مبتغطيش على زراير الغرفة ولوحة إكس أو ونتيجة الماتش */body[data-scr=lobby] #fbb,body[data-scr=clobby] #fbb,body[data-scr=gxplay] #fbb,body[data-scr=dufin] #fbb,body[data-scr=final] #fbb{display:none}
