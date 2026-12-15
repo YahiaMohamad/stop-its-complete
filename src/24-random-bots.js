@@ -204,5 +204,5 @@ function pgHead(name){try{if(PGNO.has(name))return;const m=app();let el=m.firstE
   el.replaceWith(d);if(sub)sub.remove()}catch(e){}}
 
 /* ====== 🧭 الشريط السفلي ====== */
-const BNAV=[['home','🏠','الرئيسية',['home']],['playhub','🎮','العب',['playhub','lochub']],['cages','🎒','مجموعتي',['cages','boxes','frames']],['avatars','🛍','المتجر',['avatars']],['clan','🛡','العشيرة',['clan']],['profile','👤','حسابي',['l','profile']],['settings','⚙️','الإعدادات',['settings','themes','backup']]];
+const BNAV=[['home','🏠','الرئيسية',['home']],['playhub','🎮','العب',['playhub','lochub']],['cages','🎒','مجموعتي',['cages','boxes','frames']],['avatars','🛍','المتجر',['avatars']],['friends','👥','أصدقائي',['friends']],['profile','👤','حسابي',['l','profile']],['settings','⚙️','الإعدادات',['settings','themes','backup']]];
 const BNSHOW=new Set(['home','playhub','avatars','clan','l','profile','s','board','achs','settings','themes','nb','cages','boxes','season','genie','rules','help','tutlist','friends','road','backup','rights','frames','lochub']);
