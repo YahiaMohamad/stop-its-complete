@@ -3161,7 +3161,7 @@ function avatarsHTML(){
   ${(P.lav||[]).length?shopSec('🛣 أفاتارات المستويات','حصرية',pick(P.lav)):''}
   ${(P.bav||[]).length?shopSec('🎁 أفاتارات الصناديق','حصرية',pick(P.bav)):''}
   ${(P.sav||[]).length?shopSec('🏆 أفاتارات المواسم','حصرية',pick(P.sav,'t-season','28px')):''}
-  ${(()=>{const L=seasonPast().filter(([a])=>!(P.sav||[]).includes(a));return L.length?shopSec('🏆 أفاتارات مواسم فاتت','موسمها خلص ومحدش هيكسبها تاني، بس تقدر تشتريها من هنا',`<div class="sgrid">${L.map(([a,n])=>`<button type="button" class="sitem t-m" data-act="buysav" data-arg="${a}"><span class="stier">موسم فات</span><div class="spv"><span class="av l t-season">${avIn(a)}</span></div><b class="sname">${esc(n)}</b><span class="sbtn"><i class="gem"></i>${SZBUY.toLocaleString('en')}</span></button>`).join('')}</div>`):''})()}
+  ${(()=>{const L=seasonPast().slice().reverse();return L.length?shopSec('🏆 أفاتارات مواسم فاتت','موسمها خلص ومحدش هيكسبها تاني من الموسم. اللي كسبته بيبقى معاك، والباقي تقدر تشتريه',`<div class="sgrid">${L.map(([a,n])=>{const own=(P.sav||[]).includes(a),on=P.avatar===a&&!P.photo;return`<button type="button" class="sitem t-m${own?' own':''}" data-act="buysav" data-arg="${a}"><span class="stier">${own?'معاك ✓':'موسم فات'}</span><div class="spv"><span class="av l t-season">${avIn(a)}</span></div><b class="sname">${esc(n)}</b><span class="sbtn">${on?'✓ لابسه':own?'استخدمه':`<i class="gem"></i>${SZBUY.toLocaleString('en')}`}</span></button>`}).join('')}</div>`):''})()}
   ${AVG.map(([g,list])=>shopSec(g,'مجانًا',`<div class="avs avd">${list.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}">${a}</button>`).join('')}</div>`)).join('')}`);
 }
 function achs(){
@@ -3527,7 +3527,14 @@ const seasonNo=id=>{id=id||seasonId();const y=+id.slice(0,4),m=+id.slice(5,7);re
 const seasonAv=()=>{const L=seasonAvs(),n=Math.max(0,seasonNo());return L[n%L.length]};
 /* أفاتارات المواسم اللي فاتت (محدش يقدر يكسبها تاني من الموسم) */
 const seasonPast=()=>{const L=seasonAvs(),n=Math.max(0,seasonNo());return n>=L.length?[]:L.slice(0,n)};
-function seasonInit(){const id=seasonId();if(!P.season||P.season.id!==id){P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}
+/* لما الموسم يخلص: بنسجّله، ولو كنت مكمّل الموسم أو مستلم الأفاتار بنضيفه لأفاتاراتك تلقائيًا (قبل كده كان بيضيع ويروح المتجر بسعر) */
+function seasonInit(){const id=seasonId();P.sav=P.sav||[];
+  /* مرة واحدة: الموسم اللي فات (السلطعون) مكانش اتسجّل، فبنرجّعه للي كان مكمّل المواسم (مستوى 20 أو أكتر) */
+  if(!P.mig1216){P.mig1216=1;if(lvl(P.xp).n>=20&&!P.sav.includes('s:10')){P.sav.push('s:10');P.szNew='s:10'}save()}
+  if(!P.season||P.season.id!==id){if(P.season&&P.season.id){const old=P.season,pts=sPts(),L=seasonAvs(),n=seasonNo(old.id),av=n>=0&&n<L.length?L[n]:null;
+      P.szh=(P.szh||[]).concat({id:old.id,pts}).slice(-24);if(av&&((old.got||[]).includes(9)||pts>=100)&&!P.sav.includes(av[0])){P.sav.push(av[0]);P.szNew=av[0]}}
+    P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}
+  if(P.szNew&&typeof SCR!=='undefined'){const a=P.szNew;P.szNew=0;save();const nm=(seasonAvs().find(x=>x[0]===a)||[])[1];if(nm)setTimeout(()=>toast('🏆 '+nm+' اتضاف لأفاتاراتك'),1200)}
   /* تحدي جديد اتضاف في نص الموسم: بيبدأ من دلوقتي */const b=P.season.base=P.season.base||{};let ch=0;SEASON_T.forEach(([k])=>{if(b[k]==null){b[k]=stat(k);ch=1}});if(ch)save()}
 const sProg=([k,n])=>Math.min(n,Math.max(0,stat(k)-((P.season.base||{})[k]||0)));
 const sPts=()=>Math.min(100,SEASON_T.filter(t=>sProg(t)>=t[1]).length*10);
@@ -7652,6 +7659,8 @@ const baMir=s=>s+`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
 const baF=n=>(+n).toFixed(1);
 /* عين بتنور. k: s=شق طولي h=شق عرضي r=مدورة n=من غير بؤبؤ */
 function baEye(p,x,y,rx,ry,rot,dead,k){
+  /* العيون الصغيرة (زي عيون العنكبوت الجانبية) لما الوحش يتهزم بتتقفل نقطة غامقة بدل X، عشان الـX متطلعش برا الراس */
+  if(dead&&Math.min(rx,ry)<4)return`<ellipse cx="${baF(x)}" cy="${baF(y)}" rx="${baF(rx*.7)}" ry="${baF(Math.max(.8,ry*.35))}" fill="#1a1a1a" opacity=".8"/>`;
   if(dead)return`<path d="M${baF(x-rx*.7)} ${baF(y-ry*.8)}L${baF(x+rx*.7)} ${baF(y+ry*.8)}M${baF(x+rx*.7)} ${baF(y-ry*.8)}L${baF(x-rx*.7)} ${baF(y+ry*.8)}" stroke="#e8e8e8" stroke-width="${baF(Math.max(2.2,Math.min(rx,ry)*.5))}" stroke-linecap="round" opacity=".8"/>`;
   const m=Math.min(rx,ry);
   return`<g transform="rotate(${rot} ${x} ${y})"><ellipse class="bsgl" cx="${x}" cy="${y}" rx="${baF(rx*2.3)}" ry="${baF(ry*2.3)}" fill="url(#${p}a)"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${p}e)"/>`+
@@ -7765,7 +7774,7 @@ const BOSSART=[
   <ellipse cx="82" cy="40" rx="16" ry="8" fill="#fff" opacity=".15"/>
   <ellipse cx="100" cy="120" rx="30" ry="24" fill="url(#${p}b)" stroke="${C.d}" stroke-width="2.4"/>
   <path d="M74 112C80 100 120 100 126 112" stroke="${C.d}" stroke-width="2" fill="none" opacity=".5"/>
-  ${baMir(baEye(p,90,116,6.5,6.5,0,dead,'r')+baEye(p,82,104,3.4,3.4,0,dead,'n')+baEye(p,93,104,2.8,2.8,0,dead,'n')+baEye(p,80,124,2.2,2.2,0,dead,'n'))}
+  ${baMir(baEye(p,90,116,6.5,6.5,0,dead,'r')+baEye(p,84,107,3.4,3.4,0,dead,'n')+baEye(p,94,104.5,2.8,2.8,0,dead,'n')+baEye(p,80,124,2.2,2.2,0,dead,'n'))}
   ${baMir(`<path d="M92 132C84 144 88 156 96 158C94 150 96 142 99 136Z" fill="url(#${p}k)" stroke="${C.d}" stroke-width="1.4"/><path d="M95 157l1 6" stroke="url(#${p}t)" stroke-width="2.4" stroke-linecap="round"/>`)}
   ${dead?'':`<path class="bsgl" d="M104 164c-3 5-3 8 0 9c3-1 3-4 0-9z" fill="${C.g}" filter="url(#${p}f)"/>`}`}},
 

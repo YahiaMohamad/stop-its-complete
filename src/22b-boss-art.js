@@ -16,6 +16,8 @@ const baMir=s=>s+`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
 const baF=n=>(+n).toFixed(1);
 /* عين بتنور. k: s=شق طولي h=شق عرضي r=مدورة n=من غير بؤبؤ */
 function baEye(p,x,y,rx,ry,rot,dead,k){
+  /* العيون الصغيرة (زي عيون العنكبوت الجانبية) لما الوحش يتهزم بتتقفل نقطة غامقة بدل X، عشان الـX متطلعش برا الراس */
+  if(dead&&Math.min(rx,ry)<4)return`<ellipse cx="${baF(x)}" cy="${baF(y)}" rx="${baF(rx*.7)}" ry="${baF(Math.max(.8,ry*.35))}" fill="#1a1a1a" opacity=".8"/>`;
   if(dead)return`<path d="M${baF(x-rx*.7)} ${baF(y-ry*.8)}L${baF(x+rx*.7)} ${baF(y+ry*.8)}M${baF(x+rx*.7)} ${baF(y-ry*.8)}L${baF(x-rx*.7)} ${baF(y+ry*.8)}" stroke="#e8e8e8" stroke-width="${baF(Math.max(2.2,Math.min(rx,ry)*.5))}" stroke-linecap="round" opacity=".8"/>`;
   const m=Math.min(rx,ry);
   return`<g transform="rotate(${rot} ${x} ${y})"><ellipse class="bsgl" cx="${x}" cy="${y}" rx="${baF(rx*2.3)}" ry="${baF(ry*2.3)}" fill="url(#${p}a)"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${p}e)"/>`+
@@ -129,7 +131,7 @@ const BOSSART=[
   <ellipse cx="82" cy="40" rx="16" ry="8" fill="#fff" opacity=".15"/>
   <ellipse cx="100" cy="120" rx="30" ry="24" fill="url(#${p}b)" stroke="${C.d}" stroke-width="2.4"/>
   <path d="M74 112C80 100 120 100 126 112" stroke="${C.d}" stroke-width="2" fill="none" opacity=".5"/>
-  ${baMir(baEye(p,90,116,6.5,6.5,0,dead,'r')+baEye(p,82,104,3.4,3.4,0,dead,'n')+baEye(p,93,104,2.8,2.8,0,dead,'n')+baEye(p,80,124,2.2,2.2,0,dead,'n'))}
+  ${baMir(baEye(p,90,116,6.5,6.5,0,dead,'r')+baEye(p,84,107,3.4,3.4,0,dead,'n')+baEye(p,94,104.5,2.8,2.8,0,dead,'n')+baEye(p,80,124,2.2,2.2,0,dead,'n'))}
   ${baMir(`<path d="M92 132C84 144 88 156 96 158C94 150 96 142 99 136Z" fill="url(#${p}k)" stroke="${C.d}" stroke-width="1.4"/><path d="M95 157l1 6" stroke="url(#${p}t)" stroke-width="2.4" stroke-linecap="round"/>`)}
   ${dead?'':`<path class="bsgl" d="M104 164c-3 5-3 8 0 9c3-1 3-4 0-9z" fill="${C.g}" filter="url(#${p}f)"/>`}`}},
 

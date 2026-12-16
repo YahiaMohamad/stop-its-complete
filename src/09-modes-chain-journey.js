@@ -184,7 +184,14 @@ const seasonNo=id=>{id=id||seasonId();const y=+id.slice(0,4),m=+id.slice(5,7);re
 const seasonAv=()=>{const L=seasonAvs(),n=Math.max(0,seasonNo());return L[n%L.length]};
 /* أفاتارات المواسم اللي فاتت (محدش يقدر يكسبها تاني من الموسم) */
 const seasonPast=()=>{const L=seasonAvs(),n=Math.max(0,seasonNo());return n>=L.length?[]:L.slice(0,n)};
-function seasonInit(){const id=seasonId();if(!P.season||P.season.id!==id){P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}
+/* لما الموسم يخلص: بنسجّله، ولو كنت مكمّل الموسم أو مستلم الأفاتار بنضيفه لأفاتاراتك تلقائيًا (قبل كده كان بيضيع ويروح المتجر بسعر) */
+function seasonInit(){const id=seasonId();P.sav=P.sav||[];
+  /* مرة واحدة: الموسم اللي فات (السلطعون) مكانش اتسجّل، فبنرجّعه للي كان مكمّل المواسم (مستوى 20 أو أكتر) */
+  if(!P.mig1216){P.mig1216=1;if(lvl(P.xp).n>=20&&!P.sav.includes('s:10')){P.sav.push('s:10');P.szNew='s:10'}save()}
+  if(!P.season||P.season.id!==id){if(P.season&&P.season.id){const old=P.season,pts=sPts(),L=seasonAvs(),n=seasonNo(old.id),av=n>=0&&n<L.length?L[n]:null;
+      P.szh=(P.szh||[]).concat({id:old.id,pts}).slice(-24);if(av&&((old.got||[]).includes(9)||pts>=100)&&!P.sav.includes(av[0])){P.sav.push(av[0]);P.szNew=av[0]}}
+    P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}
+  if(P.szNew&&typeof SCR!=='undefined'){const a=P.szNew;P.szNew=0;save();const nm=(seasonAvs().find(x=>x[0]===a)||[])[1];if(nm)setTimeout(()=>toast('🏆 '+nm+' اتضاف لأفاتاراتك'),1200)}
   /* تحدي جديد اتضاف في نص الموسم: بيبدأ من دلوقتي */const b=P.season.base=P.season.base||{};let ch=0;SEASON_T.forEach(([k])=>{if(b[k]==null){b[k]=stat(k);ch=1}});if(ch)save()}
 const sProg=([k,n])=>Math.min(n,Math.max(0,stat(k)-((P.season.base||{})[k]||0)));
 const sPts=()=>Math.min(100,SEASON_T.filter(t=>sProg(t)>=t[1]).length*10);
