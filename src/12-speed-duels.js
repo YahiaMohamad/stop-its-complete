@@ -124,7 +124,7 @@ function mil(){P.mil=P.mil||{};const n=milPlays(),left=milMax()-n;
   <div class="mrules"><span>🏳 تقدر تنسحب في أي وقت وتاخد فلوس آخر درجة</span><span>❌ لو غلطت أو الوقت خلص: <b>تخرج من غير فلوس</b></span><span>⏱ من 25 لـ35 ثانية لكل سؤال</span><span>🎯 مرتين في اليوم</span></div>
   <div class="ladder mlad">${MLAD.map((p,i)=>`<span class="${i===14?'top':''} ${[4,9].includes(i)?'safe':''}"><b>${i+1}</b>${p} 🪙</span>`).reverse().join('')}</div>
   ${left>0?`<p class="mute">فاضلك ${left} محاولة النهارده</p><button class="btn y w" data-act="milgo">ابدأ</button>`:`${cdRing('لحد المحاولات الجديدة',1)}${BOOSTCAP['milx']&&boostToday('milx')>=BOOSTCAP['milx']?`<p class="small mute" style="margin:10px 0 0">🔒 اشتريت المحاولة الزيادة بتاعة النهارده — ارجع بكرة</p>`:`<button class="ubuy" data-act="ubuy" data-arg="milx"><span>💰</span><b>العب محاولة زيادة دلوقتي</b><i class="gem"></i>800</button>`}`}<button class="btn g w" style="margin-top:10px" data-act="home">الرئيسية</button></div>`,'mil');document.body.classList.add('milth');}
-function milStart2(){P.mil=P.mil||{};if(milPlays()>=milMax())return;const t=P.mil[today()];P.mil[today()]={n:milPlays()+1,best:(t&&t.best)||0};ML={i:0,bank:0,life:{swap:1,hint:1,aud:1}};bump('milGames');save();milNext2()}
+function milStart2(){P.mil=P.mil||{};if(milPlays()>=milMax())return;const t=P.mil[today()];P.mil[today()]={n:milPlays()+1,best:(t&&t.best)||0};ML={i:0,bank:0,day:today(),life:{swap:1,hint:1,aud:1}};bump('milGames');save();milNext2()}
 function milNext2(q){const i=ML.i,lvl=q?q.lvl:milLevel2(i);q=q||milQ2(lvl);ML.q=q;
   const LVN={easy:'سهل',mid:'متوسط',hard:'صعب',hard2:'صعب جدًا',final:'السؤال الأخير 🔥'}[lvl];
   const top=`<div class="mlad mini2">${MLAD.map((p,j)=>`<span class="${j===i?'cur':j<i?'done':''}">${p>=1000?(p/1000)+'K':p}</span>`).join('')}</div>
@@ -132,17 +132,17 @@ function milNext2(q){const i=ML.i,lvl=q?q.lvl:milLevel2(i);q=q||milQ2(lvl);ML.q=
   const bottom=`<div class="card mlife"><div class="grid3"><button class="btn ${ML.life.swap?'b':'g'} sm" data-act="mlife" data-arg="swap" ${ML.life.swap?'':'disabled'}>🔄 بدّل</button><button class="btn ${ML.life.hint?'b':'g'} sm" data-act="mlife" data-arg="hint" ${ML.life.hint?'':'disabled'}>💡 تلميح</button><button class="btn ${ML.life.aud?'b':'g'} sm" data-act="mlife" data-arg="aud" ${ML.life.aud?'':'disabled'}>👥 الجمهور</button></div><div id="mlh"></div>
    <button class="btn g w" style="margin-top:10px" data-act="milquit">🏳 انسحب وخد ${ML.bank} عملة</button></div>`;
   quickQ({L:q.L,cat:q.c,time:MTIME[lvl],top,bottom,cards:false,done:r=>{
-    if(r.ok){ML.bank=MLAD[i];const t=P.mil[today()];t.best=Math.max(t.best||0,i+1);save();if(i===14)return milEnd2('win');ML.i++;toast(`✅ صح! وصلت ${MLAD[i]} عملة`,1);FX=setTimeout(milNext2,600)}
+    if(r.ok){ML.bank=MLAD[i];/* اليوم اللي الجيم بدأ فيه، عشان لو عدّت 12 بالليل وإنت بتلعب الجيم ميعلقش */const md=ML.day||today();P.mil=P.mil||{};const t=P.mil[md]||(P.mil[md]={n:1,best:0});t.best=Math.max(t.best||0,i+1);save();if(i===14)return milEnd2('win');ML.i++;toast(`✅ صح! وصلت ${MLAD[i]} عملة`,1);FX=setTimeout(milNext2,600)}
     else{if(r.sug)nbAdd(r.sug,q.c,q.L,'mil');milEnd2('lose',r)}}});document.body.classList.add('milth');}
 function milEnd2(how,r){stopTimers();QQ=null;markPlayed();const prize=how==='lose'?0:ML.bank;if(prize)addCoins(prize);if(how==='win'){bump('milWins');P.xp+=500}else P.xp+=ML.i*10;save();const got=checkAch();
   show(`<div class="milbox"><div class="mlogo">${how==='win'?'🏆':how==='quit'?'🏳':'💔'}</div><h2 class="mtitle">${how==='win'?'كسبت المليون!':how==='quit'?'انسحبت بذكاء':'إجابة غلط'}</h2>
   <div class="big mgold">${prize} 🪙</div><p>${how==='win'?'جاوبت الـ15 سؤال!':how==='quit'?`انسحبت عند السؤال ${ML.i+1} وخدت فلوسك.`:`وقفت عند السؤال ${ML.i+1} وخسرت فلوس الجولة.${r&&r.sug?` كان ممكن تكتب: <b>${esc(r.sug)}</b>`:''}`}</p>
   ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
-  ${milPlays()<2?`<button class="btn y w" data-act="mil">محاولة تانية (فاضل ${milMax()-milPlays()})</button>`:cdRing('لحد المحاولات الجديدة')}<button class="btn g w" style="margin-top:10px" data-act="home">الرئيسية</button></div>`,'milend');document.body.classList.add('milth');}
+  ${milPlays()<2?`<button class="btn y w" data-act="mil">محاولة تانية (فاضل ${milMax()-milPlays()})</button>`:cdRing('لحد المحاولات الجديدة')}<button class="btn g w" style="margin-top:10px" data-act="home">الرئيسية</button></div>`,'milend');document.body.classList.add('milth');ML=null/* الجيم خلص: ميتحسبش تاني لو دوست رجوع */}
 
 /* ====== زرار الرجوع ====== */
 const INGAME=['play','spin','turn','review','wait','quick','sb','verify','joining','pickl'];
-function abortGame(){finSave();stopTimers();QQ=null;if(SB){clearTimeout(SB.tm);if(SB.online){SB=null;return leave()}SB=null}if(G){G.playing=false;if(G.mode==='online'){return leave()}G=null}}
+function abortGame(){finSave();stopTimers();QQ=null;if(ML&&SCR==='quick'&&document.body.classList.contains('milth')){markPlayed();ML=null}if(SB){clearTimeout(SB.tm);if(SB.online){SB=null;return leave()}SB=null}if(G){G.playing=false;if(G.mode==='online'){return leave()}G=null}}
 function goBack(){const cov=document.querySelector('.cover');if(cov){cov.remove();return}
   if(INGAME.includes(SCR)||(G&&G.playing)){ask('تنسحب من الجيم؟','تقدمك في الجيم ده مش هيتحفظ.',()=>{const on=(G&&G.mode==='online')||(SB&&SB.online);abortGame();if(!on&&!navBack())home()},'انسحب','كمّل');return}
   if(SCR==='home'||!SCR){ask('تقفل اللعبة؟','هتقدر ترجع تكمل في أي وقت.',()=>{try{window.Capacitor.Plugins.App.exitApp()}catch(e){}},'اقفل','لا');return}

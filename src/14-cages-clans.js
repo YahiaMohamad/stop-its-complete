@@ -177,10 +177,27 @@ function keep(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
 /* بعد ما تجاوب في كارت في الرئيسية: الصفحة تفضل مكانها والكارت يفضل قدامك عشان تشوف النتيجة */
 function homeStay(sel,tab){if(tab)TDT=tab;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}const y=window.scrollY;home();window.scrollTo(0,y);setTimeout(()=>{const el=$(sel);if(!el)return;const r=el.getBoundingClientRect(),hb=(($('header')||{}).getBoundingClientRect?$('header').getBoundingClientRect().bottom:0);if(r.top<hb+8||r.bottom>innerHeight-80)el.scrollIntoView({block:'center',behavior:'smooth'})},350)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(!f)return;
-  if(QQ&&['home','profile','menu'].includes(b.dataset.act)){stopTimers();QQ=null}
-  if(G&&G.playing&&['home','profile'].includes(b.dataset.act)){e.preventDefault();return ask('تسيب الجولة؟','إجاباتك في الجولة دي هتضيع.',()=>{G.playing=false;if(G.mode==='online')leave();else{G=null;f()}},'أيوه اخرج','كمّل')}
+  /* اسم اللعبة اللي فوق أو أي زرار بيطلّعك برا الجيم: لازم يسألك الأول، والجيم يفضل شغال لحد ما تقول «اخرج» */
+  if(LEAVEACTS.includes(b.dataset.act)){const lv=liveGame();if(lv){e.preventDefault();return leaveAsk(lv,()=>{if(b.dataset.act==='menu')home();f(b.dataset.arg)})}}
   if(G&&G.mode==='online'&&!G.done&&b.dataset.act==='home'&&SCR!=='final'){return ask('تخرج من الغرفة؟','هتخرج من المباراة الأونلاين.',leave,'اخرج','لا')}
   f(b.dataset.arg)});
+const LEAVEACTS=['home','profile','menu','playhub','cages','avatars','friends','settings','l'];
+/* فيه جيم شغال دلوقتي؟ بيرجع نوعه عشان رسالة التأكيد تبقى واضحة */
+function liveGame(){try{
+  if(SCR==='quick'&&QQ&&document.body.classList.contains('milth'))return'mil';
+  if(G&&G.playing)return G.mode==='online'?'online':'g';
+  if(SB&&!SB.ended&&['sb','quick'].includes(SCR))return SB.online?'online':'q';
+  if(SCR==='gxplay'&&GX&&GX.phase!=='end')return'gx';
+  if(SCR==='du'&&DU&&DU.phase!=='end')return'du';
+  if(SCR==='pal'&&typeof PG!=='undefined'&&PG&&!PG.done)return'pal';
+  if(QQ||INGAME.includes(SCR))return'q';
+ }catch(e){}return''}
+function leaveAsk(kind,then){
+  if(kind==='gx')return A.gxquit();if(kind==='du')return A.duquit();
+  if(kind==='pal')return ask('تنسحب من الماتش؟','الماتش هيضيع عليك.',()=>{if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}PG=null;then()},'اخرج','كمّل');
+  const T={mil:['متأكد إنك عايز تخرج؟',`لو خرجت المحاولة دي هتضيع عليك${ML&&ML.bank?` ومعاها ${ML.bank} عملة`:''}.`],online:['متأكد إنك عايز تخرج؟','هتخرج من المباراة الأونلاين.'],g:['متأكد إنك عايز تخرج؟','الجولة دي وإجاباتك فيها هيضيعوا عليك.'],q:['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك ومش هيتحفظ.']}[kind]||['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك.'];
+  /* الوقت بيقف لحد ما تختار، زي زرار الانسحاب */if(QQ){QQ.pz=1;document.body.classList.add('qpz')}
+  ask(T[0],T[1],()=>{const on=kind==='online';abortGame();if(!on)then()},'أيوه اخرج','كمّل')}
 document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e.target.dataset.loc]=e.target.value;save()}});
 
 /* ====== الكيبورد ====== */

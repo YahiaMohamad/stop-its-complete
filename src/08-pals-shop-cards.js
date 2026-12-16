@@ -56,6 +56,10 @@ const sugTxt=r=>r.sug?` <span class="sug">💡 ${esc(r.sug)}</span>`:'';
 function qStat(c,ok,ms){if(ok)bump('okAns');if(!c||!P.cS)return;const s=P.cS[c]=P.cS[c]||{t:0,k:0};s.t++;if(ok){s.k++;if(ms>0&&ms<120000){s.n=(s.n||0)+1;s.ms=(s.ms||0)+ms}}}
 /* بين الأسئلة بنحتفظ بنفس خانة الكتابة عشان الكيبورد ميقفلش ويفتح تاني (ده اللي كان عامل نطّة لفوق ولتحت) */
 var QKEEP=null;
+/* لو حصل أي خطأ بعد الإجابة، الجيم ميعلقش: نسجّل الخطأ ونرجّعك بأمان */
+function qDone(o,r){try{o.done(r)}catch(e){gameCrash(e)}}
+function gameCrash(e){try{console.error(e);P.errs=(P.errs||[]).slice(-9);P.errs.push({t:Date.now(),s:SCR,m:String(e&&(e.stack||e.message)||e).slice(0,300)});save()}catch(_){}
+  try{abortGame()}catch(_){}try{stopTimers();QQ=null}catch(_){}toast('⚠️ حصلت مشكلة صغيرة ورجّعناك، جرّب تاني');try{home()}catch(_){}}
 function quickQ(o){{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
   try{useMark(o.cat,o.L)}catch(e){}
   QQ=o;o.dl=o.deadline||Date.now()+o.time*1000;o.t0=Date.now();o.dbl=false;const T=o.dl-o.t0;
@@ -68,11 +72,11 @@ function quickQ(o){{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='qui
   let last=Date.now();
   TIMER=setInterval(()=>{if(o.nt){const c=$('#qclk');if(c)c.textContent='∞';const b=$('#qtb');if(b)b.style.width='100%';return}const now=Date.now();if(o.pz){if(!document.querySelector('.cover.askc')){o.pz=0;document.body.classList.remove('qpz')}else{o.dl+=now-last;last=now;return}}if(o.frz&&now<o.frz){o.dl+=now-last;$('#qclk')&&$('#qclk').classList.add('frz')}else $('#qclk')&&$('#qclk').classList.remove('frz');last=now;
     const left=Math.max(0,o.dl-now),c=$('#qclk');if(!c)return;c.textContent=Math.ceil(left/1000);$('#qtb').style.width=Math.min(100,left/Math.max(T,o.dl-o.t0)*100)+'%';
-    $('.qq').classList.toggle('warn',left<4000);if(left<=0){stopTimers();QQ=null;qStat(o.cat,false,0);o.done({ok:false,timeout:true,sug:qSug(o)})}},120);
+    $('.qq').classList.toggle('warn',left<4000);if(left<=0){stopTimers();QQ=null;qStat(o.cat,false,0);qDone(o,{ok:false,timeout:true,sug:qSug(o)})}},120);
   $('#qf').addEventListener('submit',async e=>{e.preventDefault();const a=$('#qi').value.trim();if(!a||o.sent)return;o.sent=1;stopTimers();const ms=Date.now()-o.t0;/* من غير readOnly عشان الكيبورد ميقفلش */
     let v=validate(o.cat,a,o.L);const d=catOf(o.cat).d;
     if(v.s==='no'&&v.obj&&d){const c=$('#qclk');if(c)c.textContent='🔎';const ok=await Promise.race([smartCheck(o.cat,a,o.L),new Promise(r=>setTimeout(()=>r(null),9000))]);if(ok){v=validate(o.cat,a,o.L);bump('webFinds')}}
-    if(QQ!==o)return;QQ=null;qStat(o.cat,v.s==='ok',ms);if(v.s==='ok'&&catOf(o.cat).d){const n=wordsFor(o.cat,o.L).length;if(n>=1&&n<=2){const pz=rarePrize();bump('rareAns');save();setTimeout(()=>toast('💎 إجابة نادرة! '+pz),300)}}const fin=vv=>{const qe=$('.qq');if(qe){qe.classList.remove('okf','badf');qe.classList.add(vv.s==='ok'?'okf':'badf');if(vv.s==='ok')okFX(qe)}o.done({ok:vv.s==='ok',v:vv,a,ms,dbl:o.dbl,sug:vv.s==='ok'?'':qSug(o)})};
+    if(QQ!==o)return;QQ=null;qStat(o.cat,v.s==='ok',ms);if(v.s==='ok'&&catOf(o.cat).d){const n=wordsFor(o.cat,o.L).length;if(n>=1&&n<=2){const pz=rarePrize();bump('rareAns');save();setTimeout(()=>toast('💎 إجابة نادرة! '+pz),300)}}const fin=vv=>{const qe=$('.qq');if(qe){qe.classList.remove('okf','badf');qe.classList.add(vv.s==='ok'?'okf':'badf');if(vv.s==='ok')okFX(qe)}qDone(o,{ok:vv.s==='ok',v:vv,a,ms,dbl:o.dbl,sug:vv.s==='ok'?'':qSug(o)})};
     if(v.s==='no'&&v.obj&&d&&o.obj!==false){const qe=$('.qq');if(qe)qe.classList.add('badf');const f=$('#qf');const bar=document.createElement('div');bar.className='objbar';
       bar.innerHTML=`<span class="objm">❌ «${esc(a)}» اتحسبت غلط</span><div class="objbtns"><button type="button" class="objx" id="qobj">✋ اعتراض</button><button type="button" class="objgo" id="qgo">كمّل ›</button></div><i class="objt"></i>`;
       if(f)f.after(bar);let gone=false;const go=vv=>{if(gone)return;gone=true;clearTimeout(tm);if(!document.body.contains(bar))return;bar.remove();fin(vv)};const tm=setTimeout(()=>go(v),5200);

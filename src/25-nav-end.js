@@ -9,6 +9,9 @@ home();
 if(P.name){ensurePeer().then(socialRetry).catch(()=>{});setInterval(()=>{if(NET.status==='on')socialRetry()},90000);setTimeout(inboxPull,2500);setTimeout(()=>fbInit().then(socialRetry).catch(()=>{}),1500);setInterval(()=>{if(!document.hidden){inboxPull();if(NET.status!=='on')socialRetry()}},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(inboxPull,800)});cloudPull();cloudFlush();setTimeout(clanStatSend,4000)}
 /* مفيش Service Worker تاني: الملفات جوه التطبيق نفسه */
 if(window.__fakePeer)window.__ev=s=>eval(s); /* للاختبارات الآلية بس */
+/* حارس ضد التعليق: لو حصل خطأ والجيم وقف (مفيش سؤال شغال ولا وقت بيعد) نرجّعك بدل ما الشاشة تفضل واقفة */
+{const chk=e=>{const at=SCR;setTimeout(()=>{try{if(SCR!==at)return;const stuck=(at==='quick'&&!QQ&&!TIMER&&!document.querySelector('.objbar'))||(at==='quick'&&!$('#qi'));if(stuck)gameCrash(e)}catch(_){}},2500)};
+ window.addEventListener('error',ev=>chk(ev.error||ev.message));window.addEventListener('unhandledrejection',ev=>chk(ev.reason))}
 })();
 </script>
 </body>

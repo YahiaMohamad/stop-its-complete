@@ -184,7 +184,7 @@ function finRec(){
     if(G.chal&&outcome==='win')bump('chalWins');if(G.mode==='chal'&&!G.chal)bump('chalSent');P.games++;P.points+=me.t;P.correct+=correct;P.wrong+=wrong;
     if(outcome==='win'){P.wins++;boxWin(G.mode==='online'?!!NET.rm:!['local','teams','chal'].includes(G.mode));P.streak++;P.best=Math.max(P.best,P.streak)}else if(outcome==='loss'){P.losses++;P.streak=0}else if(outcome==='draw')P.draws++;
     if(G.mode==='solo')P.soloBest=Math.max(P.soloBest,me.t);
-    if(G.mode==='daily')P.daily[today()]=me.t;
+    if(G.mode==='daily')P.daily[G.day||today()]=me.t;
     G.letters.forEach((L,r)=>{if(!G.res[r]||!G.res[r][G.meI])return;const s=P.lS[L]=P.lS[L]||{g:0,p:0};s.g++;s.p+=G.cats.reduce((a,c)=>a+((G.res[r][G.meI][c]||{}).pts||0),0)});
     G.cats.forEach(c=>{const s=P.cS[c]=P.cS[c]||{t:0,k:0};G.res.forEach(r=>{if(!r||!r[G.meI])return;s.t++;if((r[G.meI][c]||{}).s==='ok')s.k++})});
     const vs=G.chal?G.chal.n+':'+G.chal.s:G.players.filter((p,i)=>i!==G.meI).map(p=>p.name+':'+total(G.players.indexOf(p))).join('، ');

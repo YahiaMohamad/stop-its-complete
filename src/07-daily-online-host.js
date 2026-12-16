@@ -3,7 +3,7 @@ function daily(){
   const r=mulberry(+today().replace(/-/g,'')),pool=CATS.filter(c=>c.d&&!c.lock).map(c=>c.id),cs=[];
   while(cs.length<6){const c=pool[Math.floor(r()*pool.length)];if(!cs.includes(c))cs.push(c)}
   const easy=LETTERS.filter(l=>!HARD.includes(l)),L=easy[Math.floor(r()*easy.length)];
-  G={noWheel:true,mode:'daily',players:[{name:P.name,avatar:P.avatar,photo:P.photo,me:true}],cats:cs,time:60,rounds:1,letters:[L],r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0};
+  G={noWheel:true,mode:'daily',day:today(),players:[{name:P.name,avatar:P.avatar,photo:P.photo,me:true}],cats:cs,time:60,rounds:1,letters:[L],r:-1,ans:[],res:[],ov:[],got:[],turn:0,done:false,meI:0};
   show(`<div class="card center"><h2>التحدي اليومي</h2><p>حرف واحد و6 خانات و60 ثانية. الكل بيلعب نفس التحدي النهارده.</p><div class="chips" style="justify-content:center">${cs.map(c=>`<span class="badge off">${esc(catOf(c).name)}</span>`).join('')}</div><button class="btn w y" style="margin-top:14px" data-act="next">ابدأ</button></div>`,'daily');
 }
 
