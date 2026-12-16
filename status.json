@@ -1,10 +1,10 @@
 {
- "at": "2026-12-16T13:01:53.178Z",
+ "at": "2026-12-16T21:42:03.911Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "0 كلمة"
+   "last": "1 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -51,8 +51,8 @@
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 6,
-   "fail": 9,
+   "ok": 3,
+   "fail": 12,
    "last": "no results/blocked"
   },
   "ai": {
@@ -61,10 +61,11 @@
    "last": "This operation was aborted"
   }
  },
- "got": 0,
- "approved": 1,
+ "got": 1,
+ "approved": 0,
  "rejected": 0,
- "pending": 19,
+ "pending": 20,
+ "photos": 2,
  "requeued": 0,
  "recheck": "7 اتراجعت، 0 اتشالت، فاضل 0"
 }
