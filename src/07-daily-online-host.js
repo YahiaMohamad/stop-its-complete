@@ -53,7 +53,14 @@ function onIncoming(conn){
 function hostBind(conn){if(!NET.conns.includes(conn))NET.conns.push(conn);conn.on('data',d=>hostMsg(conn,d));conn.on('close',()=>dropClient(conn))}
 function dropClient(conn){NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=='undefined'&&CH&&CH.par&&CH.par.host)setTimeout(chCheck,150);const gone=NET.lobby.find(p=>p.cid===conn.peer);NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);
   if(gone)toast(gone.name+' خرج');if(NET.inLobby){netAll(lobbyMsg());if(SCR==='lobby')lobby()}
-  else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);checkAll()}}}
+  else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);oppGoneMark(i);checkAll()}}
+  oppGone(conn)}
+/* 🚪 الخصم خرج في نص الجيم: منستناش دوره، والجيم اللي بالدور بيخلص لصالحك، وبنعلّم عليه «خرج» */
+function oppGone(conn){try{const nm=(conn&&conn.bot&&conn.bot.name)||'خصمك';
+  if(WD&&WD.duel&&WDD&&WDD.online&&WDD.host&&!WDD.left&&!NET.conns.some(c=>c.open))wdNet({t:'wdbye'});
+  if(GX&&GX.online&&NET.host&&GX.win==null&&!NET.conns.some(c=>c.open)){clearInterval(GX.tm);clearInterval(GX.ptm);GX.players[1-GX.meI].left=1;toast('🚪 خصمك خرج… الماتش ليك');gxEnd({w:GX.meI,line:null})}
+ }catch(e){console.error(e)}}
+function oppGoneMark(i){try{const b=$('#op'+i);if(b){const o=b.closest('.opp');if(o){o.classList.add('gone');b.textContent='🚪 خرج'}}}catch(e){}}
 const lobbyMsg=()=>({t:'lobby',...roomInfo(),players:[{name:P.name,avatar:P.avatar,host:true,id:P.id,ph:myPhS()}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.ph||''}))),cats:resolveCatsPreview(),time:P.set.time,rounds:P.set.rounds});
 /* إعدادات الغرفة الحقيقية حسب اللعبة اللي المضيف مختارها: بتتبعت للضيوف وبتتحدث مع أي تغيير */
 const CATSM=['classic','uniq'];
@@ -89,7 +96,7 @@ function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(pzNetMsg(d,conn))r
   else if(d.t==='prog'&&G&&d.r===G.r){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){const n=Math.max(0,Math.min(99,+d.n||0));netAll({t:'prog',r:G.r,i,n});setProg(i,n)}}
   else if(d.t==='stop'&&G&&d.r===G.r){netAll({t:'stop',r:G.r,name:str(d.name,18)});if(G.playing)endTurn('remote',str(d.name,18))}
 }
-function setProg(i,n){const e=$('#op'+i);if(e)e.textContent=Math.max(0,Math.min(n|0,G.cats.length))+'/'+G.cats.length}
+function setProg(i,n){if(G&&G.players[i]&&G.players[i].left)return;const e=$('#op'+i);if(e)e.textContent=Math.max(0,Math.min(n|0,G.cats.length))+'/'+G.cats.length}
 function checkAll(){if(G&&G.mode==='online'&&NET.host&&!G.res[G.r]&&G.got[G.r].size>=G.players.length)finishOnlineRound()}
 function finishOnlineRound(){if(!G||G.mode!=='online'||!NET.host||G.res[G.r])return;G.players.forEach((p,i)=>{if(i)G.got[G.r].add(i)});if(G.playing){endTurn('time');return}if(G.verifying)return;G.verifying=true;clearTimeout(NET.dl);afterRound(()=>{G.verifying=false;if(G.res[G.r])return;score(G.r);sendRes();review()})}
 const sendRes=()=>netAll({t:'res',r:G.r,ans:G.ans[G.r],res:G.res[G.r],secret:G.secret&&G.secret[G.r]||null});

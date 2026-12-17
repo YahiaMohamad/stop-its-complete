@@ -13,7 +13,7 @@ async function fbOp(p,o){if(o.op==='set'){const seg=o.path.split('/');
  if(o.op==='unlisten'){const i=LIS.findIndex(l=>l.sid===o.sid&&l.page===p);if(i>=0)LIS.splice(i,1);return{ok:1}}return{err:'bad'}}
 const MAIL=[];let pass=0,fail=0;const log=(ok,n,x='')=>{ok?pass++:fail++;console.log((ok?'✓ ':'✗ ')+n+(x?' — '+x:''))};
 const players=[];
-async function player(b,name,id,extra={}){const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
+async function player(b,name,id,extra={}){const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message+' @ '+String(e.stack||'').split('\n').slice(1,3).join(' ')));
   p.on('console',m=>{if(m.type()==='error'&&/fakepeer|Uncaught/.test(m.text()))p.errs.push(m.text())});
   await p.exposeFunction('__fpSend',s=>{for(const q of players)if(q!==p&&!q.isClosed())q.evaluate(x=>window.__fpRecv&&window.__fpRecv(x),s).catch(()=>{})});
   await p.route('**/script.google.com/**',async r=>{let d={};try{d=JSON.parse(r.request().postData()||'{}')}catch(e){}let j={ok:true};
@@ -50,8 +50,11 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
   const c3=await clk();await A.waitForTimeout(2200);const c4=await clk();log(+c4<+c3,'الوقت ماشي تاني',c3+'→'+c4);
   /* 2) توقيف طويل: المنافس بينسحب زي أي لاعب */
   await A.click('#pzb');
-  log(await until(A,()=>!document.querySelector('.cover.pzc'),20000),'غبت كتير فالمنافس انسحب والتوقيف اتشال');
-  log(await A.evaluate(()=>__ev('PZ.on===0')),'الساعة رجعت تمشي بعد ما المنافس خرج');
+  log(await until(A,()=>!!document.querySelector('.cover.pzc .pzgone'),20000),'غبت كتير فالمنافس انسحب، والجيم فضل واقف ومكتوب إنه انسحب');
+  log(await A.evaluate(()=>__ev('PZ.on===1')),'الجيم مكمّلش لوحده وإنت مش موجود');
+  await A.click('[data-pz=go]');await A.waitForTimeout(400);
+  log(await A.evaluate(()=>__ev('PZ.on===0')),'لما دوست «كمّل» الساعة رجعت تمشي');
+  log(await A.evaluate(()=>{const o=document.querySelector('.opp.gone');return !!o&&/خرج/.test(o.textContent)}),'المنافس عليه علامة «خرج»');
   await A.waitForTimeout(1500);
   for(const p of players){if(p.errs.length)log(false,'أخطاء عند '+p.name,p.errs.slice(0,2).join(' | '))}
   await A.evaluate(()=>__ev("stopTimers();G.playing=false;home()"));await A.waitForTimeout(800);
@@ -64,6 +67,14 @@ const noBotHint=async(p,lbl)=>{const t=await p.evaluate(()=>document.body.innerT
   log(r1===r2,'المنافس مخمّنش وانا موقف',r1+'→'+r2);
   await A.click('[data-pz=go]');
   log(await until(A,()=>__ev('WD.rows.some(r=>r.p===1)'),60000),'بعد ما كمّلت المنافس خمّن');
+  /* 4) المنافس خرج في نص حزّر فزّر: منستناش دوره */
+  await A.evaluate(()=>__ev("NET.conns.forEach(c=>c.close())"));
+  log(await until(A,()=>__ev('!!(WDD&&WDD.left&&WD.done)'),5000),'حزّر فزّر: المنافس خرج فالجولة خلصت ومش مستنيين دوره');
+  await A.evaluate(()=>__ev("wordle();home()"));await A.waitForTimeout(800);
+  /* 5) صفّها (إكس أو) ضد منافس عشوائي وخرج */
+  await A.evaluate(()=>__ev("rmOpen('xo')"));
+  if(await until(A,()=>__ev('!!(GX&&GX.online)'),30000)){await A.waitForTimeout(1500);await A.evaluate(()=>__ev("NET.conns.forEach(c=>c.close())"));
+    log(await until(A,()=>__ev('GX.win===GX.meI'),5000),'صفّها: المنافس خرج فالماتش اتحسب ليك على طول')}else log(false,'صفّها مبدأش');
   for(const p of players){if(p.errs.length)log(false,'أخطاء عند '+p.name,p.errs.slice(0,2).join(' | '))}
  }catch(e){log(false,'الاختبار وقع',e.message)}
  console.log(`\nنجح ${pass} · فشل ${fail}`);await b.close();process.exit(fail?1:0)})();

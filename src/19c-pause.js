@@ -23,15 +23,15 @@ function pzPlace(b){try{const h=document.querySelector('header.top'),y=h?Math.ma
   const c=cand.find(c=>!hit(c))||cand[0];b.style.insetInlineEnd='auto';b.style.left=c.sd==='left'?c.x+'px':'auto';b.style.right=c.sd==='right'?c.x+'px':'auto';b.style.top=c.t+'px'}catch(e){}}
 setInterval(pzBtn,400);
 function pzMine(){if(PZ.on||!pzGame())return;const net=pzNet();pzStart('me',P.name);if(net)pzSend({t:'pz',on:1,name:P.name})}
-function pzStart(by,who){if(PZ.on)return;PZ.on=1;PZ.t0=RNOW();PZ.by=by;PZ.who=who||'';PZ.net=pzNet();PZ.qd=0;try{document.activeElement&&document.activeElement.blur()}catch(e){}
+function pzStart(by,who){if(PZ.on)return;PZ.on=1;PZ.gone=0;PZ.t0=RNOW();PZ.by=by;PZ.who=who||'';PZ.net=pzNet();PZ.qd=0;try{document.activeElement&&document.activeElement.blur()}catch(e){}
   document.querySelectorAll('.cover.pzc').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover pzc';document.body.appendChild(d);pzDraw();
   clearInterval(PZ.iv);PZ.iv=setInterval(pzTick,500);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}pzBtn()}
 function pzStop(msg){if(!PZ.on)return;PZ.off+=RNOW()-PZ.t0;PZ.on=0;clearInterval(PZ.iv);document.querySelectorAll('.cover.pzc').forEach(c=>c.remove());if(msg)toast(msg,1);
   /* نرجّع الكتابة للخانة اللي كنت فيها */setTimeout(()=>{const i=$('#qi')||document.querySelector('#f input:not([readonly])');if(i&&SCR!=='wordle')try{i.focus({preventScroll:true})}catch(e){}},80);pzBtn()}
 const pzSec=()=>Math.floor((RNOW()-PZ.t0)/1000),pzClock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function pzDraw(){const d=document.querySelector('.cover.pzc');if(!d)return;const s=pzSec(),mine=PZ.by==='me',net=pzNet();
-  d.innerHTML=`<div class="card pzcard"><div class="pzic">⏸</div><h3>${mine?'الجيم متوقف':esc(PZ.who||'خصمك')+' وقّف الجيم'}</h3>
-   <p class="small mute">${mine?(net?'صاحبك شايف إن الجيم واقف ومستنيك. لو غبت أكتر من '+PZWAIT+' ثانية يقدر ينسحب.':'الوقت واقف، خد راحتك.'):'الوقت واقف عندك وعنده لحد ما يرجع.'}</p>
+  d.innerHTML=`<div class="card pzcard"><div class="pzic">⏸</div><h3>${mine?'الجيم متوقف':esc(PZ.who||'خصمك')+' وقّف الجيم'}</h3>${mine&&PZ.gone?'<p class="pzgone">🚪 خصمك انسحب من الماتش وإنت موقّف</p>':''}
+   <p class="small mute">${mine&&PZ.gone?'لما تدوس «كمّل» هتكمّل لوحدك من غير ما تستنى دوره.':mine?(net?'صاحبك شايف إن الجيم واقف ومستنيك. لو غبت أكتر من '+PZWAIT+' ثانية يقدر ينسحب.':'الوقت واقف، خد راحتك.'):'الوقت واقف عندك وعنده لحد ما يرجع.'}</p>
    <div class="pzt" id="pzt">${pzClock(s)}</div>
    ${mine?`<button class="btn y w" data-pz="go">▶ كمّل</button>`:s>=PZWAIT?`<button class="btn g w" data-pz="quit">🏳️ انسحب من الماتش</button><p class="small mute" style="margin:6px 0 0">مش هتتحسب عليك خسارة.</p>`:`<p class="small mute pzw" id="pzw">تقدر تنسحب بعد ${PZWAIT-s} ثانية لو مرجعش</p>`}</div>`;
   d.onclick=e=>{const b=e.target.closest('[data-pz]');if(!b)return;if(b.dataset.pz==='go'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}
@@ -40,7 +40,8 @@ function pzTick(){if(!PZ.on)return clearInterval(PZ.iv);
   /* خصمك قفل أو النت قطع: مفيش حد نستناه */
   if(PZ.by==='opp'&&!pzNet())return pzStop('🔌 الاتصال بخصمك اتقطع');
   if(PZ.by==='opp'&&!pzGame())return pzStop();
-  if(PZ.by==='me'&&PZ.net&&!pzNet())return pzStop('🔌 خصمك خرج من الماتش');
+  /* خصمك خرج وإنت موقّف: الجيم يفضل واقف لحد ما ترجع وتدوس «كمّل» (قبل كده كان بيكمّل لوحده وإنت مش موجود) */
+  if(PZ.by==='me'&&PZ.net&&!pzNet()){PZ.net=false;PZ.gone=1;pzDraw();return}
   const s=pzSec(),t=$('#pzt');if(t)t.textContent=pzClock(s);const w=$('#pzw'),q=s>=PZWAIT;if(PZ.by!=='me'&&(q!==!!PZ.qd||!t)){PZ.qd=q;pzDraw()}else if(w)w.textContent=`تقدر تنسحب بعد ${Math.max(0,PZWAIT-s)} ثانية لو مرجعش`}
 /* الانسحاب: بنقفل الاتصال وبنرجع للرئيسية من غير ما نسجّل خسارة */
 function pzQuit(){pzStop();try{stopTimers()}catch(e){}

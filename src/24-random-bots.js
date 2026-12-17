@@ -38,8 +38,8 @@ function rmVConn(o){const h={};let bot=null;const vc={peer:'stopic-'+Math.random
 function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
   const later=(f,ms)=>{const t=setTimeout(()=>{if(B.live)try{f()}catch(e){console.error(e)}},Math.max(0,ms));B.T.push(t);if(B.T.length>400)B.T=B.T.slice(-200)};
   const say=m=>{if(!vc.open)return;setTimeout(()=>{if(vc.open&&B.live)vc.emit('data',m)},45+Math.random()*160)};
-  /* لو وقّفت الجيم: الكمبيوتر بيستنى زي أي لاعب (كل حركاته متأجلة لحد ما تكمّل). ولو غبت كتير (من دقيقة ونص لـ4 دقايق حسب صبره) بينسحب */
-  const pat=window.__rmPat||(90+Math.random()*150)*1000*(o.leaveP>.3?.7:1);B.pzw=window.setInterval(()=>{if(!B.live||!vc.open)return window.clearInterval(B.pzw);if(!(PZ.on&&PZ.by==='me')){B.pzAt=0;return}if(!B.pzAt)B.pzAt=RNOW()+pat;else if(RNOW()>B.pzAt)vc.close()},1000);
+  /* لو وقّفت الجيم: الكمبيوتر بيستنى زي أي لاعب (كل حركاته متأجلة لحد ما تكمّل). ولو غبت كتير (من 4 لـ6 دقايق) بينسحب */
+  const pat=window.__rmPat||(240+Math.random()*120)*1000;/* بيستناك من 4 لـ6 دقايق (اللاعب طلب صبر أطول) */B.pzw=window.setInterval(()=>{if(!B.live||!vc.open)return window.clearInterval(B.pzw);if(!(PZ.on&&PZ.by==='me')){B.pzAt=0;return}if(!B.pzAt)B.pzAt=RNOW()+pat;else if(RNOW()>B.pzAt)vc.close()},1000);
   B.stop=()=>{B.live=false;B.T.forEach(clearTimeout);clearInterval(B.iv);window.clearInterval(B.pzw)};
   const loop=f=>{clearInterval(B.iv);B.iv=setInterval(()=>{if(!B.live)return clearInterval(B.iv);try{f()}catch(e){console.error(e)}},300)};
   /* غلطة بني آدم: غلطة إملائية في كلمة صح، أو كلمة من خانة قريبة (حيوان بدل حشرة) — مش كلمة ملهاش علاقة */

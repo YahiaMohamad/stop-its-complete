@@ -649,3 +649,5 @@ body[data-scr=wordle] #toast.on{transform:none}
 /* زرار «إدخال» في الوضع الليلي كان بياخد خلفية خضرا من قاعدة وكلام غامق من قاعدة تانية فالكلام مكانش بيبان */
 :root[data-dark] .wdkb:not(.kbs) .wdk.wide.ok{background:var(--yel)!important;color:#3a2600!important;box-shadow:0 2px 0 #c98f00!important}
 </style>
+
+/* 🚪 الخصم اللي خرج من الماتش */.opp.gone{opacity:.55;filter:grayscale(1);text-decoration:line-through}.opp.gone b{text-decoration:none}.pzgone{background:#fde2e2;color:#9b1c1c;border-radius:12px;padding:8px 10px;font-weight:800;margin:6px 0}
