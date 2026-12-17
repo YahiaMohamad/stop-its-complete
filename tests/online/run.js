@@ -97,7 +97,7 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   const wa=await A.evaluate(()=>document.querySelector('.wdcat b').textContent+document.querySelectorAll('.wdr.cur .wdt').length),wb=await B.evaluate(()=>document.querySelector('.wdcat b').textContent+document.querySelectorAll('.wdr.cur .wdt').length);
   log(wa===wb,'نفس الخانة وعدد الحروف',wa+' / '+wb);
   const myTurn=await A.evaluate(()=>/الدور عليك/.test(document.querySelector('.wddr').innerText));const W=myTurn?A:B,V=myTurn?B:A;
-  const n=await W.evaluate(()=>document.querySelectorAll('.wdr.cur .wdt').length);const word={3:'قمر',4:'كتاب',5:'مدرسة'}[n];
+  const n=await W.evaluate(()=>document.querySelectorAll('.wdr.cur .wdt').length);const word={3:'قمر',4:'كتاب',5:'مدرسة',6:'مستشفى'}[n]||'مدرسة';
   for(const ch of [...word])await act(W,'wdkey',ch);await act(W,'wdkey','ok');
   log(await until(V,()=>document.querySelectorAll('.wdr.dp0,.wdr.dp1').length>=1,8000),'التخمين ظهر عند المنافس');
   log(await until(V,()=>/الدور عليك/.test(document.querySelector('.wddr').innerText),6000),'الدور اتنقل للمنافس');
