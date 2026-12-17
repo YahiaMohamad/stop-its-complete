@@ -2303,12 +2303,14 @@ const VPFX={fish:/^(سمك|سمكة|سمكه|سمكت|قرش|القرش)\s+/,fru
 setTimeout(()=>{try{if(P.lrnFix>=1)return;const bad=new Set();['nick','excuse','nerve','embar','wake','need','bored'].forEach(d=>{if(D[d])D[d].split('،').forEach(w=>bad.add(key(w)))});
   for(const c in (P.learned||{})){const d=(catOf(c)||{}).d;if(!d||['nick','excuse','nerve','embar','wake','need','bored'].includes(d))continue;const I=IDX[d];P.learned[c]=P.learned[c].filter(k=>!(bad.has(k)&&!(I&&I.has(k))))}
   for(const id in (P.web||{})){const [d,k]=id.split(':');if(k&&bad.has(k)&&!['nick','excuse','nerve','embar','wake','need','bored'].includes(d)&&!(IDX[d]&&IDX[d].has(k)))delete P.web[id]}P.lrnFix=1;save()}catch(e){}},3000);
+function fzTok(a,w){const ta=norm(a).split(' ').filter(Boolean),tw=norm(w).split(' ').filter(Boolean);if(ta.length<2&&tw.length<2)return true;if(ta.length!==tw.length)return false;
+  let diff=0;for(let i=0;i<ta.length;i++){const x=key(ta[i]),y=key(tw[i]);if(x===y)continue;diff++;if(y.length<4||lev(x,y)>1)return false}return diff<=1}
 function validate(cid,ans,L){
   let a=String(ans||'').trim();
   if(!a)return{s:'empty'};
   /* كلمة الصنف نفسها متتحسبش: «فاكهة موز» = «موز»، «لعبة الكراسي» = «الكراسي»، «سمك بلطي» = «بلطي».
      إلا لو الاسم كله اسم حقيقي في القاموس (فاكهة النجمة، سمك موسى) فبيتحسب بحرفه هو كمان */
-  {const d=(catOf(cid)||{}).d,re=VPFX[d];if(re&&re.test(a)){const b=a.replace(re,'').trim();if(b.length>=2){a=b}}if((d==='fish'||d==='fruit')&&/^(سمك|سمكة|سمكه|اسماك|أسماك|فاكهة|فاكهه|فاكهه|فواكه)$/.test(a))return{s:'no',why:'اكتب اسم '+(d==='fish'?'السمكة':'الفاكهة')+' نفسها'}}
+  {const d=(catOf(cid)||{}).d,re=VPFX[d];if(re&&re.test(a)){const b=a.replace(re,'').trim();/* «قرش أبيض» اسم سمكة كامل: منشيلش «قرش» لو الاسم كله معروف */if(b.length>=2&&!(IDX[d]&&IDX[d].has(key(a)))&&!(/^(ال)?قرش\s/.test(a)&&qualOk(a,d))){a=b}}if((d==='fish'||d==='fruit')&&/^(سمك|سمكة|سمكه|اسماك|أسماك|فاكهة|فاكهه|فاكهه|فواكه)$/.test(a))return{s:'no',why:'اكتب اسم '+(d==='fish'?'السمكة':'الفاكهة')+' نفسها'}}
   const c=catOf(cid),lr=P.learned[cid]||[];
   if(!starts(a,L)){const kf=keyFull(a);
     if(c.d&&SECD.has(c.d)&&secStarts(a,L)){const kk=key(a);if(IDX[c.d].has(kk))return{s:'ok',canon:IDX[c.d].get(kk),k:kk}}
@@ -2323,7 +2325,10 @@ function validate(cid,ans,L){
     const fv=(P.web||{})['free:'+cbase(cid)+':'+k];if(fv===false)return{s:'no',why:'الحكم الذكي شاف إنها مش مناسبة للخانة',obj:true};
     return{s:'ok',canon:a,k,open:fv!==true,note:fv===true?'اتأكدنا منها':(G&&G.players&&G.players.filter(p=>!p.bot).length>1?'⚖️ خانة حرة: لو مش مقبولة دوس رفض':'خانة حرة')}}
   if(!cl&&P.web&&P.web[c.d+':'+k]===true)return{s:'ok',canon:a,k,note:'🔎 اتأكدنا منها بالبحث'};
-  const tryDict=d=>{const m=IDX[d];if(m.has(k))return m.get(k);
+  /* التصحيح التلقائي في الإجابات اللي من كذا كلمة: كل كلمة لوحدها لازم تبقى قريبة جدًا (حرف واحد بالكتير، ومش في كلمة قصيرة).
+     قبل كده «جبخ البحر» و«خنب البحر» كانوا بيتصححوا لأسماك تانية عشان «البحر» شايلة الإجابة كلها */
+  const tryDict=d=>{const w=tryDict0(d);if(!w||IDX[d].has(k))return w;return fzTok(a,w)?w:null};
+  const tryDict0=d=>{const m=IDX[d];if(m.has(k))return m.get(k);
     const names=['boy','girl','player'].includes(d),min=names?6:5;
     if(k.length>=min){let best=null,bd=9;for(const [kk,w] of m){if(kk[0]!==k[0]||Math.abs(kk.length-k.length)>2)continue;const dd=lev(k,kk);if(dd<bd){bd=dd;best=w}}
       if(best&&(bd<=1||(bd<=2&&k.length>=8)))return best}
@@ -2457,9 +2462,9 @@ function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>
   /* إعادة رسم نفس شاشة اللعب (سؤال جديد) متتنطّش الصفحة: نفس مكان الإسكرول ونفس الطول لحد ما الجديد يترسم */
   const hold=same&&GSCR.includes(name),y0=window.scrollY,ae=document.activeElement,kbOn=hold&&ae&&ae.tagName==='INPUT'&&mn.contains(ae);if(hold){mn.style.minHeight=mn.offsetHeight+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{mn.style.minHeight=''}))}
   /* الكيبورد ميقفلش ويفتح مع كل سؤال: نقل التركيز للخانة الجديدة في نفس اللحظة (من غير إسكرول) */
-  let kbKeep=null;if(kbOn){kbKeep=document.createElement('input');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
-  mn.innerHTML=html;markDsc(mn);
-  if(kbKeep){const ni=[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent);if(ni)ni.focus({preventScroll:true});setTimeout(()=>{const a2=document.activeElement;if(a2===kbKeep){const n2=[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent);if(n2)n2.focus({preventScroll:true});else kbKeep.blur()}kbKeep.remove()},400)}mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{if(MIC&&!MIC.inp.isConnected)micStop();micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}if(hold)window.scrollTo(0,y0);else window.scrollTo(0,0)}
+  let kbKeep=null;if(kbOn){kbKeep=document.createElement('input');if(gkOn())kbKeep.setAttribute('inputmode','none');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
+  mn.innerHTML=html;markDsc(mn);gkMark(mn);
+  if(kbKeep)kbHold(kbKeep,mn);mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{if(MIC&&!MIC.inp.isConnected)micStop();micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}if(hold)window.scrollTo(0,y0);else window.scrollTo(0,0)}
 
 let TDT='';
 function home(){try{boxAvMig()}catch(e){}
@@ -3259,7 +3264,7 @@ var QKEEP=null;
 function qDone(o,r){try{o.done(r)}catch(e){gameCrash(e)}}
 function gameCrash(e){try{if(typeof bugSend==='function')bugSend('🐞 خطأ تلقائي',(e&&(e.stack||e.message)||String(e))+'\n(اللعبة رجّعت اللاعب للرئيسية)')}catch(_){}try{console.error(e);P.errs=(P.errs||[]).slice(-9);P.errs.push({t:Date.now(),s:SCR,m:String(e&&(e.stack||e.message)||e).slice(0,300)});save()}catch(_){}
   try{abortGame()}catch(_){}try{stopTimers();QQ=null}catch(_){}toast('⚠️ حصلت مشكلة صغيرة ورجّعناك، جرّب تاني');try{home()}catch(_){}}
-function quickQ(o){{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
+function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length){try{const okL=LETTERS.filter(l=>wordsFor(o.cat,l).length>=3),L2=okL.length?rnd(okL):'';if(L2){bugSend&&bugSend('🐞 خطأ تلقائي','سؤال ملوش إجابات: '+o.cat+' '+o.L);o.L=L2}}catch(e){}}{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
   try{useMark(o.cat,o.L)}catch(e){}
   QQ=o;o.dl=o.deadline||Date.now()+o.time*1000;o.t0=Date.now();o.dbl=false;const T=o.dl-o.t0;
   show(`${o.top||''}<div class="card qq"><div class="row" style="flex-wrap:nowrap"><span class="mini">${showL(o.L)}</span><div style="flex:1"><div class="small mute">اكتب كلمة بحرف «${showL(o.L)}»</div><b style="font-size:21px">${esc(catOf(o.cat).name)}</b></div><div class="clock" id="qclk"></div></div>
@@ -5676,7 +5681,8 @@ function profile(){
   const cs=Object.entries(P.cS).filter(([,s])=>s.t>=3).map(([c,s])=>[c,s.k/s.t,s.t,s.n?s.ms/s.n:0]);const srt=cs.slice().sort((a,b)=>b[1]-a[1]||(a[3]||9e9)-(b[3]||9e9)||b[2]-a[2]);const half=Math.ceil(srt.length/2);const easy=srt.slice(0,Math.min(5,half));const hard=srt.slice(half).reverse().filter(x=>x[1]<1||x[3]>0).slice(0,5);const allOk=cs.length&&cs.every(x=>x[1]===1);
   const ls=Object.entries(P.lS).filter(([,s])=>s.g>=2).map(([l,s])=>[l,s.p/s.g]).sort((a,b)=>b[1]-a[1]);
   const modes={};(P.history||[]).forEach(h=>modes[h.m]=(modes[h.m]||0)+1);const fav=Object.entries(modes).sort((a,b)=>b[1]-a[1])[0];
-  const MN={one:'ماراثون الخانة',oneb:'لوحة الماراثون',rescue:'أنقذه',speed:'معركة السرعة',solo:'ضد الوقت',bots:'ضد الكمبيوتر',local:'مع الصحاب',online:'أونلاين',daily:'التحدي اليومي',chal:'تحدي بكود',journey:'الرحلة',mix:'العشوائي',teams:'الفرق',train:'التدريب'};
+  /* أسامي الألعاب زي ما هي جوه اللعبة (مش الأسامي الإنجليزي اللي بتتسجل بيها) */const MN={one:'ماراثون الخانة',oneb:'لوحة الماراثون',rescue:'أنقذه',speed:'معركة السرعة',solo:'ضد الوقت',bots:'ضد الكمبيوتر',local:'مع الصحاب',online:'أونلاين',daily:'التحدي اليومي',chal:'تحدي بكود',journey:'الرحلة',mix:'العشوائي',teams:'الفرق',train:'التدريب',wordle:'حزّر فزّر',wd:'حزّر فزّر',xo:'إكس أو كومبليت',bingo:'بينجو كومبليت',classic:'كلاسيك',uniq:'دماغ تانية',chain:'سلسلة الكلمات',rmix:'المود العشوائي',auction:'مزاد الكلمات',tug:'شد الحبل',light:'سرعة البرق',lightning:'سرعة البرق',mil:'مين هيكسب المليون',pal:'ألعاب الرفقاء'};
+  const mnOf=k=>MN[k]||(typeof MODEN!=='undefined'&&MODEN[k]?MODEN[k].replace(/^\S+\s/,''):'')||'لعبة تانية';
   const vs=Object.entries(DIFF).map(([k,v])=>{const s=(P.vsLvl||{})[k]||{w:0,l:0,d:0};return[v[0],s]});
   const best=Math.max(0,...(P.history||[]).map(h=>+h.s||0)),uq=(P.st||{}).unique||0;
   /* لقبك = لقب مستواك بس (أسطورة، ملك…). أسامي الإنجازات زي «اتحديت حد» مكانها صفحة الإنجازات مش هنا */
@@ -5688,7 +5694,7 @@ function profile(){
   <div class="stats" style="margin-bottom:14px"><div class="stat"><b>${P.games}</b><span>مباريات</span></div><div class="stat"><b class="w">${P.wins}</b><span>فوز</span></div><div class="stat"><b class="l">${P.losses}</b><span>خسارة</span></div>
    <div class="stat"><b>${wr}%</b><span>نسبة الفوز</span></div><div class="stat"><b>${avg}</b><span>متوسط النقط</span></div><div class="stat"><b>${best}</b><span>أعلى ماتش</span></div>
    <div class="stat"><b>${P.correct}</b><span>إجابة صح</span></div><div class="stat"><b>${uq}</b><span>إجابة فريدة</span></div><div class="stat"><b>${P.best}</b><span>أطول سلسلة فوز</span></div></div>
-  ${fav?`<div class="card small">❤️ أكتر لعبة بتلعبها: <b>${esc(MN[fav[0]]||fav[0])}</b> (${fav[1]} مرة)</div>`:''}
+  ${fav?`<div class="card small">❤️ أكتر لعبة بتلعبها: <b>${esc(mnOf(fav[0]))}</b> (${fav[1]} مرة)</div>`:''}
   <div class="card"><h3 style="margin-bottom:8px">🤖 ضد الكمبيوتر</h3><table><thead><tr><th>المستوى</th><th>فوز</th><th>خسارة</th><th>تعادل</th></tr></thead><tbody>${vs.map(([n,s])=>`<tr><td>${n}</td><td class="w">${s.w}</td><td class="l">${s.l}</td><td>${s.d}</td></tr>`).join('')}</tbody></table></div>
   <div class="grid2c"><div class="card"><h3 style="margin-bottom:8px">💪 أسهل الخانات ليك</h3>${easy.length?bars(easy):'<p class="small mute">العب أكتر (3 مرات لكل خانة)</p>'}</div>
    <div class="card"><h3 style="margin-bottom:8px">😓 أصعب الخانات عليك</h3>${hard.length?bars(hard,1):allOk?'<p class="small mute">👏 مفيش خانة صعبة عليك! كل إجاباتك صح. العب خانات أكتر عشان نعرف أضعف خانة.</p>':'<p class="small mute">العب أكتر (3 مرات لكل خانة)</p>'}</div></div>
@@ -5700,7 +5706,7 @@ function profile(){
    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="rn" value="${esc(P.name)}" maxlength="18" style="flex:1" ${P.nameAt&&Date.now()-P.nameAt<14*864e5?'disabled':''}><button class="btn g sm" data-act="rename">حفظ</button></div></div>
   <div class="card"><h3 style="margin-bottom:8px">صورتك</h3><div class="row"><label class="btn k sm" for="up">📷 صورة من الموبايل</label><input type="file" id="up" accept="image/*" hidden>${P.photo?`<button class="btn g sm" data-act="nophoto">ارجع للأفاتار</button>`:''}</div></div>
   ${titles.length?`<div class="card"><h3 style="margin-bottom:8px">لقبك</h3><span class="badge" style="font-size:16px">${esc(titles[titles.length-1])}</span></div>`:''}
-  <div class="card"><h3 style="margin-bottom:8px">آخر المباريات</h3>${P.history.length?`<ul class="hist">${P.history.slice(0,20).map(h=>`<li><span><span class="${h.o==='win'?'w':h.o==='loss'?'l':''}">${{win:'فوز',loss:'خسارة',draw:'تعادل',solo:'فردي'}[h.o]||''}</span> · ${h.s} نقطة · ${esc(MN[h.m]||'')}<br><span class="small mute">${esc(h.vs||'')}${h.L?' · حروف: '+esc(h.L):''}</span></span><span class="small mute">${h.d}</span></li>`).join('')}</ul>`:'<p class="mute" style="margin:0">مفيش مباريات لسه.</p>'}</div>
+  <div class="card"><h3 style="margin-bottom:8px">آخر المباريات</h3>${P.history.length?`<ul class="hist">${P.history.slice(0,20).map(h=>`<li><span><span class="${h.o==='win'?'w':h.o==='loss'?'l':''}">${{win:'فوز',loss:'خسارة',draw:'تعادل',solo:'فردي'}[h.o]||''}</span> · ${h.s} نقطة · ${esc(mnOf(h.m))}<br><span class="small mute">${esc(h.vs||'')}${h.L?' · حروف: '+esc(h.L):''}</span></span><span class="small mute">${h.d}</span></li>`).join('')}</ul>`:'<p class="mute" style="margin:0">مفيش مباريات لسه.</p>'}</div>
   <button class="btn g w" data-act="reset">مسح الحساب</button>`,'profile');
   $('#up').addEventListener('change',e=>loadPhoto(e.target.files[0],profile));
 }
@@ -6364,7 +6370,7 @@ Object.assign(A,{haskai:q=>hAsk(q,true),hmore:()=>{HSI=(HSI+6)%HSUG.length;keep(
 let GX=null;
 const GXK={xo:{n:3,name:'إكس أو 3×3',ic:'❌⭕',win:3},bingo:{n:4,name:'بينجو 4×4',ic:'🎯',win:4}};
 const GXN='صفّها!';
-const GXBAND={beg:[18,999],easy:[12,999],mid:[6,40],hard:[3,9],legend:[1,3]};
+const GXBAND={beg:[18,999],easy:[12,999],mid:[6,40],hard:[3,9],legend:[2,4]}/* أقل حاجة كلمتين في القاموس: سؤال ملوش إجابة (زي خضار بحرف ض) مبيجيش أبدًا */;
 const GXT=[10,20,30,0];
 const GXSN={techbrand:'موبايلات وأجهزة',fashbrand:'ماركة لبس',foodbrand:'ماركة أكل',carbrand:'ماركة عربيات',brand:'ماركة',player:'لاعب كورة',celeb:'شخص مشهور',cartoon:'كرتون',breakfast:'فطار',kitchen:'في المطبخ',school:'في المدرسة',street:'في الشارع',sea:'في البحر',house:'في البيت',expensive:'حاجة غالية',travel:'في السفر',bag:'في الشنطة',space:'في الفضاء',popular:'أكلة شعبية',wear:'بيتلبس',fly:'بيطير',sound:'ليه صوت',fear:'بيخوّف',daily:'يومي',red:'لونه أحمر',need:'مقدرش أستغنى عنه'};
 const gxShort=c=>{if(GXSN[c])return GXSN[c];const n=catOf(c).name||'';return n.replace(/^(اسم|نوع|شيء) /,'')};
@@ -6562,20 +6568,21 @@ const wdLetters=w=>[...String(w||'').replace(/[\u064B-\u065F\u0670ـ]/g,'').repl
 const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',250],kill:['🧹','شيل 6 حروف غلط','بيلوّن في الكيبورد 6 حروف مش في الكلمة',150],more:['➕','محاولة زيادة','بتاخد سطر سابع (مرة واحدة)',300]};
 const WDC=['animal','fish','bird','insect','tool','sick','capital','color','body','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
 /* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
-const WDCOM=120;
+/* حزّر فزّر: الكلمات المعروفة بس (أول 70 في كل قاموس). الكلمات النادرة زي «تدرج» و«تاتا» نادرًا جدًا */const WDCOM=70;
 /* كل الخانات اللي ليها قاموس بتشارك (حتى اللي في المتجر: آلة موسيقية، عضو، لون، مرض، لاعب...)، الكلمات من 3 لـ6 حروف ومن غير «ال» في أولها */
 let WDPOOL=null;
 function wdPool(){if(WDPOOL)return WDPOOL;WDPOOL={};for(const c of CATS){if(!c.d||!D[c.d])continue;
-  const ok=String(D[c.d]).split('،').map(x=>x.trim()).slice(0,450).map((w,i)=>[w,i,wdLetters(w).length]).filter(([w,,n])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&!/^ال/.test(w)&&n>=3&&n<=6);
+  const ok=String(D[c.d]).split('،').map(x=>x.trim()).slice(0,260).map((w,i)=>[w,i,wdLetters(w).length]).filter(([w,,n])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&!/^ال/.test(w)&&n>=3&&n<=6);
   if(ok.filter(x=>x[2]<=5).length>=6)WDPOOL[c.id]=ok}return WDPOOL}
 /* الكلمة متتكررش تاني ولو في خانة تانية (تونس في بلد وعاصمة)، والمبارزات بتتسجل هي كمان */
 function wdUse(c,w){P.wdu=(P.wdu||[]).concat(c+'|'+wdNorm(w)).slice(-6000)}
-function wdPick(duel){const pl=wdPool(),usedW=new Set((P.wdu||[]).map(x=>x.slice(x.indexOf('|')+1)));const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>pl[c]):[],pool=cl.length?cl:Object.keys(pl);const rareP=duel?.04:.1;
+function wdPick(duel){const pl=wdPool(),usedW=new Set((P.wdu||[]).map(x=>x.slice(x.indexOf('|')+1)));const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>pl[c]):[],pool=cl.length?cl:Object.keys(pl);const rareP=duel?.02:.04;
   /* حوالي 15% من الكلمات 6 حروف، والباقي من 3 لـ5. ومفيش كلمتين 6 حروف ورا بعض (ولا اتنين في نفس المبارزة) */
   const last6=(P.wdl||0)>=6||!!(duel&&WDD&&WDD.had6);let six=!last6&&Math.random()<.17;
   /* كل الخانات بتيجي بالتساوي تقريبًا، واللي اتسألت قريب بتستنى دورها */const fr=FRm(),wU=c=>Math.max(.05,Math.min(1,(fr.n-((fr.C||{})[c]??-1e9))/40));
   for(let t=0;t<400;t++){if(t===200)six=false;const c=freshPick(pool,wU);const okI=(pl[c]||[]).filter(([w,,n])=>(six?n===6:n<=5)&&!usedW.has(wdNorm(w)));
     if(!okI.length)continue;const com=okI.filter(x=>x[1]<WDCOM),rare=okI.filter(x=>x[1]>=WDCOM);
+    /* الخانة دي كلماتها المعروفة خلصت: نروح لخانة تانية بدل ما نجيب كلمة غريبة */if(!com.length&&t<300&&Math.random()<.9)continue;
     const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=rnd(src)[0];useMark(c,null);const ans=wdLetters(w);P.wdl=ans.length;if(duel&&WDD&&ans.length>=6)WDD.had6=1;return{c,w,ans}}
   /* الكلمات خلصت في الخانات دي: قبل كده كنا بنمسح كل التاريخ فالكلمات القديمة ترجع على طول (واسط اتكررت بعد كام يوم).
      دلوقتي بنفتح بس أقدم نص من كلمات الخانات دي، والباقي يفضل محجوز */
@@ -6627,7 +6634,7 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
   const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
   // المساعد الذكي ومصادر المعرفة بيشتغلوا مع بعض في نفس الوقت، واللي يرد بمعلومة كويسة الأول بيكسب
   const aiP=(async()=>{try{const a=await aiAsk(`عرّفني على «${w}» (المقصود بيها «${cn}») في جملتين قصيرين بالعامية المصرية: أول جملة إيه هي بالظبط، وتاني جملة معلومة مفيدة أو طريفة عنها${/(ولد|بنت)/.test(cn)?' (لو اسم: معناه وأصله)':''}. ركّز على معنى «${cn}» بس، من غير مقدمة ولا آيات ولا كلام عام. لو مش متأكد من المعلومة متألفش، قول المعنى العام المؤكد بس.`);const t=clean(a);if(t&&t.length>15&&!/(خلصت أسئلتك|مفيش إجابة|مش لاقي|مش عارف|لا أعرف|معنديش)/.test(t))return{t:t.slice(0,300),s:'المساعد الذكي 🌟'}}catch(e){}return null})();
-  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),...(d==='club'||/نادي/.test(cn)?['نادي '+bare,w+' (نادي)',bare+' (نادي رياضي)']:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
+  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,w+' ('+String(cn).replace(/^(اسم|نوع|شيء|ماركة) /,'')+')',...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),...(d==='club'||/نادي/.test(cn)?['نادي '+bare,w+' (نادي)',bare+' (نادي رياضي)']:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
   // الكلمة لازم تكون هي موضوع الصفحة (أو تحويلة ليها)، ونفضّل الصفحة اللي كلامها من نوع الخانة (حيوان/بلد/أكلة…)
   const isPlaceCat=/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn),nameCat=['boy','girl'].includes(d)||/(اسم ولد|اسم بنت)/.test(cn),hit0=t=>/اسم/.test(norm(t))&&/(علم|مؤنث|مذكر|بنات|اولاد|ذكور|اناث|شخصي)/.test(norm(t)),hit=t=>nameCat?hit0(t):hints.some(h=>norm(t).includes(norm(h)))||(cn&&norm(t).includes(norm(cn.replace(/^(اسم|نوع|شيء)\s+/,''))));
   const plHit=t=>/(مدينه|محافظه|دوله|عاصمه|بلده|قريه|تقع|منطقه|ولايه|اقليم|مركز|جزيره|سكان|نسمه)/.test(norm(t));
@@ -7212,7 +7219,8 @@ function gkSync(){GKR=0;const on=gkOn(),inp=[...document.querySelectorAll(GKS)];
   if(!el){el=document.createElement('div');el.id='gkb';document.body.appendChild(el);gkBind(el)}
   if(el.dataset.sk!==sk){el.innerHTML=gkHTML();el.dataset.sk=sk}
   const was=el.hidden;el.hidden=false;document.body.classList.add('gkon');const h=el.offsetHeight;if(was||h!==+el.dataset.h){el.dataset.h=h;document.body.style.setProperty('--gkh',h+'px')}
-  const t=gkTarget();if(t&&(was||t!==GKLR)){GKLR=t;requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,true)))}}
+  /* أول ما الكيبورد يظهر بس بنظبط المكان. خانة سؤال جديد في نفس المكان متعملش سكرول (ده كان النطّ مع كل سؤال) */
+  const t=gkTarget();if(t&&(was||t!==GKLR)){const w0=was;GKLR=t;requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,w0)))}}
 /* خانة الكتابة لازم تبقى باينة فوق الكيبورد (ومعاها السؤال لو فيه مكان)، وتحت الشريط اللي فوق */
 function gkTopLim(){let b=0;for(const e of document.body.children){if(e.id==='gkb'||e.hidden)continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;const r=e.getBoundingClientRect();if(r.top<=2&&r.height<innerHeight/3)b=Math.max(b,r.bottom)}return b+8}
 function gkScroller(e){for(let x=e.parentElement;x&&x!==document.body;x=x.parentElement){if(x.scrollHeight>x.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(x).overflowY))return x}return document.scrollingElement||document.documentElement}
@@ -7252,6 +7260,17 @@ document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
 /* بنراجع الكيبورد لما الصفحة تتغير بس، مش مع كل عداد وقت أو فقاعة حرف */
 const gkMut=rs=>{for(const r of rs){if(r.target.closest&&r.target.closest('#gkb'))continue;for(const n of [...r.addedNodes,...r.removedNodes])if(n.nodeType===1&&!n.classList.contains('wdpv')&&!n.classList.contains('wdlpop'))return gkSoon()}};
 try{new MutationObserver(gkMut).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* خانات الإجابة الجديدة بتاخد inputmode=none قبل ما تاخد الفوكس، عشان كيبورد الموبايل ميطلعش فوق كيبورد اللعبة ولو للحظة */
+function gkMark(r){if(!gkOn())return;try{(r||document).querySelectorAll(GKS).forEach(i=>{if(i.getAttribute('inputmode')!=='none'){i.dataset.im=i.getAttribute('inputmode')||'';i.setAttribute('inputmode','none')}})}catch(e){}}
+{const _f=HTMLInputElement.prototype.focus;HTMLInputElement.prototype.focus=function(o){try{if(gkOn()&&this.matches(GKS))gkMark(this.parentElement||document)}catch(e){}return _f.call(this,o)}}
+/* بين الأسئلة: الخانة ممكن تختفي ثانية (مين خد النقطة) وترجع. بنمسك الفوكس في خانة مخفية لحد ما خانة السؤال الجاي تظهر،
+   فكيبورد الموبايل (لو كيبورد اللعبة مقفول) ميقفلش ويفتح ويعمل سكرول مع كل سؤال */
+function kbHold(keep,mn){const pick=()=>[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent),t0=Date.now(),scr=SCR;
+  const go=()=>{const a=document.activeElement;if(a&&a!==keep&&a!==document.body){keep.remove();return}const ni=pick();
+    if(ni){gkMark(mn);ni.focus({preventScroll:true});keep.remove();if(!gkOn())setTimeout(()=>kbNatReveal(ni),250);return}
+    if(SCR!==scr&&!GSCR.includes(SCR)||Date.now()-t0>9000||!keep.isConnected){keep.blur();keep.remove();return}setTimeout(go,120)};go()}
+/* كيبورد الموبايل: لو الخانة استخبت ورا الكيبورد نزوّقها لفوق مرة واحدة من غير حركة ناعمة */
+function kbNatReveal(t){try{const vv=window.visualViewport,h=vv?vv.height+vv.offsetTop:innerHeight,r=t.getBoundingClientRect();if(r.bottom>h-8)window.scrollBy(0,r.bottom-h+16);else if(r.top<70)window.scrollBy(0,r.top-80)}catch(e){}}
 /* ====== ⏸ توقيف الجيم (أوفلاين وأونلاين) ======
    زرار ⏸ بيظهر في أي جيم شغال. لما توقّف: الساعة بتقف (شوف PZ و Date في أول الكود) وبتطلع صفحة «الجيم متوقف».
    أونلاين: صاحبك بيوصله «فلان وقّف الجيم» وساعته بتقف هو كمان، ولو غبت أكتر من 45 ثانية يقدر ينسحب من غير ما تتحسب عليه خسارة.
@@ -7878,7 +7897,10 @@ function duDraw(full){if(!DU||DU.phase==='end')return;const k=[DU.phase,DU.r,DU.
   // تحديث جزئي من غير ما الكيبورد يقفل
   const h=$('.duhd');if(h)h.outerHTML=duHead();
   if(DU.g==='tug'){const r=$('#durope');if(r)r.innerHTML=duRope()}
-  else{const w=$('#auw');if(w)w.innerHTML=(DU.words||[]).map(x=>`<span class="auwd ${DU.doer===DU.meI||DU.local?'me':''}">${esc(x)}</span>`).join('');const b=$('#dubid');if(b)b.innerHTML=duBidTxt()}}
+  else{const w=$('#auw');if(w){const ws=DU.words||[],cls=DU.doer===DU.meI||DU.local?'me':'',have=[...w.querySelectorAll('.auwd')].map(e=>e.textContent);
+    /* المزاد: بنضيف الكلمة الجديدة بس. قبل كده كانت القايمة كلها بتترسم من الأول مع كل كلمة فتترعش وتختفي وتظهر */
+    if(have.length<=ws.length&&have.every((x,i)=>x===ws[i]))w.insertAdjacentHTML('beforeend',ws.slice(have.length).map(x=>`<span class="auwd ${cls}">${esc(x)}</span>`).join(''));
+    else w.innerHTML=ws.map(x=>`<span class="auwd ${cls}" style="animation:none">${esc(x)}</span>`).join('')}const b=$('#dubid');if(b)b.innerHTML=duBidTxt()}}
 const duBidTxt=()=>DU.bid?`آخر مزايدة: <b>${DU.bid}</b> ${DU.bid>2&&DU.bid<11?'كلمات':'كلمة'} ${duMine(DU.by)?'منك':'من '+esc(DU.players[DU.by].name)}`:'لسه محدش زايد';
 function duFull(){const q=DU.q;let body='';
   if(DU.g==='auction'){

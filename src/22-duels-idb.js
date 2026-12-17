@@ -54,7 +54,10 @@ function duDraw(full){if(!DU||DU.phase==='end')return;const k=[DU.phase,DU.r,DU.
   // تحديث جزئي من غير ما الكيبورد يقفل
   const h=$('.duhd');if(h)h.outerHTML=duHead();
   if(DU.g==='tug'){const r=$('#durope');if(r)r.innerHTML=duRope()}
-  else{const w=$('#auw');if(w)w.innerHTML=(DU.words||[]).map(x=>`<span class="auwd ${DU.doer===DU.meI||DU.local?'me':''}">${esc(x)}</span>`).join('');const b=$('#dubid');if(b)b.innerHTML=duBidTxt()}}
+  else{const w=$('#auw');if(w){const ws=DU.words||[],cls=DU.doer===DU.meI||DU.local?'me':'',have=[...w.querySelectorAll('.auwd')].map(e=>e.textContent);
+    /* المزاد: بنضيف الكلمة الجديدة بس. قبل كده كانت القايمة كلها بتترسم من الأول مع كل كلمة فتترعش وتختفي وتظهر */
+    if(have.length<=ws.length&&have.every((x,i)=>x===ws[i]))w.insertAdjacentHTML('beforeend',ws.slice(have.length).map(x=>`<span class="auwd ${cls}">${esc(x)}</span>`).join(''));
+    else w.innerHTML=ws.map(x=>`<span class="auwd ${cls}" style="animation:none">${esc(x)}</span>`).join('')}const b=$('#dubid');if(b)b.innerHTML=duBidTxt()}}
 const duBidTxt=()=>DU.bid?`آخر مزايدة: <b>${DU.bid}</b> ${DU.bid>2&&DU.bid<11?'كلمات':'كلمة'} ${duMine(DU.by)?'منك':'من '+esc(DU.players[DU.by].name)}`:'لسه محدش زايد';
 function duFull(){const q=DU.q;let body='';
   if(DU.g==='auction'){

@@ -72,7 +72,7 @@ Object.assign(A,{haskai:q=>hAsk(q,true),hmore:()=>{HSI=(HSI+6)%HSUG.length;keep(
 let GX=null;
 const GXK={xo:{n:3,name:'إكس أو 3×3',ic:'❌⭕',win:3},bingo:{n:4,name:'بينجو 4×4',ic:'🎯',win:4}};
 const GXN='صفّها!';
-const GXBAND={beg:[18,999],easy:[12,999],mid:[6,40],hard:[3,9],legend:[1,3]};
+const GXBAND={beg:[18,999],easy:[12,999],mid:[6,40],hard:[3,9],legend:[2,4]}/* أقل حاجة كلمتين في القاموس: سؤال ملوش إجابة (زي خضار بحرف ض) مبيجيش أبدًا */;
 const GXT=[10,20,30,0];
 const GXSN={techbrand:'موبايلات وأجهزة',fashbrand:'ماركة لبس',foodbrand:'ماركة أكل',carbrand:'ماركة عربيات',brand:'ماركة',player:'لاعب كورة',celeb:'شخص مشهور',cartoon:'كرتون',breakfast:'فطار',kitchen:'في المطبخ',school:'في المدرسة',street:'في الشارع',sea:'في البحر',house:'في البيت',expensive:'حاجة غالية',travel:'في السفر',bag:'في الشنطة',space:'في الفضاء',popular:'أكلة شعبية',wear:'بيتلبس',fly:'بيطير',sound:'ليه صوت',fear:'بيخوّف',daily:'يومي',red:'لونه أحمر',need:'مقدرش أستغنى عنه'};
 const gxShort=c=>{if(GXSN[c])return GXSN[c];const n=catOf(c).name||'';return n.replace(/^(اسم|نوع|شيء) /,'')};
@@ -270,20 +270,21 @@ const wdLetters=w=>[...String(w||'').replace(/[\u064B-\u065F\u0670ـ]/g,'').repl
 const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',250],kill:['🧹','شيل 6 حروف غلط','بيلوّن في الكيبورد 6 حروف مش في الكلمة',150],more:['➕','محاولة زيادة','بتاخد سطر سابع (مرة واحدة)',300]};
 const WDC=['animal','fish','bird','insect','tool','sick','capital','color','body','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
 /* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
-const WDCOM=120;
+/* حزّر فزّر: الكلمات المعروفة بس (أول 70 في كل قاموس). الكلمات النادرة زي «تدرج» و«تاتا» نادرًا جدًا */const WDCOM=70;
 /* كل الخانات اللي ليها قاموس بتشارك (حتى اللي في المتجر: آلة موسيقية، عضو، لون، مرض، لاعب...)، الكلمات من 3 لـ6 حروف ومن غير «ال» في أولها */
 let WDPOOL=null;
 function wdPool(){if(WDPOOL)return WDPOOL;WDPOOL={};for(const c of CATS){if(!c.d||!D[c.d])continue;
-  const ok=String(D[c.d]).split('،').map(x=>x.trim()).slice(0,450).map((w,i)=>[w,i,wdLetters(w).length]).filter(([w,,n])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&!/^ال/.test(w)&&n>=3&&n<=6);
+  const ok=String(D[c.d]).split('،').map(x=>x.trim()).slice(0,260).map((w,i)=>[w,i,wdLetters(w).length]).filter(([w,,n])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&!/^ال/.test(w)&&n>=3&&n<=6);
   if(ok.filter(x=>x[2]<=5).length>=6)WDPOOL[c.id]=ok}return WDPOOL}
 /* الكلمة متتكررش تاني ولو في خانة تانية (تونس في بلد وعاصمة)، والمبارزات بتتسجل هي كمان */
 function wdUse(c,w){P.wdu=(P.wdu||[]).concat(c+'|'+wdNorm(w)).slice(-6000)}
-function wdPick(duel){const pl=wdPool(),usedW=new Set((P.wdu||[]).map(x=>x.slice(x.indexOf('|')+1)));const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>pl[c]):[],pool=cl.length?cl:Object.keys(pl);const rareP=duel?.04:.1;
+function wdPick(duel){const pl=wdPool(),usedW=new Set((P.wdu||[]).map(x=>x.slice(x.indexOf('|')+1)));const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>pl[c]):[],pool=cl.length?cl:Object.keys(pl);const rareP=duel?.02:.04;
   /* حوالي 15% من الكلمات 6 حروف، والباقي من 3 لـ5. ومفيش كلمتين 6 حروف ورا بعض (ولا اتنين في نفس المبارزة) */
   const last6=(P.wdl||0)>=6||!!(duel&&WDD&&WDD.had6);let six=!last6&&Math.random()<.17;
   /* كل الخانات بتيجي بالتساوي تقريبًا، واللي اتسألت قريب بتستنى دورها */const fr=FRm(),wU=c=>Math.max(.05,Math.min(1,(fr.n-((fr.C||{})[c]??-1e9))/40));
   for(let t=0;t<400;t++){if(t===200)six=false;const c=freshPick(pool,wU);const okI=(pl[c]||[]).filter(([w,,n])=>(six?n===6:n<=5)&&!usedW.has(wdNorm(w)));
     if(!okI.length)continue;const com=okI.filter(x=>x[1]<WDCOM),rare=okI.filter(x=>x[1]>=WDCOM);
+    /* الخانة دي كلماتها المعروفة خلصت: نروح لخانة تانية بدل ما نجيب كلمة غريبة */if(!com.length&&t<300&&Math.random()<.9)continue;
     const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=rnd(src)[0];useMark(c,null);const ans=wdLetters(w);P.wdl=ans.length;if(duel&&WDD&&ans.length>=6)WDD.had6=1;return{c,w,ans}}
   /* الكلمات خلصت في الخانات دي: قبل كده كنا بنمسح كل التاريخ فالكلمات القديمة ترجع على طول (واسط اتكررت بعد كام يوم).
      دلوقتي بنفتح بس أقدم نص من كلمات الخانات دي، والباقي يفضل محجوز */

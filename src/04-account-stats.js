@@ -85,12 +85,14 @@ const VPFX={fish:/^(سمك|سمكة|سمكه|سمكت|قرش|القرش)\s+/,fru
 setTimeout(()=>{try{if(P.lrnFix>=1)return;const bad=new Set();['nick','excuse','nerve','embar','wake','need','bored'].forEach(d=>{if(D[d])D[d].split('،').forEach(w=>bad.add(key(w)))});
   for(const c in (P.learned||{})){const d=(catOf(c)||{}).d;if(!d||['nick','excuse','nerve','embar','wake','need','bored'].includes(d))continue;const I=IDX[d];P.learned[c]=P.learned[c].filter(k=>!(bad.has(k)&&!(I&&I.has(k))))}
   for(const id in (P.web||{})){const [d,k]=id.split(':');if(k&&bad.has(k)&&!['nick','excuse','nerve','embar','wake','need','bored'].includes(d)&&!(IDX[d]&&IDX[d].has(k)))delete P.web[id]}P.lrnFix=1;save()}catch(e){}},3000);
+function fzTok(a,w){const ta=norm(a).split(' ').filter(Boolean),tw=norm(w).split(' ').filter(Boolean);if(ta.length<2&&tw.length<2)return true;if(ta.length!==tw.length)return false;
+  let diff=0;for(let i=0;i<ta.length;i++){const x=key(ta[i]),y=key(tw[i]);if(x===y)continue;diff++;if(y.length<4||lev(x,y)>1)return false}return diff<=1}
 function validate(cid,ans,L){
   let a=String(ans||'').trim();
   if(!a)return{s:'empty'};
   /* كلمة الصنف نفسها متتحسبش: «فاكهة موز» = «موز»، «لعبة الكراسي» = «الكراسي»، «سمك بلطي» = «بلطي».
      إلا لو الاسم كله اسم حقيقي في القاموس (فاكهة النجمة، سمك موسى) فبيتحسب بحرفه هو كمان */
-  {const d=(catOf(cid)||{}).d,re=VPFX[d];if(re&&re.test(a)){const b=a.replace(re,'').trim();if(b.length>=2){a=b}}if((d==='fish'||d==='fruit')&&/^(سمك|سمكة|سمكه|اسماك|أسماك|فاكهة|فاكهه|فاكهه|فواكه)$/.test(a))return{s:'no',why:'اكتب اسم '+(d==='fish'?'السمكة':'الفاكهة')+' نفسها'}}
+  {const d=(catOf(cid)||{}).d,re=VPFX[d];if(re&&re.test(a)){const b=a.replace(re,'').trim();/* «قرش أبيض» اسم سمكة كامل: منشيلش «قرش» لو الاسم كله معروف */if(b.length>=2&&!(IDX[d]&&IDX[d].has(key(a)))&&!(/^(ال)?قرش\s/.test(a)&&qualOk(a,d))){a=b}}if((d==='fish'||d==='fruit')&&/^(سمك|سمكة|سمكه|اسماك|أسماك|فاكهة|فاكهه|فاكهه|فواكه)$/.test(a))return{s:'no',why:'اكتب اسم '+(d==='fish'?'السمكة':'الفاكهة')+' نفسها'}}
   const c=catOf(cid),lr=P.learned[cid]||[];
   if(!starts(a,L)){const kf=keyFull(a);
     if(c.d&&SECD.has(c.d)&&secStarts(a,L)){const kk=key(a);if(IDX[c.d].has(kk))return{s:'ok',canon:IDX[c.d].get(kk),k:kk}}
@@ -105,7 +107,10 @@ function validate(cid,ans,L){
     const fv=(P.web||{})['free:'+cbase(cid)+':'+k];if(fv===false)return{s:'no',why:'الحكم الذكي شاف إنها مش مناسبة للخانة',obj:true};
     return{s:'ok',canon:a,k,open:fv!==true,note:fv===true?'اتأكدنا منها':(G&&G.players&&G.players.filter(p=>!p.bot).length>1?'⚖️ خانة حرة: لو مش مقبولة دوس رفض':'خانة حرة')}}
   if(!cl&&P.web&&P.web[c.d+':'+k]===true)return{s:'ok',canon:a,k,note:'🔎 اتأكدنا منها بالبحث'};
-  const tryDict=d=>{const m=IDX[d];if(m.has(k))return m.get(k);
+  /* التصحيح التلقائي في الإجابات اللي من كذا كلمة: كل كلمة لوحدها لازم تبقى قريبة جدًا (حرف واحد بالكتير، ومش في كلمة قصيرة).
+     قبل كده «جبخ البحر» و«خنب البحر» كانوا بيتصححوا لأسماك تانية عشان «البحر» شايلة الإجابة كلها */
+  const tryDict=d=>{const w=tryDict0(d);if(!w||IDX[d].has(k))return w;return fzTok(a,w)?w:null};
+  const tryDict0=d=>{const m=IDX[d];if(m.has(k))return m.get(k);
     const names=['boy','girl','player'].includes(d),min=names?6:5;
     if(k.length>=min){let best=null,bd=9;for(const [kk,w] of m){if(kk[0]!==k[0]||Math.abs(kk.length-k.length)>2)continue;const dd=lev(k,kk);if(dd<bd){bd=dd;best=w}}
       if(best&&(bd<=1||(bd<=2&&k.length>=8)))return best}

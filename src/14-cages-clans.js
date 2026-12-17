@@ -53,7 +53,8 @@ function profile(){
   const cs=Object.entries(P.cS).filter(([,s])=>s.t>=3).map(([c,s])=>[c,s.k/s.t,s.t,s.n?s.ms/s.n:0]);const srt=cs.slice().sort((a,b)=>b[1]-a[1]||(a[3]||9e9)-(b[3]||9e9)||b[2]-a[2]);const half=Math.ceil(srt.length/2);const easy=srt.slice(0,Math.min(5,half));const hard=srt.slice(half).reverse().filter(x=>x[1]<1||x[3]>0).slice(0,5);const allOk=cs.length&&cs.every(x=>x[1]===1);
   const ls=Object.entries(P.lS).filter(([,s])=>s.g>=2).map(([l,s])=>[l,s.p/s.g]).sort((a,b)=>b[1]-a[1]);
   const modes={};(P.history||[]).forEach(h=>modes[h.m]=(modes[h.m]||0)+1);const fav=Object.entries(modes).sort((a,b)=>b[1]-a[1])[0];
-  const MN={one:'ماراثون الخانة',oneb:'لوحة الماراثون',rescue:'أنقذه',speed:'معركة السرعة',solo:'ضد الوقت',bots:'ضد الكمبيوتر',local:'مع الصحاب',online:'أونلاين',daily:'التحدي اليومي',chal:'تحدي بكود',journey:'الرحلة',mix:'العشوائي',teams:'الفرق',train:'التدريب'};
+  /* أسامي الألعاب زي ما هي جوه اللعبة (مش الأسامي الإنجليزي اللي بتتسجل بيها) */const MN={one:'ماراثون الخانة',oneb:'لوحة الماراثون',rescue:'أنقذه',speed:'معركة السرعة',solo:'ضد الوقت',bots:'ضد الكمبيوتر',local:'مع الصحاب',online:'أونلاين',daily:'التحدي اليومي',chal:'تحدي بكود',journey:'الرحلة',mix:'العشوائي',teams:'الفرق',train:'التدريب',wordle:'حزّر فزّر',wd:'حزّر فزّر',xo:'إكس أو كومبليت',bingo:'بينجو كومبليت',classic:'كلاسيك',uniq:'دماغ تانية',chain:'سلسلة الكلمات',rmix:'المود العشوائي',auction:'مزاد الكلمات',tug:'شد الحبل',light:'سرعة البرق',lightning:'سرعة البرق',mil:'مين هيكسب المليون',pal:'ألعاب الرفقاء'};
+  const mnOf=k=>MN[k]||(typeof MODEN!=='undefined'&&MODEN[k]?MODEN[k].replace(/^\S+\s/,''):'')||'لعبة تانية';
   const vs=Object.entries(DIFF).map(([k,v])=>{const s=(P.vsLvl||{})[k]||{w:0,l:0,d:0};return[v[0],s]});
   const best=Math.max(0,...(P.history||[]).map(h=>+h.s||0)),uq=(P.st||{}).unique||0;
   /* لقبك = لقب مستواك بس (أسطورة، ملك…). أسامي الإنجازات زي «اتحديت حد» مكانها صفحة الإنجازات مش هنا */
@@ -65,7 +66,7 @@ function profile(){
   <div class="stats" style="margin-bottom:14px"><div class="stat"><b>${P.games}</b><span>مباريات</span></div><div class="stat"><b class="w">${P.wins}</b><span>فوز</span></div><div class="stat"><b class="l">${P.losses}</b><span>خسارة</span></div>
    <div class="stat"><b>${wr}%</b><span>نسبة الفوز</span></div><div class="stat"><b>${avg}</b><span>متوسط النقط</span></div><div class="stat"><b>${best}</b><span>أعلى ماتش</span></div>
    <div class="stat"><b>${P.correct}</b><span>إجابة صح</span></div><div class="stat"><b>${uq}</b><span>إجابة فريدة</span></div><div class="stat"><b>${P.best}</b><span>أطول سلسلة فوز</span></div></div>
-  ${fav?`<div class="card small">❤️ أكتر لعبة بتلعبها: <b>${esc(MN[fav[0]]||fav[0])}</b> (${fav[1]} مرة)</div>`:''}
+  ${fav?`<div class="card small">❤️ أكتر لعبة بتلعبها: <b>${esc(mnOf(fav[0]))}</b> (${fav[1]} مرة)</div>`:''}
   <div class="card"><h3 style="margin-bottom:8px">🤖 ضد الكمبيوتر</h3><table><thead><tr><th>المستوى</th><th>فوز</th><th>خسارة</th><th>تعادل</th></tr></thead><tbody>${vs.map(([n,s])=>`<tr><td>${n}</td><td class="w">${s.w}</td><td class="l">${s.l}</td><td>${s.d}</td></tr>`).join('')}</tbody></table></div>
   <div class="grid2c"><div class="card"><h3 style="margin-bottom:8px">💪 أسهل الخانات ليك</h3>${easy.length?bars(easy):'<p class="small mute">العب أكتر (3 مرات لكل خانة)</p>'}</div>
    <div class="card"><h3 style="margin-bottom:8px">😓 أصعب الخانات عليك</h3>${hard.length?bars(hard,1):allOk?'<p class="small mute">👏 مفيش خانة صعبة عليك! كل إجاباتك صح. العب خانات أكتر عشان نعرف أضعف خانة.</p>':'<p class="small mute">العب أكتر (3 مرات لكل خانة)</p>'}</div></div>
@@ -77,7 +78,7 @@ function profile(){
    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="rn" value="${esc(P.name)}" maxlength="18" style="flex:1" ${P.nameAt&&Date.now()-P.nameAt<14*864e5?'disabled':''}><button class="btn g sm" data-act="rename">حفظ</button></div></div>
   <div class="card"><h3 style="margin-bottom:8px">صورتك</h3><div class="row"><label class="btn k sm" for="up">📷 صورة من الموبايل</label><input type="file" id="up" accept="image/*" hidden>${P.photo?`<button class="btn g sm" data-act="nophoto">ارجع للأفاتار</button>`:''}</div></div>
   ${titles.length?`<div class="card"><h3 style="margin-bottom:8px">لقبك</h3><span class="badge" style="font-size:16px">${esc(titles[titles.length-1])}</span></div>`:''}
-  <div class="card"><h3 style="margin-bottom:8px">آخر المباريات</h3>${P.history.length?`<ul class="hist">${P.history.slice(0,20).map(h=>`<li><span><span class="${h.o==='win'?'w':h.o==='loss'?'l':''}">${{win:'فوز',loss:'خسارة',draw:'تعادل',solo:'فردي'}[h.o]||''}</span> · ${h.s} نقطة · ${esc(MN[h.m]||'')}<br><span class="small mute">${esc(h.vs||'')}${h.L?' · حروف: '+esc(h.L):''}</span></span><span class="small mute">${h.d}</span></li>`).join('')}</ul>`:'<p class="mute" style="margin:0">مفيش مباريات لسه.</p>'}</div>
+  <div class="card"><h3 style="margin-bottom:8px">آخر المباريات</h3>${P.history.length?`<ul class="hist">${P.history.slice(0,20).map(h=>`<li><span><span class="${h.o==='win'?'w':h.o==='loss'?'l':''}">${{win:'فوز',loss:'خسارة',draw:'تعادل',solo:'فردي'}[h.o]||''}</span> · ${h.s} نقطة · ${esc(mnOf(h.m))}<br><span class="small mute">${esc(h.vs||'')}${h.L?' · حروف: '+esc(h.L):''}</span></span><span class="small mute">${h.d}</span></li>`).join('')}</ul>`:'<p class="mute" style="margin:0">مفيش مباريات لسه.</p>'}</div>
   <button class="btn g w" data-act="reset">مسح الحساب</button>`,'profile');
   $('#up').addEventListener('change',e=>loadPhoto(e.target.files[0],profile));
 }

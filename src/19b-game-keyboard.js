@@ -22,7 +22,8 @@ function gkSync(){GKR=0;const on=gkOn(),inp=[...document.querySelectorAll(GKS)];
   if(!el){el=document.createElement('div');el.id='gkb';document.body.appendChild(el);gkBind(el)}
   if(el.dataset.sk!==sk){el.innerHTML=gkHTML();el.dataset.sk=sk}
   const was=el.hidden;el.hidden=false;document.body.classList.add('gkon');const h=el.offsetHeight;if(was||h!==+el.dataset.h){el.dataset.h=h;document.body.style.setProperty('--gkh',h+'px')}
-  const t=gkTarget();if(t&&(was||t!==GKLR)){GKLR=t;requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,true)))}}
+  /* أول ما الكيبورد يظهر بس بنظبط المكان. خانة سؤال جديد في نفس المكان متعملش سكرول (ده كان النطّ مع كل سؤال) */
+  const t=gkTarget();if(t&&(was||t!==GKLR)){const w0=was;GKLR=t;requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,w0)))}}
 /* خانة الكتابة لازم تبقى باينة فوق الكيبورد (ومعاها السؤال لو فيه مكان)، وتحت الشريط اللي فوق */
 function gkTopLim(){let b=0;for(const e of document.body.children){if(e.id==='gkb'||e.hidden)continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;const r=e.getBoundingClientRect();if(r.top<=2&&r.height<innerHeight/3)b=Math.max(b,r.bottom)}return b+8}
 function gkScroller(e){for(let x=e.parentElement;x&&x!==document.body;x=x.parentElement){if(x.scrollHeight>x.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(x).overflowY))return x}return document.scrollingElement||document.documentElement}
@@ -62,3 +63,14 @@ document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
 /* بنراجع الكيبورد لما الصفحة تتغير بس، مش مع كل عداد وقت أو فقاعة حرف */
 const gkMut=rs=>{for(const r of rs){if(r.target.closest&&r.target.closest('#gkb'))continue;for(const n of [...r.addedNodes,...r.removedNodes])if(n.nodeType===1&&!n.classList.contains('wdpv')&&!n.classList.contains('wdlpop'))return gkSoon()}};
 try{new MutationObserver(gkMut).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* خانات الإجابة الجديدة بتاخد inputmode=none قبل ما تاخد الفوكس، عشان كيبورد الموبايل ميطلعش فوق كيبورد اللعبة ولو للحظة */
+function gkMark(r){if(!gkOn())return;try{(r||document).querySelectorAll(GKS).forEach(i=>{if(i.getAttribute('inputmode')!=='none'){i.dataset.im=i.getAttribute('inputmode')||'';i.setAttribute('inputmode','none')}})}catch(e){}}
+{const _f=HTMLInputElement.prototype.focus;HTMLInputElement.prototype.focus=function(o){try{if(gkOn()&&this.matches(GKS))gkMark(this.parentElement||document)}catch(e){}return _f.call(this,o)}}
+/* بين الأسئلة: الخانة ممكن تختفي ثانية (مين خد النقطة) وترجع. بنمسك الفوكس في خانة مخفية لحد ما خانة السؤال الجاي تظهر،
+   فكيبورد الموبايل (لو كيبورد اللعبة مقفول) ميقفلش ويفتح ويعمل سكرول مع كل سؤال */
+function kbHold(keep,mn){const pick=()=>[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent),t0=Date.now(),scr=SCR;
+  const go=()=>{const a=document.activeElement;if(a&&a!==keep&&a!==document.body){keep.remove();return}const ni=pick();
+    if(ni){gkMark(mn);ni.focus({preventScroll:true});keep.remove();if(!gkOn())setTimeout(()=>kbNatReveal(ni),250);return}
+    if(SCR!==scr&&!GSCR.includes(SCR)||Date.now()-t0>9000||!keep.isConnected){keep.blur();keep.remove();return}setTimeout(go,120)};go()}
+/* كيبورد الموبايل: لو الخانة استخبت ورا الكيبورد نزوّقها لفوق مرة واحدة من غير حركة ناعمة */
+function kbNatReveal(t){try{const vv=window.visualViewport,h=vv?vv.height+vv.offsetTop:innerHeight,r=t.getBoundingClientRect();if(r.bottom>h-8)window.scrollBy(0,r.bottom-h+16);else if(r.top<70)window.scrollBy(0,r.top-80)}catch(e){}}

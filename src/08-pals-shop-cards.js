@@ -60,7 +60,7 @@ var QKEEP=null;
 function qDone(o,r){try{o.done(r)}catch(e){gameCrash(e)}}
 function gameCrash(e){try{if(typeof bugSend==='function')bugSend('🐞 خطأ تلقائي',(e&&(e.stack||e.message)||String(e))+'\n(اللعبة رجّعت اللاعب للرئيسية)')}catch(_){}try{console.error(e);P.errs=(P.errs||[]).slice(-9);P.errs.push({t:Date.now(),s:SCR,m:String(e&&(e.stack||e.message)||e).slice(0,300)});save()}catch(_){}
   try{abortGame()}catch(_){}try{stopTimers();QQ=null}catch(_){}toast('⚠️ حصلت مشكلة صغيرة ورجّعناك، جرّب تاني');try{home()}catch(_){}}
-function quickQ(o){{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
+function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length){try{const okL=LETTERS.filter(l=>wordsFor(o.cat,l).length>=3),L2=okL.length?rnd(okL):'';if(L2){bugSend&&bugSend('🐞 خطأ تلقائي','سؤال ملوش إجابات: '+o.cat+' '+o.L);o.L=L2}}catch(e){}}{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
   try{useMark(o.cat,o.L)}catch(e){}
   QQ=o;o.dl=o.deadline||Date.now()+o.time*1000;o.t0=Date.now();o.dbl=false;const T=o.dl-o.t0;
   show(`${o.top||''}<div class="card qq"><div class="row" style="flex-wrap:nowrap"><span class="mini">${showL(o.L)}</span><div style="flex:1"><div class="small mute">اكتب كلمة بحرف «${showL(o.L)}»</div><b style="font-size:21px">${esc(catOf(o.cat).name)}</b></div><div class="clock" id="qclk"></div></div>
