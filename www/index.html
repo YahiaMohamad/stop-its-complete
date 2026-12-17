@@ -6651,6 +6651,9 @@ async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))retur
 const WIF=new Set();
 /* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
 {const _d=wdDraw;wdDraw=function(f){const r=_d.apply(this,arguments);try{if(WD&&$('#wdinfo .wic.wait'))wiLoad(WD.w,WD.c,'#wdinfo')}catch(e){}return r}}
+/* الموبايل الصغير بخط كبير: لوحة الكيبورد ثابتة تحت وممكن تغطي الصف اللي بتكتب فيه. بنزحزح الصفحة بحيث الصف الحالي يبان فوقها */
+function wdSeeCur(){try{const row=document.querySelector('.wdr.cur');if(!row)return;const pan=[...document.querySelectorAll('.wdhelps,.wdkb')].filter(e=>e.offsetParent&&/fixed|sticky/.test(getComputedStyle(e.closest('.wdbot')||e).position)).map(e=>e.getBoundingClientRect().top);if(!pan.length)return;const top=Math.min(...pan),r=row.getBoundingClientRect();if(r.bottom>top-6)window.scrollBy(0,r.bottom-top+12);else if(r.top<70)window.scrollBy(0,r.top-80)}catch(e){}}
+{const _d=wdDraw;wdDraw=function(){const r=_d.apply(this,arguments);requestAnimationFrame(wdSeeCur);setTimeout(wdSeeCur,350);return r}}
 /* التخمين لازم يكون كلمة حقيقية (أي كلمة ليها معنى، حتى لو من خانة تانية) */
 let WDSET=null;const wdKey=w=>wdNorm(w).replace(/ة/g,'ه').replace(/ى/g,'ي');
 function wdSet(){if(WDSET)return WDSET;WDSET=new Set();for(const d in XW)XW[d].forEach(t=>{const k=wdKey(t);if(k.length>=2&&!/\s/.test(t))WDSET.add(k)});for(const d in D)String(D[d]).split('،').forEach(x=>String(x).split(/\s+/).forEach(t=>{t=t.replace(/^(و|ب)?ال(?=...)/,m=>m);const k=wdKey(t);if(k.length>=2)WDSET.add(k);if(/^ال../.test(k))WDSET.add(k.slice(2))}));
