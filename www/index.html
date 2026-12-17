@@ -5615,7 +5615,7 @@ const MYST_H=12*36e5,mystLeft=()=>Math.max(0,(P.myst||0)+MYST_H-tnow());
 const MPRZ=[[22,'عملات',()=>{const n=150+Math.floor(Math.random()*250);addCoins(n);return['🪙',n+' عملة']}],[13,'XP',()=>{const n=150+Math.floor(Math.random()*200);P.xp+=n;return['⭐',n+' XP']}],
  [16,'كروت',()=>{const ks=Object.keys(CARDS).filter(k=>!SPECIAL.includes(k));P.cards=P.cards||{};const g=[];for(let i=0;i<3;i++){const k=rnd(ks);P.cards[k]=(P.cards[k]||0)+1;g.push(CARDS[k][0])}return['🃏','3 كروت قوة '+g.join(' ')]}],[11,'مفاتيح',()=>{P.keys=(P.keys||0)+2;return['🔑','2 مفتاح أقفاص']}],
  [14,'هدية كبيرة',()=>{addCoins(400);P.xp+=200;return['🎀','400 عملة و200 XP']}],
- [8,'كنز',()=>{const n=900+Math.floor(Math.random()*700);addCoins(n);return['💰',n+' عملة!']}],[7,'قدرة خاصة',()=>{P.cards=P.cards||{};const g=[];for(let i=0;i<2;i++){const k=rnd(SPECIAL);P.cards[k]=(P.cards[k]||0)+1;g.push(CARDS[k][0])}return['✨','قدرتين خاصين '+g.join(' ')]}],
+ [8,'كنز',()=>{const n=900+Math.floor(Math.random()*700);addCoins(n);return['💰',n+' عملة!']}],[7,'قدرة خاصة',()=>{P.cards=P.cards||{};const g=[];for(let i=0;i<2;i++){const k=rnd(SPECIAL);P.cards[k]=(P.cards[k]||0)+1;g.push(CARDS[k][0])}return['🔮','قدرتين خاصين '+g.join(' ')]}],
  [5,'مفاتيح',()=>{P.keys=(P.keys||0)+5;return['🗝','5 مفاتيح أقفاص!']}],[2,'الجاكبوت',()=>{addCoins(5000);return['🎰','الجاكبوت! 5000 عملة']}]];
 const CLEVERY=5;
 const clLeft=()=>CL.map((_,i)=>'c:'+i).filter(x=>!(P.cav||[]).includes(x));
