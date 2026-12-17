@@ -25,8 +25,12 @@ function rmAvatar0(lv){const shop=Math.random()<Math.min(.85,.45+lv*.02);if(!sho
 function rmLevel(){const me=lvl(P.xp).n;if(Math.random()<.35)return Math.max(1,me+Math.floor(Math.random()*7)-3);const r=Math.random();
   return r<.36?2+Math.floor(Math.random()*5):r<.7?6+Math.floor(Math.random()*10):r<.92?16+Math.floor(Math.random()*20):36+Math.floor(Math.random()*34)}
 const RMPER={fast:{spd:.86,stopP:.7,err:.06},calm:{spd:1.3,stopP:.2,err:-.02},pro:{spd:.92,stopP:.55,err:-.04},casual:{spd:1.12,stopP:.4,err:.04},nervous:{spd:.92,stopP:.7,err:.1},slow:{spd:1.55,stopP:.12,err:0}};
+/* 🎚 المنافس العشوائي على قدّك: بنبص على آخر 10 ماتشات ضد منافسين عشوائيين. لو بتكسب كتير بيصعب، ولو بتخسر كتير بيسهل */
+let RMLAST=null,RMSEEN=false;
+setInterval(()=>{try{if(!NET.rm){RMSEEN=false;return}const h=(P.history||[])[0];if(!RMSEEN){RMSEEN=true;RMLAST=h;return}if(h&&h!==RMLAST){RMLAST=h;if(['win','loss','draw'].includes(h.o)){P.rmRes=(P.rmRes||[]).concat(h.o==='win'?1:h.o==='loss'?0:.5).slice(-10);save()}}}catch(e){}},1000);
+function rmAdj(){const r=P.rmRes||[];if(r.length<3)return 0;const wr=r.reduce((a,b)=>a+b,0)/r.length;return Math.max(-.16,Math.min(.16,(wr-.5)*.4))}
 function fakeOpp(){const lv=rmLevel(),pk=rnd(lv>15?['fast','calm','pro','pro','casual','nervous']:['fast','calm','casual','casual','nervous','slow']),pp=RMPER[pk];
-  const acc=Math.max(.28,Math.min(.94,.36+Math.min(lv,60)*.0095+(Math.random()-.5)*.16)),err=Math.max(.02,Math.min(.25,.13-lv*.0018+pp.err+(Math.random()-.5)*.06));
+  const adj=rmAdj(),acc=Math.max(.25,Math.min(.96,.36+Math.min(lv,60)*.0095+(Math.random()-.5)*.16+adj)),err=Math.max(.02,Math.min(.28,.13-lv*.0018+pp.err+(Math.random()-.5)*.06-adj*.35));
   let nm=rmName();for(let k=0;k<6&&(nm===P.name||nm.includes(P.name));k++)nm=rmName();const id='SC-'+Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');const cats=Math.random()<Math.min(.75,.3+lv*.012)?shuffle(Object.keys(CPACK)).slice(0,1+Math.floor(Math.random()*4)):[];return{id,cats,name:nm,avatar:rmAvatar(lv),lv,acc,err,spd:pp.spd*(.85+Math.random()*.3),stopP:pp.stopP,dk:acc<.42?'beg':acc<.55?'easy':acc<.7?'mid':acc<.84?'hard':'legend',leaveP:.25+Math.random()*.45}}
 
 /* ---------- المنافس: بيتكلم مع المضيف بنفس رسايل الأونلاين ---------- */

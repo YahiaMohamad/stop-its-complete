@@ -3641,6 +3641,7 @@ function settings(){
    ${R('🧸','#f59e0b','نظام الصغيرين','خانات أسهل وخط أكبر ووقت أطول، ومن غير الحروف الصعبة و«أنقذه!».',T(P.kids,'kids','','نظام الصغيرين'))}
    ${R('🔤','#3b82f6','الحروف الصعبة','ث ذ ض ظ في الجولات العشوائية.',T(P.set.hard,'hardtg','','الحروف الصعبة'))}
    ${R('🤫','#8b5cf6','الكلمة السرية','كلمة مخفية في كل جولة، واللي يكتبها ياخد +50.',`<button class="chip ${P.set.secret===true?'on':''}" data-act="secretset">${P.set.secret===true?'مفتوحة':'مقفولة'}</button>`)}
+   ${R('💰','#c9a227','إشعار المليون','الساعة 12 بالليل يوصلك إشعار إن محاولاتك في المليون رجعت (لو لعبته النهارده).',T(P.set.milNote!==false,'settg','milNote','إشعار المليون'))}
    ${R('🎤','#ef4444','زرار الكتابة بالصوت','بيظهر زرار 🎤 في أول اللعبة: تفعّله مرة، وبعدها تدوس على أي خانة وتتكلم.',T(P.set.voice!==false,'settg','voice','الإجابة بالصوت'))}
     ${R('⌨️','#2563eb','كيبورد اللعبة','كيبورد ثابت تحت زي حزّر فزّر في كل الألعاب، بثيم المتجر. لو قفلته هيرجع كيبورد الموبايل.',T(!P.set.nativeKb,'settg','nativeKb','كيبورد اللعبة'))}</div>
   <div class="sgrp"><div class="sgh">👀 الشكل والقراية</div>
@@ -6171,7 +6172,7 @@ async function micStart(inp){if(MIC)return;const m=MIC={inp,last:''};
 async function micStop(quiet){const m=MIC;if(!m)return;clearTimeout(m.to);try{if(m.v){await m.v.cancel()}if(m.native){await m.native.stop();try{await m.native.removeAllListeners()}catch(e){}}if(m.web)m.web.abort?m.web.abort():m.web.stop()}catch(e){}micEnd(m);if(quiet)await new Promise(r=>setTimeout(r,180))}
 function micEnd(m){m=m||MIC;if(!m)return;clearTimeout(m.to);clearTimeout(m.cap);micMark(m,0);if(MIC===m)MIC=null}
 function micPick(list){const w=(list||[]).map(x=>String(x||'').trim()).filter(Boolean);return w[0]||''}
-Object.assign(A,{settg:k=>{if(!['compact','voice','nativeKb'].includes(k))return;P.set[k]=k==='voice'?P.set.voice===false:!P.set[k];save();applyView();keep(settings)},fsset:k=>{P.set.fs=Math.max(1,Math.min(3,+k||1));save();applyView();keep(settings)}});
+Object.assign(A,{settg:k=>{if(!['compact','voice','nativeKb','milNote'].includes(k))return;P.set[k]=k==='voice'||k==='milNote'?P.set[k]===false:!P.set[k];if(k==='milNote'){if(P.set.milNote===false)try{milLN()&&milLN().cancel({notifications:[{id:MILNID}]})}catch(e){}else{P.milNoteAsked=0;milNoteAsk()}}save();applyView();keep(settings)},fsset:k=>{P.set.fs=Math.max(1,Math.min(3,+k||1));save();applyView();keep(settings)}});
 applyView();
 
 /* ====== مزامنة الوقت الحقيقي ====== */
@@ -7335,6 +7336,17 @@ async function bugReport(){const shot=await bugShot();const d=document.createEle
   document.body.appendChild(d);d.addEventListener('click',async e=>{const b=e.target.closest('[data-b]');if(e.target===d||(b&&b.dataset.b==='x'))return d.remove();if(!b)return;
    const t=d.querySelector('#bugt').value.trim();if(t.length<3)return toast('اكتب في كلمتين إيه اللي حصل');d.remove();
    bugQ().push({kind:'📸 بلاغ من لاعب',text:t,scr:BUG.lastScr2||SCR,trail:BUG.trail.slice(-15).join('\n'),shot:shot.length<110000?shot:'',t:new Date().toISOString(),sent:false});save();await bugFlush();toast('شكرًا! البلاغ وصل للمطور ✓')})}
+/* ====== 💰 إشعار «محاولاتك في المليون رجعت» الساعة 12 بالليل ======
+   لو لعبت المليون النهارده، أول ما تقفل اللعبة بنجدول إشعار واحد الساعة 12:00 بالليل (بتوقيت موبايلك). */
+const MILNID=770012;
+const milLN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+async function milNoteAsk(){try{const LN=milLN();if(!LN||P.milNoteAsked)return;P.milNoteAsked=1;save();await LN.requestPermissions()}catch(e){}}
+async function milNoteSched(){try{const LN=milLN();if(!LN||P.set.milNote===false)return;if(!milPlays())return;const p=await LN.checkPermissions();if(p.display!=='granted')return;
+  const n=new Date(),at=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,5);
+  try{await LN.cancel({notifications:[{id:MILNID}]})}catch(e){}
+  await LN.schedule({notifications:[{id:MILNID,title:'💰 مين هيكسب المليون',body:'محاولاتك رجعت! يلا ادخل وجرّب تكسب المليون النهارده',schedule:{at,allowWhileIdle:true}}]})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)milNoteSched()});
+{const _m=milStart2;milStart2=function(){milNoteAsk();return _m.apply(this,arguments)}}
 function skinPool(maxP,minT){const order='crelmx';const out=[];for(const k in SKINS)for(const id in SKINS[k]){const it=SKINS[k][id];if(!it.ex&&it.p>0&&it.p<=maxP&&order.indexOf(it.t)>=order.indexOf(minT||'c')&&!P.own[k].includes(id))out.push([k,id])}return out}
 function giveSkin(k,id){shopInit();if(!P.own[k].includes(id))P.own[k].push(id)}
 const SKN={wheel:'عجلة',fx:'تأثير',box:'صندوق',pack:'كيس',xo:'علامات',kb:'كيبورد',clan:'شعار'};
@@ -8329,8 +8341,12 @@ function rmAvatar0(lv){const shop=Math.random()<Math.min(.85,.45+lv*.02);if(!sho
 function rmLevel(){const me=lvl(P.xp).n;if(Math.random()<.35)return Math.max(1,me+Math.floor(Math.random()*7)-3);const r=Math.random();
   return r<.36?2+Math.floor(Math.random()*5):r<.7?6+Math.floor(Math.random()*10):r<.92?16+Math.floor(Math.random()*20):36+Math.floor(Math.random()*34)}
 const RMPER={fast:{spd:.86,stopP:.7,err:.06},calm:{spd:1.3,stopP:.2,err:-.02},pro:{spd:.92,stopP:.55,err:-.04},casual:{spd:1.12,stopP:.4,err:.04},nervous:{spd:.92,stopP:.7,err:.1},slow:{spd:1.55,stopP:.12,err:0}};
+/* 🎚 المنافس العشوائي على قدّك: بنبص على آخر 10 ماتشات ضد منافسين عشوائيين. لو بتكسب كتير بيصعب، ولو بتخسر كتير بيسهل */
+let RMLAST=null,RMSEEN=false;
+setInterval(()=>{try{if(!NET.rm){RMSEEN=false;return}const h=(P.history||[])[0];if(!RMSEEN){RMSEEN=true;RMLAST=h;return}if(h&&h!==RMLAST){RMLAST=h;if(['win','loss','draw'].includes(h.o)){P.rmRes=(P.rmRes||[]).concat(h.o==='win'?1:h.o==='loss'?0:.5).slice(-10);save()}}}catch(e){}},1000);
+function rmAdj(){const r=P.rmRes||[];if(r.length<3)return 0;const wr=r.reduce((a,b)=>a+b,0)/r.length;return Math.max(-.16,Math.min(.16,(wr-.5)*.4))}
 function fakeOpp(){const lv=rmLevel(),pk=rnd(lv>15?['fast','calm','pro','pro','casual','nervous']:['fast','calm','casual','casual','nervous','slow']),pp=RMPER[pk];
-  const acc=Math.max(.28,Math.min(.94,.36+Math.min(lv,60)*.0095+(Math.random()-.5)*.16)),err=Math.max(.02,Math.min(.25,.13-lv*.0018+pp.err+(Math.random()-.5)*.06));
+  const adj=rmAdj(),acc=Math.max(.25,Math.min(.96,.36+Math.min(lv,60)*.0095+(Math.random()-.5)*.16+adj)),err=Math.max(.02,Math.min(.28,.13-lv*.0018+pp.err+(Math.random()-.5)*.06-adj*.35));
   let nm=rmName();for(let k=0;k<6&&(nm===P.name||nm.includes(P.name));k++)nm=rmName();const id='SC-'+Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');const cats=Math.random()<Math.min(.75,.3+lv*.012)?shuffle(Object.keys(CPACK)).slice(0,1+Math.floor(Math.random()*4)):[];return{id,cats,name:nm,avatar:rmAvatar(lv),lv,acc,err,spd:pp.spd*(.85+Math.random()*.3),stopP:pp.stopP,dk:acc<.42?'beg':acc<.55?'easy':acc<.7?'mid':acc<.84?'hard':'legend',leaveP:.25+Math.random()*.45}}
 
 /* ---------- المنافس: بيتكلم مع المضيف بنفس رسايل الأونلاين ---------- */
