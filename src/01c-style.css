@@ -652,7 +652,7 @@ body[data-scr=wordle] #toast.on{transform:none}
 
 /* 👑 أسياد الكارت المجهول */.clprog{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}.clprog span{display:flex;gap:3px}.clprog i{width:14px;height:6px;border-radius:4px;background:var(--line)}.clprog i.on{background:linear-gradient(90deg,#ffd24a,#c4860c)}.clprog small{font-weight:800;color:#b07a08}
 .clset .cllock{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a2a5a,#120a22);color:#ffd24a;font-size:20px;opacity:.55;border:2px dashed #c4860c66}
-/* حزّر فزّر: كلمة 6 حروف على موبايل صغير بخط كبير متطلعش برا الشاشة */.wdr{max-width:100%}.wdr .wdt{flex:0 1 auto;min-width:0}.wdr:has(.wdt:nth-child(6)){gap:4px}.wdr:has(.wdt:nth-child(6)) .wdt{width:min(calc((100vw - 64px)/6),52px)}
+/* حزّر فزّر: كلمة 6 حروف على موبايل صغير بخط كبير متطلعش برا الشاشة */
 /* 🐞 بلاغ مشكلة */.bugbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:start;margin:0 0 12px;padding:10px 12px;border-radius:16px;border:1.5px solid color-mix(in srgb,#ef4444 35%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#ef4444 9%,var(--card)),var(--card));color:var(--ink);cursor:pointer;font:inherit}.bugbtn>span{font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,#ef4444 14%,transparent);flex:none}.bugbtn div{flex:1;display:flex;flex-direction:column;gap:1px}.bugbtn b{font-size:15px}.bugbtn small{color:var(--mute);font-size:12px}.bugbtn i{font-style:normal;font-size:22px;color:var(--mute)}.bugbtn:active{transform:scale(.98)}
 .bugcard{max-width:380px;width:100%}.bugh{display:flex;gap:10px;align-items:center;margin-bottom:10px}.bugh .bugi{font-size:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,#ef4444 14%,transparent)}.bugh div{display:flex;flex-direction:column}.bugh small{color:var(--mute);font-size:12px}.bugimg{display:block;width:46%;margin:0 auto 10px;border-radius:12px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .pzbug{display:block;margin:12px auto 0;background:none;border:0;color:#ffb4b4;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;opacity:.85}
@@ -661,4 +661,5 @@ body[data-scr=wordle] #toast.on{transform:none}
 .ggrid>:last-child:nth-child(odd),.grid2>:last-child:nth-child(odd){grid-column:1/-1}
 @media(min-width:600px){.ggrid>:last-child:nth-child(odd){grid-column:auto}.ggrid>:last-child:nth-child(3n+1){grid-column:1/-1}.ggrid>:nth-last-child(2):nth-child(3n+1){grid-column:auto}}
 @media(min-width:900px),(orientation:landscape) and (max-height:560px){.grid2>:last-child:nth-child(odd){grid-column:auto}}
+/* حزّر فزّر: كلمة 6 حروف على موبايل صغير بخط كبير متطلعش برا الشاشة */.wdr:has(.wdt:nth-child(6)){gap:4px;max-width:100%}.wdr:has(.wdt:nth-child(6)) .wdt{max-width:calc((100vw - 64px)/6);min-width:0}
 </style>
