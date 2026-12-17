@@ -7366,7 +7366,11 @@ async function bugSend(kind,text,o={}){try{const sig=kind+'|'+String(text).slice
   if(!o.user){if(P.bugd.s[sig]||P.bugd.n>=15)return;P.bugd.s[sig]=1;P.bugd.n++}
   const shot='';/* الأخطاء التلقائية من غير صورة شاشة */
   bugQ().push({kind,text:String(text).slice(0,1500),scr:SCR,trail:BUG.trail.slice(-15).join('\n'),shot:shot.length<110000?shot:'',t:new Date().toISOString(),sent:false});save();bugFlush()}catch(e){}}
-async function bugFlush(){if(!CLOUD_URL||!navigator.onLine)return;for(const x of bugQ()){if(await cloudPost({type:'bug',...x,id:P.id,name:P.name,ver:APPVER+'.'+(typeof LIVEV!=='undefined'?LIVEV:''),lv:lvl(P.xp).n,ua:navigator.userAgent.slice(0,150)}))x.sent=true}save()}
+/* السيرفر لازم يكون النسخة اللي بتحفظ البلاغات (14 وأحدث). لو لسه قديم، بنبعت البلاغ كملاحظة عشان ميضيعش ويوصل الشيت برضو */
+let BUGSRV=null;async function bugSrv(){if(BUGSRV!==null)return BUGSRV;try{const j=await (await fetch(CLOUD_URL+'?bugs=1&since=9e15')).json();BUGSRV=!!(j&&j.ok&&Array.isArray(j.bugs))}catch(e){BUGSRV=false}return BUGSRV}
+async function bugFlush(){if(!CLOUD_URL||!navigator.onLine)return;const nw=await bugSrv(),ver=APPVER+'.'+(typeof LIVEV!=='undefined'?LIVEV:'');
+  for(const x of bugQ()){const ok=nw?await cloudPost({type:'bug',...x,id:P.id,name:P.name,ver,lv:lvl(P.xp).n,ua:navigator.userAgent.slice(0,150)})
+    :await cloudPost({type:'feedback',kind:x.kind,text:(x.text+'\n— آخر خطوات —\n'+x.trail).slice(0,1000),scr:x.scr,id:P.id,name:P.name,ver:String(ver).slice(0,10),ua:navigator.userAgent.slice(0,150)});if(ok)x.sent=true}save()}
 setTimeout(bugFlush,8000);window.addEventListener('online',()=>setTimeout(bugFlush,2000));
 const bugMsg=e=>{try{return String(e&&(e.stack||e.message)||e).slice(0,900)}catch(_){return'?'}};
 window.addEventListener('error',ev=>{const m=bugMsg(ev.error||ev.message);if(/ResizeObserver|Script error|extension:\/\//.test(m))return;bugSend('🐞 خطأ تلقائي',m+(ev.filename?'\n@ '+ev.filename+':'+ev.lineno:''))});
