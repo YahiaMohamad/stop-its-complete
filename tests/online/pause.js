@@ -59,7 +59,7 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   await A.click('#pzb');await until(B,()=>!!document.querySelector('.cover.pzc'),5000);
   await B.waitForTimeout(2600);await B.click('[data-pz=quit]');await yes(B);
   log(await until(B,()=>__ev("SCR==='home'"),5000),'بسمة انسحبت ورجعت للرئيسية');
-  log(await until(A,()=>!document.querySelector('.cover.pzc')||!/متوقف/.test(document.querySelector('.cover.pzc').innerText),8000),'أحمد عرف إن بسمة خرجت');
+  log(await until(A,()=>!document.querySelector('.cover.pzc')||!!document.querySelector('.cover.pzc .pzgone'),8000),'أحمد عرف إن بسمة خرجت (والجيم فاضل واقف لحد ما يدوس كمّل)');
   log((await B.evaluate(()=>__ev('P.losses')))===0,'الانسحاب متحسبش خسارة');
   for(const p of players){if(p.errs.length)log(false,'أخطاء عند '+p.name,p.errs.slice(0,2).join(' | '))}
  }catch(e){log(false,'الاختبار وقع',e.message)}
