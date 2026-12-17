@@ -60,38 +60,38 @@ AN, FPRES, MODEN, FACTS, welcomeGift, rights, ago, presTxt, friendCard, probeFri
 ## 16-levels-missions-vote.js  (سطور 5835-6034 في index.html)
 LVR, LVBIG, SRN, SRW, SVN, MICQUIET, MPOOL, APK_URL, SHARE_SCR, OAP, WKPRZ, lvReward, lvApply, lvClaim, road, applyView, micAttach, redrawVtog, micGo, micMark, micPopup, micStart, micStop, micEnd, micPick, timeSync, msPick, msInit, missionCard, mClaim, shareText, shareAttach, shareAny, shareWA, oppApprove, oaNet, voteVoters, voteStart, votePrompt, voteAns, voteEnd, voteLocal, wkTrack, wbFetch, wkPrize, worldBoard, cloudSync, sha, cloudCall
 
-## 17-backup-xo.js  (سطور 6035-6326 في index.html)
+## 17-backup-xo.js  (سطور 6035-6330 في index.html)
 GCID, GLOGO, GXK, GXN, GXBAND, GXT, GXSN, GXPICK, WDK, WDLP, WDN, WDH, WDC, WDCOM, backup, bkSave, bkLoad, gCid, gLogin, gBtnBusy, gSave, gOut, gxLines, gxQ, gxBoard, gx, gxStart, gxPickT, gxPass, gxTurn, gxBanner, gxMark, gxHead, gxDraw, gxSelect, gxPanel, gxTimer, gxAnswer, gxObjBar, gxResolve, gxApply, gxCheck, gxDrawLine, gxEnd, gxBotChance, gxBotPick, gxBotAnswer, gxNet, gxHostMsg, wdPool, wdUse, wdPick, wordle, wdNew
 
-## 18-wordduel.js  (سطور 6327-6649 في index.html)
+## 18-wordduel.js  (سطور 6331-6653 في index.html)
 WIF, WDWEB, TXU, TXTRY, TXSCORE, TXWHEEL, TXGRID, TX, ARENAM, UNIQM, WDTT, wdEval, wdDraw, wdNextPos, wdType, wdSetPos, wdRowRedraw, wiGet, wiCard, wordInfo, wiTrim, wiLoad, wdSet, wdReal, wdCheck, wdSubmit, wdHelp, wdLpSel, wdLpClose, wdTurnTimer, wdPass, wdHintWord, wdHintApply, wdHint
 
-## 19-events-keyboard.js  (سطور 6650-6924 في index.html)
+## 19-events-keyboard.js  (سطور 6654-6928 في index.html)
 MARAM, VOICEM, SWD, PICK, FONT, PAL, TC, SV, NEW, TC, NEW, TC, TIERS, WSK, FXK, BOXK, PACKK, XOK, KBK, CLK, BOOST, CPACK, SBK, SHOPBOX, SKINS, shopInit, catOn, invN, dxpHook, okFX
 
-## 19b-game-keyboard.js  (سطور 6925-6988 في index.html)
+## 19b-game-keyboard.js  (سطور 6929-6992 في index.html)
 GKA, gkHTML, gkTarget, gkSync, gkTopLim, gkScroller, gkReveal, gkIns, gkBack, gkEnter, gkType, gkKeyAt, gkBind
 
-## 19c-pause.js  (سطور 6989-7043 في index.html)
+## 19c-pause.js  (سطور 6993-7047 في index.html)
 PZAVOID, S1, pzGame, pzSend, pzBtn, pzPlace, pzMine, pzStart, pzStop, pzDraw, pzTick, pzQuit, pzNetMsg
 
-## 20-skins-boxspec.js  (سطور 7044-7278 في index.html)
+## 20-skins-boxspec.js  (سطور 7048-7282 في index.html)
 SKN, BOOSTCAP, PTN, FRONT, BXKIND, SHOPTABS, PWC, skinPool, giveSkin, openShopBox, buySkin, buyBoost, buyCat, boxArt, boxSpec, packPat, packArt, clanEmb, skinCard, shopSec, shop, wdDuelOpen, wdDuelStart
 
-## 21-wdduel-pgames.js  (سطور 7279-7478 في index.html)
-PINF, PALS2, PALNEED, PGAMES, AUR, AUEASY, wdDuelRound, wdDuelBar, wdDuelEndHTML, matchRec, wdDuelAward, wdNet, locHub, pFetch, pinfo, palWeb, auSame, knownWords, pals, palPick, palEnd, palGo, auNew, auRound, auDraw, auBot, auDo, auRes, tgNew, tgQ, tgRope, tgDraw, tgPull, tgFin, auEasyQ, duQ
+## 21-wdduel-pgames.js  (سطور 7283-7488 في index.html)
+PINF, PALS2, PALNEED, PGAMES, AUR, AUEASY, wdDuelRound, wdDuelBar, wdDuelEndHTML, matchRec, wdDuelAward, wdNet, locHub, pFetch, pinfo, palWeb, auSame, knownWords, pals, palPick, palEnd, palGo, auNew, auRound, auDraw, auBot, auDo, auRes, tgNew, tgQ, tgRope, tgDraw, tgPull, tgFin, auStrongQ, auEasyQ, duQ
 
-## 22-duels-idb.js  (سطور 7479-7682 في index.html)
+## 22-duels-idb.js  (سطور 7489-7692 في index.html)
 NATIVEKEY, LS, LIVE_SRC, DX_SRC, BOSS_HP, duStart, duStop, duSync, duApply, duAct, duAuRound, duAuRes, duTgFin, duFin, duLoop, duRope, duDraw, duFull, duNextQ, duEnd, duNet, duHostMsg, duRChips, liveMeta, liveCheck, luApply, liveGet, liveBoot, botQ, idbOp, objWatch, dxFetch, dictBoot, bossWk, bossEnd, bossMax, bossState, bossDmg, bossSync, bossMini
 
-## 22b-boss-art.js  (سطور 7683-7881 في index.html)
+## 22b-boss-art.js  (سطور 7693-7891 في index.html)
 BOSSART, baDefs, baEye, baPt, baTaper, baJag, baTeeth, bossInfo, bossSVG
 
-## 23-boss-bt.js  (سطور 7882-8004 في index.html)
+## 23-boss-bt.js  (سطور 7892-8014 في index.html)
 BTSVG, BTDUO, BT, BTP, BTN, RMM, RMF, bossLeftTxt, bossScreen, bossPrize, bossClaim, comebackCheck, refFP, refCard, refShare, refPrefill, onRefBonus, btConn, btListen, btOff, btReady, btScreen, btHost, btLobby, btJoin, btScanDraw, btPick
 
-## 24-random-bots.js  (سطور 8005-8214 في index.html)
+## 24-random-bots.js  (سطور 8015-8224 في index.html)
 RMNM, RMNF, RMAM, RMAF, RMPM, RMW, RMPER, NEAR, RMSIL, PGNO, PGIC, FRSVG, BNAV, BNSHOW, rmName, rmAvatar, rmAvVal, rmAvatar0, rmLevel, fakeOpp, rmVConn, rmBotAgent, rmFace, rmOpen, rmStop, rmTryJoin, rmTryHold, rmSeek, rmFakeSave, rmBotGo, rmReveal, rmMaybeBegin, rmWatch, rmClose, rmReset, rmPick, pgHead
 
-## 25-nav-end.js  (سطور 8215-8232 في index.html)
+## 25-nav-end.js  (سطور 8225-8242 في index.html)
 bnavDraw

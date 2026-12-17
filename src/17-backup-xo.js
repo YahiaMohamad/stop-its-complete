@@ -269,14 +269,14 @@ const wdLetters=w=>[...String(w||'').replace(/[\u064B-\u065F\u0670ـ]/g,'').repl
 const WDH={rev:['🔍','اكشف حرف','بيحط حرف صح في مكانه',250],kill:['🧹','شيل 6 حروف غلط','بيلوّن في الكيبورد 6 حروف مش في الكلمة',150],more:['➕','محاولة زيادة','بتاخد سطر سابع (مرة واحدة)',300]};
 const WDC=['animal','fish','bird','insect','tool','sick','capital','color','body','fruit','veg','food','sweet','drink','juice','country','city','gov','boy','girl','job','object','plant','kitchen','house','school','sport','bakery','spice','wear','popular','breakfast'];
 /* الكلمات النادرة (زي «سمسطا») متجيش غير كل فين وفين: أول القايمة هو الأشهر */
-const WDCOM=60;
+const WDCOM=120;
 /* كل الخانات اللي ليها قاموس بتشارك (حتى اللي في المتجر: آلة موسيقية، عضو، لون، مرض، لاعب...)، الكلمات من 3 لـ6 حروف ومن غير «ال» في أولها */
 let WDPOOL=null;
 function wdPool(){if(WDPOOL)return WDPOOL;WDPOOL={};for(const c of CATS){if(!c.d||!D[c.d])continue;
-  const ok=String(D[c.d]).split('،').map(x=>x.trim()).slice(0,180).map((w,i)=>[w,i,wdLetters(w).length]).filter(([w,,n])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&!/^ال/.test(w)&&n>=3&&n<=6);
+  const ok=String(D[c.d]).split('،').map(x=>x.trim()).slice(0,450).map((w,i)=>[w,i,wdLetters(w).length]).filter(([w,,n])=>!/\s/.test(w)&&/^[ء-يً-ٟ]+$/.test(w)&&!/^ال/.test(w)&&n>=3&&n<=6);
   if(ok.filter(x=>x[2]<=5).length>=6)WDPOOL[c.id]=ok}return WDPOOL}
 /* الكلمة متتكررش تاني ولو في خانة تانية (تونس في بلد وعاصمة)، والمبارزات بتتسجل هي كمان */
-function wdUse(c,w){P.wdu=(P.wdu||[]).concat(c+'|'+wdNorm(w)).slice(-3000)}
+function wdUse(c,w){P.wdu=(P.wdu||[]).concat(c+'|'+wdNorm(w)).slice(-6000)}
 function wdPick(duel){const pl=wdPool(),usedW=new Set((P.wdu||[]).map(x=>x.slice(x.indexOf('|')+1)));const cl=duel&&CHC?(Array.isArray(CHC)?CHC:[CHC]).filter(c=>pl[c]):[],pool=cl.length?cl:Object.keys(pl);const rareP=duel?.04:.1;
   /* حوالي 15% من الكلمات 6 حروف، والباقي من 3 لـ5. ومفيش كلمتين 6 حروف ورا بعض (ولا اتنين في نفس المبارزة) */
   const last6=(P.wdl||0)>=6||!!(duel&&WDD&&WDD.had6);let six=!last6&&Math.random()<.17;
@@ -284,7 +284,11 @@ function wdPick(duel){const pl=wdPool(),usedW=new Set((P.wdu||[]).map(x=>x.slice
   for(let t=0;t<400;t++){if(t===200)six=false;const c=freshPick(pool,wU);const okI=(pl[c]||[]).filter(([w,,n])=>(six?n===6:n<=5)&&!usedW.has(wdNorm(w)));
     if(!okI.length)continue;const com=okI.filter(x=>x[1]<WDCOM),rare=okI.filter(x=>x[1]>=WDCOM);
     const src=(com.length&&(Math.random()>=rareP||!rare.length))?com:rare.length?rare:com;const w=rnd(src)[0];useMark(c,null);const ans=wdLetters(w);P.wdl=ans.length;if(duel&&WDD&&ans.length>=6)WDD.had6=1;return{c,w,ans}}
-  P.wdu=[];return wdPick(duel)}
+  /* الكلمات خلصت في الخانات دي: قبل كده كنا بنمسح كل التاريخ فالكلمات القديمة ترجع على طول (واسط اتكررت بعد كام يوم).
+     دلوقتي بنفتح بس أقدم نص من كلمات الخانات دي، والباقي يفضل محجوز */
+  const inP=x=>pool.includes(x.slice(0,x.indexOf('|'))),mine=(P.wdu||[]).filter(inP),drop=new Set(mine.slice(0,Math.ceil(mine.length/2)));
+  if(!drop.size){P.wdu=[];}else P.wdu=P.wdu.filter(x=>!drop.has(x));WDRK=(WDRK||0)+1;if(WDRK>3){WDRK=0;P.wdu=[]}const r=wdPick(duel);WDRK=0;return r}
+let WDRK=0;
 /* «حزّر فزّر» من الرئيسية = اللعب لوحدك دايمًا: لو كان فيه مبارزة أونلاين شغالة بنقفلها ونبلّغ صاحبك، وبنرجّع كلمتك اللي كنت فيها */
 function wordle(){if(WD&&WD.duel){clearInterval(WD.ttm);if(WDD&&WDD.online&&!WDD.over)try{gxSend({t:'wdbye'})}catch(e){}WD=WDSOLO;WDSOLO=null;WDD=null}if(!WD||WD.done)wdNew();else wdDraw()}
 function wdNew(){if(WD&&WD.duel)clearInterval(WD.ttm);WDD=null;WDSOLO=null;const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};

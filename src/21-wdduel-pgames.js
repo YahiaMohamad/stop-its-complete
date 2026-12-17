@@ -137,7 +137,7 @@ const palQuip=()=>rnd(PG.g==='tug'?(PG.p.qt||PG.p.q):(PG.p.qa||PG.p.q));
 const AUR=3;
 const palAlive=()=>{if(PG&&SCR==='pal')return true;if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}return false};
 function auNew(){PG.r=0;auRound()}
-function auRound(){if(PG.r>=AUR)return palEnd(PG.me>PG.op,PG.me+' - '+PG.op,PG.me>=PG.op+4?3:PG.me>=PG.op+2?2:1,PG.me===PG.op);PG.r++;PG.used=PG.used||new Set();const q=(Math.random()<.6&&auEasyQ(PG.used))||palQ(10)||palQ(6);PG.q=q;PG.bid=0;PG.by=-1;PG.phase='bid';
+function auRound(){if(PG.r>=AUR)return palEnd(PG.me>PG.op,PG.me+' - '+PG.op,PG.me>=PG.op+4?3:PG.me>=PG.op+2?2:1,PG.me===PG.op);PG.r++;PG.used=PG.used||new Set();const q=auQ(PG.used,()=>palQ(10)||palQ(6));PG.q=q;PG.bid=0;PG.by=-1;PG.phase='bid';
   const n=wordsFor(q.c,q.L).length,p=PG.p;PG.kw=knownWords(q.c,q.L,p.acc);PG.max=AUMAX;PG.cap=Math.max(1,Math.min(PG.max,Math.round(Math.min(PG.kw.length,16)*p.acc*.75*(.7+Math.random()*.6))));
   PG.who=PG.r%2?0:1;PG.say=PG.who===0?'إنت تبدأ المزاد':palQuip();auDraw();if(PG.who===1)PG.tm=setTimeout(auBot,1200+Math.random()*1000*p.spd)}
 function auDraw(){const q=PG.q;
@@ -195,6 +195,12 @@ const duNm=i=>DU.local?esc(DU.players[i].name):i===DU.meI?'إنت':esc(DU.player
 const duMine=i=>!DU.local&&i===DU.meI;const duTo=i=>duMine(i)?'ليك':'لـ'+esc(DU.players[i].name);
 /* المزاد: 30% من الأسئلة سهلة وإجاباتها كتير (اسم ولد بالألف، سمك بالسين…) عشان يبقى فيه مزايدة حامية لحد 15 */
 const AUEASY=['boy','girl','animal','country','fruit','food','fish','club','egplayer','player','job','city','veg','object','body','brand','bird','color','sweet','drink'],AUMAX=15;
+/* 🔥 أسئلة نارية للمزاد: خانة كبيرة + حرف ليه إجابات كتير (زي سمك بحرف ب أو س أو ا) عشان المزايدة تولّع.
+   كل ما الحرف فيه كلمات أكتر فرصته أكبر، ومن غير ما يتكرر سؤال اتسأل قريب */
+function auStrongQ(used){const dc=dictCats(),cs=AUEASY.filter(x=>dc.includes(x)),opts=[];
+  for(const c of cs)for(const l of LETTERS){if(HARD.includes(l)||used.has(c+'|'+l)||qRecent(c,l))continue;const n=wordsFor(c,l).length;if(n>=35)opts.push([c,l,n])}
+  if(!opts.length)return null;const top=opts.sort((a,b)=>b[2]-a[2]).slice(0,120);const pk=freshPick(top,([c,l,n])=>Math.pow(n,1.6)*wQ(c,l)*(FRm().lc===c?.15:1));used.add(pk[0]+'|'+pk[1]);useMark(pk[0],pk[1]);return{c:pk[0],L:pk[1],easy:1,hot:1}}
+const auQ=(used,fb)=>(Math.random()<.9&&auStrongQ(used))||auEasyQ(used)||fb();
 function auEasyQ(used,mark){const dc=dictCats();for(let t=0;t<60;t++){const c=rnd(AUEASY.filter(x=>dc.includes(x)));if(!c)break;const ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=22&&!used.has(c+'|'+l)&&(t>40||!qRecent(c,l)));if(ls.length){const L=rnd(ls);used.add(c+'|'+L);useMark(c,L);return{c,L,easy:1}}}return null}
 function duQ(min){for(let t=0;t<90;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=min&&!DU.used.has(c+'|'+l)&&(t>60||!qRecent(c,l)));
   if(ls.length){const L=freshPick(ls,l=>wL(l)*wQ(c,l));DU.used.add(c+'|'+L);useMark(c,L);return{c,L}}}return{c:'animal',L:'ق'}}
