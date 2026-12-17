@@ -2085,7 +2085,7 @@ const LVN=['سيد الخانات','نجم الحروف','صائد الكلما�
 (()=>{let x=LV[LV.length-1][0];for(let n=LV.length+1,k=1;n<=100;n++,k++){x+=1500+k*60;LV.push([x,LVN[Math.min(9,Math.floor((n-9)/10))]])}})();
 
 const ACHS=[];
-[['games','🎮','مباريات',[[1,'أول مشوار',10],[10,'راكب دايم',30],[20,'مدمن ستوب',60],[50,'خمسين جولة',120],[100,'المية',250],[250,'أسطورة الشارع',500]],'العب {n} مباراة'],
+[['games','🎮','مباريات',[[1,'أول مشوار',10],[10,'راكب دايم',30],[20,'مدمن ستوب',60],[50,'خمسين جولة',120],[100,'المية',250],[250,'أسطورة الشارع',500]],'العب {n} مباراة (أي لعبة)'],
  ['wins','🏆','انتصارات',[[1,'أول فوز',20],[5,'كسّيب',40],[25,'بطل',120],[50,'نص مية',250],[100,'مية فوز',500]],'اكسب {n} مباراة'],
  ['onlineGames','🌐','أونلاين',[[1,'أول أونلاين',20],[10,'نجم الأونلاين',80],[50,'مقيم أونلاين',250]],'العب {n} مباراة أونلاين'],
  ['onlineWins','⚡','فوز أونلاين',[[1,'أول فوز أونلاين',30],[5,'كسبت أونلاين 5 مرات',100],[20,'ملك الأونلاين',300],[50,'محدش يقدر عليك',600]],'اكسب {n} مباراة أونلاين'],
@@ -2141,7 +2141,19 @@ const ACHS=[];
  ['skinsBought','🎨','الستايل',[[1,'أول ستايل',30],[5,'شيك',150]],'اشتري {n} شكل من المتجر'],
  ['msDone','🎯','المهام',[[10,'منجز',60],[50,'آلة المهام',250]],'خلّص {n} مهمة يومية'],
  ['facts','💡','المعلومة',[[10,'فهمان',60],[50,'موسوعة ماشية',250]],'جاوب {n} معلومة يومية صح'],
- ['lvClaims','🛣','الطريق',[[10,'طالع السلم',80],[40,'فوق السحاب',300]],'افتح {n} هدية من طريق المستويات']
+ ['lvClaims','🛣','الطريق',[[10,'طالع السلم',80],[40,'فوق السحاب',300]],'افتح {n} هدية من طريق المستويات'],
+ ['lightGames','⚡','لعب البرق',[[5,'بيحب السرعة',30],[25,'مدمن البرق',120],[100,'العاصفة',400]],'العب سرعة البرق {n} مرة (أي نوع)'],
+ ['lcBest','🔀','البرق بحرف جديد',[[10,'إيد خفيفة',40],[20,'مفيش حرف يوقفك',150],[35,'سيد الحروف كلها',450]],'جاوب {n} إجابة صح في جيم واحد من «حرف جديد كل سؤال»'],
+ ['chainGames','⛓','لعب السلسلة',[[5,'بيربط',30],[25,'سلسلة حديد',120],[100,'ملك الربط',400]],'العب سلسلة الكلمات {n} مرة'],
+ ['xoWins','❌','إكس أو كومبليت',[[1,'أول صف',25],[10,'مكسّر الصفوف',120],[50,'ملك الإكس أو',400]],'اكسب {n} ماتش إكس أو كومبليت'],
+ ['bingoWins','🎯','بينجو كومبليت',[[1,'بينجو!',25],[10,'صياد البينجو',120],[50,'أسطورة البينجو',400]],'اكسب {n} ماتش بينجو كومبليت'],
+ ['aucWins','🔨','مزاد الكلمات',[[1,'أول مزايدة',25],[10,'تاجر الكلمات',120],[50,'سمسار المزاد',400]],'اكسب {n} مزاد كلمات'],
+ ['tugWins','🪢','شد الحبل',[[1,'شدّيت',25],[10,'دراعك حديد',120],[50,'بطل الحبل',400]],'اكسب {n} ماتش شد الحبل'],
+ ['wdDuels','🧩','مبارزات حزّر فزّر',[[5,'مبارز',30],[25,'مبارز قديم',150]],'العب {n} مبارزة حزّر فزّر'],
+ ['jWins','🧭','محطات الرحلة',[[5,'مسافر',40],[25,'رحّالة',150],[60,'عابر القارات',450]],'عدّي {n} محطة في الرحلة'],
+ ['rareAns','💎','الإجابات النادرة',[[1,'لقطة',30],[10,'صياد النوادر',150],[40,'كنز الكلمات',450]],'جاوب {n} إجابة نادرة (ليها إجابة أو اتنين بس في القاموس)'],
+ ['cav','👑','أسياد الكارت',[[1,'أول سيد',60],[10,'مجلس الأسياد',300],[25,'نص المملكة',800],[50,'كل الأسياد',2500]],'اجمع {n} أفاتار من «أسياد الكارت»'],
+ ['shares','📤','المشاركة',[[1,'وريت صحابك',15],[10,'سفير الحروف',100]],'شارك نتيجتك {n} مرة']
 ].forEach(([st,ic,grp,tiers,desc])=>tiers.forEach(([n,name,c])=>ACHS.push({id:st+'_'+n,st,ic,grp,n,name,c,desc:desc.replace('{n}',n)})));
 const BOTN=['سارة','كريم','مازن','نور','ليلى','يوسف','هنا','عمر','فرح','زياد','ملك','آدم','جنى','سليم'];
 const DIFF={beg:['مبتدئ',.3,.2],easy:['سهل',.45,.15],mid:['متوسط',.6,.12],hard:['صعب',.76,.1],legend:['أسطوري',.92,.07]};
@@ -2259,7 +2271,9 @@ let lastCoins=null;function drawMe(){if(P.name){const ln=lvl(P.xp).n;if(P.lvSeen
 const shortId=()=>P.id.replace('SC-','');
 const bump=(k,n=1)=>{P.st=P.st||{};P.st[k]=(P.st[k]||0)+n};
 const maxSt=(k,v)=>{P.st=P.st||{};P.st[k]=Math.max(P.st[k]||0,v)};
-function stat(k){const st=P.st||{};return{games:P.games,wins:P.wins,streak:P.best,correct:P.correct,soloBest:P.soloBest,level:lvl(P.xp).n,dailyCount:Object.keys(P.daily).length,qotdCount:Object.values(P.qotd||{}).filter(q=>q.ok).length,friends:P.fr.length,avatarsBought:P.bought.length,customCats:P.customCats.length,letterCount:(P.letters||[]).length,nbWords:(P.nb||[]).length,jStars:typeof jStars==='function'?jStars():0,bw:typeof bwInit==='function'?bwInit():0}[k]??(st[k]||0)}
+/* «العب {n} مباراة» بيعد كل الألعاب (played بيتعد في markPlayed). أول مرة بنضيف عليه الماتشات القديمة عشان محدش يخسر تقدمه */
+function playedInit(){const st=P.st=P.st||{};if(st.playedInit)return;const add=Math.max(0,(P.games||0)-(st.played||0));st.played=(st.played||0)+add;if(P.season&&P.season.base&&P.season.base.played!=null)P.season.base.played+=add;st.playedInit=1}
+function stat(k){const st=P.st||{};if(!st.playedInit)try{playedInit()}catch(e){}return{games:Math.max(P.games||0,st.played||0),cav:(P.cav||[]).length,wins:P.wins,streak:P.best,correct:P.correct,soloBest:P.soloBest,level:lvl(P.xp).n,dailyCount:Object.keys(P.daily).length,qotdCount:Object.values(P.qotd||{}).filter(q=>q.ok).length,friends:P.fr.length,avatarsBought:P.bought.length,customCats:P.customCats.length,letterCount:(P.letters||[]).length,nbWords:(P.nb||[]).length,jStars:typeof jStars==='function'?jStars():0,bw:typeof bwInit==='function'?bwInit():0}[k]??(st[k]||0)}
 function addCoins(n){n=Math.max(0,Math.min(6000,Math.floor(+n||0)));P.coins=Math.min(CAP.coins,P.coins+n);bump('coinsEarned',n)}
 /* 🏆 الإنجاز بيتفتح لوحده، بس هديته بتستلمها بإيدك من صفحة الإنجازات (واحدة واحدة أو «اجمع الكل») */
 function coinBurst(c){try{const d=document.createElement('div');d.className='cbst';d.innerHTML=`<b>+${c}</b>`+Array.from({length:8},(_,i)=>`<i style="--dx:${Math.round(Math.cos(i*.8)*70)}px;--dy:${-60-Math.round(Math.sin(i*1.3)*40)}px;animation-delay:${i*40}ms">🪙</i>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}catch(e){}}
@@ -3261,7 +3275,7 @@ function qStat(c,ok,ms){if(ok){bump('okAns');P.correct=(P.correct||0)+1}if(!c||!
 /* بين الأسئلة بنحتفظ بنفس خانة الكتابة عشان الكيبورد ميقفلش ويفتح تاني (ده اللي كان عامل نطّة لفوق ولتحت) */
 var QKEEP=null;
 /* لو حصل أي خطأ بعد الإجابة، الجيم ميعلقش: نسجّل الخطأ ونرجّعك بأمان */
-function qDone(o,r){try{o.done(r)}catch(e){gameCrash(e)}}
+function qDone(o,r){try{if(r&&r.ok&&o.L){P.letters=P.letters||[];if(!P.letters.includes(o.L))P.letters.push(o.L)}}catch(e){}try{o.done(r)}catch(e){gameCrash(e)}}
 function gameCrash(e){try{if(typeof bugSend==='function')bugSend('🐞 خطأ تلقائي',(e&&(e.stack||e.message)||String(e))+'\n(اللعبة رجّعت اللاعب للرئيسية)')}catch(_){}try{console.error(e);P.errs=(P.errs||[]).slice(-9);P.errs.push({t:Date.now(),s:SCR,m:String(e&&(e.stack||e.message)||e).slice(0,300)});save()}catch(_){}
   try{abortGame()}catch(_){}try{stopTimers();QQ=null}catch(_){}toast('⚠️ حصلت مشكلة صغيرة ورجّعناك، جرّب تاني');try{home()}catch(_){}}
 function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length){try{const okL=LETTERS.filter(l=>wordsFor(o.cat,l).length>=3),L2=okL.length?rnd(okL):'';if(L2){bugSend&&bugSend('🐞 خطأ تلقائي','سؤال ملوش إجابات: '+o.cat+' '+o.L);o.L=L2}}catch(e){}}{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
@@ -6508,7 +6522,7 @@ function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,cs=d
 /* ---------- النهاية ---------- */
 function gxEnd(r){clearInterval(GX.tm);markPlayed();GX.win=r.w;GX.line=r.line;GX.phase='end';GX.sel=-1;if(GX.online&&NET.host)netAll({t:'gxend',w:r.w,line:r.line,id:GX.id});
   gxDraw();const won=r.w===GX.meI,draw=r.w===-1,loc=GX.local;const mult={beg:.6,easy:.8,mid:1,hard:1.4,legend:2}[GX.diff]||1;
-  const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;boxWin(!GX.online||!!NET.rm);bump(GX.kind==='xo'?'xoWins':'bingoWins')}
+  const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;if(!GX.online)bump('botWins');boxWin(!GX.online||!!NET.rm);bump(GX.kind==='xo'?'xoWins':'bingoWins')}
   const op=GX.players[1-GX.meI];if(!loc)matchRec(GX.kind||'gx',won?'win':draw?'draw':'loss',won?1:0,[op]);if(GX.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}save();drawMe();checkAch();
   const host=$('.gxstage');if(host&&(won||loc&&!draw))burst(host,70,{r:220});
   const gid=GX.id;setTimeout(()=>{if(!GX||GX.id!==gid||SCR!=='gxplay')return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres mres';
@@ -7757,7 +7771,7 @@ function palPick(id){const p=PALS2.find(x=>x.id===id);if(!p)return;const S=palSt
   <button class="btn g w" data-act="pals">↩ كل الرفقاء</button>`,'palpick')}
 function palEnd(won,score,stars,draw){if(draw)won=false;markPlayed();const p=PG.p,S=palSt(),k=p.id+'|'+PG.g,i=PALS2.findIndex(x=>x.id===p.id);if(won){S.pw=S.pw||{};S.pw[p.id]=(S.pw[p.id]||0)+1}S.g=(S.g||0)+1;P.games++;
   let coins=0,unl='';if(won){S.w=(S.w||0)+1;coins=25+i*15;S.s[k]=Math.max(S.s[k]||0,stars);if(S.u===i&&i<PALS2.length-1){const pr=palProg(S,p);if(pr.w>=PALNEED.w&&pr.st>=PALNEED.st){S.u=i+1;unl=PALS2[i+1].n}else unl='';S.nextMsg=`عشان تفتح ${PALS2[i+1].n}: اكسب ${p.n} ${PALNEED.w} مرات (${Math.min(pr.w,PALNEED.w)}/${PALNEED.w}) واجمع ${PALNEED.st} نجوم (${Math.min(pr.st,PALNEED.st)}/${PALNEED.st})`}}else coins=draw?12+i*6:5+i*2;
-  addCoins(coins);P.xp+=won?30+i*12:draw?20+i*5:12;bump('palGames');if(won)bump('palWins');save();drawMe();try{checkAch()}catch(e){}const g=PGAMES[PG.g];
+  addCoins(coins);P.xp+=won?30+i*12:draw?20+i*5:12;bump('palGames');if(won){bump('palWins');P.wins++;if(PG.g==='auction')bump('aucWins');if(PG.g==='tug')bump('tugWins')}save();drawMe();try{checkAch()}catch(e){}const g=PGAMES[PG.g];
   const d=document.createElement('div');d.className='cover';d.innerHTML=`<div class="card center"><div style="font-size:52px">${won?'🏆':draw?'🤝':'😅'}</div><h3>${won?'كسبت '+esc(p.n)+'!':draw?'تعادل مع '+esc(p.n)+'!':esc(p.n)+' كسب'}</h3><p class="mute small" style="margin:0">${g.ic} ${g.n} · ${esc(score)}</p>
    ${won?`<div style="font-size:26px;margin:6px 0">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:''}<div class="palsay sm">${palAv(p,'s')}<span>${esc(won?p.lose:draw?(p.draw||'متعادلين… نعيدها ونشوف مين الأشطر؟'):p.win)}</span></div><p>🪙 +${coins}</p>${unl?`<p class="palunl">🔓 فتحت رفيق جديد: <b>${esc(unl)}</b></p>`:won&&S.u===i&&i<PALS2.length-1?`<p class="small mute">🔒 ${esc(S.nextMsg||'')}</p>`:''}
    <div class="grid2"><button class="btn y" data-x="again">🔁 تاني</button><button class="btn g" data-x="back">الرفقاء</button></div></div>`;
@@ -7791,7 +7805,7 @@ function auDo(who){PG.phase='do';PG.who=-1;const need=PG.bid,q=PG.q;
   else{PG.words=[];const T=10+need*6;PG.dl=Date.now()+T*1000;
     show(`${palHead()}<div class="card center auq"><span class="mini">${showL(q.L)}</span><b>${esc(catOf(q.c).name)}</b><div class="aubid">اكتب <b>${need}</b> كلمات · <span id="aut">${T}</span> ث</div></div><div class="auwords" id="auw"></div>
      <form id="auf" class="row" style="flex-wrap:nowrap" autocomplete="off"><input type="text" id="aui" maxlength="30" style="flex:1" placeholder="كلمة بحرف ${showL(q.L)}…" enterkeyhint="send"><button class="btn y">✓</button></form><p class="small mute" id="aum"></p>`,'pal');
-    const i=$('#aui');if(i)i.focus({preventScroll:true});const add=w=>{PG.words.push(w);$('#auw').insertAdjacentHTML('beforeend',`<span class="auwd me">${esc(w)}</span>`);if(PG.words.length>=need){clearInterval(PG.iv);auRes(true,0)}};
+    const i=$('#aui');if(i)i.focus({preventScroll:true});const add=w=>{PG.words.push(w);P.correct=(P.correct||0)+1;$('#auw').insertAdjacentHTML('beforeend',`<span class="auwd me">${esc(w)}</span>`);if(PG.words.length>=need){clearInterval(PG.iv);auRes(true,0)}};
     $('#auf').addEventListener('submit',async e=>{e.preventDefault();const inp=$('#aui'),w=inp.value.trim(),m=$('#aum');if(!w)return;{const dp=auDup(PG.words,w,PG.q&&PG.q.c);if(dp){m.textContent=key(dp)===key(w)?'قلتها قبل كده':`دي نفس «${dp}» اللي قلتها — هات نوع تاني`;return inp.select()}}
       const v=validate(q.c,w,q.L);inp.value='';if(v.s==='ok'){m.textContent='';return add(w)}if(!starts(w,q.L)){m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return}
       m.textContent='🔎 بندوّر عليها في النت…';const ok=await palWeb(q.c,w,q.L);if(!PG||PG.phase!=='do')return;if(ok){m.textContent='✅ لقيناها في النت';try{shareWord(q.c,w,'web')}catch(x){}add(w)}else{reportWord(q.c,w);m.innerHTML='✕ ملقيناهاش <button type="button" class="lnk objb" id="pobj">✋ اعتراض</button>';const b=$('#pobj');if(b)b.onclick=()=>{if(!PG||PG.phase!=='do')return;bump('objections');try{shareWord(q.c,w,'objection')}catch(x){}m.textContent='✅ حسبناهالك، وبعتناها تتراجع';add(w)}}});
@@ -7919,7 +7933,7 @@ function duFull(){const q=DU.q;let body='';
   const f=$('#duf');if(!f)return;const i=$('#dui');if(i)setTimeout(()=>i.focus({preventScroll:true}),60);DU.t0=Date.now();
   f.addEventListener('submit',async e=>{e.preventDefault();if(!DU||DU.over)return;const inp=$('#dui'),w=inp.value.trim(),m=$('#dum');if(!w)return;
     const q=DU.g==='auction'?DU.q:DU.q;if(DU.g==='auction'){const dp=auDup(DU.words,w,q&&q.c);if(dp){if(m)m.textContent=key(dp)===key(w)?'قلتها قبل كده':`دي نفس «${dp}» اللي قلتها — هات نوع تاني`;return inp.select()}}
-    const good=()=>{inp.value='';if(m)m.textContent='';if(DU.g==='auction'){duAct({k:'word',w});if(!DU.host){DU.words=(DU.words||[]).concat(w);duDraw()}}else{const fast=Date.now()-DU.t0<4000;duAct({k:'pull',f:fast});if(!DU.local){DU.qi[DU.meI]++;duNextQ()}}};
+    const good=()=>{inp.value='';if(m)m.textContent='';if(!DU.local)P.correct=(P.correct||0)+1;if(DU.g==='auction'){duAct({k:'word',w});if(!DU.host){DU.words=(DU.words||[]).concat(w);duDraw()}}else{const fast=Date.now()-DU.t0<4000;duAct({k:'pull',f:fast});if(!DU.local){DU.qi[DU.meI]++;duNextQ()}}};
     const v=validate(q.c,w,q.L);if(v.s==='ok')return good();if(!starts(w,q.L)){if(m)m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return inp.select()}
     if(m)m.textContent='🔎 بندوّر عليها…';const id=DU.id,ok=await palWeb(q.c,w,q.L);if(!DU||DU.id!==id||DU.over)return;
     if(ok){try{shareWord(q.c,w,'web')}catch(x){}good();return}reportWord(q.c,w);inp.value='';if(!m)return;
@@ -7933,6 +7947,7 @@ function duNextQ(){const me=DU.meI,qq=DU.qs[DU.qi[me]%DU.qs.length];DU.q=qq;DU.t
 function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w===D2.meI,draw=w===-1;
   P.games++;markPlayed();let coins=0,xp=0;if(!D2.local){coins=mine?40:draw?20:10;xp=mine?45:draw?25:15;addCoins(coins);P.xp+=xp;if(mine)bump(D2.g==='tug'?'tugWins':'aucWins');
     if(NET.bt){bump('btGames');if(mine)bump('btWins')}if(NET.rm){bump('rmGames');if(mine)bump('rmWins')}
+    if(!D2.online&&mine){P.wins++;bump('botWins')}/* المزاد وشد الحبل ضد الكمبيوتر بيتحسبوا فوز */
     if(D2.online){if(mine){P.wins++;boxWin(!!NET.rm)}const op=D2.players[1-D2.meI];matchRec(D2.g,mine?'win':draw?'draw':'loss',D2.sc[D2.meI],[op],[D2.sc[1-D2.meI]])}}
   save();drawMe();checkAch();
   const t=D2.local?(draw?'🤝 تعادل!':`🏆 ${esc(D2.players[w].name)} كسب!`):draw?'🤝 تعادل!':mine?'🏆 كسبت!':`😅 ${esc(D2.players[w].name)} كسب`;

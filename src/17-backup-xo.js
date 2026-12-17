@@ -210,7 +210,7 @@ function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,cs=d
 /* ---------- النهاية ---------- */
 function gxEnd(r){clearInterval(GX.tm);markPlayed();GX.win=r.w;GX.line=r.line;GX.phase='end';GX.sel=-1;if(GX.online&&NET.host)netAll({t:'gxend',w:r.w,line:r.line,id:GX.id});
   gxDraw();const won=r.w===GX.meI,draw=r.w===-1,loc=GX.local;const mult={beg:.6,easy:.8,mid:1,hard:1.4,legend:2}[GX.diff]||1;
-  const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;boxWin(!GX.online||!!NET.rm);bump(GX.kind==='xo'?'xoWins':'bingoWins')}
+  const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;if(!GX.online)bump('botWins');boxWin(!GX.online||!!NET.rm);bump(GX.kind==='xo'?'xoWins':'bingoWins')}
   const op=GX.players[1-GX.meI];if(!loc)matchRec(GX.kind||'gx',won?'win':draw?'draw':'loss',won?1:0,[op]);if(GX.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}save();drawMe();checkAch();
   const host=$('.gxstage');if(host&&(won||loc&&!draw))burst(host,70,{r:220});
   const gid=GX.id;setTimeout(()=>{if(!GX||GX.id!==gid||SCR!=='gxplay')return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres mres';

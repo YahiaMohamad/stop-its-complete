@@ -76,7 +76,7 @@ function duFull(){const q=DU.q;let body='';
   const f=$('#duf');if(!f)return;const i=$('#dui');if(i)setTimeout(()=>i.focus({preventScroll:true}),60);DU.t0=Date.now();
   f.addEventListener('submit',async e=>{e.preventDefault();if(!DU||DU.over)return;const inp=$('#dui'),w=inp.value.trim(),m=$('#dum');if(!w)return;
     const q=DU.g==='auction'?DU.q:DU.q;if(DU.g==='auction'){const dp=auDup(DU.words,w,q&&q.c);if(dp){if(m)m.textContent=key(dp)===key(w)?'قلتها قبل كده':`دي نفس «${dp}» اللي قلتها — هات نوع تاني`;return inp.select()}}
-    const good=()=>{inp.value='';if(m)m.textContent='';if(DU.g==='auction'){duAct({k:'word',w});if(!DU.host){DU.words=(DU.words||[]).concat(w);duDraw()}}else{const fast=Date.now()-DU.t0<4000;duAct({k:'pull',f:fast});if(!DU.local){DU.qi[DU.meI]++;duNextQ()}}};
+    const good=()=>{inp.value='';if(m)m.textContent='';if(!DU.local)P.correct=(P.correct||0)+1;if(DU.g==='auction'){duAct({k:'word',w});if(!DU.host){DU.words=(DU.words||[]).concat(w);duDraw()}}else{const fast=Date.now()-DU.t0<4000;duAct({k:'pull',f:fast});if(!DU.local){DU.qi[DU.meI]++;duNextQ()}}};
     const v=validate(q.c,w,q.L);if(v.s==='ok')return good();if(!starts(w,q.L)){if(m)m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return inp.select()}
     if(m)m.textContent='🔎 بندوّر عليها…';const id=DU.id,ok=await palWeb(q.c,w,q.L);if(!DU||DU.id!==id||DU.over)return;
     if(ok){try{shareWord(q.c,w,'web')}catch(x){}good();return}reportWord(q.c,w);inp.value='';if(!m)return;
@@ -90,6 +90,7 @@ function duNextQ(){const me=DU.meI,qq=DU.qs[DU.qi[me]%DU.qs.length];DU.q=qq;DU.t
 function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w===D2.meI,draw=w===-1;
   P.games++;markPlayed();let coins=0,xp=0;if(!D2.local){coins=mine?40:draw?20:10;xp=mine?45:draw?25:15;addCoins(coins);P.xp+=xp;if(mine)bump(D2.g==='tug'?'tugWins':'aucWins');
     if(NET.bt){bump('btGames');if(mine)bump('btWins')}if(NET.rm){bump('rmGames');if(mine)bump('rmWins')}
+    if(!D2.online&&mine){P.wins++;bump('botWins')}/* المزاد وشد الحبل ضد الكمبيوتر بيتحسبوا فوز */
     if(D2.online){if(mine){P.wins++;boxWin(!!NET.rm)}const op=D2.players[1-D2.meI];matchRec(D2.g,mine?'win':draw?'draw':'loss',D2.sc[D2.meI],[op],[D2.sc[1-D2.meI]])}}
   save();drawMe();checkAch();
   const t=D2.local?(draw?'🤝 تعادل!':`🏆 ${esc(D2.players[w].name)} كسب!`):draw?'🤝 تعادل!':mine?'🏆 كسبت!':`😅 ${esc(D2.players[w].name)} كسب`;
