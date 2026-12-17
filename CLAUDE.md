@@ -2,6 +2,9 @@
 
 The user writes Egyptian Arabic from a phone. Reply in short Egyptian Arabic. Do the work end-to-end with no manual steps for him.
 
+## Before adding anything
+- Read `docs/LESSONS.md` first: past bugs and the checklist to run after every new feature. Add any new mistake you find to it.
+
 ## Code layout
 - **Edit the parts in `src/`, never `www/index.html` directly.** After editing, run `python3 tools/build.py`. It joins the parts, in name order, into `www/index.html`, the same single file the game always used, and regenerates `src/MAP.md`.
 - CI runs `python3 tools/build.py --check` and fails if `index.html` doesn't match `src/`.
