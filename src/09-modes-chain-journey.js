@@ -61,10 +61,12 @@ function chEnd(){if(CH.par)return chParEnd();markPlayed();bump('chainGames');bum
 
 /* ====== سرعة البرق ====== */
 let LT=null;
-function lightning(){
-  show(`<div class="card center"><h2>⚡ سرعة البرق</h2><p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
+function lightning(){const mx=P.set.ltmix===true;
+  const seg=`<div class="seg ltseg"><button class="${mx?'':'on'}" data-act="ltmode" data-arg="one">🔤 حرف واحد</button><button class="${mx?'on':''}" data-act="ltmode" data-arg="mix">🔀 حرف جديد كل سؤال</button></div>`;
+  show(`<div class="card center"><h2>⚡ سرعة البرق</h2>${seg}${mx?`<p>كل سؤال بحرف مختلف وخانة مختلفة. بتبدأ بـ<b>30 ثانية</b>، وكل إجابة صح بتزوّدك <b>+6 ثواني</b>.</p>
+  <p class="small mute">الغلط بيخصم 4 ثواني · عندك 3 مرات «عدّي» · أعلى نتيجة ليك: <b>${(P.st||{}).lcBest||0}</b></p><button class="btn y w" data-act="lcgo">▶ ابدأ</button>`:`<p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
   <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>
-  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p>${hubHTML('speed','ltgo',SOLOSVG+'ابدأ لوحدك','')}</div>`,'light');}
+  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p>${hubHTML('speed','ltgo',SOLOSVG+'ابدأ لوحدك','')}`}</div>`,'light');}
 let ltVs=null;
 function botLightning(diff){const acc=DIFF[diff][1];let t=0,sc=0;while(t<60){const ta=2.5+(1-acc)*14*Math.random()+Math.random()*2;if(t+ta>60)break;t+=ta;if(Math.random()<acc)sc+=10*(ta<4?3:ta<8?2:1)}return sc}
 function ltStart(){bump('lightGames');LT={vs:ltVs,L:goodLetter(14),end:Date.now()+60000,score:0,ok:0,n:0,cats:noClash(freshOrder(dictCats(),wC)),i:0,last:''};ltNext()}

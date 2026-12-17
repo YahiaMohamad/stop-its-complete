@@ -1919,6 +1919,7 @@ body[data-scr=wordle] #toast.on{transform:none}
 @media(min-width:600px){.ggrid>:last-child:nth-child(odd){grid-column:auto}.ggrid>:last-child:nth-child(3n+1){grid-column:1/-1}.ggrid>:nth-last-child(2):nth-child(3n+1){grid-column:auto}}
 @media(min-width:900px),(orientation:landscape) and (max-height:560px){.grid2>:last-child:nth-child(odd){grid-column:auto}}
 /* حزّر فزّر: كلمة 6 حروف على موبايل صغير بخط كبير متطلعش برا الشاشة */.wdr:has(.wdt:nth-child(6)){gap:4px;max-width:100%}.wdr:has(.wdt:nth-child(6)) .wdt{max-width:min(calc((100vw - 84px)/6),52px);min-width:0}
+.ltseg{margin:6px 0 12px}
 </style>
 </head>
 <body>
@@ -2449,7 +2450,7 @@ function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HAR
 let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
-const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','lcintro','rescue','one','pal','arena','uniq','jump','spd'];
+const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','rescue','one','pal','arena','uniq','jump','spd'];
 /* الحروف اللي نقطها أو ديلها تحت (ي ج ع...) بنرفعها شوية جوه المربع عشان النقط متنزلش برا */
 function markDsc(r){try{r.querySelectorAll('.mini').forEach(e=>{if(/^[يىجحخعغ]$/.test(e.textContent.trim()))e.classList.add('dsc')})}catch(e){}}
 function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;if(!same)navRec(SCR,name);SCR=name;document.body.dataset.scr=name;const mn=app();
@@ -2533,7 +2534,7 @@ function playHub(){const dd=P.daily[today()];
    ${G('setup','train','🎓','التدريب','من غير وقت','#0ea5e9')}${G('setup','mix','🎲','مود عشوائي','كل خانة بحرف','#f97316')}</div>
   <div class="shh"><h3>🔥 ألعاب سريعة</h3><small class="shs">دقيقة أو اتنين</small></div><div class="ggrid">
    ${G('gx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}${G('wordle','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','خمّن الكلمة','#6366f1')}
-   ${G('chain','','🔗','السلسلة','أطول '+((P.st||{}).chainBest||0),'#10b981')}${G('lightning','','⚡','سرعة البرق','أعلى '+((P.st||{}).lightBest||0),'#eab308')}${G('letterch','','🔤','تحدي الحرف','حرف جديد · أعلى '+((P.st||{}).lcBest||0),'#0284c7')}
+   ${G('chain','','🔗','السلسلة','أطول '+((P.st||{}).chainBest||0),'#10b981')}${G('lightning','','⚡','سرعة البرق','أعلى '+((P.st||{}).lightBest||0),'#eab308')}
    ${G('arena','','🏁','معركة السرعة','أول واحد يجاوب','#e11d48')}${G('uniqhub','','🧠','دماغ تانية','المكرر = صفر','#7c3aed')}${P.kids?'':G('rescue','','🆘','أنقذه!',SCN.length+' نوع خطر','#f43f5e')}${G('marathon','','🏃','ماراثون الخانة','خانة واحدة وحروف كتير','#0d9488')}${G('genie','','🧞','الجني','كلمات بأي حرف','#a855f7')}</div>
   <div class="shh"><h3>🏆 تحديات وجوايز</h3><small class="shs">جوايز أكبر</small></div><div class="ggrid">
    ${G('journey','','🗺','رحلة الخريطة','⭐ '+jStars()+' · '+STAGES.length+' مدينة','#0891b2')}${G('mil','','💰','المليون',milPlays()>=milMax()?cdInline():'✅ فاضل '+(milMax()-milPlays()),'#ca8a04')}
@@ -3432,10 +3433,12 @@ function chEnd(){if(CH.par)return chParEnd();markPlayed();bump('chainGames');bum
 
 /* ====== سرعة البرق ====== */
 let LT=null;
-function lightning(){
-  show(`<div class="card center"><h2>⚡ سرعة البرق</h2><p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
+function lightning(){const mx=P.set.ltmix===true;
+  const seg=`<div class="seg ltseg"><button class="${mx?'':'on'}" data-act="ltmode" data-arg="one">🔤 حرف واحد</button><button class="${mx?'on':''}" data-act="ltmode" data-arg="mix">🔀 حرف جديد كل سؤال</button></div>`;
+  show(`<div class="card center"><h2>⚡ سرعة البرق</h2>${seg}${mx?`<p>كل سؤال بحرف مختلف وخانة مختلفة. بتبدأ بـ<b>30 ثانية</b>، وكل إجابة صح بتزوّدك <b>+6 ثواني</b>.</p>
+  <p class="small mute">الغلط بيخصم 4 ثواني · عندك 3 مرات «عدّي» · أعلى نتيجة ليك: <b>${(P.st||{}).lcBest||0}</b></p><button class="btn y w" data-act="lcgo">▶ ابدأ</button>`:`<p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
   <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>
-  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p>${hubHTML('speed','ltgo',SOLOSVG+'ابدأ لوحدك','')}</div>`,'light');}
+  <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p>${hubHTML('speed','ltgo',SOLOSVG+'ابدأ لوحدك','')}`}</div>`,'light');}
 let ltVs=null;
 function botLightning(diff){const acc=DIFF[diff][1];let t=0,sc=0;while(t<60){const ta=2.5+(1-acc)*14*Math.random()+Math.random()*2;if(t+ta>60)break;t+=ta;if(Math.random()<acc)sc+=10*(ta<4?3:ta<8?2:1)}return sc}
 function ltStart(){bump('lightGames');LT={vs:ltVs,L:goodLetter(14),end:Date.now()+60000,score:0,ok:0,n:0,cats:noClash(freshOrder(dictCats(),wC)),i:0,last:''};ltNext()}
@@ -7356,18 +7359,15 @@ async function milNoteSched(){try{const LN=milLN();if(!LN||P.set.milNote===false
   await LN.schedule({notifications:[{id:MILNID,title:'💰 مين هيكسب المليون',body:'محاولاتك رجعت! يلا ادخل وجرّب تكسب المليون النهارده',schedule:{at,allowWhileIdle:true}}]})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)milNoteSched()});
 {const _m=milStart2;milStart2=function(){milNoteAsk();return _m.apply(this,arguments)}}
-/* ====== 🔤 تحدي الحرف: كل سؤال بحرف عشوائي مختلف وخانة مختلفة ======
+/* ====== ⚡ سرعة البرق · حرف جديد كل سؤال: كل سؤال بحرف عشوائي مختلف وخانة مختلفة ======
    بتبدأ بـ30 ثانية. كل إجابة صح = +6 ثواني ونقطة، والغلط بيخصم 4 ثواني. عندك 3 «عدّي». الوقت يخلص = الجيم خلص. */
 let LC=null;
-function letterCh(){const b=(P.st||{}).lcBest||0;
-  show(`<div class="card center lcintro"><div class="lclogo">${['ب','ع','س'].map((l,i)=>`<span class="mini" style="--r:${(i-1)*8}deg">${l}</span>`).join('')}</div><h2>🔤 تحدي الحرف</h2>
-  <p>كل سؤال بحرف مختلف وخانة مختلفة. بتبدأ بـ<b>30 ثانية</b>، وكل إجابة صح بتزوّدك <b>+6 ثواني</b>.</p>
-  <p class="small mute">الغلط بيخصم 4 ثواني · عندك 3 مرات «عدّي» · أعلى نتيجة ليك: <b>${b}</b></p>
-  <button class="btn y w" data-act="lcgo">▶ ابدأ</button></div>`,'lcintro')}
+/* «حرف جديد كل سؤال» بقى اختيار جوه سرعة البرق */
+function letterCh(){P.set.ltmix=true;save();lightning()}
 function lcStart(){bump('lcGames');LC={end:Date.now()+30000,ok:0,n:0,skips:3,last:'',seen:[],L:'',c:''};lcNext()}
 function lcPick(){const cs=dictCats();for(let t=0;t<60;t++){const L=goodLetter(8,LC.L);const ok=cs.filter(c=>c!==LC.c&&wordsFor(c,L).length>=6&&!LC.seen.includes(c+'|'+L));if(!ok.length)continue;const c=freshPick(ok,c=>wC(c)*wQ(c,L));LC.seen.push(c+'|'+L);return{L,c}}return{L:'ب',c:'animal'}}
 function lcNext(){if(Date.now()>=LC.end)return lcEnd();const q=lcPick();LC.L=q.L;LC.c=q.c;LC.n++;lcAsk()}
-function lcAsk(){const top=`<div class="card lctop"><div class="row sp"><b>🔤 ${LC.ok}</b><span class="lcsk">${'⏭'.repeat(LC.skips)}<i>${'⏭'.repeat(3-LC.skips)}</i></span>${LC.last?`<span class="small">${LC.last}</span>`:''}</div></div>`;
+function lcAsk(){const top=`<div class="card lctop"><div class="row sp"><b>⚡ ${LC.ok}</b><span class="lcsk">${'⏭'.repeat(LC.skips)}<i>${'⏭'.repeat(3-LC.skips)}</i></span>${LC.last?`<span class="small">${LC.last}</span>`:''}</div></div>`;
   quickQ({L:LC.L,cat:LC.c,deadline:LC.end,skip:LC.skips>0,top,cards:false,done:r=>{
     if(r.timeout)return lcEnd();
     if(r.ok){LC.ok++;LC.end+=6000;LC.last='✅ +6 ثواني';return lcNext()}
@@ -7375,8 +7375,8 @@ function lcAsk(){const top=`<div class="card lctop"><div class="row sp"><b>🔤 
     LC.end-=4000;LC.last='❌ −4 ثواني'+sugTxt(r);if(Date.now()>=LC.end)return lcEnd();lcAsk()}})}
 function lcEnd(){stopTimers();QQ=null;markPlayed();const s=LC.ok,best=(P.st||{}).lcBest||0,rec=s>best;maxSt('lcBest',s);bump('lcPts',s);const c=s*8;addCoins(c);P.xp+=s*15;save();checkAch();
   show(`<div class="card center"><h2>${rec&&s?'🏆 رقم قياسي جديد!':'⏰ خلص الوقت!'}</h2><div class="big">${s}</div><p class="mute">إجابة صح بحروف مختلفة · أعلى نتيجة: ${P.st.lcBest}</p><p>+${c} عملة · +${s*15} XP</p>
-  <div class="grid2"><button class="btn y" data-act="lcgo">🔁 تاني!</button><button class="btn g" data-act="playhub">العب</button></div></div>`,'lcend');if(rec&&s)try{burst(document.querySelector('main .card'),50,{r:180})}catch(e){}}
-Object.assign(A,{letterch:()=>letterCh(),lcgo:()=>lcStart()});
+  <div class="grid2"><button class="btn y" data-act="lcgo">🔁 تاني!</button><button class="btn g" data-act="lightning">⚡ سرعة البرق</button></div></div>`,'lcend');if(rec&&s)try{burst(document.querySelector('main .card'),50,{r:180})}catch(e){}}
+Object.assign(A,{letterch:()=>letterCh(),lcgo:()=>lcStart(),ltmode:k=>{P.set.ltmix=k==='mix';save();keep(lightning)}});
 function skinPool(maxP,minT){const order='crelmx';const out=[];for(const k in SKINS)for(const id in SKINS[k]){const it=SKINS[k][id];if(!it.ex&&it.p>0&&it.p<=maxP&&order.indexOf(it.t)>=order.indexOf(minT||'c')&&!P.own[k].includes(id))out.push([k,id])}return out}
 function giveSkin(k,id){shopInit();if(!P.own[k].includes(id))P.own[k].push(id)}
 const SKN={wheel:'عجلة',fx:'تأثير',box:'صندوق',pack:'كيس',xo:'علامات',kb:'كيبورد',clan:'شعار'};
