@@ -72,6 +72,7 @@ function mergeWords(d){if(!d||typeof d.learned!=='object')return;let n=0;for(con
 /* ====== الملاحظات والشكاوى ====== */
 function feedback(){const q=P.fbq||[];const d=document.createElement('div');d.className='cover';
   d.innerHTML=`<div class="card"><h3>💬 ملاحظتك للمطور</h3><p class="small mute" style="margin:4px 0 10px">شكوى، اقتراح، مشكلة، أو كلمة اترفضت غلط. بتوصل للمطور على طول.</p>
+  <button type="button" class="bugbtn" id="fbbug"><span>🐞</span><div><b>فيه مشكلة في الشاشة دي؟</b><small>ابعت صورتها للمطور في ثانية</small></div><i>‹</i></button>
   <div class="chips" id="fbk">${['اقتراح','شكوى','مشكلة تقنية','كلمة اترفضت غلط','تانية'].map((k,i)=>`<button class="chip ${i?'':'on'}" data-k="${k}">${k}</button>`).join('')}</div>
   <textarea id="fbt" maxlength="800" placeholder="اكتب ملاحظتك هنا…" style="direction:rtl;margin-top:10px;font-size:16px"></textarea>
   <input type="text" id="fbc" maxlength="60" placeholder="رقمك أو إيميلك لو عايز رد (اختياري)" style="margin-top:8px">
@@ -80,6 +81,7 @@ function feedback(){const q=P.fbq||[];const d=document.createElement('div');d.cl
   document.body.appendChild(d);let kind='اقتراح';
   d.querySelector('#fbk').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;d.querySelectorAll('#fbk .chip').forEach(x=>x.classList.toggle('on',x===b))};
   d.querySelector('#fbx').onclick=()=>d.remove();
+  d.querySelector('#fbbug').onclick=()=>{d.remove();bugReport()};
   d.querySelector('#fbs').onclick=async()=>{const t=d.querySelector('#fbt').value.trim();if(t.length<3)return toast('اكتب ملاحظتك الأول');
     P.fbq=P.fbq||[];P.fbq.push({kind,text:t,contact:d.querySelector('#fbc').value.trim(),d:new Date().toISOString(),sent:false,scr:SCR});save();d.remove();
     if(CLOUD_URL){await cloudFlush();toast('شكرًا! ملاحظتك اتبعتت ✓')}else toast('شكرًا! ملاحظتك اتحفظت وهتتبعت أول ما الاستلام يتفعّل')};

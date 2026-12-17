@@ -34,7 +34,8 @@ function pzDraw(){const d=document.querySelector('.cover.pzc');if(!d)return;cons
    <p class="small mute">${mine&&PZ.gone?'لما تدوس «كمّل» هتكمّل لوحدك من غير ما تستنى دوره.':mine?(net?'صاحبك شايف إن الجيم واقف ومستنيك. لو غبت أكتر من '+PZWAIT+' ثانية يقدر ينسحب.':'الوقت واقف، خد راحتك.'):'الوقت واقف عندك وعنده لحد ما يرجع.'}</p>
    <div class="pzt" id="pzt">${pzClock(s)}</div>
    ${mine?`<button class="btn y w" data-pz="go">▶ كمّل</button>`:s>=PZWAIT?`<button class="btn g w" data-pz="quit">🏳️ انسحب من الماتش</button><p class="small mute" style="margin:6px 0 0">مش هتتحسب عليك خسارة.</p>`:`<p class="small mute pzw" id="pzw">تقدر تنسحب بعد ${PZWAIT-s} ثانية لو مرجعش</p>`}</div>`;
-  d.onclick=e=>{const b=e.target.closest('[data-pz]');if(!b)return;if(b.dataset.pz==='go'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}
+  d.querySelector('.pzcard').insertAdjacentHTML('beforeend','<button type="button" class="pzbug" data-pz="bug">🐞 فيه مشكلة في الجيم؟ ابعتها</button>');
+  d.onclick=e=>{const b=e.target.closest('[data-pz]');if(!b)return;if(b.dataset.pz==='bug'){d.style.visibility='hidden';bugReport().then(()=>{const c=document.querySelector('.cover.bugc');const back=()=>{d.style.visibility=''};if(!c)return back();new MutationObserver((m,o)=>{if(!c.isConnected){o.disconnect();back()}}).observe(document.body,{childList:true})});return}if(b.dataset.pz==='go'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}
     else if(b.dataset.pz==='quit')ask('تنسحب من الماتش؟','الماتش هيخلص عندك ومش هتتحسب عليك خسارة.',pzQuit,'انسحب','استنى')}}
 function pzTick(){if(!PZ.on)return clearInterval(PZ.iv);
   /* خصمك قفل أو النت قطع: مفيش حد نستناه */

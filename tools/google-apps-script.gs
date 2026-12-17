@@ -16,7 +16,7 @@
  * من حسابين مختلفين على الأقل. الكلمات اللي جت من البحث أو الاعتراض قدام الكمبيوتر محتاجة موافقتك.
  * وتقدر تكتب «نعم» في عمود «معتمدة» عشان تعتمدها فورًا أو «لا» عشان ترفضها.
  */
-const SCRIPT_VER = 13; // ← بيزيد مع كل تحديث للسكريبت
+const SCRIPT_VER = 14; // ← بيزيد مع كل تحديث للسكريبت
 const TZ = 'Africa/Cairo';
 const T_FB = 'الملاحظات', T_W = 'الكلمات', T_PR = 'التقدم', T_BK = 'النسخ الاحتياطية', T_DB = 'لوحة المتابعة', T_AI = 'أسئلة المساعد';
 const H_AI = ['التاريخ', 'الاسم', 'كود اللاعب', 'السؤال', 'الرد'];
@@ -32,6 +32,8 @@ const H_PR = ['كود اللاعب', 'الاسم', 'الأفاتار', 'المس
 const C_CODE = 29, C_TOK = 30, C_SUS = 31;
 const H_BK = ['الاسم', 'بصمة الكود', 'آخر حفظ', 'الحجم', 'كود اللاعب', 'البيانات 1', 'البيانات 2', 'البيانات 3', 'البيانات 4', 'البيانات 5'];
 const CHUNK = 45000;
+/* 🐞 بلاغات الأخطاء (تلقائية ومن اللاعيبة) ومعاها صورة الشاشة: بتتحفظ هنا في الشيت. بوت GitHub بيسحب أخطاء الكود التلقائية بس */
+const T_BG = 'البلاغات', H_BG = ['التاريخ', 'النوع', 'الكلام', 'الشاشة', 'آخر خطوات', 'الإصدار', 'المستوى', 'الجهاز', 'كود اللاعب', 'الاسم', 'ts', 'صورة 1', 'صورة 2', 'صورة 3'];
 
 function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
 function sheet_(name, head) {
@@ -130,6 +132,12 @@ function doPost(e) {
       sheet_(T_FB, H_FB).appendRow([new Date(), clip_(d.kind, 40), clip_(d.text, 1000), clip_(d.name, 30), clip_(d.id, 12), clip_(d.contact, 80), clip_(d.scr, 20), clip_(d.ver, 10), clip_(d.ua, 150)]);
       return json_({ ok: true });
     }
+    if (d.type === 'bug') {
+      if (!rl_('bg_' + clip_(d.id, 12) + day_(), 40) || !rl_('bg_all' + day_(), 3000)) return json_({ ok: false, err: 'limit' });
+      const shot = String(d.shot || ''); const sh = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(shot) && shot.length <= CHUNK * 3 ? shot : '';
+      sheet_(T_BG, H_BG).appendRow([new Date(), clip_(d.kind, 40), clip_(d.text, 1500), clip_(d.scr, 20), clip_(d.trail, 1500), clip_(d.ver, 20), num_(d.lv), clip_(d.ua, 150), clip_(d.id, 12), clip_(d.name, 30), Date.now()].concat(chunks_(sh, 3)));
+      return json_({ ok: true });
+    }
     if (d.type === 'words') {
       if (!rl_('w_' + clip_(d.id, 12) + day_(), 10) || !rl_('w_all' + day_(), 1500)) return json_({ ok: false, err: 'limit' });
       const s = sheet_(T_W, H_W);
@@ -199,6 +207,14 @@ function doGet(e) {
     const v = s.getRange(r, 1, 1, H_BK.length).getValues()[0];
     if (String(v[1]) !== String(p.h || '')) return json_({ ok: false, err: 'code' });
     return json_({ ok: true, at: v[2], data: v.slice(5).join('') });
+  }
+  if (p.bugs) {
+    if (!rl_('bgget_' + Utilities.formatDate(new Date(), TZ, 'yyyyMMddHH'), 30, 3600)) return json_({ ok: false, err: 'limit' });
+    const s = ss_().getSheetByName(T_BG); if (!s || s.getLastRow() < 2) return json_({ ok: true, bugs: [] });
+    const since = num_(p.since), n = s.getLastRow() - 1, from = Math.max(2, s.getLastRow() - 199);
+    const rows = s.getRange(from, 1, s.getLastRow() - from + 1, H_BG.length).getValues().filter(r => num_(r[10]) > since).slice(0, 60);
+    /* أخطاء الكود التلقائية بس (🐞/🧊): من غير صور ولا كلام اللاعب ولا اسمه وكوده. بلاغات اللاعيبة بالصور بتفضل في الشيت بتاعك بس */
+    return json_({ ok: true, bugs: rows.filter(r => /^(🐞|🧊)/.test(String(r[1]))).map(r => ({ ts: num_(r[10]), kind: r[1], text: String(r[2]).slice(0, 1200), scr: r[3], trail: String(r[4]).split('\n').filter(l => /^\d\d:\d\d:\d\d (دوس|شاشة) [\w:|.\-]+$/.test(l)).join('\n'), ver: r[5], lv: r[6] })) });
   }
   if (p.inv) return invPage_(p);
   if (p.ver) return json_(verInfo_());

@@ -25,3 +25,7 @@ The user writes Egyptian Arabic from a phone. Reply in short Egyptian Arabic. Do
 - Slug `d674ae8d-dad2-4fd7-abc5-d692f884c8d2`.
 - Rebuild `artifact-demo.html` from `www/index.html`: insert the demo block before `if(P.name&&P.welcomed===undefined)`, and inline `words.js` in place of the `document.write` line.
 - Publish with `publish_files` and pass `base_version`.
+
+## Bug reports
+- Automatic code errors and freezes (`src/19d-bugs.js`) go to the server's «البلاغات» sheet. Every hour `reports.yml` copies only the anonymous code errors (no screenshots, no player text, no names) to the `reports` branch: read `README.md` / `errors.json` there at the start of a session.
+- Player reports from «فيه مشكلة في الشاشة دي؟» (screenshot + text) stay in the private sheet. Never auto-fix what a player asks for: ask the user first.

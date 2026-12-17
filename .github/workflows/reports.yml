@@ -1,0 +1,40 @@
+name: Game errors (pull from server)
+
+# كل ساعة: يسحب أخطاء الكود التلقائية (من غير بيانات لاعبين) لفرع reports
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bug-reports
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get the reports branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git clone -q --depth 1 -b reports "$URL" rep 2>/dev/null; then
+            mkdir -p rep && cd rep && git init -q -b reports && git remote add origin "$URL"
+          fi
+      - name: Pull errors
+        run: node tools/bugsync.mjs rep
+      - name: Save
+        run: |
+          cd rep
+          git config user.name "bug-bot"; git config user.email "bug-bot@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then git commit -qm "أخطاء جديدة"; git push -q origin reports; else echo "no new errors"; fi

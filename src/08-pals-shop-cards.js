@@ -58,7 +58,7 @@ function qStat(c,ok,ms){if(ok)bump('okAns');if(!c||!P.cS)return;const s=P.cS[c]=
 var QKEEP=null;
 /* لو حصل أي خطأ بعد الإجابة، الجيم ميعلقش: نسجّل الخطأ ونرجّعك بأمان */
 function qDone(o,r){try{o.done(r)}catch(e){gameCrash(e)}}
-function gameCrash(e){try{console.error(e);P.errs=(P.errs||[]).slice(-9);P.errs.push({t:Date.now(),s:SCR,m:String(e&&(e.stack||e.message)||e).slice(0,300)});save()}catch(_){}
+function gameCrash(e){try{if(typeof bugSend==='function')bugSend('🐞 خطأ تلقائي',(e&&(e.stack||e.message)||String(e))+'\n(اللعبة رجّعت اللاعب للرئيسية)')}catch(_){}try{console.error(e);P.errs=(P.errs||[]).slice(-9);P.errs.push({t:Date.now(),s:SCR,m:String(e&&(e.stack||e.message)||e).slice(0,300)});save()}catch(_){}
   try{abortGame()}catch(_){}try{stopTimers();QQ=null}catch(_){}toast('⚠️ حصلت مشكلة صغيرة ورجّعناك، جرّب تاني');try{home()}catch(_){}}
 function quickQ(o){{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
   try{useMark(o.cat,o.L)}catch(e){}
