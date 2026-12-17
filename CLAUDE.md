@@ -11,7 +11,7 @@ The user writes Egyptian Arabic from a phone. Reply in short Egyptian Arabic. Do
 - `src/MAP.md` is the function index: which part holds which function, and its lines in `index.html`. Read it first instead of searching the whole file.
 - The parts are plain text slices of one `<script>` block, so they share scope as one IIFE. A part does not have to be a valid file on its own. Keep the order.
 - Dictionaries: `www/words.js` (`window.SIC_WORDS`). Validation: `validate` / `VPFX` / `IDX` / `compoundOk` (see MAP).
-- Server: `tools/google-apps-script.gs`. Native voice: `tools/native/StopVoicePlugin.java`.
+- Server: `tools/google-apps-script.gs`. The Google project only holds `tools/loader.gs`, which pulls that file from GitHub every 10 minutes, so pushing is enough (bump `SCRIPT_VER`). Native voice: `tools/native/StopVoicePlugin.java`.
 
 ## Testing (free, local)
 - `cd www && python3 -m http.server 8766 &`
