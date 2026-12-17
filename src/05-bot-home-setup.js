@@ -35,12 +35,14 @@ let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
 const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','rescue','one','pal','arena','uniq','jump','spd'];
+/* الحروف اللي نقطها أو ديلها تحت (ي ج ع...) بنرفعها شوية جوه المربع عشان النقط متنزلش برا */
+function markDsc(r){try{r.querySelectorAll('.mini').forEach(e=>{if(/^[يىجحخعغ]$/.test(e.textContent.trim()))e.classList.add('dsc')})}catch(e){}}
 function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;if(!same)navRec(SCR,name);SCR=name;document.body.dataset.scr=name;const mn=app();
   /* إعادة رسم نفس شاشة اللعب (سؤال جديد) متتنطّش الصفحة: نفس مكان الإسكرول ونفس الطول لحد ما الجديد يترسم */
   const hold=same&&GSCR.includes(name),y0=window.scrollY,ae=document.activeElement,kbOn=hold&&ae&&ae.tagName==='INPUT'&&mn.contains(ae);if(hold){mn.style.minHeight=mn.offsetHeight+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{mn.style.minHeight=''}))}
   /* الكيبورد ميقفلش ويفتح مع كل سؤال: نقل التركيز للخانة الجديدة في نفس اللحظة (من غير إسكرول) */
   let kbKeep=null;if(kbOn){kbKeep=document.createElement('input');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
-  mn.innerHTML=html;
+  mn.innerHTML=html;markDsc(mn);
   if(kbKeep){const ni=[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent);if(ni)ni.focus({preventScroll:true});setTimeout(()=>{const a2=document.activeElement;if(a2===kbKeep){const n2=[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent);if(n2)n2.focus({preventScroll:true});else kbKeep.blur()}kbKeep.remove()},400)}mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{if(MIC&&!MIC.inp.isConnected)micStop();micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}if(hold)window.scrollTo(0,y0);else window.scrollTo(0,0)}
 
 let TDT='';

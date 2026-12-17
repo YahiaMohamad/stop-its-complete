@@ -13,7 +13,14 @@ function pzSend(m){try{if(NET.host)netAll(m);else netSend(m)}catch(e){}}
 function pzBtn(){let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pzMine()});document.body.appendChild(b)}
   const on=!PZ.on&&pzGame()&&!document.querySelector('.cover.askc');b.hidden=!on;
-  if(on){const h=document.querySelector('header.top'),y=h?Math.max(0,h.getBoundingClientRect().bottom):0;b.style.top=Math.max(4,y-6)+'px'}}
+  if(on)pzPlace(b)}
+/* مكان الزرار: تحت الهيدر، بس ميغطّيش أبدًا على عداد الوقت أو الحرف أو النقط أو أسماء اللاعبين. بنجرّب كذا مكان وناخد أول واحد فاضي */
+const PZAVOID='.ladder>*,.mlad>*,.hearts,.lives,.clock,#qclk,[id$=clk],.tbar,.mini,.opps,.opp,.wddb,.wddr,.pts,.score,.timer,.tm,.hearts,.qq b,.chip,.sbh,.gxh,.duh,.qtop,.wdrow,.wdt,.aut,.aubid';
+function pzPlace(b){try{const h=document.querySelector('header.top'),y=h?Math.max(0,h.getBoundingClientRect().bottom):0,W=innerWidth,S=38,rtl=getComputedStyle(document.documentElement).direction==='rtl';
+  const S1=rtl?'left':'right',S2=rtl?'right':'left',cand=[{sd:'left',x:Math.round(W/2-S/2),t:Math.max(4,y-14)}];/* الأول: في نص حافة الهيدر */[y-6,y+6,y+18,y+30,y+50,y+70].forEach(t=>{for(let x=12;x<W/2-S;x+=8){cand.push({sd:S1,x,t:Math.max(4,t)});cand.push({sd:S2,x,t:Math.max(4,t)})}});
+  const bad=[...document.querySelectorAll(PZAVOID+',button,input,b,h2,h3,.fbn')].filter(e=>e.offsetParent&&!b.contains(e)&&!e.matches('header .logo,header .chip-me')).map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);
+  const hit=c=>{const L=c.sd==='left'?c.x:W-c.x-S,T=c.t;return bad.some(r=>!(r.right<L-2||r.left>L+S+2||r.bottom<T-2||r.top>T+S+2))};
+  const c=cand.find(c=>!hit(c))||cand[0];b.style.insetInlineEnd='auto';b.style.left=c.sd==='left'?c.x+'px':'auto';b.style.right=c.sd==='right'?c.x+'px':'auto';b.style.top=c.t+'px'}catch(e){}}
 setInterval(pzBtn,400);
 function pzMine(){if(PZ.on||!pzGame())return;const net=pzNet();pzStart('me',P.name);if(net)pzSend({t:'pz',on:1,name:P.name})}
 function pzStart(by,who){if(PZ.on)return;PZ.on=1;PZ.t0=RNOW();PZ.by=by;PZ.who=who||'';PZ.net=pzNet();PZ.qd=0;try{document.activeElement&&document.activeElement.blur()}catch(e){}

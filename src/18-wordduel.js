@@ -25,11 +25,11 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===5?x:null}
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===6?x:null}
 function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===5)return P.winfo[k];
+async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===6)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=5;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=6;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -38,12 +38,19 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
   const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
   // المساعد الذكي ومصادر المعرفة بيشتغلوا مع بعض في نفس الوقت، واللي يرد بمعلومة كويسة الأول بيكسب
   const aiP=(async()=>{try{const a=await aiAsk(`عرّفني على «${w}» (المقصود بيها «${cn}») في جملتين قصيرين بالعامية المصرية: أول جملة إيه هي بالظبط، وتاني جملة معلومة مفيدة أو طريفة عنها${/(ولد|بنت)/.test(cn)?' (لو اسم: معناه وأصله)':''}. ركّز على معنى «${cn}» بس، من غير مقدمة ولا آيات ولا كلام عام. لو مش متأكد من المعلومة متألفش، قول المعنى العام المؤكد بس.`);const t=clean(a);if(t&&t.length>15&&!/(خلصت أسئلتك|مفيش إجابة|مش لاقي|مش عارف|لا أعرف|معنديش)/.test(t))return{t:t.slice(0,300),s:'المساعد الذكي 🌟'}}catch(e){}return null})();
-  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
+  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),...(d==='club'||/نادي/.test(cn)?['نادي '+bare,w+' (نادي)',bare+' (نادي رياضي)']:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
   // الكلمة لازم تكون هي موضوع الصفحة (أو تحويلة ليها)، ونفضّل الصفحة اللي كلامها من نوع الخانة (حيوان/بلد/أكلة…)
   const isPlaceCat=/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn),nameCat=['boy','girl'].includes(d)||/(اسم ولد|اسم بنت)/.test(cn),hit0=t=>/اسم/.test(norm(t))&&/(علم|مؤنث|مذكر|بنات|اولاد|ذكور|اناث|شخصي)/.test(norm(t)),hit=t=>nameCat?hit0(t):hints.some(h=>norm(t).includes(norm(h)))||(cn&&norm(t).includes(norm(cn.replace(/^(اسم|نوع|شيء)\s+/,''))));
   const plHit=t=>/(مدينه|محافظه|دوله|عاصمه|بلده|قريه|تقع|منطقه|ولايه|اقليم|مركز|جزيره|سكان|نسمه)/.test(norm(t));
   const pick=(q)=>{const pages=(q||{}).pages||{},rd=new Set(((q||{}).redirects||[]).filter(r=>nv.includes(norm(r.from))).map(r=>norm(r.to)));
-    const ps=Object.values(pages).filter(pg=>{if('missing' in pg||!pg.extract)return false;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));return(nv.includes(t)||rd.has(norm(pg.title)))&&!/(قد يشير|قد يقصد|قد تعني|يمكن ان يشير|صفحه توضيح|ما يلي)/.test(norm(pg.extract.slice(0,220)))});
+    const DIS=/(قد يشير|قد يقصد|قد تعني|يمكن ان يشير|يمكن ان تشير|صفحه توضيح|ما يلي|نقصد بكلمه|يقصد بكلمه|يقصد بها|تشير الي|يطلق علي عده|له عده معان|لها عده معان)/;
+    /* صفحة فيها كذا معنى (زي «سموحة»: حي، ونادي، وراجل أعمال): ناخد المعنى اللي من نوع الخانة بس، ولو مفيش منبعتش حاجة */
+    const segOf=ex=>{const P2=String(ex).replace(/\n+/g,' ').split(/\s*:\s*-?\s*/);if(P2.length<3)return null;const out=[];
+      for(let i=1;i<P2.length;i++){const prev=P2[i-1].trim().split(/\s+/),tl=prev.slice(-3).join(' ');let body=P2[i].trim().split(/\s+/);if(i<P2.length-1)body=body.slice(0,Math.max(1,body.length-3));out.push({tl,body:body.join(' ').replace(/[-–،,]+$/,'').trim()})}
+      const g=out.find(o=>nv.some(v=>norm(o.tl).includes(v))&&hit(o.tl+' '+o.body)&&(!isPlaceCat||plHit(o.body)));return g&&g.body.length>6?{extract:`«${w}»: ${g.body}${/[.!؟]$/.test(g.body)?'':'.'}`}:null};
+    const ps=Object.values(pages).map(pg=>{if('missing' in pg||!pg.extract)return null;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));if(!(nv.includes(t)||rd.has(norm(pg.title))))return null;
+      /* لو العنوان نفسه بيقول نوعه (سموحة (نادي)) يبقى صفحة واحدة مش توضيح */
+      if(DIS.test(norm(pg.extract.slice(0,220))))return segOf(pg.extract);return pg}).filter(Boolean);
     /* الأماكن: لازم الصفحة تتكلم عن مكان فعلًا (واسط المدينة مش «الواسط» عمود الخيمة) */
     const good=ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;return tidy(good.extract)};
   const wkP=(async()=>{
@@ -55,7 +62,9 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
   if(ar||wr)return keepIt(ar||wr);
   return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
-async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c)}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;if(!r){e2.innerHTML='';return}
+async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
+  /* مفيش معلومة خالص: منسيبش المكان فاضي، نكتب على الأقل الكلمة من أنهي خانة */
+  if(!r){e2.innerHTML=`<div class="wic in"><div class="wih">💡 «${esc(w)}»</div><div class="wib">${esc(w)} من خانة «${esc(catOf(c).name||'')}». ملقيناش معلومة زيادة عنها دلوقتي.</div></div>`;return}
   e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
 const WIF=new Set();
 /* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */

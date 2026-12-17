@@ -59,7 +59,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--blue);outline:0}
 .sign.pop{animation:pop .4s ease-out}@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
 .playhead{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:8px 0 10px}
 .ph{display:flex;align-items:center;gap:12px}
-.mini{width:60px;height:60px;border-radius:16px;background:var(--yel);color:#2c1a00;font-family:Lalezar,LalezarL;font-size:42px;display:grid;place-items:center;flex:none;border:3px solid #2c1a00}
+.mini.dsc{padding-bottom:.3em;line-height:1}.mini{box-sizing:border-box;width:60px;height:60px;border-radius:16px;background:var(--yel);color:#2c1a00;font-family:Lalezar,LalezarL;font-size:42px;display:grid;place-items:center;flex:none;border:3px solid #2c1a00}
 .clock{font-family:Lalezar,LalezarL;font-size:38px;min-width:70px;text-align:center;font-variant-numeric:tabular-nums;flex:none}
 .tbar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:8px}.tbar i{display:block;height:100%;background:var(--ok);transition:width .2s linear}
 .warn .tbar i{background:var(--bad)}.warn .clock{color:var(--bad);animation:bl .5s infinite alternate}@keyframes bl{to{opacity:.35}}

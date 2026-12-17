@@ -81,7 +81,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--blue);outline:0}
 .sign.pop{animation:pop .4s ease-out}@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
 .playhead{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:8px 0 10px}
 .ph{display:flex;align-items:center;gap:12px}
-.mini{width:60px;height:60px;border-radius:16px;background:var(--yel);color:#2c1a00;font-family:Lalezar,LalezarL;font-size:42px;display:grid;place-items:center;flex:none;border:3px solid #2c1a00}
+.mini.dsc{padding-bottom:.3em;line-height:1}.mini{box-sizing:border-box;width:60px;height:60px;border-radius:16px;background:var(--yel);color:#2c1a00;font-family:Lalezar,LalezarL;font-size:42px;display:grid;place-items:center;flex:none;border:3px solid #2c1a00}
 .clock{font-family:Lalezar,LalezarL;font-size:38px;min-width:70px;text-align:center;font-variant-numeric:tabular-nums;flex:none}
 .tbar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:8px}.tbar i{display:block;height:100%;background:var(--ok);transition:width .2s linear}
 .warn .tbar i{background:var(--bad)}.warn .clock{color:var(--bad);animation:bl .5s infinite alternate}@keyframes bl{to{opacity:.35}}
@@ -2436,12 +2436,14 @@ let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
 const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','rescue','one','pal','arena','uniq','jump','spd'];
+/* الحروف اللي نقطها أو ديلها تحت (ي ج ع...) بنرفعها شوية جوه المربع عشان النقط متنزلش برا */
+function markDsc(r){try{r.querySelectorAll('.mini').forEach(e=>{if(/^[يىجحخعغ]$/.test(e.textContent.trim()))e.classList.add('dsc')})}catch(e){}}
 function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;if(!same)navRec(SCR,name);SCR=name;document.body.dataset.scr=name;const mn=app();
   /* إعادة رسم نفس شاشة اللعب (سؤال جديد) متتنطّش الصفحة: نفس مكان الإسكرول ونفس الطول لحد ما الجديد يترسم */
   const hold=same&&GSCR.includes(name),y0=window.scrollY,ae=document.activeElement,kbOn=hold&&ae&&ae.tagName==='INPUT'&&mn.contains(ae);if(hold){mn.style.minHeight=mn.offsetHeight+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{mn.style.minHeight=''}))}
   /* الكيبورد ميقفلش ويفتح مع كل سؤال: نقل التركيز للخانة الجديدة في نفس اللحظة (من غير إسكرول) */
   let kbKeep=null;if(kbOn){kbKeep=document.createElement('input');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
-  mn.innerHTML=html;
+  mn.innerHTML=html;markDsc(mn);
   if(kbKeep){const ni=[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent);if(ni)ni.focus({preventScroll:true});setTimeout(()=>{const a2=document.activeElement;if(a2===kbKeep){const n2=[...mn.querySelectorAll('input[type=text]')].find(i=>!i.readOnly&&!i.disabled&&i.offsetParent);if(n2)n2.focus({preventScroll:true});else kbKeep.blur()}kbKeep.remove()},400)}mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{if(MIC&&!MIC.inp.isConnected)micStop();micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}if(hold)window.scrollTo(0,y0);else window.scrollTo(0,0)}
 
 let TDT='';
@@ -3519,8 +3521,8 @@ function claimBack(){if(!P.backGift)return;P.backGift=0;addCoins(200);const c=gi
 ['🦝','🐈‍⬛','🧙','🧚','🐇','🐎','🦸','🧝','🦮','🐂','🐅','🦭'].forEach(a=>TIER[a]='season');
 /* أفاتار كل موسم: كائن أسطوري مرسوم (s:0 … s:11) */
 const seasonAvs=()=>MYS.map(([n],i)=>['s:'+i,n]);
-/* 10 تحديات صعبة، كل واحد 10 نقط = 100 بالظبط. الفوز بيتحسب ضد الكمبيوتر أو أونلاين عشوائي بس */
-const SEASON_T=[['games',40,'العب 40 ماتش'],['bw',20,'اكسب 20 ماتش (ضد الكمبيوتر أو أونلاين عشوائي)'],['correct',400,'جاوب 400 إجابة صح'],['unique',100,'جاوب 100 إجابة فريدة'],['qotdCount',10,'جاوب سؤال اليوم صح 10 مرات'],['rescues',15,'أنقذ 15 شخص'],['lightGames',10,'العب سرعة البرق 10 مرات'],['chainGames',10,'العب سلسلة الكلمات 10 مرات'],['jStars',25,'اكسب 25 نجمة في الرحلة'],['milGames',8,'العب مين هيكسب المليون 8 مرات']];
+/* 10 تحديات معقولة لـ15 يوم (اللاعب طلب تخفيفها)، كل واحد 10 نقط = 100 بالظبط. الفوز بيتحسب ضد الكمبيوتر أو أونلاين عشوائي بس */
+const SEASON_T=[['games',15,'العب 15 ماتش'],['bw',8,'اكسب 8 ماتشات (ضد الكمبيوتر أو أونلاين عشوائي)'],['correct',150,'جاوب 150 إجابة صح'],['unique',25,'جاوب 25 إجابة فريدة'],['qotdCount',5,'جاوب سؤال اليوم صح 5 مرات'],['rescues',6,'أنقذ 6 أشخاص'],['lightGames',5,'العب سرعة البرق 5 مرات'],['chainGames',5,'العب سلسلة الكلمات 5 مرات'],['jStars',12,'اكسب 12 نجمة في الرحلة'],['milGames',5,'العب مين هيكسب المليون 5 مرات']];
 const SEASON_R=[[50,0],[60,1],[80,0],[100,1],[120,0],[150,1],[180,1],[220,1],[260,2],[300,0]];
 const seasonId=()=>{const d=+today().slice(8,10);return today().slice(0,7)+(d<=15?'a':'b')};
 const seasonEnd=()=>{const id=seasonId(),y=+id.slice(0,4),m=+id.slice(5,7);return id.endsWith('a')?Date.UTC(y,m-1,16):Date.UTC(y,m,1)};
@@ -6349,11 +6351,11 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===5?x:null}
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===6?x:null}
 function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===5)return P.winfo[k];
+async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===6)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=5;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=6;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -6362,12 +6364,19 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
   const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
   // المساعد الذكي ومصادر المعرفة بيشتغلوا مع بعض في نفس الوقت، واللي يرد بمعلومة كويسة الأول بيكسب
   const aiP=(async()=>{try{const a=await aiAsk(`عرّفني على «${w}» (المقصود بيها «${cn}») في جملتين قصيرين بالعامية المصرية: أول جملة إيه هي بالظبط، وتاني جملة معلومة مفيدة أو طريفة عنها${/(ولد|بنت)/.test(cn)?' (لو اسم: معناه وأصله)':''}. ركّز على معنى «${cn}» بس، من غير مقدمة ولا آيات ولا كلام عام. لو مش متأكد من المعلومة متألفش، قول المعنى العام المؤكد بس.`);const t=clean(a);if(t&&t.length>15&&!/(خلصت أسئلتك|مفيش إجابة|مش لاقي|مش عارف|لا أعرف|معنديش)/.test(t))return{t:t.slice(0,300),s:'المساعد الذكي 🌟'}}catch(e){}return null})();
-  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
+  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),...(d==='club'||/نادي/.test(cn)?['نادي '+bare,w+' (نادي)',bare+' (نادي رياضي)']:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
   // الكلمة لازم تكون هي موضوع الصفحة (أو تحويلة ليها)، ونفضّل الصفحة اللي كلامها من نوع الخانة (حيوان/بلد/أكلة…)
   const isPlaceCat=/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn),nameCat=['boy','girl'].includes(d)||/(اسم ولد|اسم بنت)/.test(cn),hit0=t=>/اسم/.test(norm(t))&&/(علم|مؤنث|مذكر|بنات|اولاد|ذكور|اناث|شخصي)/.test(norm(t)),hit=t=>nameCat?hit0(t):hints.some(h=>norm(t).includes(norm(h)))||(cn&&norm(t).includes(norm(cn.replace(/^(اسم|نوع|شيء)\s+/,''))));
   const plHit=t=>/(مدينه|محافظه|دوله|عاصمه|بلده|قريه|تقع|منطقه|ولايه|اقليم|مركز|جزيره|سكان|نسمه)/.test(norm(t));
   const pick=(q)=>{const pages=(q||{}).pages||{},rd=new Set(((q||{}).redirects||[]).filter(r=>nv.includes(norm(r.from))).map(r=>norm(r.to)));
-    const ps=Object.values(pages).filter(pg=>{if('missing' in pg||!pg.extract)return false;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));return(nv.includes(t)||rd.has(norm(pg.title)))&&!/(قد يشير|قد يقصد|قد تعني|يمكن ان يشير|صفحه توضيح|ما يلي)/.test(norm(pg.extract.slice(0,220)))});
+    const DIS=/(قد يشير|قد يقصد|قد تعني|يمكن ان يشير|يمكن ان تشير|صفحه توضيح|ما يلي|نقصد بكلمه|يقصد بكلمه|يقصد بها|تشير الي|يطلق علي عده|له عده معان|لها عده معان)/;
+    /* صفحة فيها كذا معنى (زي «سموحة»: حي، ونادي، وراجل أعمال): ناخد المعنى اللي من نوع الخانة بس، ولو مفيش منبعتش حاجة */
+    const segOf=ex=>{const P2=String(ex).replace(/\n+/g,' ').split(/\s*:\s*-?\s*/);if(P2.length<3)return null;const out=[];
+      for(let i=1;i<P2.length;i++){const prev=P2[i-1].trim().split(/\s+/),tl=prev.slice(-3).join(' ');let body=P2[i].trim().split(/\s+/);if(i<P2.length-1)body=body.slice(0,Math.max(1,body.length-3));out.push({tl,body:body.join(' ').replace(/[-–،,]+$/,'').trim()})}
+      const g=out.find(o=>nv.some(v=>norm(o.tl).includes(v))&&hit(o.tl+' '+o.body)&&(!isPlaceCat||plHit(o.body)));return g&&g.body.length>6?{extract:`«${w}»: ${g.body}${/[.!؟]$/.test(g.body)?'':'.'}`}:null};
+    const ps=Object.values(pages).map(pg=>{if('missing' in pg||!pg.extract)return null;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));if(!(nv.includes(t)||rd.has(norm(pg.title))))return null;
+      /* لو العنوان نفسه بيقول نوعه (سموحة (نادي)) يبقى صفحة واحدة مش توضيح */
+      if(DIS.test(norm(pg.extract.slice(0,220))))return segOf(pg.extract);return pg}).filter(Boolean);
     /* الأماكن: لازم الصفحة تتكلم عن مكان فعلًا (واسط المدينة مش «الواسط» عمود الخيمة) */
     const good=ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;return tidy(good.extract)};
   const wkP=(async()=>{
@@ -6379,7 +6388,9 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
   if(ar||wr)return keepIt(ar||wr);
   return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
-async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c)}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;if(!r){e2.innerHTML='';return}
+async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
+  /* مفيش معلومة خالص: منسيبش المكان فاضي، نكتب على الأقل الكلمة من أنهي خانة */
+  if(!r){e2.innerHTML=`<div class="wic in"><div class="wih">💡 «${esc(w)}»</div><div class="wib">${esc(w)} من خانة «${esc(catOf(c).name||'')}». ملقيناش معلومة زيادة عنها دلوقتي.</div></div>`;return}
   e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
 const WIF=new Set();
 /* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
@@ -6990,7 +7001,14 @@ function pzSend(m){try{if(NET.host)netAll(m);else netSend(m)}catch(e){}}
 function pzBtn(){let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pzMine()});document.body.appendChild(b)}
   const on=!PZ.on&&pzGame()&&!document.querySelector('.cover.askc');b.hidden=!on;
-  if(on){const h=document.querySelector('header.top'),y=h?Math.max(0,h.getBoundingClientRect().bottom):0;b.style.top=Math.max(4,y-6)+'px'}}
+  if(on)pzPlace(b)}
+/* مكان الزرار: تحت الهيدر، بس ميغطّيش أبدًا على عداد الوقت أو الحرف أو النقط أو أسماء اللاعبين. بنجرّب كذا مكان وناخد أول واحد فاضي */
+const PZAVOID='.ladder>*,.mlad>*,.hearts,.lives,.clock,#qclk,[id$=clk],.tbar,.mini,.opps,.opp,.wddb,.wddr,.pts,.score,.timer,.tm,.hearts,.qq b,.chip,.sbh,.gxh,.duh,.qtop,.wdrow,.wdt,.aut,.aubid';
+function pzPlace(b){try{const h=document.querySelector('header.top'),y=h?Math.max(0,h.getBoundingClientRect().bottom):0,W=innerWidth,S=38,rtl=getComputedStyle(document.documentElement).direction==='rtl';
+  const S1=rtl?'left':'right',S2=rtl?'right':'left',cand=[{sd:'left',x:Math.round(W/2-S/2),t:Math.max(4,y-14)}];/* الأول: في نص حافة الهيدر */[y-6,y+6,y+18,y+30,y+50,y+70].forEach(t=>{for(let x=12;x<W/2-S;x+=8){cand.push({sd:S1,x,t:Math.max(4,t)});cand.push({sd:S2,x,t:Math.max(4,t)})}});
+  const bad=[...document.querySelectorAll(PZAVOID+',button,input,b,h2,h3,.fbn')].filter(e=>e.offsetParent&&!b.contains(e)&&!e.matches('header .logo,header .chip-me')).map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);
+  const hit=c=>{const L=c.sd==='left'?c.x:W-c.x-S,T=c.t;return bad.some(r=>!(r.right<L-2||r.left>L+S+2||r.bottom<T-2||r.top>T+S+2))};
+  const c=cand.find(c=>!hit(c))||cand[0];b.style.insetInlineEnd='auto';b.style.left=c.sd==='left'?c.x+'px':'auto';b.style.right=c.sd==='right'?c.x+'px':'auto';b.style.top=c.t+'px'}catch(e){}}
 setInterval(pzBtn,400);
 function pzMine(){if(PZ.on||!pzGame())return;const net=pzNet();pzStart('me',P.name);if(net)pzSend({t:'pz',on:1,name:P.name})}
 function pzStart(by,who){if(PZ.on)return;PZ.on=1;PZ.t0=RNOW();PZ.by=by;PZ.who=who||'';PZ.net=pzNet();PZ.qd=0;try{document.activeElement&&document.activeElement.blur()}catch(e){}
