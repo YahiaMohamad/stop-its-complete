@@ -107,7 +107,7 @@ const MPOOL=[
  {k:'rescueGames',n:1,t:'العب «أنقذه»',ic:'🆘',go:'rescue',g:'rs'},{k:'rescues',n:1,t:'أنقذ الشخص في «أنقذه»',ic:'🆘',go:'rescue',g:'rs'},
  {k:'lightGames',n:1,t:'العب سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},{k:'lightPts',n:150,t:'اجمع 150 نقطة في سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},
  {k:'milGames',n:1,t:'العب «من سيربح المليون»',ic:'💰',go:'mil',g:'ml'},{k:'jPlays',n:1,t:'العب مرحلة في رحلة الخريطة',ic:'🗺',go:'journey',g:'jr'},{k:'jWins',n:1,t:'اكسب نجمة في رحلة الخريطة',ic:'⭐',go:'journey',g:'jr'},
- {k:'sbGames',n:1,t:'العب تحدي السرعة',ic:'🏁',go:'arena',g:'sb'},{k:'okAns',n:15,t:'جاوب 15 إجابة صح في الألعاب السريعة',ic:'✅',go:'chain',g:'ok'},{k:'facts',n:1,t:'جاوب «معلومة اليوم»',ic:'💡',go:'home',g:'fa'},
+ {k:'sbGames',n:1,t:'العب معركة السرعة',ic:'🏁',go:'arena',g:'sb'},{k:'okAns',n:15,t:'جاوب 15 إجابة صح في الألعاب السريعة',ic:'✅',go:'chain',g:'ok'},{k:'facts',n:1,t:'جاوب «معلومة اليوم»',ic:'💡',go:'home',g:'fa'},
  {k:'mixGames',n:1,t:'العب العشوائي السريع',ic:'🎲',go:'setup:mix',g:'mx'},{k:'cardsUsed',n:1,t:'استخدم كارت قوة',ic:'🃏',go:'setup:bots',g:'cd'}];
 const mVal=k=>k==='games'?(P.games||0):k==='wins'?(P.wins||0):((P.st||{})[k]||0);
 function msPick(dn,avoid){const r=mulberry(dn*7+13),pick=[],gs=[];let g=0;while(pick.length<3&&g++<400){const m=MPOOL[Math.floor(r()*MPOOL.length)];if(gs.includes(m.g)||(g<300&&avoid.includes(m.g)))continue;gs.push(m.g);pick.push(MPOOL.indexOf(m))}return pick}
