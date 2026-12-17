@@ -172,14 +172,14 @@ function gxTimer(){clearInterval(GX.tm);if(!GX.T)return;const T=GX.T*1000,id=GX.
 async function gxAnswer(a){if(!GX||GX.phase!=='ans'||!gxHere()||GX.busy)return;GX.busy=1;clearInterval(GX.tm);const x=GX.cells[GX.sel],inp=$('#gxi');if(inp)inp.readOnly=true;
   let v=validate(x.c,a,x.L);const d=catOf(x.c).d;
   if(v.s==='no'&&v.obj&&d){const c=$('#gxclk');if(c)c.textContent='🔎';const ok=await Promise.race([smartCheck(x.c,a,x.L),new Promise(r=>setTimeout(()=>r(null),9000))]);if(ok){v=validate(x.c,a,x.L);bump('webFinds')}}
-  GX.busy=0;if(!GX||GX.phase!=='ans')return;
+  if(GX)GX.busy=0;if(!GX||GX.phase!=='ans')return;
   if(v.s==='ok'){const n=wordsFor(x.c,x.L).length;if(n>=1&&n<=2){const pz=rarePrize();bump('rareAns');setTimeout(()=>toast('💎 إجابة نادرة! '+pz),400)}return gxResolve(true,v.canon||a)}
   if(v.s==='no'&&v.obj&&d)return gxObjBar(a,v);
   gxResolve(false,a,false,v.why)}
 /* شريط الاعتراض: الحكم الذكي بيراجع، ولو غلط فعلًا المحاولة بتروح */
 function gxObjBar(a,v){const pn=$('.gxq');if(!pn)return gxResolve(false,a);GX.busy=1;const x=GX.cells[GX.sel],id=GX.id,sel=GX.sel;
   const bar=document.createElement('div');bar.className='objbar';bar.innerHTML=`<span class="objm">❌ «${esc(a)}» اتحسبت غلط</span><div class="objbtns"><button type="button" class="objx">✋ اعتراض</button><button type="button" class="objgo">كمّل ›</button></div><i class="objt"></i>`;
-  pn.appendChild(bar);let gone=false;const go=(ok,w)=>{if(gone)return;gone=true;clearTimeout(tm);bar.remove();GX.busy=0;if(GX&&GX.id===id&&GX.sel===sel)gxResolve(ok,w||a)};const tm=setTimeout(()=>go(false),5200);
+  pn.appendChild(bar);let gone=false;const go=(ok,w)=>{if(gone)return;gone=true;clearTimeout(tm);bar.remove();if(GX)GX.busy=0;if(GX&&GX.id===id&&GX.sel===sel)gxResolve(ok,w||a)};const tm=setTimeout(()=>go(false),5200);
   bar.querySelector('.objgo').onclick=()=>go(false);
   bar.querySelector('.objx').onclick=async e=>{clearTimeout(tm);bar.classList.add('busy');e.currentTarget.textContent='⚖️ بنحكّم…';bar.querySelector('.objgo').disabled=true;
     if(!GX.local&&!GX.online){bump('objections');reportWord(x.c,a);try{shareWord(x.c,a,'objection')}catch(z){}toast('✅ حسبناهالك، وبعتناها تتراجع عشان تتضاف للقاموس');return go(true,a)}

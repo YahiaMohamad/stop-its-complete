@@ -85,7 +85,7 @@ async function wdReal(g){const w=g.join(''),k=wdKey(w);if(wdSet().has(k)||wdKey(
   const r=await anyTrue([hit('ar.wiktionary.org').then(v=>v||Promise.reject()),hit('ar.wikipedia.org').then(v=>v||Promise.reject()),hit('arz.wikipedia.org').then(v=>v||Promise.reject())]);
   const ok=r===true?true:r===false?false:null;if(ok!==null)WDWEB[k]=ok;return ok}
 async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);if(g.some(x=>!x))return;WD.busy=1;const row=$('#wdr'+WD.rows.length);if(row)row.classList.add('chk');
-  const ok=await wdReal(g);WD.busy=0;if(row)row.classList.remove('chk');
+  const ok=await wdReal(g);if(!WD)return;WD.busy=0;if(row)row.classList.remove('chk');
   if(ok===false){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast('🤔 «'+g.join('')+'» مش كلمة معروفة، جرّب كلمة حقيقية')}
   /* مش لاقيينها في القاموس ومقدرناش نتأكد منها من النت (مثلًا من غير نت): مبنقبلهاش، عشان أي حروف ملهاش معنى متعدّيش */
   if(ok!==true){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast('🤔 «'+g.join('')+'» مش في القاموس'+(navigator.onLine===false?' ومفيش نت نتأكد منها':'')+'، جرّب كلمة حقيقية معروفة')}
