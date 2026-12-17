@@ -42,10 +42,11 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   log(await until(A,()=>(JSON.parse(localStorage.getItem('stop_its_complete_v2')).fr||[]).some(x=>x.id==='SC-BBBB22'),9000),'أحمد عرف إن بسمة قبلت وبقوا أصحاب');
   log((await st(B,'fr')||[]).some(x=>x.id==='SC-AAAA11'),'بسمة عندها أحمد في الأصدقاء');
   /* 2) طلب صداقة وصاحبك قافل اللعبة (صندوق الرسائل) */
-  const C=await player(b,'كريم','SC-CCCC33');await C.close();players.splice(players.indexOf(C),1);
+  /* نفس الموبايل بيفتكر مفتاح فايربيز بتاعه (fbk)، فبنرجّعه لما كريم يفتح تاني */
+  const C=await player(b,'كريم','SC-CCCC33');await until(C,()=>!!JSON.parse(localStorage.getItem('stop_its_complete_v2')).fbk,6000);const cfbk=await st(C,'fbk');await C.close();players.splice(players.indexOf(C),1);
   await act(A,'friends');await act(A,'ftab','add');await A.fill('#fi','SC-CCCC33');await act(A,'addfriend');await A.waitForTimeout(9000);
   log(Object.keys(FS).some(k=>k.startsWith('inbox/SC-CCCC33/msgs/')&&FS[k].kind==='freq')||MAIL.some(m=>m.to==='SC-CCCC33'&&m.kind==='freq'),'الطلب اتحفظ في Firestore لما كريم كان قافل');
-  const C2=await player(b,'كريم','SC-CCCC33');
+  const C2=await player(b,'كريم','SC-CCCC33',cfbk?{fbk:cfbk}:{});
   log(await until(C2,()=>(JSON.parse(localStorage.getItem('stop_its_complete_v2')).freq||[]).some(x=>x.id==='SC-AAAA11'),9000),'كريم فتح اللعبة ولقى الطلب');
   await C2.close();players.splice(players.indexOf(C2),1);
   /* 3) غرفة أونلاين: كلاسيك */

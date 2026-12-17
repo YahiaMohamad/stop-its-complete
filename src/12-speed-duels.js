@@ -55,7 +55,7 @@ async function sbObj(a,n,b){if(!SB||SB.n!==n||SB.win!=null)return;if(b){b.disabl
   const j=await oppApprove({w:a,c:q.c,local:false,who:P.name,on:'خصمك'});if(!SB||SB.n!==n||SB.win!=null)return;
   if(!j){toast('❌ خصمك قال متنفعش');const m=$('#sbm');if(m)m.textContent='جرّب كلمة تانية';return}
   toast(j==='to'?'⏱ خصمك مردش، فاتحسبتلك':'✅ خصمك وافق');if(SB.host)sbResolve(SB.meI,a);else netSend({t:'sbobj',n,a})}
-function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0){SB.scores[i]++;SB.prevW=w;if(SB.kind==='rescue'&&SB.scores[i]>=NEED)SB.fin=true}SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
+function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0){SB.scores[i]++;if(i===SB.meI)P.correct=(P.correct||0)+1;SB.prevW=w;if(SB.kind==='rescue'&&SB.scores[i]>=NEED)SB.fin=true}SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
   if(SB.online&&NET.host)netAll({t:'sbw',n:SB.n,i,w,scores:SB.scores});sbShow();if(!SB.online||NET.host)SB.tm=setTimeout(sbNext,1800)}
 function sbEnd(){if(!SB||SB.ended)return;SB.ended=1;clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',scores:SB.scores});const me=SB.scores[SB.meI],top=Math.max(...SB.scores),won=me===top&&SB.scores.filter(x=>x===top).length===1;
   markPlayed();if(won){P.wins++;boxWin(!SB.online||!!NET.rm);P.streak++;P.best=Math.max(P.best,P.streak);bump('sbWins')}else if(me<top){P.losses++;P.streak=0}P.games++;bump('sbGames');if(SB.kind==='rescue'){bump('rescueGames');if(won)bump('rescues')}if(SB.kind==='mix')bump('mixGames');if(SB.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}addCoins(me*5+(won?20:0));P.xp+=me*10+(won?50:10);

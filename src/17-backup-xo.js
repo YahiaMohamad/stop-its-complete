@@ -50,17 +50,18 @@ async function gLogin(onb){if(GBUSY)return;if(!navigator.onLine)return toast('م
     if(/cancel|12501|popup-closed|user.?cancel|dismiss/i.test(m))toast('اتلغى');else if(/operation-not-allowed|configuration|10:|developer|invalid-credential|unauthorized/i.test(m))toast('الدخول بجوجل لسه مش متظبط في السيرفر — جرّب بعدين');else toast('معرفتش أدخل بجوجل، جرّب تاني ('+m.slice(0,60)+')')}
   finally{GBUSY=0;gBtnBusy(0)}}
 function gBtnBusy(b){document.querySelectorAll('.gsin').forEach(x=>{x.disabled=!!b;x.classList.toggle('busy',!!b)})}
-let GSV=0,GLAST='';
+let GSV=0,GLAST='',GNEED=0;
 async function gSave(force){if(!P.gacc||!P.gacc.uid||!navigator.onLine||GSV)return false;const dat=JSON.stringify(P);const sig=dat.length+'|'+P.xp+'|'+P.coins+'|'+P.games;if(!force&&sig===GLAST)return true;GSV=1;
-  try{const fb=await fbBase(),u=fb.auth().currentUser;if(!u||u.uid!==P.gacc.uid)return false;let d=dat;if(d.length>900000){const o=JSON.parse(d);['wdu','recent','dxl','sentk','qh','log'].forEach(k=>delete o[k]);d=JSON.stringify(o)}
+  try{const fb=await fbBase(),auth=fb.auth();await fbAuthReady(auth);const u=auth.currentUser;if(!u||u.uid!==P.gacc.uid){GNEED=1;return false}GNEED=0;let d=dat;if(d.length>900000){const o=JSON.parse(d);['wdu','recent','dxl','sentk','qh','log'].forEach(k=>delete o[k]);d=JSON.stringify(o)}
     await fb.firestore().collection('gsave').doc(u.uid).set({d,at:Date.now(),xp:P.xp||0,name:String(P.name||'').slice(0,18)});GLAST=sig;P.gacc.at=Date.now();try{localStorage.setItem(SK,JSON.stringify(P))}catch(e){}return true}
   catch(e){console.warn('[gsave]',e&&e.code||e);return false}finally{GSV=0}}
 async function gOut(){ask('تسجّل خروج من جوجل؟','تقدمك هيفضل على الموبايل ده، والنسخة اللي على حسابك هتفضل محفوظة.',async()=>{try{await gSave(1)}catch(e){}try{const fb=await fbBase();await fb.auth().signOut();if(isNat()&&Capacitor.Plugins.SocialLogin)Capacitor.Plugins.SocialLogin.logout({provider:'google'}).catch(()=>{})}catch(e){}FB=null;FBP=null;delete P.gacc;save();toast('اتسجّل الخروج');keep(backup)},'اخرج','لا')}
-const gCard=()=>P.gacc?`<div class="card gacc"><div class="row" style="flex-wrap:nowrap;gap:12px">${P.gacc.photo?`<img src="${esc(P.gacc.photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="gbki">${GLOGO}</span>`}<div style="min-width:0;flex:1"><b>متسجّل بحساب جوجل</b><small class="mute" dir="ltr" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(P.gacc.email||P.gacc.name||'')}</small><small class="mute" style="display:block">${P.gacc.at?'☁️ آخر حفظ '+nbAgo(P.gacc.at):'⏳ لسه هيتحفظ'} · بيتحفظ لوحده</small></div></div>
+const gCard=()=>P.gacc?`<div class="card gacc"><div class="row" style="flex-wrap:nowrap;gap:12px">${P.gacc.photo?`<img src="${esc(P.gacc.photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="gbki">${GLOGO}</span>`}<div style="min-width:0;flex:1"><b>متسجّل بحساب جوجل</b><small class="mute" dir="ltr" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(P.gacc.email||P.gacc.name||'')}</small><small class="mute" style="display:block">${GNEED?'⚠️ دوس «احفظ دلوقتي» مرة عشان نأكد حسابك':(P.gacc.at?'☁️ آخر حفظ '+nbAgo(P.gacc.at):'⏳ لسه هيتحفظ')+' · بيتحفظ لوحده'}</small></div></div>
   <div class="grid2" style="margin-top:10px"><button class="btn y sm" data-act="gsave">☁️ احفظ دلوقتي</button><button class="btn g sm" data-act="gout">تسجيل خروج</button></div></div>`
  :`<div class="card gacc"><b style="display:block;margin-bottom:4px">احفظ تقدمك على حساب جوجل</b><small class="mute" style="display:block;margin-bottom:10px">من غير باسورد ولا كود: اختار حسابك وخلاص، ولو غيّرت الموبايل ادخل بنفس الحساب وكل حاجة ترجع.</small>${gBtn()}</div>`;
 const gBtn=(onb)=>`<button type="button" class="gsin" data-act="glogin" data-arg="${onb?1:''}">${GLOGO}<span>الدخول بحساب جوجل</span></button>`;
-Object.assign(A,{glogin:a=>gLogin(a==='1'),gsave:async()=>{toast('☁️ بنحفظ…');toast(await gSave(1)?'✅ اتحفظ على حساب جوجل':'معرفتش أحفظ — ادخل بجوجل تاني');if(SCR==='backup')keep(backup)},gout:()=>gOut()});
+Object.assign(A,{glogin:a=>gLogin(a==='1'),gsave:async()=>{if(!navigator.onLine)return toast('محتاج إنترنت عشان تحفظ');toast('☁️ بنحفظ…');if(await gSave(1)){toast('✅ اتحفظ على حساب جوجل');if(SCR==='backup')keep(backup);return}
+   /* الدخول بجوجل اتمسح من الموبايل: بنأكد الحساب بنفس الزرار ونحفظ على طول، من غير ما تخرج وتدخل */if(GNEED)return gLogin(false);toast('معرفتش أحفظ، جرّب تاني كمان شوية')},gout:()=>gOut()});
 setInterval(()=>{if(P.gacc&&!document.hidden)gSave()},4*6e4);document.addEventListener('visibilitychange',()=>{if(document.hidden&&P.gacc)gSave()});setTimeout(()=>{if(P.gacc)gSave()},20000);
 Object.assign(A,{scshow:()=>{const e=$('#scv');if(e)e.textContent=e.textContent.includes('•')?P.scode:'••••••'},cpy:t=>{try{navigator.clipboard.writeText(t);toast('📋 اتنسخ')}catch(e){toast(t)}},backup:()=>backup(),bksave:()=>bkSave(),bkload:()=>bkLoad()});
 Object.assign(A,{haskai:q=>hAsk(q,true),hmore:()=>{HSI=(HSI+6)%HSUG.length;keep(help)}});
@@ -207,7 +208,7 @@ function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,cs=d
   s.innerHTML=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="gxl p${GX.cells[ln[0]].o}"/>`}
 
 /* ---------- النهاية ---------- */
-function gxEnd(r){clearInterval(GX.tm);GX.win=r.w;GX.line=r.line;GX.phase='end';GX.sel=-1;if(GX.online&&NET.host)netAll({t:'gxend',w:r.w,line:r.line,id:GX.id});
+function gxEnd(r){clearInterval(GX.tm);markPlayed();GX.win=r.w;GX.line=r.line;GX.phase='end';GX.sel=-1;if(GX.online&&NET.host)netAll({t:'gxend',w:r.w,line:r.line,id:GX.id});
   gxDraw();const won=r.w===GX.meI,draw=r.w===-1,loc=GX.local;const mult={beg:.6,easy:.8,mid:1,hard:1.4,legend:2}[GX.diff]||1;
   const coins=loc?Math.round((draw?10:won?25:10)*mult):Math.round((won?(GX.kind==='xo'?40:60):draw?15:8)*mult),xp=Math.round((won?60:20)*mult);addCoins(coins);P.xp+=xp;P.games++;if(won&&!loc){P.wins++;boxWin(!GX.online||!!NET.rm);bump(GX.kind==='xo'?'xoWins':'bingoWins')}
   const op=GX.players[1-GX.meI];if(!loc)matchRec(GX.kind||'gx',won?'win':draw?'draw':'loss',won?1:0,[op]);if(GX.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}save();drawMe();checkAch();

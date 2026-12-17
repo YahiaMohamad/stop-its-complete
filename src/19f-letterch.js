@@ -3,7 +3,7 @@
 let LC=null;
 /* «حرف جديد كل سؤال» بقى اختيار جوه سرعة البرق */
 function letterCh(){P.set.ltmix=true;save();lightning()}
-function lcStart(){bump('lcGames');LC={end:Date.now()+30000,ok:0,n:0,skips:3,last:'',seen:[],L:'',c:''};lcNext()}
+function lcStart(){bump('lcGames');bump('lightGames');LC={end:Date.now()+30000,ok:0,n:0,skips:3,last:'',seen:[],L:'',c:''};lcNext()}
 function lcPick(){const cs=dictCats();for(let t=0;t<60;t++){const L=goodLetter(8,LC.L);const ok=cs.filter(c=>c!==LC.c&&wordsFor(c,L).length>=6&&!LC.seen.includes(c+'|'+L));if(!ok.length)continue;const c=freshPick(ok,c=>wC(c)*wQ(c,L));LC.seen.push(c+'|'+L);return{L,c}}return{L:'ب',c:'animal'}}
 function lcNext(){if(Date.now()>=LC.end)return lcEnd();const q=lcPick();LC.L=q.L;LC.c=q.c;LC.n++;lcAsk()}
 function lcAsk(){const top=`<div class="card lctop"><div class="row sp"><b>⚡ ${LC.ok}</b><span class="lcsk">${'⏭'.repeat(LC.skips)}<i>${'⏭'.repeat(3-LC.skips)}</i></span>${LC.last?`<span class="small">${LC.last}</span>`:''}</div></div>`;

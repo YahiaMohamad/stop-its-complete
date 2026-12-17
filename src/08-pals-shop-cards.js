@@ -53,7 +53,7 @@ function goodLetter(min=12,not){const ok=LETTERS.filter(l=>l!==not&&!HARD.includ
 let QQ=null;
 const qSug=o=>{const w=wordsFor(o.cat,o.L);const x=w.length?w[Math.floor(Math.random()**1.6*Math.min(w.length,40))]:'';if(x)nbAdd(x,o.cat,o.L);return x};
 const sugTxt=r=>r.sug?` <span class="sug">💡 ${esc(r.sug)}</span>`:'';
-function qStat(c,ok,ms){if(ok)bump('okAns');if(!c||!P.cS)return;const s=P.cS[c]=P.cS[c]||{t:0,k:0};s.t++;if(ok){s.k++;if(ms>0&&ms<120000){s.n=(s.n||0)+1;s.ms=(s.ms||0)+ms}}}
+function qStat(c,ok,ms){if(ok){bump('okAns');P.correct=(P.correct||0)+1}if(!c||!P.cS)return;const s=P.cS[c]=P.cS[c]||{t:0,k:0};s.t++;if(ok){s.k++;if(ms>0&&ms<120000){s.n=(s.n||0)+1;s.ms=(s.ms||0)+ms}}}
 /* بين الأسئلة بنحتفظ بنفس خانة الكتابة عشان الكيبورد ميقفلش ويفتح تاني (ده اللي كان عامل نطّة لفوق ولتحت) */
 var QKEEP=null;
 /* لو حصل أي خطأ بعد الإجابة، الجيم ميعلقش: نسجّل الخطأ ونرجّعك بأمان */

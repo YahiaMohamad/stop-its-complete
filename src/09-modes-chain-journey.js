@@ -175,7 +175,7 @@ function claimBack(){if(!P.backGift)return;P.backGift=0;addCoins(200);const c=gi
 /* أفاتار كل موسم: كائن أسطوري مرسوم (s:0 … s:11) */
 const seasonAvs=()=>MYS.map(([n],i)=>['s:'+i,n]);
 /* 10 تحديات معقولة لـ15 يوم (اللاعب طلب تخفيفها)، كل واحد 10 نقط = 100 بالظبط. الفوز بيتحسب ضد الكمبيوتر أو أونلاين عشوائي بس */
-const SEASON_T=[['games',15,'العب 15 ماتش'],['bw',8,'اكسب 8 ماتشات (ضد الكمبيوتر أو أونلاين عشوائي)'],['correct',150,'جاوب 150 إجابة صح'],['unique',25,'جاوب 25 إجابة فريدة'],['qotdCount',5,'جاوب سؤال اليوم صح 5 مرات'],['rescues',6,'أنقذ 6 أشخاص'],['lightGames',5,'العب سرعة البرق 5 مرات'],['chainGames',5,'العب سلسلة الكلمات 5 مرات'],['jStars',12,'اكسب 12 نجمة في الرحلة'],['milGames',5,'العب مين هيكسب المليون 5 مرات']];
+const SEASON_T=[['played',15,'العب 15 ماتش (أي لعبة)'],['bw',8,'اكسب 8 ماتشات (ضد الكمبيوتر أو أونلاين عشوائي)'],['correct',150,'جاوب 150 إجابة صح'],['unique',25,'جاوب 25 إجابة فريدة'],['qotdCount',5,'جاوب سؤال اليوم صح 5 مرات'],['rescues',6,'أنقذ 6 أشخاص'],['lightGames',5,'العب سرعة البرق 5 مرات'],['chainGames',5,'العب سلسلة الكلمات 5 مرات'],['jStars',12,'اكسب 12 نجمة في الرحلة'],['milGames',5,'العب مين هيكسب المليون 5 مرات']];
 const SEASON_R=[[50,0],[60,1],[80,0],[100,1],[120,0],[150,1],[180,1],[220,1],[260,2],[300,0]];
 const seasonId=()=>{const d=+today().slice(8,10);return today().slice(0,7)+(d<=15?'a':'b')};
 const seasonEnd=()=>{const id=seasonId(),y=+id.slice(0,4),m=+id.slice(5,7);return id.endsWith('a')?Date.UTC(y,m-1,16):Date.UTC(y,m,1)};
@@ -194,7 +194,7 @@ function seasonInit(){const id=seasonId();P.sav=P.sav||[];
       P.szh=(P.szh||[]).concat({id:old.id,pts}).slice(-24);if(av&&((old.got||[]).includes(9)||pts>=100)&&!P.sav.includes(av[0])){P.sav.push(av[0]);P.szNew=av[0]}}
     P.season={id,base:Object.fromEntries(SEASON_T.map(([k])=>[k,stat(k)])),got:[]};save()}
   if(P.szNew&&typeof SCR!=='undefined'){const a=P.szNew;P.szNew=0;save();const nm=(seasonAvs().find(x=>x[0]===a)||[])[1];if(nm)setTimeout(()=>toast('🏆 '+nm+' اتضاف لأفاتاراتك'),1200)}
-  /* تحدي جديد اتضاف في نص الموسم: بيبدأ من دلوقتي */const b=P.season.base=P.season.base||{};let ch=0;SEASON_T.forEach(([k])=>{if(b[k]==null){b[k]=stat(k);ch=1}});if(ch)save()}
+  /* «العب 15 ماتش» بقى بيعد كل الألعاب: التقدم اللي كان محسوب قبل كده بيفضل */const b=P.season.base=P.season.base||{};if(b.played==null&&b.games!=null){b.played=stat('played')-Math.max(0,(P.games||0)-b.games)}let ch=0;SEASON_T.forEach(([k])=>{if(b[k]==null){b[k]=stat(k);ch=1}});if(ch)save()}
 const sProg=([k,n])=>Math.min(n,Math.max(0,stat(k)-((P.season.base||{})[k]||0)));
 const sPts=()=>Math.min(100,SEASON_T.filter(t=>sProg(t)>=t[1]).length*10);
 function season(){seasonInit();const pts=sPts(),av=seasonAv(),left=Math.max(0,seasonEnd()-tnow()),dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5),got=P.season.got,owned=(P.sav||[]).includes(av[0]),can=SEASON_R.filter((_,i)=>pts>=(i+1)*10&&!got.includes(i)).length,canAll=SEASON_R.filter((_,i)=>i<9&&pts>=(i+1)*10&&!got.includes(i)).length;

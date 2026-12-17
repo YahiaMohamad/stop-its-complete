@@ -136,7 +136,8 @@ function daysInit(){if(!P.days){P.days=[...new Set((P.history||[]).map(h=>h.d))]
 const daysPlayed=()=>(P.days||[]).length;
 const frameIdx=()=>{const d=daysPlayed();let i=-1;FRAMES.forEach((f,j)=>{if(d>=f[0])i=j});return i};
 const curFrame=()=>{const top=frameIdx();if(top<0)return -1;return P.frame!=null&&P.frame<=top?P.frame:top};
-function markPlayed(){daysInit();const t=today();if(P.days.includes(t))return;P.days.push(t);P.frameGot=P.frameGot||[];
+/* كل جيم بيخلص (أي مود) بيتعد مرة واحدة: ده اللي بيتحسب في «العب 15 ماتش» بتاع الموسم */
+let MPLT=0;function markPlayed(){if(Date.now()-MPLT>4000){MPLT=Date.now();bump('played')}daysInit();const t=today();if(P.days.includes(t))return;P.days.push(t);P.frameGot=P.frameGot||[];
   FRAMES.forEach((f,i)=>{if(daysPlayed()>=f[0]&&!P.frameGot.includes(i)){P.frameGot.push(i);addCoins(f[3]);P.xp+=f[3];setTimeout(()=>toast(`🖼 إطار جديد: ${f[1]}! +${f[3]} عملة و${f[3]} XP · تلبسه من «الإطارات»`),600)}});save()}
 const frWrap=(html,i)=>i>=0?`<span class="frm fr-${FRAMES[i][2]}">${html}</span>`:html;
 function frames(){daysInit();const d=daysPlayed(),top=frameIdx(),cur=curFrame();

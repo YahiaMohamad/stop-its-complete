@@ -101,9 +101,11 @@ const FBCFG={apiKey:'AIzaSyDYzqZcnmf7Ox15ZOxf-p-KHTsZDo58_zw',authDomain:'analyt
 const FBV='10.12.2';let FB=null,FBP=null;
 let FBB=null;function fbBase(){if(FBB)return FBB;FBB=(async()=>{if(!window.firebase||!window.firebase.firestore){const g='https://www.gstatic.com/firebasejs/'+FBV+'/';await loadScript(g+'firebase-app-compat.js');await loadScript(g+'firebase-auth-compat.js');await loadScript(g+'firebase-firestore-compat.js')}
   const fb=window.firebase;if(!(fb.apps&&fb.apps.length))fb.initializeApp(FBCFG);return fb})().catch(e=>{FBB=null;throw e});return FBB}
+/* أول ما الموبايل يفتح، فايربيز بياخد وقت يرجّع الدخول المحفوظ (جوجل). لازم نستناه قبل أي حاجة، وإلا بندخل كضيف ونضيّع حساب جوجل */
+let FBAR=null;function fbAuthReady(auth){if(FBAR)return FBAR;FBAR=new Promise(res=>{let d=0;const off=auth.onAuthStateChanged(u=>{if(d)return;d=1;try{off()}catch(e){}res(u)});setTimeout(()=>{if(!d){d=1;res(auth.currentUser)}},15000)});return FBAR}
 function fbInit(){if(FB)return Promise.resolve(FB);if(FBP)return FBP;if(!P.name||!fidOk(P.id||''))return Promise.reject('noid');
   FBP=(async()=>{const fb=await fbBase();const auth=fb.auth();
-    let u=auth.currentUser;if(!u){u=await new Promise(res=>{const off=auth.onAuthStateChanged(x=>{if(x){off();res(x)}});setTimeout(()=>res(null),2500)});if(!u)u=(await auth.signInAnonymously()).user}
+    let u=auth.currentUser||await fbAuthReady(auth);u=auth.currentUser||u;if(!u)u=(await auth.signInAnonymously()).user
     const db=fb.firestore();if(!P.fbk||String(P.fbk).length<20){P.fbk=Array.from(crypto.getRandomValues(new Uint8Array(18))).map(b=>b.toString(36).padStart(2,'0')).join('').slice(0,28);save()}
     await db.collection('claims').doc(P.id).set({uid:u.uid,k:P.fbk});
     FB={db,uid:u.uid};fbListen();return FB})().catch(e=>{FBP=null;FB=null;console.warn('[firebase]',e&&e.code||e);throw e});return FBP}
