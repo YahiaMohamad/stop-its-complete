@@ -34,7 +34,7 @@ function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HAR
 let G=null,TIMER=null,FX=null,SCR='';
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
-const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','rescue','one','pal','arena','uniq','jump','spd'];
+const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','lcintro','rescue','one','pal','arena','uniq','jump','spd'];
 /* الحروف اللي نقطها أو ديلها تحت (ي ج ع...) بنرفعها شوية جوه المربع عشان النقط متنزلش برا */
 function markDsc(r){try{r.querySelectorAll('.mini').forEach(e=>{if(/^[يىجحخعغ]$/.test(e.textContent.trim()))e.classList.add('dsc')})}catch(e){}}
 function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;if(!same)navRec(SCR,name);SCR=name;document.body.dataset.scr=name;const mn=app();
@@ -118,7 +118,7 @@ function playHub(){const dd=P.daily[today()];
    ${G('setup','train','🎓','التدريب','من غير وقت','#0ea5e9')}${G('setup','mix','🎲','مود عشوائي','كل خانة بحرف','#f97316')}</div>
   <div class="shh"><h3>🔥 ألعاب سريعة</h3><small class="shs">دقيقة أو اتنين</small></div><div class="ggrid">
    ${G('gx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}${G('wordle','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','خمّن الكلمة','#6366f1')}
-   ${G('chain','','🔗','السلسلة','أطول '+((P.st||{}).chainBest||0),'#10b981')}${G('lightning','','⚡','سرعة البرق','أعلى '+((P.st||{}).lightBest||0),'#eab308')}
+   ${G('chain','','🔗','السلسلة','أطول '+((P.st||{}).chainBest||0),'#10b981')}${G('lightning','','⚡','سرعة البرق','أعلى '+((P.st||{}).lightBest||0),'#eab308')}${G('letterch','','🔤','تحدي الحرف','حرف جديد · أعلى '+((P.st||{}).lcBest||0),'#0284c7')}
    ${G('arena','','🏁','معركة السرعة','أول واحد يجاوب','#e11d48')}${G('uniqhub','','🧠','دماغ تانية','المكرر = صفر','#7c3aed')}${P.kids?'':G('rescue','','🆘','أنقذه!',SCN.length+' نوع خطر','#f43f5e')}${G('marathon','','🏃','ماراثون الخانة','خانة واحدة وحروف كتير','#0d9488')}${G('genie','','🧞','الجني','كلمات بأي حرف','#a855f7')}</div>
   <div class="shh"><h3>🏆 تحديات وجوايز</h3><small class="shs">جوايز أكبر</small></div><div class="ggrid">
    ${G('journey','','🗺','رحلة الخريطة','⭐ '+jStars()+' · '+STAGES.length+' مدينة','#0891b2')}${G('mil','','💰','المليون',milPlays()>=milMax()?cdInline():'✅ فاضل '+(milMax()-milPlays()),'#ca8a04')}
