@@ -7,17 +7,21 @@ function buyKey(n){n=+n;const left=CAGE.map((c,i)=>(P.cgot||[]).includes(i)?0:c[
 const MYSTAV=[['الكائن المجهول','#000000','#4a148c','none','huge','flat','spots'],['شبح الحروف','#0b0f1a','#eceff1','tiny','huge','flat',''],['الطاووس الكوني','#1a0033','#00e5ff','tuft','big','bill','spots'],['ثعلب الشفق','#0d1b2a','#ff6d00','point','big','nose','white']];
 MYSTAV.forEach((_,i)=>{TIER['m:'+i]='legend'});
 const MYST_H=12*36e5,mystLeft=()=>Math.max(0,(P.myst||0)+MYST_H-tnow());
-const MPRZ=[[22,'عملات',()=>{const n=10+Math.floor(Math.random()*50);addCoins(n);return['🪙',n+' عملة']}],[14,'XP',()=>{const n=30+Math.floor(Math.random()*70);P.xp+=n;return['⭐',n+' XP']}],
- [16,'كارت',()=>{const k=rnd(Object.keys(CARDS).filter(k=>!SPECIAL.includes(k)));P.cards=P.cards||{};P.cards[k]=(P.cards[k]||0)+1;return[CARDS[k][0],CARDS[k][1]]}],[10,'مفتاح',()=>{P.keys=(P.keys||0)+1;return['🔑','مفتاح قفص']}],
- [8,'بسكوتة',()=>{addCoins(5);return['🍪','بسكوتة… 5 عملات بس 😅']}],[15,'هدية صغيرة',()=>{addCoins(80);P.xp+=40;return['🎀','80 عملة و40 XP']}],
- [5,'كنز',()=>{const n=300+Math.floor(Math.random()*300);addCoins(n);return['💰',n+' عملة!']}],[4,'قدرة خاصة',()=>{const k=rnd(SPECIAL);P.cards=P.cards||{};P.cards[k]=(P.cards[k]||0)+1;return[CARDS[k][0],CARDS[k][1]+' (قدرة خاصة!)']}],
- [3,'مفاتيح',()=>{P.keys=(P.keys||0)+3;return['🗝','3 مفاتيح أقفاص!']}],[2,'أفاتار حصري',()=>{P.mav=P.mav||[];const left=MYSTAV.map((_,i)=>'m:'+i).filter(x=>!P.mav.includes(x));if(!left.length){addCoins(500);return['💎','500 عملة (عندك كل الأفاتارات!)']}const a=rnd(left);P.mav.push(a);return['👑',MYSTAV[+a.slice(2)][0]+' (أفاتار حصري!)',a]}],
- [1,'الجاكبوت',()=>{addCoins(1500);return['🎰','الجاكبوت! 1500 عملة']}]];
-const MRARE=new Set(['كنز','قدرة خاصة','مفاتيح','أفاتار حصري','الجاكبوت']);
-function mystCard(){const ready=!mystLeft();return`<div class="card myst row" style="flex-wrap:nowrap"><span class="mcard ${ready?'glow':''}">🃏</span><div style="flex:1"><b>الكارت المجهول</b><div class="small mute">${ready?'جاهز! ممكن يطلعلك أي حاجة، من بسكوتة لجاكبوت':'الجاي بعد '}${ready?'':`<b data-cd12>${hms(mystLeft())}</b>`}</div></div>${ready?'<button class="btn y sm" data-act="myst">اقلبه</button>':''}</div>`}
+/* جوايز الكارت المجهول (اتقوّت: مفيش بسكوتة بـ5 عملات تاني). وكل 5 كروت = أفاتار حصري مضمون من «أسياد الكارت» */
+const MPRZ=[[22,'عملات',()=>{const n=150+Math.floor(Math.random()*250);addCoins(n);return['🪙',n+' عملة']}],[13,'XP',()=>{const n=150+Math.floor(Math.random()*200);P.xp+=n;return['⭐',n+' XP']}],
+ [16,'كروت',()=>{const ks=Object.keys(CARDS).filter(k=>!SPECIAL.includes(k));P.cards=P.cards||{};const g=[];for(let i=0;i<3;i++){const k=rnd(ks);P.cards[k]=(P.cards[k]||0)+1;g.push(CARDS[k][0])}return['🃏','3 كروت قوة '+g.join(' ')]}],[11,'مفاتيح',()=>{P.keys=(P.keys||0)+2;return['🔑','2 مفتاح أقفاص']}],
+ [14,'هدية كبيرة',()=>{addCoins(400);P.xp+=200;return['🎀','400 عملة و200 XP']}],
+ [8,'كنز',()=>{const n=900+Math.floor(Math.random()*700);addCoins(n);return['💰',n+' عملة!']}],[7,'قدرة خاصة',()=>{P.cards=P.cards||{};const g=[];for(let i=0;i<2;i++){const k=rnd(SPECIAL);P.cards[k]=(P.cards[k]||0)+1;g.push(CARDS[k][0])}return['✨','قدرتين خاصين '+g.join(' ')]}],
+ [5,'مفاتيح',()=>{P.keys=(P.keys||0)+5;return['🗝','5 مفاتيح أقفاص!']}],[2,'الجاكبوت',()=>{addCoins(5000);return['🎰','الجاكبوت! 5000 عملة']}]];
+const CLEVERY=5;
+const clLeft=()=>CL.map((_,i)=>'c:'+i).filter(x=>!(P.cav||[]).includes(x));
+const mystToAv=()=>CLEVERY-((P.mystN||0)%CLEVERY);
+function clGive(){P.cav=P.cav||[];const L=clLeft();if(!L.length){addCoins(3000);return['💎','3000 عملة (عندك كل أسياد الكارت!)']}const a=rnd(L);P.cav.push(a);return['👑',clName(+a.slice(2))+' — أفاتار حصري!',a]}
+const MRARE=new Set(['كنز','قدرة خاصة','الجاكبوت']);
+function mystCard(){const ready=!mystLeft();return`<div class="card myst row" style="flex-wrap:nowrap"><span class="mcard ${ready?'glow':''}">🃏</span><div style="flex:1"><b>الكارت المجهول</b><div class="small mute">${ready?'جاهز! عملات وكنوز وكروت، والجاكبوت 5000':'الجاي بعد '}${ready?'':`<b data-cd12>${hms(mystLeft())}</b>`}</div>${clLeft().length?`<div class="clprog"><span>${[...Array(CLEVERY)].map((_,k)=>`<i class="${k<CLEVERY-mystToAv()?'on':''}"></i>`).join('')}</span><small>👑 ${mystToAv()===1?'الكارت الجاي فيه أفاتار حصري!':'أفاتار حصري بعد '+mystToAv()+' كروت'}</small></div>`:''}</div>${ready?'<button class="btn y sm" data-act="myst">اقلبه</button>':''}</div>`}
 function openMyst(){if(mystLeft())return;P.myst=tnow();const tot=MPRZ.reduce((a,x)=>a+x[0],0);let r=Math.random()*tot,pick=MPRZ[0];for(const x of MPRZ){if((r-=x[0])<0){pick=x;break}}
-  const [ic,txt,av]=pick[2]();bump('mysts');save();checkAch();const rare=MRARE.has(pick[1]);
-  cardFX({rare,items:[av?{av,t:txt,n:txt}:{ic,t:txt,n:txt}],title:rare?'🌟 جايزة نادرة!':'جايزتك',txt:esc(txt),note:'الكارت الجاي بعد 12 ساعة',
+  P.mystN=(P.mystN||0)+1;const lord=P.mystN%CLEVERY===0&&clLeft().length>0;const [ic,txt,av]=lord?clGive():pick[2]();bump('mysts');save();checkAch();const rare=lord||MRARE.has(pick[1]);
+  cardFX({rare,items:[av?{av,t:txt,n:txt}:{ic,t:txt,n:txt}],title:av&&/^c:/.test(av)?'👑 سيد جديد انضم لمجموعتك!':rare?'🌟 جايزة نادرة!':'جايزتك',txt:esc(txt),note:'الكارت الجاي بعد 12 ساعة'+(clLeft().length?` · 👑 أفاتار حصري بعد ${mystToAv()} ${mystToAv()===1?'كارت':'كروت'}`:''),
    btns:(av?[['استخدمه','y',()=>{P.avatar=av;P.photo='';save();home()}]]:[]).concat([['تمام','g',home]])})}
 
 /* ====== جني الحروف (اسأل اللعبة) ====== */
@@ -131,7 +135,7 @@ const A={
   rename:()=>{const n=$('#rn').value.trim();if(n.length<2)return toast('الاسم لازم يكون حرفين على الأقل');if(n===P.name)return;
     const W=14*864e5,left=P.nameAt?W-(Date.now()-P.nameAt):0;if(left>0)return toast('تقدر تغيّر اسمك تاني بعد '+Math.ceil(left/864e5)+' يوم');
     ask('تغيّر اسمك لـ«'+n+'»؟','مش هتقدر تغيّره تاني قبل 14 يوم، واسمك القديم هيتسجل في سجل أسمائك.',()=>{P.oldNames=P.oldNames||[];P.oldNames.unshift({n:P.name,d:today()});P.name=n;P.nameAt=Date.now();if(P.locals[0]!==undefined)P.locals[0]=n;save();profile();toast('الاسم اتغير ✓')},'غيّر')},
-  pickav:a=>{P.avatar=a;P.photo='';save();keep(SCR==='avatars'?avatars:SCR==='cages'?cages:profile)},
+  pickav:a=>{if(/^c:/.test(a)&&!(P.cav||[]).includes(a))return;P.avatar=a;P.photo='';save();keep(SCR==='avatars'?avatars:SCR==='cages'?cages:profile)},
   arena,boxes,clan:()=>clanScreen(),openbox:()=>openBox(),
   sbdiff:k=>{P.set.diff=k;save();keep(arena)},marathon:()=>marathon(),onebgo:n=>{n=+n||0;P.set.mixLoc=n<0;P.set.mixOpp=Math.max(0,n);save();newGame('mix',{cats:oneBoard(oneCat())})},onediff:k=>{if(!DIFF[k])return;P.set.diff=k;save();keep(marathon)},sbgo:a=>{const[n,k]=String(a).split('|');P.set.sbOpp=+n||1;save();sbStart(false,k||'speed')},uniqgo:m=>{P.set.uniq=true;save();setup(m)},
   omode:m=>{P.set.omode=m;save();keep(()=>setup('online'))},uniqtg:()=>{P.set.uniq=!P.set.uniq;save();keep(()=>setup(MODE))},secrettg:()=>{P.set.secret=!P.set.secret;save();keep(()=>setup(MODE))},secretset:()=>{P.set.secret=!P.set.secret;save();toast(P.set.secret?'🤫 الكلمة السرية اتفتحت':'🤫 الكلمة السرية اتقفلت');keep(settings)},

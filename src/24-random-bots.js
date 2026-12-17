@@ -17,7 +17,7 @@ function rmAvatar(lv){let a,k=0;do{a=rmAvatar0(lv)}while(/🤖|👾/.test(a)&&++
 /* أفاتار المنافس الوهمي لازم يناسب مستواه والفلوس اللي ممكن يكون جمعها لحد المستوى ده:
    مستوى 3 ميلبسش أسطورة بـ20 ألف. الميزانية تقريبًا 250×المستوى + 60×المستوى² وكل لاعب بيصرف جزء منها بس */
 const rmWorth=lv=>Math.round(250*lv+60*lv*lv);
-function rmAvVal(a){const pr=PREM.find(x=>x.e===a);if(pr)return pr.price||(pr.lv?pr.lv*120:300);const t=String(a).slice(0,2);return{'r:':350,'k:':600,'m:':2500,'b:':4500,'l:':0}[t]||0}
+function rmAvVal(a){const pr=PREM.find(x=>x.e===a);if(pr)return pr.price||(pr.lv?pr.lv*120:300);const t=String(a).slice(0,2);return{'r:':350,'k:':600,'m:':2500,'b:':4500,'c:':3000,'l:':0}[t]||0}
 function rmAvatar0(lv){const shop=Math.random()<Math.min(.85,.45+lv*.02);if(!shop){const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
   const cap=rmWorth(lv)*(.35+Math.random()*.65);
   const pool=PREM.filter(x=>!x.lv||x.lv<=lv).map(x=>x.e).concat(RARES.map((x,i)=>'r:'+i),CAGE.map((x,i)=>'k:'+i),lv>10?MYSTAV.map((x,i)=>'m:'+i):[],lv>14?BOXR.map((x,i)=>'b:'+i):[],LVR.map((x,i)=>i).filter(i=>i+2<=lv).slice(0,lv).map(i=>'l:'+i)).filter(a=>avOk(a)&&rmAvVal(a)<=cap);

@@ -648,6 +648,8 @@ body[data-scr=wordle] #toast.on{transform:none}
 .pzw{margin:0}
 /* زرار «إدخال» في الوضع الليلي كان بياخد خلفية خضرا من قاعدة وكلام غامق من قاعدة تانية فالكلام مكانش بيبان */
 :root[data-dark] .wdkb:not(.kbs) .wdk.wide.ok{background:var(--yel)!important;color:#3a2600!important;box-shadow:0 2px 0 #c98f00!important}
-</style>
-
 /* 🚪 الخصم اللي خرج من الماتش */.opp.gone{opacity:.55;filter:grayscale(1);text-decoration:line-through}.opp.gone b{text-decoration:none}.pzgone{background:#fde2e2;color:#9b1c1c;border-radius:12px;padding:8px 10px;font-weight:800;margin:6px 0}
+
+/* 👑 أسياد الكارت المجهول */.clprog{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}.clprog span{display:flex;gap:3px}.clprog i{width:14px;height:6px;border-radius:4px;background:var(--line)}.clprog i.on{background:linear-gradient(90deg,#ffd24a,#c4860c)}.clprog small{font-weight:800;color:#b07a08}
+.clset .cllock{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a2a5a,#120a22);color:#ffd24a;font-size:20px;opacity:.55;border:2px dashed #c4860c66}
+</style>

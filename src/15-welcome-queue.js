@@ -27,7 +27,7 @@ function rights(){const C=`<svg class="dcor" viewBox="0 0 80 80" aria-hidden="tr
 /* ====== الأصدقاء: متصل / أفاتار / تحدي ====== */
 const FPRES={};
 const MODEN={wd:'🧩 مبارزة حزّر فزّر',xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🔀 منوّعات سريعة',one:'🏃 ماراثون الخانة',oneb:'📋 لوحة الماراثون',rmix:'🎲 مود عشوائي (كل خانة بحرف)',auction:'🔨 مزاد الكلمات',tug:'🪢 شد الحبل'};
-const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkmlx]:\d{1,2}$/.test(a));
+const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkmlxc]:\d{1,2}$/.test(a));
 function ago(t){if(!t)return'';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return`من ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return`من ${h} ساعة`;const d=Math.round(h/24);return d===1?'امبارح':`من ${d} يوم`}
 function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst off"><i></i>آخر ظهور ${ago(f.seen)}</span>`:`<span class="pst unk"><i></i>بيتأكد…</span>`;
   if(s.st==='on')return`<span class="pst on"><i></i>متصل الآن</span>`;if(s.st==='busy')return`<span class="pst busy"><i></i>في لعبة دلوقتي</span>`;

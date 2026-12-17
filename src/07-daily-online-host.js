@@ -255,7 +255,8 @@ function avatarsHTML(){
   return(`<div class="avhero"><div class="avhav">${avHTML(P,'l')}</div><div class="avhtx"><small>${P.photo?'صورتك الشخصية':'الأفاتار الحالي'}</small><b>${esc(P.name||'')}</b><label class="sbtn use" style="cursor:pointer">📷 حط صورتك<input type="file" id="upa" accept="image/*" hidden></label></div></div>
   <div class="slist" style="margin-bottom:16px"><div class="srow dk"><span class="sric">🔒</span><div class="srtx"><b>الأقفاص</b><small>🔑 ${P.keys||0} مفتاح · ${(P.cgot||[]).length}/${CAGE.length} حيوان اتحرر</small></div><button type="button" class="sbtn" data-act="cages">افتح</button></div>
    <div class="srow dk"><span class="sric">🃏</span><div class="srtx"><b>كروت القوة</b><small>${Object.keys(CARDS).length} كروت بتتشترى من قسم المساعدات</small></div><button type="button" class="sbtn use" data-act="shopt" data-arg="boost">⚡ روح</button></div></div>
-  ${(P.mav||[]).length?shopSec('🃏 أفاتارات الكارت المجهول','',pick(P.mav)):''}
+  ${shopSec('👑 أسياد الكارت المجهول',`${(P.cav||[]).length}/${CL.length} · واحد حصري مضمون كل ${CLEVERY} كروت مجهولة، ومبيتباعش`,`<div class="avs avd clset">${CL.map((_,i)=>{const a='c:'+i,own=(P.cav||[]).includes(a);return own?`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}" title="${esc(clName(i))}"><span class="av t-myth" style="width:100%;height:100%">${avIn(a)}</span></button>`:`<span class="cllock" title="لسه">👑</span>`}).join('')}</div>`)}
+  ${(P.mav||[]).length?shopSec('🃏 أفاتارات الكارت المجهول القديمة','',pick(P.mav)):''}
   <div class="ssec avrare">${rareCard()}</div>
   ${shopSec('👑 أفاتارات الأساطير','رسومات أصلية حصرية · كل واحدة أجمد وأغلى من اللي قبلها',`<div class="sgrid">${PREM.filter(x=>x.leg).map(premCard).join('')}</div>`)}
   ${shopSec('🌟 أفاتارات مميزة','بعضها بالمستوى أو الإنجازات، والباقي بالعملات',`<div class="sgrid">${PREM.filter(x=>!x.leg).map(x=>{const own=rareOk(x),lock=x.lv&&L<x.lv,on=own&&P.avatar===x.e&&!P.photo;
