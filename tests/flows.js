@@ -85,5 +85,10 @@ log(await hk(5,5,0),'تلميح حزّر فزّر بيتفتح بعد 5 محاو
 log(!(await hk(5,6,1)),'تلميح حزّر فزّر مش من حق اللي بدأ الجولة');
 await ev("WD.n=5;WD.turn=WDD.first;wdDraw()");log(/من حق/.test(await p.textContent('.wdtop').catch(()=>'')),'لافتة «التلميح من حق…» ظاهرة');
 await ev("WD.done=true;WDD.over=true;WD=null;WDD=null;home()").catch(()=>{});
+/* 22 أساطير المتجر: الشراء بيخصم السعر ومينفعش تلبسه قبل ما تشتريه */
+await ev("P.coins=70000;P.gav=[];P.avatar='🙂';save()");await act('pickav','g:0');log(await ev("P.avatar")!=='g:0','أفاتار أسطورة المتجر مينفعش يتلبس قبل الشراء');
+await ev("buyGav('g:0')");await p.waitForTimeout(300);await p.click('.askc #ky').catch(()=>{});await p.waitForTimeout(400);
+log(await ev("(P.gav||[]).includes('g:0')&&P.coins===10000"),'شراء زهران بـ60,000',await ev("P.coins+' '+JSON.stringify(P.gav)"));
+log(/<svg/.test(await ev("avIn('g:1')")),'رسمة قبطان سفينة الأشباح شغالة');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

@@ -136,7 +136,7 @@ const A={
   rename:()=>{const n=$('#rn').value.trim();if(n.length<2)return toast('الاسم لازم يكون حرفين على الأقل');if(n===P.name)return;
     const W=14*864e5,left=P.nameAt?W-(Date.now()-P.nameAt):0;if(left>0)return toast('تقدر تغيّر اسمك تاني بعد '+Math.ceil(left/864e5)+' يوم');
     ask('تغيّر اسمك لـ«'+n+'»؟','مش هتقدر تغيّره تاني قبل 14 يوم، واسمك القديم هيتسجل في سجل أسمائك.',()=>{P.oldNames=P.oldNames||[];P.oldNames.unshift({n:P.name,d:today()});P.name=n;P.nameAt=Date.now();if(P.locals[0]!==undefined)P.locals[0]=n;save();profile();toast('الاسم اتغير ✓')},'غيّر')},
-  pickav:a=>{if(/^c:/.test(a)&&!(P.cav||[]).includes(a))return;P.avatar=a;P.photo='';save();keep(SCR==='avatars'?avatars:SCR==='cages'?cages:profile)},
+  pickav:a=>{if(/^c:/.test(a)&&!(P.cav||[]).includes(a))return;if(/^g:/.test(a)&&!gOwn(a))return;P.avatar=a;P.photo='';save();keep(SCR==='avatars'?avatars:SCR==='cages'?cages:profile)},
   arena,boxes,clan:()=>clanScreen(),openbox:()=>openBox(),
   sbdiff:k=>{P.set.diff=k;save();keep(arena)},marathon:()=>marathon(),onebgo:n=>{n=+n||0;P.set.mixLoc=n<0;P.set.mixOpp=Math.max(0,n);save();newGame('mix',{cats:oneBoard(oneCat())})},onediff:k=>{if(!DIFF[k])return;P.set.diff=k;save();keep(marathon)},sbgo:a=>{const[n,k]=String(a).split('|');P.set.sbOpp=+n||1;save();sbStart(false,k||'speed')},uniqgo:m=>{P.set.uniq=true;save();setup(m)},
   omode:m=>{P.set.omode=m;save();keep(()=>setup('online'))},uniqtg:()=>{P.set.uniq=!P.set.uniq;save();keep(()=>setup(MODE))},secrettg:()=>{P.set.secret=!P.set.secret;save();keep(()=>setup(MODE))},secretset:()=>{P.set.secret=!P.set.secret;save();toast(P.set.secret?'🤫 الكلمة السرية اتفتحت':'🤫 الكلمة السرية اتقفلت');keep(settings)},
@@ -166,6 +166,7 @@ const A={
   usecard:k=>useCard(k),buycard:k=>buyCard(k),
   rgo:()=>rNext(),chgo:()=>{CH.vs=null;CH.nt=!!P.set.chnt;chNext()},ltgo:()=>{ltVs=null;ltStart()},qskip:()=>{if(QQ){const o=QQ;stopTimers();QQ=null;o.done({ok:false,skip:true,sug:qSug(o)})}},
   jstage:i=>jStage(i),jplay:i=>jPlay(i),
+  buygav:a=>buyGav(a),
   /* شراء أفاتار موسم فات */
   buysav:a=>{const x=seasonPast().find(([k])=>k===a);if(!x)return;P.sav=P.sav||[];if(P.sav.includes(a)){P.avatar=a;P.photo='';save();return keep(avatars)}
     if(P.coins<SZBUY)return toast('محتاج '+SZBUY.toLocaleString('en')+' عملة، معاك '+P.coins.toLocaleString('en'));
@@ -225,7 +226,7 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
  if(window.visualViewport){const vv=visualViewport;const f=()=>{KBV=Math.max(0,(innerHeight-vv.height-vv.offsetTop)|0);apply();if(KBV>80)kick()};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);vv.addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.cat&&a.closest('#f'))kbSettle(()=>fitField(a),a)})}}
 
 /* ====== البداية ====== */
-applyPal();applyKids();giftInit();seasonInit();daysInit();
+applyPal();applyKids();giftInit();seasonInit();daysInit();try{gOwnerGift()}catch(e){}
 /* 🔋 توفير البطارية: الموبايلات الضعيفة أو البطارية الواطية بتشيل التأثيرات التقيلة، والحركات الديكور المتكررة بتقف بعد شوية عند الكل */
 function lowfxApply(){if(!P.pwv2){if(!P.set.pw||P.set.pw==='off')P.set.pw='auto';P.pwv2=1;try{save()}catch(e){}}
   const m=P.set.pw||'auto',on=m==='on'||(m==='auto'&&!!window.__lowBatt),was=document.body.classList.contains('lowfx');document.body.classList.toggle('lowfx',on);document.body.classList.toggle('fxfull',!on);

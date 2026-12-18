@@ -264,6 +264,7 @@ function avatarsHTML(){
   ${(P.lav||[]).length?shopSec('🛣 أفاتارات المستويات','حصرية',pick(P.lav)):''}
   ${(P.bav||[]).length?shopSec('🎁 أفاتارات الصناديق','حصرية',pick(P.bav)):''}
   ${(P.sav||[]).length?shopSec('🏆 أفاتارات المواسم','حصرية',pick(P.sav,'t-season','28px')):''}
+  ${gShopHTML()}
   ${(()=>{const L=seasonPast().slice().reverse();return L.length?shopSec('🏆 أفاتارات مواسم فاتت','موسمها خلص ومحدش هيكسبها تاني من الموسم. اللي كسبته بيبقى معاك، والباقي تقدر تشتريه',`<div class="sgrid">${L.map(([a,n])=>{const own=(P.sav||[]).includes(a),on=P.avatar===a&&!P.photo;return`<button type="button" class="sitem t-m${own?' own':''}" data-act="buysav" data-arg="${a}"><span class="stier">${own?'معاك ✓':'موسم فات'}</span><div class="spv"><span class="av l t-season">${avIn(a)}</span></div><b class="sname">${esc(n)}</b><span class="sbtn">${on?'✓ لابسه':own?'استخدمه':`<i class="gem"></i>${SZBUY.toLocaleString('en')}`}</span></button>`}).join('')}</div>`):''})()}
   ${AVG.map(([g,list])=>shopSec(g,'مجانًا',`<div class="avs avd">${list.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}">${a}</button>`).join('')}</div>`)).join('')}`);
 }
