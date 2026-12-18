@@ -108,10 +108,15 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   log(await mover.evaluate(()=>__ev("(async()=>{WD.cur=Array(WD.n).fill('ظ');const n=WD.rows.length;await wdCheck();return WD.rows.length===n})()")),'كلمة مش حقيقية (ظظظ) مبتتقبلش');
   const t0=await other.evaluate(()=>__ev('WD.turn'));await mover.evaluate(()=>__ev('WD.tdl=Date.now()-50'));
   log(await until(other,t=>__ev('WD.turn')!==t,6000,t0),'الوقت خلص عند صاحب الدور فالدور اتنقل عند التاني كمان');
-  await A.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));for(let i=0;WD.rows.length<4;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
-  await B.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));for(let i=0;WD.rows.length<4;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
-  const hp=await A.evaluate(()=>__ev('WD.turn===WDD.meI'))?A:B,ho=hp===A?B:A;await hp.evaluate(()=>__ev('wdHint()'));
-  log(await until(ho,()=>__ev('!!WD.hinted&&WD.rows.some(x=>x.h)'),6000)&&await hp.evaluate(()=>__ev("WD.rows.find(x=>x.h).r.filter(x=>x==='p').length===1")),'تلميح الكمبيوتر البنفسجي وصل للاتنين وفيه حرف واحد بنفسجي');
+  await A.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));for(let i=0;WD.rows.length<5;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
+  await B.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));for(let i=0;WD.rows.length<5;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
+  /* التلميح بعد 5 محاولات وللي مابدأش الجولة بس، ومقفول في الكلمات اللي من 3 حروف */
+  for(const x of [A,B])await x.evaluate(()=>__ev('WD.turn=1-WDD.first'));
+  const hp=await A.evaluate(()=>__ev('WD.turn===WDD.meI'))?A:B,ho=hp===A?B:A,short=await hp.evaluate(()=>__ev('WD.n<=3'));
+  log(!(await (hp===A?B:A).evaluate(()=>__ev('!!wdHintOk()'))),'اللي بدأ الجولة مايقدرش ياخد التلميح');
+  if(short)log(!(await hp.evaluate(()=>__ev('!!wdHintOk()'))),'الكلمة 3 حروف: التلميح مقفول');
+  else{await hp.evaluate(()=>__ev('wdHint()'));
+  log(await until(ho,()=>__ev('!!WD.hinted&&WD.rows.some(x=>x.h)'),6000)&&await hp.evaluate(()=>__ev("WD.rows.find(x=>x.h).r.filter(x=>x==='p').length===1")),'تلميح الكمبيوتر البنفسجي وصل للاتنين وفيه حرف واحد بنفسجي')}
   /* 8ب) ريماتش مع نفس الصاحب: من غير ما تختار صاحب تاني */
   await act(A,'fpick','xo');log(!(await A.$('.cover [data-fi="0"]'))&&await until(B,()=>__ev("!!(GX&&GX.online)"),12000),'«نفس اللعبة مع صاحبك» بعد الماتش بيبدأ مع نفس الصاحب على طول (إكس أو)');
   await B.evaluate(()=>__ev("GX&&clearInterval(GX.tm)"));await act(B,'fragain','wd');
