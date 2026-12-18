@@ -11,7 +11,8 @@
    "1:كلمنهوي",
    "2:ابتثجحخ",
    "2:دذرزسشص",
-   "2:ضطظعغفق"
+   "2:ضطظعغفق",
+   "2:كلمنهوي"
   ],
   "breakfast": [
    "0:ابتثجحخ",
@@ -25,7 +26,8 @@
    "2:ابتثجحخ",
    "2:دذرزسشص",
    "2:ضطظعغفق",
-   "2:كلمنهوي"
+   "2:كلمنهوي",
+   "3:ابتثجحخ"
   ],
   "juice": [
    "0:ابتثجحخ",
@@ -37,7 +39,8 @@
    "1:ضطظعغفق",
    "1:كلمنهوي",
    "2:ابتثجحخ",
-   "2:دذرزسشص"
+   "2:دذرزسشص",
+   "2:ضطظعغفق"
   ],
   "object": [
    "0:ابتثجحخ",
@@ -49,7 +52,8 @@
    "1:ضطظعغفق",
    "1:كلمنهوي",
    "2:ابتثجحخ",
-   "2:دذرزسشص"
+   "2:دذرزسشص",
+   "2:ضطظعغفق"
   ],
   "foodbrand": [
    "0:ابتثجحخ",
@@ -76,7 +80,8 @@
    "1:كلمنهوي",
    "2:ابتثجحخ",
    "2:دذرزسشص",
-   "2:ضطظعغفق"
+   "2:ضطظعغفق",
+   "2:كلمنهوي"
   ],
   "veg": [
    "0:ابتثجحخ",
@@ -96,7 +101,8 @@
    "1:ضطظعغفق",
    "1:كلمنهوي",
    "2:ابتثجحخ",
-   "2:دذرزسشص"
+   "2:دذرزسشص",
+   "2:ضطظعغفق"
   ],
   "spice": [
    "0:ابتثجحخ",
@@ -187,9 +193,23 @@
   ],
   "sick": []
  },
- "day": "2026-12-15",
+ "day": "2026-12-18",
  "n": 14,
  "log": [
+  "2026-12-18T12:17 body ضطظعغفق ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
+  "2026-12-18T12:15 veg ضطظعغفق ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
+  "2026-12-18T12:13 sweet دذرزسشص ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
+  "2026-12-18T12:12 object ضطظعغفق +0",
+  "2026-12-18T12:11 plant كلمنهوي +0",
+  "2026-12-18T12:10 juice ضطظعغفق +0",
+  "2026-12-18T12:09 fruit دذرزسشص ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
+  "2026-12-18T12:08 grain دذرزسشص ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
+  "2026-12-18T12:06 fish ابتثجحخ ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
+  "2026-12-18T12:05 cheese ضطظعغفق +0",
+  "2026-12-18T12:04 breakfast ابتثجحخ +0",
+  "2026-12-18T12:03 capital كلمنهوي +0",
+  "2026-12-18T12:02 sick ابتثجحخ ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
+  "2026-12-18T12:01 gov ابتثجحخ ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
   "2026-12-15T06:17 body ضطظعغفق ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
   "2026-12-15T06:16 juice دذرزسشص +0",
   "2026-12-15T06:15 veg ضطظعغفق ✗ text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invali",
@@ -404,11 +424,11 @@
   "fish ×2.0",
   "grain ×2.1",
   "fruit ×2.2",
+  "juice ×2.5",
   "plant ×2.6",
   "object ×2.7",
   "sweet ×2.7",
   "veg ×2.7",
-  "juice ×2.7",
   "body ×2.7",
   "foodbrand ×2.7",
   "fashbrand ×2.8",

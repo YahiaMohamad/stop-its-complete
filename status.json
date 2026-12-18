@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T07:48:06.426Z",
+ "at": "2026-12-18T11:53:12.881Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -12,64 +12,67 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 0,
+   "ok": 1,
    "fail": 3,
-   "last": "text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o"
+   "last": "openai/gpt-4.1-mini: 6/6"
   },
   "google": {
-   "ok": 48,
+   "ok": 52,
    "fail": 0
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 48,
+   "fail": 52,
    "last": "no results/blocked"
   },
   "wikidata": {
-   "ok": 34,
-   "fail": 14,
-   "last": "https://www.wikidata.org/w/api.php?format=json&action=wbsear 429"
-  },
-  "ar.wikipedia.org": {
-   "ok": 34,
-   "fail": 14,
-   "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
+   "ok": 52,
+   "fail": 0
   },
   "wikisearch": {
-   "ok": 34,
-   "fail": 14,
-   "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
+   "ok": 52,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 52,
+   "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 34,
-   "fail": 14,
-   "last": "https://arz.wikipedia.org/w/api.php?format=json&action=query 429"
-  },
-  "wiktionary": {
-   "ok": 33,
-   "fail": 15,
-   "last": "https://ar.wiktionary.org/w/api.php?format=json&action=query 429"
+   "ok": 52,
+   "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 42,
+   "fail": 39,
    "last": "no results/blocked"
   },
+  "wiktionary": {
+   "ok": 52,
+   "fail": 0
+  },
   "bing": {
-   "ok": 13,
-   "fail": 29,
+   "ok": 16,
+   "fail": 23,
    "last": "no results/blocked"
   },
   "ai": {
    "ok": 0,
-   "fail": 6,
-   "last": "This operation was aborted"
+   "fail": 47,
+   "last": "ai"
   }
  },
  "got": 0,
  "approved": 1,
- "rejected": 0,
- "pending": 47,
+ "rejected": 3,
+ "pending": 43,
  "requeued": 0,
- "recheck": "10 اتراجعت، 0 اتشالت، فاضل 0"
+ "recheck": "10 اتراجعت، 0 اتشالت، فاضل 0",
+ "selftest": [
+  "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
+  "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
+  "زرافة قزمية (حيوان): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:— لاعيبة:0",
+  "كرسي (فاكهة): wait — ذكاء:✗ مصادر:0 نت:3 جوجل:✓ لاعيبة:0",
+  "شبت (خضار): yes — ذكاء:✓ مصادر:3 نت:1 جوجل:✓ لاعيبة:0",
+  "عطا (ماركة تجارية): wait — ذكاء:✗ مصادر:0 نت:2 جوجل:— لاعيبة:0"
+ ]
 }
