@@ -54,62 +54,62 @@ MYB, MYS, MYS2, BXN, SART, maDefs, maEye, maTeeth, maTaper, saDefs, saEye, saJag
 ## 13c-card-lords.js  (سطور 5425-5647 في index.html)
 CLAR, CLGEM, CLH, CL, CLHEADY, clDefs, clBg, clArmor, clCrown, clSVG
 
-## 13d-outlaws.js  (سطور 5648-5755 في index.html)
-GLEG, GOWN, GART, gMane, gMonkey, gShark, gOwnerGift, gShopHTML, buyGav
+## 13d-outlaws.js  (سطور 5648-5747 في index.html)
+GLEG, GOWN, GART, gFur, gMonkey, gShark, gOwnerGift, gShopHTML, buyGav
 
-## 14-cages-clans.js  (سطور 5756-6012 في index.html)
+## 14-cages-clans.js  (سطور 5748-6004 في index.html)
 MYSTAV, MYST_H, MPRZ, CLEVERY, MRARE, GLIM, LEAVEACTS, openCage, buyKey, clGive, mystCard, openMyst, genie, clanStatSend, clanStats, profile, syncLoc, keep, homeStay, liveGame, leaveAsk, lowfxApply
 
-## 15-welcome-queue.js  (سطور 6013-6226 في index.html)
+## 15-welcome-queue.js  (سطور 6005-6218 في index.html)
 AN, FPRES, MODEN, FACTS, welcomeGift, rights, ago, presTxt, friendCard, probeFriend, refreshPres, fchal, queueNote, notify, netAskNotif, onChalNote, chalBanner, factMatch, factCard, factAnswer, frAgain, rmAgain, fModes, friendPick
 
-## 16-levels-missions-vote.js  (سطور 6227-6426 في index.html)
+## 16-levels-missions-vote.js  (سطور 6219-6418 في index.html)
 LVR, LVBIG, SRN, SRW, SVN, MICQUIET, MPOOL, APK_URL, SHARE_SCR, OAP, WKPRZ, lvReward, lvApply, lvClaim, road, applyView, micAttach, redrawVtog, micGo, micMark, micPopup, micStart, micStop, micEnd, micPick, timeSync, msPick, msInit, missionCard, mClaim, shareText, shareAttach, shareAny, shareWA, oppApprove, oaNet, voteVoters, voteStart, votePrompt, voteAns, voteEnd, voteLocal, wkTrack, wbFetch, wkPrize, worldBoard, cloudSync, sha, cloudCall
 
-## 17-backup-xo.js  (سطور 6427-6724 في index.html)
+## 17-backup-xo.js  (سطور 6419-6716 في index.html)
 GCID, GLOGO, GXK, GXN, GXBAND, GXT, GXSN, GXPICK, WDK, WDLP, WDN, WDH, WDC, backup, bkSave, bkLoad, gCid, gLogin, gBtnBusy, gSave, gOut, gxLines, gxQ, gxBoard, gx, gxStart, gxPickT, gxPass, gxTurn, gxBanner, gxMark, gxHead, gxDraw, gxSelect, gxPanel, gxTimer, gxAnswer, gxObjBar, gxResolve, gxApply, gxCheck, gxDrawLine, gxEnd, gxBotChance, gxBotPick, gxBotAnswer, gxNet, gxHostMsg, wdPool, wdUse, wdPick, wordle, wdNew
 
-## 18-wordduel.js  (سطور 6725-7052 في index.html)
+## 18-wordduel.js  (سطور 6717-7044 في index.html)
 WIF, WDWEB, TXU, TXTRY, TXSCORE, TXWHEEL, TXGRID, TX, ARENAM, UNIQM, WDTT, WDHN, wdEval, wdDraw, wdNextPos, wdType, wdSetPos, wdRowRedraw, wiGet, wiCard, wordInfo, wiTrim, wiLoad, wdSeeCur, wdSet, wdReal, wdCheck, wdSubmit, wdHelp, wdLpSel, wdLpClose, wdTurnTimer, wdPass, wdHintWord, wdHintApply, wdHint
 
-## 19-events-keyboard.js  (سطور 7053-7327 في index.html)
+## 19-events-keyboard.js  (سطور 7045-7319 في index.html)
 MARAM, VOICEM, SWD, PICK, FONT, PAL, TC, SV, NEW, TC, NEW, TC, TIERS, WSK, FXK, BOXK, PACKK, XOK, KBK, CLK, BOOST, CPACK, SBK, SHOPBOX, SKINS, shopInit, catOn, invN, dxpHook, okFX
 
-## 19b-game-keyboard.js  (سطور 7328-7403 في index.html)
+## 19b-game-keyboard.js  (سطور 7320-7395 في index.html)
 GKA, gkHTML, gkTarget, gkSync, gkTopLim, gkScroller, gkReveal, gkIns, gkBack, gkEnter, gkType, gkKeyAt, gkBind, gkMark, kbHold, kbNatReveal
 
-## 19c-pause.js  (سطور 7404-7460 في index.html)
+## 19c-pause.js  (سطور 7396-7452 في index.html)
 PZAVOID, S1, pzGame, pzSend, pzBtn, pzPlace, pzMine, pzStart, pzStop, pzDraw, pzTick, pzQuit, pzNetMsg
 
-## 19d-bugs.js  (سطور 7461-7507 في index.html)
+## 19d-bugs.js  (سطور 7453-7499 في index.html)
 BUG, bugTrail, bugShot, bugQ, bugSend, bugFlush, bugReport
 
-## 19e-milnote.js  (سطور 7508-7518 في index.html)
+## 19e-milnote.js  (سطور 7500-7510 في index.html)
 MILNID, milNoteAsk, milNoteSched
 
-## 19f-letterch.js  (سطور 7519-7536 في index.html)
+## 19f-letterch.js  (سطور 7511-7528 في index.html)
 letterCh, lcStart, lcPick, lcNext, lcAsk, lcEnd
 
-## 20-skins-boxspec.js  (سطور 7537-7771 في index.html)
+## 20-skins-boxspec.js  (سطور 7529-7763 في index.html)
 SKN, BOOSTCAP, PTN, FRONT, BXKIND, SHOPTABS, PWC, skinPool, giveSkin, openShopBox, buySkin, buyBoost, buyCat, boxArt, boxSpec, packPat, packArt, clanEmb, skinCard, shopSec, shop, wdDuelOpen, wdDuelStart
 
-## 21-wdduel-pgames.js  (سطور 7772-7977 في index.html)
+## 21-wdduel-pgames.js  (سطور 7764-7969 في index.html)
 PINF, PALS2, PALNEED, PGAMES, AUR, AUEASY, wdDuelRound, wdDuelBar, wdDuelEndHTML, matchRec, wdDuelAward, wdNet, locHub, pFetch, pinfo, palWeb, auSame, knownWords, pals, palPick, palEnd, palGo, auNew, auRound, auDraw, auBot, auDo, auRes, tgNew, tgQ, tgRope, tgDraw, tgPull, tgFin, auStrongQ, auEasyQ, duQ
 
-## 22-duels-idb.js  (سطور 7978-8185 في index.html)
+## 22-duels-idb.js  (سطور 7970-8177 في index.html)
 NATIVEKEY, LS, LIVE_SRC, DX_SRC, BOSS_HP, duStart, duStop, duSync, duApply, duAct, duAuRound, duAuRes, duTgFin, duFin, duLoop, duRope, duDraw, duFull, duNextQ, duEnd, duNet, duHostMsg, duRChips, liveMeta, liveCheck, luApply, liveGet, liveBoot, botQ, idbOp, objWatch, dxFetch, dictBoot, bossWk, bossEnd, bossMax, bossState, bossDmg, bossSync, bossMini
 
-## 22b-boss-art.js  (سطور 8186-8384 في index.html)
+## 22b-boss-art.js  (سطور 8178-8376 في index.html)
 BOSSART, baDefs, baEye, baPt, baTaper, baJag, baTeeth, bossInfo, bossSVG
 
-## 23-boss-bt.js  (سطور 8385-8507 في index.html)
+## 23-boss-bt.js  (سطور 8377-8499 في index.html)
 BTSVG, BTDUO, BT, BTP, BTN, RMM, RMF, bossLeftTxt, bossScreen, bossPrize, bossClaim, comebackCheck, refFP, refCard, refShare, refPrefill, onRefBonus, btConn, btListen, btOff, btReady, btScreen, btHost, btLobby, btJoin, btScanDraw, btPick
 
-## 24-random-bots.js  (سطور 8508-8721 في index.html)
+## 24-random-bots.js  (سطور 8500-8713 في index.html)
 RMNM, RMNF, RMAM, RMAF, RMPM, RMW, RMPER, NEAR, RMSIL, PGNO, PGIC, FRSVG, BNAV, BNSHOW, rmName, rmAvatar, rmAvVal, rmAvatar0, rmLevel, rmAdj, fakeOpp, rmVConn, rmBotAgent, rmFace, rmOpen, rmStop, rmTryJoin, rmTryHold, rmSeek, rmFakeSave, rmBotGo, rmReveal, rmMaybeBegin, rmWatch, rmClose, rmReset, rmPick, pgHead
 
-## 24b-shop-confirm.js  (سطور 8722-8739 في index.html)
+## 24b-shop-confirm.js  (سطور 8714-8731 في index.html)
 avNm
 
-## 25-nav-end.js  (سطور 8740-8757 في index.html)
+## 25-nav-end.js  (سطور 8732-8749 في index.html)
 bnavDraw
