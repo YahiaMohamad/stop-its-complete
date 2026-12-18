@@ -76,5 +76,14 @@ log(await ev("(()=>{const p=PALS2[2];PG={p,g:'auction'};const a=palQuip();PG={p,
 await ev("stopTimers();document.querySelectorAll('.cover,.cer').forEach(x=>x.remove());home()");await act('setup','solo');await act('rounds','1');await act('start');await p.waitForTimeout(4200);
 const rv=await p.evaluate(()=>{const ins=[...document.querySelectorAll('#f input')];if(!ins.length)return'noinp';const L=__ev('Lof(G.r,'+JSON.stringify(ins[0].dataset.cat)+')');ins.forEach(i=>{i.value=L});__ev('CUR.reveal()');return ins.some(i=>i.value.trim().length>=2)?'ok':'none'});
 log(rv==='ok','الكشف بيشتغل حتى لو كاتب حرف واحد في كل الخانات',rv);await ev("stopTimers();G=null;home()");
+/* 21 تلميح مبارزة حزّر فزّر: مقفول في 3 حروف، وبعد 5 محاولات، وللي مابدأش بس */
+await ev("wdDuelStart(false)");await p.waitForTimeout(500);
+const hk=async(n,rows,starter)=>ev(`(()=>{WD.n=${n};WD.ans=Array(${n}).fill('ظ');WD.keys={};WD.hinted=0;WD.done=false;WD.rows=Array(${rows}).fill(0).map(()=>({g:[],r:[]}));WD.turn=${starter}?WDD.first:1-WDD.first;return !!wdHintOk()})()`);
+log(!(await hk(3,8,0)),'تلميح حزّر فزّر مقفول في الكلمات اللي من 3 حروف');
+log(!(await hk(5,4,0)),'تلميح حزّر فزّر مقفول قبل 5 محاولات');
+log(await hk(5,5,0),'تلميح حزّر فزّر بيتفتح بعد 5 محاولات للي مابدأش');
+log(!(await hk(5,6,1)),'تلميح حزّر فزّر مش من حق اللي بدأ الجولة');
+await ev("WD.n=5;WD.turn=WDD.first;wdDraw()");log(/من حق/.test(await p.textContent('.wdtop').catch(()=>'')),'لافتة «التلميح من حق…» ظاهرة');
+await ev("WD.done=true;WDD.over=true;WD=null;WDD=null;home()").catch(()=>{});
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
