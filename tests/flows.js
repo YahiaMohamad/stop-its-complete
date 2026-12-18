@@ -92,5 +92,10 @@ log(await ev("(P.gav||[]).includes('g:0')&&P.coins===10000"),'شراء زهرا�
 log(/<svg/.test(await ev("avIn('g:1')")),'رسمة قبطان سفينة الأشباح شغالة');
 await ev("P.gav=[];P.id='SC-LEYOJ4';gOwnerGift()");log(await ev("(P.gav||[]).includes('g:0')"),'صاحب اللعبة بياخد زهران ببلاش');
 await ev("P.gav=[];P.id='SC-AAAA11';gOwnerGift()");log(!(await ev("(P.gav||[]).includes('g:0')")),'أي لاعب تاني مبياخدوش ببلاش');
+/* 23 المتجر بيسأل قبل أي لبس أو شراء */
+await ev("P.gav=['g:1'];P.avatar='🙂';P.photo='';save()");await act('pickav','g:1');
+log(await ev("P.avatar")!=='g:1'&&await ev("!!document.querySelector('.askc')"),'اللبس بيسأل الأول');await p.click('.askc #ky');await p.waitForTimeout(300);log(await ev("P.avatar")==='g:1','بعد «البسه» الأفاتار اتلبس');
+for(let [a,g,chk] of [['sboost','dxp',"P.coins"],['buycard','time',"P.coins"],['buycat','?',"P.coins"]]){if(g==='?')g=await ev("shopInit();Object.keys(CPACK).find(k=>!P.own.cat.includes(k))");await ev("P.coins=9999;save()");await act(a,g);const asked=await ev("!!document.querySelector('.askc')"),c=await ev(chk);log(asked&&c===9999,'الشراء بيسأل الأول: '+a);await p.click('.askc #kn').catch(()=>{});await p.waitForTimeout(250)}
+log(await ev("QOTDC.length===43&&QOTDC.every(c=>CATS.some(x=>x.id===c))"),'قايمة سؤال اليوم ثابتة وكل خاناتها موجودة');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

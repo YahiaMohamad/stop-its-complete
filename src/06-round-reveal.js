@@ -227,11 +227,15 @@ function reviewAll(){
 }
 
 /* ====== سؤال اليوم ====== */
+/* سؤال اليوم لازم يبقى واحد عند كل اللاعيبة مهما كانت نسخة اللعبة عندهم: قايمة الخانات ثابتة (لو نسخة أحدث زوّدت خانات مش بيتغير السؤال)،
+   وترتيب الحروف ثابت. القايمة دي متتغيرش، وأي خانة جديدة تتضاف في الآخر بس. */
+const QOTDC=["boy","girl","animal","plant","object","food","country","city","gov","job","sweet","drink","fruit","veg","cheese","spice","breakfast","popular","juice","bakery","player","invention","brand","carbrand","techbrand","fashbrand","foodbrand","lang","sport","club","capital","egplace","instrument","body","fish","bird","insect","color","egplayer","grain","game","tool","sick"];
+const QOTDL='ابتجحخدرزسشصطعغفقكلمنهوي';
 function qotdToday(){
-  const r=mulberry(+today().replace(/-/g,'')*7+3),DC=CATS.filter(x=>x.d&&D[x.d]),c=DC[Math.floor(r()*DC.length)];/* من خانات ليها قاموس بس (الخانات الحرة كانت بتقبل أي حاجة) */
-  let pool=LETTERS.filter(l=>!HARD.includes(l));
-  if(c.d){const ok=LETTERS.filter(l=>D[c.d].split('،').filter(w=>starts(w,l)).length>=3);if(ok.length)pool=ok}
-  return{c:c.id,L:pool[Math.floor(r()*pool.length)]};
+  const r=mulberry(+today().replace(/-/g,'')*7+3),cid=QOTDC[Math.floor(r()*QOTDC.length)],c=CATS.find(x=>x.id===cid)||CATS.find(x=>x.d&&D[x.d]),L0=Math.floor(r()*QOTDL.length);
+  /* أول حرف من نقطة البداية فيه 3 كلمات على الأقل في القاموس (نفس النتيجة عند الكل لأن الترتيب ثابت) */
+  for(let k=0;k<QOTDL.length;k++){const l=QOTDL[(L0+k)%QOTDL.length];if(!c.d||!D[c.d]||D[c.d].split('،').filter(w=>starts(w,l)).length>=3)return{c:c.id,L:l}}
+  return{c:c.id,L:QOTDL[L0]};
 }
 const qWord=c=>{const n=catOf(c).name;return n.startsWith('شيء')||n.startsWith('سبب')||n.startsWith('عذر')||n.startsWith('لقب')?n:n}
 function qotdCard(){const q=qotdToday(),a=(P.qotd||{})[today()];
