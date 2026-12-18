@@ -12,5 +12,19 @@
   "sample": "الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true",
   "last": 1797599988447,
   "trail": "13:19:35 دوس home\n13:19:35 شاشة home\n13:19:35 دوس setup:bots\n13:19:35 دوس opp:4\n13:19:35 دوس uniqtg\n13:19:35 دوس start\n13:19:36 شاشة spin\n13:19:40 شاشة play\n13:19:41 شاشة review\n13:19:42 دوس home\n13:19:42 شاشة home\n13:19:42 دوس setup:bots\n13:19:42 دوس start\n13:19:43 شاشة spin\n13:19:47 شاشة play"
+ },
+ "🧊 تعليق الساعة واقفة على 57 في quick (q) · QQ=true TIMER=true G.playing=false": {
+  "kind": "🧊 تعليق",
+  "first": 1797614270771,
+  "n": 1,
+  "scr": {
+   "quick": 1
+  },
+  "ver": {
+   "1.0.248.": 1
+  },
+  "sample": "الساعة واقفة على 57 في quick (q) · QQ=true TIMER=true G.playing=false",
+  "last": 1797614270771,
+  "trail": "19:17:00 دوس usecard:double\n19:17:01 دوس usecard:reveal\n19:17:04 شاشة ltend\n19:17:08 دوس home\n19:17:08 شاشة home\n19:17:09 دوس playhub\n19:17:10 شاشة playhub\n19:17:13 دوس lightning\n19:17:14 شاشة light\n19:17:16 دوس hubgo:speed|ltgo\n19:17:16 شاشة quick\n19:17:21 دوس usecard:reveal\n19:17:31 دوس usecard:reveal\n19:17:37 دوس usecard:time\n19:17:40 دوس usecard:freeze"
  }
 }
