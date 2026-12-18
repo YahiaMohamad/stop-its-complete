@@ -4,7 +4,7 @@
    g:1 جرّاح قبطان سفينة الأشباح: قرش قرصان بعين خضرا مسكونة (50,000) */
 const GLEG=[['زهران سارق التيجان',60000],['جرّاح قبطان سفينة الأشباح',50000]];
 /* صاحب اللعبة بياخد زهران ببلاش (رقم اللاعب بتاعه) */
-const GOWN=[];
+const GOWN=['SC-LEYOJ4'];
 const gF=n=>(+n).toFixed(1);
 /* لبدة مسنّنة حوالين الراس */
 function gMane(cx,cy,r1,r2,n,seed){let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,k=((Math.sin((i+seed)*12.99)*437.5)%1+1)%1,r=i%2?r2+k*2:r1+k*3;d+=(i?'L':'M')+gF(cx+Math.cos(a)*r)+' '+gF(cy+Math.sin(a)*r)}return d+'Z'}

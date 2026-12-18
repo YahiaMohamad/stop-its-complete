@@ -90,5 +90,7 @@ await ev("P.coins=70000;P.gav=[];P.avatar='🙂';save()");await act('pickav','g:
 await ev("buyGav('g:0')");await p.waitForTimeout(300);await p.click('.askc #ky').catch(()=>{});await p.waitForTimeout(400);
 log(await ev("(P.gav||[]).includes('g:0')&&P.coins===10000"),'شراء زهران بـ60,000',await ev("P.coins+' '+JSON.stringify(P.gav)"));
 log(/<svg/.test(await ev("avIn('g:1')")),'رسمة قبطان سفينة الأشباح شغالة');
+await ev("P.gav=[];P.id='SC-LEYOJ4';gOwnerGift()");log(await ev("(P.gav||[]).includes('g:0')"),'صاحب اللعبة بياخد زهران ببلاش');
+await ev("P.gav=[];P.id='SC-AAAA11';gOwnerGift()");log(!(await ev("(P.gav||[]).includes('g:0')")),'أي لاعب تاني مبياخدوش ببلاش');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
