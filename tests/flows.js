@@ -99,5 +99,15 @@ await ev("P.gav=['g:1'];P.avatar='🙂';P.photo='';save()");await act('pickav','
 log(await ev("P.avatar")!=='g:1'&&await ev("!!document.querySelector('.askc')"),'اللبس بيسأل الأول');await p.click('.askc #ky');await p.waitForTimeout(300);log(await ev("P.avatar")==='g:1','بعد «البسه» الأفاتار اتلبس');
 for(let [a,g,chk] of [['sboost','dxp',"P.coins"],['buycard','time',"P.coins"],['buycat','?',"P.coins"]]){if(g==='?')g=await ev("shopInit();Object.keys(CPACK).find(k=>!P.own.cat.includes(k))");await ev("P.coins=9999;save()");await act(a,g);const asked=await ev("!!document.querySelector('.askc')"),c=await ev(chk);log(asked&&c===9999,'الشراء بيسأل الأول: '+a);await p.click('.askc #kn').catch(()=>{});await p.waitForTimeout(250)}
 log(await ev("QOTDC.length===43&&QOTDC.every(c=>CATS.some(x=>x.id===c))"),'قايمة سؤال اليوم ثابتة وكل خاناتها موجودة');
+/* 24 زعيم الرحلة: سرعة كتابة واقعية، وستوب بدري ياخد اللي كتبه بس، والكلمة السرية مش كل مرة */
+await ev("home()");await ev("P.jlock=0;P.jpend=0;P.set.secret=true;save();jPlay(17)");
+for(let k=0;k<40&&!(await ev('!!(G&&G.mode==="journey")'));k++)await p.waitForTimeout(100);await ev("G.noSpin=1");await ev("play()");await p.waitForTimeout(2200);
+const jb=JSON.parse(await ev("JSON.stringify({acc:G.players.find(p=>p.bot).acc,sp:G.players.find(p=>p.bot).sp,on:document.getElementById('on0')&&document.getElementById('on0').textContent})"));
+log(jb.acc<.85&&jb.sp>=6,'زعيم الشام مستواه صعب مش أسطوري وبياخد وقت في الكتابة',JSON.stringify(jb));
+await ev("endTurn('complete')");const jn=await ev("Object.keys(G.ans[G.r][G.players.findIndex(p=>p.bot)]||{}).length");
+log(jn===0,'ستوب بعد ثانيتين: الزعيم ملحقش يكتب ولا إجابة',jn);
+const hits=await ev("(()=>{let h=0;G.r=0;G.secretOff=false;for(let k=0;k<200;k++){G.secret=[];pickSecret(0);const sc=G.secret[0];if(!sc)continue;const a={};a[sc.c]=sc.w;botNoSecret(a,G.letters[0]);if(a[sc.c]&&secretHit(0,sc.c,a[sc.c]))h++}return h})()");
+log(hits<40,'الكلمة السرية بتتكتب صدفة نادرة بس',hits);
+await ev("G.playing=false;stopTimers();G=null;home()").catch(()=>{});
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

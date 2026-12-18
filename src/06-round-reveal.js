@@ -41,7 +41,11 @@ function pickLetter(){
 }
 function play(){
   const pi=LOCM()?G.turn:G.meI,L=G.plet?G.plet[G.r][pi]:G.letters[G.r],mine=G.ans[G.r][pi];G.playing=true;
-  if(['bots','journey','mix'].includes(G.mode))G.players.forEach((p,i)=>{if(p.bot){const a=G.mix?Object.assign({},...G.cats.map(c=>botAnswers([c],Lof(G.r,c),p.acc,p.err))):botAnswers(G.cats,L,p.acc,p.err);G.ans[G.r][i]=a;p.cnt=Object.keys(a).length;p.fin=p.cnt===G.cats.length&&Math.random()<p.acc*.5?G.time*(.55+Math.random()*.35):null}});
+  if(['bots','journey','mix'].includes(G.mode))G.players.forEach((p,i)=>{if(p.bot){const a=G.mix?Object.assign({},...G.cats.map(c=>botAnswers([c],Lof(G.r,c),p.acc,p.err))):botAnswers(G.cats,L,p.acc,p.err);/* الكلمة السرية: الكمبيوتر ميعرفهاش غير صدفة نادرة (8%)، مش كل جولة */
+    botNoSecret(a,L);
+    G.ans[G.r][i]=a;p.cnt=Object.keys(a).length;
+    /* بيدوس ستوب بس بعد ما يكون كتب كل الإجابات فعلًا (سرعته p.sp ثانية للإجابة) */
+    const done=p.sp?p.cnt*p.sp+1.5+Math.random()*3:0;p.fin=p.cnt===G.cats.length&&Math.random()<p.acc*.5?Math.max(done,G.time*(.55+Math.random()*.35)):null;if(p.fin&&p.fin>=G.time-1)p.fin=null}});
   const opp=['bots','journey','mix'].includes(G.mode)?G.players.filter(p=>p.bot):[];
   show(`<div class="playhead" id="ph"><div class="ph"><div class="mini">${G.mix?'🎲':showL(L)}</div><div style="flex:1"><b>${LOCM()?esc(G.players[pi].name)+' · ':''}الجولة ${G.r+1}/${G.rounds}</b><div class="small mute">${G.mix?'كل خانة بحرف مختلف، شوف الحرف جنب كل خانة':`كلمة تبدأ بحرف «${showL(L)}» في كل خانة`}</div></div><div class="clock" id="clk">${G.time}</div></div><div class="tbar"><i id="tb" style="width:100%"></i></div>
    <div class="focusbar" id="fb"><button type="button" class="fbn" id="fbp" aria-label="الخانة اللي قبلها">▲</button><div style="flex:1;min-width:0"><span class="small" id="fbc"></span><div class="fbv" id="fbv"></div></div><button type="button" class="fbn" id="fbn" aria-label="الخانة اللي بعدها">▼</button></div>
@@ -75,12 +79,19 @@ function play(){
   if(G.mode==='train'||ntOn()){opp.forEach((p,i)=>{const b=$('#ob'+i),t=$('#on'+i);if(b)b.style.width=p.cnt/G.cats.length*100+'%';if(t)t.textContent=p.cnt+'/'+G.cats.length});$('#clk').textContent='∞';$('#tb').style.width='100%';return}
   TIMER=setInterval(()=>{const nowT=Date.now();if(frz&&nowT<frz){t0+=nowT-lastT;$('#clk')&&$('#clk').classList.add('frz')}else $('#clk')&&$('#clk').classList.remove('frz');lastT=nowT;const el=Date.now()-t0,left=Math.max(0,T-el),sec=Math.ceil(left/1000),clk=$('#clk');if(!clk)return;
     clk.textContent=sec;$('#tb').style.width=(left/T*100)+'%';$('#ph').classList.toggle('warn',sec<=Math.max(5,Math.round(G.time*.15)));
-    opp.forEach((p,i)=>{const n=Math.min(p.cnt,Math.floor(el/T*1.3*p.cnt)),b=$('#ob'+i),t=$('#on'+i);if(b)b.style.width=n/G.cats.length*100+'%';if(t)t.textContent=n+'/'+G.cats.length});
+    G.tel=el;opp.forEach((p,i)=>{const n=botTyped(p,el,T),b=$('#ob'+i),t=$('#on'+i);if(b)b.style.width=n/G.cats.length*100+'%';if(t)t.textContent=n+'/'+G.cats.length});
     const fin=!(G.ofrz&&Date.now()<G.ofrz)&&opp.find(p=>p.fin&&el/1000>=p.fin);if(fin)return endTurn('remote',fin.name);
     if(left<=0)endTurn('time')},150);
 }
+/* الكلمة السرية: الكمبيوتر ميعرفهاش غير صدفة نادرة (8%)، مش كل جولة */
+function botNoSecret(a,L){const sc=G.secret&&G.secret[G.r];if(!sc||!a[sc.c]||!secretHit(G.r,sc.c,a[sc.c])||Math.random()<.08)return a;
+  const alt=wordsFor(sc.c,G.mix?G.mix[G.r][sc.c]:L).filter(w=>!secretHit(G.r,sc.c,w));if(alt.length)a[sc.c]=alt[Math.floor(Math.random()*alt.length)];else delete a[sc.c];return a}
+/* كام إجابة الكمبيوتر لحق يكتبها لحد دلوقتي */
+const botTyped=(p,el,T)=>p.sp?Math.min(p.cnt,Math.floor(el/1000/p.sp)):Math.min(p.cnt,Math.floor(el/T*1.3*p.cnt));
 function endTurn(why,who){
   if(!G||!G.playing)return;G.playing=false;stopTimers();
+  /* لو حد داس ستوب بدري، الكمبيوتر بيتسلّم اللي لحق يكتبه بس (زي اللي كان ظاهر فوق) */
+  if(['bots','journey','mix'].includes(G.mode)&&!(G.mode==='train'||ntOn())&&G.tel!=null){const T=G.time*1000,el=why==='time'?T:G.tel;G.players.forEach((p,i)=>{if(!p.bot||(why==='remote'&&p.name===who))return;const a=G.ans[G.r][i]||{},ks=G.cats.filter(c=>c in a),n=botTyped(p,el,T);ks.slice(n).forEach(c=>delete a[c])})}G.tel=null;
   const pi=LOCM()?G.turn:G.meI;
   document.querySelectorAll('#f input').forEach(i=>{i.readOnly=true;G.ans[G.r][pi][i.dataset.cat]=i.value});
   if(why==='time')toast('خلص الوقت!');if(why==='remote')toast((who||'لاعب')+' قال: Stop! It\'s Complete');

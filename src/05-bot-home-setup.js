@@ -9,7 +9,9 @@ function botAnswers(cats,L,acc,err=0){const out={};for(const cid of cats){const 
     else if(t<.7)w=typo(w)                                                       // غلطة إملائية (أحيانًا بتتصحح)
     else{const other=Object.keys(D).filter(k=>k!==pool).map(k=>D[k].split('،').filter(x=>starts(x,L)&&!IDX[pool].has(key(x)))).flat();if(other.length)w=rnd(other)}} // كلمة من خانة تانية
   out[cid]=w}return out}
-function makeBots(n,diff){const acc=DIFF[diff][1],names=shuffle(BOTN);const err=DIFF[diff][2];return Array.from({length:n},(_,i)=>({name:names[i]+' 🤖',avatar:rnd(BOTAV),bot:true,err,acc:Math.min(.95,acc+Math.random()*.08-.04)}))}
+/* سرعة الكتابة: كام ثانية للإجابة الواحدة (حتى الأسطوري بياخد وقت زي البني آدم) */
+const BOTSP={beg:12,easy:10,mid:8.5,hard:7,legend:6};
+function makeBots(n,diff){const acc=DIFF[diff][1],names=shuffle(BOTN);const err=DIFF[diff][2];return Array.from({length:n},(_,i)=>({name:names[i]+' 🤖',avatar:rnd(BOTAV),bot:true,err,acc:Math.min(.95,acc+Math.random()*.08-.04),sp:(BOTSP[diff]||8)*(.9+Math.random()*.25)}))}
 
 /* ====== الإعدادات المحسوبة ====== */
 function resolveCats(){const s=P.set;if(s.catMode==='manual')return s.cats.slice();
@@ -212,7 +214,8 @@ function newGame(mode,ex={}){
   const cs=ex.cats||(mode==='mix'?(()=>{const m=P.set.catMode;P.set.catMode='random';const r=resolveCats();P.set.catMode=m;return r})():resolveCats()),me={name:P.name,avatar:P.avatar,photo:P.photo,me:true};
   let players=[me];
   if(mode==='bots')players=players.concat(makeBots(P.set.opp,P.set.diff));
-  if(mode==='journey'&&ex.boss)players=players.concat(makeBots(1,'legend'));
+  /* زعيم المنطقة بيقوى مع الرحلة: مصر متوسط، الشام والخليج صعب، وبعد كده أسطوري */
+  if(mode==='journey'&&ex.boss){const ri=(STAGES[ex.stage]||{}).ri||0;players=players.concat(makeBots(1,ri<1?'mid':ri<3?'hard':'legend'))}
   if(mode==='teams')players=P.teams.map((n,i)=>i===0?{...me,name:n.trim()||P.name}:{name:n.trim()||'لاعب '+(i+1),avatar:['🦊','🐼','🐯','🐧'][i]});
   if(mode==='mix'&&P.set.mixLoc)players=P.locals.map((n,i)=>i===0?{...me,name:n.trim()||P.name}:{name:n.trim()||'لاعب '+(i+1),avatar:AVS[(i+3)%AVS.length]}).filter((p,i)=>i===0||p.name);
   else if(mode==='mix'&&P.set.mixOpp)players=players.concat(makeBots(P.set.mixOpp,P.set.diff));
