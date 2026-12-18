@@ -4,6 +4,8 @@ const { chromium } = require('playwright');
 let fail=0;const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)fail++};
 await p.addInitScript(()=>{window.__fakePeer=1;localStorage.clear()});
 await p.clock.install({time:new Date('2026-12-16T23:59:45+02:00')});
+/* السيرفر الحقيقي بيرجّع الوقت الحقيقي واللعبة بتظبط ساعتها عليه، فالساعة المزيفة بتاعة الاختبار كانت بتتلغي */
+await p.route('**/script.google.com/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":false}'}));
 await p.goto('http://localhost:8766/index.html');await p.clock.runFor(2500);await p.fill('#nm','تست');await p.click('[data-act=create]');await p.clock.runFor(800);
 const ev=s=>p.evaluate(s=>window.__ev(s),s);const C=s=>p.evaluate(s=>document.querySelector(s).click(),s);
 const ans=async()=>{const w=await ev("wordsFor(QQ.cat,QQ.L)[0]");await p.fill('#qi',w);await C('#qf button');await p.clock.runFor(1500)};
