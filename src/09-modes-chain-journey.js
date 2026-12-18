@@ -57,7 +57,7 @@ function chEnd(){if(CH.par)return chParEnd();markPlayed();bump('chainGames');bum
   show(`<div class="card center"><h2>خلصت السلسلة</h2><div class="big">🔗 ${CH.chain}</div><p class="mute">أطول سلسلة ليك: ${P.st.chainBest}</p>
   ${CH.words.length?`<div class="trail" style="justify-content:center">${CH.words.map(w=>`<span>${esc(w)}</span>`).join('<i>←</i>')}</div>`:''}
   <p>${CH.score} نقطة · +${c} عملة</p>${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
-  ${CH.vs?(()=>{const b=CH.vs.bot,c=chCompare([{name:P.name,avatar:P.avatar,chain:CH.chain,score:CH.score},{name:'الكمبيوتر 🤖 ('+DIFF[CH.vs.diff][0]+')',avatar:'🤖',chain:b.chain,score:b.score}],0);if(c.won){addCoins(20);P.wins++;boxWin(1)}else P.losses++;save();return c.html})():''}<div class="grid2"><button class="btn y" data-act="chain">سلسلة جديدة</button><button class="btn g" data-act="home">الرئيسية</button></div>${frBtn('chain','سابق صاحبك في السلسلة')}</div>`,'chend');}
+  ${CH.vs?(()=>{const b=CH.vs.bot,c=chCompare([{name:P.name,avatar:P.avatar,chain:CH.chain,score:CH.score},{name:'الكمبيوتر 🤖 ('+DIFF[CH.vs.diff][0]+')',avatar:'🤖',chain:b.chain,score:b.score}],0);if(c.won){addCoins(20);P.wins++;bump('botWins');boxWin(1)}else P.losses++;save();return c.html})():''}<div class="grid2"><button class="btn y" data-act="chain">سلسلة جديدة</button><button class="btn g" data-act="home">الرئيسية</button></div>${frBtn('chain','سابق صاحبك في السلسلة')}</div>`,'chend');}
 
 /* ====== سرعة البرق ====== */
 let LT=null;
@@ -81,7 +81,7 @@ function ltNext(){
 }
 function ltEnd(){stopTimers();QQ=null;markPlayed();bump('lightPts',LT.score);maxSt('lightBest',LT.score);const c=Math.round(LT.score/10);addCoins(c);P.xp+=LT.score;save();const got=checkAch();
   show(`<div class="card center"><h2>⚡ خلص الوقت!</h2><div class="big">${LT.score}</div><p class="mute">${LT.ok} إجابة صح بحرف «${showL(LT.L)}» · أعلى نتيجة: ${P.st.lightBest}</p><p>+${c} عملة</p>
-  ${LT.vs?(()=>{const b=botLightning(LT.vs),w=LT.score>b,tie=LT.score===b;if(w){addCoins(20);P.wins++;boxWin(1)}else if(!tie)P.losses++;save();return`<div class="card" style="margin:8px 0"><h3 style="color:${w?'var(--ok)':tie?'inherit':'var(--red)'}">${w?'🏆 كسبت الكمبيوتر!':tie?'تعادل':'الكمبيوتر كسبك'}</h3><p style="margin:4px 0 0">إنت <b>${LT.score}</b> · 🤖 الكمبيوتر (${DIFF[LT.vs][0]}) <b>${b}</b></p></div>`})():''}
+  ${LT.vs?(()=>{const b=botLightning(LT.vs),w=LT.score>b,tie=LT.score===b;if(w){addCoins(20);P.wins++;bump('botWins');boxWin(1)}else if(!tie)P.losses++;save();return`<div class="card" style="margin:8px 0"><h3 style="color:${w?'var(--ok)':tie?'inherit':'var(--red)'}">${w?'🏆 كسبت الكمبيوتر!':tie?'تعادل':'الكمبيوتر كسبك'}</h3><p style="margin:4px 0 0">إنت <b>${LT.score}</b> · 🤖 الكمبيوتر (${DIFF[LT.vs][0]}) <b>${b}</b></p></div>`})():''}
   ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
   <div class="grid2"><button class="btn y" data-act="ltgo">تاني!</button><button class="btn g" data-act="home">الرئيسية</button></div></div>`,'ltend');}
 

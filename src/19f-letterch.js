@@ -12,7 +12,7 @@ function lcAsk(){const top=`<div class="card lctop"><div class="row sp"><b>⚡ $
     if(r.ok){LC.ok++;LC.end+=6000;LC.last='✅ +6 ثواني';return lcNext()}
     if(r.skip){LC.skips--;LC.last='⏭ عدّيتها'+sugTxt(r);return lcNext()}
     LC.end-=4000;LC.last='❌ −4 ثواني'+sugTxt(r);if(Date.now()>=LC.end)return lcEnd();lcAsk()}})}
-function lcEnd(){stopTimers();QQ=null;markPlayed();const s=LC.ok,best=(P.st||{}).lcBest||0,rec=s>best;maxSt('lcBest',s);bump('lcPts',s);const c=s*8;addCoins(c);P.xp+=s*15;save();checkAch();
+function lcEnd(){stopTimers();QQ=null;markPlayed();const s=LC.ok,best=(P.st||{}).lcBest||0,rec=s>best;maxSt('lcBest',s);bump('lcPts',s);bump('lightPts',s*10);const c=s*8;addCoins(c);P.xp+=s*15;save();checkAch();
   show(`<div class="card center"><h2>${rec&&s?'🏆 رقم قياسي جديد!':'⏰ خلص الوقت!'}</h2><div class="big">${s}</div><p class="mute">إجابة صح بحروف مختلفة · أعلى نتيجة: ${P.st.lcBest}</p><p>+${c} عملة · +${s*15} XP</p>
   <div class="grid2"><button class="btn y" data-act="lcgo">🔁 تاني!</button><button class="btn g" data-act="lightning">⚡ سرعة البرق</button></div></div>`,'lcend');if(rec&&s)try{burst(document.querySelector('main .card'),50,{r:180})}catch(e){}}
 Object.assign(A,{letterch:()=>letterCh(),lcgo:()=>lcStart(),ltmode:k=>{P.set.ltmix=k==='mix';save();keep(lightning)}});

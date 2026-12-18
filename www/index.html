@@ -3453,7 +3453,7 @@ function chEnd(){if(CH.par)return chParEnd();markPlayed();bump('chainGames');bum
   show(`<div class="card center"><h2>خلصت السلسلة</h2><div class="big">🔗 ${CH.chain}</div><p class="mute">أطول سلسلة ليك: ${P.st.chainBest}</p>
   ${CH.words.length?`<div class="trail" style="justify-content:center">${CH.words.map(w=>`<span>${esc(w)}</span>`).join('<i>←</i>')}</div>`:''}
   <p>${CH.score} نقطة · +${c} عملة</p>${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
-  ${CH.vs?(()=>{const b=CH.vs.bot,c=chCompare([{name:P.name,avatar:P.avatar,chain:CH.chain,score:CH.score},{name:'الكمبيوتر 🤖 ('+DIFF[CH.vs.diff][0]+')',avatar:'🤖',chain:b.chain,score:b.score}],0);if(c.won){addCoins(20);P.wins++;boxWin(1)}else P.losses++;save();return c.html})():''}<div class="grid2"><button class="btn y" data-act="chain">سلسلة جديدة</button><button class="btn g" data-act="home">الرئيسية</button></div>${frBtn('chain','سابق صاحبك في السلسلة')}</div>`,'chend');}
+  ${CH.vs?(()=>{const b=CH.vs.bot,c=chCompare([{name:P.name,avatar:P.avatar,chain:CH.chain,score:CH.score},{name:'الكمبيوتر 🤖 ('+DIFF[CH.vs.diff][0]+')',avatar:'🤖',chain:b.chain,score:b.score}],0);if(c.won){addCoins(20);P.wins++;bump('botWins');boxWin(1)}else P.losses++;save();return c.html})():''}<div class="grid2"><button class="btn y" data-act="chain">سلسلة جديدة</button><button class="btn g" data-act="home">الرئيسية</button></div>${frBtn('chain','سابق صاحبك في السلسلة')}</div>`,'chend');}
 
 /* ====== سرعة البرق ====== */
 let LT=null;
@@ -3477,7 +3477,7 @@ function ltNext(){
 }
 function ltEnd(){stopTimers();QQ=null;markPlayed();bump('lightPts',LT.score);maxSt('lightBest',LT.score);const c=Math.round(LT.score/10);addCoins(c);P.xp+=LT.score;save();const got=checkAch();
   show(`<div class="card center"><h2>⚡ خلص الوقت!</h2><div class="big">${LT.score}</div><p class="mute">${LT.ok} إجابة صح بحرف «${showL(LT.L)}» · أعلى نتيجة: ${P.st.lightBest}</p><p>+${c} عملة</p>
-  ${LT.vs?(()=>{const b=botLightning(LT.vs),w=LT.score>b,tie=LT.score===b;if(w){addCoins(20);P.wins++;boxWin(1)}else if(!tie)P.losses++;save();return`<div class="card" style="margin:8px 0"><h3 style="color:${w?'var(--ok)':tie?'inherit':'var(--red)'}">${w?'🏆 كسبت الكمبيوتر!':tie?'تعادل':'الكمبيوتر كسبك'}</h3><p style="margin:4px 0 0">إنت <b>${LT.score}</b> · 🤖 الكمبيوتر (${DIFF[LT.vs][0]}) <b>${b}</b></p></div>`})():''}
+  ${LT.vs?(()=>{const b=botLightning(LT.vs),w=LT.score>b,tie=LT.score===b;if(w){addCoins(20);P.wins++;bump('botWins');boxWin(1)}else if(!tie)P.losses++;save();return`<div class="card" style="margin:8px 0"><h3 style="color:${w?'var(--ok)':tie?'inherit':'var(--red)'}">${w?'🏆 كسبت الكمبيوتر!':tie?'تعادل':'الكمبيوتر كسبك'}</h3><p style="margin:4px 0 0">إنت <b>${LT.score}</b> · 🤖 الكمبيوتر (${DIFF[LT.vs][0]}) <b>${b}</b></p></div>`})():''}
   ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
   <div class="grid2"><button class="btn y" data-act="ltgo">تاني!</button><button class="btn g" data-act="home">الرئيسية</button></div></div>`,'ltend');}
 
@@ -4224,10 +4224,10 @@ async function sbObj(a,n,b){if(!SB||SB.n!==n||SB.win!=null)return;if(b){b.disabl
   const j=await oppApprove({w:a,c:q.c,local:false,who:P.name,on:'خصمك'});if(!SB||SB.n!==n||SB.win!=null)return;
   if(!j){toast('❌ خصمك قال متنفعش');const m=$('#sbm');if(m)m.textContent='جرّب كلمة تانية';return}
   toast(j==='to'?'⏱ خصمك مردش، فاتحسبتلك':'✅ خصمك وافق');if(SB.host)sbResolve(SB.meI,a);else netSend({t:'sbobj',n,a})}
-function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0){SB.scores[i]++;if(i===SB.meI)P.correct=(P.correct||0)+1;SB.prevW=w;if(SB.kind==='rescue'&&SB.scores[i]>=NEED)SB.fin=true}SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
+function sbResolve(i,w){if(!SB||SB.win!=null)return;clearTimeout(SB.tm);SB.win=i;SB.ww=w;if(i>=0){SB.scores[i]++;if(i===SB.meI){P.correct=(P.correct||0)+1;bump('okAns')}SB.prevW=w;if(SB.kind==='rescue'&&SB.scores[i]>=NEED)SB.fin=true}SB.log.push(i>=0?`${SB.players[i].name}: ${w}`:'⏰');
   if(SB.online&&NET.host)netAll({t:'sbw',n:SB.n,i,w,scores:SB.scores});sbShow();if(!SB.online||NET.host)SB.tm=setTimeout(sbNext,1800)}
 function sbEnd(){if(!SB||SB.ended)return;SB.ended=1;clearTimeout(SB.tm);if(SB.online&&NET.host)netAll({t:'sbend',scores:SB.scores});const me=SB.scores[SB.meI],top=Math.max(...SB.scores),won=me===top&&SB.scores.filter(x=>x===top).length===1;
-  markPlayed();if(won){P.wins++;boxWin(!SB.online||!!NET.rm);P.streak++;P.best=Math.max(P.best,P.streak);bump('sbWins')}else if(me<top){P.losses++;P.streak=0}P.games++;bump('sbGames');if(SB.kind==='rescue'){bump('rescueGames');if(won)bump('rescues')}if(SB.kind==='mix')bump('mixGames');if(SB.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}addCoins(me*5+(won?20:0));P.xp+=me*10+(won?50:10);
+  markPlayed();if(won){P.wins++;if(!SB.online)bump('botWins');boxWin(!SB.online||!!NET.rm);P.streak++;P.best=Math.max(P.best,P.streak);bump('sbWins')}else if(me<top){P.losses++;P.streak=0}P.games++;bump('sbGames');if(SB.kind==='rescue'){bump('rescueGames');if(won)bump('rescues')}if(SB.kind==='mix')bump('mixGames');if(SB.online&&NET.rm){bump('rmGames');if(won)bump('rmWins')}addCoins(me*5+(won?20:0));P.xp+=me*10+(won?50:10);
   P.history.unshift({d:today(),m:SB.kind||'speed',o:won?'win':me<top?'loss':'draw',s:me,vs:SB.players.filter((p,i)=>i!==SB.meI).map(p=>p.name).join('، ')});P.history=P.history.slice(0,40);
   if(SB.online)SB.players.forEach((p,i)=>{if(i!==SB.meI&&p.id)h2hAdd(p.id,me>SB.scores[i]?'w':me<SB.scores[i]?'l':'d')});save();const got=checkAch();
   const order=SB.players.map((p,i)=>({p,i,s:SB.scores[i]})).sort((a,b)=>b.s-a.s);
@@ -7530,7 +7530,7 @@ function lcAsk(){const top=`<div class="card lctop"><div class="row sp"><b>⚡ $
     if(r.ok){LC.ok++;LC.end+=6000;LC.last='✅ +6 ثواني';return lcNext()}
     if(r.skip){LC.skips--;LC.last='⏭ عدّيتها'+sugTxt(r);return lcNext()}
     LC.end-=4000;LC.last='❌ −4 ثواني'+sugTxt(r);if(Date.now()>=LC.end)return lcEnd();lcAsk()}})}
-function lcEnd(){stopTimers();QQ=null;markPlayed();const s=LC.ok,best=(P.st||{}).lcBest||0,rec=s>best;maxSt('lcBest',s);bump('lcPts',s);const c=s*8;addCoins(c);P.xp+=s*15;save();checkAch();
+function lcEnd(){stopTimers();QQ=null;markPlayed();const s=LC.ok,best=(P.st||{}).lcBest||0,rec=s>best;maxSt('lcBest',s);bump('lcPts',s);bump('lightPts',s*10);const c=s*8;addCoins(c);P.xp+=s*15;save();checkAch();
   show(`<div class="card center"><h2>${rec&&s?'🏆 رقم قياسي جديد!':'⏰ خلص الوقت!'}</h2><div class="big">${s}</div><p class="mute">إجابة صح بحروف مختلفة · أعلى نتيجة: ${P.st.lcBest}</p><p>+${c} عملة · +${s*15} XP</p>
   <div class="grid2"><button class="btn y" data-act="lcgo">🔁 تاني!</button><button class="btn g" data-act="lightning">⚡ سرعة البرق</button></div></div>`,'lcend');if(rec&&s)try{burst(document.querySelector('main .card'),50,{r:180})}catch(e){}}
 Object.assign(A,{letterch:()=>letterCh(),lcgo:()=>lcStart(),ltmode:k=>{P.set.ltmix=k==='mix';save();keep(lightning)}});
@@ -7925,7 +7925,7 @@ function auDo(who){PG.phase='do';PG.who=-1;const need=PG.bid,q=PG.q;
   else{PG.words=[];const T=10+need*6;PG.dl=Date.now()+T*1000;
     show(`${palHead()}<div class="card center auq"><span class="mini">${showL(q.L)}</span><b>${esc(catOf(q.c).name)}</b><div class="aubid">اكتب <b>${need}</b> كلمات · <span id="aut">${T}</span> ث</div></div><div class="auwords" id="auw"></div>
      <form id="auf" class="row" style="flex-wrap:nowrap" autocomplete="off"><input type="text" id="aui" maxlength="30" style="flex:1" placeholder="كلمة بحرف ${showL(q.L)}…" enterkeyhint="send"><button class="btn y">✓</button></form><p class="small mute" id="aum"></p>`,'pal');
-    const i=$('#aui');if(i)i.focus({preventScroll:true});const add=w=>{PG.words.push(w);P.correct=(P.correct||0)+1;$('#auw').insertAdjacentHTML('beforeend',`<span class="auwd me">${esc(w)}</span>`);if(PG.words.length>=need){clearInterval(PG.iv);auRes(true,0)}};
+    const i=$('#aui');if(i)i.focus({preventScroll:true});const add=w=>{PG.words.push(w);P.correct=(P.correct||0)+1;bump('okAns');$('#auw').insertAdjacentHTML('beforeend',`<span class="auwd me">${esc(w)}</span>`);if(PG.words.length>=need){clearInterval(PG.iv);auRes(true,0)}};
     $('#auf').addEventListener('submit',async e=>{e.preventDefault();const inp=$('#aui'),w=inp.value.trim(),m=$('#aum');if(!w)return;{const dp=auDup(PG.words,w,PG.q&&PG.q.c);if(dp){m.textContent=key(dp)===key(w)?'قلتها قبل كده':`دي نفس «${dp}» اللي قلتها — هات نوع تاني`;return inp.select()}}
       const v=validate(q.c,w,q.L);inp.value='';if(v.s==='ok'){m.textContent='';return add(w)}if(!starts(w,q.L)){m.textContent='✕ لازم تبدأ بحرف '+showL(q.L);return}
       m.textContent='🔎 بندوّر عليها في النت…';const ok=await palWeb(q.c,w,q.L);if(!PG||PG.phase!=='do')return;if(ok){m.textContent='✅ لقيناها في النت';try{shareWord(q.c,w,'web')}catch(x){}add(w)}else{reportWord(q.c,w);m.innerHTML='✕ ملقيناهاش <button type="button" class="lnk objb" id="pobj">✋ اعتراض</button>';const b=$('#pobj');if(b)b.onclick=()=>{if(!PG||PG.phase!=='do')return;bump('objections');try{shareWord(q.c,w,'objection')}catch(x){}m.textContent='✅ حسبناهالك، وبعتناها تتراجع';add(w)}}});
