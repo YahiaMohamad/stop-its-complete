@@ -1920,6 +1920,9 @@ body[data-scr=wordle] #toast.on{transform:none}
 @media(min-width:900px),(orientation:landscape) and (max-height:560px){.grid2>:last-child:nth-child(odd){grid-column:auto}}
 /* حزّر فزّر: كلمة 6 حروف على موبايل صغير بخط كبير متطلعش برا الشاشة */.wdr:has(.wdt:nth-child(6)){gap:4px;max-width:100%}.wdr:has(.wdt:nth-child(6)) .wdt{max-width:min(calc((100vw - 84px)/6),52px);min-width:0}
 .ltseg{margin:6px 0 12px}
+/* أنقذه!: لما الكيبورد مفتوح المشهد بيصغر عشان السؤال والخانة يبانوا من غير ما الصفحة تتنطط لفوق وتحت */
+body.kb[data-scr=quick] .scene{height:min(22vh,150px);background:#cfeefc}body.kb[data-scr=quick] .scene .scn{height:100%;width:100%}
+body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -3295,7 +3298,7 @@ function qStat(c,ok,ms){if(ok){bump('okAns');P.correct=(P.correct||0)+1}if(!c||!
 /* بين الأسئلة بنحتفظ بنفس خانة الكتابة عشان الكيبورد ميقفلش ويفتح تاني (ده اللي كان عامل نطّة لفوق ولتحت) */
 var QKEEP=null;
 /* لو حصل أي خطأ بعد الإجابة، الجيم ميعلقش: نسجّل الخطأ ونرجّعك بأمان */
-function qDone(o,r){try{if(r&&r.ok&&o.L){P.letters=P.letters||[];if(!P.letters.includes(o.L))P.letters.push(o.L)}}catch(e){}try{o.done(r)}catch(e){gameCrash(e)}}
+function qDone(o,r){try{if(r&&o&&o.dl)r.dl=o.dl}catch(e){}try{if(r&&r.ok&&o.L){P.letters=P.letters||[];if(!P.letters.includes(o.L))P.letters.push(o.L)}}catch(e){}try{o.done(r)}catch(e){gameCrash(e)}}
 function gameCrash(e){try{if(typeof bugSend==='function')bugSend('🐞 خطأ تلقائي',(e&&(e.stack||e.message)||String(e))+'\n(اللعبة رجّعت اللاعب للرئيسية)')}catch(_){}try{console.error(e);P.errs=(P.errs||[]).slice(-9);P.errs.push({t:Date.now(),s:SCR,m:String(e&&(e.stack||e.message)||e).slice(0,300)});save()}catch(_){}
   try{abortGame()}catch(_){}try{stopTimers();QQ=null}catch(_){}toast('⚠️ حصلت مشكلة صغيرة ورجّعناك، جرّب تاني');try{home()}catch(_){}}
 function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length){try{const okL=LETTERS.filter(l=>wordsFor(o.cat,l).length>=3),L2=okL.length?rnd(okL):'';if(L2){bugSend&&bugSend('🐞 خطأ تلقائي','سؤال ملوش إجابات: '+o.cat+' '+o.L);o.L=L2}}catch(e){}}{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
@@ -3308,7 +3311,7 @@ function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length
   {const ni=$('#qi');if(QKEEP&&ni&&QKEEP!==ni){QKEEP.value='';QKEEP.readOnly=false;ni.replaceWith(QKEEP);try{QKEEP.focus({preventScroll:true})}catch(e){}}QKEEP=null}
   setTimeout(()=>{const i=$('#qi');if(i&&document.activeElement!==i)try{i.focus({preventScroll:true})}catch(e){i.focus({preventScroll:true})}},60);
   let last=Date.now();
-  TIMER=setInterval(()=>{if(o.nt){const c=$('#qclk');if(c)c.textContent='∞';const b=$('#qtb');if(b)b.style.width='100%';return}const now=Date.now();if(o.pz){if(!document.querySelector('.cover.askc')){o.pz=0;document.body.classList.remove('qpz')}else{o.dl+=now-last;last=now;return}}if(o.frz&&now<o.frz){o.dl+=now-last;$('#qclk')&&$('#qclk').classList.add('frz')}else $('#qclk')&&$('#qclk').classList.remove('frz');last=now;
+  TIMER=setInterval(()=>{if(o.nt){const c=$('#qclk');if(c)c.textContent='∞';const b=$('#qtb');if(b)b.style.width='100%';return}const now=Date.now();if(o.pz){if(!document.querySelector('.cover.askc')){o.pz=0;document.body.classList.remove('qpz')}else{o.dl+=now-last;o.t0+=now-last;last=now;return}}if(o.frz&&now<o.frz){o.dl+=now-last;o.t0+=now-last;$('#qclk')&&$('#qclk').classList.add('frz')}else $('#qclk')&&$('#qclk').classList.remove('frz');last=now;
     const left=Math.max(0,o.dl-now),c=$('#qclk');if(!c)return;c.textContent=Math.ceil(left/1000);$('#qtb').style.width=Math.min(100,left/Math.max(T,o.dl-o.t0)*100)+'%';
     $('.qq').classList.toggle('warn',left<4000);if(left<=0){stopTimers();QQ=null;qStat(o.cat,false,0);qDone(o,{ok:false,timeout:true,sug:qSug(o)})}},120);
   $('#qf').addEventListener('submit',async e=>{e.preventDefault();const a=$('#qi').value.trim();if(!a||o.sent)return;o.sent=1;stopTimers();const ms=Date.now()-o.t0;/* من غير readOnly عشان الكيبورد ميقفلش */
@@ -3323,7 +3326,7 @@ function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length
         bump('objections');reportWord(o.cat,a);try{shareWord(o.cat,a,'objection')}catch(x){}toast('✅ حسبناهالك، وبعتناها تتراجع عشان تتضاف للقاموس');const v2=validate(o.cat,a,o.L);go(v2.s==='ok'?v2:{s:'ok',canon:a,k:key(a)})};
       return}
     fin(v)});
-  CUR={rewind:()=>{o.dl=Date.now()+(o.time?o.time*1000:20000)},time:()=>{o.dl+=20000},freeze:()=>{o.frz=Date.now()+10000},double:()=>{o.dbl=true},
+  CUR={rewind:()=>{o.dl=Date.now()+(o.time?o.time*1000:(o.full||20000));o.t0=Date.now()},time:()=>{o.dl+=20000},freeze:()=>{o.frz=Date.now()+10000},double:()=>{o.dbl=true},
     reveal:()=>{const w=wordsFor(o.cat,o.L);if(!w.length||o.sent||o.rv)return false;const i=$('#qi');if(!i)return false;o.rv=1;
        /* كارت الكشف: بيكتب الإجابة ويوريهالك ثانية عشان تحفظها، وبعدين بيدوس ✓ لوحده. الوقت واقف في الثانية دي */
        i.value=rnd(w.slice(0,30));i.readOnly=true;i.classList.add('rvl');o.dl+=1100;setTimeout(()=>{const f=$('#qf');if(QQ===o&&!o.sent&&f){i.readOnly=false;try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{cancelable:true}))}}},1000)},
@@ -3413,7 +3416,7 @@ function rNext(){
   RS.uc=RS.uc||new Set();let L=goodLetter(10),cat=pickQ(L);for(let t=0;t<25&&RS.uc.has(cat);t++){L=goodLetter(10);cat=pickQ(L)}RS.uc.add(cat);
   const top=`<div class="card" style="padding:10px"><div class="scene">${sceneSVG(RS.bad,'play')}</div>
    <div class="row sp" style="margin-top:6px"><span>إنقاذ: ${'🟢'.repeat(RS.good)}${'⚪'.repeat(NEED-RS.good)}</span><span>${'💔'.repeat(RS.bad)}${'❤️'.repeat(LIVES-RS.bad)}</span></div>
-   ${RS.log.length?`<div class="small mute" style="margin-top:4px">آخر إجابة: ${RS.log[RS.log.length-1]}</div>`:''}</div>`;
+   <div class="small mute rslog" style="margin-top:4px">${RS.log.length?'آخر إجابة: '+RS.log[RS.log.length-1]:'&nbsp;'}</div></div>`;
   quickQ({L,cat,time:20,nt:!!P.set.rsnt,top,swap:()=>rNext(),done:r=>{
     if(r.ok){RS.good+=r.dbl?2:1;RS.log.push('✅ '+esc(r.a))}else{RS.bad++;RS.log.push((r.timeout?'⏰ الوقت خلص':'❌ '+esc(r.a||''))+sugTxt(r))}
     if(RS.good>=NEED)return rEnd(true);if(RS.bad>=LIVES)return rEnd(false);FX=setTimeout(rNext,350)}});
@@ -3479,14 +3482,14 @@ function lightning(){const mx=P.set.ltmix===true;
   <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>
   <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p>${hubHTML('speed','ltgo',SOLOSVG+'ابدأ لوحدك','')}`}</div>`,'light');}
 let ltVs=null;
-function botLightning(diff){const acc=DIFF[diff][1];let t=0,sc=0;while(t<60){const ta=2.5+(1-acc)*14*Math.random()+Math.random()*2;if(t+ta>60)break;t+=ta;if(Math.random()<acc)sc+=10*(ta<4?3:ta<8?2:1)}return sc}
+function botLightning(diff){const acc=DIFF[diff][1];let t=0,sc=0;while(t<60){const ta=3.5+(1-acc)*18*Math.random()+Math.random()*3;if(t+ta>60)break;t+=ta;if(Math.random()<acc)sc+=10*(ta<4?3:ta<8?2:1)}return sc}
 function ltStart(){bump('lightGames');LT={vs:ltVs,L:goodLetter(14),end:Date.now()+60000,score:0,ok:0,n:0,cats:noClash(freshOrder(dictCats(),wC)),i:0,last:''};ltNext()}
 function ltNext(){
   if(Date.now()>=LT.end)return ltEnd();
   let cat;for(let k=0;k<LT.cats.length;k++){const c=LT.cats[LT.i++%LT.cats.length];if(wordsFor(c,LT.L).length>=2){cat=c;break}}
   const top=`<div class="card" style="padding:10px"><div class="row sp"><b>⚡ ${LT.score}</b><span>${LT.ok} صح</span>${LT.last?`<span class="small">${LT.last}</span>`:''}</div></div>`;
-  quickQ({L:LT.L,cat,deadline:LT.end,skip:true,top,swap:null,done:r=>{
-    if(r.timeout)return ltEnd();
+  quickQ({L:LT.L,cat,deadline:LT.end,full:Math.max(20000,LT.end-Date.now()),skip:true,top,swap:null,done:r=>{
+    if(r.dl)LT.end=r.dl;if(r.timeout)return ltEnd();
     if(r.ok){const m=r.ms<4000?3:r.ms<8000?2:1,p=10*m*(r.dbl?2:1);LT.score+=p;LT.ok++;LT.last=`✅ +${p}${m>1?' ×'+m:''}`}else LT.last=(r.skip?'⏭ عدّيتها':'❌ '+esc(r.a))+sugTxt(r);
     ltNext()}});
 }
@@ -4327,7 +4330,7 @@ function milEnd2(how,r){stopTimers();QQ=null;markPlayed();const prize=how==='los
 /* ====== زرار الرجوع ====== */
 const INGAME=['play','spin','turn','review','wait','quick','sb','verify','joining','pickl'];
 function abortGame(){finSave();stopTimers();QQ=null;if(ML&&SCR==='quick'&&document.body.classList.contains('milth')){markPlayed();ML=null}if(SB){clearTimeout(SB.tm);if(SB.online){SB=null;return leave()}SB=null}if(G){G.playing=false;if(G.mode==='online'){return leave()}G=null}}
-function goBack(){const cov=document.querySelector('.cover');if(cov){cov.remove();return}
+function goBack(){if(PZ.on&&document.querySelector('.cover.pzc')){if(PZ.by==='me'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}return}const cov=[...document.querySelectorAll('.cover')].filter(c=>!c.classList.contains('pzc')).pop();if(cov){cov.remove();return}
   if(INGAME.includes(SCR)||(G&&G.playing)){ask('تنسحب من الجيم؟','تقدمك في الجيم ده مش هيتحفظ.',()=>{const on=(G&&G.mode==='online')||(SB&&SB.online);abortGame();if(!on&&!navBack())home()},'انسحب','كمّل');return}
   if(SCR==='home'||!SCR){ask('تقفل اللعبة؟','هتقدر ترجع تكمل في أي وقت.',()=>{try{window.Capacitor.Plugins.App.exitApp()}catch(e){}},'اقفل','لا');return}
   const B={mil:()=>ML?A.milquit():home(),du:()=>DU&&DU.phase!=='end'?A.duquit():home(),gxplay:()=>GX?A.gxquit():home(),pals:()=>playHub(),palpick:()=>pals(),pal:()=>ask('تنسحب من الماتش؟','',()=>{if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}PG=null;pals()},'انسحب','لا'),bt:()=>playHub(),btscan:()=>A.btback(),btwait:()=>{btOff();btScreen()},cats:()=>A.catdone(),tut:tutList,nbc:notebook,jstage:journey,lobby:()=>ask('تقفل الغرفة؟','',leave,'اقفل','لا'),clobby:()=>ask('تخرج من الغرفة؟','',leave,'اخرج','لا')};
@@ -5926,7 +5929,7 @@ const A={
   avatars,achs,themes,menu,journey,rescue,chain,lightning,
   setpal:id=>{P.pal=id;save();applyPal();themes()},
   usecard:k=>useCard(k),buycard:k=>buyCard(k),
-  rgo:()=>rNext(),chgo:()=>{CH.vs=null;CH.nt=!!P.set.chnt;chNext()},ltgo:()=>{ltVs=null;ltStart()},qskip:()=>{if(QQ){const o=QQ;stopTimers();QQ=null;o.done({ok:false,skip:true,sug:qSug(o)})}},
+  rgo:()=>rNext(),chgo:()=>{CH.vs=null;CH.nt=!!P.set.chnt;chNext()},ltgo:()=>{ltVs=null;ltStart()},qskip:()=>{if(QQ){const o=QQ;stopTimers();QQ=null;o.done({ok:false,skip:true,dl:o.dl,sug:qSug(o)})}},
   jstage:i=>jStage(i),jplay:i=>jPlay(i),
   buygav:a=>buyGav(a),
   /* شراء أفاتار موسم فات */
@@ -7420,7 +7423,9 @@ function pzGame(){try{
   return['gxplay','pal','du','sb','mil'].includes(SCR)}catch(e){return false}}
 const pzNet=()=>!!((NET.host&&NET.conns&&NET.conns.length&&!NET.inLobby)||(!NET.host&&NET.hostConn&&NET.hostConn.open));
 function pzSend(m){try{if(NET.host)netAll(m);else netSend(m)}catch(e){}}
-function pzBtn(){let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
+function pzBtn(){/* حارس: لو صفحة التوقيف اتشالت بأي طريقة والجيم لسه متوقف، كان الجيم بيتجمد من غير زرار. نرجّعها أو نكمّل */
+  if(PZ.on&&!document.querySelector('.cover.pzc')){try{bugSend('🧊 تعليق','صفحة التوقيف اتشالت والجيم متوقف في '+SCR+' (اترجعت لوحدها)')}catch(e){}if(!pzGame()&&PZ.by==='me')pzStop();else{const d=document.createElement('div');d.className='cover pzc';document.body.appendChild(d);pzDraw()}}
+  let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pzMine()});document.body.appendChild(b)}
   const on=!PZ.on&&pzGame()&&!document.querySelector('.cover.askc');b.hidden=!on;
   if(on)pzPlace(b)}
@@ -7448,6 +7453,10 @@ function pzDraw(){const d=document.querySelector('.cover.pzc');if(!d)return;cons
   d.onclick=e=>{const b=e.target.closest('[data-pz]');if(!b)return;if(b.dataset.pz==='bug'){d.style.visibility='hidden';bugReport().then(()=>{const c=document.querySelector('.cover.bugc');const back=()=>{d.style.visibility=''};if(!c)return back();new MutationObserver((m,o)=>{if(!c.isConnected){o.disconnect();back()}}).observe(document.body,{childList:true})});return}if(b.dataset.pz==='go'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}
     else if(b.dataset.pz==='quit')ask('تنسحب من الماتش؟','الماتش هيخلص عندك ومش هتتحسب عليك خسارة.',pzQuit,'انسحب','استنى')}}
 function pzTick(){if(!PZ.on)return clearInterval(PZ.iv);
+  if(PZ.by==='me'&&!pzGame())return pzStop();
+  /* نبض كل 3 ثواني وإحنا موقّفين: لو رسالة «كمّلنا» ضاعت عند صاحبك، جهازه بيكمّل لوحده بدل ما يفضل متجمد */
+  if(PZ.by==='me'&&PZ.net&&pzNet()&&RNOW()-(PZ.hbs||0)>3000){PZ.hbs=RNOW();pzSend({t:'pz',on:1,name:P.name})}
+  if(PZ.by==='opp'&&PZ.hb&&RNOW()-PZ.hb>11000)return pzStop('▶ '+(PZ.who||'خصمك')+' رجع، كمّلنا');
   /* خصمك قفل أو النت قطع: مفيش حد نستناه */
   if(PZ.by==='opp'&&!pzNet())return pzStop('🔌 الاتصال بخصمك اتقطع');
   if(PZ.by==='opp'&&!pzGame())return pzStop();
@@ -7461,10 +7470,20 @@ function pzQuit(){pzStop();try{stopTimers()}catch(e){}
   try{if(G)G.playing=false}catch(e){}try{if(WD&&WD.duel){clearInterval(WD.ttm);WD.done=true;if(WDD)WDD.over=true}}catch(e){}try{QQ=null}catch(e){}
   home();setTimeout(()=>toast('🏳️ انسحبت من الماتش، ومتتحسبتش عليك خسارة'),200)}
 /* رسالة التوقيف من الطرف التاني. المضيف بيبعتها لباقي اللاعيبة */
-function pzNetMsg(d,conn){if(!d||d.t!=='pz')return false;
+function pzNetMsg(d,conn){try{NET.rx=RNOW()}catch(e){}if(d&&d.t==='hb')return true;
+  /* الجهاز التاني لقى تعليق: نبعت حالتنا إحنا كمان، عشان المشكلة ساعات بتبان عند واحد بس */
+  if(d&&d.t==='dbg'){try{bugSend('🧊 تعليق عند الخصم',`خصمي (${NET.host?'الضيف':'المضيف'}) بلّغ: ${str(d.m||'',300)}\nحالتي: ${netState()}`)}catch(e){}return true}
+  if(!d||d.t!=='pz')return false;
   if(NET.host&&conn)try{NET.conns.forEach(c=>{if(c!==conn)try{c.send(d)}catch(e){}})}catch(e){}
-  if(+d.on){if(!PZ.on&&pzGame())pzStart('opp',str(d.name||'',18))}else if(PZ.on&&PZ.by==='opp')pzStop('▶ '+(PZ.who||'خصمك')+' رجع، كمّلنا');
+  if(+d.on){PZ.hb=RNOW();if(!PZ.on&&pzGame())pzStart('opp',str(d.name||'',18))}else if(PZ.on&&PZ.by==='opp')pzStop('▶ '+(PZ.who||'خصمك')+' رجع، كمّلنا');
   return true}
+
+/* حالة الجيم في سطر (للبلاغات): مين المضيف، الشاشة، الساعة، وآخر رسالة وصلت إمتى */
+function netState(){try{const ck=document.querySelector('#qclk,#clk,.clock,[id$=clk]');return `${NET.host?'مضيف':'ضيف'} · شاشة ${SCR} · ساعة ${ck?ck.textContent.trim():'-'} · آخر رسالة من ${NET.rx?Math.round((RNOW()-NET.rx)/1000)+'ث':'؟'} · PZ=${PZ.on?PZ.by:0} · QQ=${!!QQ} TIMER=${!!TIMER} GX=${typeof GX!=='undefined'&&!!GX}`}catch(e){return '?'}}
+/* أونلاين: نبض كل 4 ثواني وقت الجيم. لو مفيش ولا رسالة من خصمك 15 ثانية والجيم مش متوقف = الاتصال علّق: نبلّغ من الجهازين ونقولك */
+setInterval(()=>{try{if(!pzNet()||!pzGame()||document.hidden)return;pzSend({t:'hb'});if(PZ.on)return;
+  if(NET.rx&&RNOW()-NET.rx>15000&&!NET.stuckSent){NET.stuckSent=1;const m=netState();bugSend('🧊 تعليق أونلاين',m);pzSend({t:'dbg',m});toast('📶 الاتصال بخصمك بطيء… استنى ثواني',1)}
+  else if(NET.rx&&RNOW()-NET.rx<5000)NET.stuckSent=0}catch(e){}},4000);
 /* ====== 🐞 مراقب الأخطاء + «فيه مشكلة هنا» + مراقب التعليق ======
    أي خطأ أو تعليق بيحصل وإنت بتلعب بيتبعت لوحده للسيرفر (نوع bug) ومعاه آخر حاجات عملتها وصورة صغيرة للشاشة.
    بوت على GitHub بيسحبهم كل ساعة لفرع reports، والمطور بيشوفهم ويقرر يصلّح إيه. */
@@ -7499,10 +7518,10 @@ const bugMsg=e=>{try{return String(e&&(e.stack||e.message)||e).slice(0,900)}catc
 window.addEventListener('error',ev=>{const m=bugMsg(ev.error||ev.message);if(/ResizeObserver|Script error|extension:\/\//.test(m))return;bugSend('🐞 خطأ تلقائي',m+(ev.filename?'\n@ '+ev.filename+':'+ev.lineno:''))});
 window.addEventListener('unhandledrejection',ev=>{const m=bugMsg(ev.reason);if(/AbortError|Failed to fetch|NetworkError|Load failed|timeout/i.test(m))return;bugSend('🐞 خطأ تلقائي',m)});
 /* مراقب التعليق: جيم شغال، مفيش توقيف ولا رسالة مفتوحة، والساعة واقفة على نفس الرقم 8 ثواني (وهي مش صفر) = تعليق */
-setInterval(()=>{try{if(document.hidden||PZ.on||document.querySelector('.cover'))return(BUG.freeze.t=0);const lv=typeof liveGame==='function'?liveGame():'';if(!lv)return(BUG.freeze.t=0);
+setInterval(()=>{try{if(PZ.on&&!document.querySelector('.cover.pzc'))bugSend('🧊 تعليق','صفحة التوقيف اتشالت والجيم متوقف في '+SCR);if(document.hidden||PZ.on||document.querySelector('.cover'))return(BUG.freeze.t=0);const lv=typeof liveGame==='function'?liveGame():'';if(!lv)return(BUG.freeze.t=0);
   const ck=document.querySelector('#qclk,#clk,.clock');const v=ck?ck.textContent.trim():'';if(!/[1-9]/.test(v))return(BUG.freeze.t=0);
   const k=SCR+'|'+v;if(k!==BUG.freeze.k){BUG.freeze.k=k;BUG.freeze.t=Date.now();return}
-  if(Date.now()-BUG.freeze.t>8000&&BUG.freeze.sent!==k){BUG.freeze.sent=k;bugSend('🧊 تعليق',`الساعة واقفة على ${v} في ${SCR} (${lv}) · QQ=${!!QQ} TIMER=${!!TIMER} G.playing=${!!(G&&G.playing)}`)}}catch(e){}},1000);
+  if(Date.now()-BUG.freeze.t>8000&&BUG.freeze.sent!==k){BUG.freeze.sent=k;const m=`الساعة واقفة على ${v} في ${SCR} (${lv}) · QQ=${!!QQ} TIMER=${!!TIMER} G.playing=${!!(G&&G.playing)}`+(pzNet()?' · '+netState():'');bugSend('🧊 تعليق',m);if(pzNet())pzSend({t:'dbg',m})}}catch(e){}},1000);
 /* «فيه مشكلة هنا»: من فقاعة الملاحظات. بيبعت صورة الشاشة اللي كنت فيها + كلامك + آخر حاجات عملتها */
 async function bugReport(){const shot=await bugShot();const d=document.createElement('div');d.className='cover bugc';
   d.innerHTML=`<div class="card bugcard"><div class="bugh"><span class="bugi">🐞</span><div><b>فيه مشكلة في الشاشة دي؟</b><small>هنبعت صورة الشاشة وكلامك للمطور</small></div></div>

@@ -2,7 +2,7 @@ function rNext(){
   RS.uc=RS.uc||new Set();let L=goodLetter(10),cat=pickQ(L);for(let t=0;t<25&&RS.uc.has(cat);t++){L=goodLetter(10);cat=pickQ(L)}RS.uc.add(cat);
   const top=`<div class="card" style="padding:10px"><div class="scene">${sceneSVG(RS.bad,'play')}</div>
    <div class="row sp" style="margin-top:6px"><span>إنقاذ: ${'🟢'.repeat(RS.good)}${'⚪'.repeat(NEED-RS.good)}</span><span>${'💔'.repeat(RS.bad)}${'❤️'.repeat(LIVES-RS.bad)}</span></div>
-   ${RS.log.length?`<div class="small mute" style="margin-top:4px">آخر إجابة: ${RS.log[RS.log.length-1]}</div>`:''}</div>`;
+   <div class="small mute rslog" style="margin-top:4px">${RS.log.length?'آخر إجابة: '+RS.log[RS.log.length-1]:'&nbsp;'}</div></div>`;
   quickQ({L,cat,time:20,nt:!!P.set.rsnt,top,swap:()=>rNext(),done:r=>{
     if(r.ok){RS.good+=r.dbl?2:1;RS.log.push('✅ '+esc(r.a))}else{RS.bad++;RS.log.push((r.timeout?'⏰ الوقت خلص':'❌ '+esc(r.a||''))+sugTxt(r))}
     if(RS.good>=NEED)return rEnd(true);if(RS.bad>=LIVES)return rEnd(false);FX=setTimeout(rNext,350)}});
@@ -68,14 +68,14 @@ function lightning(){const mx=P.set.ltmix===true;
   <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>
   <p class="small mute">أعلى نتيجة ليك: ${(P.st||{}).lightBest||0}</p>${hubHTML('speed','ltgo',SOLOSVG+'ابدأ لوحدك','')}`}</div>`,'light');}
 let ltVs=null;
-function botLightning(diff){const acc=DIFF[diff][1];let t=0,sc=0;while(t<60){const ta=2.5+(1-acc)*14*Math.random()+Math.random()*2;if(t+ta>60)break;t+=ta;if(Math.random()<acc)sc+=10*(ta<4?3:ta<8?2:1)}return sc}
+function botLightning(diff){const acc=DIFF[diff][1];let t=0,sc=0;while(t<60){const ta=3.5+(1-acc)*18*Math.random()+Math.random()*3;if(t+ta>60)break;t+=ta;if(Math.random()<acc)sc+=10*(ta<4?3:ta<8?2:1)}return sc}
 function ltStart(){bump('lightGames');LT={vs:ltVs,L:goodLetter(14),end:Date.now()+60000,score:0,ok:0,n:0,cats:noClash(freshOrder(dictCats(),wC)),i:0,last:''};ltNext()}
 function ltNext(){
   if(Date.now()>=LT.end)return ltEnd();
   let cat;for(let k=0;k<LT.cats.length;k++){const c=LT.cats[LT.i++%LT.cats.length];if(wordsFor(c,LT.L).length>=2){cat=c;break}}
   const top=`<div class="card" style="padding:10px"><div class="row sp"><b>⚡ ${LT.score}</b><span>${LT.ok} صح</span>${LT.last?`<span class="small">${LT.last}</span>`:''}</div></div>`;
-  quickQ({L:LT.L,cat,deadline:LT.end,skip:true,top,swap:null,done:r=>{
-    if(r.timeout)return ltEnd();
+  quickQ({L:LT.L,cat,deadline:LT.end,full:Math.max(20000,LT.end-Date.now()),skip:true,top,swap:null,done:r=>{
+    if(r.dl)LT.end=r.dl;if(r.timeout)return ltEnd();
     if(r.ok){const m=r.ms<4000?3:r.ms<8000?2:1,p=10*m*(r.dbl?2:1);LT.score+=p;LT.ok++;LT.last=`✅ +${p}${m>1?' ×'+m:''}`}else LT.last=(r.skip?'⏭ عدّيتها':'❌ '+esc(r.a))+sugTxt(r);
     ltNext()}});
 }

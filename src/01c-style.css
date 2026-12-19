@@ -663,4 +663,7 @@ body[data-scr=wordle] #toast.on{transform:none}
 @media(min-width:900px),(orientation:landscape) and (max-height:560px){.grid2>:last-child:nth-child(odd){grid-column:auto}}
 /* حزّر فزّر: كلمة 6 حروف على موبايل صغير بخط كبير متطلعش برا الشاشة */.wdr:has(.wdt:nth-child(6)){gap:4px;max-width:100%}.wdr:has(.wdt:nth-child(6)) .wdt{max-width:min(calc((100vw - 84px)/6),52px);min-width:0}
 .ltseg{margin:6px 0 12px}
+/* أنقذه!: لما الكيبورد مفتوح المشهد بيصغر عشان السؤال والخانة يبانوا من غير ما الصفحة تتنطط لفوق وتحت */
+body.kb[data-scr=quick] .scene{height:min(22vh,150px);background:#cfeefc}body.kb[data-scr=quick] .scene .scn{height:100%;width:100%}
+body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>

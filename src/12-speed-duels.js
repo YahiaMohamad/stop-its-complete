@@ -143,7 +143,7 @@ function milEnd2(how,r){stopTimers();QQ=null;markPlayed();const prize=how==='los
 /* ====== زرار الرجوع ====== */
 const INGAME=['play','spin','turn','review','wait','quick','sb','verify','joining','pickl'];
 function abortGame(){finSave();stopTimers();QQ=null;if(ML&&SCR==='quick'&&document.body.classList.contains('milth')){markPlayed();ML=null}if(SB){clearTimeout(SB.tm);if(SB.online){SB=null;return leave()}SB=null}if(G){G.playing=false;if(G.mode==='online'){return leave()}G=null}}
-function goBack(){const cov=document.querySelector('.cover');if(cov){cov.remove();return}
+function goBack(){if(PZ.on&&document.querySelector('.cover.pzc')){if(PZ.by==='me'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}return}const cov=[...document.querySelectorAll('.cover')].filter(c=>!c.classList.contains('pzc')).pop();if(cov){cov.remove();return}
   if(INGAME.includes(SCR)||(G&&G.playing)){ask('تنسحب من الجيم؟','تقدمك في الجيم ده مش هيتحفظ.',()=>{const on=(G&&G.mode==='online')||(SB&&SB.online);abortGame();if(!on&&!navBack())home()},'انسحب','كمّل');return}
   if(SCR==='home'||!SCR){ask('تقفل اللعبة؟','هتقدر ترجع تكمل في أي وقت.',()=>{try{window.Capacitor.Plugins.App.exitApp()}catch(e){}},'اقفل','لا');return}
   const B={mil:()=>ML?A.milquit():home(),du:()=>DU&&DU.phase!=='end'?A.duquit():home(),gxplay:()=>GX?A.gxquit():home(),pals:()=>playHub(),palpick:()=>pals(),pal:()=>ask('تنسحب من الماتش؟','',()=>{if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}PG=null;pals()},'انسحب','لا'),bt:()=>playHub(),btscan:()=>A.btback(),btwait:()=>{btOff();btScreen()},cats:()=>A.catdone(),tut:tutList,nbc:notebook,jstage:journey,lobby:()=>ask('تقفل الغرفة؟','',leave,'اقفل','لا'),clobby:()=>ask('تخرج من الغرفة؟','',leave,'اخرج','لا')};

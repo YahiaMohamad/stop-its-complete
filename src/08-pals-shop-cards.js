@@ -57,7 +57,7 @@ function qStat(c,ok,ms){if(ok){bump('okAns');P.correct=(P.correct||0)+1}if(!c||!
 /* بين الأسئلة بنحتفظ بنفس خانة الكتابة عشان الكيبورد ميقفلش ويفتح تاني (ده اللي كان عامل نطّة لفوق ولتحت) */
 var QKEEP=null;
 /* لو حصل أي خطأ بعد الإجابة، الجيم ميعلقش: نسجّل الخطأ ونرجّعك بأمان */
-function qDone(o,r){try{if(r&&r.ok&&o.L){P.letters=P.letters||[];if(!P.letters.includes(o.L))P.letters.push(o.L)}}catch(e){}try{o.done(r)}catch(e){gameCrash(e)}}
+function qDone(o,r){try{if(r&&o&&o.dl)r.dl=o.dl}catch(e){}try{if(r&&r.ok&&o.L){P.letters=P.letters||[];if(!P.letters.includes(o.L))P.letters.push(o.L)}}catch(e){}try{o.done(r)}catch(e){gameCrash(e)}}
 function gameCrash(e){try{if(typeof bugSend==='function')bugSend('🐞 خطأ تلقائي',(e&&(e.stack||e.message)||String(e))+'\n(اللعبة رجّعت اللاعب للرئيسية)')}catch(_){}try{console.error(e);P.errs=(P.errs||[]).slice(-9);P.errs.push({t:Date.now(),s:SCR,m:String(e&&(e.stack||e.message)||e).slice(0,300)});save()}catch(_){}
   try{abortGame()}catch(_){}try{stopTimers();QQ=null}catch(_){}toast('⚠️ حصلت مشكلة صغيرة ورجّعناك، جرّب تاني');try{home()}catch(_){}}
 function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length){try{const okL=LETTERS.filter(l=>wordsFor(o.cat,l).length>=3),L2=okL.length?rnd(okL):'';if(L2){bugSend&&bugSend('🐞 خطأ تلقائي','سؤال ملوش إجابات: '+o.cat+' '+o.L);o.L=L2}}catch(e){}}{const a=document.activeElement;if(a&&a.id==='qi'&&SCR==='quick')QKEEP=a}
@@ -70,7 +70,7 @@ function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length
   {const ni=$('#qi');if(QKEEP&&ni&&QKEEP!==ni){QKEEP.value='';QKEEP.readOnly=false;ni.replaceWith(QKEEP);try{QKEEP.focus({preventScroll:true})}catch(e){}}QKEEP=null}
   setTimeout(()=>{const i=$('#qi');if(i&&document.activeElement!==i)try{i.focus({preventScroll:true})}catch(e){i.focus({preventScroll:true})}},60);
   let last=Date.now();
-  TIMER=setInterval(()=>{if(o.nt){const c=$('#qclk');if(c)c.textContent='∞';const b=$('#qtb');if(b)b.style.width='100%';return}const now=Date.now();if(o.pz){if(!document.querySelector('.cover.askc')){o.pz=0;document.body.classList.remove('qpz')}else{o.dl+=now-last;last=now;return}}if(o.frz&&now<o.frz){o.dl+=now-last;$('#qclk')&&$('#qclk').classList.add('frz')}else $('#qclk')&&$('#qclk').classList.remove('frz');last=now;
+  TIMER=setInterval(()=>{if(o.nt){const c=$('#qclk');if(c)c.textContent='∞';const b=$('#qtb');if(b)b.style.width='100%';return}const now=Date.now();if(o.pz){if(!document.querySelector('.cover.askc')){o.pz=0;document.body.classList.remove('qpz')}else{o.dl+=now-last;o.t0+=now-last;last=now;return}}if(o.frz&&now<o.frz){o.dl+=now-last;o.t0+=now-last;$('#qclk')&&$('#qclk').classList.add('frz')}else $('#qclk')&&$('#qclk').classList.remove('frz');last=now;
     const left=Math.max(0,o.dl-now),c=$('#qclk');if(!c)return;c.textContent=Math.ceil(left/1000);$('#qtb').style.width=Math.min(100,left/Math.max(T,o.dl-o.t0)*100)+'%';
     $('.qq').classList.toggle('warn',left<4000);if(left<=0){stopTimers();QQ=null;qStat(o.cat,false,0);qDone(o,{ok:false,timeout:true,sug:qSug(o)})}},120);
   $('#qf').addEventListener('submit',async e=>{e.preventDefault();const a=$('#qi').value.trim();if(!a||o.sent)return;o.sent=1;stopTimers();const ms=Date.now()-o.t0;/* من غير readOnly عشان الكيبورد ميقفلش */
@@ -85,7 +85,7 @@ function quickQ(o){if(o&&o.cat&&o.L&&catOf(o.cat).d&&!wordsFor(o.cat,o.L).length
         bump('objections');reportWord(o.cat,a);try{shareWord(o.cat,a,'objection')}catch(x){}toast('✅ حسبناهالك، وبعتناها تتراجع عشان تتضاف للقاموس');const v2=validate(o.cat,a,o.L);go(v2.s==='ok'?v2:{s:'ok',canon:a,k:key(a)})};
       return}
     fin(v)});
-  CUR={rewind:()=>{o.dl=Date.now()+(o.time?o.time*1000:20000)},time:()=>{o.dl+=20000},freeze:()=>{o.frz=Date.now()+10000},double:()=>{o.dbl=true},
+  CUR={rewind:()=>{o.dl=Date.now()+(o.time?o.time*1000:(o.full||20000));o.t0=Date.now()},time:()=>{o.dl+=20000},freeze:()=>{o.frz=Date.now()+10000},double:()=>{o.dbl=true},
     reveal:()=>{const w=wordsFor(o.cat,o.L);if(!w.length||o.sent||o.rv)return false;const i=$('#qi');if(!i)return false;o.rv=1;
        /* كارت الكشف: بيكتب الإجابة ويوريهالك ثانية عشان تحفظها، وبعدين بيدوس ✓ لوحده. الوقت واقف في الثانية دي */
        i.value=rnd(w.slice(0,30));i.readOnly=true;i.classList.add('rvl');o.dl+=1100;setTimeout(()=>{const f=$('#qf');if(QQ===o&&!o.sent&&f){i.readOnly=false;try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{cancelable:true}))}}},1000)},

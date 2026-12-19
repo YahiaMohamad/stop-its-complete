@@ -164,7 +164,7 @@ const A={
   avatars,achs,themes,menu,journey,rescue,chain,lightning,
   setpal:id=>{P.pal=id;save();applyPal();themes()},
   usecard:k=>useCard(k),buycard:k=>buyCard(k),
-  rgo:()=>rNext(),chgo:()=>{CH.vs=null;CH.nt=!!P.set.chnt;chNext()},ltgo:()=>{ltVs=null;ltStart()},qskip:()=>{if(QQ){const o=QQ;stopTimers();QQ=null;o.done({ok:false,skip:true,sug:qSug(o)})}},
+  rgo:()=>rNext(),chgo:()=>{CH.vs=null;CH.nt=!!P.set.chnt;chNext()},ltgo:()=>{ltVs=null;ltStart()},qskip:()=>{if(QQ){const o=QQ;stopTimers();QQ=null;o.done({ok:false,skip:true,dl:o.dl,sug:qSug(o)})}},
   jstage:i=>jStage(i),jplay:i=>jPlay(i),
   buygav:a=>buyGav(a),
   /* شراء أفاتار موسم فات */

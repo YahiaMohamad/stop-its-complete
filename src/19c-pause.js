@@ -10,7 +10,9 @@ function pzGame(){try{
   return['gxplay','pal','du','sb','mil'].includes(SCR)}catch(e){return false}}
 const pzNet=()=>!!((NET.host&&NET.conns&&NET.conns.length&&!NET.inLobby)||(!NET.host&&NET.hostConn&&NET.hostConn.open));
 function pzSend(m){try{if(NET.host)netAll(m);else netSend(m)}catch(e){}}
-function pzBtn(){let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
+function pzBtn(){/* حارس: لو صفحة التوقيف اتشالت بأي طريقة والجيم لسه متوقف، كان الجيم بيتجمد من غير زرار. نرجّعها أو نكمّل */
+  if(PZ.on&&!document.querySelector('.cover.pzc')){try{bugSend('🧊 تعليق','صفحة التوقيف اتشالت والجيم متوقف في '+SCR+' (اترجعت لوحدها)')}catch(e){}if(!pzGame()&&PZ.by==='me')pzStop();else{const d=document.createElement('div');d.className='cover pzc';document.body.appendChild(d);pzDraw()}}
+  let b=$('#pzb');if(!b){b=document.createElement('button');b.id='pzb';b.type='button';b.setAttribute('aria-label','وقّف الجيم');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pzMine()});document.body.appendChild(b)}
   const on=!PZ.on&&pzGame()&&!document.querySelector('.cover.askc');b.hidden=!on;
   if(on)pzPlace(b)}
@@ -38,6 +40,10 @@ function pzDraw(){const d=document.querySelector('.cover.pzc');if(!d)return;cons
   d.onclick=e=>{const b=e.target.closest('[data-pz]');if(!b)return;if(b.dataset.pz==='bug'){d.style.visibility='hidden';bugReport().then(()=>{const c=document.querySelector('.cover.bugc');const back=()=>{d.style.visibility=''};if(!c)return back();new MutationObserver((m,o)=>{if(!c.isConnected){o.disconnect();back()}}).observe(document.body,{childList:true})});return}if(b.dataset.pz==='go'){if(pzNet())pzSend({t:'pz',on:0});pzStop('▶ كمّلنا')}
     else if(b.dataset.pz==='quit')ask('تنسحب من الماتش؟','الماتش هيخلص عندك ومش هتتحسب عليك خسارة.',pzQuit,'انسحب','استنى')}}
 function pzTick(){if(!PZ.on)return clearInterval(PZ.iv);
+  if(PZ.by==='me'&&!pzGame())return pzStop();
+  /* نبض كل 3 ثواني وإحنا موقّفين: لو رسالة «كمّلنا» ضاعت عند صاحبك، جهازه بيكمّل لوحده بدل ما يفضل متجمد */
+  if(PZ.by==='me'&&PZ.net&&pzNet()&&RNOW()-(PZ.hbs||0)>3000){PZ.hbs=RNOW();pzSend({t:'pz',on:1,name:P.name})}
+  if(PZ.by==='opp'&&PZ.hb&&RNOW()-PZ.hb>11000)return pzStop('▶ '+(PZ.who||'خصمك')+' رجع، كمّلنا');
   /* خصمك قفل أو النت قطع: مفيش حد نستناه */
   if(PZ.by==='opp'&&!pzNet())return pzStop('🔌 الاتصال بخصمك اتقطع');
   if(PZ.by==='opp'&&!pzGame())return pzStop();
@@ -51,7 +57,17 @@ function pzQuit(){pzStop();try{stopTimers()}catch(e){}
   try{if(G)G.playing=false}catch(e){}try{if(WD&&WD.duel){clearInterval(WD.ttm);WD.done=true;if(WDD)WDD.over=true}}catch(e){}try{QQ=null}catch(e){}
   home();setTimeout(()=>toast('🏳️ انسحبت من الماتش، ومتتحسبتش عليك خسارة'),200)}
 /* رسالة التوقيف من الطرف التاني. المضيف بيبعتها لباقي اللاعيبة */
-function pzNetMsg(d,conn){if(!d||d.t!=='pz')return false;
+function pzNetMsg(d,conn){try{NET.rx=RNOW()}catch(e){}if(d&&d.t==='hb')return true;
+  /* الجهاز التاني لقى تعليق: نبعت حالتنا إحنا كمان، عشان المشكلة ساعات بتبان عند واحد بس */
+  if(d&&d.t==='dbg'){try{bugSend('🧊 تعليق عند الخصم',`خصمي (${NET.host?'الضيف':'المضيف'}) بلّغ: ${str(d.m||'',300)}\nحالتي: ${netState()}`)}catch(e){}return true}
+  if(!d||d.t!=='pz')return false;
   if(NET.host&&conn)try{NET.conns.forEach(c=>{if(c!==conn)try{c.send(d)}catch(e){}})}catch(e){}
-  if(+d.on){if(!PZ.on&&pzGame())pzStart('opp',str(d.name||'',18))}else if(PZ.on&&PZ.by==='opp')pzStop('▶ '+(PZ.who||'خصمك')+' رجع، كمّلنا');
+  if(+d.on){PZ.hb=RNOW();if(!PZ.on&&pzGame())pzStart('opp',str(d.name||'',18))}else if(PZ.on&&PZ.by==='opp')pzStop('▶ '+(PZ.who||'خصمك')+' رجع، كمّلنا');
   return true}
+
+/* حالة الجيم في سطر (للبلاغات): مين المضيف، الشاشة، الساعة، وآخر رسالة وصلت إمتى */
+function netState(){try{const ck=document.querySelector('#qclk,#clk,.clock,[id$=clk]');return `${NET.host?'مضيف':'ضيف'} · شاشة ${SCR} · ساعة ${ck?ck.textContent.trim():'-'} · آخر رسالة من ${NET.rx?Math.round((RNOW()-NET.rx)/1000)+'ث':'؟'} · PZ=${PZ.on?PZ.by:0} · QQ=${!!QQ} TIMER=${!!TIMER} GX=${typeof GX!=='undefined'&&!!GX}`}catch(e){return '?'}}
+/* أونلاين: نبض كل 4 ثواني وقت الجيم. لو مفيش ولا رسالة من خصمك 15 ثانية والجيم مش متوقف = الاتصال علّق: نبلّغ من الجهازين ونقولك */
+setInterval(()=>{try{if(!pzNet()||!pzGame()||document.hidden)return;pzSend({t:'hb'});if(PZ.on)return;
+  if(NET.rx&&RNOW()-NET.rx>15000&&!NET.stuckSent){NET.stuckSent=1;const m=netState();bugSend('🧊 تعليق أونلاين',m);pzSend({t:'dbg',m});toast('📶 الاتصال بخصمك بطيء… استنى ثواني',1)}
+  else if(NET.rx&&RNOW()-NET.rx<5000)NET.stuckSent=0}catch(e){}},4000);
