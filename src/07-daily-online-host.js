@@ -51,7 +51,7 @@ function onIncoming(conn){
   });
 }
 function hostBind(conn){if(!NET.conns.includes(conn))NET.conns.push(conn);conn.on('data',d=>hostMsg(conn,d));conn.on('close',()=>dropClient(conn))}
-function dropClient(conn){NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=='undefined'&&CH&&CH.par&&CH.par.host)setTimeout(chCheck,150);const gone=NET.lobby.find(p=>p.cid===conn.peer);NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);
+function dropClient(conn){if(conn&&conn.__gone)return;try{conn.__gone=1}catch(e){}NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=='undefined'&&CH&&CH.par&&CH.par.host)setTimeout(chCheck,150);const gone=NET.lobby.find(p=>p.cid===conn.peer);NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);
   if(gone)toast(gone.name+' خرج');if(NET.inLobby){netAll(lobbyMsg());if(SCR==='lobby')lobby()}
   else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);oppGoneMark(i);checkAll()}}
   oppGone(conn)}

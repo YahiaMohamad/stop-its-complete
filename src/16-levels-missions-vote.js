@@ -142,7 +142,7 @@ function oppApprove(o){return new Promise(res=>{
   setTimeout(()=>{if(OAP[id]){delete OAP[id];res('to')}},9500)})}
 function oaNet(d){if(!d||typeof d!=='object')return false;
   if(d.t==='oaa'){const f=OAP[d.id];if(f){delete OAP[d.id];f(!!d.ok)}return true}
-  if(d.t==='oaq'){const o=document.createElement('div');o.className='cover askc';let done=false;const ans=y=>{if(done)return;done=true;o.remove();oaSend({t:'oaa',id:str(d.id,12),ok:y})};
+  if(d.t==='oaq'){try{if(GX&&GX.online&&GX.phase==='ans')GX.dl=Math.max(GX.dl,Date.now()+16000)}catch(e){}const o=document.createElement('div');o.className='cover askc';let done=false;const ans=y=>{if(done)return;done=true;o.remove();oaSend({t:'oaa',id:str(d.id,12),ok:y})};
     o.innerHTML=`<div class="card center"><div style="font-size:40px">✋</div><h3>${esc(str(d.on,18))} معترض</h3><p>كتب في «${esc(str(d.cn,30))}»:</p><div class="big" style="font-size:30px;margin:6px 0">«<bdi>${esc(str(d.w,30))}</bdi>»</div><p class="small mute">اللعبة مالقيتهاش. تنفع ولا لأ؟ لو مردتش هتتحسبله.</p><div class="grid2"><button class="btn y" data-y="1">✅ تنفع</button><button class="btn g" data-y="0">❌ متنفعش</button></div><i class="objt" style="position:relative;display:block;margin-top:10px;animation-duration:8s"></i></div>`;
     document.body.appendChild(o);o.querySelector('[data-y="1"]').onclick=()=>ans(true);o.querySelector('[data-y="0"]').onclick=()=>ans(false);setTimeout(()=>{if(!done){done=true;o.remove()}},8000);return true}
   return false}

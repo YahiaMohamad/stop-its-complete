@@ -148,7 +148,7 @@ function gxDraw(first){if(!GX)return;const n=GX.n,here=gxHere(),pick=GX.phase===
   show(`<div class="gxwrap ${GX.kind}">${gxHead()}<p class="gxst" id="gxst">${st}</p>
    <div class="gxstage"><div class="gxboard n${n} ${first?'intro':''}" style="--n:${n}">${GX.cells.map(cell).join('')}<svg class="gxline" id="gxline" viewBox="0 0 ${n*100} ${n*100}" preserveAspectRatio="none"></svg></div></div>
    <div id="gxpanel"></div>
-   <div class="row sp" style="margin-top:10px"><span class="small mute">${GXN} · ${DIFF[GX.diff][0]} · ${GX.T?GX.T+' ث للإجابة':'من غير وقت'}</span><button class="lnk" data-act="gxquit">🏳 انسحاب</button></div></div>`,'gxplay');
+   <div class="row sp" style="margin-top:10px"><span class="small mute">${GXN} · ${DIFF[GX.diff][0]} · ${GX.T?GX.T+' ث للإجابة':'من غير وقت'}</span><span class="row" style="gap:14px"><button class="lnk" data-act="gxdraw">🤝 تعادل</button><button class="lnk" data-act="gxquit">🏳 انسحاب</button></span></div></div>`,'gxplay');
   GX.cells.forEach(c=>c.fresh=false);if(GX.line)gxDrawLine(GX.line);if(GX.phase==='ans')gxPanel()}
 
 /* ---------- الاختيار والإجابة ---------- */
@@ -168,7 +168,7 @@ function gxTimer(){clearInterval(GX.tm);if(!GX.T)return;const T=GX.T*1000,id=GX.
     const q=$('.gxq');if(q)q.classList.toggle('warn',left<4000);
     if(left<=0&&!GX.busy&&gxHere()){clearInterval(GX.tm);gxResolve(false,'',true)}
     /* لو دور التاني ووقته خلص من 10 ثواني ومفيش أي رد وصل: نعتبره الوقت خلص عليه بدل ما الماتش يعلق */
-    else if(GX.online&&!gxHere()&&Date.now()-GX.dl>10000){clearInterval(GX.tm);gxResolve(false,'',true)}},100)}
+    else if(GX.online&&!gxHere()&&Date.now()-GX.dl>16000){clearInterval(GX.tm);gxResolve(false,'',true)}},100)}
 /* التحقق: القاموس + القواميس القريبة + البحث الذكي (كل المصادر) زي باقي الأوضاع */
 async function gxAnswer(a){if(!GX||GX.phase!=='ans'||!gxHere()||GX.busy)return;GX.busy=1;clearInterval(GX.tm);const x=GX.cells[GX.sel],inp=$('#gxi');if(inp)inp.readOnly=true;
   let v=validate(x.c,a,x.L);const d=catOf(x.c).d;
@@ -199,9 +199,10 @@ function gxApply(m,who){const x=GX.cells[m.i];if(!x)return;GX.phase='done';
   setTimeout(()=>{if(!GX)return;if(!m.ok&&m.nc){x.c=m.nc.c;x.L=m.nc.L;x.f=0}const w=gxCheck();if(w)return gxEnd(w);GX.turn=1-GX.turn;gxTurn()},m.ok?1150:1500)}
 function gxCheck(){const C=GX.cells;for(const ln of GX.lines){const o=C[ln[0]].o;if(o!==-1&&ln.every(k=>C[k].o===o))return{w:o,line:ln}}
   const cnt=o=>C.filter(c=>c.o===o).length;
-  if(C.every(c=>c.o!==-1)){const a=cnt(0),b=cnt(1);return{w:GX.kind==='xo'||a===b?-1:(a>b?0:1),line:null,full:true}}
-  if(C.filter(c=>c.o===-1).every(c=>(c.f||0)>=4)){const a=cnt(0),b=cnt(1);return{w:a===b?-1:(a>b?0:1),line:null,stuck:true}}
-  if(!GX.lines.some(ln=>new Set(ln.map(k=>C[k].o).filter(o=>o!==-1)).size<2)){const a=cnt(0),b=cnt(1);return{w:a===b?-1:(a>b?0:1),line:null,blocked:true}}
+  /* مفيش فوز بعدد المربعات: اللي بيبدأ بيحل أكتر، فده كان ظلم. لو مفيش خط ممكن يكمل أو محدش عارف يحل = تعادل */
+  if(C.every(c=>c.o!==-1))return{w:-1,line:null,full:true};
+  if(C.filter(c=>c.o===-1).every(c=>(c.f||0)>=4))return{w:-1,line:null,stuck:true};
+  if(!GX.lines.some(ln=>new Set(ln.map(k=>C[k].o).filter(o=>o!==-1)).size<2))return{w:-1,line:null,blocked:true};
   return null}
 function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,cs=document.querySelectorAll('.gxc'),sr=s.getBoundingClientRect();
   const p=k=>{const r=cs[k]&&cs[k].getBoundingClientRect();if(!r||!sr.width)return[(k%n)*100+50,Math.floor(k/n)*100+50];return[(r.left+r.width/2-sr.left)/sr.width*n*100,(r.top+r.height/2-sr.top)/sr.height*n*100]},a=p(ln[0]),b=p(ln[ln.length-1]);
@@ -216,7 +217,7 @@ function gxEnd(r){clearInterval(GX.tm);markPlayed();GX.win=r.w;GX.line=r.line;GX
   const gid=GX.id;setTimeout(()=>{if(!GX||GX.id!==gid||SCR!=='gxplay')return;const wn=draw?null:GX.players[r.w];const d=document.createElement('div');d.className='cover gxres mres';
     const title=draw?'تعادل!':loc?`${esc(wn.name)} كسب! 🎉`:won?'كسبت!':esc(wn.name)+' كسب';
     d.innerHTML=`<div class="card center"><div class="gxtro ${won||loc&&!draw?'w':draw?'d':'l'}">${draw?'🤝':won||loc?'🏆':'😤'}</div><h2>${title}</h2>
-     <p class="mute">${r.stuck?'المربعات الفاضية محدش عرف يجاوبها، فالأكتر مربعات كسب.':r.blocked?'مفيش خط ممكن يكمل، فالأكتر مربعات كسب.':r.full&&!draw?'اللوحة خلصت والأكتر مربعات كسب.':draw?'اللوحة اتملت من غير خط.':'صفّها '+(GX.kind==='xo'?'3':'4')+' ورا بعض 🔥'}</p>
+     <p class="mute">${r.agreed?'اتفقتوا تنهوا الماتش تعادل 🤝':r.stuck?'المربعات الفاضية محدش عرف يجاوبها، فالماتش تعادل.':r.blocked?'مفيش خط ممكن يكمل لحد، فالماتش تعادل.':draw?'اللوحة اتملت من غير خط.':'صفّها '+(GX.kind==='xo'?'3':'4')+' ورا بعض 🔥'}</p>
      <p><span class="badge k">+${coins} عملة</span> <span class="badge">+${xp} XP</span></p>
      <div class="grid2">${GX.online?(NET.host?'<button class="btn y" data-act="lobbyback">ماتش تاني</button>':(NET.hostConn&&NET.hostConn.open&&!NET.rm?'<button class="btn y" data-act="toroom">🏠 الغرفة</button>':''))+'<button class="btn g" data-act="leave">خروج</button>':`<button class="btn y" data-act="gxagain">ماتش تاني</button><button class="btn g" data-act="gxhome">رجوع</button>`}</div></div>`;
     d.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)d.remove()});document.body.appendChild(d)},1500)}
@@ -248,7 +249,9 @@ function gxNet(d){if(!d||(!GX&&d.t!=='gxstart'))return false;
   if(d.t==='gxpass'){if(GX.phase==='pick'&&GX.turn!==GX.meI&&(d.pn==null||+d.pn===(GX.pn||0)+1))gxPass(true);return true}
   if(d.t==='gxres'){if(GX.turn===GX.meI||GX.phase!=='ans'||+d.i!==GX.sel)return true;const nc=d.nc&&d.nc.c?{c:str(d.nc.c,30),L:str(d.nc.L,1)}:null;gxApply({i:+d.i,ok:!!d.ok,w:str(d.w,30),nc,to:!!d.to},GX.turn);return true}
   if(d.t==='gxend')return true;
-  if(d.t==='gxquit'){toast('🏳 '+GX.players[1-GX.meI].name+' انسحب');gxEnd({w:GX.meI,line:null});return true}
+  if(d.t==='gxdro'){if(GX.win==null&&+d.id===+GX.id)ask('🤝 '+GX.players[1-GX.meI].name+' عايز ينهي الماتش تعادل','موافق؟',()=>{if(!GX||GX.win!=null)return;gxSend({t:'gxdra',ok:1,id:GX.id});gxEnd({w:-1,line:null,agreed:true})},'🤝 موافق','لأ نكمّل',()=>{if(GX)gxSend({t:'gxdra',ok:0,id:GX.id})});return true}
+  if(d.t==='gxdra'){if(GX.win==null&&+d.id===+GX.id&&GX.dro){GX.dro=0;if(+d.ok)gxEnd({w:-1,line:null,agreed:true});else toast('✋ خصمك عايز يكمّل')}return true}
+  if(d.t==='gxquit'){if(GX.win!=null)return true;toast('🏳 '+GX.players[1-GX.meI].name+' انسحب');gxEnd({w:GX.meI,line:null});return true}
   return false}
 function gxHostMsg(conn,d){if(!d||!String(d.t||'').startsWith('gx'))return false;return gxNet(d)}
 
@@ -256,7 +259,8 @@ Object.assign(A,{
   gx:()=>gx(),gxk:k=>{if(!GXK[k])return;P.set.gxk=k;save();keep(()=>gx(k))},gxm:m=>{if(!['bot','local','online'].includes(m))return;P.set.gxm=m;save();keep(()=>gx())},gxd:k=>{if(!DIFF[k])return;P.set.diff=k;save();keep(()=>gx())},gxt:t=>{P.set.gxt=+t;save();keep(()=>gx())},
   gxgo:()=>{const k=P.set.gxk||'xo';const i=$('#gxp2');if(i){P.set.gxp2=i.value.trim().slice(0,16);save()}if(P.set.gxm==='online')return friendPick(k);gxStart(false)},
   gxpick:i=>gxSelect(+i),gxagain:()=>gxStart(false),gxhome:()=>{GX=null;gx()},
-  gxquit:()=>ask('انسحاب؟',GX&&GX.local?'الماتش هيخلص.':'لو انسحبت المنافس هيكسب الماتش.',()=>{if(!GX)return home();if(GX.online)gxSend({t:'gxquit'});clearInterval(GX.tm);GX=null;home()})});
+  gxdraw:()=>gxDrawOffer(),
+  gxquit:()=>(!GX||GX.win!=null)?(GX=null,home()):ask('انسحاب؟',GX&&GX.local?'الماتش هيخلص.':'لو انسحبت المنافس هيكسب الماتش.',()=>{if(!GX)return home();if(GX.online)gxSend({t:'gxquit'});clearInterval(GX.tm);GX=null;home()})});
 
 /* ====== 🧩 حزّر فزّر (وردل بالعربي) ======
    خانة من خانات القاموس + مربعات فاضية بعدد حروف الكلمة. خمّن الكلمة:
@@ -296,3 +300,10 @@ function wordle(){if(WD&&WD.duel){clearInterval(WD.ttm);if(WDD&&WDD.online&&!WDD
 function wdNew(){if(WD&&WD.duel)clearInterval(WD.ttm);WDD=null;WDSOLO=null;const q=wdPick();WD={c:q.c,w:q.w,ans:q.ans,n:q.ans.length,rows:[],cur:Array(q.ans.length).fill(''),pos:0,max:6,keys:{},done:false,win:false,rev:{},more:false};
   wdUse(q.c,q.w);save();wdDraw(true)}
 const wdEq=c=>({'ة':'ه','ى':'ي','ئ':'ي','ؤ':'و','أ':'ا','إ':'ا','آ':'ا'}[c]||c);
+
+/* 🤝 تعادل بالاتفاق: لو الماتش اتعقد ومحدش عارف يحل. أونلاين خصمك لازم يوافق، والكمبيوتر بيوافق لو مش كسبان */
+function gxDrawOffer(){if(!GX||GX.win!=null)return;const C=GX.cells,cnt=o=>C.filter(c=>c.o===o).length;
+  if(GX.local)return ask('🤝 تنهوا الماتش تعادل؟','الاتنين موافقين؟',()=>{if(GX&&GX.win==null)gxEnd({w:-1,line:null,agreed:true})},'تعادل','نكمّل');
+  if(!GX.online){const bot=1-GX.meI;return ask('🤝 تعرض تعادل على الكمبيوتر؟','',()=>{if(!GX||GX.win!=null)return;if(cnt(bot)>cnt(GX.meI)+1)return toast('🤖 '+GX.players[bot].name+' رفض… شايف إنه كسبان');gxEnd({w:-1,line:null,agreed:true})},'اعرض','لأ')}
+  if(GX.dro&&Date.now()-GX.dro<20000)return toast('⏳ مستنيين رد خصمك على التعادل');
+  GX.dro=Date.now();gxSend({t:'gxdro',id:GX.id});toast('🤝 بعتنا لخصمك إنك عايز تعادل…')}
