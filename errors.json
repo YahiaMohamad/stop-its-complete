@@ -26,5 +26,47 @@
   "sample": "الساعة واقفة على 57 في quick (q) · QQ=true TIMER=true G.playing=false",
   "last": 1797614270771,
   "trail": "19:17:00 دوس usecard:double\n19:17:01 دوس usecard:reveal\n19:17:04 شاشة ltend\n19:17:08 دوس home\n19:17:08 شاشة home\n19:17:09 دوس playhub\n19:17:10 شاشة playhub\n19:17:13 دوس lightning\n19:17:14 شاشة light\n19:17:16 دوس hubgo:speed|ltgo\n19:17:16 شاشة quick\n19:17:21 دوس usecard:reveal\n19:17:31 دوس usecard:reveal\n19:17:37 دوس usecard:time\n19:17:40 دوس usecard:freeze"
+ },
+ "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 19ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق أونلاين",
+  "first": 1797697120869,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.249.": 1
+  },
+  "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 19ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1797697120869,
+  "trail": "18:17:43 شاشة home\n18:18:02 دوس playhub\n18:18:02 شاشة playhub\n18:18:04 دوس rmpick\n18:18:14 شاشة wordle\n18:18:31 دوس wdkey:del\n18:18:38 دوس wdkey:ok"
+ },
+ "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 21ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق أونلاين",
+  "first": 1797697149831,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.249.": 1
+  },
+  "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 21ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1797697149831,
+  "trail": "18:18:31 دوس wdkey:del\n18:18:38 دوس wdkey:ok\n18:18:48 دوس wdpos:0\n18:19:05 دوس wdnext"
+ },
+ "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 17ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق أونلاين",
+  "first": 1797697217473,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.249.": 1
+  },
+  "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 17ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1797697217473,
+  "trail": "18:19:23 دوس wdkey:ok\n18:19:52 دوس wdnext\n18:20:06 دوس wdkey:del\n18:20:06 دوس wdkey:del\n18:20:07 دوس wdkey:del"
  }
 }
