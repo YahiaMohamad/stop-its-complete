@@ -219,7 +219,7 @@ function gxEnd(r){clearInterval(GX.tm);markPlayed();GX.win=r.w;GX.line=r.line;GX
     d.innerHTML=`<div class="card center"><div class="gxtro ${won||loc&&!draw?'w':draw?'d':'l'}">${draw?'🤝':won||loc?'🏆':'😤'}</div><h2>${title}</h2>
      <p class="mute">${r.agreed?'اتفقتوا تنهوا الماتش تعادل 🤝':r.stuck?'المربعات الفاضية محدش عرف يجاوبها، فالماتش تعادل.':r.blocked?'مفيش خط ممكن يكمل لحد، فالماتش تعادل.':draw?'اللوحة اتملت من غير خط.':'صفّها '+(GX.kind==='xo'?'3':'4')+' ورا بعض 🔥'}</p>
      <p><span class="badge k">+${coins} عملة</span> <span class="badge">+${xp} XP</span></p>
-     <div class="grid2">${GX.online?(NET.host?'<button class="btn y" data-act="lobbyback">ماتش تاني</button>':(NET.hostConn&&NET.hostConn.open&&!NET.rm?'<button class="btn y" data-act="toroom">🏠 الغرفة</button>':''))+'<button class="btn g" data-act="leave">خروج</button>':`<button class="btn y" data-act="gxagain">ماتش تاني</button><button class="btn g" data-act="gxhome">رجوع</button>`}</div></div>`;
+     <div class="grid2">${GX.online?(onPost()?'':NET.host?'<button class="btn y" data-act="lobbyback">ماتش تاني</button>':(NET.hostConn&&NET.hostConn.open&&!NET.rm?'<button class="btn y" data-act="toroom">🏠 الغرفة</button>':''))+'<button class="btn g" data-act="leave"'+(onPost()?' style="grid-column:1/-1"':'')+'>خروج</button>':`<button class="btn y" data-act="gxagain">ماتش تاني</button><button class="btn g" data-act="gxhome">رجوع</button>`}</div>${GX.online&&onPost()?'<div style="text-align:start;margin-top:10px">'+postCard(GX.kind)+'</div>':''}</div>`;
     d.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)d.remove()});document.body.appendChild(d)},1500)}
 
 /* ---------- الكمبيوتر ---------- */

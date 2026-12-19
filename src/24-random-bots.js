@@ -76,8 +76,8 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     if(dl<Infinity)later(()=>B.clSend(R.r,false),dl+400+Math.random()*900)};
   B.clSend=(r,fast)=>{const R=B.cr;if(!R||R.r!==r||R.sent)return;R.sent=true;const a=Object.assign({},R.typed);later(()=>say({t:'ans',r,a}),fast?250+Math.random()*500:300+Math.random()*800)};
   /* سلسلة */
-  B.chain=()=>{const res=botChain(o.dk),t0=Date.now(),dur=(7000+res.chain*(3200+Math.random()*4200))*o.spd;let hd=0;
-    const tk=()=>{const now=Date.now();if(!hd&&NET.chres&&NET.chres[0])hd=now+4500+Math.random()*12000;if(now-t0>=dur||(hd&&now>=hd)){const k=hd&&now-t0<dur?(now-t0)/dur:1,ch=Math.max(0,Math.round(res.chain*k));say({t:'chres',chain:ch,score:Math.round(res.score*(res.chain?ch/res.chain:0))});return}later(tk,500)};tk()};
+  B.chain=()=>{const res=botChain(o.dk,1),t0=Date.now(),dur=(7000+res.chain*(3200+Math.random()*4200))*o.spd;let hd=0;
+    const tk=()=>{const now=Date.now();if(!hd&&NET.chres&&NET.chres[0])hd=now+4500+Math.random()*8000;if(now-t0>=dur||(hd&&now>=hd)){/* لما إنت تخلص هو بيخلص أسرع، بس سلسلته كاملة (قبل كده كانت بتتقص لصفر) */const ch=res.chain;say({t:'chres',chain:ch,score:Math.round(res.score*(res.chain?ch/res.chain:0))});return}later(tk,500)};tk()};
   /* سرعة / أنقذه / عشوائي سريع */
   B.sbq=d=>{const n=+d.n,c=str(d.c,30),L=str(d.L,1);B.sbn=n;B.sbq0={c,L};B.sbk=0;const ws=wordsFor(c,L);
     const know=ws.length&&Math.random()<o.acc*(ws.length>=8?1.06:ws.length>=5?.9:ws.length>=3?.55:ws.length===2?.3:.18);const live=()=>SB&&SB.n===n&&SB.win==null;
