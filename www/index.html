@@ -1923,6 +1923,10 @@ body[data-scr=wordle] #toast.on{transform:none}
 /* أنقذه!: لما الكيبورد مفتوح المشهد بيصغر عشان السؤال والخانة يبانوا من غير ما الصفحة تتنطط لفوق وتحت */
 body.kb[data-scr=quick] .scene{height:min(22vh,150px);background:#cfeefc}body.kb[data-scr=quick] .scene .scn{height:100%;width:100%}
 body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini.dsc.dup{padding-bottom:.1em;padding-top:.12em;font-size:35px;line-height:1.05}
+/* حزّر فزّر: ظل مربع الخانة كان بيسيح على أول صف، والتدريج اللي فوق الكيبورد كان بيبهّت المربعات اللي تحته */
+.wdcat{box-shadow:0 5px 0 #0d1222,0 8px 10px -4px rgba(0,0,0,.22);margin-bottom:14px}
+.wdbot{background:var(--bg);box-shadow:0 -8px 12px -8px rgba(0,0,0,.16);backdrop-filter:none}
 </style>
 </head>
 <body>
@@ -2477,7 +2481,7 @@ const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
 const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','rescue','one','pal','arena','uniq','jump','spd'];
 /* الحروف اللي نقطها أو ديلها تحت (ي ج ع...) بنرفعها شوية جوه المربع عشان النقط متنزلش برا */
-function markDsc(r){try{r.querySelectorAll('.mini').forEach(e=>{if(/^[يىجحخعغ]$/.test(e.textContent.trim()))e.classList.add('dsc')})}catch(e){}}
+function markDsc(r){try{r.querySelectorAll('.mini').forEach(e=>{const t=e.textContent.trim();if(/^[يىجحخعغ]$/.test(t))e.classList.add('dsc');/* غ وخ نقطتهم فوق وديلهم تحت: بيتوسّطوا ويصغروا شوية عشان النقطة متطلعش برا */if(/^[غخ]$/.test(t))e.classList.add('dup')})}catch(e){}}
 function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;if(!same)navRec(SCR,name);SCR=name;document.body.dataset.scr=name;const mn=app();
   /* إعادة رسم نفس شاشة اللعب (سؤال جديد) متتنطّش الصفحة: نفس مكان الإسكرول ونفس الطول لحد ما الجديد يترسم */
   const hold=same&&GSCR.includes(name),y0=window.scrollY,ae=document.activeElement,kbOn=hold&&ae&&ae.tagName==='INPUT'&&mn.contains(ae);if(hold){mn.style.minHeight=mn.offsetHeight+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{mn.style.minHeight=''}))}
@@ -3505,7 +3509,7 @@ const REG=[['🏛','مصر',['القاهرة','الجيزة','الإسكندري
 const STAGES=REG.flatMap(([ic,rn,cs],ri)=>cs.map((c,j)=>({city:c,ic,rn,ri,boss:j===cs.length-1}))).map((s,i)=>{const r=mulberry(4242+i*31),n=Math.min(3+Math.floor(i/5),10);
   const lp=LETTERS.filter(l=>i>30||!HARD.includes(l));let L2=[lp[Math.floor(r()*lp.length)],lp[Math.floor(r()*lp.length)]];const nL=s.boss?2:1;
   let dc=dictCats().filter(c=>L2.slice(0,nL).every(L=>wordsFor(c,L).length>=4));for(let t=0;dc.length<n+2&&t<20;t++){L2=[lp[Math.floor(r()*lp.length)],lp[Math.floor(r()*lp.length)]];dc=dictCats().filter(c=>L2.slice(0,nL).every(L=>wordsFor(c,L).length>=4))}
-  const cats=[];for(let g=0;cats.length<n&&g<400;g++){const c=dc[Math.floor(r()*dc.length)];if(c&&!cats.includes(c))cats.push(c)}
+  const cats=[];for(let g=0;cats.length<n&&g<400;g++){const c=dc[Math.floor(r()*dc.length)];if(c&&!cats.includes(c)&&(g>300||!cats.some(x=>catClash(x,c))))cats.push(c)}/* خانات الرحلة متتلخبطش في بعض (أكلة وأكلة شعبية) */
   return{...s,i,cats,L:L2,time:Math.max(30,n*10+(i<6?20:0)-(i>25?10:0)),rounds:s.boss?2:1}});
 const jStars=()=>Object.values(P.jr||{}).reduce((a,b)=>a+b,0);
 function journey(){P.jr=P.jr||{};setTimeout(()=>jLockTick(journey),50);const open=i=>i===0||(P.jr[i-1]||0)>=1;let cur=STAGES.findIndex((s,i)=>open(i)&&!(P.jr[i]));if(cur<0)cur=STAGES.length-1;
@@ -6517,7 +6521,7 @@ const GXSN={techbrand:'موبايلات وأجهزة',fashbrand:'ماركة لب
 const gxShort=c=>{if(GXSN[c])return GXSN[c];const n=catOf(c).name||'';return n.replace(/^(اسم|نوع|شيء) /,'')};
 function gxLines(n){const L=[];for(let i=0;i<n;i++){L.push([...Array(n)].map((_,j)=>i*n+j));L.push([...Array(n)].map((_,j)=>j*n+i))}L.push([...Array(n)].map((_,j)=>j*n+j));L.push([...Array(n)].map((_,j)=>j*n+(n-1-j)));return L}
 /* سؤال جديد: خانة مش مستخدمة في اللوحة + حرف مش مستخدم في اللوحة + مش متسأل قريب */
-function gxQ(diff,avoidC,avoidL){const [mn,mx]=GXBAND[diff]||GXBAND.mid;const all=dictCats(),cats=all.filter(c=>!(avoidC||[]).includes(c));
+function gxQ(diff,avoidC,avoidL){const [mn,mx]=GXBAND[diff]||GXBAND.mid;const all=dictCats(),cats0=all.filter(c=>!(avoidC||[]).includes(c)),cl=cats0.filter(c=>!(avoidC||[]).some(x=>catClash(x,c))),cats=cl.length>=6?cl:cats0;/* خانات شبه بعض (أكلة وأكلة شعبية) مبيجوش في نفس اللوحة عشان إجابة واحدة متنفعش للاتنين */
   for(let pass=0;pass<3;pass++)for(let t=0;t<60;t++){const c=freshPick(cats.length?cats:all,wC);
     let ls=LETTERS.filter(l=>(diff==='hard'||diff==='legend'||!HARD.includes(l))&&!(pass<2&&(avoidL||[]).includes(l))&&(k=>k>=mn&&k<=mx)(wordsFor(c,l).length));
     if(pass===0)ls=ls.filter(l=>!qRecent(c,l));
@@ -6878,8 +6882,8 @@ function wdLpSel(x){if(!WDLPS)return;let best=WDLPS.sel,bd=1e9;WDLPS.btns.forEac
 function wdLpClose(){clearTimeout(WDLPT);if(WDLPS){WDLPS.pp.remove();WDLPS.k.classList.remove('lpon');WDLPS=null}document.querySelectorAll('.wdlpop').forEach(x=>x.remove())}
 document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk.lp');wdLpClose();if(!k)return;const x0=e.clientX;
   WDLPT=setTimeout(()=>{const ops=WDLP[k.dataset.arg];if(!ops)return;WDLPX=Date.now();WDLPK=k.dataset.arg;const r=k.getBoundingClientRect(),pp=document.createElement('div');pp.className='wdlpop';
-    pp.innerHTML=ops.map((o,i)=>`<b data-o="${o}" class="${i?'':'on'}">${o}</b>`).join('');document.body.appendChild(pp);const w=pp.offsetWidth;pp.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';pp.style.top=(r.top-pp.offsetHeight-6)+'px';
-    WDLPS={pp,k,btns:[...pp.children],sel:0};k.classList.add('lpon');wdLpSel(x0);try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},330)},{passive:true});
+    pp.innerHTML=ops.map((o,i)=>`<b data-o="${o}" class="${i?'':'on'}">${o}</b>`).join('');document.body.appendChild(pp);/* زي كيبورد الموبايل: أول اختيار (أ) بيطلع فوق صباعك بالظبط وهو المختار، مش اللي في النص */const w=pp.offsetWidth,f0=pp.children[0],fc=f0?f0.offsetLeft+f0.offsetWidth/2:w/2;pp.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-fc))+'px';pp.style.top=(r.top-pp.offsetHeight-6)+'px';
+    WDLPS={pp,k,btns:[...pp.children],sel:0};k.classList.add('lpon');try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},330)},{passive:true});
 document.addEventListener('pointermove',e=>{if(WDLPS)wdLpSel(e.clientX)},{passive:true});
 document.addEventListener('pointerup',e=>{clearTimeout(WDLPT);if(!WDLPS)return;const o=WDLPS.btns[WDLPS.sel].dataset.o,g=WDLPS.k.closest('#gkb');wdLpClose();WDLPX=Date.now();g?gkType(o):wdType(o)},{passive:true});
 document.addEventListener('pointercancel',()=>wdLpClose(),{passive:true});
@@ -8115,7 +8119,7 @@ function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w=
   /* النتيجة صفحة لوحدها (مش رسالة فوق آخر سؤال)، عشان لما تقفلها متلاقيش نفسك في آخر صفحة كنت بتجاوب فيها. الماتش بيتسجّل في السجل فوق (matchRec) */
   const room=!D2.local&&D2.online,host=room&&NET.host&&(NET.conns||[]).some(c=>c.open),guest=room&&!NET.host&&NET.hostConn&&NET.hostConn.open;
   const btns=D2.local?`<button class="btn y" data-act="dufin" data-arg="again">🔁 تاني</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`
-   :(host||guest)&&onPost()?`<button class="btn g" data-act="leave" style="grid-column:1/-1">خروج</button>`
+   :(host||guest)&&!NET.rm&&onPost()?`<button class="btn g" data-act="leave" style="grid-column:1/-1">خروج</button>`
    :host&&!NET.rm&&!onPost()?`<button class="btn y" data-act="lobbyback">🔁 ماتش تاني</button><button class="btn g" data-act="leave">خروج</button>`
    :guest&&!NET.rm?`<button class="btn y" data-act="toroom">🏠 الغرفة</button><button class="btn g" data-act="leave">خروج</button>`
    :`<button class="btn y" data-act="dufin" data-arg="online">🌐 ماتش جديد</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`;
@@ -8568,7 +8572,7 @@ const rmWorth=lv=>Math.round(250*lv+60*lv*lv);
 function rmAvVal(a){const pr=PREM.find(x=>x.e===a);if(pr)return pr.price||(pr.lv?pr.lv*120:300);const t=String(a).slice(0,2);return{'r:':350,'k:':600,'m:':2500,'b:':4500,'c:':3000,'l:':0}[t]||0}
 function rmAvatar0(lv){const shop=Math.random()<Math.min(.85,.45+lv*.02);if(!shop){const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
   const cap=rmWorth(lv)*(.35+Math.random()*.65);
-  const pool=PREM.filter(x=>!x.lv||x.lv<=lv).map(x=>x.e).concat(RARES.map((x,i)=>'r:'+i),CAGE.map((x,i)=>'k:'+i),lv>10?MYSTAV.map((x,i)=>'m:'+i):[],lv>14?BOXR.map((x,i)=>'b:'+i):[],LVR.map((x,i)=>i).filter(i=>i+2<=lv).slice(0,lv).map(i=>'l:'+i)).filter(a=>avOk(a)&&rmAvVal(a)<=cap);
+  const pool=PREM.filter(x=>!x.lv||x.lv<=lv).map(x=>x.e).concat(/* الحيوانات النادرة (كل 15 يوم) وأفاتارات الموسم حصرية: البوت مياخدهاش */CAGE.map((x,i)=>'k:'+i),lv>10?MYSTAV.map((x,i)=>'m:'+i):[],lv>14?BOXR.map((x,i)=>'b:'+i):[],LVR.map((x,i)=>i).filter(i=>i+2<=lv).slice(0,lv).map(i=>'l:'+i)).filter(a=>avOk(a)&&rmAvVal(a)<=cap);
   if(pool.length)return rnd(pool);const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
 function rmLevel(){const me=lvl(P.xp).n;if(Math.random()<.35)return Math.max(1,me+Math.floor(Math.random()*7)-3);const r=Math.random();
   return r<.36?2+Math.floor(Math.random()*5):r<.7?6+Math.floor(Math.random()*10):r<.92?16+Math.floor(Math.random()*20):36+Math.floor(Math.random()*34)}

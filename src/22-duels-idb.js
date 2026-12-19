@@ -98,7 +98,7 @@ function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w=
   /* النتيجة صفحة لوحدها (مش رسالة فوق آخر سؤال)، عشان لما تقفلها متلاقيش نفسك في آخر صفحة كنت بتجاوب فيها. الماتش بيتسجّل في السجل فوق (matchRec) */
   const room=!D2.local&&D2.online,host=room&&NET.host&&(NET.conns||[]).some(c=>c.open),guest=room&&!NET.host&&NET.hostConn&&NET.hostConn.open;
   const btns=D2.local?`<button class="btn y" data-act="dufin" data-arg="again">🔁 تاني</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`
-   :(host||guest)&&onPost()?`<button class="btn g" data-act="leave" style="grid-column:1/-1">خروج</button>`
+   :(host||guest)&&!NET.rm&&onPost()?`<button class="btn g" data-act="leave" style="grid-column:1/-1">خروج</button>`
    :host&&!NET.rm&&!onPost()?`<button class="btn y" data-act="lobbyback">🔁 ماتش تاني</button><button class="btn g" data-act="leave">خروج</button>`
    :guest&&!NET.rm?`<button class="btn y" data-act="toroom">🏠 الغرفة</button><button class="btn g" data-act="leave">خروج</button>`
    :`<button class="btn y" data-act="dufin" data-arg="online">🌐 ماتش جديد</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`;

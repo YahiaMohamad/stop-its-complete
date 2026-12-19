@@ -78,7 +78,7 @@ const GXSN={techbrand:'موبايلات وأجهزة',fashbrand:'ماركة لب
 const gxShort=c=>{if(GXSN[c])return GXSN[c];const n=catOf(c).name||'';return n.replace(/^(اسم|نوع|شيء) /,'')};
 function gxLines(n){const L=[];for(let i=0;i<n;i++){L.push([...Array(n)].map((_,j)=>i*n+j));L.push([...Array(n)].map((_,j)=>j*n+i))}L.push([...Array(n)].map((_,j)=>j*n+j));L.push([...Array(n)].map((_,j)=>j*n+(n-1-j)));return L}
 /* سؤال جديد: خانة مش مستخدمة في اللوحة + حرف مش مستخدم في اللوحة + مش متسأل قريب */
-function gxQ(diff,avoidC,avoidL){const [mn,mx]=GXBAND[diff]||GXBAND.mid;const all=dictCats(),cats=all.filter(c=>!(avoidC||[]).includes(c));
+function gxQ(diff,avoidC,avoidL){const [mn,mx]=GXBAND[diff]||GXBAND.mid;const all=dictCats(),cats0=all.filter(c=>!(avoidC||[]).includes(c)),cl=cats0.filter(c=>!(avoidC||[]).some(x=>catClash(x,c))),cats=cl.length>=6?cl:cats0;/* خانات شبه بعض (أكلة وأكلة شعبية) مبيجوش في نفس اللوحة عشان إجابة واحدة متنفعش للاتنين */
   for(let pass=0;pass<3;pass++)for(let t=0;t<60;t++){const c=freshPick(cats.length?cats:all,wC);
     let ls=LETTERS.filter(l=>(diff==='hard'||diff==='legend'||!HARD.includes(l))&&!(pass<2&&(avoidL||[]).includes(l))&&(k=>k>=mn&&k<=mx)(wordsFor(c,l).length));
     if(pass===0)ls=ls.filter(l=>!qRecent(c,l));

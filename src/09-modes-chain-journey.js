@@ -91,7 +91,7 @@ const REG=[['🏛','مصر',['القاهرة','الجيزة','الإسكندري
 const STAGES=REG.flatMap(([ic,rn,cs],ri)=>cs.map((c,j)=>({city:c,ic,rn,ri,boss:j===cs.length-1}))).map((s,i)=>{const r=mulberry(4242+i*31),n=Math.min(3+Math.floor(i/5),10);
   const lp=LETTERS.filter(l=>i>30||!HARD.includes(l));let L2=[lp[Math.floor(r()*lp.length)],lp[Math.floor(r()*lp.length)]];const nL=s.boss?2:1;
   let dc=dictCats().filter(c=>L2.slice(0,nL).every(L=>wordsFor(c,L).length>=4));for(let t=0;dc.length<n+2&&t<20;t++){L2=[lp[Math.floor(r()*lp.length)],lp[Math.floor(r()*lp.length)]];dc=dictCats().filter(c=>L2.slice(0,nL).every(L=>wordsFor(c,L).length>=4))}
-  const cats=[];for(let g=0;cats.length<n&&g<400;g++){const c=dc[Math.floor(r()*dc.length)];if(c&&!cats.includes(c))cats.push(c)}
+  const cats=[];for(let g=0;cats.length<n&&g<400;g++){const c=dc[Math.floor(r()*dc.length)];if(c&&!cats.includes(c)&&(g>300||!cats.some(x=>catClash(x,c))))cats.push(c)}/* خانات الرحلة متتلخبطش في بعض (أكلة وأكلة شعبية) */
   return{...s,i,cats,L:L2,time:Math.max(30,n*10+(i<6?20:0)-(i>25?10:0)),rounds:s.boss?2:1}});
 const jStars=()=>Object.values(P.jr||{}).reduce((a,b)=>a+b,0);
 function journey(){P.jr=P.jr||{};setTimeout(()=>jLockTick(journey),50);const open=i=>i===0||(P.jr[i-1]||0)>=1;let cur=STAGES.findIndex((s,i)=>open(i)&&!(P.jr[i]));if(cur<0)cur=STAGES.length-1;

@@ -130,8 +130,8 @@ function wdLpSel(x){if(!WDLPS)return;let best=WDLPS.sel,bd=1e9;WDLPS.btns.forEac
 function wdLpClose(){clearTimeout(WDLPT);if(WDLPS){WDLPS.pp.remove();WDLPS.k.classList.remove('lpon');WDLPS=null}document.querySelectorAll('.wdlpop').forEach(x=>x.remove())}
 document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.wdk.lp');wdLpClose();if(!k)return;const x0=e.clientX;
   WDLPT=setTimeout(()=>{const ops=WDLP[k.dataset.arg];if(!ops)return;WDLPX=Date.now();WDLPK=k.dataset.arg;const r=k.getBoundingClientRect(),pp=document.createElement('div');pp.className='wdlpop';
-    pp.innerHTML=ops.map((o,i)=>`<b data-o="${o}" class="${i?'':'on'}">${o}</b>`).join('');document.body.appendChild(pp);const w=pp.offsetWidth;pp.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';pp.style.top=(r.top-pp.offsetHeight-6)+'px';
-    WDLPS={pp,k,btns:[...pp.children],sel:0};k.classList.add('lpon');wdLpSel(x0);try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},330)},{passive:true});
+    pp.innerHTML=ops.map((o,i)=>`<b data-o="${o}" class="${i?'':'on'}">${o}</b>`).join('');document.body.appendChild(pp);/* زي كيبورد الموبايل: أول اختيار (أ) بيطلع فوق صباعك بالظبط وهو المختار، مش اللي في النص */const w=pp.offsetWidth,f0=pp.children[0],fc=f0?f0.offsetLeft+f0.offsetWidth/2:w/2;pp.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-fc))+'px';pp.style.top=(r.top-pp.offsetHeight-6)+'px';
+    WDLPS={pp,k,btns:[...pp.children],sel:0};k.classList.add('lpon');try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},330)},{passive:true});
 document.addEventListener('pointermove',e=>{if(WDLPS)wdLpSel(e.clientX)},{passive:true});
 document.addEventListener('pointerup',e=>{clearTimeout(WDLPT);if(!WDLPS)return;const o=WDLPS.btns[WDLPS.sel].dataset.o,g=WDLPS.k.closest('#gkb');wdLpClose();WDLPX=Date.now();g?gkType(o):wdType(o)},{passive:true});
 document.addEventListener('pointercancel',()=>wdLpClose(),{passive:true});

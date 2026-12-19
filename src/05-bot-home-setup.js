@@ -38,7 +38,7 @@ const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
 const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','rescue','one','pal','arena','uniq','jump','spd'];
 /* الحروف اللي نقطها أو ديلها تحت (ي ج ع...) بنرفعها شوية جوه المربع عشان النقط متنزلش برا */
-function markDsc(r){try{r.querySelectorAll('.mini').forEach(e=>{if(/^[يىجحخعغ]$/.test(e.textContent.trim()))e.classList.add('dsc')})}catch(e){}}
+function markDsc(r){try{r.querySelectorAll('.mini').forEach(e=>{const t=e.textContent.trim();if(/^[يىجحخعغ]$/.test(t))e.classList.add('dsc');/* غ وخ نقطتهم فوق وديلهم تحت: بيتوسّطوا ويصغروا شوية عشان النقطة متطلعش برا */if(/^[غخ]$/.test(t))e.classList.add('dup')})}catch(e){}}
 function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());if(name!=='play')document.body.classList.remove('typing');document.body.classList.remove('milth');setTimeout(cdTick,0);stopTimers();if(name!=='quick'&&name!=='play')CUR=null;if(name!=='play')document.body.classList.remove('playing');const same=SCR===name;if(!same)navRec(SCR,name);SCR=name;document.body.dataset.scr=name;const mn=app();
   /* إعادة رسم نفس شاشة اللعب (سؤال جديد) متتنطّش الصفحة: نفس مكان الإسكرول ونفس الطول لحد ما الجديد يترسم */
   const hold=same&&GSCR.includes(name),y0=window.scrollY,ae=document.activeElement,kbOn=hold&&ae&&ae.tagName==='INPUT'&&mn.contains(ae);if(hold){mn.style.minHeight=mn.offsetHeight+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{mn.style.minHeight=''}))}

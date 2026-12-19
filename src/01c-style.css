@@ -666,4 +666,8 @@ body[data-scr=wordle] #toast.on{transform:none}
 /* أنقذه!: لما الكيبورد مفتوح المشهد بيصغر عشان السؤال والخانة يبانوا من غير ما الصفحة تتنطط لفوق وتحت */
 body.kb[data-scr=quick] .scene{height:min(22vh,150px);background:#cfeefc}body.kb[data-scr=quick] .scene .scn{height:100%;width:100%}
 body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini.dsc.dup{padding-bottom:.1em;padding-top:.12em;font-size:35px;line-height:1.05}
+/* حزّر فزّر: ظل مربع الخانة كان بيسيح على أول صف، والتدريج اللي فوق الكيبورد كان بيبهّت المربعات اللي تحته */
+.wdcat{box-shadow:0 5px 0 #0d1222,0 8px 10px -4px rgba(0,0,0,.22);margin-bottom:14px}
+.wdbot{background:var(--bg);box-shadow:0 -8px 12px -8px rgba(0,0,0,.16);backdrop-filter:none}
 </style>
