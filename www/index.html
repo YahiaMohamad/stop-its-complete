@@ -7488,7 +7488,7 @@ function pzQuit(){pzStop();try{stopTimers()}catch(e){}
   try{if(G)G.playing=false}catch(e){}try{if(WD&&WD.duel){clearInterval(WD.ttm);WD.done=true;if(WDD)WDD.over=true}}catch(e){}try{QQ=null}catch(e){}
   home();setTimeout(()=>toast('🏳️ انسحبت من الماتش، ومتتحسبتش عليك خسارة'),200)}
 /* رسالة التوقيف من الطرف التاني. المضيف بيبعتها لباقي اللاعيبة */
-function pzNetMsg(d,conn){try{NET.rx=RNOW()}catch(e){}if(d&&d.t==='hb')return true;
+function pzNetMsg(d,conn){try{NET.rx=RNOW()}catch(e){}if(d&&d.t==='hb'){NET.hbAt=RNOW();return true}
   /* الجهاز التاني لقى تعليق: نبعت حالتنا إحنا كمان، عشان المشكلة ساعات بتبان عند واحد بس */
   if(d&&d.t==='dbg'){try{bugSend('🧊 تعليق عند الخصم',`خصمي (${NET.host?'الضيف':'المضيف'}) بلّغ: ${str(d.m||'',300)}\nحالتي: ${netState()}`)}catch(e){}return true}
   if(!d||d.t!=='pz')return false;
@@ -7500,7 +7500,7 @@ function pzNetMsg(d,conn){try{NET.rx=RNOW()}catch(e){}if(d&&d.t==='hb')return tr
 function netState(){try{const ck=document.querySelector('#qclk,#clk,.clock,[id$=clk]');return `${NET.host?'مضيف':'ضيف'} · شاشة ${SCR} · ساعة ${ck?ck.textContent.trim():'-'} · آخر رسالة من ${NET.rx?Math.round((RNOW()-NET.rx)/1000)+'ث':'؟'} · PZ=${PZ.on?PZ.by:0} · QQ=${!!QQ} TIMER=${!!TIMER} GX=${typeof GX!=='undefined'&&!!GX}`}catch(e){return '?'}}
 /* أونلاين: نبض كل 4 ثواني وقت الجيم. لو مفيش ولا رسالة من خصمك 15 ثانية والجيم مش متوقف = الاتصال علّق: نبلّغ من الجهازين ونقولك */
 setInterval(()=>{try{if(!pzNet()||!pzGame()||document.hidden)return;pzSend({t:'hb'});if(PZ.on)return;
-  if(NET.rx&&RNOW()-NET.rx>15000&&!NET.stuckSent){NET.stuckSent=1;const m=netState();bugSend('🧊 تعليق أونلاين',m);pzSend({t:'dbg',m});toast('📶 الاتصال بخصمك بطيء… استنى ثواني',1)}
+  /* بس لو الطرف التاني بيبعت نبض (نسخة جديدة وإنسان): المنافس العشوائي والنسخ القديمة مبيبعتوش نبض، فكان بيطلع «الاتصال بطيء» غلط */if(NET.hbAt&&RNOW()-NET.hbAt<60000&&NET.rx&&RNOW()-NET.rx>15000&&!NET.stuckSent){NET.stuckSent=1;const m=netState();bugSend('🧊 تعليق أونلاين',m);pzSend({t:'dbg',m});toast('📶 الاتصال بخصمك بطيء… استنى ثواني',1)}
   else if(NET.rx&&RNOW()-NET.rx<5000)NET.stuckSent=0}catch(e){}},4000);
 /* ====== 🐞 مراقب الأخطاء + «فيه مشكلة هنا» + مراقب التعليق ======
    أي خطأ أو تعليق بيحصل وإنت بتلعب بيتبعت لوحده للسيرفر (نوع bug) ومعاه آخر حاجات عملتها وصورة صغيرة للشاشة.
