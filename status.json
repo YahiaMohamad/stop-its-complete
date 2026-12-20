@@ -1,10 +1,10 @@
 {
- "at": "2026-12-20T14:50:23.341Z",
+ "at": "2026-12-20T18:58:36.114Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "0 كلمة"
+   "last": "5 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -16,48 +16,48 @@
    "fail": 3,
    "last": "text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o"
   },
-  "duckduckgo": {
-   "ok": 0,
-   "fail": 65,
-   "last": "no results/blocked"
-  },
   "google": {
-   "ok": 65,
+   "ok": 69,
    "fail": 0
   },
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 69,
+   "last": "no results/blocked"
+  },
   "wikidata": {
-   "ok": 61,
-   "fail": 4,
+   "ok": 66,
+   "fail": 3,
    "last": "https://www.wikidata.org/w/api.php?format=json&action=wbsear 429"
   },
   "wikisearch": {
-   "ok": 60,
-   "fail": 5,
+   "ok": 65,
+   "fail": 4,
    "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
   },
   "ar.wikipedia.org": {
-   "ok": 60,
-   "fail": 5,
+   "ok": 65,
+   "fail": 4,
    "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
   },
   "arz.wikipedia.org": {
-   "ok": 60,
-   "fail": 5,
+   "ok": 65,
+   "fail": 4,
    "last": "https://arz.wikipedia.org/w/api.php?format=json&action=query 429"
   },
   "wiktionary": {
-   "ok": 60,
-   "fail": 5,
+   "ok": 65,
+   "fail": 4,
    "last": "https://ar.wiktionary.org/w/api.php?format=json&action=query 429"
   },
   "mojeek": {
    "ok": 0,
-   "fail": 52,
+   "fail": 55,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 9,
-   "fail": 43,
+   "ok": 26,
+   "fail": 29,
    "last": "no results/blocked"
   },
   "ai": {
@@ -66,10 +66,11 @@
    "last": "This operation was aborted"
   }
  },
- "got": 0,
- "approved": 0,
- "rejected": 0,
- "pending": 65,
+ "got": 5,
+ "approved": 2,
+ "rejected": 3,
+ "pending": 64,
+ "photos": 4,
  "requeued": 0,
- "recheck": "16 اتراجعت، 0 اتشالت، فاضل 0"
+ "recheck": "18 اتراجعت، 0 اتشالت، فاضل 0"
 }
