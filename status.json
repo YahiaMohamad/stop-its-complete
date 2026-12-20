@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T08:31:05.959Z",
+ "at": "2026-12-20T14:50:23.341Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -19,46 +19,50 @@
   "duckduckgo": {
    "ok": 0,
    "fail": 65,
-   "last": "fetch failed"
+   "last": "no results/blocked"
   },
   "google": {
-   "ok": 64,
-   "fail": 1,
-   "last": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "ok": 65,
+   "fail": 0
   },
   "wikidata": {
-   "ok": 65,
-   "fail": 0
+   "ok": 61,
+   "fail": 4,
+   "last": "https://www.wikidata.org/w/api.php?format=json&action=wbsear 429"
   },
   "wikisearch": {
-   "ok": 65,
-   "fail": 0
+   "ok": 60,
+   "fail": 5,
+   "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
   },
   "ar.wikipedia.org": {
-   "ok": 65,
-   "fail": 0
+   "ok": 60,
+   "fail": 5,
+   "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
   },
   "arz.wikipedia.org": {
-   "ok": 65,
-   "fail": 0
+   "ok": 60,
+   "fail": 5,
+   "last": "https://arz.wikipedia.org/w/api.php?format=json&action=query 429"
   },
   "wiktionary": {
-   "ok": 65,
-   "fail": 0
+   "ok": 60,
+   "fail": 5,
+   "last": "https://ar.wiktionary.org/w/api.php?format=json&action=query 429"
   },
   "mojeek": {
    "ok": 0,
-   "fail": 53,
+   "fail": 52,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 23,
-   "fail": 30,
+   "ok": 9,
+   "fail": 43,
    "last": "no results/blocked"
   },
   "ai": {
    "ok": 0,
-   "fail": 7,
+   "fail": 1,
    "last": "This operation was aborted"
   }
  },
@@ -66,6 +70,6 @@
  "approved": 0,
  "rejected": 0,
  "pending": 65,
- "requeued": 1,
+ "requeued": 0,
  "recheck": "16 اتراجعت، 0 اتشالت، فاضل 0"
 }
