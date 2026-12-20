@@ -68,5 +68,19 @@
   "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 17ث · PZ=0 · QQ=false TIMER=false GX=false",
   "last": 1797697217473,
   "trail": "18:19:23 دوس wdkey:ok\n18:19:52 دوس wdnext\n18:20:06 دوس wdkey:del\n18:20:06 دوس wdkey:del\n18:20:07 دوس wdkey:del"
+ },
+ "🧊 تعليق الساعة واقفة على 15 في quick (q) · QQ=true TIMER=true G.playing=false": {
+  "kind": "🧊 تعليق",
+  "first": 1797802139390,
+  "n": 1,
+  "scr": {
+   "quick": 1
+  },
+  "ver": {
+   "1.0.251.": 1
+  },
+  "sample": "الساعة واقفة على 15 في quick (q) · QQ=true TIMER=true G.playing=false",
+  "last": 1797802139390,
+  "trail": "23:26:23 شاشة quick\n23:26:42 دوس usecard:reveal\n23:27:08 شاشة rend\n23:27:10 دوس home\n23:27:10 شاشة home\n23:27:13 دوس playhub\n23:27:13 شاشة playhub\n23:27:17 دوس chain\n23:27:17 شاشة chain\n23:27:18 دوس hubgo:chain|chgo\n23:27:18 شاشة quick\n23:28:08 دوس usecard:swap\n23:28:28 دوس usecard:swap\n23:28:40 دوس usecard:time\n23:28:49 دوس usecard:freeze"
  }
 }
