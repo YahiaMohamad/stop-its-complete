@@ -109,5 +109,13 @@ log(jn===0,'ستوب بعد ثانيتين: الزعيم ملحقش يكتب و�
 const hits=await ev("(()=>{let h=0;G.r=0;G.secretOff=false;for(let k=0;k<200;k++){G.secret=[];pickSecret(0);const sc=G.secret[0];if(!sc)continue;const a={};a[sc.c]=sc.w;botNoSecret(a,G.letters[0]);if(a[sc.c]&&secretHit(0,sc.c,a[sc.c]))h++}return h})()");
 log(hits<40,'الكلمة السرية بتتكتب صدفة نادرة بس',hits);
 await ev("G.playing=false;stopTimers();G=null;home()").catch(()=>{});
+/* 25 أنقذه: السؤال الجديد ميرسمش الشاشة كلها (الرسمة اللي فوق بتفضل نفس العنصر، فالصفحة متتنطّش) */
+await ev("home();P.welcomed=1;rescue()");await p.waitForTimeout(300);await ev("A.rgo()");await p.waitForTimeout(600);
+await ev("window.__sc=document.querySelector('.scene svg');window.__qi=document.getElementById('qi')");
+await p.evaluate(()=>{const w=__ev("wordsFor(QQ.cat,QQ.L)[0]");const i=document.getElementById('qi');i.value=w;document.getElementById('qf').requestSubmit()});await p.waitForTimeout(1200);
+log(await ev("document.querySelector('.scene svg')===window.__sc&&!!QQ"),'أنقذه: الرسمة فضلت مكانها مع السؤال الجديد');
+await p.evaluate(()=>{const w=__ev("wordsFor(QQ.cat,QQ.L)[0]");const i=document.getElementById('qi');i.value=w;document.getElementById('qf').requestSubmit()});await p.waitForTimeout(1200);
+log(await ev("RS.good===2"),'أنقذه: الإجابة التانية اتحسبت مرة واحدة بس (مفيش مستمع قديم)',await ev("RS.good"));
+await ev("stopTimers();QQ=null;home()");
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

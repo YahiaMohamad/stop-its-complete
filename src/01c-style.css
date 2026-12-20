@@ -670,4 +670,12 @@ body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:
 /* حزّر فزّر: ظل مربع الخانة كان بيسيح على أول صف، والتدريج اللي فوق الكيبورد كان بيبهّت المربعات اللي تحته */
 .wdcat{box-shadow:0 5px 0 #0d1222,0 8px 10px -4px rgba(0,0,0,.22);margin-bottom:14px}
 .wdbot{background:var(--bg);box-shadow:0 -8px 12px -8px rgba(0,0,0,.16);backdrop-filter:none}
+/* عداد المليونير: كارت كحلي بحرف دهبي بدل الكارت الفاتح اللي كان الكلام الأبيض مش باين عليه */
+.milbox .cdw{background:#141a5c;border:2px solid #c9a227;color:#fff}.milbox .cdw.big{background:none;border:0}
+.milbox .cdw .cdt b{color:#ffd54f}.milbox .cdw .cdt small,.milbox .cdw .cdt .small{color:#d6d9ff}
+.milbox .cdr .trk{stroke:#2a3180}.milbox .cdr .tick{stroke:#d6d9ff}.milbox .cdr .orbbg{fill:#141a5c;stroke:#ffd54f}
+/* شريط تابات المتجر: نفس شكل تابات «العب» (كارت مدوّر شفاف بتغبيش) بدل المستطيل الفاتح اللي كان باين فوق الصفحة */
+.stabs{top:calc(60px + env(safe-area-inset-top));margin:-6px 0 12px;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
+/* شريط الوقت أثناء الجولة: نفس الشكل المدوّر بدل المستطيل */
+.playhead{padding:8px 10px 10px;border-radius:0 0 20px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-top:0}
 </style>

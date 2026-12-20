@@ -44,8 +44,24 @@ function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>
   const hold=same&&GSCR.includes(name),y0=window.scrollY,ae=document.activeElement,kbOn=hold&&ae&&ae.tagName==='INPUT'&&mn.contains(ae);if(hold){mn.style.minHeight=mn.offsetHeight+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{mn.style.minHeight=''}))}
   /* الكيبورد ميقفلش ويفتح مع كل سؤال: نقل التركيز للخانة الجديدة في نفس اللحظة (من غير إسكرول) */
   let kbKeep=null;if(kbOn){kbKeep=document.createElement('input');if(gkOn())kbKeep.setAttribute('inputmode','none');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
-  mn.innerHTML=html;markDsc(mn);gkMark(mn);
+  /* شاشة السؤال السريع (أنقذه، السلسلة، سرعة البرق…): بدل ما نرسم الشاشة كلها من جديد مع كل سؤال، بنغيّر الحتت اللي اتغيرت بس.
+     الرسمة اللي فوق والكروت بتفضل مكانها، فالصفحة متتنطّش. الفورم بيتبدل دايمًا عشان مايفضلش فيه مستمع السؤال اللي فات. */
+  if(hold&&['quick','sb','mil'].includes(name)&&mn.firstChild){const t=document.createElement('div');t.innerHTML=html;domMorph(mn,t)}else mn.innerHTML=html;markDsc(mn);gkMark(mn);
   if(kbKeep)kbHold(kbKeep,mn);mn.classList.remove('enter');if(!same&&!['play','sb','quick','chwait'].includes(name)){void mn.offsetWidth;mn.classList.add('enter')}drawMe();try{if(MIC&&!MIC.inp.isConnected)micStop();micAttach()}catch(e){}try{if(SHARE_SCR.includes(name))shareAttach(name)}catch(e){}try{grpTabs(name)}catch(e){}try{pgHead(name)}catch(e){}try{bnavDraw()}catch(e){}if(hold)window.scrollTo(0,y0);else window.scrollTo(0,0)}
+
+function domMorph(a,b){const A=[...a.childNodes],B=[...b.childNodes];
+  for(let i=0;i<B.length;i++){const x=A[i],y=B[i];
+    if(!x){a.appendChild(y);continue}
+    if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||x.nodeName==='FORM'||(x.nodeType===1&&(x.id||'')!==(y.id||''))){a.replaceChild(y,x);continue}
+    if(x.nodeType===3||x.nodeType===8){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;continue}
+    if(x.nodeType!==1)continue;
+    if(x.outerHTML===y.outerHTML)continue;
+    /* نفس العنصر: نحدّث الخصائص ونكمّل جوه */
+    for(const at of [...x.attributes])if(!y.hasAttribute(at.name))x.removeAttribute(at.name);
+    for(const at of [...y.attributes])if(x.getAttribute(at.name)!==at.value)x.setAttribute(at.name,at.value);
+    if(x.nodeName==='INPUT'||x.nodeName==='TEXTAREA'){x.value=y.value||'';continue}
+    domMorph(x,y)}
+  for(let i=A.length-1;i>=B.length;i--)if(A[i].parentNode===a)a.removeChild(A[i])}
 
 let TDT='';
 function home(){try{boxAvMig()}catch(e){}
