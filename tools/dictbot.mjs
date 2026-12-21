@@ -44,9 +44,13 @@ const status = { at: new Date().toISOString(), sources: {}, got: 0, approved: 0,
 // كلمات اترفضت بمراجعة المطور (مش هتتعتمد تاني مهما اتبعتت)
 /* خانات مقفولة: قايمة ثابتة، البوت ميضيفش فيها أي كلمة */
 const CLOSED = new Set(['gov', 'country', 'capital']);
-const DENY = new Set(['object|' + key('شمس') /* صاحب اللعبة: الشمس مش جماد */, 'city|' + key('قو'), 'gov|' + key('قو'), 'city|' + key('لبنان'), 'bird|' + key('زعلوك'),
+const DENY = new Set(['object|' + key('شمس') /* صاحب اللعبة: الشمس مش جماد */, 'egplayer|' + key('ذو الفقار') /* صاحب اللعبة: هبدة */, 'fruit|' + key('لونغستين'), 'city|' + key('قو'), 'gov|' + key('قو'), 'city|' + key('لبنان'), 'bird|' + key('زعلوك'),
   /* أحياء مش مدن */ ...['المعادي','مدينة نصر','الزمالك','شبرا','مصر الجديدة','المهندسين','الدقي','فيصل','الهرم','بولاق','السيدة زينب','وسط البلد','جاردن سيتي','المقطم','التجمع','التجمع الخامس','الرحاب','مدينتي','العجمي','المنتزه','سموحة','محرم بك','حدائق الأهرام','الشيخ زايد الجديدة'].map(w => 'city|' + key(w))]);
-const OWNER_OK = [['sick', 'تأخر ذهني'], ['foodbrand', 'لمار'], ['foodbrand', 'روابي'], ['job', 'كابتن دليفري']];
+const OWNER_OK = [['sick', 'تأخر ذهني'], ['foodbrand', 'لمار'], ['foodbrand', 'روابي'], ['job', 'كابتن دليفري'],
+  /* صاحب اللعبة شرحهم: كورفا ماركة لبس رياضي مصرية، سلوى حلوى عراقية، شهد فراخ مجمدة، حسكور لبس داخلي، جهينة مشروب، عصير حرنكش وجرجير موجودين،
+     اسبي مهاجم ريال مدريد الشاب، أم العجوزة الاسم الشعبي للعنكبوت الأسود القافز، تليو/تيليو أعشاب بتتشرب زي البابونج */
+  ['fashbrand', 'كورفا'], ['fashbrand', 'كورڤا'], ['sweet', 'سلوى'], ['foodbrand', 'شهد'], ['brand', 'حسكور'], ['drink', 'جهينة'], ['juice', 'حرنكش'],
+  ['drink', 'جرجير'], ['juice', 'جرجير'], ['player', 'اسبي'], ['insect', 'ام العجوزة'], ['drink', 'تليو'], ['drink', 'تيليو']];
 const have = (d, w) => IDX[d] && IDX[d].has(key(w)) || (extra.words[d] || []).some(x => key(x) === key(w));
 
 async function F(url, opt = {}, ms = 15000) {
@@ -210,7 +214,7 @@ const PHOTOS = [];
       for (let i = 0; i < part.length; i += 30) await aiBatch(part.slice(i, i + 30));
       for (const x of part) {
         const v = AIV[x.c + '|' + key(x.w)]; if (v === undefined) continue; RK.add(x.k);
-        if (v === false) { const wk = await wikiEv(x.d, x.w); if (wk === 0) { extra.words[x.d] = extra.words[x.d].filter(y => key(y) !== key(x.w)); gone++; log.unshift({ t: new Date().toISOString().slice(0, 16), c: x.c, w: x.w, v: '🗑', why: 'مراجعة تانية: الذكاء رفضها ومفيش مصدر يأكدها', n: 0 }) } }
+        if (v === false && !OWNER_OK.some(([d, w]) => d === x.d && key(w) === key(x.w))) { const wk = await wikiEv(x.d, x.w); if (wk === 0) { extra.words[x.d] = extra.words[x.d].filter(y => key(y) !== key(x.w)); gone++; log.unshift({ t: new Date().toISOString().slice(0, 16), c: x.c, w: x.w, v: '🗑', why: 'مراجعة تانية: الذكاء رفضها ومفيش مصدر يأكدها', n: 0 }) } }
       }
       wr('recheck.json', [...RK]); status.recheck = `${part.length} اتراجعت، ${gone} اتشالت، فاضل ${cand.length - part.length}`;
     }
