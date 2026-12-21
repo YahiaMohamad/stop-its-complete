@@ -1,10 +1,10 @@
 {
- "at": "2026-12-21T17:00:32.326Z",
+ "at": "2026-12-21T23:03:20.594Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "11 كلمة"
+   "last": "1 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -12,64 +12,78 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 0,
-   "fail": 3,
-   "last": "text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o"
+   "ok": 1,
+   "fail": 4,
+   "last": "openai/gpt-4.1-mini: 6/6"
   },
   "google": {
-   "ok": 58,
+   "ok": 48,
    "fail": 0
-  },
-  "wikidata": {
-   "ok": 45,
-   "fail": 13,
-   "last": "https://www.wikidata.org/w/api.php?format=json&action=wbsear 429"
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 58,
-   "last": "no results/blocked"
+   "fail": 48,
+   "last": "fetch failed"
   },
-  "ar.wikipedia.org": {
-   "ok": 44,
-   "fail": 14,
-   "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
+  "wikidata": {
+   "ok": 48,
+   "fail": 0
   },
   "wikisearch": {
-   "ok": 45,
-   "fail": 13,
-   "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
+   "ok": 48,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 48,
+   "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 44,
-   "fail": 14,
-   "last": "https://arz.wikipedia.org/w/api.php?format=json&action=query 429"
+   "ok": 48,
+   "fail": 0
   },
   "wiktionary": {
-   "ok": 44,
-   "fail": 14,
-   "last": "https://ar.wiktionary.org/w/api.php?format=json&action=query 429"
+   "ok": 48,
+   "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 50,
+   "fail": 40,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 19,
-   "fail": 31,
+   "ok": 10,
+   "fail": 30,
    "last": "no results/blocked"
   },
   "ai": {
    "ok": 0,
-   "fail": 6,
-   "last": "This operation was aborted"
+   "fail": 43,
+   "last": "ai"
   }
  },
- "got": 11,
+ "got": 1,
  "approved": 0,
- "rejected": 2,
- "pending": 56,
- "requeued": 0,
- "recheck": "19 اتراجعت، 0 اتشالت، فاضل 0"
+ "rejected": 3,
+ "pending": 41,
+ "photos": 2,
+ "requeued": 1,
+ "recheck": "36 اتراجعت، 0 اتشالت، فاضل 0",
+ "selftest": [
+  "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
+  "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
+  "زرافة قزمية (حيوان): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:— لاعيبة:0",
+  "كرسي (فاكهة): wait — ذكاء:✗ مصادر:0 نت:3 جوجل:✓ لاعيبة:0",
+  "شبت (خضار): yes — ذكاء:✓ مصادر:3 نت:1 جوجل:✓ لاعيبة:0",
+  "عطا (ماركة تجارية): wait — ذكاء:✗ مصادر:0 نت:2 جوجل:— لاعيبة:0"
+ ],
+ "aidbg": [
+  "models.github.ai openai/gpt-4.1-mini 200 OK ",
+  "models.github.ai openai/gpt-4o-mini 200 OK ",
+  "fetch failed",
+  "fetch failed",
+  "text.pollinations.ai openai 400 {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o",
+  "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo",
+  "models.github.ai openai/gpt-4.1-mini 200 OK ",
+  "models.github.ai openai/gpt-4o-mini 200 OK "
+ ]
 }
