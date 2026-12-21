@@ -199,11 +199,12 @@ function gxApply(m,who){const x=GX.cells[m.i];if(!x)return;GX.phase='done';
   setTimeout(()=>{if(!GX)return;if(!m.ok&&m.nc){x.c=m.nc.c;x.L=m.nc.L;x.f=0}const w=gxCheck();if(w)return gxEnd(w);GX.turn=1-GX.turn;gxTurn()},m.ok?1150:1500)}
 function gxCheck(){const C=GX.cells;for(const ln of GX.lines){const o=C[ln[0]].o;if(o!==-1&&ln.every(k=>C[k].o===o))return{w:o,line:ln}}
   const cnt=o=>C.filter(c=>c.o===o).length;
-  /* مفيش فوز بعدد المربعات: اللي بيبدأ بيحل أكتر، فده كان ظلم. لو مفيش خط ممكن يكمل أو محدش عارف يحل = تعادل */
+  /* مفيش فوز بعدد المربعات (اللي بيبدأ بيحل أكتر، فده كان ظلم).
+     صاحب اللعبة: متعملش تعادل لوحدها لو مفيش خط ممكن. الماتش بيكمّل لحد ما اللوحة تتملى، أو الاتنين يتفقوا على تعادل من الزرار. */
   if(C.every(c=>c.o!==-1))return{w:-1,line:null,full:true};
-  if(C.filter(c=>c.o===-1).every(c=>(c.f||0)>=4))return{w:-1,line:null,stuck:true};
-  if(!GX.lines.some(ln=>new Set(ln.map(k=>C[k].o).filter(o=>o!==-1)).size<2))return{w:-1,line:null,blocked:true};
+  if(gxBlocked()&&!GX.blkTold){GX.blkTold=1;setTimeout(()=>{if(GX&&GX.win==null)toast('🤝 مفيش خط ممكن يكمل لحد… كمّلوا، أو اتفقوا على تعادل من زرار «تعادل»')},400)}
   return null}
+const gxBlocked=()=>!GX.lines.some(ln=>new Set(ln.map(k=>GX.cells[k].o).filter(o=>o!==-1)).size<2);
 function gxDrawLine(ln){const s=$('#gxline');if(!s||!ln)return;const n=GX.n,cs=document.querySelectorAll('.gxc'),sr=s.getBoundingClientRect();
   const p=k=>{const r=cs[k]&&cs[k].getBoundingClientRect();if(!r||!sr.width)return[(k%n)*100+50,Math.floor(k/n)*100+50];return[(r.left+r.width/2-sr.left)/sr.width*n*100,(r.top+r.height/2-sr.top)/sr.height*n*100]},a=p(ln[0]),b=p(ln[ln.length-1]);
   s.innerHTML=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="gxl p${GX.cells[ln[0]].o}"/>`}
@@ -304,6 +305,6 @@ const wdEq=c=>({'ة':'ه','ى':'ي','ئ':'ي','ؤ':'و','أ':'ا','إ':'ا','آ'
 /* 🤝 تعادل بالاتفاق: لو الماتش اتعقد ومحدش عارف يحل. أونلاين خصمك لازم يوافق، والكمبيوتر بيوافق لو مش كسبان */
 function gxDrawOffer(){if(!GX||GX.win!=null)return;const C=GX.cells,cnt=o=>C.filter(c=>c.o===o).length;
   if(GX.local)return ask('🤝 تنهوا الماتش تعادل؟','الاتنين موافقين؟',()=>{if(GX&&GX.win==null)gxEnd({w:-1,line:null,agreed:true})},'تعادل','نكمّل');
-  if(!GX.online){const bot=1-GX.meI;return ask('🤝 تعرض تعادل على الكمبيوتر؟','',()=>{if(!GX||GX.win!=null)return;if(cnt(bot)>cnt(GX.meI)+1)return toast('🤖 '+GX.players[bot].name+' رفض… شايف إنه كسبان');gxEnd({w:-1,line:null,agreed:true})},'اعرض','لأ')}
+  if(!GX.online){const bot=1-GX.meI;return ask('🤝 تعرض تعادل على الكمبيوتر؟','',()=>{if(!GX||GX.win!=null)return;if(!gxBlocked()&&cnt(bot)>cnt(GX.meI)+1)return toast('🤖 '+GX.players[bot].name+' رفض… شايف إنه كسبان');gxEnd({w:-1,line:null,agreed:true})},'اعرض','لأ')}
   if(GX.dro&&Date.now()-GX.dro<20000)return toast('⏳ مستنيين رد خصمك على التعادل');
   GX.dro=Date.now();gxSend({t:'gxdro',id:GX.id});toast('🤝 بعتنا لخصمك إنك عايز تعادل…')}

@@ -117,5 +117,9 @@ log(await ev("document.querySelector('.scene svg')===window.__sc&&!!QQ"),'أنق
 await p.evaluate(()=>{const w=__ev("wordsFor(QQ.cat,QQ.L)[0]");const i=document.getElementById('qi');i.value=w;document.getElementById('qf').requestSubmit()});await p.waitForTimeout(1200);
 log(await ev("RS.good===2"),'أنقذه: الإجابة التانية اتحسبت مرة واحدة بس (مفيش مستمع قديم)',await ev("RS.good"));
 await ev("stopTimers();QQ=null;home()");
+/* 26 صفّها: لو مفيش خط ممكن، الماتش بيكمّل (مفيش تعادل لوحده) */
+await ev("home();gxStart&&0");
+const gxb=await ev("(()=>{if(typeof gxCheck!=='function')return 'nofn';const sv=GX;GX={n:4,lines:[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]],cells:Array.from({length:16},()=>({o:-1})),win:null};const o=[0,0,1,1, 1,1,0,0, 0,0,1,1, 1,0];o.forEach((v,i)=>GX.cells[i].o=v);const r=gxCheck(),b=gxBlocked();GX=sv;return JSON.stringify({r,b})})()");
+log(/"r":null/.test(gxb)&&/"b":true/.test(gxb),'صفّها: لوحة مقفولة من غير خط ماتتنهيش تعادل لوحدها',gxb);
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
