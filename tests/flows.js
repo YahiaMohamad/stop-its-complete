@@ -126,5 +126,13 @@ await ev("home();wdDuelStart(false)");await p.waitForTimeout(500);
 const rep=await ev("(async()=>{const w=[...wdSet()].find(k=>[...k].length===WD.n&&k!==WD.ans.join(''));WD.rows=[{g:[...w],r:Array(WD.n).fill('r'),p:0}];WD.cur=[...w];WD.turn=0;await wdCheck();return WD.rows.length})()");
 log(rep===1,'حزّر فزّر: الكلمة المكررة اترفضت',rep);
 await ev("WD.done=true;WD=null;WDD=null;home()").catch(()=>{});
+/* 28 معلومة حزّر فزّر: صفحة فيها كذا معنى (يمام) متجيبش الجيش/الشرطة، وبتيجي معاها صورة */
+const wi=await ev(`(async()=>{const ow=wiki,oa=aiAsk;
+  wiki=async(q,ms,host)=>{if(/wikidata/.test(host||''))return{search:[]};if((host||'ar.wikipedia.org')!=='ar.wikipedia.org')return{query:{pages:{}}};
+    if(/generator=search/.test(q))return{query:{pages:{5:{index:1,title:'يمام شائع',extract:'اليمام طائر من فصيلة الحمام يعيش في الحقول.',thumbnail:{source:'https://upload.wikimedia.org/x/dove.jpg'}}}}};if(/titles=/.test(q)&&/%D9%8A%D9%85%D8%A7%D9%85/.test(q))return{query:{pages:{1:{title:'يمام',extract:'يمام مطوق أوراسي: نوع من الطيور. يمام وحدة خاصة في شرطة الحدود الإسرائيلية يمام: جنس من الطيور يعيش في الحقول. يمام: فرقة شرطة في الكيان الصهيوني.',thumbnail:{source:'https://upload.wikimedia.org/x/yamam.jpg'}},2:{title:'يمامة',extract:'اليمامة طائر من الحمام يعيش في الحقول والمدن ويتغذى على الحبوب.',thumbnail:{source:'https://upload.wikimedia.org/x/dove.jpg'}}}}};return{query:{pages:{}}}};
+  aiAsk=async()=>null;delete (P.winfo||{})['bird|'+key('يمام')];
+  try{return JSON.stringify(await wordInfo('يمام','bird'))}finally{wiki=ow;aiAsk=oa}})()`);
+log(!/(اسرائيل|إسرائيل|الصهيون|شرطة)/.test(wi)&&/طيور|طائر/.test(wi),'معلومة «يمام»: من غير الكلام عن الشرطة الإسرائيلية',wi);
+log(/upload\.wikimedia\.org/.test(wi),'معلومة «يمام»: جاية بصورة',wi);
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

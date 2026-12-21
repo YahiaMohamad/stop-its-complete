@@ -1935,6 +1935,7 @@ body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:
 .stabs{top:calc(60px + env(safe-area-inset-top));margin:-6px 0 12px;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
 /* شريط الوقت أثناء الجولة: نفس الشكل المدوّر بدل المستطيل */
 .playhead{padding:8px 10px 10px;border-radius:0 0 20px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-top:0}
+.wiimg{display:block;width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin:0 0 10px;background:var(--soft)}
 </style>
 </head>
 <body>
@@ -6787,15 +6788,17 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===6?x:null}
-function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===6)return P.winfo[k];
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===7?x:null}
+function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?`<img class="wiimg" src="${esc(x.img)}" alt="${esc(w)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
+async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===7)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=6;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=7;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
-    const ss=x.split(/(?<=[.!؟])\s+/).filter(z=>z.length>8);let o2='';for(const z of ss){if((o2+' '+z).trim().length>260)break;o2=(o2+' '+z).trim()}
+    /* جمل عن جيش أو شرطة أو سياسة أو حرب مالهاش علاقة بلعبة كلمات (زي «يمام» وحدة في شرطة إسرائيل): بنشيلها */
+    const SENS=/(اسرائيل|إسرائيل|الصهيون|الاحتلال|جيش|عسكري|شرطة|شرطه|مخابرات|حزب|انتخاب|ارهاب|إرهاب|حرب|ميليشيا|قوات خاصة|وحدة خاصة)/;
+    const ss=x.split(/(?<=[.!؟])\s+/).filter(z=>z.length>8&&!SENS.test(z));let o2='';for(const z of ss){if((o2+' '+z).trim().length>260)break;o2=(o2+' '+z).trim()}
     if(!o2&&ss[0]){const c=ss[0].slice(0,250);o2=c.slice(0,c.lastIndexOf(' '))+'…'}return o2&&o2.length>15?o2:null};
   const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
   // المساعد الذكي ومصادر المعرفة بيشتغلوا مع بعض في نفس الوقت، واللي يرد بمعلومة كويسة الأول بيكسب
@@ -6812,22 +6815,27 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
       const g=out.find(o=>nv.some(v=>norm(o.tl).includes(v))&&hit(o.tl+' '+o.body)&&(!isPlaceCat||plHit(o.body)));return g&&g.body.length>6?{extract:`«${w}»: ${g.body}${/[.!؟]$/.test(g.body)?'':'.'}`}:null};
     const ps=Object.values(pages).map(pg=>{if('missing' in pg||!pg.extract)return null;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));if(!(nv.includes(t)||rd.has(norm(pg.title))))return null;
       /* لو العنوان نفسه بيقول نوعه (سموحة (نادي)) يبقى صفحة واحدة مش توضيح */
-      if(DIS.test(norm(pg.extract.slice(0,220))))return segOf(pg.extract);return pg}).filter(Boolean);
+      if(DIS.test(norm(pg.extract.slice(0,220)))||(String(pg.extract).match(/:/g)||[]).length>=3)return segOf(pg.extract);return pg}).filter(Boolean);
     /* الأماكن: لازم الصفحة تتكلم عن مكان فعلًا (واسط المدينة مش «الواسط» عمود الخيمة) */
-    const good=ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;return tidy(good.extract)};
+    const good=ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;const t=tidy(good.extract);return t?{t,img:good.thumbnail&&good.thumbnail.source||''}:null};
   const wkP=(async()=>{
-    const tries=[['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']].map(([host,src])=>wiki('action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exchars=700&exlimit=10&titles='+encodeURIComponent(vars.join('|')),7000,host).then(j=>{const t=pick(j.query);return t?{t,s:src}:null}).catch(()=>null));
+    const tries=[['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']].map(([host,src])=>wiki('action=query&redirects=1&prop=extracts|pageimages&piprop=thumbnail&pithumbsize=360&pilimit=10&exintro=1&explaintext=1&exchars=700&exlimit=10&titles='+encodeURIComponent(vars.join('|')),7000,host).then(j=>{const r=pick(j.query);return r?{t:r.t,img:r.img,s:src}:null}).catch(()=>null));
     const wdd=Promise.all([w,bare].filter((x,i,a)=>a.indexOf(x)===i).map(s=>wiki('action=wbsearchentities&language=ar&uselang=ar&type=item&limit=12&search='+encodeURIComponent(s),6000,'www.wikidata.org').catch(()=>({})))).then(js=>{const it=js.flatMap(j=>j.search||[]).filter(x=>x.description&&/[\u0600-\u06FF]/.test(x.description)&&nv.includes(norm(String(x.label||'')))&&!(nameCat?/(صفحة توضيح|عائلة|لقب)/:/(صفحة توضيح|اسم علم|عائلة|لقب)/).test(x.description));
       const g=it.find(x=>hit(x.description)&&(!isPlaceCat||plHit(x.description)))||(isPlaceCat?it.find(x=>plHit(x.description)):null);return g?{t:`«${w}»: ${clean(g.description)}.`,s:'ويكي بيانات'}:null}).catch(()=>null);
-    const [a,b,c2]=await Promise.all([...tries,wdd]);return a||b||c2})();
+    const [a,b,c2]=await Promise.all([...tries,wdd]);const best=a||b||c2;
+    /* مفيش صورة (مثلًا صفحة فيها كذا معنى): ندوّر على صفحة الشيء نفسه بالبحث وناخد صورتها لو كلامها من نوع الخانة */
+    if(best&&!best.img&&!nameCat){try{const j=await wiki('action=query&generator=search&gsrlimit=4&gsrsearch='+encodeURIComponent(w+' '+String(cn).replace(/^(اسم|نوع|شيء|ماركة) /,''))+'&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=360&exintro=1&explaintext=1&exchars=300&exlimit=4',5000);
+      const pg=Object.values((j.query||{}).pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).find(x=>x.thumbnail&&norm(String(x.title||'')).includes(norm(bare).slice(0,3))&&hit(String(x.extract||'')+' '+x.title));if(pg)best.img=pg.thumbnail.source}catch(e){}}
+    return best})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr&&!nameCat?2500:9000))]);
-  if(ar||wr)return keepIt(ar||wr);
+  /* صورة الشيء من ويكيبيديا (يمامة، بشملة…) لو لقينا صفحته. مش للأسامي (صورة أي حد اسمه كده تبقى غلط) */
+  if(ar||wr){const r=Object.assign({},ar||wr);{const SN=/(اسرائيل|إسرائيل|الصهيون|الاحتلال|جيش|عسكري|شرطة|شرطه|مخابرات|حزب|انتخاب|ارهاب|إرهاب|حرب|ميليشيا|قوات خاصة|وحدة خاصة)/;const t=String(r.t).split(/(?<=[.!؟])\s+/).filter(z=>!SN.test(z)).join(' ').trim();if(t.length<12){if(ar&&wr&&r!==wr)return keepIt(Object.assign({},wr,{img:''}));return null}r.t=t}r.img=!nameCat&&wr&&wr.img&&/^https:\/\/upload\.wikimedia\.org\//.test(wr.img)?wr.img:'';return keepIt(r)}
   return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
 async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
   /* مفيش معلومة خالص: منسيبش المكان فاضي، نكتب على الأقل الكلمة من أنهي خانة */
   if(!r){e2.innerHTML=`<div class="wic in"><div class="wih">💡 «${esc(w)}»</div><div class="wib">${esc(w)} من خانة «${esc(catOf(c).name||'')}». ملقيناش معلومة زيادة عنها دلوقتي.</div></div>`;return}
-  e2.innerHTML=`<div class="wic in"><div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
+  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" src="${esc(r.img)}" alt="${esc(w)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
 const WIF=new Set();
 /* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
 {const _d=wdDraw;wdDraw=function(f){const r=_d.apply(this,arguments);try{if(WD&&$('#wdinfo .wic.wait'))wiLoad(WD.w,WD.c,'#wdinfo')}catch(e){}return r}}
