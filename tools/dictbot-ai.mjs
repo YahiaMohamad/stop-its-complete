@@ -8,7 +8,7 @@ const ROUTES = [
   ['https://models.inference.ai.azure.com/chat/completions', 'gpt-4.1-mini'],
   // بديل مجاني من غير مفتاح لو GitHub Models مش متفعّل للحساب
   ['https://text.pollinations.ai/openai', 'openai', 1],
-  ['https://text.pollinations.ai/openai', 'openai-fast', 1],
+  ['https://text.pollinations.ai/openai', 'mistral', 1],
 ];
 let good = -1, lastP = 0; const GAP = 47000; // Pollinations المجاني: رد واحد كل 45 ثانية
 const nap = ms => new Promise(z => setTimeout(z, ms));

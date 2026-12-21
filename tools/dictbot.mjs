@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { ghAI } from './dictbot-ai.mjs';
+import { ghAI, AIDBG } from './dictbot-ai.mjs';
 
 const OUT = process.argv[2] || 'dictdata';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -230,6 +230,6 @@ const PHOTOS = [];
   const changed = JSON.stringify(rd('extra.json', {}).words || {}) !== JSON.stringify(extra.words) || (big && extra.big !== big.v);
   if (changed) extra.v = new Date().toISOString();
   extra.n = n; if (big) extra.big = big.v;
-  wr('extra.json', extra); wr('queue.json', queue); wr('log.json', log.slice(0, 1500)); wr('status.json', status);
+  wr('extra.json', extra); wr('queue.json', queue); wr('log.json', log.slice(0, 1500)); status.aidbg = AIDBG.slice(0, 8); wr('status.json', status);
   console.log(JSON.stringify(status, null, 1));
 })();
