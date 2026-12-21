@@ -140,8 +140,10 @@ const FACTS=[
 ['مهنة','المتخصص بدراسة الطيور؟',['عالم الطيور','الأورنيثولوجي','الاورنيثولوجي','أورنيثولوجي'],'يُسمى هذا العلم «الأورنيثولوجيا»، ومنه كلمة Ornithology.']
 ];
 const factToday=()=>{const d=today();P.factQ=P.factQ&&typeof P.factQ==='object'?P.factQ:{d:'',k:'',seen:[]};const F=P.factQ,kf=x=>String(x&&(x[1]||JSON.stringify(x))).slice(0,50);
-  if(F.d===d){const q=FACTS.find(x=>kf(x)===F.k);if(q)return q}const t=d.split('-').map(Number),n=Math.floor(Date.UTC(t[0],t[1]-1,t[2])/864e5);let un=FACTS.filter(x=>!F.seen.includes(kf(x)));if(!un.length){F.seen=[];un=FACTS.slice()}
-  const q=un[(n*7+3)%un.length];F.d=d;F.k=kf(q);F.seen.push(F.k);if(F.seen.length>400)F.seen=F.seen.slice(-400);try{save()}catch(e){}return q};
+  if(F.d===d){const q=FACTS.find(x=>kf(x)===F.k);if(q)return q}const t=d.split('-').map(Number),n=Math.floor(Date.UTC(t[0],t[1]-1,t[2])/864e5);
+  /* معلومة اليوم واحدة عند كل اللاعيبة: كانت بتتختار من «اللي إنت لسه مشفتهوش» فكل واحد بيطلعله حاجة. دلوقتي ترتيب ثابت لكل دورة (من غير تكرار جوه الدورة) */
+  const L=FACTS.length,cyc=Math.floor(n/L),hs=x=>{let h=2166136261;for(const ch of cyc+'|'+kf(x))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h};
+  const q=FACTS.slice().sort((a,b)=>hs(a)-hs(b)||(kf(a)<kf(b)?-1:1))[n%L];F.d=d;F.k=kf(q);F.seen.push(F.k);if(F.seen.length>400)F.seen=F.seen.slice(-400);try{save()}catch(e){}return q};
 function factMatch(q,a){const k=key(a);if(!k)return false;return q[2].some(x=>{const kx=key(x);return kx===k||(kx.length>=5&&k.length>=5&&(k.includes(kx)||kx.includes(k)))||(kx.length>=6&&lev(kx,k)<=1)})}
 function factCard(){const q=factToday(),a=(P.fact||{})[today()];
   return`<div class="card factc"><div class="row sp"><h3>💡 معلومة اليوم</h3><span class="coin">+30</span></div><div class="small mute" style="margin:2px 0 8px">سؤال صعب في خانة «${esc(q[0])}»</div><p style="font-size:18px;margin:0 0 10px"><b>${esc(q[1])}</b></p>
