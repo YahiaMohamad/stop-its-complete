@@ -121,5 +121,10 @@ await ev("stopTimers();QQ=null;home()");
 await ev("home();gxStart&&0");
 const gxb=await ev("(()=>{if(typeof gxCheck!=='function')return 'nofn';const sv=GX;GX={n:4,lines:[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]],cells:Array.from({length:16},()=>({o:-1})),win:null};const o=[0,0,1,1, 1,1,0,0, 0,0,1,1, 1,0];o.forEach((v,i)=>GX.cells[i].o=v);const r=gxCheck(),b=gxBlocked();GX=sv;return JSON.stringify({r,b})})()");
 log(/"r":null/.test(gxb)&&/"b":true/.test(gxb),'صفّها: لوحة مقفولة من غير خط ماتتنهيش تعادل لوحدها',gxb);
+/* 27 حزّر فزّر: نفس الكلمة متتكتبش مرتين في نفس الجولة */
+await ev("home();wdDuelStart(false)");await p.waitForTimeout(500);
+const rep=await ev("(async()=>{const w=[...wdSet()].find(k=>[...k].length===WD.n&&k!==WD.ans.join(''));WD.rows=[{g:[...w],r:Array(WD.n).fill('r'),p:0}];WD.cur=[...w];WD.turn=0;await wdCheck();return WD.rows.length})()");
+log(rep===1,'حزّر فزّر: الكلمة المكررة اترفضت',rep);
+await ev("WD.done=true;WD=null;WDD=null;home()").catch(()=>{});
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
