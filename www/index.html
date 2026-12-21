@@ -8812,6 +8812,12 @@ const cfmWear=(a,fn)=>{if(a===P.avatar&&!P.photo)return;const n=avNm(a);ask(n?`�
   W('buykey',(n,o)=>{const m=Math.max(1,+n||1),cost=keyPrice()*m;if(P.coins<cost)return o(n);ask(`تشتري ${m===1?'مفتاح':m+' مفاتيح'}؟`,`${cost} عملة`,()=>o(n),'اشتري','لأ')});
   W('frame',(i,o)=>{if(+i===+P.frame)return;ask('تلبس الإطار ده؟','هيظهر حوالين صورتك قدام كل اللاعيبة.',()=>o(i),'البسه','لأ')});
 }
+/* ===== 🔗 الكلمات اللي اتكتبت لازقة في بعض =====
+   «رانجروفر» = «رينج روفر»، «لاندكروزر» = «لاند كروزر». لو الكلمة اترفضت ومفيهاش مسافة، بنجرّب نحط مسافة في كل مكان
+   ولو أي تقسيمة طلعت صح بنقبلها. ده بيحصل بس بعد الرفض، فمش بيبطّأ الإجابات العادية. */
+{const _val=validate;validate=function(cid,ans,L){const r=_val.apply(this,arguments);try{
+  const w=String(ans||'').trim();if(!r||r.s!=='no'||/\s/.test(w)||[...w].length<6)return r;const ch=[...w];
+  for(let i=2;i<=ch.length-2;i++){const r2=_val.call(this,cid,ch.slice(0,i).join('')+' '+ch.slice(i).join(''),L);if(r2&&r2.s==='ok')return Object.assign({},r2,{note:r2.note||('صُححت إلى «'+(r2.canon||'')+'»')})}}catch(e){}return r}}
 function bnavDraw(){let n=document.getElementById('bnav');if(!n){n=document.createElement('nav');n.id='bnav';n.setAttribute('aria-label','التنقل');document.body.appendChild(n)}
   const on=!!P.name&&BNSHOW.has(SCR);document.body.classList.toggle('hasnav',on);n.hidden=!on;if(!on)return;
   n.innerHTML=BNAV.map(([a,ic,t,s])=>`<button type="button" data-act="${a}" class="${s.includes(SCR)?'on':''}"><span>${ic}</span><b>${t}</b>${a==='home'&&(P.gift&&P.gift.last!==today()||!mystLeft())?'<i></i>':''}</button>`).join('')}

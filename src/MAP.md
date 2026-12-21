@@ -111,5 +111,8 @@ RMNM, RMNF, RMAM, RMAF, RMPM, RMW, RMPER, NEAR, RMSIL, PGNO, PGIC, FRSVG, BNAV, 
 ## 24b-shop-confirm.js  (سطور 8797-8814 في index.html)
 avNm
 
-## 25-nav-end.js  (سطور 8815-8832 في index.html)
+## 24c-glued-words.js  (سطور 8815-8820 في index.html)
+
+
+## 25-nav-end.js  (سطور 8821-8838 في index.html)
 bnavDraw

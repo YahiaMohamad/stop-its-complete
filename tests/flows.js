@@ -137,5 +137,8 @@ log(/upload\.wikimedia\.org/.test(wi),'معلومة «يمام»: جاية بص�
 /* 29 معلومة اليوم واحدة عند الكل مهما كان اللي شافه قبل كده */
 const f1=await ev("(()=>{P.factQ={d:'',k:'',seen:[]};return factToday()[1]})()"),f2=await ev("(()=>{P.factQ={d:'',k:'',seen:FACTS.slice(0,40).map(x=>String(x[1]).slice(0,50))};return factToday()[1]})()");
 log(f1===f2,'معلومة اليوم واحدة عند لاعب جديد ولاعب قديم',f1+' | '+f2);
+/* 30 الكلمة اللازقة: «رانجروفر» = «رينج روفر» */
+log(await ev("validate('carbrand','رانجروفر','ر').s")==='ok','«رانجروفر» لازقة اتقبلت');
+log(await ev("validate('animal','قطكلب','ق').s")!=='ok','«قطكلب» متتقبلش');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
