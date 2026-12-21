@@ -1,10 +1,10 @@
 {
- "at": "2026-12-21T07:17:31.060Z",
+ "at": "2026-12-21T17:00:32.326Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "0 كلمة"
+   "last": "11 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -16,55 +16,60 @@
    "fail": 3,
    "last": "text.pollinations.ai openai-fast 400 {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o"
   },
-  "duckduckgo": {
-   "ok": 0,
-   "fail": 56,
-   "last": "no results/blocked"
-  },
   "google": {
-   "ok": 56,
+   "ok": 58,
    "fail": 0
   },
   "wikidata": {
-   "ok": 56,
-   "fail": 0
+   "ok": 45,
+   "fail": 13,
+   "last": "https://www.wikidata.org/w/api.php?format=json&action=wbsear 429"
   },
-  "wikisearch": {
-   "ok": 56,
-   "fail": 0
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 58,
+   "last": "no results/blocked"
   },
   "ar.wikipedia.org": {
-   "ok": 56,
-   "fail": 0
+   "ok": 44,
+   "fail": 14,
+   "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
+  },
+  "wikisearch": {
+   "ok": 45,
+   "fail": 13,
+   "last": "https://ar.wikipedia.org/w/api.php?format=json&action=query& 429"
   },
   "arz.wikipedia.org": {
-   "ok": 56,
-   "fail": 0
+   "ok": 44,
+   "fail": 14,
+   "last": "https://arz.wikipedia.org/w/api.php?format=json&action=query 429"
   },
   "wiktionary": {
-   "ok": 56,
-   "fail": 0
+   "ok": 44,
+   "fail": 14,
+   "last": "https://ar.wiktionary.org/w/api.php?format=json&action=query 429"
   },
   "mojeek": {
    "ok": 0,
-   "fail": 46,
+   "fail": 50,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 30,
-   "fail": 16,
+   "ok": 19,
+   "fail": 31,
    "last": "no results/blocked"
   },
   "ai": {
    "ok": 0,
-   "fail": 30,
+   "fail": 6,
    "last": "This operation was aborted"
   }
  },
- "got": 0,
- "approved": 1,
- "rejected": 0,
- "pending": 55,
- "requeued": 5,
+ "got": 11,
+ "approved": 0,
+ "rejected": 2,
+ "pending": 56,
+ "requeued": 0,
  "recheck": "19 اتراجعت، 0 اتشالت، فاضل 0"
 }
