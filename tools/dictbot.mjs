@@ -46,6 +46,7 @@ const status = { at: new Date().toISOString(), sources: {}, got: 0, approved: 0,
 const CLOSED = new Set(['gov', 'country', 'capital']);
 const DENY = new Set(['object|' + key('شمس') /* صاحب اللعبة: الشمس مش جماد */, 'city|' + key('قو'), 'gov|' + key('قو'), 'city|' + key('لبنان'), 'bird|' + key('زعلوك'),
   /* أحياء مش مدن */ ...['المعادي','مدينة نصر','الزمالك','شبرا','مصر الجديدة','المهندسين','الدقي','فيصل','الهرم','بولاق','السيدة زينب','وسط البلد','جاردن سيتي','المقطم','التجمع','التجمع الخامس','الرحاب','مدينتي','العجمي','المنتزه','سموحة','محرم بك','حدائق الأهرام','الشيخ زايد الجديدة'].map(w => 'city|' + key(w))]);
+const OWNER_OK = [['sick', 'تأخر ذهني'], ['foodbrand', 'لمار'], ['foodbrand', 'روابي'], ['job', 'كابتن دليفري']];
 const have = (d, w) => IDX[d] && IDX[d].has(key(w)) || (extra.words[d] || []).some(x => key(x) === key(w));
 
 async function F(url, opt = {}, ms = 15000) {
@@ -187,6 +188,8 @@ const PHOTOS = [];
     for (const e of log) { if (nq >= 40) break; if (e.v !== '❌' || !/ذكاء:—/.test(e.why || '') || !CATS[e.c]) continue; const rk = e.c + '|' + key(e.w); if (RQ.has(rk) || queue[rk]) continue; RQ.add(rk); const d = CATS[e.c].d; if (!d || have(d, e.w)) continue; queue[rk] = { c: e.c, d, w: e.w, how: [], ids: ['requeue'], tries: 0, first: Date.now() }; nq++ }
     wr('requeue.json', [...RQ]); status.requeued = nq } catch (e) { status.requeued = 'err ' + e.message }
   for (const d in extra.words) extra.words[d] = extra.words[d].filter(w => !DENY.has(d + '|' + key(w)));
+  /* كلمات صاحب اللعبة وافق عليها بنفسه (اعتراضاته): بتتضاف دايمًا مهما كان رأي المراجع */
+  for (const [d, w] of OWNER_OK) if (D[d] && !have(d, w)) (extra.words[d] = extra.words[d] || []).push(w);
   for (const d of CLOSED) delete extra.words[d];
   const todo = Object.entries(queue).sort((a, b) => b[1].ids.length - a[1].ids.length).slice(0, 120);
   for (let i = 0; i < todo.length; i += 40) await aiBatch(todo.slice(i, i + 40).map(([k, x]) => x).filter(x => okWord(x.w) && !have(x.d, x.w)));
