@@ -152,10 +152,12 @@ function gxDraw(first){if(!GX)return;const n=GX.n,here=gxHere(),pick=GX.phase===
   GX.cells.forEach(c=>c.fresh=false);if(GX.line)gxDrawLine(GX.line);if(GX.phase==='ans')gxPanel()}
 
 /* ---------- الاختيار والإجابة ---------- */
-function gxSelect(i,remote,sc){if(!GX||GX.win!=null||GX.phase!=='pick'||!GX.cells[i]||GX.cells[i].o!==-1)return;
+function gxSelect(i,remote,sc,de){if(!GX||GX.win!=null||GX.phase!=='pick'||!GX.cells[i]||GX.cells[i].o!==-1)return;
   if(!remote&&!gxHere())return;if(remote&&sc!=null&&+sc!==(GX.sc||0)+1)return;
   GX.sc=(GX.sc||0)+1;GX.sel=i;GX.phase='ans';GX.ansT0=Date.now();GX.dl=GX.T?Date.now()+GX.T*1000:0;
-  if(GX.online&&!remote)gxSendR({t:'gxsel',i,id:GX.id,sc:GX.sc});
+  /* الوقت واحد عند الاتنين: اللي بيختار بيبعت نهاية الوقت بساعة السيرفر (tnow)، والتاني بيحسب منها بدل ما يبدأ من لحظة ما الرسالة وصلته */
+  if(GX.T&&remote&&+de>0){const left=+de-tnow();if(left>-3000&&left<=GX.T*1000+1500)GX.dl=Date.now()+Math.max(0,left)}
+  GX.chk=0;if(GX.online&&!remote)gxSendR({t:'gxsel',i,id:GX.id,sc:GX.sc,de:GX.T?tnow()+GX.T*1000:0});
   gxDraw();if(GX.players[GX.turn].bot&&!GX.online)gxBotAnswer();else gxTimer()}
 function gxPanel(){const pn=$('#gxpanel');if(!pn||GX.sel<0)return;const x=GX.cells[GX.sel],here=gxHere(),who=GX.players[GX.turn];
   pn.innerHTML=`<div class="gxq ${here?'me':'op'}"><div class="gxqh"><span class="gxqL">${showL(x.L)}</span><div style="flex:1"><small class="mute">${here?(GX.local?esc(who.name)+': اكتب':'اكتب'):esc(who.name)+' بيكتب'} كلمة بحرف «${showL(x.L)}»</small><b>${esc(catOf(x.c).name)}</b></div><span class="gxclk" id="gxclk">${GX.T?GX.T:'∞'}</span></div>
@@ -168,9 +170,11 @@ function gxTimer(){clearInterval(GX.tm);if(!GX.T)return;const T=GX.T*1000,id=GX.
     const q=$('.gxq');if(q)q.classList.toggle('warn',left<4000);
     if(left<=0&&!GX.busy&&gxHere()){clearInterval(GX.tm);gxResolve(false,'',true)}
     /* لو دور التاني ووقته خلص من 10 ثواني ومفيش أي رد وصل: نعتبره الوقت خلص عليه بدل ما الماتش يعلق */
-    else if(GX.online&&!gxHere()&&Date.now()-GX.dl>16000){clearInterval(GX.tm);gxResolve(false,'',true)}},100)}
+    else if(GX.online&&!gxHere()&&Date.now()-GX.dl>(GX.chk?16000:8000)){clearInterval(GX.tm);gxResolve(false,'',true)}
+    /* وقته خلص عندك ولسه مفيش رد: نقول إننا مستنيين بدل ما الصفر يبان كإنه لسه بيكتب */
+    else if(left<=0&&GX.online&&!gxHere()&&!GX.chk&&c&&c.textContent!=='⏳'){c.textContent='⏳';const ty=$('#gxty');if(ty)ty.outerHTML='<div class="gxtyping" id="gxty" style="width:auto;padding:0 12px">⏰ الوقت خلص… مستنيين الرد</div>'}},100)}
 /* التحقق: القاموس + القواميس القريبة + البحث الذكي (كل المصادر) زي باقي الأوضاع */
-async function gxAnswer(a){if(!GX||GX.phase!=='ans'||!gxHere()||GX.busy)return;GX.busy=1;clearInterval(GX.tm);const x=GX.cells[GX.sel],inp=$('#gxi');if(inp)inp.readOnly=true;
+async function gxAnswer(a){if(!GX||GX.phase!=='ans'||!gxHere()||GX.busy)return;GX.busy=1;clearInterval(GX.tm);if(GX.online)gxSend({t:'gxchk',id:GX.id,w:String(a).slice(0,30)});const x=GX.cells[GX.sel],inp=$('#gxi');if(inp)inp.readOnly=true;
   let v=validate(x.c,a,x.L);const d=catOf(x.c).d;
   if(v.s==='no'&&v.obj&&d){const c=$('#gxclk');if(c)c.textContent='🔎';const ok=await Promise.race([smartCheck(x.c,a,x.L),new Promise(r=>setTimeout(()=>r(null),9000))]);if(ok){v=validate(x.c,a,x.L);bump('webFinds')}}
   if(GX)GX.busy=0;if(!GX||GX.phase!=='ans')return;
@@ -246,7 +250,9 @@ function gxNet(d){if(!d||(!GX&&d.t!=='gxstart'))return false;
     gxStart(true,{kind:d.kind,diff:DIFF[d.diff]?d.diff:'mid',T:GXT.includes(+d.T)?+d.T:20,cells,first:+d.first?1:0,you:1,players:(d.players||[]).slice(0,2).map((p,j)=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:'',photo:j===(+d.you||1)?(P.photo||''):(phOk(p.ph)?p.ph:'')}))});addRecent(GX.players.filter((p,i)=>i!==GX.meI));if(GX){GX.xo=xoPick(str(d.xo,20),P.eq.xo||'classic');gxSend({t:'gxskin',xo:P.eq.xo||'classic'});try{gxDraw()}catch(e){}}return true}
   if(!GX.online)return false;
   if(d.t==='gxskin'){GX.xo=NET.host?xoPick(GX.xo||P.eq.xo||'classic',str(d.xo,20)):str(d.xo,20);if(NET.host&&GX.xo!==d.xo)gxSend({t:'gxskin',xo:GX.xo});try{gxDraw()}catch(e){}return true}
-  if(d.t==='gxsel'){if(GX.turn!==GX.meI)gxSelect(+d.i,true,d.sc);return true}
+  if(d.t==='gxsel'){if(GX.turn!==GX.meI)gxSelect(+d.i,true,d.sc,d.de);return true}
+  /* خصمك بعت إجابته وبيتأكد منها: نكتب كده بدل العداد اللي وقف على صفر */
+  if(d.t==='gxchk'){if(GX&&GX.phase==='ans'&&GX.turn!==GX.meI&&+d.id===+GX.id){GX.chk=1;const c=$('#gxclk');if(c)c.textContent='🔎';const ty=$('#gxty');if(ty)ty.outerHTML=`<div class="gxtyping" id="gxty" style="width:auto;padding:0 12px">🔎 بيتأكد من «${esc(str(d.w,30))}»…</div>`}return true}
   if(d.t==='gxpass'){if(GX.phase==='pick'&&GX.turn!==GX.meI&&(d.pn==null||+d.pn===(GX.pn||0)+1))gxPass(true);return true}
   if(d.t==='gxres'){if(GX.turn===GX.meI||GX.phase!=='ans'||+d.i!==GX.sel)return true;const nc=d.nc&&d.nc.c?{c:str(d.nc.c,30),L:str(d.nc.L,1)}:null;gxApply({i:+d.i,ok:!!d.ok,w:str(d.w,30),nc,to:!!d.to},GX.turn);return true}
   if(d.t==='gxend')return true;

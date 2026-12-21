@@ -77,6 +77,7 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   const turnA=await A.evaluate(()=>document.querySelectorAll('.gxc.can').length>0);const T=turnA?A:B,O=turnA?B:A;
   await T.evaluate(()=>{const c=document.querySelector('.gxc.can');c&&c.click()});await T.waitForTimeout(600);
   log(await until(O,()=>!!document.querySelector('.gxc.sel'),6000),'المنافس شاف المربع اللي اتختار');
+  {const lt=await T.evaluate(()=>__ev('GX.dl-Date.now()')),lo=await O.evaluate(()=>__ev('GX.dl-Date.now()'));log(Math.abs(lt-lo)<1500,'صفّها: الوقت المتبقي واحد عند الاتنين',lt+' / '+lo)}
   const Lq=await T.evaluate(()=>document.querySelector('.gxqL').textContent);await T.fill('#gxi',Lq+'زربوخ');await T.evaluate(()=>{const f=document.getElementById('gxf');f&&f.requestSubmit?f.requestSubmit():f.submit()});
   log(await until(O,()=>document.querySelectorAll('.gxc.can').length>0,15000),'بعد الإجابة الدور اتنقل للمنافس عنده');
   log(await until(T,()=>document.querySelectorAll('.gxc.can').length===0&&!document.querySelector('.gxc.sel'),8000),'وصاحب الدور القديم بقى مستني');

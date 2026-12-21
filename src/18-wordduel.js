@@ -99,7 +99,7 @@ async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);if(g.som
   /* مش لاقيينها في القاموس ومقدرناش نتأكد منها من النت (مثلًا من غير نت): مبنقبلهاش، عشان أي حروف ملهاش معنى متعدّيش */
   if(ok!==true){if(row){row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk')}return toast('🤔 «'+g.join('')+'» مش في القاموس'+(navigator.onLine===false?' ومفيش نت نتأكد منها':'')+'، جرّب كلمة حقيقية معروفة')}
   wdSubmit()}
-function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans),who=WD.duel?WD.turn:0;if(WD.duel&&WDD&&WDD.online&&!WD.remote&&who===WDD.meI)gxSend({t:'wdg',g});WD.rows.push({g,r,p:who});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
+function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans),who=WD.duel?WD.turn:0;if(WD.duel&&WDD&&WDD.online&&!WD.remote&&who===WDD.meI)gxSend({t:'wdg',g,de:tnow()+WDTT});WD.rows.push({g,r,p:who});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]];[x].concat({'ه':['ة'],'ة':['ه'],'ي':['ى'],'ى':['ي']}[x]||[]).forEach(k=>{const cur={g:3,y:2,r:1}[WD.keys[k]]||0;if(o>cur&&!(o===1&&WD.ans.map(wdEq).includes(wdEq(k))))WD.keys[k]=r[i]})});
   const win=r.every(x=>x==='g'),out=WD.rows.filter(x=>!x.h).length>=WD.max;WD.tn=(WD.tn||0)+1;WD.tdl=Date.now()+WDTT;if(win||out)WD.doneAt=Date.now();
   if(WD.duel&&WDD){if(win||out){WD.done=true;WD.win=win;WD.rw=win?who:-1;if(win)WDD.sc[who]++;const need=Math.floor(WDD.R/2)+1;WDD.over=WDD.rnd>=WDD.R||WDD.sc.some(x=>x>=need);if(WDD.over){markPlayed();wdDuelAward()}}else{WD.turn=1-who;setTimeout(()=>{if(!WDD||!WD||!WD.duel)return;toast(WDD.online&&WD.turn===WDD.meI?'🔁 الدور عليك':'🔁 الدور على '+WDD.pl[WD.turn].name)},WD.n*260+150)}}
@@ -304,12 +304,14 @@ const UNIQM={id:'uniqhub',ic:'🧠',n:'دماغ تانية',rules:['جيم عا�
 /* ===== مبارزة حزّر فزّر: دقيقة لكل دور، وتلميح الكمبيوتر البنفسجي ===== */
 const WDTT=60000;
 /* عداد الدور: لو الوقت خلص الدور بيروح للتاني. صاحب الدور هو اللي بيعلن، والتاني بيستنى 10 ثواني زيادة لو الرسالة ضاعت */
+/* وقت الدور واحد عند الاتنين: اللي خلّص دوره بيبعت نهاية الدور الجاي بساعة السيرفر (tnow)، والتاني بيمشي عليها بدل ما يبدأ من لحظة ما الرسالة وصلته */
+function wdSyncDl(de){if(!WD||!(+de>0))return;const left=+de-tnow();if(left>-3000&&left<=WDTT+1500)WD.tdl=Date.now()+Math.max(0,left)}
 function wdTurnTimer(){clearInterval(WD.ttm);if(!WD||!WD.duel||WD.done||!WDD)return;if(!WD.tdl)WD.tdl=Date.now()+WDTT;const id=WD.w+'|'+(WDD.rnd||0);
   /* كل عداد بيقفل نفسه هو بس (قبل كده كان بيقفل عداد الجولة الجديدة فالوقت يقف عند 60) */
   const me=WD,h=setInterval(()=>{if(WD!==me||!WD||WD.done||!WD.duel||WD.w+'|'+(WDD&&WDD.rnd||0)!==id){clearInterval(h);return}const left=Math.ceil((WD.tdl-Date.now())/1000),el=$('#wdtm');if(el){el.textContent='⏳ '+Math.max(0,left);el.classList.toggle('low',left<=10)}
     const mine=!WDD.online||WD.turn===WDD.meI;if(left<=0&&mine&&!WD.busy)wdPass();else if(left<=-10&&!mine)wdPass(1)},250);WD.ttm=h}
 function wdPass(remote,tn){if(!WD||WD.done||!WD.duel)return;if(tn!=null&&+tn!==(WD.tn||0))return;const who=WD.turn;
-  if(WDD.online&&!remote&&who===WDD.meI)gxSend({t:'wdpass',tn:WD.tn||0});WD.tn=(WD.tn||0)+1;WD.cur=Array(WD.n).fill('');WD.pos=0;WD.turn=1-who;WD.tdl=Date.now()+WDTT;
+  if(WDD.online&&!remote&&who===WDD.meI)gxSend({t:'wdpass',tn:WD.tn||0,de:tnow()+WDTT});WD.tn=(WD.tn||0)+1;WD.cur=Array(WD.n).fill('');WD.pos=0;WD.turn=1-who;WD.tdl=Date.now()+WDTT;
   toast((WDD.online&&who===WDD.meI?'⏰ وقتك خلص':'⏰ وقت '+WDD.pl[who].name+' خلص')+' · '+(WDD.online&&WD.turn===WDD.meI?'دورك دلوقتي':'الدور على '+WDD.pl[WD.turn].name));wdDraw()}
 /* التلميح: مقفول في الكلمات اللي من 3 حروف. في الباقي بيتفتح مرة واحدة بس في الجولة بعد 5 محاولات غلط،
    وبيبقى من حق اللاعب اللي مابدأش الجولة بس (تعويض عن ميزة البداية). البداية بتتبدّل كل جولة، فكل واحد ياخده جولة.
