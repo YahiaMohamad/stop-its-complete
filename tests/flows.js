@@ -140,5 +140,11 @@ log(f1===f2,'معلومة اليوم واحدة عند لاعب جديد ولا�
 /* 30 الكلمة اللازقة: «رانجروفر» = «رينج روفر» */
 log(await ev("validate('carbrand','رانجروفر','ر').s")==='ok','«رانجروفر» لازقة اتقبلت');
 log(await ev("validate('animal','قطكلب','ق').s")!=='ok','«قطكلب» متتقبلش');
+/* 31 قفل الشاشة وإنت في ماتش: الجيم بيتوقف لوحده */
+await ev("home();P.welcomed=1;rescue()");await p.waitForTimeout(300);await ev("A.rgo()");await p.waitForTimeout(600);
+await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))});
+const ap=await ev("PZ.on===1");await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))});
+log(ap,'قفل الشاشة في أنقذه: الجيم اتوقف لوحده');
+await ev("pzStop();stopTimers();QQ=null;home()");
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

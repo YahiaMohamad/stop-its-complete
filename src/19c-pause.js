@@ -71,3 +71,7 @@ function netState(){try{const ck=document.querySelector('#qclk,#clk,.clock,[id$=
 setInterval(()=>{try{if(!pzNet()||!pzGame()||document.hidden)return;pzSend({t:'hb'});if(PZ.on)return;
   /* بس لو الطرف التاني بيبعت نبض (نسخة جديدة وإنسان): المنافس العشوائي والنسخ القديمة مبيبعتوش نبض، فكان بيطلع «الاتصال بطيء» غلط */if(NET.hbAt&&RNOW()-NET.hbAt<60000&&NET.rx&&RNOW()-NET.rx>15000&&!NET.stuckSent){NET.stuckSent=1;const m=netState();bugSend('🧊 تعليق أونلاين',m);pzSend({t:'dbg',m});toast('📶 الاتصال بخصمك بطيء… استنى ثواني',1)}
   else if(NET.rx&&RNOW()-NET.rx<5000)NET.stuckSent=0}catch(e){}},4000);
+
+/* الموبايل اتقفل أو خرجت من اللعبة وإنت في ماتش: الجيم بيتوقف لوحده (زي زرار التوقيف).
+   قبل كده الساعة كانت بتفضل ماشية في الخلفية، والتايمرات كلها تخلص مرة واحدة لما ترجع، فاللعبة تهنج شوية والوقت يبان مخرّف. */
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&!PZ.on&&pzGame())pzMine()}catch(e){}});

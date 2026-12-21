@@ -7532,6 +7532,10 @@ function netState(){try{const ck=document.querySelector('#qclk,#clk,.clock,[id$=
 setInterval(()=>{try{if(!pzNet()||!pzGame()||document.hidden)return;pzSend({t:'hb'});if(PZ.on)return;
   /* بس لو الطرف التاني بيبعت نبض (نسخة جديدة وإنسان): المنافس العشوائي والنسخ القديمة مبيبعتوش نبض، فكان بيطلع «الاتصال بطيء» غلط */if(NET.hbAt&&RNOW()-NET.hbAt<60000&&NET.rx&&RNOW()-NET.rx>15000&&!NET.stuckSent){NET.stuckSent=1;const m=netState();bugSend('🧊 تعليق أونلاين',m);pzSend({t:'dbg',m});toast('📶 الاتصال بخصمك بطيء… استنى ثواني',1)}
   else if(NET.rx&&RNOW()-NET.rx<5000)NET.stuckSent=0}catch(e){}},4000);
+
+/* الموبايل اتقفل أو خرجت من اللعبة وإنت في ماتش: الجيم بيتوقف لوحده (زي زرار التوقيف).
+   قبل كده الساعة كانت بتفضل ماشية في الخلفية، والتايمرات كلها تخلص مرة واحدة لما ترجع، فاللعبة تهنج شوية والوقت يبان مخرّف. */
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&!PZ.on&&pzGame())pzMine()}catch(e){}});
 /* ====== 🐞 مراقب الأخطاء + «فيه مشكلة هنا» + مراقب التعليق ======
    أي خطأ أو تعليق بيحصل وإنت بتلعب بيتبعت لوحده للسيرفر (نوع bug) ومعاه آخر حاجات عملتها وصورة صغيرة للشاشة.
    بوت على GitHub بيسحبهم كل ساعة لفرع reports، والمطور بيشوفهم ويقرر يصلّح إيه. */
@@ -7568,6 +7572,8 @@ window.addEventListener('unhandledrejection',ev=>{const m=bugMsg(ev.reason);if(/
 /* مراقب التعليق: جيم شغال، مفيش توقيف ولا رسالة مفتوحة، والساعة واقفة على نفس الرقم 8 ثواني (وهي مش صفر) = تعليق */
 setInterval(()=>{try{if(PZ.on&&!document.querySelector('.cover.pzc'))bugSend('🧊 تعليق','صفحة التوقيف اتشالت والجيم متوقف في '+SCR);if(document.hidden||PZ.on||document.querySelector('.cover'))return(BUG.freeze.t=0);const lv=typeof liveGame==='function'?liveGame():'';if(!lv)return(BUG.freeze.t=0);
   const ck=document.querySelector('#qclk,#clk,.clock');const v=ck?ck.textContent.trim():'';if(!/[1-9]/.test(v))return(BUG.freeze.t=0);
+  /* كارت «تجميد الوقت» بيوقف الساعة 10 ثواني بقصد: مش تعليق */
+  if(ck&&ck.classList.contains('frz'))return(BUG.freeze.t=0);
   const k=SCR+'|'+v;if(k!==BUG.freeze.k){BUG.freeze.k=k;BUG.freeze.t=Date.now();return}
   if(Date.now()-BUG.freeze.t>8000&&BUG.freeze.sent!==k){BUG.freeze.sent=k;const m=`الساعة واقفة على ${v} في ${SCR} (${lv}) · QQ=${!!QQ} TIMER=${!!TIMER} G.playing=${!!(G&&G.playing)}`+(pzNet()?' · '+netState():'');bugSend('🧊 تعليق',m);if(pzNet())pzSend({t:'dbg',m})}}catch(e){}},1000);
 /* «فيه مشكلة هنا»: من فقاعة الملاحظات. بيبعت صورة الشاشة اللي كنت فيها + كلامك + آخر حاجات عملتها */

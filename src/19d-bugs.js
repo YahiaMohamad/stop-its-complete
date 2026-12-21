@@ -34,6 +34,8 @@ window.addEventListener('unhandledrejection',ev=>{const m=bugMsg(ev.reason);if(/
 /* مراقب التعليق: جيم شغال، مفيش توقيف ولا رسالة مفتوحة، والساعة واقفة على نفس الرقم 8 ثواني (وهي مش صفر) = تعليق */
 setInterval(()=>{try{if(PZ.on&&!document.querySelector('.cover.pzc'))bugSend('🧊 تعليق','صفحة التوقيف اتشالت والجيم متوقف في '+SCR);if(document.hidden||PZ.on||document.querySelector('.cover'))return(BUG.freeze.t=0);const lv=typeof liveGame==='function'?liveGame():'';if(!lv)return(BUG.freeze.t=0);
   const ck=document.querySelector('#qclk,#clk,.clock');const v=ck?ck.textContent.trim():'';if(!/[1-9]/.test(v))return(BUG.freeze.t=0);
+  /* كارت «تجميد الوقت» بيوقف الساعة 10 ثواني بقصد: مش تعليق */
+  if(ck&&ck.classList.contains('frz'))return(BUG.freeze.t=0);
   const k=SCR+'|'+v;if(k!==BUG.freeze.k){BUG.freeze.k=k;BUG.freeze.t=Date.now();return}
   if(Date.now()-BUG.freeze.t>8000&&BUG.freeze.sent!==k){BUG.freeze.sent=k;const m=`الساعة واقفة على ${v} في ${SCR} (${lv}) · QQ=${!!QQ} TIMER=${!!TIMER} G.playing=${!!(G&&G.playing)}`+(pzNet()?' · '+netState():'');bugSend('🧊 تعليق',m);if(pzNet())pzSend({t:'dbg',m})}}catch(e){}},1000);
 /* «فيه مشكلة هنا»: من فقاعة الملاحظات. بيبعت صورة الشاشة اللي كنت فيها + كلامك + آخر حاجات عملتها */
