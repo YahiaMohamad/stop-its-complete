@@ -146,5 +146,10 @@ await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true
 const ap=await ev("PZ.on===1");await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))});
 log(ap,'قفل الشاشة في أنقذه: الجيم اتوقف لوحده');
 await ev("pzStop();stopTimers();QQ=null;home()");
+/* 32 صورة المعلومة بتتحمّل وتظهر */
+await p.route('**/upload.wikimedia.org/**',r=>r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==','base64')}));
+await ev("(()=>{const d=document.createElement('div');d.id='wit';d.innerHTML='<img class=\"wiimg\" hidden data-src=\"https://upload.wikimedia.org/x/a.png\">';document.body.appendChild(d);wiImgScan()})()");
+await p.waitForTimeout(800);
+log(await ev("(()=>{const i=document.querySelector('#wit img');const ok=!!i&&!i.hidden&&/^blob:/.test(i.src);document.getElementById('wit').remove();return ok})()"),'صورة المعلومة اتحمّلت وظهرت');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

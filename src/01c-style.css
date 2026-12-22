@@ -679,4 +679,5 @@ body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:
 /* شريط الوقت أثناء الجولة: نفس الشكل المدوّر بدل المستطيل */
 .playhead{padding:8px 10px 10px;border-radius:0 0 20px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-top:0}
 .wiimg{display:block;width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin:0 0 10px;background:var(--soft)}
+.wiimg[hidden]{display:none}
 </style>

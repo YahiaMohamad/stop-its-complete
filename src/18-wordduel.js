@@ -25,11 +25,11 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===7?x:null}
-function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?`<img class="wiimg" src="${esc(x.img)}" alt="${esc(w)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===7)return P.winfo[k];
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===8?x:null}
+function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
+async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===8)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=7;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=8;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -66,13 +66,16 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
     return best})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr&&!nameCat?2500:9000))]);
   /* صورة الشيء من ويكيبيديا (يمامة، بشملة…) لو لقينا صفحته. مش للأسامي (صورة أي حد اسمه كده تبقى غلط) */
-  if(ar||wr){const r=Object.assign({},ar||wr);{const SN=/(اسرائيل|إسرائيل|الصهيون|الاحتلال|جيش|عسكري|شرطة|شرطه|مخابرات|حزب|انتخاب|ارهاب|إرهاب|حرب|ميليشيا|قوات خاصة|وحدة خاصة)/;const t=String(r.t).split(/(?<=[.!؟])\s+/).filter(z=>!SN.test(z)).join(' ').trim();if(t.length<12){if(ar&&wr&&r!==wr)return keepIt(Object.assign({},wr,{img:''}));return null}r.t=t}r.img=!nameCat&&wr&&wr.img&&/^https:\/\/upload\.wikimedia\.org\//.test(wr.img)?wr.img:'';return keepIt(r)}
+  if(ar||wr){const r=Object.assign({},ar||wr);{const SN=/(اسرائيل|إسرائيل|الصهيون|الاحتلال|جيش|عسكري|شرطة|شرطه|مخابرات|حزب|انتخاب|ارهاب|إرهاب|حرب|ميليشيا|قوات خاصة|وحدة خاصة)/;const t=String(r.t).split(/(?<=[.!؟])\s+/).filter(z=>!SN.test(z)).join(' ').trim();if(t.length<12){if(ar&&wr&&r!==wr)return keepIt(Object.assign({},wr,{img:''}));return null}r.t=t}r.img=!nameCat&&wr&&wr.img&&/^https:\/\/upload\.wikimedia\.org\//.test(wr.img)?wr.img:'';
+    /* للمتابعة: لو ملقيناش صورة لكلمة مش اسم، نبلّغ المراقب (3 مرات بس في الجلسة) */
+    if(!r.img&&!nameCat&&(window.__wiNo=(window.__wiNo||0)+1)<=3)try{bugSend('🐞 صورة المعلومة','ملقيناش صورة لـ«'+w+'» ('+d+') · '+(wr?(wr.img?'صورة مش من ويكيميديا':'ويكيبيديا مرجعتش صورة'):'مفيش صفحة ويكيبيديا'))}catch(e){}
+    return keepIt(r)}
   return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
 async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
   /* مفيش معلومة خالص: منسيبش المكان فاضي، نكتب على الأقل الكلمة من أنهي خانة */
   if(!r){e2.innerHTML=`<div class="wic in"><div class="wih">💡 «${esc(w)}»</div><div class="wib">${esc(w)} من خانة «${esc(catOf(c).name||'')}». ملقيناش معلومة زيادة عنها دلوقتي.</div></div>`;return}
-  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" src="${esc(r.img)}" alt="${esc(w)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`}
+  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" hidden data-src="${esc(r.img)}" alt="${esc(w)}">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`};wiImgScan()
 const WIF=new Set();
 /* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
 {const _d=wdDraw;wdDraw=function(f){const r=_d.apply(this,arguments);try{if(WD&&$('#wdinfo .wic.wait'))wiLoad(WD.w,WD.c,'#wdinfo')}catch(e){}return r}}
@@ -306,6 +309,10 @@ const WDTT=60000;
 /* عداد الدور: لو الوقت خلص الدور بيروح للتاني. صاحب الدور هو اللي بيعلن، والتاني بيستنى 10 ثواني زيادة لو الرسالة ضاعت */
 /* وقت الدور واحد عند الاتنين: اللي خلّص دوره بيبعت نهاية الدور الجاي بساعة السيرفر (tnow)، والتاني بيمشي عليها بدل ما يبدأ من لحظة ما الرسالة وصلته */
 function wdSyncDl(de){if(!WD||!(+de>0))return;const left=+de-tnow();if(left>-3000&&left<=WDTT+1500)WD.tdl=Date.now()+Math.max(0,left)}
+/* صورة المعلومة: بنحمّلها بـ fetch (بالـ Referer العادي) بدل <img> مباشرة، عشان لو ويكيميديا رفضت نعرف ليه من المراقب بدل ما تختفي في صمت */
+function wiImgScan(){document.querySelectorAll('img.wiimg[data-src]').forEach(el=>{const u=el.dataset.src;el.removeAttribute('data-src');
+  fetch(u,{mode:'cors'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(b=>{el.src=URL.createObjectURL(b);el.hidden=false})
+  .catch(e=>{el.remove();try{bugSend('🐞 صورة المعلومة','مش راضية تحمّل من '+String(u).split('/')[2]+': '+(e&&e.message||e))}catch(x){}})})}
 function wdTurnTimer(){clearInterval(WD.ttm);if(!WD||!WD.duel||WD.done||!WDD)return;if(!WD.tdl)WD.tdl=Date.now()+WDTT;const id=WD.w+'|'+(WDD.rnd||0);
   /* كل عداد بيقفل نفسه هو بس (قبل كده كان بيقفل عداد الجولة الجديدة فالوقت يقف عند 60) */
   const me=WD,h=setInterval(()=>{if(WD!==me||!WD||WD.done||!WD.duel||WD.w+'|'+(WDD&&WDD.rnd||0)!==id){clearInterval(h);return}const left=Math.ceil((WD.tdl-Date.now())/1000),el=$('#wdtm');if(el){el.textContent='⏳ '+Math.max(0,left);el.classList.toggle('low',left<=10)}
