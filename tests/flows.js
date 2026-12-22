@@ -151,5 +151,13 @@ await p.route('**/upload.wikimedia.org/**',r=>r.fulfill({status:200,contentType:
 await ev("(()=>{const d=document.createElement('div');d.id='wit';d.innerHTML='<img class=\"wiimg\" hidden data-src=\"https://upload.wikimedia.org/x/a.png\">';document.body.appendChild(d);wiImgScan()})()");
 await p.waitForTimeout(800);
 log(await ev("(()=>{const i=document.querySelector('#wit img');const ok=!!i&&!i.hidden&&/^blob:/.test(i.src);document.getElementById('wit').remove();return ok})()"),'صورة المعلومة اتحمّلت وظهرت');
+/* 33 الرئيسية: الهدية والكارت والسؤال والمعلومة وأي إعادة رسم وإنت على الرئيسية متطلّعكش لفوق */
+await ev("P.myst=0;P.gift={day:0,last:'',seen:''};P.qotd={};P.fact={};save();document.querySelectorAll('.cover').forEach(x=>x.remove());home()");await p.waitForTimeout(300);
+const hsY=async()=>{await p.evaluate(()=>window.scrollTo(0,document.querySelector('.today').getBoundingClientRect().top+scrollY-120));await p.waitForTimeout(150);return p.evaluate(()=>Math.round(scrollY))};
+for(const [n,code] of [['إعادة رسم',"home()"],['الهدية',"claimGift();home()"],['الكارت',"openMyst()"],['السؤال',"TDT='q';home();(document.querySelector('.tdp[data-tp=q] input')||{}).value='زززز';answerQotd()"],['المعلومة',"factAnswer('')"]]){
+  await ev("document.querySelectorAll('.cover').forEach(x=>x.remove())");const y0=await hsY();await ev(code);await p.waitForTimeout(700);const y1=await p.evaluate(()=>Math.round(scrollY));
+  log(y0>200&&Math.abs(y1-y0)<160,'الرئيسية فضلت مكانها بعد '+n,y0+' → '+y1)}
+await ev("document.querySelectorAll('.cover').forEach(x=>x.remove());shop('av')");await p.evaluate(()=>scrollTo(0,600));await ev("home()");await p.waitForTimeout(200);
+log(await p.evaluate(()=>scrollY<5),'الرجوع للرئيسية من شاشة تانية بيبدأ من فوق');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
