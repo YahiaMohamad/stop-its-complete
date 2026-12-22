@@ -1,0 +1,19 @@
+name: probe
+on:
+  push:
+    branches: [probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for t in "بقدونس|مقدونس|نايكي|يمام|بشملة"; do
+            curl -s -G "https://ar.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "redirects=1" --data-urlencode "prop=extracts|pageimages" --data-urlencode "piprop=thumbnail" --data-urlencode "pithumbsize=360" --data-urlencode "pilimit=10" --data-urlencode "exintro=1" --data-urlencode "explaintext=1" --data-urlencode "exchars=80" --data-urlencode "exlimit=10" --data-urlencode "format=json" --data-urlencode "origin=*" --data-urlencode "titles=$t" -A "probe/1.0"
+            echo
+          done
+          echo "--- search"
+          curl -s -G "https://ar.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "generator=search" --data-urlencode "gsrlimit=4" --data-urlencode "gsrsearch=بقدونس خضار" --data-urlencode "prop=pageimages" --data-urlencode "piprop=thumbnail" --data-urlencode "pithumbsize=360" --data-urlencode "format=json" -A "probe/1.0"
+          echo; echo "--- image fetch"
+          U=$(curl -s -G "https://ar.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "prop=pageimages" --data-urlencode "piprop=thumbnail" --data-urlencode "pithumbsize=360" --data-urlencode "format=json" --data-urlencode "titles=مقدونس" -A "probe/1.0" | grep -o '"source":"[^"]*"' | head -1 | cut -d'"' -f4)
+          echo "URL=$U"
+          [ -n "$U" ] && curl -s -o /dev/null -w "no-referer: %{http_code}\n" "$U" && curl -s -o /dev/null -w "with-referer: %{http_code}\n" -e "https://localhost/" "$U"
