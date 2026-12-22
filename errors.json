@@ -2,16 +2,16 @@
  "🧊 تعليق الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true": {
   "kind": "🧊 تعليق",
   "first": 1797590272089,
-  "n": 10,
+  "n": 11,
   "scr": {
-   "play": 10
+   "play": 11
   },
   "ver": {
-   "1.0.": 10
+   "1.0.": 11
   },
   "sample": "الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true",
-  "last": 1797892382928,
-  "trail": "22:32:50 شاشة final\n22:32:50 دوس home\n22:32:50 دوس setup:bots\n22:32:50 دوس opp:4\n22:32:50 دوس uniqtg\n22:32:50 دوس start\n22:32:50 شاشة spin\n22:32:54 شاشة play\n22:32:56 شاشة review\n22:32:56 دوس home\n22:32:57 شاشة home\n22:32:57 دوس setup:bots\n22:32:57 دوس start\n22:32:57 شاشة spin\n22:33:01 شاشة play"
+  "last": 1797957598568,
+  "trail": "16:39:45 شاشة final\n16:39:45 دوس home\n16:39:46 دوس setup:bots\n16:39:46 دوس opp:4\n16:39:46 دوس uniqtg\n16:39:46 دوس start\n16:39:46 شاشة spin\n16:39:50 شاشة play\n16:39:51 شاشة review\n16:39:52 دوس home\n16:39:52 شاشة home\n16:39:52 دوس setup:bots\n16:39:52 دوس start\n16:39:53 شاشة spin\n16:39:57 شاشة play"
  },
  "🧊 تعليق الساعة واقفة على 57 في quick (q) · QQ=true TIMER=true G.playing=false": {
   "kind": "🧊 تعليق",
@@ -101,15 +101,15 @@
  "🧊 تعليق الساعة واقفة على 20 في quick (q) · QQ=true TIMER=true G.playing=false": {
   "kind": "🧊 تعليق",
   "first": 1797890982116,
-  "n": 2,
+  "n": 3,
   "scr": {
-   "quick": 2
+   "quick": 3
   },
   "ver": {
-   "1.0.": 2
+   "1.0.": 3
   },
   "sample": "الساعة واقفة على 20 في quick (q) · QQ=true TIMER=true G.playing=false",
-  "last": 1797892108660,
-  "trail": "22:28:20 دوس home\n22:28:20 دوس playhub\n22:28:20 دوس journey\n22:28:20 دوس jstage:0\n22:28:20 دوس jplay:0\n22:28:20 شاشة spin\n22:28:21 شاشة play\n22:28:23 شاشة review\n22:28:23 دوس next\n22:28:23 شاشة final\n22:28:23 دوس home\n22:28:23 دوس playhub\n22:28:23 دوس rescue\n22:28:23 دوس hubgo:rescue|rgo\n22:28:24 شاشة quick"
+  "last": 1797957656725,
+  "trail": "16:40:48 دوس home\n16:40:48 دوس playhub\n16:40:48 دوس journey\n16:40:48 دوس jstage:0\n16:40:48 دوس jplay:0\n16:40:48 شاشة spin\n16:40:49 شاشة play\n16:40:51 شاشة review\n16:40:51 دوس next\n16:40:51 شاشة final\n16:40:51 دوس home\n16:40:52 دوس playhub\n16:40:52 دوس rescue\n16:40:52 دوس hubgo:rescue|rgo\n16:40:52 شاشة quick"
  }
 }
