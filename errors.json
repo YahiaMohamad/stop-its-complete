@@ -2,16 +2,16 @@
  "🧊 تعليق الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true": {
   "kind": "🧊 تعليق",
   "first": 1797590272089,
-  "n": 5,
+  "n": 10,
   "scr": {
-   "play": 5
+   "play": 10
   },
   "ver": {
-   "1.0.": 5
+   "1.0.": 10
   },
   "sample": "الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true",
-  "last": 1797780883289,
-  "trail": "15:34:30 شاشة final\n15:34:30 دوس home\n15:34:30 دوس setup:bots\n15:34:30 دوس opp:4\n15:34:30 دوس uniqtg\n15:34:30 دوس start\n15:34:31 شاشة spin\n15:34:35 شاشة play\n15:34:36 شاشة review\n15:34:37 دوس home\n15:34:37 شاشة home\n15:34:37 دوس setup:bots\n15:34:37 دوس start\n15:34:38 شاشة spin\n15:34:42 شاشة play"
+  "last": 1797892382928,
+  "trail": "22:32:50 شاشة final\n22:32:50 دوس home\n22:32:50 دوس setup:bots\n22:32:50 دوس opp:4\n22:32:50 دوس uniqtg\n22:32:50 دوس start\n22:32:50 شاشة spin\n22:32:54 شاشة play\n22:32:56 شاشة review\n22:32:56 دوس home\n22:32:57 شاشة home\n22:32:57 دوس setup:bots\n22:32:57 دوس start\n22:32:57 شاشة spin\n22:33:01 شاشة play"
  },
  "🧊 تعليق الساعة واقفة على 57 في quick (q) · QQ=true TIMER=true G.playing=false": {
   "kind": "🧊 تعليق",
@@ -58,16 +58,17 @@
  "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 17ث · PZ=0 · QQ=false TIMER=false GX=false": {
   "kind": "🧊 تعليق أونلاين",
   "first": 1797697217473,
-  "n": 1,
+  "n": 2,
   "scr": {
-   "wordle": 1
+   "wordle": 2
   },
   "ver": {
-   "1.0.249.": 1
+   "1.0.249.": 1,
+   "1.0.251.": 1
   },
   "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 17ث · PZ=0 · QQ=false TIMER=false GX=false",
-  "last": 1797697217473,
-  "trail": "18:19:23 دوس wdkey:ok\n18:19:52 دوس wdnext\n18:20:06 دوس wdkey:del\n18:20:06 دوس wdkey:del\n18:20:07 دوس wdkey:del"
+  "last": 1797883250990,
+  "trail": "21:59:37 دوس frother\n21:59:39 شاشة lobby\n21:59:45 دوس hoststart\n21:59:45 شاشة wordle\n22:00:02 دوس wdkey:ok"
  },
  "🧊 تعليق الساعة واقفة على 15 في quick (q) · QQ=true TIMER=true G.playing=false": {
   "kind": "🧊 تعليق",
@@ -82,5 +83,33 @@
   "sample": "الساعة واقفة على 15 في quick (q) · QQ=true TIMER=true G.playing=false",
   "last": 1797802139390,
   "trail": "23:26:23 شاشة quick\n23:26:42 دوس usecard:reveal\n23:27:08 شاشة rend\n23:27:10 دوس home\n23:27:10 شاشة home\n23:27:13 دوس playhub\n23:27:13 شاشة playhub\n23:27:17 دوس chain\n23:27:17 شاشة chain\n23:27:18 دوس hubgo:chain|chgo\n23:27:18 شاشة quick\n23:28:08 دوس usecard:swap\n23:28:28 دوس usecard:swap\n23:28:40 دوس usecard:time\n23:28:49 دوس usecard:freeze"
+ },
+ "🧊 تعليق عند الخصم خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 17ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق عند الخصم",
+  "first": 1797883264502,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.251.": 1
+  },
+  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 17ث · PZ=0 · QQ=false TIMER=false GX=false\nحالتي: ضيف · شاشة wordle · ساعة - · آخر رسالة من 0ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1797883264502,
+  "trail": "21:58:33 دوس dubid:3\n21:59:13 دوس dupass\n21:59:34 شاشة dufin\n21:59:40 شاشة clobby\n21:59:45 شاشة wordle\n22:00:07 دوس wdpos:4\n22:00:09 دوس wdpos:0\n22:00:29 دوس wdkey:del\n22:00:31 دوس wdkey:ok"
+ },
+ "🧊 تعليق الساعة واقفة على 20 في quick (q) · QQ=true TIMER=true G.playing=false": {
+  "kind": "🧊 تعليق",
+  "first": 1797890982116,
+  "n": 2,
+  "scr": {
+   "quick": 2
+  },
+  "ver": {
+   "1.0.": 2
+  },
+  "sample": "الساعة واقفة على 20 في quick (q) · QQ=true TIMER=true G.playing=false",
+  "last": 1797892108660,
+  "trail": "22:28:20 دوس home\n22:28:20 دوس playhub\n22:28:20 دوس journey\n22:28:20 دوس jstage:0\n22:28:20 دوس jplay:0\n22:28:20 شاشة spin\n22:28:21 شاشة play\n22:28:23 شاشة review\n22:28:23 دوس next\n22:28:23 شاشة final\n22:28:23 دوس home\n22:28:23 دوس playhub\n22:28:23 دوس rescue\n22:28:23 دوس hubgo:rescue|rgo\n22:28:24 شاشة quick"
  }
 }
