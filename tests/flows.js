@@ -159,5 +159,16 @@ for(const [n,code] of [['إعادة رسم',"home()"],['الهدية',"claimGift
   log(y0>200&&Math.abs(y1-y0)<160,'الرئيسية فضلت مكانها بعد '+n,y0+' → '+y1)}
 await ev("document.querySelectorAll('.cover').forEach(x=>x.remove());shop('av')");await p.evaluate(()=>scrollTo(0,600));await ev("home()");await p.waitForTimeout(200);
 log(await p.evaluate(()=>scrollY<5),'الرجوع للرئيسية من شاشة تانية بيبدأ من فوق');
+/* 34 حزّر فزّر: تصليح حرف في صف متملي المؤشر يفضل مكانه */
+await ev("home();wordle()");await p.waitForTimeout(500);
+const wpos=await ev("(()=>{WD.cur=Array(WD.n).fill('ب');WD.pos=1;wdType('ت');return WD.pos})()");
+log(wpos===1,'حزّر فزّر: بعد تصليح حرف في كلمة كاملة المؤشر فضل على نفس الحرف',wpos);
+/* البوتات مبتلبسش أفاتار حصري إنت لسه مفتحتوش */
+const bav=await ev("(()=>{P.bav=[];P.mav=[];P.lav=[];P.cgot=[];P.sav=[];P.cav=[];P.gav=[];const s=new Set();for(let i=0;i<400;i++)s.add(rmAvatar(60));return [...s].filter(a=>/^[a-z]:/.test(a)).join(',')})()");
+log(bav==='','البوت ميلبسش أفاتار حصري مش معاك',bav);
+/* 35 «كوكا» لاعب مصري: صفحة الممثلة متتقبلش */
+const kk=await ev(`(async()=>{const ow=wiki,oa=aiAsk;wiki=async(q,ms,host)=>{if(/wikidata/.test(host||''))return{search:[]};if(/titles=/.test(q))return{query:{pages:{1:{title:'كوكا',extract:'كوكا، ممثلة مصرية. اشتهرت بأدوار الست البدوية في أفلام كثيرة.'}}}};return{query:{pages:{}}}};aiAsk=async()=>null;delete (P.winfo||{})['egplayer|'+key('كوكا')];
+  try{return JSON.stringify(await wordInfo('كوكا','egplayer'))}finally{wiki=ow;aiAsk=oa}})()`);
+log(!/ممثلة/.test(kk),'معلومة «كوكا» اللاعب: صفحة الممثلة اترفضت',kk);
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

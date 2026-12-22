@@ -18,9 +18,12 @@ function rmAvatar(lv){let a,k=0;do{a=rmAvatar0(lv)}while(/🤖|👾/.test(a)&&++
    مستوى 3 ميلبسش أسطورة بـ20 ألف. الميزانية تقريبًا 250×المستوى + 60×المستوى² وكل لاعب بيصرف جزء منها بس */
 const rmWorth=lv=>Math.round(250*lv+60*lv*lv);
 function rmAvVal(a){const pr=PREM.find(x=>x.e===a);if(pr)return pr.price||(pr.lv?pr.lv*120:300);const t=String(a).slice(0,2);return{'r:':350,'k:':600,'m:':2500,'b:':4500,'c:':3000,'l:':0}[t]||0}
+/* صاحب اللعبة: أفاتارات الأقفاص والكارت المجهول والصناديق والمستويات حصرية. البوت ميلبسهاش غير لو إنت نفسك فاتحها،
+   وإلا يبان كإن حد تاني وصل لحاجة لسه محدش فتحها (اتشافت مرة «شبح» من الكارت المجهول على بوت). */
+const avMine=a=>{a=String(a);if(/^k:/.test(a))return(P.cgot||[]).includes(+a.slice(2));return['bav','mav','lav','cav','sav','gav'].some(k=>(P[k]||[]).includes(a))};
 function rmAvatar0(lv){const shop=Math.random()<Math.min(.85,.45+lv*.02);if(!shop){const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
   const cap=rmWorth(lv)*(.35+Math.random()*.65);
-  const pool=PREM.filter(x=>!x.lv||x.lv<=lv).map(x=>x.e).concat(/* الحيوانات النادرة (كل 15 يوم) وأفاتارات الموسم حصرية: البوت مياخدهاش */CAGE.map((x,i)=>'k:'+i),lv>10?MYSTAV.map((x,i)=>'m:'+i):[],lv>14?BOXR.map((x,i)=>'b:'+i):[],LVR.map((x,i)=>i).filter(i=>i+2<=lv).slice(0,lv).map(i=>'l:'+i)).filter(a=>avOk(a)&&rmAvVal(a)<=cap);
+  const pool=PREM.filter(x=>!x.lv||x.lv<=lv).map(x=>x.e).concat(/* الحيوانات النادرة (كل 15 يوم) وأفاتارات الموسم حصرية: البوت مياخدهاش */CAGE.map((x,i)=>'k:'+i),lv>10?MYSTAV.map((x,i)=>'m:'+i):[],lv>14?BOXR.map((x,i)=>'b:'+i):[],LVR.map((x,i)=>i).filter(i=>i+2<=lv).slice(0,lv).map(i=>'l:'+i)).filter(a=>avOk(a)&&rmAvVal(a)<=cap&&(!/^[a-z]:/.test(a)||avMine(a)));
   if(pool.length)return rnd(pool);const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
 function rmLevel(){const me=lvl(P.xp).n;if(Math.random()<.35)return Math.max(1,me+Math.floor(Math.random()*7)-3);const r=Math.random();
   return r<.36?2+Math.floor(Math.random()*5):r<.7?6+Math.floor(Math.random()*10):r<.92?16+Math.floor(Math.random()*20):36+Math.floor(Math.random()*34)}
