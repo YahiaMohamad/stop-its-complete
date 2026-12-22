@@ -129,11 +129,11 @@ await ev("WD.done=true;WD=null;WDD=null;home()").catch(()=>{});
 /* 28 معلومة حزّر فزّر: صفحة فيها كذا معنى (يمام) متجيبش الجيش/الشرطة، وبتيجي معاها صورة */
 const wi=await ev(`(async()=>{const ow=wiki,oa=aiAsk;
   wiki=async(q,ms,host)=>{if(/wikidata/.test(host||''))return{search:[]};if((host||'ar.wikipedia.org')!=='ar.wikipedia.org')return{query:{pages:{}}};
-    if(/generator=search/.test(q))return{query:{pages:{5:{index:1,title:'يمام شائع',extract:'اليمام طائر من فصيلة الحمام يعيش في الحقول.',thumbnail:{source:'https://upload.wikimedia.org/x/dove.jpg'}}}}};if(/titles=/.test(q)&&/%D9%8A%D9%85%D8%A7%D9%85/.test(q))return{query:{pages:{1:{title:'يمام',extract:'يمام مطوق أوراسي: نوع من الطيور. يمام وحدة خاصة في شرطة الحدود الإسرائيلية يمام: جنس من الطيور يعيش في الحقول. يمام: فرقة شرطة في الكيان الصهيوني.',thumbnail:{source:'https://upload.wikimedia.org/x/yamam.jpg'}},2:{title:'يمامة',extract:'اليمامة طائر من الحمام يعيش في الحقول والمدن ويتغذى على الحبوب.',thumbnail:{source:'https://upload.wikimedia.org/x/dove.jpg'}}}}};return{query:{pages:{}}}};
+    if(/generator=search/.test(q))return{query:{pages:{5:{index:1,title:'يمام شائع',extract:'اليمام طائر من فصيلة الحمام يعيش في الحقول.',thumbnail:{source:'https://thumb.wikimedia.org/x/dove.jpg?utm_source=ar.wikipedia.org'}}}}};if(/titles=/.test(q)&&/%D9%8A%D9%85%D8%A7%D9%85/.test(q))return{query:{pages:{1:{title:'يمام',extract:'يمام مطوق أوراسي: نوع من الطيور. يمام وحدة خاصة في شرطة الحدود الإسرائيلية يمام: جنس من الطيور يعيش في الحقول. يمام: فرقة شرطة في الكيان الصهيوني.',thumbnail:{source:'https://upload.wikimedia.org/x/yamam.jpg'}},2:{title:'يمامة',extract:'اليمامة طائر من الحمام يعيش في الحقول والمدن ويتغذى على الحبوب.',thumbnail:{source:'https://upload.wikimedia.org/x/dove.jpg'}}}}};return{query:{pages:{}}}};
   aiAsk=async()=>null;delete (P.winfo||{})['bird|'+key('يمام')];
   try{return JSON.stringify(await wordInfo('يمام','bird'))}finally{wiki=ow;aiAsk=oa}})()`);
 log(!/(اسرائيل|إسرائيل|الصهيون|شرطة)/.test(wi)&&/طيور|طائر/.test(wi),'معلومة «يمام»: من غير الكلام عن الشرطة الإسرائيلية',wi);
-log(/upload\.wikimedia\.org/.test(wi),'معلومة «يمام»: جاية بصورة',wi);
+log(/(upload|thumb)\.wikimedia\.org/.test(wi),'معلومة «يمام»: جاية بصورة',wi);
 /* 29 معلومة اليوم واحدة عند الكل مهما كان اللي شافه قبل كده */
 const f1=await ev("(()=>{P.factQ={d:'',k:'',seen:[]};return factToday()[1]})()"),f2=await ev("(()=>{P.factQ={d:'',k:'',seen:FACTS.slice(0,40).map(x=>String(x[1]).slice(0,50))};return factToday()[1]})()");
 log(f1===f2,'معلومة اليوم واحدة عند لاعب جديد ولاعب قديم',f1+' | '+f2);
