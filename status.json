@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T23:33:18.120Z",
+ "at": "2026-12-22T04:12:50.579Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -16,7 +16,16 @@
    "fail": 4,
    "last": "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo"
   },
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 43,
+   "last": "no results/blocked"
+  },
   "google": {
+   "ok": 43,
+   "fail": 0
+  },
+  "wikisearch": {
    "ok": 43,
    "fail": 0
   },
@@ -36,36 +45,27 @@
    "ok": 43,
    "fail": 0
   },
-  "ai": {
-   "ok": 0,
-   "fail": 16,
-   "last": "This operation was aborted"
-  },
-  "duckduckgo": {
-   "ok": 0,
-   "fail": 43,
-   "last": "fetch failed"
-  },
-  "wikisearch": {
-   "ok": 43,
-   "fail": 0
-  },
   "mojeek": {
    "ok": 0,
    "fail": 38,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 8,
-   "fail": 30,
+   "ok": 23,
+   "fail": 15,
    "last": "no results/blocked"
+  },
+  "ai": {
+   "ok": 0,
+   "fail": 17,
+   "last": "This operation was aborted"
   }
  },
  "got": 0,
  "approved": 0,
- "rejected": 0,
- "pending": 43,
- "requeued": 2,
+ "rejected": 5,
+ "pending": 38,
+ "requeued": 0,
  "recheck": "36 اتراجعت، 0 اتشالت، فاضل 0",
  "aidbg": [
   "models.github.ai openai/gpt-4.1-mini 200 OK ",
