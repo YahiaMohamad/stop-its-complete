@@ -1,10 +1,10 @@
 {
- "at": "2026-12-22T18:16:18.320Z",
+ "at": "2026-12-22T23:25:05.807Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "16 كلمة"
+   "last": "4 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -16,56 +16,56 @@
    "fail": 3,
    "last": "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo"
   },
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 27,
+   "last": "no results/blocked"
+  },
   "google": {
-   "ok": 40,
+   "ok": 27,
    "fail": 0
   },
   "wikidata": {
-   "ok": 40,
+   "ok": 27,
+   "fail": 0
+  },
+  "wikisearch": {
+   "ok": 27,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 40,
+   "ok": 27,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 40,
+   "ok": 27,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 40,
-   "fail": 0
-  },
-  "duckduckgo": {
-   "ok": 0,
-   "fail": 40,
-   "last": "fetch failed"
-  },
-  "wikisearch": {
-   "ok": 40,
+   "ok": 27,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 32,
+   "fail": 22,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 12,
-   "fail": 20,
+   "ok": 8,
+   "fail": 14,
    "last": "no results/blocked"
   },
   "ai": {
    "ok": 0,
-   "fail": 1,
-   "last": "This operation was aborted"
+   "fail": 27,
+   "last": "ai"
   }
  },
- "got": 16,
+ "got": 4,
  "approved": 0,
- "rejected": 13,
- "pending": 27,
- "photos": 26,
+ "rejected": 2,
+ "pending": 26,
+ "photos": 6,
  "requeued": 0,
  "recheck": "36 اتراجعت، 0 اتشالت، فاضل 0",
  "aidbg": [
