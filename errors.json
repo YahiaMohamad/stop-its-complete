@@ -125,5 +125,89 @@
   "sample": "ملقيناش صورة لـ«سيليو» (fashbrand) · ويكيبيديا مرجعتش صورة",
   "last": 1797966299034,
   "trail": "21:03:55 دوس wdpos:1\n21:03:59 دوس wdkey:ok\n21:04:25 دوس wdkey:ok\n21:04:27 دوس wdpos:2\n21:04:27 دوس wdkey:del\n21:04:32 دوس wdkey:ok"
+ },
+ "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق أونلاين",
+  "first": 1798057836331,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.266.": 1
+  },
+  "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1798057836331,
+  "trail": "22:28:32 دوس wdkey:ok\n22:29:17 دوس wdkey:ok\n22:29:55 دوس wdpos:0\n22:29:57 دوس wdpos:3\n22:29:59 دوس wdpos:2\n22:30:32 دوس wdnext"
+ },
+ "🧊 تعليق عند الخصم خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق عند الخصم",
+  "first": 1798057837155,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.266.": 1
+  },
+  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false\nحالتي: ضيف · شاشة wordle · ساعة - · آخر رسالة من 0ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1798057837155,
+  "trail": "22:27:51 دوس wdkey:ok\n22:28:40 دوس wdkey:ok\n22:29:20 دوس wdhint"
+ },
+ "🧊 تعليق أونلاين مضيف · شاشة gxplay · ساعة - · آخر رسالة من 50ث · PZ=0 · QQ=false TIMER=false GX=true": {
+  "kind": "🧊 تعليق أونلاين",
+  "first": 1798059099300,
+  "n": 1,
+  "scr": {
+   "gxplay": 1
+  },
+  "ver": {
+   "1.0.266.": 1
+  },
+  "sample": "مضيف · شاشة gxplay · ساعة - · آخر رسالة من 50ث · PZ=0 · QQ=false TIMER=false GX=true",
+  "last": 1798059099300,
+  "trail": "22:45:20 دوس wdpos:2\n22:46:05 دوس frother\n22:46:13 شاشة gxplay\n22:46:29 دوس gxpick:0\n22:46:57 دوس gxpick:12\n22:47:27 دوس gxpick:7\n22:47:43 دوس gxpick:2\n22:48:41 دوس gxpick:6\n22:49:02 دوس gxpick:14\n22:49:41 دوس gxpick:9\n22:50:10 دوس gxpick:4"
+ },
+ "🧊 تعليق عند الخصم خصمي (المضيف) بلّغ: مضيف · شاشة gxplay · ساعة - · آخر رسالة من 50ث · PZ=0 · QQ=false TIMER=false GX=true": {
+  "kind": "🧊 تعليق عند الخصم",
+  "first": 1798059141700,
+  "n": 1,
+  "scr": {
+   "gxplay": 1
+  },
+  "ver": {
+   "1.0.266.": 1
+  },
+  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة gxplay · ساعة - · آخر رسالة من 50ث · PZ=0 · QQ=false TIMER=false GX=true\nحالتي: ضيف · شاشة gxplay · ساعة - · آخر رسالة من 0ث · PZ=me · QQ=false TIMER=false GX=true",
+  "last": 1798059141700,
+  "trail": "22:45:08 دوس wdpos:3\n22:45:09 دوس wdkey:ok\n22:46:13 شاشة gxplay\n22:46:39 دوس gxpick:15\n22:47:01 دوس gxpick:3\n22:47:02 دوس gxpick:3\n22:47:37 دوس gxpick:8\n22:48:10 دوس gxpick:11\n22:48:46 دوس gxpick:13\n22:48:47 دوس gxpick:13\n22:49:28 دوس gxpick:10\n22:50:05 دوس gxpick:1\n22:50:34 دوس gxpick:5"
+ },
+ "🧊 تعليق أونلاين مضيف · شاشة gxplay · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=true": {
+  "kind": "🧊 تعليق أونلاين",
+  "first": 1798059379520,
+  "n": 1,
+  "scr": {
+   "gxplay": 1
+  },
+  "ver": {
+   "1.0.266.": 1
+  },
+  "sample": "مضيف · شاشة gxplay · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=true",
+  "last": 1798059379520,
+  "trail": "22:46:29 دوس gxpick:0\n22:46:57 دوس gxpick:12\n22:47:27 دوس gxpick:7\n22:47:43 دوس gxpick:2\n22:48:41 دوس gxpick:6\n22:49:02 دوس gxpick:14\n22:49:41 دوس gxpick:9\n22:50:10 دوس gxpick:4\n22:52:23 دوس fragain:bingo\n22:52:44 دوس gxpick:15\n22:53:24 دوس gxpick:11\n22:53:39 دوس gxpick:10\n22:53:51 دوس gxpick:5\n22:54:29 دوس gxpick:0\n22:54:46 دوس frother"
+ },
+ "🧊 تعليق عند الخصم خصمي (المضيف) بلّغ: مضيف · شاشة gxplay · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=true": {
+  "kind": "🧊 تعليق عند الخصم",
+  "first": 1798059393194,
+  "n": 1,
+  "scr": {
+   "gxplay": 1
+  },
+  "ver": {
+   "1.0.266.": 1
+  },
+  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة gxplay · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=true\nحالتي: ضيف · شاشة gxplay · ساعة - · آخر رسالة من 0ث · PZ=0 · QQ=false TIMER=false GX=true",
+  "last": 1798059393194,
+  "trail": "22:49:28 دوس gxpick:10\n22:50:05 دوس gxpick:1\n22:50:34 دوس gxpick:5\n22:52:29 دوس gxpick:0\n22:52:31 دوس gxpick:0\n22:52:31 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:55 دوس gxpick:14\n22:53:30 دوس gxpick:7\n22:53:45 دوس gxpick:12\n22:54:23 دوس gxpick:6"
  }
 }
