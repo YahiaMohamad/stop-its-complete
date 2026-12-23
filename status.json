@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T03:28:19.106Z",
+ "at": "2026-12-23T10:40:32.505Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -12,77 +12,60 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 1,
-   "fail": 3,
-   "last": "openai/gpt-4.1-mini: 6/6"
+   "ok": 3,
+   "fail": 0,
+   "last": "openai/gpt-4.1-mini: 12/12"
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 31,
+   "fail": 25,
    "last": "no results/blocked"
   },
   "google": {
-   "ok": 31,
+   "ok": 25,
    "fail": 0
   },
   "wikidata": {
-   "ok": 31,
+   "ok": 33,
    "fail": 0
   },
   "wikisearch": {
-   "ok": 31,
+   "ok": 25,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 31,
+   "ok": 33,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 31,
+   "ok": 33,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 31,
+   "ok": 33,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 24,
+   "fail": 20,
    "last": "no results/blocked"
   },
   "bing": {
-   "ok": 13,
-   "fail": 11,
+   "ok": 12,
+   "fail": 8,
    "last": "no results/blocked"
-  },
-  "ai": {
-   "ok": 0,
-   "fail": 26,
-   "last": "ai"
   }
  },
  "got": 0,
- "approved": 0,
- "rejected": 0,
- "pending": 26,
+ "approved": 6,
+ "rejected": 17,
+ "pending": 3,
  "requeued": 0,
- "recheck": "36 اتراجعت، 0 اتشالت، فاضل 0",
- "selftest": [
-  "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
-  "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
-  "زرافة قزمية (حيوان): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:— لاعيبة:0",
-  "كرسي (فاكهة): wait — ذكاء:✗ مصادر:0 نت:3 جوجل:✓ لاعيبة:0",
-  "شبت (خضار): yes — ذكاء:✓ مصادر:3 نت:1 جوجل:✓ لاعيبة:0",
-  "عطا (ماركة تجارية): wait — ذكاء:✗ مصادر:0 نت:2 جوجل:— لاعيبة:0"
- ],
+ "recheck": "42 اتراجعت، 2 اتشالت، فاضل 0",
  "aidbg": [
   "models.github.ai openai/gpt-4.1-mini 200 OK ",
   "models.github.ai openai/gpt-4o-mini 200 OK ",
   "fetch failed",
-  "fetch failed",
-  "text.pollinations.ai openai 400 {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o",
-  "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo",
-  "models.github.ai openai/gpt-4.1-mini 200 OK ",
-  "models.github.ai openai/gpt-4o-mini 200 OK "
+  "fetch failed"
  ]
 }
