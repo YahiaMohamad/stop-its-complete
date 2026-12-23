@@ -170,5 +170,10 @@ log(bav==='','البوت ميلبسش أفاتار حصري مش معاك',bav);
 const kk=await ev(`(async()=>{const ow=wiki,oa=aiAsk;wiki=async(q,ms,host)=>{if(/wikidata/.test(host||''))return{search:[]};if(/titles=/.test(q))return{query:{pages:{1:{title:'كوكا',extract:'كوكا، ممثلة مصرية. اشتهرت بأدوار الست البدوية في أفلام كثيرة.'}}}};return{query:{pages:{}}}};aiAsk=async()=>null;delete (P.winfo||{})['egplayer|'+key('كوكا')];
   try{return JSON.stringify(await wordInfo('كوكا','egplayer'))}finally{wiki=ow;aiAsk=oa}})()`);
 log(!/ممثلة/.test(kk),'معلومة «كوكا» اللاعب: صفحة الممثلة اترفضت',kk);
+/* 36 صورة المعلومة من أول مرة (مش من الكاش): wiLoad بيجيب المعلومة وبيعرض الصورة فعلًا */
+await p.route('**/thumb.wikimedia.org/**',r=>r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==','base64')}));
+await ev(`(()=>{window.__owi=wordInfo;wordInfo=async()=>({t:'البطيخ نبات من الفصيلة القرعية وثمرته حلوة.',s:'ويكيبيديا',img:'https://thumb.wikimedia.org/x/w.png',v:9});const d=document.createElement('div');d.id='wif';d.innerHTML='<div class="wic wait"></div>';document.body.appendChild(d);delete (P.winfo||{})['fruit|'+key('بطيخ')];wiLoad('بطيخ','fruit','#wif')})()`);
+await p.waitForTimeout(1200);
+log(await ev("(()=>{const i=document.querySelector('#wif img.wiimg');const ok=!!i&&!i.hidden&&/^blob:/.test(i.src);wordInfo=window.__owi;document.getElementById('wif').remove();return ok})()"),'صورة المعلومة ظهرت من أول مرة (من غير كاش)');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

@@ -6855,7 +6855,7 @@ function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,
 async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
   /* مفيش معلومة خالص: منسيبش المكان فاضي، نكتب على الأقل الكلمة من أنهي خانة */
   if(!r){e2.innerHTML=`<div class="wic in"><div class="wih">💡 «${esc(w)}»</div><div class="wib">${esc(w)} من خانة «${esc(catOf(c).name||'')}». ملقيناش معلومة زيادة عنها دلوقتي.</div></div>`;return}
-  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" hidden data-src="${esc(r.img)}" alt="${esc(w)}">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`};wiImgScan()
+  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" hidden data-src="${esc(r.img)}" alt="${esc(w)}">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`;wiImgScan()}
 const WIF=new Set();
 /* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
 {const _d=wdDraw;wdDraw=function(f){const r=_d.apply(this,arguments);try{if(WD&&$('#wdinfo .wic.wait'))wiLoad(WD.w,WD.c,'#wdinfo')}catch(e){}return r}}
@@ -7090,6 +7090,8 @@ const WDTT=60000;
 /* وقت الدور واحد عند الاتنين: اللي خلّص دوره بيبعت نهاية الدور الجاي بساعة السيرفر (tnow)، والتاني بيمشي عليها بدل ما يبدأ من لحظة ما الرسالة وصلته */
 function wdSyncDl(de){if(!WD||!(+de>0))return;const left=+de-tnow();if(left>-3000&&left<=WDTT+1500)WD.tdl=Date.now()+Math.max(0,left)}
 /* صورة المعلومة: بنحمّلها بـ fetch (بالـ Referer العادي) بدل <img> مباشرة، عشان لو ويكيميديا رفضت نعرف ليه من المراقب بدل ما تختفي في صمت */
+/* أي صورة معلومة تتحط في الصفحة بأي طريقة بتتحمّل لوحدها. قبل كده نداء التحميل كان متحطوط برّه الدالة غلط، فالصور كانت بتتجاب ومتتعرضش خالص */
+try{new MutationObserver(()=>{if(document.querySelector('img.wiimg[data-src]'))wiImgScan()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 function wiImgScan(){document.querySelectorAll('img.wiimg[data-src]').forEach(el=>{const u=el.dataset.src;el.removeAttribute('data-src');
   fetch(u,{mode:'cors'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(b=>{el.src=URL.createObjectURL(b);el.hidden=false})
   .catch(e=>{el.remove();try{bugSend('🐞 صورة المعلومة','مش راضية تحمّل من '+String(u).split('/')[2]+': '+(e&&e.message||e))}catch(x){}})})}
