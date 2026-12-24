@@ -26,13 +26,13 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===12?x:null}
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===13?x:null}
 function wiCard(w,c){if(wiPerson(c))return wiPersonCard(w,c);const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(wiPlain(x.t)):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
 /* كلمات صفحتها في ويكيبيديا باسم تاني، أو اسمها صفحة توضيح */
 const WITT={'مانجو':['أنبج'],'مانجا':['أنبج'],'منجا':['أنبج'],'جوافة':['جوافة (نوع)']};
-async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===12)return P.winfo[k];
+async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===13)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=12;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=13;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -57,7 +57,7 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
       const g=out.find(o=>nv.some(v=>norm(o.tl).includes(v))&&hit(o.tl+' '+o.body)&&(!isPlaceCat||plHit(o.body)));return g&&g.body.length>6?{extract:`«${w}»: ${g.body}${/[.!؟]$/.test(g.body)?'':'.'}`}:null};
     const ps=Object.values(pages).map(pg=>{if('missing' in pg||!pg.extract)return null;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));if(!(nv.includes(t)||rd.has(norm(pg.title))))return null;
       /* لو العنوان نفسه بيقول نوعه (سموحة (نادي)) يبقى صفحة واحدة مش توضيح */
-      if(DIS.test(norm(pg.extract.slice(0,220)))||(String(pg.extract).match(/:/g)||[]).length>=3)return segOf(pg.extract);return pg}).filter(Boolean);
+      if(DIS.test(norm(pg.extract.slice(0,220)))||(String(pg.extract).replace(/\([^)]*\)/g,'').match(/:/g)||[]).length>=3)return segOf(pg.extract);return pg}).filter(Boolean).sort((x,y)=>!!y.title-!!x.title);/* صفحة الشيء نفسه قبل صفحة المعاني */
     /* الأماكن: لازم الصفحة تتكلم عن مكان فعلًا (واسط المدينة مش «الواسط» عمود الخيمة) */
     const good=ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;const t=tidy(good.extract);return t?{t,img:good.thumbnail&&good.thumbnail.source||'',tt:good.title||''}:null};
   const wkP=(async()=>{
@@ -71,7 +71,7 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
       /* لسه مفيش: صورة نفس الصفحة من ويكيبيديا الإنجليزي (صفحات عربي كتير ملهاش صورة بس الإنجليزي ليها) */
       if(!best.img&&best.tt)try{const j=await wiki('action=query&prop=langlinks&lllang=en&titles='+encodeURIComponent(best.tt),5000,best.host);const ll=Object.values((j.query||{}).pages||{})[0];const en=ll&&ll.langlinks&&ll.langlinks[0]&&ll.langlinks[0]['*'];
         if(en){const j2=await wiki('action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=360&titles='+encodeURIComponent(en),5000,'en.wikipedia.org');const pg=Object.values((j2.query||{}).pages||{})[0];if(pg&&pg.thumbnail)best.img=pg.thumbnail.source}}catch(e){}}
-    if(best&&best.tt&&WIEAT[d])best.img=await Promise.race([wiBetterImg(d,best.img,best.tt,best.host),new Promise(z=>setTimeout(()=>z(best.img),9000))]);
+    if(best&&best.tt&&WIEAT[d])best.img=await Promise.race([wiBetterImg(d,best.img,best.tt,best.host,WIEN[bare]),new Promise(z=>setTimeout(()=>z(best.img),9000))]);
     return best})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr&&!nameCat?2500:9000))]);
   /* صورة الشيء من ويكيبيديا (يمامة، بشملة…) لو لقينا صفحته. ويكيبيديا بقت بترجّع الصور من thumb.wikimedia.org مش upload بس، وده كان مخلّي كل الصور تترفض. مش للأسامي (صورة أي حد اسمه كده تبقى غلط) */

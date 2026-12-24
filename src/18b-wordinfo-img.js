@@ -8,12 +8,13 @@ const wiPlain=t=>String(t||'').normalize('NFC').replace(/[\u0610-\u061A\u064B-\u
 /* الأكل والزرع: صفحة ويكيبيديا ساعات صورتها الشجرة من بعيد، وإحنا عايزين التمرة نفسها من قريب.
    بنحكم من اسم ملف الصورة (ويكيميديا بتسمّي الملفات بوصفها)، ولو طلعت شجرة أو خريطة بندوّر على واحدة أحسن */
 const WIEAT={fruit:'fruit',veg:'vegetable',juice:'fruit',grain:'seeds',spice:'spice'};
-const WIBAD=/(tree|trees|orchard|plantation|forest|garden|flower|flowers|blossom|bloom|inflorescence|leaf|leaves|foliage|bark|trunk|seedling|sapling|bush|shrub|field|habitus|habitat|map|distribution|range|locator|logo|flag|diagram|chart|graph|production|illustration|drawing|painting|koehler|köhler|blanco|botanical|herbarium|stamp|icon|symbol)/i;
-const WIGOOD=/(fruit|fruits|peeled|cut|slice|sliced|half|halves|cross.?section|section|whole|ripe|close.?up|macro|isolated|white background|seeds|berries|bowl|basket|market|vegetable|vegetables|bulb|pods?|roots?)/i;
+const WIBAD=/(dried|dehydrated|сушен|сушён|juice|pickle|jam|canned|tree|trees|orchard|plantation|forest|garden|flower|flowers|blossom|bloom|inflorescence|leaf|leaves|foliage|bark|trunk|seedling|sapling|bush|shrub|field|habitus|habitat|map|distribution|range|locator|logo|flag|diagram|chart|graph|production|illustration|drawing|painting|koehler|köhler|blanco|botanical|herbarium|stamp|icon|symbol)/i;
+const WIGOOD=/(fruit|fruits|peeled|cut|slice|sliced|half|halves|halved|single|cross.?section|section|whole|ripe|close.?up|macro|isolated|white background|seeds|berries|bowl|basket|market|vegetable|vegetables|bulb|pods?|roots?)/i;
 const wiFile=u=>{try{const p=String(u).split('?')[0].split('/');let f=p.pop();if(p.includes('thumb'))f=p.pop()||f;return decodeURIComponent(f).replace(/_/g,' ')}catch(e){return''}};
 const wiScore=f=>/\.(svg|gif|ogg|webm|pdf|tiff?)$/i.test(f)?-9:(WIBAD.test(f)?-3:0)+(WIGOOD.test(f)?2:0);
-async function wiBetterImg(d,cur,tt,host){const kind=WIEAT[d];if(!kind||!tt)return cur;const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
-  try{let en=tt;if(host!=='en.wikipedia.org'){const j=await wiki('action=query&redirects=1&prop=langlinks&lllang=en&titles='+encodeURIComponent(tt),4000,host);const p=Object.values((j.query||{}).pages||{})[0];en=p&&p.langlinks&&p.langlinks[0]&&p.langlinks[0]['*'];if(!en)return cur}
+const WIEN={'مانجو':'Mango','مانجا':'Mango','منجا':'Mango','جوافة':'Guava'};
+async function wiBetterImg(d,cur,tt,host,en0){const kind=WIEAT[d];if(!kind||!tt)return cur;const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
+  try{let en=en0||tt;if(!en0&&host!=='en.wikipedia.org'){const j=await wiki('action=query&redirects=1&prop=langlinks&lllang=en&titles='+encodeURIComponent(tt),4000,host);const p=Object.values((j.query||{}).pages||{})[0];en=p&&p.langlinks&&p.langlinks[0]&&p.langlinks[0]['*'];if(!en)return cur}
     const best=(q,min)=>{const L=Object.values(((q||{}).query||{}).pages||{}).map(x=>({i:x.index||0,f:String(x.title||'').replace(/^[^:]*:/,''),u:x.imageinfo&&x.imageinfo[0]&&x.imageinfo[0].thumburl})).filter(x=>x.u&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x.u)).map(x=>Object.assign(x,{s:wiScore(x.f)})).filter(x=>x.s>=min).sort((a,b)=>b.s-a.s||a.i-b.i);return L[0]};
     /* ١) الصورة الرئيسية في الإنجليزي ٢) باقي صور نفس الصفحة ٣) بحث في مخزن صور ويكيميديا باسم الشيء */
     const ii='&prop=imageinfo&iiprop=url&iiurlwidth=360';
