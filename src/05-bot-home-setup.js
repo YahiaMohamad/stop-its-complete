@@ -33,7 +33,7 @@ const resolveTime=cats=>{const t=P.set.time==='auto'?autoTime(cats.length):P.set
 function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HARD.includes(l));if(typeof freshLetters==='function')return freshLetters(n,pool);const out=[];let bag=[];for(let i=0;i<n;i++){if(!bag.length)bag=pool.slice();out.push(bag.splice(Math.floor(Math.random()*bag.length),1)[0])}return out}
 
 /* ====== التنقل ====== */
-let G=null,TIMER=null,FX=null,SCR='';
+let G=null,TIMER=null,FX=null,SCR='',HOLDT=0;/* آخر مرة سؤال جديد اترسم مكان اللي قبله */
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
 const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','rescue','one','pal','arena','uniq','jump','spd'];
@@ -45,7 +45,7 @@ function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>
      قبل كده كل زرار كان بيتصلّح لوحده (homeStay) وأي زرار جديد يرجّع المشكلة، فالتصليح بقى هنا مرة واحدة لكل الحالات. */
   const hold=same&&(GSCR.includes(name)||name==='home'),y0=window.scrollY,ae=document.activeElement,kbOn=hold&&ae&&ae.tagName==='INPUT'&&mn.contains(ae);if(hold){mn.style.minHeight=mn.offsetHeight+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{mn.style.minHeight=''}))}
   /* الكيبورد ميقفلش ويفتح مع كل سؤال: نقل التركيز للخانة الجديدة في نفس اللحظة (من غير إسكرول) */
-  let kbKeep=null;if(kbOn){kbKeep=document.createElement('input');if(gkOn())kbKeep.setAttribute('inputmode','none');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
+  let kbKeep=null;if(hold)HOLDT=Date.now();if(kbOn){kbKeep=document.createElement('input');if(gkOn())kbKeep.setAttribute('inputmode','none');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
   /* شاشة السؤال السريع (أنقذه، السلسلة، سرعة البرق…): بدل ما نرسم الشاشة كلها من جديد مع كل سؤال، بنغيّر الحتت اللي اتغيرت بس.
      الرسمة اللي فوق والكروت بتفضل مكانها، فالصفحة متتنطّش. الفورم بيتبدل دايمًا عشان مايفضلش فيه مستمع السؤال اللي فات. */
   if(hold&&['quick','sb','mil'].includes(name)&&mn.firstChild){const t=document.createElement('div');t.innerHTML=html;domMorph(mn,t)}else mn.innerHTML=html;markDsc(mn);gkMark(mn);

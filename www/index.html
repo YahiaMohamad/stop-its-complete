@@ -2508,7 +2508,7 @@ const resolveTime=cats=>{const t=P.set.time==='auto'?autoTime(cats.length):P.set
 function pickLetters(n){const pool=LETTERS.filter(l=>(P.set.hard&&!P.kids)||!HARD.includes(l));if(typeof freshLetters==='function')return freshLetters(n,pool);const out=[];let bag=[];for(let i=0;i<n;i++){if(!bag.length)bag=pool.slice();out.push(bag.splice(Math.floor(Math.random()*bag.length),1)[0])}return out}
 
 /* ====== التنقل ====== */
-let G=null,TIMER=null,FX=null,SCR='';
+let G=null,TIMER=null,FX=null,SCR='',HOLDT=0;/* آخر مرة سؤال جديد اترسم مكان اللي قبله */
 const app=()=>$('#app');
 function stopTimers(){clearInterval(TIMER);clearTimeout(FX);TIMER=null}
 const GSCR=['sb','quick','play','du','gxplay','wordle','mil','chain','light','rescue','one','pal','arena','uniq','jump','spd'];
@@ -2520,7 +2520,7 @@ function show(html,name=''){document.querySelectorAll('.cover.askc').forEach(c=>
      قبل كده كل زرار كان بيتصلّح لوحده (homeStay) وأي زرار جديد يرجّع المشكلة، فالتصليح بقى هنا مرة واحدة لكل الحالات. */
   const hold=same&&(GSCR.includes(name)||name==='home'),y0=window.scrollY,ae=document.activeElement,kbOn=hold&&ae&&ae.tagName==='INPUT'&&mn.contains(ae);if(hold){mn.style.minHeight=mn.offsetHeight+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{mn.style.minHeight=''}))}
   /* الكيبورد ميقفلش ويفتح مع كل سؤال: نقل التركيز للخانة الجديدة في نفس اللحظة (من غير إسكرول) */
-  let kbKeep=null;if(kbOn){kbKeep=document.createElement('input');if(gkOn())kbKeep.setAttribute('inputmode','none');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
+  let kbKeep=null;if(hold)HOLDT=Date.now();if(kbOn){kbKeep=document.createElement('input');if(gkOn())kbKeep.setAttribute('inputmode','none');kbKeep.setAttribute('aria-hidden','true');kbKeep.tabIndex=-1;kbKeep.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';document.body.appendChild(kbKeep);kbKeep.focus({preventScroll:true})}
   /* شاشة السؤال السريع (أنقذه، السلسلة، سرعة البرق…): بدل ما نرسم الشاشة كلها من جديد مع كل سؤال، بنغيّر الحتت اللي اتغيرت بس.
      الرسمة اللي فوق والكروت بتفضل مكانها، فالصفحة متتنطّش. الفورم بيتبدل دايمًا عشان مايفضلش فيه مستمع السؤال اللي فات. */
   if(hold&&['quick','sb','mil'].includes(name)&&mn.firstChild){const t=document.createElement('div');t.innerHTML=html;domMorph(mn,t)}else mn.innerHTML=html;markDsc(mn);gkMark(mn);
@@ -6045,7 +6045,7 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
    KBP = ارتفاع الكيبورد من البلجن، H0 = طول الشاشة من غير كيبورد. لو الشاشة نفسها اتصغرت يبقى أندرويد عمل resize ومفيش تغطية. */
  let KBP=0,KBV=0,H0=innerHeight;const KBO=()=>{if(innerHeight<H0-90)return 0;return Math.max(KBP,KBV)};
  const apply=()=>{const o=KBO(),on=KBP>80||KBV>80||innerHeight<H0-90;document.documentElement.style.setProperty('--kb',Math.max(KBP,KBV)+'px');document.documentElement.style.setProperty('--kbo',o+'px');document.body.classList.toggle('kb',on)};
- const vis=()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.closest('#f'))return;
+ const vis=()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.closest('#f')||Date.now()-HOLDT<600&&document.body.classList.contains('gkon'))return;
    const vv=window.visualViewport,vb=vv?vv.height+vv.offsetTop:innerHeight,lim=Math.min(vb,innerHeight-KBO())-12,top=(($('header')||{}).getBoundingClientRect?$('header').getBoundingClientRect().bottom:0)+10;
    const lab=a.closest('.fld,label,.hform,.card')||a,r=a.getBoundingClientRect(),rl=lab.getBoundingClientRect(),gap=Math.min(90,(lim-top)*.22);
    if(r.bottom>lim-gap+20||r.top<top){const sc=a.closest('.cover .card');let d=r.bottom-(lim-gap);const lt=rl.height<(lim-top)*.7?rl.top:r.top-44;if(lt-d<top)d=lt-top;
@@ -6852,11 +6852,13 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===11?x:null}
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===12?x:null}
 function wiCard(w,c){if(wiPerson(c))return wiPersonCard(w,c);const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(wiPlain(x.t)):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===11)return P.winfo[k];
+/* كلمات صفحتها في ويكيبيديا باسم تاني، أو اسمها صفحة توضيح */
+const WITT={'مانجو':['أنبج'],'مانجا':['أنبج'],'منجا':['أنبج'],'جوافة':['جوافة (نوع)']};
+async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===12)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=11;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=12;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -6867,7 +6869,7 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
   const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
   // المساعد الذكي ومصادر المعرفة بيشتغلوا مع بعض في نفس الوقت، واللي يرد بمعلومة كويسة الأول بيكسب
   const aiP=(async()=>{try{const a=await aiAsk(`عرّفني على «${w}» (المقصود بيها «${cn}») في جملتين قصيرين بالعامية المصرية: أول جملة إيه هي بالظبط، وتاني جملة معلومة مفيدة أو طريفة عنها${/(ولد|بنت)/.test(cn)?' (لو اسم: معناه وأصله)':''}. ركّز على معنى «${cn}» بس، من غير مقدمة ولا آيات ولا كلام عام. لو مش متأكد من المعلومة متألفش، قول المعنى العام المؤكد بس.`);const t=clean(a);if(t&&t.length>15&&!/(خلصت أسئلتك|مفيش إجابة|مش لاقي|مش عارف|لا أعرف|معنديش)/.test(t))return{t:t.slice(0,300),s:'المساعد الذكي 🌟'}}catch(e){}return null})();
-  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,...(/ج/.test(bare)?[bare.replace(/ج/g,'غ')]:[]),w+' ('+String(cn).replace(/^(اسم|نوع|شيء|ماركة) /,'')+')',...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),...(d==='club'||/نادي/.test(cn)?['نادي '+bare,w+' (نادي)',bare+' (نادي رياضي)']:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
+  const stem=bare.replace(/[ةه]$/,''),vars=[...new Set([w,bare,...(WITT[bare]||[]),w+' ('+String(cn).replace(/^(اسم|نوع|شيء|ماركة) /,'')+')',...(/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn)?[w+' (مدينة)',w+' (محافظة)','محافظة '+bare]:[]),...(d==='club'||/نادي/.test(cn)?['نادي '+bare,w+' (نادي)',bare+' (نادي رياضي)']:[]),'ال'+bare,w.replace(/ه$/,'ة'),bare.replace(/ه$/,'ة'),stem.length>=2?stem:bare,'ال'+stem])].slice(0,10),nv=vars.map(x=>norm(x));
   // الكلمة لازم تكون هي موضوع الصفحة (أو تحويلة ليها)، ونفضّل الصفحة اللي كلامها من نوع الخانة (حيوان/بلد/أكلة…)
   const isPlaceCat=/(بلد|مدينة|عاصمة|محافظة|مكان|دولة)/.test(cn),nameCat=['boy','girl'].includes(d)||/(اسم ولد|اسم بنت)/.test(cn),hit0=t=>/اسم/.test(norm(t))&&/(علم|مؤنث|مذكر|بنات|اولاد|ذكور|اناث|شخصي)/.test(norm(t)),sportCat=['player','egplayer'].includes(d)||/لاعب/.test(cn),
     /* اللاعيبة: لازم الصفحة تتكلم عن كورة فعلًا. كلمة «مصري» لوحدها كانت بتقبل «كوكا» الممثلة المصرية بدل كوكا اللاعب */
@@ -7520,7 +7522,7 @@ function gkSync(){GKR=0;const on=gkOn(),inp=[...document.querySelectorAll(GKS)];
   if(el.dataset.sk!==sk){el.innerHTML=gkHTML();el.dataset.sk=sk}
   const was=el.hidden;el.hidden=false;document.body.classList.add('gkon');const h=el.offsetHeight;if(was||h!==+el.dataset.h){el.dataset.h=h;document.body.style.setProperty('--gkh',h+'px')}
   /* أول ما الكيبورد يظهر بس بنظبط المكان. خانة سؤال جديد في نفس المكان متعملش سكرول (ده كان النطّ مع كل سؤال) */
-  const t=gkTarget();if(t&&(was||t!==GKLR)){const w0=was;GKLR=t;requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,w0)))}}
+  const t=gkTarget();if(t&&(was||t!==GKLR)){const w0=was,hh=!was&&Date.now()-HOLDT<600;GKLR=t;if(!hh)requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,w0)))}}
 /* خانة الكتابة لازم تبقى باينة فوق الكيبورد (ومعاها السؤال لو فيه مكان)، وتحت الشريط اللي فوق */
 function gkTopLim(){let b=0;for(const e of document.body.children){if(e.id==='gkb'||e.hidden)continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;const r=e.getBoundingClientRect();if(r.top<=2&&r.height<innerHeight/3)b=Math.max(b,r.bottom)}return b+8}
 function gkScroller(e){for(let x=e.parentElement;x&&x!==document.body;x=x.parentElement){if(x.scrollHeight>x.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(x).overflowY))return x}return document.scrollingElement||document.documentElement}
@@ -7555,7 +7557,7 @@ function gkBind(el){
   el.addEventListener('pointercancel',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);dn(b,false);if(b&&b.dataset.gk!=='del'&&b.dataset.gk!=='ok'&&!WDLPS)gkType(b.dataset.gk)});
   el.addEventListener('mousedown',e=>e.preventDefault());
   el.addEventListener('contextmenu',e=>e.preventDefault())}
-document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS)){GKT=t;requestAnimationFrame(()=>gkReveal(t))}gkSoon()});
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS)){GKT=t;/* اللعبة هي اللي نقلت التركيز لسؤال جديد، مش اللاعب: الصفحة تفضل مكانها، وأول حرف يتكتب بيظهر الخانة */if(Date.now()-HOLDT>600)requestAnimationFrame(()=>gkReveal(t))}gkSoon()});
 document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
 /* بنراجع الكيبورد لما الصفحة تتغير بس، مش مع كل عداد وقت أو فقاعة حرف */
 const gkMut=rs=>{for(const r of rs){if(r.target.closest&&r.target.closest('#gkb'))continue;for(const n of [...r.addedNodes,...r.removedNodes])if(n.nodeType===1&&!n.classList.contains('wdpv')&&!n.classList.contains('wdlpop'))return gkSoon()}};

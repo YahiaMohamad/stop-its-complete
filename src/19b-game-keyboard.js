@@ -23,7 +23,7 @@ function gkSync(){GKR=0;const on=gkOn(),inp=[...document.querySelectorAll(GKS)];
   if(el.dataset.sk!==sk){el.innerHTML=gkHTML();el.dataset.sk=sk}
   const was=el.hidden;el.hidden=false;document.body.classList.add('gkon');const h=el.offsetHeight;if(was||h!==+el.dataset.h){el.dataset.h=h;document.body.style.setProperty('--gkh',h+'px')}
   /* أول ما الكيبورد يظهر بس بنظبط المكان. خانة سؤال جديد في نفس المكان متعملش سكرول (ده كان النطّ مع كل سؤال) */
-  const t=gkTarget();if(t&&(was||t!==GKLR)){const w0=was;GKLR=t;requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,w0)))}}
+  const t=gkTarget();if(t&&(was||t!==GKLR)){const w0=was,hh=!was&&Date.now()-HOLDT<600;GKLR=t;if(!hh)requestAnimationFrame(()=>requestAnimationFrame(()=>gkReveal(t,w0)))}}
 /* خانة الكتابة لازم تبقى باينة فوق الكيبورد (ومعاها السؤال لو فيه مكان)، وتحت الشريط اللي فوق */
 function gkTopLim(){let b=0;for(const e of document.body.children){if(e.id==='gkb'||e.hidden)continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;const r=e.getBoundingClientRect();if(r.top<=2&&r.height<innerHeight/3)b=Math.max(b,r.bottom)}return b+8}
 function gkScroller(e){for(let x=e.parentElement;x&&x!==document.body;x=x.parentElement){if(x.scrollHeight>x.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(x).overflowY))return x}return document.scrollingElement||document.documentElement}
@@ -58,7 +58,7 @@ function gkBind(el){
   el.addEventListener('pointercancel',e=>{const b=down.get(e.pointerId);down.delete(e.pointerId);clearTimeout(GKDEL);dn(b,false);if(b&&b.dataset.gk!=='del'&&b.dataset.gk!=='ok'&&!WDLPS)gkType(b.dataset.gk)});
   el.addEventListener('mousedown',e=>e.preventDefault());
   el.addEventListener('contextmenu',e=>e.preventDefault())}
-document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS)){GKT=t;requestAnimationFrame(()=>gkReveal(t))}gkSoon()});
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches(GKS)){GKT=t;/* اللعبة هي اللي نقلت التركيز لسؤال جديد، مش اللاعب: الصفحة تفضل مكانها، وأول حرف يتكتب بيظهر الخانة */if(Date.now()-HOLDT>600)requestAnimationFrame(()=>gkReveal(t))}gkSoon()});
 document.addEventListener('focusout',()=>setTimeout(gkSoon,30));
 /* بنراجع الكيبورد لما الصفحة تتغير بس، مش مع كل عداد وقت أو فقاعة حرف */
 const gkMut=rs=>{for(const r of rs){if(r.target.closest&&r.target.closest('#gkb'))continue;for(const n of [...r.addedNodes,...r.removedNodes])if(n.nodeType===1&&!n.classList.contains('wdpv')&&!n.classList.contains('wdlpop'))return gkSoon()}};

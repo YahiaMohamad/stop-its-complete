@@ -211,7 +211,7 @@ document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e
    KBP = ارتفاع الكيبورد من البلجن، H0 = طول الشاشة من غير كيبورد. لو الشاشة نفسها اتصغرت يبقى أندرويد عمل resize ومفيش تغطية. */
  let KBP=0,KBV=0,H0=innerHeight;const KBO=()=>{if(innerHeight<H0-90)return 0;return Math.max(KBP,KBV)};
  const apply=()=>{const o=KBO(),on=KBP>80||KBV>80||innerHeight<H0-90;document.documentElement.style.setProperty('--kb',Math.max(KBP,KBV)+'px');document.documentElement.style.setProperty('--kbo',o+'px');document.body.classList.toggle('kb',on)};
- const vis=()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.closest('#f'))return;
+ const vis=()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.closest('#f')||Date.now()-HOLDT<600&&document.body.classList.contains('gkon'))return;
    const vv=window.visualViewport,vb=vv?vv.height+vv.offsetTop:innerHeight,lim=Math.min(vb,innerHeight-KBO())-12,top=(($('header')||{}).getBoundingClientRect?$('header').getBoundingClientRect().bottom:0)+10;
    const lab=a.closest('.fld,label,.hform,.card')||a,r=a.getBoundingClientRect(),rl=lab.getBoundingClientRect(),gap=Math.min(90,(lim-top)*.22);
    if(r.bottom>lim-gap+20||r.top<top){const sc=a.closest('.cover .card');let d=r.bottom-(lim-gap);const lt=rl.height<(lim-top)*.7?rl.top:r.top-44;if(lt-d<top)d=lt-top;
