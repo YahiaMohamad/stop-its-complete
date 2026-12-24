@@ -147,8 +147,8 @@ function oaNet(d){if(!d||typeof d!=='object')return false;
     document.body.appendChild(o);o.querySelector('[data-y="1"]').onclick=()=>ans(true);o.querySelector('[data-y="0"]').onclick=()=>ans(false);setTimeout(()=>{if(!done){done=true;o.remove()}},8000);return true}
   return false}
 /* ====== التصويت على الإجابات ====== */
-function voteVoters(i){return G.players.map((p,k)=>k).filter(k=>k!==i&&!G.players[k].bot)}
-function voteStart(r,i,c){if(!G||!G.res[r]||!G.ans[r]||!G.ans[r][i]||!G.cats.includes(c))return;if(G.vote&&G.vote.open)return toast('فيه تصويت شغال');const need=voteVoters(i);if(!need.length)return;
+function voteVoters(i){return G.players.map((p,k)=>k).filter(k=>k!==i&&!G.players[k].bot&&!G.players[k].bt&&!G.players[k].left)}
+function voteStart(r,i,c){if(!G||!G.res[r]||!G.ans[r]||!G.ans[r][i]||!G.cats.includes(c))return;if(G.vote&&G.vote.open)return toast('فيه تصويت شغال');const need=voteVoters(i);if(!need.length){/* مفيش بني آدم غيره يصوّت: تتحسبله زي الاعتراض العادي */if(G.players.length<2)return;const w=G.ans[r][i][c]||'';if(!w)return;reportWord(c,w);G.ov[r][i][c]=true;if(G.mode==='online'){score(r);sendRes()}toast('✅ حسبناهالك، وبعتناها تتراجع');return keep(review)}
   const w=G.ans[r][i][c]||'';G.vote={r,i,c,w,need,ans:{},open:true};if(w)reportWord(c,w);
   if(G.mode==='online'){netAll({t:'vote',r,i,c,w,cn:catOf(c).name,on:G.players[i].name,need});G.vote.tm=setTimeout(voteEnd,9500);if(need.includes(G.meI))votePrompt({r,i,c,w,cn:catOf(c).name,on:G.players[i].name,need});else toast('🗳 بدأ التصويت…');keep(review)}
   else voteLocal()}

@@ -53,7 +53,8 @@ function onIncoming(conn){
 function hostBind(conn){if(!NET.conns.includes(conn))NET.conns.push(conn);conn.on('data',d=>hostMsg(conn,d));conn.on('close',()=>dropClient(conn))}
 function dropClient(conn){if(conn&&conn.__gone)return;try{conn.__gone=1}catch(e){}NET.conns=NET.conns.filter(c=>c!==conn);if(typeof CH!=='undefined'&&CH&&CH.par&&CH.par.host)setTimeout(chCheck,150);const gone=NET.lobby.find(p=>p.cid===conn.peer);NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);
   if(gone)toast(gone.name+' خرج');if(NET.inLobby){netAll(lobbyMsg());if(SCR==='lobby')lobby()}
-  else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);oppGoneMark(i);checkAll()}}
+  else if(G&&G.mode==='online'){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){G.players[i].left=true;G.got[G.r]&&G.got[G.r].add(i);oppGoneMark(i);leftTell(i,G.players[i].name);checkAll();if(SCR==='review')rdyCheck()}}
+  else if(SB&&SB.online&&!SB.ended){const i=SB.players.findIndex(p=>p.cid===conn.peer);if(i>0){SB.players[i].left=1;leftTell(i,SB.players[i].name);if(SCR==='sb'){const e=document.querySelectorAll('.sbtop .opp')[i];if(e)e.classList.add('gone')}}}
   oppGone(conn)}
 /* 🚪 الخصم خرج في نص الجيم: منستناش دوره، والجيم اللي بالدور بيخلص لصالحك، وبنعلّم عليه «خرج» */
 function oppGone(conn){try{const nm=(conn&&conn.bot&&conn.bot.name)||'خصمك';
@@ -88,7 +89,7 @@ function roomSetHTML(){const s=P.set,m=MODEN[s.omode]?s.omode:'classic',ch=(a,v,
   const ed=CATSM.includes(m)||m==='rmix'||m==='oneb'?' <button class="lnk" data-act="setup" data-arg="online">تعديل الخانات والوقت</button>':'';
   return`<div class="card small"><div class="row sp"><b>${MODEN[m]}</b><button class="lnk" data-act="setup" data-arg="online">تغيير اللعبة</button></div>${CHM.includes(m)||GXK[m]||DUG[m]?'':`<p class="mute" style="margin:6px 0 0">${info.map(esc).join(' · ')}${ed}</p>`}${x}</div>${chSetHTML()}`}
 const resolveCatsPreview=()=>P.set.catMode==='manual'?P.set.cats.map(c=>catOf(c).name):['عشوائي ('+P.set.rcount+')'];
-function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(pzNetMsg(d,conn))return;if(d.t==='leave'){try{dropClient(conn)}catch(e){}try{conn.close()}catch(e){}return}if(d.t==='again'&&MODEN[d.mode]){const m=d.mode;ask('🔁 '+str(d.name,18)+' عايز يلعب '+MODEN[m],'يلا نبدأ على طول؟',()=>frAgain(m),'يلا','لأ');return}if(d.t==='again'){if(G&&G.mode==='online'&&SCR==='final')ask('🔁 '+str(d.name,18)+' عايز يلعب تاني','نرجع الغرفة ونبدأ جولة جديدة بنفس الناس؟',()=>A.lobbyback(),'يلا','لأ');return}if(d.t==='rdy'){if(G&&G.mode==='online'&&+d.r===G.r){NET.rdy=NET.rdy||{};NET.rdy[conn.peer]=G.r;const pl=(G.players||[]).find(p=>p.cid===conn.peer)||{};G.rdyN=G.rdyN||{};G.rdyN[G.r]=(G.rdyN[G.r]?G.rdyN[G.r]+'، ':'')+(pl.name||'صاحبك');if(SCR==='review'){if(NET.conns.every(c=>NET.rdy[c.peer]===G.r)&&!G.vote)nextAct();else keep(review)}}return}if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(oaNet(d))return;if(gxHostMsg(conn,d))return;if(duHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
+function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(pzNetMsg(d,conn))return;if(d.t==='leave'){try{dropClient(conn)}catch(e){}try{conn.close()}catch(e){}return}if(d.t==='again'&&MODEN[d.mode]){const m=d.mode;ask('🔁 '+str(d.name,18)+' عايز يلعب '+MODEN[m],'يلا نبدأ على طول؟',()=>frAgain(m),'يلا','لأ');return}if(d.t==='again'){if(G&&G.mode==='online'&&SCR==='final')ask('🔁 '+str(d.name,18)+' عايز يلعب تاني','نرجع الغرفة ونبدأ جولة جديدة بنفس الناس؟',()=>A.lobbyback(),'يلا','لأ');return}if(d.t==='rdy'){if(G&&G.mode==='online'&&+d.r===G.r){NET.rdy=NET.rdy||{};NET.rdy[conn.peer]=G.r;const pl=(G.players||[]).find(p=>p.cid===conn.peer)||{};G.rdyN=G.rdyN||{};G.rdyN[G.r]=(G.rdyN[G.r]?G.rdyN[G.r]+'، ':'')+(pl.name||'صاحبك');if(SCR==='review'&&!rdyCheck())keep(review)}return}if(d.t==='vreq'){if(G&&G.mode==='online')voteStart(+d.r,+d.i,String(d.c||''));return}if(d.t==='vans'){voteAns(+d.me,!!d.yes);return}if(d.t==='chres'){chGot(conn,d);return}if(wdNet(d))return;if(oaNet(d))return;if(gxHostMsg(conn,d))return;if(duHostMsg(conn,d))return;if(sbHostMsg(conn,d))return;
   if(d.t==='hello'){if(!NET.inLobby)return;if(NET.inviting===conn)NET.inviting=null;NET.lobby=NET.lobby.filter(p=>p.cid!==conn.peer);NET.lobby.push({ph:phOk(d.ph)?d.ph:'',photo:phOk(d.ph)?d.ph:'',cats:(Array.isArray(d.cats)?d.cats:[]).filter(x=>typeof x==='string'&&CPACK[x]).slice(0,40),id:fidOk(d.id)&&d.id!==P.id?d.id:'',name:str(d.name,18)||'لاعب',avatar:AVS.includes(d.avatar)||TIER[d.avatar]||/^[rbkmlx]:\d{1,2}$/.test(d.avatar||'')?d.avatar:'🙂',cid:conn.peer});netAll(lobbyMsg());try{conn.send(wordsPack())}catch(e){}if(fidOk(d.id)&&!NET.rm)addFriendAuto(d.name,d.id,d.avatar,'دخل غرفتك وبقيتوا أصحاب 🤝');if(NET.rm){rmMaybeBegin();return}if(SCR==='lobby')lobby();toast(str(d.name,18)+' دخل الغرفة')}
   else if(d.t==='words')mergeWords(d)
   else if(d.t==='deny'){toast(str(d.why,60));NET.inviting=null;dropClient(conn);conn.close()}
@@ -96,14 +97,16 @@ function hostMsg(conn,d){if(!d||typeof d!=='object')return;if(pzNetMsg(d,conn))r
   else if(d.t==='prog'&&G&&d.r===G.r){const i=G.players.findIndex(p=>p.cid===conn.peer);if(i>0){const n=Math.max(0,Math.min(99,+d.n||0));netAll({t:'prog',r:G.r,i,n});setProg(i,n)}}
   else if(d.t==='stop'&&G&&d.r===G.r){netAll({t:'stop',r:G.r,name:str(d.name,18)});if(G.playing)endTurn('remote',str(d.name,18))}
 }
+/* كل البني آدمين اللي لسه موجودين دوسوا «جاهز» (الكمبيوتر مبيدوسش، فميتستناش) */
+function rdyCheck(){const h=NET.conns.filter(c=>!c.bot),r=NET.rdy||{};if(!h.length||G.vote||!h.every(c=>r[c.peer]===G.r))return false;nextAct();return true}
 function setProg(i,n){if(G&&G.players[i]&&G.players[i].left)return;const e=$('#op'+i);if(e)e.textContent=Math.max(0,Math.min(n|0,G.cats.length))+'/'+G.cats.length}
-function checkAll(){if(G&&G.mode==='online'&&NET.host&&!G.res[G.r]&&G.got[G.r].size>=G.players.length)finishOnlineRound()}
+function checkAll(){if(G&&G.mode==='online'&&NET.host&&!G.res[G.r]&&G.players.every((p,i)=>p.left||G.got[G.r].has(i)))finishOnlineRound()}
 function finishOnlineRound(){if(!G||G.mode!=='online'||!NET.host||G.res[G.r])return;G.players.forEach((p,i)=>{if(i)G.got[G.r].add(i)});if(G.playing){endTurn('time');return}if(G.verifying)return;G.verifying=true;clearTimeout(NET.dl);afterRound(()=>{G.verifying=false;if(G.res[G.r])return;score(G.r);sendRes();review()})}
 const sendRes=()=>netAll({t:'res',r:G.r,ans:G.ans[G.r],res:G.res[G.r],secret:G.secret&&G.secret[G.r]||null});
 function clientBind(conn){if(NET.host){netAll({t:'deny',why:'المضيف قفل الغرفة'});NET.conns=[];NET.inLobby=false}NET.host=false;NET.hostConn=conn;conn.on('data',clientMsg);conn.on('close',()=>{if(NET.hostConn===conn){NET.hostConn=null;toast('الاتصال بالمضيف اتقطع');if(!(G&&G.done))home()}});
   conn.send({t:'hello',ph:myPhS(),name:P.name,avatar:P.avatar,id:P.id,cats:((P.own||{}).cat||[]).slice(0,40)});conn.send(wordsPack());NET.lobby=[];clientLobby()}
-function clientMsg(d){if(!d||typeof d!=='object')return;if(pzNetMsg(d))return;/* المضيف رجع للغرفة أو بدأ ماتش جديد: رسالة نتيجة الماتش اللي فات تختفي عند الضيف */if(d.t==='lobbyBack'||/start$/.test(String(d.t||'')))document.querySelectorAll('.cover.mres').forEach(c=>c.remove());/* لو الضيف خرج من الغرفة خلاص، ميتسحبش لماتش جديد من اتصال قديم لسه مفتوح */if(!NET.hostConn&&/start$/.test(String(d.t||'')))return;if(oaNet(d))return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
-  if(d.t==='chfin'){const meI=(CH&&CH.par&&CH.par.meI)||1;return chShowFin(d.res||[],meI)}
+function clientMsg(d){if(!d||typeof d!=='object')return;if(pzNetMsg(d))return;if(leftGot(d))return;/* المضيف رجع للغرفة أو بدأ ماتش جديد: رسالة نتيجة الماتش اللي فات تختفي عند الضيف */if(d.t==='lobbyBack'||/start$/.test(String(d.t||'')))document.querySelectorAll('.cover.mres').forEach(c=>c.remove());/* لو الضيف خرج من الغرفة خلاص، ميتسحبش لماتش جديد من اتصال قديم لسه مفتوح */if(!NET.hostConn&&/start$/.test(String(d.t||'')))return;if(oaNet(d))return;if(d.t==='vote'){votePrompt(d);return}if(d.t==='vdone'){toast(d.ok?`🗳 الأغلبية قبلت «${str(d.w,40)}» ✓`:`🗳 الأغلبية رفضت «${str(d.w,40)}»`);return}if(d.t==='chstart'){const L=str(d.L,1);if(!LETTERS.includes(L))return;NET.lobby=(d.players||[]).map(p=>({name:str(p.name,18),avatar:str(p.avatar,8),id:fidOk(p.id)?p.id:''}));addRecent(NET.lobby.filter((p,i)=>i!==(+d.you||1)));CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt:!!d.nt,par:{host:false,meI:+d.you||1}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
+  if(d.t==='chfin'){const meI=d.you!=null?+d.you:(CH&&CH.par&&CH.par.meI)||1;return chShowFin(d.res||[],meI)}
   if(wdNet(d))return;
   if(gxNet(d))return;
   if(duNet(d))return;
@@ -149,16 +152,16 @@ function lobby(){if(NET.bt)return btLobby();
   show(`<div class="card center"><div class="small mute">كود الغرفة</div><div class="code">${shortId()}</div><div class="grid2" style="margin-top:10px"><button class="btn g sm" data-act="copyid">نسخ</button><a class="btn k sm" href="${esc(wa(msg))}" target="_blank" rel="noopener">ابعته واتساب</a></div></div>
   <div class="card small" id="netst"></div>
   <div class="card"><h3 style="margin-bottom:8px">اللاعبين (${NET.lobby.length+1}/8)</h3>
-   <ul class="lb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b><span class="dot on"></span></li>`).join('')}</ul>
-   ${NET.lobby.length?'':'<p class="small mute">مستنيين حد يدخل بالكود…</p>'}
+   <ul class="lb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b>${p.bt?`<span class="badge">${DIFF[p.bt][0]}</span>`:'<span class="dot on"></span>'}</li>`).join('')}</ul>
+   ${thHuman()?'':'<p class="small mute">مستنيين حد يدخل بالكود…</p>'}
    ${P.fr.length?`<h3 style="margin:12px 0 6px">ادعي صاحب</h3><div class="chips">${P.fr.map((f,i)=>`<button class="chip" data-act="invite" data-arg="${i}">⚔ ${esc(f.name)}</button>`).join('')}</div>`:''}</div>
-  ${roomSetHTML()}
-  <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ المباراة</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');
+  ${thirdCard()}${roomSetHTML()}
+  <div class="grid2"><button class="btn y" data-act="hoststart" ${thHuman()&&!room3Bad()?'':'disabled'}>ابدأ المباراة</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');
   netUI();roomPush();
 }
 function hostStart(){/* لعبة جديدة: ننضّف بواقي الماتش اللي فات (نتيجة سلسلة متأخرة، تايمرز) عشان متظهرش فجأة */try{if(CH&&CH.par)CH=null;NET.chres=null}catch(e){}
-  if(!NET.lobby.length)return;
-  if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
+  if(!NET.lobby.length)return;if(room3Stop()){NET.inLobby=true;return lobby()}
+  if(P.set.omode==='chain'){NET.inLobby=false;addRecent(NET.lobby);const pl=NET.chpl=G0players(),L=goodLetter(10),nt=!!P.set.chnt;NET.chres={};NET.conns.forEach(c=>{const i=pl.findIndex(p=>p.cid===c.peer);if(i>0)try{c.send({t:'chstart',L,nt,you:i,players:pl.map(p=>({name:p.name,avatar:p.avatar,id:p.id,ph:p.me?myPhS():(p.ph||'')}))})}catch(e){}});CH={chain:0,score:0,lives:3,L,words:[],cat:null,nt,par:{host:true}};return chNext('🔗 سباق سلسلة: الأطول يكسب')}
   /* قدام لاعب عشوائي: مستوى الأسئلة بيتنوع (أغلبه صعب، وساعات أسطوري أو متوسط أو سهل) بدل ما يبقى دايمًا مستواك المحفوظ */
   {const m=P.set.omode,l=CHM.includes(m)?chcList(m):[];CHC=!NET.rm&&l.length?(m==='wd'?l:l[0]):'';if(m==='wd'&&!NET.rm&&!CHC&&P.set.wdrR!==false){const w0=P.set.wdr;P.set.wdr=rnd([1,3,3,5]);setTimeout(()=>{P.set.wdr=w0;save()},50)}}
   if(NET.rm&&NET.host){const d0=P.set.diff,r=Math.random();P.set.diff=r<.45?'hard':r<.67?'mid':r<.82?'legend':r<.95?'easy':'beg';setTimeout(()=>{P.set.diff=d0;save()},50)}
@@ -198,7 +201,9 @@ async function invite(i){
   c.on('open',()=>{hostBind(c);toast('الدعوة وصلت لـ'+f.name+'، مستنيين رده')});
   setTimeout(()=>{if(NET.inviting===c){NET.inviting=null;if(!c.open){toast(f.name+' مش متاح دلوقتي');queueNote(NET.invF);NET.invF=null}}},12000);
 }
-function leave(){finSave();
+/* أي ماتش سرعة لسه عنده «أول سؤال جاي» متأجل: لو اتساب كان بيطلع فوق اللعبة الجديدة */
+function sbDrop(){if(SB){clearTimeout(SB.tm);SB=null}}
+function leave(){finSave();sbDrop();
   if(NET.host){netAll({t:'deny',why:'المضيف قفل الغرفة'});setTimeout(()=>NET.conns.forEach(c=>{try{c.close()}catch(e){}}),300)}else if(NET.hostConn){try{NET.hostConn.close()}catch(e){}}
   clearTimeout(NET.dl);NET.rm=null;if(NET.bt)setTimeout(btOff,700);NET.host=false;NET.inLobby=false;NET.conns=[];NET.lobby=[];NET.hostConn=null;G=null;home();
 }

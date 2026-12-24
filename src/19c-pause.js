@@ -51,7 +51,7 @@ function pzTick(){if(!PZ.on)return clearInterval(PZ.iv);
   if(PZ.by==='me'&&PZ.net&&!pzNet()){PZ.net=false;PZ.gone=1;pzDraw();return}
   const s=pzSec(),t=$('#pzt');if(t)t.textContent=pzClock(s);const w=$('#pzw'),q=s>=PZWAIT;if(PZ.by!=='me'&&(q!==!!PZ.qd||!t)){PZ.qd=q;pzDraw()}else if(w)w.textContent=`تقدر تنسحب بعد ${Math.max(0,PZWAIT-s)} ثانية لو مرجعش`}
 /* الانسحاب: بنقفل الاتصال وبنرجع للرئيسية من غير ما نسجّل خسارة */
-function pzQuit(){pzStop();try{stopTimers()}catch(e){}
+function pzQuit(){pzStop();try{stopTimers();sbDrop()}catch(e){}
   if(NET.host){try{netAll({t:'deny',why:'خصمك انسحب لأنك وقّفت الجيم وغبت'})}catch(e){}const cs=NET.conns||[];setTimeout(()=>cs.forEach(c=>{try{c.close()}catch(e){}}),300);NET.conns=[];NET.lobby=[];NET.inLobby=false;NET.host=false;NET.rm=null}
   else if(NET.hostConn){const hc=NET.hostConn;NET.hostConn=null;NET.inLobby=false;NET.rm=null;try{hc.send({t:'leave'})}catch(e){}setTimeout(()=>{try{hc.close()}catch(e){}},250)}
   try{if(G)G.playing=false}catch(e){}try{if(WD&&WD.duel){clearInterval(WD.ttm);WD.done=true;if(WDD)WDD.over=true}}catch(e){}try{QQ=null}catch(e){}

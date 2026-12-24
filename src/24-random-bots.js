@@ -46,7 +46,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
   const later=(f,ms)=>{const t=setTimeout(()=>{if(B.live)try{f()}catch(e){console.error(e)}},Math.max(0,ms));B.T.push(t);if(B.T.length>400)B.T=B.T.slice(-200)};
   const say=m=>{if(!vc.open)return;setTimeout(()=>{if(vc.open&&B.live)vc.emit('data',m)},45+Math.random()*160)};
   /* لو وقّفت الجيم: الكمبيوتر بيستنى زي أي لاعب (كل حركاته متأجلة لحد ما تكمّل). ولو غبت كتير (من 4 لـ6 دقايق) بينسحب */
-  const pat=window.__rmPat||(240+Math.random()*120)*1000;/* بيستناك من 4 لـ6 دقايق (اللاعب طلب صبر أطول) */B.pzw=window.setInterval(()=>{if(!B.live||!vc.open)return window.clearInterval(B.pzw);if(!(PZ.on&&PZ.by==='me')){B.pzAt=0;return}if(!B.pzAt)B.pzAt=RNOW()+pat;else if(RNOW()>B.pzAt)vc.close()},1000);
+  const pat=o.room?1e12:window.__rmPat||(240+Math.random()*120)*1000;/* بيستناك من 4 لـ6 دقايق (اللاعب طلب صبر أطول) */B.pzw=window.setInterval(()=>{if(!B.live||!vc.open)return window.clearInterval(B.pzw);if(!(PZ.on&&PZ.by==='me')){B.pzAt=0;return}if(!B.pzAt)B.pzAt=RNOW()+pat;else if(RNOW()>B.pzAt)vc.close()},1000);
   B.stop=()=>{B.live=false;B.T.forEach(clearTimeout);clearInterval(B.iv);window.clearInterval(B.pzw)};
   const loop=f=>{clearInterval(B.iv);B.iv=setInterval(()=>{if(!B.live)return clearInterval(B.iv);try{f()}catch(e){console.error(e)}},300)};
   /* غلطة بني آدم: غلطة إملائية في كلمة صح، أو كلمة من خانة قريبة (حيوان بدل حشرة) — مش كلمة ملهاش علاقة */
@@ -57,7 +57,7 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     else if(t==='round')B.clRound(+d.r);
     else if(t==='stop')B.clSend(+d.r,true);
     else if(t==='vote'){if((d.need||[]).includes(B.me))later(()=>say({t:'vans',me:B.me,yes:Math.random()<.65}),1500+Math.random()*5000)}
-    else if(t==='oaq'){later(()=>say({t:'oaa',id:d.id,ok:Math.random()<.7}),1500+Math.random()*4500)}
+    else if(t==='oaq'){if(o.room)return;/* كمبيوتر الغرفة ميحكمش على إجابات الناس */later(()=>say({t:'oaa',id:d.id,ok:Math.random()<.7}),1500+Math.random()*4500)}
     else if(t==='lobbyBack'){B.cr=null;clearInterval(B.iv);if(Math.random()<o.leaveP)later(()=>vc.close(),2500+Math.random()*9000)}
     else if(t==='chstart'){B.me=+d.you||1;B.chain()}
     else if(t==='sbstart'){B.me=+d.you||1}
@@ -70,24 +70,24 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
     else if(t==='deny')vc.close()};
   /* كلاسيك */
   B.clRound=r=>{const R={r,sent:false,typed:{}};B.cr=R;const w=()=>{if(B.cr!==R)return;if(G&&G.mode==='online'&&G.r===r&&G.playing)B.clPlan(R);else if(!(G&&G.res&&G.res[r]))later(w,250)};w()};
-  B.clPlan=R=>{const L=B.cl.letters[R.r],cats=(B.cl.rc&&B.cl.rc[R.r])||B.cl.cats,mx=B.cl.mix&&B.cl.mix[R.r],ba=(ac)=>mx?Object.assign({},...cats.map(c=>botAnswers([c],mx[c]||L,ac,o.err))):botAnswers(cats,L,ac,o.err),ans=(a=>Object.keys(a).length?a:ba(Math.min(.95,o.acc+.25)))(ba(o.acc)),ks=shuffle(Object.keys(ans));let t=(2600+Math.random()*3400)*o.spd;
+  B.clPlan=R=>{const L=B.cl.letters[R.r],cats=(B.cl.rc&&B.cl.rc[R.r])||B.cl.cats,mx=B.cl.mix&&B.cl.mix[R.r],ba=(ac)=>mx?Object.assign({},...cats.map(c=>botAnswers([c],mx[c]||L,ac,o.err))):botAnswers(cats,L,ac,o.err),ans=(a=>Object.keys(a).length?a:ba(Math.min(.95,o.acc+.25)))(ba(o.acc)),ks0=shuffle(Object.keys(botNoSecret(ans,L))),ks1=ks0.filter(c=>!hardQ(c,mx?mx[c]:L)||Math.random()<o.acc*.22),ks=ks1.length?ks1:ks0.slice(0,1);let t=(2600+Math.random()*3400)*o.spd;
     /* سرعة كتابة بني آدم على الموبايل: تفكير + كتابة حرف حرف */
     ks.forEach(c=>{t+=(3600+Math.random()*5200+[...String(ans[c])].length*330)*o.spd;later(()=>{if(R.sent||B.cr!==R)return;R.typed[c]=ans[c];say({t:'prog',r:R.r,n:Object.keys(R.typed).length})},t)});
     const dl=B.cl.nt?Infinity:B.cl.time*1000,done=t+700+Math.random()*2200;
     /* بيقفل بس لو حل كل الخانات، أو نادرًا يرخم ويقفل وهو فاضله خانة واحدة. غير كده بيفضل يفكر لحد آخر الوقت */
-    if(B.cl.nt||(done<dl-1500&&(ks.length>=cats.length&&Math.random()<Math.max(.5,o.stopP)||ks.length>=cats.length-1&&cats.length>=4&&Math.random()<.08)))later(()=>{if(R.sent||B.cr!==R)return;say({t:'stop',r:R.r,name:o.name});B.clSend(R.r,true)},done);
+    if((B.cl.nt&&!o.room)||(done<dl-1500&&(ks.length>=cats.length&&Math.random()<Math.max(.5,o.stopP)||ks.length>=cats.length-1&&cats.length>=4&&Math.random()<.08)))later(()=>{if(R.sent||B.cr!==R)return;say({t:'stop',r:R.r,name:o.name});B.clSend(R.r,true)},done);
     if(dl<Infinity)later(()=>B.clSend(R.r,false),dl+400+Math.random()*900)};
   B.clSend=(r,fast)=>{const R=B.cr;if(!R||R.r!==r||R.sent)return;R.sent=true;const a=Object.assign({},R.typed);later(()=>say({t:'ans',r,a}),fast?250+Math.random()*500:300+Math.random()*800)};
   /* سلسلة */
   B.chain=()=>{const res=botChain(o.dk,1),t0=Date.now(),dur=(7000+res.chain*(3200+Math.random()*4200))*o.spd;let hd=0;
     const tk=()=>{const now=Date.now();if(!hd&&NET.chres&&NET.chres[0])hd=now+4500+Math.random()*8000;if(now-t0>=dur||(hd&&now>=hd)){/* لما إنت تخلص هو بيخلص أسرع، بس سلسلته كاملة (قبل كده كانت بتتقص لصفر) */const ch=res.chain;say({t:'chres',chain:ch,score:Math.round(res.score*(res.chain?ch/res.chain:0))});return}later(tk,500)};tk()};
   /* سرعة / أنقذه / عشوائي سريع */
-  B.sbq=d=>{const n=+d.n,c=str(d.c,30),L=str(d.L,1);B.sbn=n;B.sbq0={c,L};B.sbk=0;const ws=wordsFor(c,L);
-    const know=ws.length&&Math.random()<o.acc*(ws.length>=8?1.06:ws.length>=5?.9:ws.length>=3?.55:ws.length===2?.3:.18);const live=()=>SB&&SB.n===n&&SB.win==null;
+  B.sbq=d=>{const n=+d.n,c=str(d.c,30),L=str(d.L,1);B.sbn=n;B.sbq0={c,L};B.sbk=0;const ws=wordsFor(c,L),kw=knownWords(c,L,o.acc);
+    const know=kw.length&&Math.random()<o.acc*(ws.length>=8?1.06:ws.length>=5?.9:ws.length>=3?.55:ws.length===2?.3:.18);const live=()=>SB&&SB.n===n&&SB.win==null;
     if(!know){if(Math.random()<.3)later(()=>{const w=wrongW(c,L);if(live()&&w)say({t:'sba',n,a:w})},(4500+Math.random()*8000)*o.spd);return}
     B.sbk=1;const tt=((1-o.acc)*10500+2300+Math.random()*5200)*o.spd;
     if(Math.random()<o.err*1.5)later(()=>{const w=wrongW(c,L);if(live()&&w)say({t:'sba',n,a:w})},tt*.6);
-    later(()=>{if(live())say({t:'sba',n,a:rnd(ws.slice(0,40))})},tt)};
+    later(()=>{if(live())say({t:'sba',n,a:rnd(kw.slice(0,40))})},tt)};
   /* صفّها: إكس أو / بينجو */
   B.gxPick=me=>{const C=GX.cells,op=1-me,free=C.map((c,i)=>i).filter(i=>C[i].o===-1);if(!free.length)return -1;const smart=.2+o.acc*.8;let best=free[0],bv=-1e9;
     for(const i of free){let v=0;for(const ln of GX.lines){if(!ln.includes(i))continue;const mine=ln.filter(k=>C[k].o===me).length,his=ln.filter(k=>C[k].o===op).length;
@@ -140,15 +140,15 @@ function rmBotAgent(o,vc){const B={me:1,T:[],iv:0,live:true};
 let RMQ=null;
 const RMSIL=`<svg viewBox="0 0 60 60" class="rmsil"><circle cx="30" cy="22" r="11"/><path d="M8 58c1-14 10-21 22-21s21 7 22 21z"/></svg>`;
 function rmFace(h){return`<div class="rmf" style="--h:${h}">${RMSIL}<i></i><i></i></div>`}
-function rmOpen(kind){if(!MODEN[kind])return;if(!P.name)return;if(G&&G.playing)return toast('خلّص الجولة الأول');btOff();document.querySelectorAll('.cover.askc,.cover.rmx').forEach(c=>c.remove());rmStop();
+function rmOpen(kind,n){n=n===3?3:2;if(!MODEN[kind]&&!(kind==='any'&&n===3))return;if(n===3&&kind!=='any'&&!M3.includes(kind))n=2;if(!P.name)return;if(G&&G.playing)return toast('خلّص الجولة الأول');btOff();document.querySelectorAll('.cover.askc,.cover.rmx').forEach(c=>c.remove());rmStop();
   const L=lvl(P.xp).n,hs=[200,265,330,20,150,290,45,180];const d=document.createElement('div');d.className='cover rmx';
-  d.innerHTML=`<div class="rmbx"><div class="rmhd"><span class="rmlive"><i></i>أونلاين</span><b>${MODEN[kind]}</b></div>
-   <div class="rmar"><div class="rmsd"><span class="rmav">${avHTML(P,'l')}</span><b>${esc(P.name)}</b><em>⭐ مستوى ${L}</em></div><span class="rmvs">VS</span>
-    <div class="rmsd op"><div class="rmslot"><div class="rmreel">${hs.concat(hs).map(rmFace).join('')}</div><span class="rmscan"></span></div><b class="rmon"><span class="rmsk"></span></b><em class="rmol"><span class="rmsk s"></span></em></div></div>
+  d.innerHTML=`<div class="rmbx"><div class="rmhd"><span class="rmlive"><i></i>أونلاين</span><b>${MODEN[kind]||'🎲 اللعبة تختار'}</b>${M3.includes(kind)?`<div class="rmnn"><button type="button" class="${n===2?'on':''}" data-nn="2">👤 ضد واحد</button><button type="button" class="${n===3?'on':''}" data-nn="3">👥 ضد اتنين</button></div>`:n===3?'<span class="rm3t">👥 مباراة ثلاثية</span>':''}</div>
+   <div class="rmar ${n===3?'t3':''}"><div class="rmsd"><span class="rmav">${avHTML(P,'l')}</span><b>${esc(P.name)}</b><em>⭐ مستوى ${L}</em></div>${n===3?'':'<span class="rmvs">VS</span>'}
+    ${Array.from({length:n-1},(_,k)=>`<div class="rmsd op" data-s="${k}"><div class="rmslot"><div class="rmreel">${hs.concat(hs).map(rmFace).join('')}</div><span class="rmscan"></span></div><b class="rmon"><span class="rmsk"></span></b><em class="rmol"><span class="rmsk s"></span></em></div>`).join('')}</div>
    <div class="rmrad"><i></i><i></i><i></i><span id="rmtm">0:00</span></div><p class="rmmsg" id="rmmsg">بندوّر على لاعب فاتح دلوقتي…</p>
    <button class="btn g w" data-rmx="1">إلغاء</button></div>`;
-  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-rmx]')){rmStop();d.remove()}});
-  const R=RMQ={kind,t0:Date.now(),el:d,live:true,fallAt:Date.now()+3800+Math.random()*7200};
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-rmx]')){rmStop();d.remove();return}const q=e.target.closest('[data-nn]');if(q&&+q.dataset.nn!==n&&!(RMQ&&RMQ.found)){rmStop();d.remove();rmOpen(kind,+q.dataset.nn)}});
+  const R=RMQ={kind,n,tag:(n===3?'3':'')+kind,t0:Date.now(),el:d,live:true,fallAt:Date.now()+3800+Math.random()*7200};
   const msgs=['بندوّر على لاعب فاتح دلوقتي…','بندوّر على حد في مستواك…','بنوسّع البحث شوية…','لسه بندوّر… ثواني'];
   R.ck=setInterval(()=>{if(RMQ!==R||!R.live)return clearInterval(R.ck);const s=Math.floor((Date.now()-R.t0)/1000),t=$('#rmtm'),m=$('#rmmsg');if(t)t.textContent='0:'+String(s).padStart(2,'0');if(m&&!R.found)m.textContent=msgs[Math.min(msgs.length-1,Math.floor(s/3))]},500);
   ensurePeer().then(()=>{if(RMQ===R&&R.live)rmSeek(R)}).catch(()=>{if(RMQ!==R)return;rmStop();d.remove();toast('مفيش اتصال بالإنترنت، جرّب تاني')})}
@@ -156,22 +156,23 @@ function rmStop(){const R=RMQ;if(!R)return;R.live=false;clearInterval(R.ck);clea
 const rmMe=()=>({kind:'mm',name:P.name,avatar:P.avatar,lv:lvl(P.xp).n});
 function rmTryJoin(R,lid){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);try{NET.peer.off('error',onErr)}catch(e){}if(!v)try{c.close()}catch(e){}res(v)};
   const onErr=e=>{if(e&&e.type==='peer-unavailable'&&String(e.message||'').includes(lid))fin(null)};let c;
-  try{NET.peer.on('error',onErr);c=NET.peer.connect(lid,{metadata:{...rmMe(),mode:R.kind},reliable:true})}catch(e){return fin(null)}R.jc=c;
+  try{NET.peer.on('error',onErr);c=NET.peer.connect(lid,{metadata:{...rmMe(),mode:R.tag},reliable:true})}catch(e){return fin(null)}R.jc=c;
   const to=setTimeout(()=>fin(null),2600);c.on('data',m=>{if(m&&m.t==='mmok'&&String(m.code||'').length>=4)fin({code:String(m.code),name:str(m.name,18)||'لاعب',avatar:avOk(m.avatar)?m.avatar:'🙂',lv:Math.max(1,Math.min(100,+m.lv||1))});else if(m&&m.t==='mmno')fin(null)});c.on('close',()=>fin(null))})}
 function rmTryHold(R,lid){return new Promise(res=>{let p,st=0;try{p=new window.Peer(lid,{debug:0})}catch(e){return res('err')}
   const to=setTimeout(()=>{if(!st){st=1;try{p.destroy()}catch(e){}res('err')}},6000);
   p.on('open',()=>{if(st)return;st=1;clearTimeout(to);if(RMQ!==R||!R.live){try{p.destroy()}catch(e){}return res('dead')}R.hold=p;res('held')});
   p.on('error',e=>{if(st)return;st=1;clearTimeout(to);try{p.destroy()}catch(x){}res(e&&e.type==='unavailable-id'?'taken':'err')});
-  p.on('connection',c=>{c.on('open',()=>{const m=c.metadata||{};if(RMQ!==R||!R.live||R.found||m.kind!=='mm'||m.mode!==R.kind){try{c.send({t:'mmno'})}catch(e){}return setTimeout(()=>{try{c.close()}catch(e){}},400)}
+  p.on('connection',c=>{c.on('open',()=>{const m=c.metadata||{};if(RMQ!==R||!R.live||(R.found&&R.n!==3)||m.kind!=='mm'||m.mode!==R.tag){try{c.send({t:'mmno'})}catch(e){}return setTimeout(()=>{try{c.close()}catch(e){}},400)}
+    if(R.n===3)return rm3Join(R,c,m);
     R.found=true;clearTimeout(R.ft);NET.conns.forEach(x=>{try{x.close()}catch(e){}});NET.conns=[];NET.lobby=[];NET.hostConn=null;NET.host=true;NET.inLobby=true;NET.rm={kind:R.kind,host:true,t:Date.now()};
     try{c.send({t:'mmok',code:shortId(),...rmMe()})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}try{p.destroy()}catch(e){}if(R.hold===p)R.hold=null},1500);
     rmReveal(R,{name:str(m.name,18)||'لاعب',avatar:avOk(m.avatar)?m.avatar:'🙂',lv:Math.max(1,Math.min(100,+m.lv||1))},()=>{NET.rm.ready=true;rmMaybeBegin()});
     setTimeout(()=>{if(NET.rm&&NET.rm.host&&!NET.rm.started&&!NET.lobby.length&&RMQ===R){toast('المنافس فصل، بندوّر تاني…');rmReset();rmOpen(R.kind)}},12000)})})})}
-async function rmSeek(R){const lid=PFX+'mm-'+R.kind;
+async function rmSeek(R){const lid=PFX+'mm-'+R.tag;
   while(RMQ===R&&R.live&&!R.found&&Date.now()<R.fallAt-500){
     const j=await rmTryJoin(R,lid);if(RMQ!==R||!R.live||R.found)return;
     if(j){R.found=true;NET.conns.forEach(x=>{try{x.close()}catch(e){}});NET.conns=[];NET.lobby=[];NET.host=false;NET.inLobby=false;NET.rm={kind:R.kind,host:false,t:Date.now()};
-      return rmReveal(R,j,()=>{NET.rm={kind:R.kind,host:false,t:Date.now()};joinRoom(j.code);NET.joinCode=null;rmWatch(R)})}
+      R.jn=1;return rmReveal(R,j,()=>{NET.rm={kind:R.kind,host:false,t:Date.now()};joinRoom(j.code);NET.joinCode=null;rmWatch(R)})}
     const h=await rmTryHold(R,lid);if(RMQ!==R||!R.live||R.found)return;
     if(h==='held'){R.ft=setTimeout(()=>{if(RMQ===R&&R.live&&!R.found){try{R.hold.destroy()}catch(e){}R.hold=null;rmBotGo(R)}},Math.max(300,R.fallAt-Date.now()));return}
     await new Promise(r=>setTimeout(r,250+Math.random()*450))}
@@ -179,24 +180,25 @@ async function rmSeek(R){const lid=PFX+'mm-'+R.kind;
 function rmFakeSave(o){try{const L=LV[Math.max(0,Math.min(LV.length-1,o.lv-1))],nx=LV[Math.min(LV.length-1,o.lv)],xp=Math.round(L[0]+Math.random()*Math.max(50,(nx[0]-L[0])*.9)),games=Math.round(o.lv*(5+Math.random()*9)+3),r=()=>Math.random();
   P.fakes=P.fakes||{};P.fakes[o.id]={name:o.name,avatar:o.avatar,lv:o.lv,xp,games,wins:Math.round(games*(.28+o.acc*.4)),chainBest:Math.round(3+o.lv*(.4+r()*.5)),seen:Date.now(),plays:{online:Math.round(games*(.15+r()*.3)),chain:Math.round(games*r()*.25),speed:Math.round(games*r()*.2),journey:Math.round(o.lv*r()*1.5),mil:Math.round(games*r()*.1),mix:Math.round(games*r()*.15)}};
   const keep=new Set((P.recent||[]).map(x=>x.id).concat(o.id));Object.keys(P.fakes).forEach(k=>{if(!keep.has(k))delete P.fakes[k]});save()}catch(e){}}
-function rmBotGo(R){R.found=true;const o=fakeOpp();rmFakeSave(o);rmReveal(R,o,()=>{NET.conns.forEach(x=>{try{x.close()}catch(e){}});NET.conns=[];NET.lobby=[];NET.hostConn=null;NET.host=true;NET.inLobby=true;NET.rm={kind:R.kind,host:true,ready:true,t:Date.now()};
+function rmBotGo(R){if(R.n===3){rm3Host(R);return rm3Add(R,rm3Bot())}R.found=true;const o=fakeOpp();rmFakeSave(o);rmReveal(R,o,()=>{NET.conns.forEach(x=>{try{x.close()}catch(e){}});NET.conns=[];NET.lobby=[];NET.hostConn=null;NET.host=true;NET.inLobby=true;NET.rm={kind:R.kind,host:true,ready:true,t:Date.now()};
   const vc=rmVConn(o);hostBind(vc);setTimeout(()=>{if(vc.open)hostMsg(vc,{t:'hello',name:o.name,avatar:o.avatar,id:o.id,cats:o.cats||[]})},120+Math.random()*300)})}
-function rmReveal(R,o,next){const d=R.el;if(!d||!d.isConnected)return next();const s=d.querySelector('.rmslot'),m=$('#rmmsg');clearInterval(R.ck);
+function rmReveal(R,o,next){const d=R.el;if(!d||!d.isConnected)return next();if(R.n===3){rm3Put(R,o,0);return setTimeout(()=>{if(RMQ===R)next()},900)}const s=d.querySelector('.rmslot'),m=$('#rmmsg');clearInterval(R.ck);
   if(s){s.classList.add('stop');setTimeout(()=>{s.innerHTML=`<div class="rmcard"><span class="av l">${avP(o)}</span></div>`;s.classList.add('got')},380)}
   setTimeout(()=>{const n=d.querySelector('.rmon'),l=d.querySelector('.rmol');if(n)n.textContent=o.name;if(l)l.textContent='⭐ مستوى '+o.lv;d.classList.add('found')},520);
   if(m)m.textContent='لقينا منافس! استعد 🔥';const b=d.querySelector('[data-rmx]');if(b)b.remove();
   setTimeout(()=>{if(RMQ!==R)return;next()},1900)}
-function rmMaybeBegin(){const r=NET.rm;if(!r||!r.host||r.started||!r.ready||!NET.lobby.length)return;r.started=true;rmClose();
+function rmMaybeBegin(){const r=NET.rm;if(!r||!r.host||r.started||!r.ready||NET.lobby.length<(r.n===3?2:1))return;if(r.kind==='any')r.kind=rnd(M3);r.started=true;rmClose();
   const s=P.set,kp={};['omode','catMode','rcount','time','rounds','notime','secret','gxk','chnt','wdr'].forEach(k=>kp[k]=s[k]);
   s.omode=r.kind;if(['classic','uniq','rmix','oneb'].includes(r.kind)){s.catMode='random';s.rcount=rnd([4,5,5,6]);s.time='auto';s.rounds=rnd([2,2,3,3,3,1]);s.notime=false;s.secret=false}s.chnt=false;s.wdr=rnd([1,3,3,5]);
   try{hostStart()}catch(e){console.error(e)}finally{Object.assign(s,kp);save()}}
-function rmWatch(R){let n=0;const iv=setInterval(()=>{n++;if(!['joining','clobby'].includes(SCR)||n>40){clearInterval(iv);rmClose()}},250)}
+function rmWatch(R){let n=0;const iv=setInterval(()=>{n++;try{rm3Peek(R)}catch(e){}if(!['joining','clobby'].includes(SCR)||n>(R.n===3?110:40)){clearInterval(iv);rmClose()}},250)}
 function rmClose(){const R=RMQ;if(R){R.live=false;clearInterval(R.ck);clearTimeout(R.ft);if(R.hold)try{R.hold.destroy()}catch(e){}RMQ=null;const el=R.el;if(el){el.classList.add('out');setTimeout(()=>el.remove(),260)}}}
 function rmReset(){NET.rm=null;NET.host=false;NET.inLobby=false;NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}
-function rmPick(){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover askc';
-  d.innerHTML=`<div class="card"><h3>🎲 منافس عشوائي أونلاين</h3><p class="small mute" style="margin:4px 0 10px">اختار اللعبة، وإحنا نجيبلك لاعب يواجهك دلوقتي</p>
-  <div class="rmpk">${Object.entries(MODEN).sort((a,b)=>(b[0]==='classic')-(a[0]==='classic')).map(([k,v])=>`<button type="button" class="btn g" data-rk="${k}">${v}</button>`).join('')}</div><button class="btn g w" data-rk="x" style="margin-top:10px">إلغاء</button></div>`;
-  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-rk]');if(!b)return;d.remove();if(b.dataset.rk!=='x')rmOpen(b.dataset.rk)})}
+function rmPick(){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());let n=2;const d=document.createElement('div');d.className='cover askc';
+  const draw=()=>{d.innerHTML=`<div class="card rmpc"><h3>🎲 منافس عشوائي أونلاين</h3><div class="grid2" style="margin:8px 0 6px"><button type="button" class="chip ${n===2?'on':''}" data-rn="2">👤 ضد واحد</button><button type="button" class="chip ${n===3?'on':''}" data-rn="3">👥 ثلاثية (ضد اتنين)</button></div>
+  <p class="small mute" style="margin:4px 0 10px">${n===3?'سيب اللعبة تختار، أو اختار إنت. الألعاب اللي بالدور بين اتنين مش هنا.':'اختار اللعبة، وإحنا نجيبلك لاعب يواجهك دلوقتي'}</p>
+  <div class="rmpk">${n===3?'<button type="button" class="btn y any" data-rk="any">🎲 اللعبة تختار</button>':''}${Object.entries(MODEN).filter(([k])=>n===2||M3.includes(k)).sort((a,b)=>(b[0]==='classic')-(a[0]==='classic')).map(([k,v])=>`<button type="button" class="btn g" data-rk="${k}">${v}</button>`).join('')}</div><button class="btn g w" data-rk="x" style="margin-top:10px">إلغاء</button></div>`};draw();
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const q=e.target.closest('[data-rn]');if(q){n=+q.dataset.rn;return draw()}const b=e.target.closest('[data-rk]');if(!b)return;d.remove();if(b.dataset.rk!=='x')rmOpen(b.dataset.rk,n)})}
 Object.assign(A,{pwset:k=>{if(!['auto','on','off'].includes(k))return;P.set.pw=k;save();lowfxApply();keep(settings)},rmgo:k=>rmOpen(k),rmpick:()=>rmPick()});
 
 /* ====== 🪧 هيدر موحّد لكل الصفحات ====== */

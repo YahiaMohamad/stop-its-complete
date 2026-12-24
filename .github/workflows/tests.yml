@@ -44,6 +44,8 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/voice.js
       - name: Rooms and friend challenges (invite, leave, start)
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/room.js
+      - name: Three players (friend + computer, random trio)
+        run: NODE_PATH=/tmp/pw/node_modules node tests/online/three.js
       - name: Pause game online (opponent sees it, clocks stop, withdraw after 45s)
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/pause.js
       - name: Pause vs random opponent (bot waits, leaves after a long pause)

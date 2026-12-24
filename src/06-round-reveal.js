@@ -88,15 +88,20 @@ function botNoSecret(a,L){const sc=G.secret&&G.secret[G.r];if(!sc||!a[sc.c]||!se
   const alt=wordsFor(sc.c,G.mix?G.mix[G.r][sc.c]:L).filter(w=>!secretHit(G.r,sc.c,w));if(alt.length)a[sc.c]=alt[Math.floor(Math.random()*alt.length)];else delete a[sc.c];return a}
 /* كام إجابة الكمبيوتر لحق يكتبها لحد دلوقتي */
 const botTyped=(p,el,T)=>p.sp?Math.min(p.cnt,Math.floor(el/1000/p.sp)):Math.min(p.cnt,Math.floor(el/T*1.3*p.cnt));
+let LEL=null;/* الوقت اللي خده اللاعب في دوره */
 function endTurn(why,who){
   if(!G||!G.playing)return;G.playing=false;stopTimers();
   /* لو حد داس ستوب بدري، الكمبيوتر بيتسلّم اللي لحق يكتبه بس (زي اللي كان ظاهر فوق) */
-  if(['bots','journey','mix'].includes(G.mode)&&!(G.mode==='train'||ntOn())&&G.tel!=null){const T=G.time*1000,el=why==='time'?T:G.tel;G.players.forEach((p,i)=>{if(!p.bot||(why==='remote'&&p.name===who))return;const a=G.ans[G.r][i]||{},ks=G.cats.filter(c=>c in a),n=botTyped(p,el,T);ks.slice(n).forEach(c=>delete a[c])})}G.tel=null;
+  if(['bots','journey','mix'].includes(G.mode)&&!(G.mode==='train'||ntOn())&&G.tel!=null){const T=G.time*1000,el=why==='time'?T:G.tel;G.players.forEach((p,i)=>{if(!p.bot||(why==='remote'&&p.name===who))return;const a=G.ans[G.r][i]||{},ks=G.cats.filter(c=>c in a),n=botTyped(p,el,T);ks.slice(n).forEach(c=>delete a[c])})}LEL=G.tel;G.tel=null;
   const pi=LOCM()?G.turn:G.meI;
   document.querySelectorAll('#f input').forEach(i=>{i.readOnly=true;G.ans[G.r][pi][i.dataset.cat]=i.value});
   if(why==='time')toast('خلص الوقت!');if(why==='remote')toast((who||'لاعب')+' قال: Stop! It\'s Complete');
-  if(LOCM()){if(G.turn<G.players.length-1){G.turn++;FX=setTimeout(turnIntro,1000)}else FX=setTimeout(()=>afterRound(review),900);return}
-  if(G.mode==='online'){if(NET.host){G.got[G.r].add(0);waitScreen();checkAll()}else{netSend({t:'ans',r:G.r,a:G.ans[G.r][pi]});waitScreen()}return}
+  /* كمبيوتر مع صحابك على نفس الموبايل: بيكتب في نفس الوقت اللي خده أبطأ واحد فيكم، مش كل الإجابات */
+  if(LOCM()&&G.mode==='local'){const T=G.time*1000;if(!G.turn)G.lel=0;G.lel=Math.max(G.lel||0,why==='time'?T:LEL==null?T:LEL);LEL=null;const nh=G.players.filter(p=>!p.bot).length;
+    if(G.turn<nh-1){G.turn++;FX=setTimeout(turnIntro,1000);return}
+    G.players.forEach((p,i)=>{if(!p.bot)return;const L=G.letters[G.r],a=botNoSecret(botAnswers(G.cats,L,p.acc,p.err),L);G.cats.forEach(c=>{if(a[c]&&hardQ(c,L)&&Math.random()>p.acc*.22)delete a[c]});p.cnt=Object.keys(a).length;G.cats.filter(c=>c in a).slice(botTyped(p,G.lel,T)).forEach(c=>delete a[c]);G.ans[G.r][i]=a})}
+  if(LOCM()){if(G.turn<G.players.length-1&&!G.players[G.turn+1].bot){G.turn++;FX=setTimeout(turnIntro,1000)}else FX=setTimeout(()=>afterRound(review),900);return}
+  if(G.mode==='online'){if(NET.host){G.got[G.r].add(0);if(G.nt){clearTimeout(NET.dl);NET.dl=setTimeout(finishOnlineRound,15000)}waitScreen();checkAll()}else{netSend({t:'ans',r:G.r,a:G.ans[G.r][pi]});waitScreen()}return}
   FX=setTimeout(()=>afterRound(review),why==='remote'?1400:900);
 }
 function waitScreen(){
@@ -133,6 +138,7 @@ function score(r){
       if(o===false&&v.s==='ok')v={...v,s:'no',why:'رفضها اللاعبين',note:''};
       if(v.s!=='ok'&&catOf(c).d&&!wordsFor(c,LL).length&&o!==false)v={s:'ok',free:true,k:'__free'+i,note:'🎁 السؤال ده ملهوش إجابة نموذجية، خدت الدرجة'};
       const hq=catOf(c).d&&hardQ(c,LL);if(hq&&v.s==='ok'&&!v.free)v={...v,hard:true};else if(hq&&v.s!=='ok'&&o!==false)v={...v,s:'ok',mercy:true,k:'__hm'+i,note:'سؤال صعب ومحدش يعرفه بسهولة، فخدت 5 تشجيع بدل صفر'+(v.obj&&G.ans[r][i][c]?' · ولو متأكد من إجابتك اعترض وتتحسبلك كاملة':'')};
+      /* اللي خرج من الماتش مياخدش نقط تشجيع على خانات فاضية */if(p.left&&!String(G.ans[r][i][c]||'').trim())v={s:'empty',why:'',note:''};
       res[i][c]=v;if(v.s==='ok')cnt[v.k]=(cnt[v.k]||0)+1});
     G.players.forEach((p,i)=>{const v=res[i][c];v.pts=v.mercy?5:v.s==='ok'?(G.players.length>1&&cnt[v.k]>1?(G.uniq?0:(v.hard?10:5)):(v.hard?15:10)):0;if(v.hard&&v.pts)v.note=(v.note?v.note+' · ':'')+'🧩 سؤال صعب وعرفته! +'+(v.pts-(cnt[v.k]>1?5:10));if(G.shield&&G.shield[r]&&i===G.meI&&v.s==='ok')v.pts=10;if(v.s==='ok'&&secretHit(r,c,G.ans[r][i][c])){v.pts+=50;v.note='🤫 الكلمة السرية! +50'}if(G.dbl&&G.dbl[r]&&i===G.meI)v.pts*=2;v.shared=v.s==='ok'&&cnt[v.k]>1})}
   G.res[r]=res;return res;

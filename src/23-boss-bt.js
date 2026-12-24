@@ -94,10 +94,10 @@ async function btHost(){if(!await btReady())return;const p=BTP();
 function btLobby(){const s=P.set,k=MODEN[s.omode]?s.omode:'classic',mx=btMax(),n=NET.lobby.length+1,duo=BTDUO.includes(k);
   show(`<div class="bthero sm"><span class="btbig s">${BTSVG}<i></i><i></i><i></i></span><div class="btht"><h2>غرفة بلوتوث</h2><small>اسم موبايلك: <b>${esc(BT.name||'موبايلك')}</b></small></div></div>
   <div class="card"><p class="small mute" style="margin-top:0">صحابك يفتحوا اللعبة ← 📶 بلوتوث ← «ادخل غرفة» ويختاروا <b>«${esc(BT.name||'موبايلك')}»</b></p>
-   <h3 style="margin-bottom:8px">اللاعبين (${n}/${mx})</h3><ul class="lb btlb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.slice(0,mx-1).map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b><span class="btok">${BTSVG}</span></li>`).join('')}${Array.from({length:Math.max(0,mx-n)},()=>`<li class="btempty"><span class="av s">⏳</span><b style="flex:1">مستني لاعب…</b></li>`).join('')}</ul>
+   <h3 style="margin-bottom:8px">اللاعبين (${n}/${mx})</h3><ul class="lb btlb"><li>${avHTML(P,'s')}<b style="flex:1">${esc(P.name)}</b><span class="badge">المضيف</span></li>${NET.lobby.slice(0,mx-1).map(p=>`<li><span class="av s">${avP(p)}</span><b style="flex:1">${esc(p.name)}</b>${p.bt?`<span class="badge">${DIFF[p.bt][0]}</span>`:`<span class="btok">${BTSVG}</span>`}</li>`).join('')}${Array.from({length:Math.max(0,mx-n)},()=>`<li class="btempty"><span class="av s">⏳</span><b style="flex:1">مستني لاعب…</b></li>`).join('')}</ul>
    ${duo&&NET.lobby.length>1?'<p class="small" style="color:var(--red)">اللعبة دي لاعبين بس، أول واحد دخل هو اللي هيلعب.</p>':''}</div>
-  ${roomSetHTML()}
-  <div class="grid2"><button class="btn y" data-act="hoststart" ${NET.lobby.length?'':'disabled'}>ابدأ</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');roomPush()}
+  ${thirdCard()}${roomSetHTML()}
+  <div class="grid2"><button class="btn y" data-act="hoststart" ${thHuman()&&!(room3Bad()&&thBot())?'':'disabled'}>ابدأ</button><button class="btn g" data-act="leave">قفل الغرفة</button></div>`,'lobby');roomPush()}
 async function btJoin(){if(!await btReady())return;const p=BTP();BT.found={};BT.scanning=true;btScanDraw();
   try{const r=await p.scan();(r.paired||[]).forEach(d=>{if(d&&d.addr&&!BT.found[d.addr])BT.found[d.addr]=Object.assign({t:0},d)});if(r.ok===false)BT.scanning=false}catch(e){BT.scanning=false}
   if(SCR==='btscan')btScanDraw();clearTimeout(BT.st);BT.st=setTimeout(()=>{if(BT.scanning){BT.scanning=false;if(SCR==='btscan')btScanDraw()}},16000)}
