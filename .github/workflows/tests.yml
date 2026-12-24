@@ -26,6 +26,10 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/online/run.js
       - name: Reported bugs (millionaire pause, notebook source, real leaderboard)
         run: NODE_PATH=/tmp/pw/node_modules node tests/flows.js
+      - name: Live Wikipedia pictures (report only)
+        continue-on-error: true
+        timeout-minutes: 4
+        run: NODE_PATH=/tmp/pw/node_modules node tests/livewiki.js
       - name: No freeze (midnight + exit confirm)
         run: NODE_PATH=/tmp/pw/node_modules node tests/nofreeze.js
       - name: Sudden scroll / keyboard jumps on every question (scrollaudit)

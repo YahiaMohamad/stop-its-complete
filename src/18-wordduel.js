@@ -26,11 +26,11 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===9?x:null}
-function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===9)return P.winfo[k];
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===10?x:null}
+function wiCard(w,c){if(wiPerson(c))return wiPersonCard(w,c);const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(wiPlain(x.t)):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
+async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===10)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=9;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=10;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -69,6 +69,7 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
       /* لسه مفيش: صورة نفس الصفحة من ويكيبيديا الإنجليزي (صفحات عربي كتير ملهاش صورة بس الإنجليزي ليها) */
       if(!best.img&&best.tt)try{const j=await wiki('action=query&prop=langlinks&lllang=en&titles='+encodeURIComponent(best.tt),5000,best.host);const ll=Object.values((j.query||{}).pages||{})[0];const en=ll&&ll.langlinks&&ll.langlinks[0]&&ll.langlinks[0]['*'];
         if(en){const j2=await wiki('action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=360&titles='+encodeURIComponent(en),5000,'en.wikipedia.org');const pg=Object.values((j2.query||{}).pages||{})[0];if(pg&&pg.thumbnail)best.img=pg.thumbnail.source}}catch(e){}}
+    if(best&&best.tt&&WIEAT[d])best.img=await Promise.race([wiBetterImg(d,best.img,best.tt,best.host),new Promise(z=>setTimeout(()=>z(best.img),9000))]);
     return best})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr&&!nameCat?2500:9000))]);
   /* صورة الشيء من ويكيبيديا (يمامة، بشملة…) لو لقينا صفحته. ويكيبيديا بقت بترجّع الصور من thumb.wikimedia.org مش upload بس، وده كان مخلّي كل الصور تترفض. مش للأسامي (صورة أي حد اسمه كده تبقى غلط) */
@@ -78,10 +79,10 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
     return keepIt(r)}
   return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
-async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
+async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiPerson(c)){el.innerHTML=wiPersonCard(w,c);return}if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
   /* مفيش معلومة خالص: منسيبش المكان فاضي، نكتب على الأقل الكلمة من أنهي خانة */
   if(!r){e2.innerHTML=`<div class="wic in"><div class="wih">💡 «${esc(w)}»</div><div class="wib">${esc(w)} من خانة «${esc(catOf(c).name||'')}». ملقيناش معلومة زيادة عنها دلوقتي.</div></div>`;return}
-  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" hidden data-src="${esc(r.img)}" alt="${esc(w)}">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`;wiImgScan()}
+  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" hidden data-src="${esc(r.img)}" alt="${esc(w)}">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(wiPlain(r.t))}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`;wiImgScan()}
 const WIF=new Set();
 /* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
 {const _d=wdDraw;wdDraw=function(f){const r=_d.apply(this,arguments);try{if(WD&&$('#wdinfo .wic.wait'))wiLoad(WD.w,WD.c,'#wdinfo')}catch(e){}return r}}

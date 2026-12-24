@@ -172,8 +172,21 @@ const kk=await ev(`(async()=>{const ow=wiki,oa=aiAsk;wiki=async(q,ms,host)=>{if(
 log(!/ممثلة/.test(kk),'معلومة «كوكا» اللاعب: صفحة الممثلة اترفضت',kk);
 /* 36 صورة المعلومة من أول مرة (مش من الكاش): wiLoad بيجيب المعلومة وبيعرض الصورة فعلًا */
 await p.route('**/thumb.wikimedia.org/**',r=>r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==','base64')}));
-await ev(`(()=>{window.__owi=wordInfo;wordInfo=async()=>({t:'البطيخ نبات من الفصيلة القرعية وثمرته حلوة.',s:'ويكيبيديا',img:'https://thumb.wikimedia.org/x/w.png',v:9});const d=document.createElement('div');d.id='wif';d.innerHTML='<div class="wic wait"></div>';document.body.appendChild(d);delete (P.winfo||{})['fruit|'+key('بطيخ')];wiLoad('بطيخ','fruit','#wif')})()`);
+await ev(`(()=>{window.__owi=wordInfo;wordInfo=async()=>({t:'البطيخ نبات من الفصيلة القرعية وثمرته حلوة.',s:'ويكيبيديا',img:'https://thumb.wikimedia.org/x/w.png',v:10});const d=document.createElement('div');d.id='wif';d.innerHTML='<div class="wic wait"></div>';document.body.appendChild(d);delete (P.winfo||{})['fruit|'+key('بطيخ')];wiLoad('بطيخ','fruit','#wif')})()`);
 await p.waitForTimeout(1200);
 log(await ev("(()=>{const i=document.querySelector('#wif img.wiimg');const ok=!!i&&!i.hidden&&/^blob:/.test(i.src);wordInfo=window.__owi;document.getElementById('wif').remove();return ok})()"),'صورة المعلومة ظهرت من أول مرة (من غير كاش)');
+/* 37 معلومة الكلمة: الأسامي من غير بحث، ومن غير تشكيل، والتمرة مش الشجرة، وتونة مش تونا */
+const nm=await ev(`(async()=>{let q=0;const ow=wiki,oa=aiAsk;wiki=async()=>{q++;return{}};aiAsk=async()=>{q++;return''};try{const d=document.createElement('div');d.id='wnm';d.innerHTML=wiCard('تامر','boy');document.body.appendChild(d);await wiLoad('تامر','boy','#wnm');const t=d.textContent;await wordInfo('تامر','boy');d.remove();return q+'|'+t+'|'+wiCard('نورا','girl').replace(/<[^>]+>/g,'')}finally{wiki=ow;aiAsk=oa}})()`);
+log(/^0\|.*اسم مذكر.*\|.*اسم مؤنث/.test(nm),'أسامي الولاد والبنات من غير أي بحث',nm);
+log(await ev("wiPlain('اللِّتْشِيَّة أو أنَنَاس')")==='اللتشية أو أنناس','المعلومة من غير تشكيل');
+const lt=await ev(`(async()=>{const ow=wiki,oa=aiAsk,U='https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/';aiAsk=async()=>null;
+  wiki=async(q,ms,host)=>{host=host||'ar.wikipedia.org';if(/wikidata/.test(host))return{search:[]};
+    if(host==='ar.wikipedia.org'&&/langlinks/.test(q))return{query:{pages:{1:{langlinks:[{'*':'Lychee'}]}}}};
+    if(host==='ar.wikipedia.org'&&/titles=/.test(q))return{query:{pages:{1:{title:'ليتشي',extract:'اللِّتْشِيَّة أو الليتشي فاكهة استوائية حلوة المذاق.',thumbnail:{source:U+'Lychee_tree.jpg/360px-Lychee_tree.jpg'}}}}};
+    if(host==='en.wikipedia.org'&&/generator=images/.test(q))return{query:{pages:{1:{title:'File:Lychee flowers.jpg',imageinfo:[{thumburl:U+'f.jpg'}]},2:{title:'File:Litchi chinensis fruits.JPG',imageinfo:[{thumburl:U+'Litchi_chinensis_fruits.JPG/360px-Litchi_chinensis_fruits.JPG'}]}}}};
+    if(host==='en.wikipedia.org')return{query:{pages:{1:{thumbnail:{source:U+'Lychee_plant_leaves.jpg/360px-x.jpg'}}}}};return{query:{pages:{}}}};
+  delete (P.winfo||{})['fruit|'+key('ليتشي')];try{return (await wordInfo('ليتشي','fruit')).img}finally{wiki=ow;aiAsk=oa}})()`);
+log(/Litchi_chinensis_fruits/.test(lt),'الليتشي: صورة التمرة مش الشجرة',lt);
+log(await ev("!wdPool().fish.some(x=>x[0]==='تونا')&&wdPool().fish.some(x=>x[0]==='تونة')&&validate('fish','تونا','ت').s==='ok'"),'تونة هي المكتوبة، و«تونا» لسه بتتقبل إجابة',await ev("JSON.stringify(validate('fish','تونا','ت'))"));
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

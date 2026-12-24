@@ -89,8 +89,11 @@ setTimeout(()=>{try{if(P.lrnFix>=1)return;const bad=new Set();['nick','excuse','
   for(const id in (P.web||{})){const [d,k]=id.split(':');if(k&&bad.has(k)&&!['nick','excuse','nerve','embar','wake','need','bored'].includes(d)&&!(IDX[d]&&IDX[d].has(k)))delete P.web[id]}P.lrnFix=1;save()}catch(e){}},3000);
 function fzTok(a,w){const ta=norm(a).split(' ').filter(Boolean),tw=norm(w).split(' ').filter(Boolean);if(ta.length<2&&tw.length<2)return true;if(ta.length!==tw.length)return false;
   let diff=0;for(let i=0;i<ta.length;i++){const x=key(ta[i]),y=key(tw[i]);if(x===y)continue;diff++;if(y.length<4||lev(x,y)>1)return false}return diff<=1}
+/* إملاء شائع غلط: بيتقبل ويتكتب بالصح */
+const SPFIX={'تونا':'تونة','التونا':'التونة'};
 function validate(cid,ans,L){
   let a=String(ans||'').trim();
+  if(SPFIX[a])a=SPFIX[a];
   if(!a)return{s:'empty'};
   /* كلمة الصنف نفسها متتحسبش: «فاكهة موز» = «موز»، «لعبة الكراسي» = «الكراسي»، «سمك بلطي» = «بلطي».
      إلا لو الاسم كله اسم حقيقي في القاموس (فاكهة النجمة، سمك موسى) فبيتحسب بحرفه هو كمان */

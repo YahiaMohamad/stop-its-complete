@@ -2337,8 +2337,11 @@ setTimeout(()=>{try{if(P.lrnFix>=1)return;const bad=new Set();['nick','excuse','
   for(const id in (P.web||{})){const [d,k]=id.split(':');if(k&&bad.has(k)&&!['nick','excuse','nerve','embar','wake','need','bored'].includes(d)&&!(IDX[d]&&IDX[d].has(k)))delete P.web[id]}P.lrnFix=1;save()}catch(e){}},3000);
 function fzTok(a,w){const ta=norm(a).split(' ').filter(Boolean),tw=norm(w).split(' ').filter(Boolean);if(ta.length<2&&tw.length<2)return true;if(ta.length!==tw.length)return false;
   let diff=0;for(let i=0;i<ta.length;i++){const x=key(ta[i]),y=key(tw[i]);if(x===y)continue;diff++;if(y.length<4||lev(x,y)>1)return false}return diff<=1}
+/* إملاء شائع غلط: بيتقبل ويتكتب بالصح */
+const SPFIX={'تونا':'تونة','التونا':'التونة'};
 function validate(cid,ans,L){
   let a=String(ans||'').trim();
+  if(SPFIX[a])a=SPFIX[a];
   if(!a)return{s:'empty'};
   /* كلمة الصنف نفسها متتحسبش: «فاكهة موز» = «موز»، «لعبة الكراسي» = «الكراسي»، «سمك بلطي» = «بلطي».
      إلا لو الاسم كله اسم حقيقي في القاموس (فاكهة النجمة، سمك موسى) فبيتحسب بحرفه هو كمان */
@@ -6800,11 +6803,11 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===9?x:null}
-function wiCard(w,c){const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(x.t):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
-async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===9)return P.winfo[k];
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===10?x:null}
+function wiCard(w,c){if(wiPerson(c))return wiPersonCard(w,c);const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(wiPlain(x.t)):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
+async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===10)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=9;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=10;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -6843,6 +6846,7 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
       /* لسه مفيش: صورة نفس الصفحة من ويكيبيديا الإنجليزي (صفحات عربي كتير ملهاش صورة بس الإنجليزي ليها) */
       if(!best.img&&best.tt)try{const j=await wiki('action=query&prop=langlinks&lllang=en&titles='+encodeURIComponent(best.tt),5000,best.host);const ll=Object.values((j.query||{}).pages||{})[0];const en=ll&&ll.langlinks&&ll.langlinks[0]&&ll.langlinks[0]['*'];
         if(en){const j2=await wiki('action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=360&titles='+encodeURIComponent(en),5000,'en.wikipedia.org');const pg=Object.values((j2.query||{}).pages||{})[0];if(pg&&pg.thumbnail)best.img=pg.thumbnail.source}}catch(e){}}
+    if(best&&best.tt&&WIEAT[d])best.img=await Promise.race([wiBetterImg(d,best.img,best.tt,best.host),new Promise(z=>setTimeout(()=>z(best.img),9000))]);
     return best})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr&&!nameCat?2500:9000))]);
   /* صورة الشيء من ويكيبيديا (يمامة، بشملة…) لو لقينا صفحته. ويكيبيديا بقت بترجّع الصور من thumb.wikimedia.org مش upload بس، وده كان مخلّي كل الصور تترفض. مش للأسامي (صورة أي حد اسمه كده تبقى غلط) */
@@ -6852,10 +6856,10 @@ async function wordInfo(w,c){const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo
     return keepIt(r)}
   return null}
 function wiTrim(){const ks=Object.keys(P.winfo||{});if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete P.winfo[k])}
-async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
+async function wiLoad(w,c,sel){const el=$(sel);if(!el)return;if(wiPerson(c)){el.innerHTML=wiPersonCard(w,c);return}if(wiGet(w,c))return;const fk=c+'|'+w;if(WIF.has(fk))return;WIF.add(fk);let r;try{r=await wordInfo(w,c);/* النت وقع أو المصدر اتأخر: نحاول تاني مرة */if(!r&&$(sel)){await new Promise(z=>setTimeout(z,2500));r=await wordInfo(w,c)}}catch(e){}finally{WIF.delete(fk)}const e2=$(sel);if(!e2)return;
   /* مفيش معلومة خالص: منسيبش المكان فاضي، نكتب على الأقل الكلمة من أنهي خانة */
   if(!r){e2.innerHTML=`<div class="wic in"><div class="wih">💡 «${esc(w)}»</div><div class="wib">${esc(w)} من خانة «${esc(catOf(c).name||'')}». ملقيناش معلومة زيادة عنها دلوقتي.</div></div>`;return}
-  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" hidden data-src="${esc(r.img)}" alt="${esc(w)}">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(r.t)}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`;wiImgScan()}
+  e2.innerHTML=`<div class="wic in">${r.img?`<img class="wiimg" hidden data-src="${esc(r.img)}" alt="${esc(w)}">`:''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${esc(wiPlain(r.t))}</div>${r.s?`<small class="wis">📚 ${esc(r.s)}</small>`:''}</div>`;wiImgScan()}
 const WIF=new Set();
 /* أي مرة لوحة حزّر فزّر بتترسم ومعاها نتيجة الجولة (في كل جولة، مش آخر جولة بس، وعند الاتنين في المبارزة): نجيب المعلومة عن الكلمة */
 {const _d=wdDraw;wdDraw=function(f){const r=_d.apply(this,arguments);try{if(WD&&$('#wdinfo .wic.wait'))wiLoad(WD.w,WD.c,'#wdinfo')}catch(e){}return r}}
@@ -7126,6 +7130,31 @@ function wdHintApply(g,p){const A=WD.ans.map(wdEq);p=(Array.isArray(p)?p:[p]).fi
   g.forEach((x,i)=>{if(r[i]==='p'){if(!WD.keys[x]||WD.keys[x]==='r')WD.keys[x]='p'}else if(r[i]==='r'&&!WD.keys[x])WD.keys[x]='r'});wdDraw();WD.just=-1;
   const ps=g.filter((_,i)=>r[i]==='p');toast('🟪 الكمبيوتر كتب «'+g.join('')+'»: '+(ps.length>1?'الحرفين «'+ps.join('» و«')+'» موجودين في الكلمة، بس مكانهم مش معروف':'حرف «'+ps[0]+'» موجود في الكلمة، بس مكانه مش معروف')+(r.includes('n')?' (والرمادي ملوش تلميح)':''))}
 function wdHint(){if(!wdHintOk())return;const h=wdHintWord();if(!h){WD.hinted=1;wdDraw();return toast('مفيش تلميح مناسب للكلمة دي')}if(WDD&&WDD.online)gxSend({t:'wdhint',g:h.g,p:h.p});wdHintApply(h.g,h.p)}
+/* ===== 🖼 معلومة حزّر فزّر: أسامي الناس، والتشكيل، والصورة المعبّرة ===== */
+/* أسامي الولاد والبنات: من غير أي بحث. «تامر» مرة جاب إنه «جنس نباتات بقولية». (اللاعيبة بيتبحث عنهم عادي) */
+const WINAME={boy:['👦','اسم مذكر'],girl:['👧','اسم مؤنث'],nick:['🏷️','لقب']};
+const wiPerson=c=>{const d=(catOf(c)||{}).d||c;return WINAME[d]||WINAME[c]||null};
+const wiPersonCard=(w,c)=>{const n=wiPerson(c);return`<div class="wic winame"><div class="wih">${n[0]} «${esc(w)}»</div><div class="wib">${n[1]}</div></div>`};
+/* من غير تشكيل: «اللِّتْشِيَّة» ← «اللتشية». بنشيله وقت العرض، فالمعلومات القديمة المحفوظة كمان بتتنضف */
+const wiPlain=t=>String(t||'').normalize('NFC').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED\u0640]/g,'');
+/* الأكل والزرع: صفحة ويكيبيديا ساعات صورتها الشجرة من بعيد، وإحنا عايزين التمرة نفسها من قريب.
+   بنحكم من اسم ملف الصورة (ويكيميديا بتسمّي الملفات بوصفها)، ولو طلعت شجرة أو خريطة بندوّر على واحدة أحسن */
+const WIEAT={fruit:'fruit',veg:'vegetable',juice:'fruit',grain:'seeds',spice:'spice'};
+const WIBAD=/(tree|trees|orchard|plantation|forest|garden|flower|flowers|blossom|bloom|inflorescence|leaf|leaves|foliage|bark|trunk|seedling|sapling|bush|shrub|field|habitus|habitat|map|distribution|range|locator|logo|flag|diagram|chart|graph|production|illustration|drawing|painting|koehler|köhler|blanco|botanical|herbarium|stamp|icon|symbol)/i;
+const WIGOOD=/(fruit|fruits|peeled|cut|slice|sliced|half|halves|cross.?section|section|whole|ripe|close.?up|macro|isolated|white background|seeds|berries|bowl|basket|market|vegetable|vegetables|bulb|pods?|roots?)/i;
+const wiFile=u=>{try{const p=String(u).split('?')[0].split('/');let f=p.pop();if(p.includes('thumb'))f=p.pop()||f;return decodeURIComponent(f).replace(/_/g,' ')}catch(e){return''}};
+const wiScore=f=>/\.(svg|gif|ogg|webm|pdf|tiff?)$/i.test(f)?-9:(WIBAD.test(f)?-3:0)+(WIGOOD.test(f)?2:0);
+async function wiBetterImg(d,cur,tt,host){const kind=WIEAT[d];if(!kind||!tt)return cur;const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
+  try{let en=tt;if(host!=='en.wikipedia.org'){const j=await wiki('action=query&redirects=1&prop=langlinks&lllang=en&titles='+encodeURIComponent(tt),4000,host);const p=Object.values((j.query||{}).pages||{})[0];en=p&&p.langlinks&&p.langlinks[0]&&p.langlinks[0]['*'];if(!en)return cur}
+    const best=(q,min)=>{const L=Object.values(((q||{}).query||{}).pages||{}).map(x=>({i:x.index||0,f:String(x.title||'').replace(/^[^:]*:/,''),u:x.imageinfo&&x.imageinfo[0]&&x.imageinfo[0].thumburl})).filter(x=>x.u&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x.u)).map(x=>Object.assign(x,{s:wiScore(x.f)})).filter(x=>x.s>=min).sort((a,b)=>b.s-a.s||a.i-b.i);return L[0]};
+    /* ١) الصورة الرئيسية في الإنجليزي ٢) باقي صور نفس الصفحة ٣) بحث في مخزن صور ويكيميديا باسم الشيء */
+    const ii='&prop=imageinfo&iiprop=url&iiurlwidth=360';
+    const [m,pgs]=await Promise.all([wiki('action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=360&titles='+encodeURIComponent(en),4500,'en.wikipedia.org').catch(()=>({})),wiki('action=query&redirects=1&generator=images&gimlimit=50&titles='+encodeURIComponent(en)+ii,4500,'en.wikipedia.org').catch(()=>({}))]);
+    const mp=Object.values((m.query||{}).pages||{})[0],mu=mp&&mp.thumbnail&&mp.thumbnail.source;
+    if(mu&&wiScore(wiFile(mu))>=2)return mu;
+    const a=best(pgs,2);if(a)return a.u;
+    const c=best(await wiki('action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch='+encodeURIComponent('"'+en.replace(/\s*\(.*\)$/,'')+'" '+kind)+ii,4500,'commons.wikimedia.org'),2);if(c)return c.u;
+    return mu&&wiScore(wiFile(mu))>cs?mu:cur}catch(e){return cur}}
 const MARAM={id:'marathon',ic:'🏃',n:'ماراثون الخانة',rules:['لعبة بخانة واحدة مفاجأة طول الماتش، وكل سؤال بحرف جديد.','⚡ سؤال ورا سؤال: 10 أسئلة، وأول واحد يجاوب صح ياخد النقطة.','📋 لوحة الماراثون: 8 خانات من نفس النوع مرصوصين تحت بعض، كل واحدة بحرف، وأول واحد يخلّص ويدوس «اتوبيس كومبليت» يوقّف الباقيين.','بتتلعب ضد الكمبيوتر، وأونلاين مع صاحبك أو منافس عشوائي، وبلوتوث.','في 🎓 التدريب تقدر تختار الخانة والحروف بنفسك وتتمرن لوحدك.'],
  vars:[{n:'🏃 ماراثون الخانة',steps:[['الخانة','كل ماتش خانة مفاجأة زي «أسماك» أو «ماركات».',TXC(['🐟 أسماك'])],['الحروف','كل سؤال أو كل سطر بحرف مختلف.',TXC(['ب','ق','م','ش'])],['الفوز','الأسرع ياخد النقطة، أو اللي يخلّص اللوحة الأول.',TXC(['🏆'])]]}]};
 const VOICEM={id:'voice',ic:'🎤',n:'الكتابة بالصوت',rules:['في أول أي لعبة فيها خانات هتلاقي زرار «🎤 فعّل الكتابة بالصوت».','فعّله مرة واحدة، وبعدها أي خانة تدوس عليها المايك بيسمع فيها على طول.','لو دوست على خانة تانية المايك بينقل لها لوحده.','تقدر تقفله في أي وقت من نفس الزرار، أو تخفي الزرار من الإعدادات.'],vars:[{n:'🎤 الكتابة بالصوت',steps:[['فعّل','دوس على زرار 🎤 في أول اللعبة.',TXC(['🎤 فعّل الكتابة بالصوت'])],['اتكلم','دوس على الخانة وقول الكلمة.',TXC(['🎤 … قطة'])]]}]};
