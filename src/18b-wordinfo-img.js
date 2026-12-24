@@ -14,7 +14,7 @@ const wiFile=u=>{try{const p=String(u).split('?')[0].split('/');let f=p.pop();if
 /* بذور: كويسة للعطارة والحبوب بس. الخيار والبقدونس كانت صورتهم بذور */
 let WISEED=false;
 const wiScore=f=>/seeds?\b/i.test(f)?(WISEED?2:-3):/\.(svg|gif|ogg|webm|pdf|tiff?)$/i.test(f)?-9:(WIBAD.test(f)?-3:0)+(WIGOOD.test(f)?2:0);
-const WIEN={'مانجو':'Mango','مانجا':'Mango','منجا':'Mango','جوافة':'Guava'};
+const WIEN={'مانجو':'Mango','مانجا':'Mango','منجا':'Mango','جوافة':'Guava','بطيخ':'Watermelon','بطيخة':'Watermelon','شمام':'Cantaloupe'};
 async function wiBetterImg(d,cur,tt,host,en0,la){const kind=WIEAT[d];if(!kind||!tt)return cur;WISEED=d==='grain'||d==='spice';const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
   try{let en=en0||tt;if(!en0&&host!=='en.wikipedia.org'){const j=await wiki('action=query&redirects=1&prop=langlinks&lllang=en&titles='+encodeURIComponent(tt),4000,host);const p=Object.values((j.query||{}).pages||{})[0];en=p&&p.langlinks&&p.langlinks[0]&&p.langlinks[0]['*'];if(!en)return cur}
     /* اسم الملف لازم فيه اسم الشيء نفسه: البطيخ جاله صورة «شمام مقرن» لأنها كانت في نفس الصفحة */
