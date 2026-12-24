@@ -15,7 +15,7 @@ const SCREENS=[['home','home()'],['play','playHub()'],['pals','pals()'],['shop',
        /* استثناءات مقصودة: علامة (بادج) راكبة على الركن، أو قايمة بتتسحب بالعرض */
        if(cs.position==='absolute'&&/dot|badge|bdg|cnt/.test(String(el.className)))return;{let q=el.parentElement,sc=false;while(q&&q!==document.body){const c2=getComputedStyle(q);if(/auto|scroll/.test(c2.overflowX)&&q.scrollWidth>q.clientWidth+2){sc=true;break}q=q.parentElement}if(sc)return}/* قايمة بتتسكرول لوحدها جوه الكارت، وزرار الإلغاء ثابت تحتها */if(el.closest('.rmpc .rmpk')&&el.scrollHeight<=el.clientHeight+2&&el.scrollWidth<=el.clientWidth+2)return;const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
        // الكلام نفسه أعرض من مكانه
-       const rg=document.createRange();rg.selectNodeContents(el);const tr=rg.getBoundingClientRect();
+       const rg=document.createRange();rg.selectNodeContents(el);/* كلام بيتقصّ بـ«…» قصدًا: المهم مكان الخانة نفسها مش طول الكلام الأصلي */const tr=(cs.textOverflow==='ellipsis'&&cs.overflowX==='hidden'?el:rg).getBoundingClientRect();
        const box=el.parentElement&&el.parentElement.closest(BOX)||el.closest(BOX);if(!box||box===el&&!el.parentElement)return;const br=(box===el?box:box).getBoundingClientRect();
        const out=Math.max(br.left-tr.left,tr.right-br.right,br.top-tr.top,tr.bottom-br.bottom);
        const ov=(cs.overflow==='hidden'||cs.textOverflow==='ellipsis')?0:Math.max(0,el.scrollWidth-el.clientWidth);

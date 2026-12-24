@@ -15,10 +15,10 @@ const wiFile=u=>{try{const p=String(u).split('?')[0].split('/');let f=p.pop();if
 let WISEED=false;
 const wiScore=f=>/seeds?\b/i.test(f)?(WISEED?2:-3):/\.(svg|gif|ogg|webm|pdf|tiff?)$/i.test(f)?-9:(WIBAD.test(f)?-3:0)+(WIGOOD.test(f)?2:0);
 const WIEN={'مانجو':'Mango','مانجا':'Mango','منجا':'Mango','جوافة':'Guava'};
-async function wiBetterImg(d,cur,tt,host,en0){const kind=WIEAT[d];if(!kind||!tt)return cur;WISEED=d==='grain'||d==='spice';const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
+async function wiBetterImg(d,cur,tt,host,en0,la){const kind=WIEAT[d];if(!kind||!tt)return cur;WISEED=d==='grain'||d==='spice';const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
   try{let en=en0||tt;if(!en0&&host!=='en.wikipedia.org'){const j=await wiki('action=query&redirects=1&prop=langlinks&lllang=en&titles='+encodeURIComponent(tt),4000,host);const p=Object.values((j.query||{}).pages||{})[0];en=p&&p.langlinks&&p.langlinks[0]&&p.langlinks[0]['*'];if(!en)return cur}
     /* اسم الملف لازم فيه اسم الشيء نفسه: البطيخ جاله صورة «شمام مقرن» لأنها كانت في نفس الصفحة */
-    const nk=en.toLowerCase().replace(/\s*\(.*\)$/,'').split(/[^a-z]+/).filter(t=>t.length>2).map(t=>t.replace(/(es|s|y)$/,'')),rel=f=>nk.some(t=>f.toLowerCase().includes(t));
+    const nk=en.toLowerCase().replace(/\s*\(.*\)$/,'').split(/[^a-z]+/).filter(t=>t.length>2).map(t=>t.replace(/(es|s|y)$/,'')),l2=String(la||'').toLowerCase(),rel=f=>{f=f.toLowerCase();return nk.some(t=>f.includes(t))||(l2&&f.includes(l2))||(nk.includes('lychee')&&f.includes('litchi'))};
     const best=(q,min)=>{const L=Object.values(((q||{}).query||{}).pages||{}).map(x=>({i:x.index||0,f:String(x.title||'').replace(/^[^:]*:/,''),u:x.imageinfo&&x.imageinfo[0]&&x.imageinfo[0].thumburl})).filter(x=>x.u&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x.u)).map(x=>Object.assign(x,{s:wiScore(x.f)})).filter(x=>x.s>=min&&rel(x.f)).sort((a,b)=>b.s-a.s||a.i-b.i);return L[0]};
     /* ١) الصورة الرئيسية في الإنجليزي ٢) باقي صور نفس الصفحة ٣) بحث في مخزن صور ويكيميديا باسم الشيء */
     const ii='&prop=imageinfo&iiprop=url&iiurlwidth=360';

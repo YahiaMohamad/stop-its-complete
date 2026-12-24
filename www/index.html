@@ -6885,9 +6885,9 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
       /* لو العنوان نفسه بيقول نوعه (سموحة (نادي)) يبقى صفحة واحدة مش توضيح */
       if(DIS.test(norm(pg.extract.slice(0,220)))||(String(pg.extract).replace(/\([^)]*\)/g,'').match(/:/g)||[]).length>=3)return segOf(pg.extract);return pg}).filter(Boolean).sort((x,y)=>!!y.title-!!x.title);/* صفحة الشيء نفسه قبل صفحة المعاني */
     /* الأماكن: لازم الصفحة تتكلم عن مكان فعلًا (واسط المدينة مش «الواسط» عمود الخيمة) */
-    const good=ps.find(pg=>(WITT[bare]||[]).includes(pg.title))||ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;const t=tidy(good.extract);return t?{t,img:good.thumbnail&&good.thumbnail.source||'',tt:good.title||''}:null};
+    const good=ps.find(pg=>(WITT[bare]||[]).includes(pg.title))||ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;const t=tidy(good.extract);return t?{t,img:good.thumbnail&&good.thumbnail.source||'',tt:good.title||'',la:(String(good.extract).match(/([A-Z][a-z]{2,} [a-z]{3,})/)||[])[1]||''}:null};
   const wkP=(async()=>{
-    const tries=[['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']].map(([host,src])=>wiki('action=query&redirects=1&prop=extracts|pageimages&piprop=thumbnail&pithumbsize=360&pilimit=10&exintro=1&explaintext=1&exchars=700&exlimit=10&titles='+encodeURIComponent(vars.join('|')),7000,host).then(j=>{const r=pick(j.query);return r?{t:r.t,img:r.img,tt:r.tt,host:host||'ar.wikipedia.org',s:src}:null}).catch(()=>null));
+    const tries=[['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']].map(([host,src])=>wiki('action=query&redirects=1&prop=extracts|pageimages&piprop=thumbnail&pithumbsize=360&pilimit=10&exintro=1&explaintext=1&exchars=700&exlimit=10&titles='+encodeURIComponent(vars.join('|')),7000,host).then(j=>{const r=pick(j.query);return r?{t:r.t,img:r.img,tt:r.tt,la:r.la,host:host||'ar.wikipedia.org',s:src}:null}).catch(()=>null));
     const wdd=Promise.all([w,bare].filter((x,i,a)=>a.indexOf(x)===i).map(s=>wiki('action=wbsearchentities&language=ar&uselang=ar&type=item&limit=12&search='+encodeURIComponent(s),6000,'www.wikidata.org').catch(()=>({})))).then(js=>{const it=js.flatMap(j=>j.search||[]).filter(x=>x.description&&/[\u0600-\u06FF]/.test(x.description)&&nv.includes(norm(String(x.label||'')))&&!(nameCat?/(صفحة توضيح|عائلة|لقب)/:/(صفحة توضيح|اسم علم|عائلة|لقب)/).test(x.description));
       const g=it.find(x=>hit(x.description)&&(!isPlaceCat||plHit(x.description)))||(isPlaceCat?it.find(x=>plHit(x.description)):null);return g?{t:`«${w}»: ${clean(g.description)}.`,s:'ويكي بيانات'}:null}).catch(()=>null);
     const [a,b,c2]=await Promise.all([...tries,wdd]);const best=a||b||c2;
@@ -6897,7 +6897,7 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
       /* لسه مفيش: صورة نفس الصفحة من ويكيبيديا الإنجليزي (صفحات عربي كتير ملهاش صورة بس الإنجليزي ليها) */
       if(!best.img&&best.tt)try{const j=await wiki('action=query&prop=langlinks&lllang=en&titles='+encodeURIComponent(best.tt),5000,best.host);const ll=Object.values((j.query||{}).pages||{})[0];const en=ll&&ll.langlinks&&ll.langlinks[0]&&ll.langlinks[0]['*'];
         if(en){const j2=await wiki('action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=360&titles='+encodeURIComponent(en),5000,'en.wikipedia.org');const pg=Object.values((j2.query||{}).pages||{})[0];if(pg&&pg.thumbnail)best.img=pg.thumbnail.source}}catch(e){}}
-    if(best&&best.tt&&WIEAT[d])best.img=await Promise.race([wiBetterImg(d,best.img,best.tt,best.host,WIEN[bare]),new Promise(z=>setTimeout(()=>z(best.img),9000))]);
+    if(best&&best.tt&&WIEAT[d])best.img=await Promise.race([wiBetterImg(d,best.img,best.tt,best.host,WIEN[bare],best.la),new Promise(z=>setTimeout(()=>z(best.img),9000))]);
     return best})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr&&!nameCat?2500:9000))]);
   /* صورة الشيء من ويكيبيديا (يمامة، بشملة…) لو لقينا صفحته. ويكيبيديا بقت بترجّع الصور من thumb.wikimedia.org مش upload بس، وده كان مخلّي كل الصور تترفض. مش للأسامي (صورة أي حد اسمه كده تبقى غلط) */
@@ -7214,10 +7214,10 @@ const wiFile=u=>{try{const p=String(u).split('?')[0].split('/');let f=p.pop();if
 let WISEED=false;
 const wiScore=f=>/seeds?\b/i.test(f)?(WISEED?2:-3):/\.(svg|gif|ogg|webm|pdf|tiff?)$/i.test(f)?-9:(WIBAD.test(f)?-3:0)+(WIGOOD.test(f)?2:0);
 const WIEN={'مانجو':'Mango','مانجا':'Mango','منجا':'Mango','جوافة':'Guava'};
-async function wiBetterImg(d,cur,tt,host,en0){const kind=WIEAT[d];if(!kind||!tt)return cur;WISEED=d==='grain'||d==='spice';const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
+async function wiBetterImg(d,cur,tt,host,en0,la){const kind=WIEAT[d];if(!kind||!tt)return cur;WISEED=d==='grain'||d==='spice';const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
   try{let en=en0||tt;if(!en0&&host!=='en.wikipedia.org'){const j=await wiki('action=query&redirects=1&prop=langlinks&lllang=en&titles='+encodeURIComponent(tt),4000,host);const p=Object.values((j.query||{}).pages||{})[0];en=p&&p.langlinks&&p.langlinks[0]&&p.langlinks[0]['*'];if(!en)return cur}
     /* اسم الملف لازم فيه اسم الشيء نفسه: البطيخ جاله صورة «شمام مقرن» لأنها كانت في نفس الصفحة */
-    const nk=en.toLowerCase().replace(/\s*\(.*\)$/,'').split(/[^a-z]+/).filter(t=>t.length>2).map(t=>t.replace(/(es|s|y)$/,'')),rel=f=>nk.some(t=>f.toLowerCase().includes(t));
+    const nk=en.toLowerCase().replace(/\s*\(.*\)$/,'').split(/[^a-z]+/).filter(t=>t.length>2).map(t=>t.replace(/(es|s|y)$/,'')),l2=String(la||'').toLowerCase(),rel=f=>{f=f.toLowerCase();return nk.some(t=>f.includes(t))||(l2&&f.includes(l2))||(nk.includes('lychee')&&f.includes('litchi'))};
     const best=(q,min)=>{const L=Object.values(((q||{}).query||{}).pages||{}).map(x=>({i:x.index||0,f:String(x.title||'').replace(/^[^:]*:/,''),u:x.imageinfo&&x.imageinfo[0]&&x.imageinfo[0].thumburl})).filter(x=>x.u&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x.u)).map(x=>Object.assign(x,{s:wiScore(x.f)})).filter(x=>x.s>=min&&rel(x.f)).sort((a,b)=>b.s-a.s||a.i-b.i);return L[0]};
     /* ١) الصورة الرئيسية في الإنجليزي ٢) باقي صور نفس الصفحة ٣) بحث في مخزن صور ويكيميديا باسم الشيء */
     const ii='&prop=imageinfo&iiprop=url&iiurlwidth=360';
