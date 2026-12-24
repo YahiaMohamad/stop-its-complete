@@ -6852,13 +6852,13 @@ function wdSetPos(i){if(!WD||WD.done)return;WD.pos=Math.max(0,Math.min(WD.n-1,+i
 function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b=r.getBoundingClientRect(),kb=$('.wdbot');const lim=kb?kb.getBoundingClientRect().top:innerHeight;if(b.bottom>lim-6||b.top<70){let dl=b.bottom-lim+16;if(b.top-dl<74)dl=b.top-74;window.scrollBy({top:dl,behavior:'smooth'})}}catch(e){}[...r.children].forEach((t,i)=>{const ch=WD.cur[i]||'';const f=t.querySelector('.wdf');const was=t.classList.contains('in');
   f.innerHTML=ch||(WD.rev[i]?`<i class="wdh">${WD.rev[i]}</i>`:'');t.classList.toggle('in',!!ch);t.classList.toggle('cur',WD.pos===i);if(ch&&WD.popAt===i){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});WD.popAt=-1}
 /* 💡 معلومة عن الكلمة: ويكيبيديا العربية والمصرية، وبعدها المساعد الذكي */
-function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===13?x:null}
+function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===14?x:null}
 function wiCard(w,c){if(wiPerson(c))return wiPersonCard(w,c);const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(wiPlain(x.t)):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
 /* كلمات صفحتها في ويكيبيديا باسم تاني، أو اسمها صفحة توضيح */
 const WITT={'مانجو':['أنبج'],'مانجا':['أنبج'],'منجا':['أنبج'],'جوافة':['جوافة (نوع)']};
-async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===13)return P.winfo[k];
+async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===14)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
-  const keepIt=r=>{r.v=13;P.winfo[k]=r;wiTrim();save();return r};
+  const keepIt=r=>{r.v=14;P.winfo[k]=r;wiTrim();save();return r};
   /* كلام مفهوم بس: من غير حروف قبطي/هيروغليفي، ومن غير جمل مقطوعة في النص */
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
@@ -6878,14 +6878,14 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
   const pick=(q)=>{const pages=(q||{}).pages||{},rd=new Set(((q||{}).redirects||[]).filter(r=>nv.includes(norm(r.from))).map(r=>norm(r.to)));
     const DIS=/(قد يشير|قد يقصد|قد تعني|يمكن ان يشير|يمكن ان تشير|صفحه توضيح|ما يلي|نقصد بكلمه|يقصد بكلمه|يقصد بها|تشير الي|يطلق علي عده|له عده معان|لها عده معان)/;
     /* صفحة فيها كذا معنى (زي «سموحة»: حي، ونادي، وراجل أعمال): ناخد المعنى اللي من نوع الخانة بس، ولو مفيش منبعتش حاجة */
-    const segOf=ex=>{const P2=String(ex).replace(/\n+/g,' ').split(/\s*:\s*-?\s*/);if(P2.length<3)return null;const out=[];
+    const segOf=ex=>{const P2=String(ex).replace(/\n+/g,' ').replace(/\([^)]*\)/g,' ').split(/\s*:\s*-?\s*/);if(P2.length<3)return null;const out=[];
       for(let i=1;i<P2.length;i++){const prev=P2[i-1].trim().split(/\s+/),tl=prev.slice(-3).join(' ');let body=P2[i].trim().split(/\s+/);if(i<P2.length-1)body=body.slice(0,Math.max(1,body.length-3));out.push({tl,body:body.join(' ').replace(/[-–،,]+$/,'').trim()})}
       const g=out.find(o=>nv.some(v=>norm(o.tl).includes(v))&&hit(o.tl+' '+o.body)&&(!isPlaceCat||plHit(o.body)));return g&&g.body.length>6?{extract:`«${w}»: ${g.body}${/[.!؟]$/.test(g.body)?'':'.'}`}:null};
     const ps=Object.values(pages).map(pg=>{if('missing' in pg||!pg.extract)return null;const t=norm(String(pg.title||'').replace(/\s*\(.*\)$/,''));if(!(nv.includes(t)||rd.has(norm(pg.title))))return null;
       /* لو العنوان نفسه بيقول نوعه (سموحة (نادي)) يبقى صفحة واحدة مش توضيح */
       if(DIS.test(norm(pg.extract.slice(0,220)))||(String(pg.extract).replace(/\([^)]*\)/g,'').match(/:/g)||[]).length>=3)return segOf(pg.extract);return pg}).filter(Boolean).sort((x,y)=>!!y.title-!!x.title);/* صفحة الشيء نفسه قبل صفحة المعاني */
     /* الأماكن: لازم الصفحة تتكلم عن مكان فعلًا (واسط المدينة مش «الواسط» عمود الخيمة) */
-    const good=ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;const t=tidy(good.extract);return t?{t,img:good.thumbnail&&good.thumbnail.source||'',tt:good.title||''}:null};
+    const good=ps.find(pg=>(WITT[bare]||[]).includes(pg.title))||ps.find(pg=>hit(pg.extract)&&(!isPlaceCat||plHit(pg.extract)))||(isPlaceCat?ps.find(pg=>plHit(pg.extract)):(!nameCat&&!hints.length?ps[0]:null));if(!good)return null;const t=tidy(good.extract);return t?{t,img:good.thumbnail&&good.thumbnail.source||'',tt:good.title||''}:null};
   const wkP=(async()=>{
     const tries=[['ar.wikipedia.org','ويكيبيديا'],['arz.wikipedia.org','ويكيبيديا المصرية']].map(([host,src])=>wiki('action=query&redirects=1&prop=extracts|pageimages&piprop=thumbnail&pithumbsize=360&pilimit=10&exintro=1&explaintext=1&exchars=700&exlimit=10&titles='+encodeURIComponent(vars.join('|')),7000,host).then(j=>{const r=pick(j.query);return r?{t:r.t,img:r.img,tt:r.tt,host:host||'ar.wikipedia.org',s:src}:null}).catch(()=>null));
     const wdd=Promise.all([w,bare].filter((x,i,a)=>a.indexOf(x)===i).map(s=>wiki('action=wbsearchentities&language=ar&uselang=ar&type=item&limit=12&search='+encodeURIComponent(s),6000,'www.wikidata.org').catch(()=>({})))).then(js=>{const it=js.flatMap(j=>j.search||[]).filter(x=>x.description&&/[\u0600-\u06FF]/.test(x.description)&&nv.includes(norm(String(x.label||'')))&&!(nameCat?/(صفحة توضيح|عائلة|لقب)/:/(صفحة توضيح|اسم علم|عائلة|لقب)/).test(x.description));
@@ -6893,7 +6893,7 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
     const [a,b,c2]=await Promise.all([...tries,wdd]);const best=a||b||c2;
     /* مفيش صورة (مثلًا صفحة فيها كذا معنى): ندوّر على صفحة الشيء نفسه بالبحث وناخد صورتها لو كلامها من نوع الخانة */
     if(best&&!best.img&&!nameCat){try{const j=await wiki('action=query&generator=search&gsrlimit=4&gsrsearch='+encodeURIComponent(w+' '+String(cn).replace(/^(اسم|نوع|شيء|ماركة) /,''))+'&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=360&exintro=1&explaintext=1&exchars=300&exlimit=4',5000);
-      const pg=Object.values((j.query||{}).pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).find(x=>x.thumbnail&&norm(String(x.title||'')).includes(norm(bare).slice(0,3))&&hit(String(x.extract||'')+' '+x.title));if(pg)best.img=pg.thumbnail.source}catch(e){}
+      const pg=Object.values((j.query||{}).pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).find(x=>x.thumbnail&&/* الاسم كامل: أول 3 حروف كانت بتجيب صورة راجل اسمه «نايك» مع ماركة «نايكي» */norm(String(x.title||'')).split(/[^\u0600-\u06FF]+/).some(t=>t===norm(bare)||t==='ال'+norm(bare))&&hit(String(x.extract||'')+' '+x.title));if(pg)best.img=pg.thumbnail.source}catch(e){}
       /* لسه مفيش: صورة نفس الصفحة من ويكيبيديا الإنجليزي (صفحات عربي كتير ملهاش صورة بس الإنجليزي ليها) */
       if(!best.img&&best.tt)try{const j=await wiki('action=query&prop=langlinks&lllang=en&titles='+encodeURIComponent(best.tt),5000,best.host);const ll=Object.values((j.query||{}).pages||{})[0];const en=ll&&ll.langlinks&&ll.langlinks[0]&&ll.langlinks[0]['*'];
         if(en){const j2=await wiki('action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=360&titles='+encodeURIComponent(en),5000,'en.wikipedia.org');const pg=Object.values((j2.query||{}).pages||{})[0];if(pg&&pg.thumbnail)best.img=pg.thumbnail.source}}catch(e){}}
@@ -7207,14 +7207,18 @@ const wiPlain=t=>String(t||'').normalize('NFC').replace(/[\u0610-\u061A\u064B-\u
 /* الأكل والزرع: صفحة ويكيبيديا ساعات صورتها الشجرة من بعيد، وإحنا عايزين التمرة نفسها من قريب.
    بنحكم من اسم ملف الصورة (ويكيميديا بتسمّي الملفات بوصفها)، ولو طلعت شجرة أو خريطة بندوّر على واحدة أحسن */
 const WIEAT={fruit:'fruit',veg:'vegetable',juice:'fruit',grain:'seeds',spice:'spice'};
-const WIBAD=/(dried|dehydrated|сушен|сушён|juice|pickle|jam|canned|tree|trees|orchard|plantation|forest|garden|flower|flowers|blossom|bloom|inflorescence|leaf|leaves|foliage|bark|trunk|seedling|sapling|bush|shrub|field|habitus|habitat|map|distribution|range|locator|logo|flag|diagram|chart|graph|production|illustration|drawing|painting|koehler|köhler|blanco|botanical|herbarium|stamp|icon|symbol)/i;
-const WIGOOD=/(fruit|fruits|peeled|cut|slice|sliced|half|halves|halved|single|cross.?section|section|whole|ripe|close.?up|macro|isolated|white background|seeds|berries|bowl|basket|market|vegetable|vegetables|bulb|pods?|roots?)/i;
+const WIBAD=/(dried|dehydrated|сушен|сушён|juice|pickle|jam|canned|fruiting habit|tree|trees|orchard|plantation|forest|garden|flower|flowers|blossom|bloom|inflorescence|leaf|leaves|foliage|bark|trunk|seedling|sapling|bush|shrub|field|habitus|habitat|map|distribution|range|locator|logo|flag|diagram|chart|graph|production|illustration|drawing|painting|koehler|köhler|blanco|botanical|herbarium|stamp|icon|symbol)/i;
+const WIGOOD=/(fruit|fruits|peeled|cut|slice|sliced|half|halves|halved|single|cross.?section|section|whole|ripe|close.?up|macro|isolated|white background|berries|bowl|basket|market|vegetable|vegetables|bulb|pods?|roots?)/i;
 const wiFile=u=>{try{const p=String(u).split('?')[0].split('/');let f=p.pop();if(p.includes('thumb'))f=p.pop()||f;return decodeURIComponent(f).replace(/_/g,' ')}catch(e){return''}};
-const wiScore=f=>/\.(svg|gif|ogg|webm|pdf|tiff?)$/i.test(f)?-9:(WIBAD.test(f)?-3:0)+(WIGOOD.test(f)?2:0);
+/* بذور: كويسة للعطارة والحبوب بس. الخيار والبقدونس كانت صورتهم بذور */
+let WISEED=false;
+const wiScore=f=>/seeds?\b/i.test(f)?(WISEED?2:-3):/\.(svg|gif|ogg|webm|pdf|tiff?)$/i.test(f)?-9:(WIBAD.test(f)?-3:0)+(WIGOOD.test(f)?2:0);
 const WIEN={'مانجو':'Mango','مانجا':'Mango','منجا':'Mango','جوافة':'Guava'};
-async function wiBetterImg(d,cur,tt,host,en0){const kind=WIEAT[d];if(!kind||!tt)return cur;const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
+async function wiBetterImg(d,cur,tt,host,en0){const kind=WIEAT[d];if(!kind||!tt)return cur;WISEED=d==='grain'||d==='spice';const cs=cur?wiScore(wiFile(cur)):-5;if(cs>=2)return cur;
   try{let en=en0||tt;if(!en0&&host!=='en.wikipedia.org'){const j=await wiki('action=query&redirects=1&prop=langlinks&lllang=en&titles='+encodeURIComponent(tt),4000,host);const p=Object.values((j.query||{}).pages||{})[0];en=p&&p.langlinks&&p.langlinks[0]&&p.langlinks[0]['*'];if(!en)return cur}
-    const best=(q,min)=>{const L=Object.values(((q||{}).query||{}).pages||{}).map(x=>({i:x.index||0,f:String(x.title||'').replace(/^[^:]*:/,''),u:x.imageinfo&&x.imageinfo[0]&&x.imageinfo[0].thumburl})).filter(x=>x.u&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x.u)).map(x=>Object.assign(x,{s:wiScore(x.f)})).filter(x=>x.s>=min).sort((a,b)=>b.s-a.s||a.i-b.i);return L[0]};
+    /* اسم الملف لازم فيه اسم الشيء نفسه: البطيخ جاله صورة «شمام مقرن» لأنها كانت في نفس الصفحة */
+    const nk=en.toLowerCase().replace(/\s*\(.*\)$/,'').split(/[^a-z]+/).filter(t=>t.length>2).map(t=>t.replace(/(es|s|y)$/,'')),rel=f=>nk.some(t=>f.toLowerCase().includes(t));
+    const best=(q,min)=>{const L=Object.values(((q||{}).query||{}).pages||{}).map(x=>({i:x.index||0,f:String(x.title||'').replace(/^[^:]*:/,''),u:x.imageinfo&&x.imageinfo[0]&&x.imageinfo[0].thumburl})).filter(x=>x.u&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x.u)).map(x=>Object.assign(x,{s:wiScore(x.f)})).filter(x=>x.s>=min&&rel(x.f)).sort((a,b)=>b.s-a.s||a.i-b.i);return L[0]};
     /* ١) الصورة الرئيسية في الإنجليزي ٢) باقي صور نفس الصفحة ٣) بحث في مخزن صور ويكيميديا باسم الشيء */
     const ii='&prop=imageinfo&iiprop=url&iiurlwidth=360';
     const [m,pgs]=await Promise.all([wiki('action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=360&titles='+encodeURIComponent(en),4500,'en.wikipedia.org').catch(()=>({})),wiki('action=query&redirects=1&generator=images&gimlimit=50&titles='+encodeURIComponent(en)+ii,4500,'en.wikipedia.org').catch(()=>({}))]);
