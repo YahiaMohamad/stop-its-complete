@@ -2,16 +2,16 @@
  "🧊 تعليق الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true": {
   "kind": "🧊 تعليق",
   "first": 1797590272089,
-  "n": 12,
+  "n": 14,
   "scr": {
-   "play": 12
+   "play": 14
   },
   "ver": {
-   "1.0.": 12
+   "1.0.": 14
   },
   "sample": "الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true",
-  "last": 1797968258585,
-  "trail": "19:37:25 شاشة final\n19:37:25 دوس home\n19:37:26 دوس setup:bots\n19:37:26 دوس opp:4\n19:37:26 دوس uniqtg\n19:37:26 دوس start\n19:37:26 شاشة spin\n19:37:30 شاشة play\n19:37:31 شاشة review\n19:37:32 دوس home\n19:37:32 شاشة home\n19:37:33 دوس setup:bots\n19:37:33 دوس start\n19:37:33 شاشة spin\n19:37:37 شاشة play"
+  "last": 1798078912796,
+  "trail": "02:21:40 دوس home\n02:21:40 شاشة home\n02:21:40 دوس setup:bots\n02:21:40 دوس opp:4\n02:21:40 دوس uniqtg\n02:21:40 دوس start\n02:21:40 شاشة spin\n02:21:44 شاشة play\n02:21:46 شاشة review\n02:21:46 دوس home\n02:21:47 شاشة home\n02:21:47 دوس setup:bots\n02:21:47 دوس start\n02:21:47 شاشة spin\n02:21:51 شاشة play"
  },
  "🧊 تعليق الساعة واقفة على 57 في quick (q) · QQ=true TIMER=true G.playing=false": {
   "kind": "🧊 تعليق",
@@ -101,16 +101,16 @@
  "🧊 تعليق الساعة واقفة على 20 في quick (q) · QQ=true TIMER=true G.playing=false": {
   "kind": "🧊 تعليق",
   "first": 1797890982116,
-  "n": 3,
+  "n": 4,
   "scr": {
-   "quick": 3
+   "quick": 4
   },
   "ver": {
-   "1.0.": 3
+   "1.0.": 4
   },
   "sample": "الساعة واقفة على 20 في quick (q) · QQ=true TIMER=true G.playing=false",
-  "last": 1797957656725,
-  "trail": "16:40:48 دوس home\n16:40:48 دوس playhub\n16:40:48 دوس journey\n16:40:48 دوس jstage:0\n16:40:48 دوس jplay:0\n16:40:48 شاشة spin\n16:40:49 شاشة play\n16:40:51 شاشة review\n16:40:51 دوس next\n16:40:51 شاشة final\n16:40:51 دوس home\n16:40:52 دوس playhub\n16:40:52 دوس rescue\n16:40:52 دوس hubgo:rescue|rgo\n16:40:52 شاشة quick"
+  "last": 1798078110107,
+  "trail": "02:08:21 دوس home\n02:08:22 دوس playhub\n02:08:22 دوس journey\n02:08:22 دوس jstage:0\n02:08:22 دوس jplay:0\n02:08:22 شاشة spin\n02:08:23 شاشة play\n02:08:24 شاشة review\n02:08:25 دوس next\n02:08:25 شاشة final\n02:08:25 دوس home\n02:08:25 دوس playhub\n02:08:25 دوس rescue\n02:08:25 دوس hubgo:rescue|rgo\n02:08:25 شاشة quick"
  },
  "🐞 صورة المعلومة ملقيناش صورة لـ«سيليو» (fashbrand) · ويكيبيديا مرجعتش صورة": {
   "kind": "🐞 صورة المعلومة",
