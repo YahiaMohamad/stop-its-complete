@@ -209,5 +209,33 @@
   "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة gxplay · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=true\nحالتي: ضيف · شاشة gxplay · ساعة - · آخر رسالة من 0ث · PZ=0 · QQ=false TIMER=false GX=true",
   "last": 1798059393194,
   "trail": "22:49:28 دوس gxpick:10\n22:50:05 دوس gxpick:1\n22:50:34 دوس gxpick:5\n22:52:29 دوس gxpick:0\n22:52:31 دوس gxpick:0\n22:52:31 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:32 دوس gxpick:0\n22:52:55 دوس gxpick:14\n22:53:30 دوس gxpick:7\n22:53:45 دوس gxpick:12\n22:54:23 دوس gxpick:6"
+ },
+ "🧊 تعليق الساعة واقفة على 29 في quick (mil) · QQ=true TIMER=true G.playing=false": {
+  "kind": "🧊 تعليق",
+  "first": 1798144940051,
+  "n": 1,
+  "scr": {
+   "quick": 1
+  },
+  "ver": {
+   "1.0.278.": 1
+  },
+  "sample": "الساعة واقفة على 29 في quick (mil) · QQ=true TIMER=true G.playing=false",
+  "last": 1798144940051,
+  "trail": "22:41:10 شاشة home\n22:41:18 دوس settings\n22:41:18 شاشة settings\n22:41:21 دوس updchk\n22:41:23 دوس home\n22:41:24 شاشة home\n22:41:31 دوس playhub\n22:41:32 شاشة playhub\n22:41:36 دوس mil\n22:41:36 شاشة mil\n22:41:43 دوس milgo\n22:41:43 شاشة quick"
+ },
+ "🧊 تعليق الساعة واقفة على 30 في quick (mil) · QQ=true TIMER=true G.playing=false": {
+  "kind": "🧊 تعليق",
+  "first": 1798145097992,
+  "n": 1,
+  "scr": {
+   "quick": 1
+  },
+  "ver": {
+   "1.0.278.": 1
+  },
+  "sample": "الساعة واقفة على 30 في quick (mil) · QQ=true TIMER=true G.playing=false",
+  "last": 1798145097992,
+  "trail": "22:41:24 شاشة home\n22:41:31 دوس playhub\n22:41:32 شاشة playhub\n22:41:36 دوس mil\n22:41:36 شاشة mil\n22:41:43 دوس milgo\n22:41:43 شاشة quick\n22:42:26 دوس mlife:aud\n22:42:56 دوس mlife:swap\n22:43:17 دوس mlife:hint\n22:44:17 شاشة milend\n22:44:27 دوس mil\n22:44:28 شاشة mil\n22:44:31 دوس milgo\n22:44:31 شاشة quick"
  }
 }
