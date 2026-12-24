@@ -680,4 +680,8 @@ body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:
 .playhead{padding:8px 10px 10px;border-radius:0 0 20px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-top:0}
 .wiimg{display:block;width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin:0 0 10px;background:var(--soft)}
 .wiimg[hidden]{display:none}
+.wddr2{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;justify-content:flex-end}
+.wddr2 i{font-style:normal;font-size:15px;margin-inline-end:2px;flex:none}
+.wddr2 button{flex:0 1 34px;min-width:0;height:34px;padding:0;border-radius:9px;border:2px dashed var(--line);background:var(--card);color:var(--ink);font:700 18px/1 inherit;font-family:inherit;display:grid;place-items:center}
+.wddr2 button.in{border-style:solid}.wddr2 button.cur{border-color:#ffb300;box-shadow:0 0 0 2px #ffb30055}
 </style>

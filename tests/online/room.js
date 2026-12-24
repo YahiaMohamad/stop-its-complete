@@ -106,8 +106,19 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   log(wa.c==='animal'&&wb.c==='animal'&&wa.w===wb.w&&wa.R===3&&wa.max===16,'الخانة اللي اخترتها (حيوان) والجولات 3 والمحاولات 16 عند الاتنين',JSON.stringify([wa,wb]));
   const mover=await A.evaluate(()=>__ev('WD.turn===WDD.meI'))?A:B,other=mover===A?B:A;
   log(await mover.evaluate(()=>__ev("(async()=>{WD.cur=Array(WD.n).fill('ظ');const n=WD.rows.length;await wdCheck();return WD.rows.length===n})()")),'كلمة مش حقيقية (ظظظ) مبتتقبلش');
+  /* ✏️ المسودة: اللي مستني بيكتب حروفه بزراير الكيبورد نفسها، وصاحب الدور في نص كلمة، والوقت بيخلص من غير ما حد يبعت حاجة */
+  const kp=async(x,l)=>{await x.click(`.wdkb [data-act="wdkey"][data-arg="${l}"]`);await x.waitForTimeout(60)};
+  await mover.evaluate(()=>__ev("WD.cur=Array(WD.n).fill('');WD.pos=0;wdDraw()"));
+  await kp(other,'ب');await kp(other,'س');await kp(mover,'ك');
+  log(await other.evaluate(()=>__ev("WD.dr.slice(0,2).join('')==='بس'&&!WD.cur.some(x=>x)&&document.querySelectorAll('#wddr2 button.in').length===2&&!document.querySelector('.wdr .wdt.in')")),'المسودة: حروفي في شريط المسودة وصف الخصم فاضي');
   const t0=await other.evaluate(()=>__ev('WD.turn'));await mover.evaluate(()=>__ev('WD.tdl=Date.now()-50'));
   log(await until(other,t=>__ev('WD.turn')!==t,6000,t0),'الوقت خلص عند صاحب الدور فالدور اتنقل عند التاني كمان');
+  log(await other.evaluate(()=>__ev("WD.cur.slice(0,2).join('')==='بس'&&!document.getElementById('wddr2')&&document.querySelectorAll('.wdr.cur .wdt.in').length===2")),'المسودة: وقت الخصم خلص من غير ما يكتب، فحروفي نزلت في صفي جاهزة والشريط اختفى');
+  log(await mover.evaluate(()=>__ev("WD.dr&&WD.dr[0]==='ك'&&!WD.cur.some(x=>x)&&!!document.getElementById('wddr2')")),'المسودة: وقتي خلص في نص الكلمة، فالحرف اتنقل للمسودة بدل ما يضيع');
+  await kp(mover,'م');
+  await other.evaluate(()=>__ev("(()=>{const w=[...wdSet()].find(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));WD.cur=[...w];wdSubmit()})()"));
+  log(await until(mover,()=>__ev("WD.turn===WDD.meI&&WD.rows.length===1"),6000)&&await mover.evaluate(()=>__ev("WD.cur.slice(0,2).join('')==='كم'&&WD.rows[0].g.length===WD.n&&!WD.dr")),'المسودة: الخصم كتب كلمته، صفّه اتسجل صح وحروفي نزلت في صفي',await mover.evaluate(()=>__ev("JSON.stringify([WD.cur,WD.rows,WD.dr])")));
+  await mover.evaluate(()=>__ev("WD.rows=[];WD.keys={}"));await other.evaluate(()=>__ev("WD.rows=[];WD.keys={}"));
   await A.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));for(let i=0;WD.rows.length<5;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
   await B.evaluate(()=>__ev("(()=>{const ws=[...wdSet()].filter(k=>[...k].length===WD.n&&![...k].some(x=>WD.ans.map(wdEq).includes(wdEq(x))));for(let i=0;WD.rows.length<5;i++){WD.cur=[...ws[i*53%ws.length]];WD.remote=1;wdSubmit();WD.remote=0}})()"));
   /* التلميح بعد 5 محاولات وللي مابدأش الجولة بس، ومقفول في الكلمات اللي من 3 حروف */

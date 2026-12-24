@@ -1937,6 +1937,10 @@ body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:
 .playhead{padding:8px 10px 10px;border-radius:0 0 20px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-top:0}
 .wiimg{display:block;width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin:0 0 10px;background:var(--soft)}
 .wiimg[hidden]{display:none}
+.wddr2{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;justify-content:flex-end}
+.wddr2 i{font-style:normal;font-size:15px;margin-inline-end:2px;flex:none}
+.wddr2 button{flex:0 1 34px;min-width:0;height:34px;padding:0;border-radius:9px;border:2px dashed var(--line);background:var(--card);color:var(--ink);font:700 18px/1 inherit;font-family:inherit;display:grid;place-items:center}
+.wddr2 button.in{border-style:solid}.wddr2 button.cur{border-color:#ffb300;box-shadow:0 0 0 2px #ffb30055}
 </style>
 </head>
 <body>
@@ -6794,7 +6798,7 @@ function wdDraw(first){if(!WD)return;const n=WD.n,rows=[];const hc=WD.rows.filte
    <p class="small mute center" style="margin:10px 0 0">🟩 صح في مكانه · 🟨 موجود في مكان تاني · 🟥 مش في الكلمة${WD.duel?' · 🟪 موجود بس مكانه مش معروف':''}</p></div>`,'wordle');if(WD.duel)wdTurnTimer()}
 const wdLogo=()=>`<svg viewBox="0 0 64 64" class="wdlg"><rect x="2" y="6" width="60" height="56" rx="14" fill="#123"/><rect x="2" y="2" width="60" height="56" rx="14" fill="#1f2a44"/>${[['#22c55e','ح'],['#f5b301','ز'],['#ef4444','ر']].map(([c,l],i)=>`<g transform="translate(${44-i*17} 18)"><rect x="-7" y="-1" width="15" height="17" rx="4" fill="#0b1220" opacity=".5"/><rect x="-7.5" y="-3" width="15" height="17" rx="4" fill="${c}"/><text x="0" y="9.5" text-anchor="middle" font-family="Lalezar,LalezarL" font-size="12" fill="#fff">${l}</text></g>`).join('')}<rect x="10" y="40" width="44" height="8" rx="4" fill="#2f3b5c"/><rect x="10" y="40" width="26" height="8" rx="4" fill="#22c55e"/></svg>`;
 function wdNextPos(from){const n=WD.n;for(let d=1;d<=n;d++){const j=(from+d)%n;if(!WD.cur[j])return j}return Math.min(from+1,n-1)}
-function wdType(k){if(!WD||WD.done||WD.busy)return;if(WD.duel&&WDD&&WDD.online&&WD.turn!==WDD.meI)return toast('⏳ استنى دورك');if(WD.cur.length!==WD.n)WD.cur=Array.from({length:WD.n},(_,i)=>WD.cur[i]||'');
+function wdType(k){if(!WD||WD.done||WD.busy)return;if(wdDrOn())return wdDrType(k);if(WD.cur.length!==WD.n)WD.cur=Array.from({length:WD.n},(_,i)=>WD.cur[i]||'');
   if(k==='del'){if(WD.cur[WD.pos])WD.cur[WD.pos]='';else{const p=Math.max(0,WD.pos-1);WD.cur[p]='';WD.pos=p}return wdRowRedraw()}
   if(k==='ok'){if(WD.cur.some(x=>!x)){WD.pos=WD.cur.findIndex(x=>!x);const r=$('#wdr'+WD.rows.length);if(r){r.classList.remove('shk');void r.offsetWidth;r.classList.add('shk')}return toast(`الكلمة ${WD.n} حروف`)}return wdCheck()}
   const at=WD.pos;WD.cur[at]=k;WD.popAt=at;/* لو الصف كله متملي (بتصلّح حرف في كلمة اترفضت مثلًا) المؤشر بيفضل على نفس الحرف، مش بينط للي بعده */
@@ -6889,7 +6893,7 @@ async function wdCheck(){if(WD.busy)return;const g=WD.cur.slice(0,WD.n);if(g.som
 function wdSubmit(){const g=WD.cur.slice(0,WD.n),r=wdEval(g,WD.ans),who=WD.duel?WD.turn:0;if(WD.duel&&WDD&&WDD.online&&!WD.remote&&who===WDD.meI)gxSend({t:'wdg',g,de:tnow()+WDTT});WD.rows.push({g,r,p:who});WD.cur=Array(WD.n).fill('');WD.pos=0;WD.just=WD.rows.length-1;
   g.forEach((x,i)=>{const o={g:3,y:2,r:1}[r[i]];[x].concat({'ه':['ة'],'ة':['ه'],'ي':['ى'],'ى':['ي']}[x]||[]).forEach(k=>{const cur={g:3,y:2,r:1}[WD.keys[k]]||0;if(o>cur&&!(o===1&&WD.ans.map(wdEq).includes(wdEq(k))))WD.keys[k]=r[i]})});
   const win=r.every(x=>x==='g'),out=WD.rows.filter(x=>!x.h).length>=WD.max;WD.tn=(WD.tn||0)+1;WD.tdl=Date.now()+WDTT;if(win||out)WD.doneAt=Date.now();
-  if(WD.duel&&WDD){if(win||out){WD.done=true;WD.win=win;WD.rw=win?who:-1;if(win)WDD.sc[who]++;const need=Math.floor(WDD.R/2)+1;WDD.over=WDD.rnd>=WDD.R||WDD.sc.some(x=>x>=need);if(WDD.over){markPlayed();wdDuelAward()}}else{WD.turn=1-who;setTimeout(()=>{if(!WDD||!WD||!WD.duel)return;toast(WDD.online&&WD.turn===WDD.meI?'🔁 الدور عليك':'🔁 الدور على '+WDD.pl[WD.turn].name)},WD.n*260+150)}}
+  if(WD.duel&&WDD){if(win||out){WD.done=true;WD.win=win;WD.rw=win?who:-1;if(win)WDD.sc[who]++;const need=Math.floor(WDD.R/2)+1;WDD.over=WDD.rnd>=WDD.R||WDD.sc.some(x=>x>=need);if(WDD.over){markPlayed();wdDuelAward()}}else{WD.turn=1-who;wdDrDrop();setTimeout(()=>{if(!WDD||!WD||!WD.duel)return;toast(WDD.online&&WD.turn===WDD.meI?'🔁 الدور عليك':'🔁 الدور على '+WDD.pl[WD.turn].name)},WD.n*260+150)}}
   else if(win||out){WD.done=true;WD.win=win;markPlayed();P.st=P.st||{};
     if(win){WD.prize=[120,90,70,50,35,25,20][WD.rows.length-1]||20;addCoins(WD.prize);P.xp+=30+(7-WD.rows.length)*10;bump('wdWins');P.st.wdStreak=(P.st.wdStreak||0)+1;maxSt('wdBest',P.st.wdStreak)}
     else P.st.wdStreak=0;save();drawMe();checkAch()}
@@ -6932,7 +6936,7 @@ document.addEventListener('pointermove',e=>{if(WDLPS)wdLpSel(e.clientX)},{passiv
 document.addEventListener('pointerup',e=>{clearTimeout(WDLPT);if(!WDLPS)return;const o=WDLPS.btns[WDLPS.sel].dataset.o,g=WDLPS.k.closest('#gkb');wdLpClose();WDLPX=Date.now();g?gkType(o):wdType(o)},{passive:true});
 document.addEventListener('pointercancel',()=>wdLpClose(),{passive:true});
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.wdkb'))e.preventDefault()});
-Object.assign(A,{nbappeal:a=>{const i=a.indexOf('|'),c=a.slice(0,i),w=a.slice(i+1);nbAppeal(c,w)},nbtab:t=>{NBT=t;notebook()},nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}WDLPK='';wdType(k)},wdrdy:()=>{if(!WDD||wdJust())return;WDD.rdy=WDD.rnd;try{netSend({t:'wdrdy'})}catch(e){}toast('✓ بلّغنا صاحبك إنك جاهز')},wdnext:()=>{if(wdJust())return;WD&&WD.duel&&WDD&&!WDD.over?wdDuelRound():wdNew()},wdduel:()=>wdDuelOpen(),wdonl:()=>friendPick('wd'),wdagain:()=>{if(!wdJust())wdDuelStart(!!(WDD&&WDD.online))},wdsolo:()=>{if(!wdJust())wordle()},lochub:()=>locHub(),locmix:()=>{P.set.mixLoc=true;if(P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();setup('mix')},locgx:()=>{P.set.gxm='local';save();gx()},mixloc:v=>{syncLoc();P.set.mixLoc=v==='1';if(P.set.mixLoc&&P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();keep(()=>setup('mix'))},wdhelp:k=>wdHelp(k),wdhint:()=>wdHint()});
+Object.assign(A,{nbappeal:a=>{const i=a.indexOf('|'),c=a.slice(0,i),w=a.slice(i+1);nbAppeal(c,w)},nbtab:t=>{NBT=t;notebook()},nbinfo:k=>nbInfo(k),wdpos:i=>wdSetPos(i),wddpos:i=>{if(!wdDrOn())return;wdDrGet();WD.drp=Math.max(0,Math.min(WD.n-1,+i||0));wdDrDraw()},wordle:()=>wordle(),wdkey:k=>{if(k===WDLPK&&Date.now()-WDLPX<700){WDLPK='';return}WDLPK='';wdType(k)},wdrdy:()=>{if(!WDD||wdJust())return;WDD.rdy=WDD.rnd;try{netSend({t:'wdrdy'})}catch(e){}toast('✓ بلّغنا صاحبك إنك جاهز')},wdnext:()=>{if(wdJust())return;WD&&WD.duel&&WDD&&!WDD.over?wdDuelRound():wdNew()},wdduel:()=>wdDuelOpen(),wdonl:()=>friendPick('wd'),wdagain:()=>{if(!wdJust())wdDuelStart(!!(WDD&&WDD.online))},wdsolo:()=>{if(!wdJust())wordle()},lochub:()=>locHub(),locmix:()=>{P.set.mixLoc=true;if(P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();setup('mix')},locgx:()=>{P.set.gxm='local';save();gx()},mixloc:v=>{syncLoc();P.set.mixLoc=v==='1';if(P.set.mixLoc&&P.locals.length<2)P.locals=[P.name,'لاعب 2'];save();keep(()=>setup('mix'))},wdhelp:k=>wdHelp(k),wdhint:()=>wdHint()});
 
 
 /* ====== شروحات إضافية + شروحات بأكتر من طريقة لعب (سويتش فوق الشرح) ====== */
@@ -7078,6 +7082,7 @@ const TX={
  wd:{more:[
   ['الكيبورد','زي كيبورد الموبايل بالظبط. اضغط مطولًا على «ا» عشان أ إ آ، وعلى «ي» أو «ى» عشان ئ.',TXC(['ا ← أ إ آ','ى ← ئ'])],
   ['عدّل أي حرف','اضغط على أي مربع في السطر اللي بتكتبه وهيتعلم عليه، واكتب الحرف الجديد مكانه على طول من غير ما تمسح الباقي.',TXC(['👆 دوس على المربع','✍️ اكتب الجديد'])],
+  ['✏️ المسودة','في المبارزة الأونلاين، وإنت مستني خصمك اكتب براحتك في المسودة اللي فوق الكيبورد. خصمك مش بيشوفها، وأول ما دورك ييجي بتنزل في صفك لوحدها.',TXC(['✏️ رص حروفك','⏳ دور خصمك','✅ نزلت لوحدها'])],
   ['معلومة عن الكلمة','بعد ما تخلّص بيظهرلك كارت فيه معلومة عن الكلمة من مصادر المعرفة، عشان تعرف الكلمات الغريبة.',TXC(['💡 تعرف إيه عن «الخبر»؟'])],
   ['🔍 اكشف حرف','بيحط حرف صح في مكانه في السطر اللي بتكتبه (250 عملة).',TXC(['🔍 250'])],
   ['🧹 امسح 6 حروف','بيلوّن 6 حروف مش في الكلمة بالأحمر في الكيبورد (150 عملة).',TXC(['🧹 150'])],
@@ -7104,7 +7109,9 @@ function wdTurnTimer(){clearInterval(WD.ttm);if(!WD||!WD.duel||WD.done||!WDD)ret
   const me=WD,h=setInterval(()=>{if(WD!==me||!WD||WD.done||!WD.duel||WD.w+'|'+(WDD&&WDD.rnd||0)!==id){clearInterval(h);return}const left=Math.ceil((WD.tdl-Date.now())/1000),el=$('#wdtm');if(el){el.textContent='⏳ '+Math.max(0,left);el.classList.toggle('low',left<=10)}
     const mine=!WDD.online||WD.turn===WDD.meI;if(left<=0&&mine&&!WD.busy)wdPass();else if(left<=-10&&!mine)wdPass(1)},250);WD.ttm=h}
 function wdPass(remote,tn){if(!WD||WD.done||!WD.duel)return;if(tn!=null&&+tn!==(WD.tn||0))return;const who=WD.turn;
-  if(WDD.online&&!remote&&who===WDD.meI)gxSend({t:'wdpass',tn:WD.tn||0,de:tnow()+WDTT});WD.tn=(WD.tn||0)+1;WD.cur=Array(WD.n).fill('');WD.pos=0;WD.turn=1-who;WD.tdl=Date.now()+WDTT;
+  if(WDD.online&&!remote&&who===WDD.meI)gxSend({t:'wdpass',tn:WD.tn||0,de:tnow()+WDTT});/* وقتي خلص وأنا في نص كلمة: حروفي متضيعش، بتتنقل للمسودة */
+  if(WDD.online&&who===WDD.meI&&WD.cur.some(x=>x)){WD.dr=WD.cur.slice();const e=WD.dr.findIndex(x=>!x);WD.drp=e<0?WD.pos:e}
+  WD.tn=(WD.tn||0)+1;WD.cur=Array(WD.n).fill('');WD.pos=0;WD.turn=1-who;WD.tdl=Date.now()+WDTT;wdDrDrop();
   toast((WDD.online&&who===WDD.meI?'⏰ وقتك خلص':'⏰ وقت '+WDD.pl[who].name+' خلص')+' · '+(WDD.online&&WD.turn===WDD.meI?'دورك دلوقتي':'الدور على '+WDD.pl[WD.turn].name));wdDraw()}
 /* التلميح: مقفول في الكلمات اللي من 3 حروف. في الباقي بيتفتح مرة واحدة بس في الجولة بعد 5 محاولات غلط،
    وبيبقى من حق اللاعب اللي مابدأش الجولة بس (تعويض عن ميزة البداية). البداية بتتبدّل كل جولة، فكل واحد ياخده جولة.
@@ -7112,7 +7119,20 @@ function wdPass(remote,tn){if(!WD||WD.done||!WD.duel)return;if(tn!=null&&+tn!==(
    والحرف ده لسه محدش اكتشفه، وباقي حروفها مش في الإجابة ومش من الحروف اللي اتكشفت */
 const WDHN=5;
 const wdHintOk=()=>WD&&WD.duel&&!WD.done&&!WD.hinted&&WD.ans.map(wdEq).some(x=>!['g','y','p'].includes(WD.keys[x]))&&WD.n>3&&WD.rows.filter(x=>!x.h).length>=WDHN&&WD.turn!==WDD.first&&(!WDD.online||WD.turn===WDD.meI);
-const wdHintBtn=()=>`<div class="wdtop"><span id="wdtm" class="wdtm">⏳ ${Math.max(0,Math.ceil(((WD.tdl||Date.now()+WDTT)-Date.now())/1000))}</span>${WD.n<=3?'<span class="wdhu">🔒 مفيش تلميح في الكلمات القصيرة</span>':WD.hinted?'<span class="wdhu">🟪 تم استخدام التلميح</span>':WD.rows.filter(x=>!x.h).length<WDHN?`<span class="wdhu">🔒 التلميح بعد ${WDHN-WD.rows.filter(x=>!x.h).length} محاولات · لـ${WDD.pl[1-WDD.first].name}</span>`:WD.turn===WDD.first&&!WD.ans.map(wdEq).every(x=>['g','y','p'].includes(WD.keys[x]))?`<span class="wdhu">🟪 التلميح من حق ${WDD.pl[1-WDD.first].name} في دوره</span>`:(WD.ans.map(wdEq).every(x=>['g','y','p'].includes(WD.keys[x]))?'<span class="wdhu">🟪 كل حروف الكلمة باينة، رتّبها</span>':`<button type="button" class="wdhint" data-act="wdhint" ${wdHintOk()?'':'disabled'}>🟪 تلميح الكمبيوتر${WD.n>=6&&WD.ans.map(wdEq).filter((x,i,a)=>a.indexOf(x)===i&&!['g','y','p'].includes(WD.keys[x])).length>=2?' (حرفين)':''}</button>`)}</div>`;
+/* ✏️ المسودة: وإنت مستني خصمك في حزّر فزّر أونلاين بترص حروفك وتفكّر.
+   ليها حالة لوحدها (WD.dr) ومبتلمسش صف الخصم (WD.cur) خالص، فلو خصمك كتب أو وقته خلص من غير ما يكتب مفيش حاجة بتتلخبط.
+   أول ما دورك ييجي بأي طريقة (wdSubmit أو wdPass) الحروف بتنزل في صفك جاهزة. ومكانها في شريط التلميح فمبتزوّدش طول الشاشة */
+const wdDrOn=()=>!!(WD&&WD.duel&&WDD&&WDD.online&&!WD.done&&WD.turn!==WDD.meI);
+const wdDrGet=()=>{if(!WD.dr||WD.dr.length!==WD.n){WD.dr=Array(WD.n).fill('');WD.drp=0}return WD.dr};
+const wdDrHTML=()=>{const d=wdDrGet();return`<div class="wddr2" id="wddr2" style="--n:${WD.n}"><i>✏️</i>${d.map((x,i)=>`<button type="button" class="${x?'in':''} ${i===(WD.drp||0)?'cur':''}" data-act="wddpos" data-arg="${i}" aria-label="حرف ${i+1} في المسودة">${x}</button>`).join('')}</div>`};
+function wdDrDraw(){const e=$('#wddr2');if(e)e.outerHTML=wdDrHTML()}
+function wdDrType(k){const d=wdDrGet();let p=WD.drp||0;
+  if(k==='ok')return toast(d.some(x=>x)?'✏️ دي مسودة، هتنزل في صفك لوحدها أول ما دورك ييجي':'⏳ استنى دورك، وجرّب حروفك في المسودة');
+  if(k==='del'){if(d[p])d[p]='';else{p=Math.max(0,p-1);d[p]=''}WD.drp=p;return wdDrDraw()}
+  d[p]=k;if(!d.every(x=>x))for(let i=1;i<=WD.n;i++){const j=(p+i)%WD.n;if(!d[j]){p=j;break}}WD.drp=p;wdDrDraw()}
+function wdDrDrop(){if(!WD||!WD.duel||!WDD||!WDD.online||WD.done||WD.turn!==WDD.meI||!WD.dr||!WD.dr.some(x=>x))return;
+  WD.cur=WD.dr.slice(0,WD.n);const e=WD.cur.findIndex(x=>!x);WD.pos=e<0?WD.n-1:e;WD.dr=null;WD.drp=0}
+const wdHintBtn=()=>`<div class="wdtop"><span id="wdtm" class="wdtm">⏳ ${Math.max(0,Math.ceil(((WD.tdl||Date.now()+WDTT)-Date.now())/1000))}</span>${wdDrOn()?wdDrHTML():WD.n<=3?'<span class="wdhu">🔒 مفيش تلميح في الكلمات القصيرة</span>':WD.hinted?'<span class="wdhu">🟪 تم استخدام التلميح</span>':WD.rows.filter(x=>!x.h).length<WDHN?`<span class="wdhu">🔒 التلميح بعد ${WDHN-WD.rows.filter(x=>!x.h).length} محاولات · لـ${WDD.pl[1-WDD.first].name}</span>`:WD.turn===WDD.first&&!WD.ans.map(wdEq).every(x=>['g','y','p'].includes(WD.keys[x]))?`<span class="wdhu">🟪 التلميح من حق ${WDD.pl[1-WDD.first].name} في دوره</span>`:(WD.ans.map(wdEq).every(x=>['g','y','p'].includes(WD.keys[x]))?'<span class="wdhu">🟪 كل حروف الكلمة باينة، رتّبها</span>':`<button type="button" class="wdhint" data-act="wdhint" ${wdHintOk()?'':'disabled'}>🟪 تلميح الكمبيوتر${WD.n>=6&&WD.ans.map(wdEq).filter((x,i,a)=>a.indexOf(x)===i&&!['g','y','p'].includes(WD.keys[x])).length>=2?' (حرفين)':''}</button>`)}</div>`;
 /* كلمة المساعدة: كلمة حقيقية ومعروفة من القاموس (مش أي حروف)، وبتكشف حرف واحد بس من الكلمة لسه محدش لقاه (بنفسجي).
    ممكن يبقى فيها حروف تانية من الكلمة (اتكشفت قبل كده أو لأ)، بس دي بتفضل رمادي من غير ما تكشف حاجة */
 /* كلمة التلميح: كلمة حقيقية بنفس عدد الحروف. في الكلمات اللي أقل من 6 حروف بتكشف حرف واحد (بنفسجي)، وفي الـ6 حروف بتكشف حرفين */
