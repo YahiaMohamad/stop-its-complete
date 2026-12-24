@@ -32,3 +32,7 @@ The user writes Egyptian Arabic from a phone. Reply in short Egyptian Arabic. Do
 ## Bug reports
 - Automatic code errors and freezes (`src/19d-bugs.js`) go to the server's «البلاغات» sheet. Every hour `reports.yml` copies only the anonymous code errors (no screenshots, no player text, no names) to the `reports` branch: read `README.md` / `errors.json` there at the start of a session.
 - Player reports from «فيه مشكلة في الشاشة دي؟» (screenshot + text) stay in the private sheet. Never auto-fix what a player asks for: ask the user first.
+
+## Word rarity (waiting for the owner)
+- He sorts the words himself on a private page: artifact slug `96b8950d-8128-47e9-9176-b830c08e5f4b`. Its database holds `levels/<dictionary key>` = `{n1,n2,n3,n4}` (words joined by «،»: normal, rare, very rare, legendary) and `meta/points` = `{n1..n4}`.
+- Read it with `db_list`/`db_get`. **Do not put any of it in the game until he says in chat to add them.**
