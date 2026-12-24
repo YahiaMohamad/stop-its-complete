@@ -158,7 +158,7 @@ const A={
   nbcards:()=>nbCards(),nbflip:()=>{const f=$('#fl');if(f&&NBF)f.innerHTML=`<span class="small mute">${esc(catOf(NBF.c).name)} بحرف «${showL(NBF.L)}»</span><b style="font-size:34px;margin-top:8px">${esc(NBF.w)}</b>`},
   nbknow:k=>{if(NBF&&k==='1'){NBF.ok=true;save();checkAch()}nbCards()},
   gift:()=>claimGift(),backgift:()=>claimBack(),sclaim:i=>sClaim(i),
-  milgo:()=>milStart2(),milquit:()=>{if(!ML)return;const q=QQ;if(q)q.pz=1;document.body.classList.add('qpz');const un=()=>{if(q)q.pz=0;document.body.classList.remove('qpz')};ask('تنسحب؟',`هتاخد ${ML.bank} عملة وتخرج. (الوقت واقف لحد ما تختار)`,()=>{un();stopTimers();QQ=null;milEnd2('quit')},'انسحب','كمّل',un)},
+  milgo:()=>milStart2(),milquit:()=>{if(!ML)return;const q=QQ;if(q)q.pz=1;document.body.classList.add('qpz');const un=()=>{if(q)q.pz=0;document.body.classList.remove('qpz')};ask('تنسحب؟',`${ML.bank?`هتاخد ${milTxt(ML.bank)} (${milN(ML.bank)} عملة) وتخرج.`:'لسه مكسبتش جواهر.'} (الوقت واقف لحد ما تختار)`,()=>{un();stopTimers();QQ=null;milEnd2('quit')},'انسحب','كمّل',un)},
   cages,genie,buykey:n=>buyKey(n),opencage:i=>openCage(i),myst:()=>openMyst(),gql:l=>{GQ.L=l;keep(genie)},gqgo:()=>genie(true),gqsave:w=>{nbAdd(w,GQ.c,GQ.L,'genie');toast('📒 اتحفظت في دفترك')},mlife:k=>milLife(k),mpick:w=>{const i=$('#qi');if(i){i.value=w;i.focus({preventScroll:true})}},
   kids:()=>{P.kids=!P.kids;save();applyKids();settings();toast(P.kids?'🧸 نظام الصغيرين اشتغل':'نظام الصغيرين اتقفل')},hardtg:()=>{P.set.hard=!P.set.hard;save();settings()},
   avatars,achs,themes,menu,journey,rescue,chain,lightning,
@@ -201,7 +201,7 @@ function liveGame(){try{
 function leaveAsk(kind,then){
   if(kind==='gx')return A.gxquit();if(kind==='du')return A.duquit();
   if(kind==='pal')return ask('تنسحب من الماتش؟','الماتش هيضيع عليك.',()=>{if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}PG=null;then()},'اخرج','كمّل');
-  const T={mil:['متأكد إنك عايز تخرج؟',`لو خرجت المحاولة دي هتضيع عليك${ML&&ML.bank?` ومعاها ${ML.bank} عملة`:''}.`],online:['متأكد إنك عايز تخرج؟','هتخرج من المباراة الأونلاين.'],g:['متأكد إنك عايز تخرج؟','الجولة دي وإجاباتك فيها هيضيعوا عليك.'],q:['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك ومش هيتحفظ.']}[kind]||['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك.'];
+  const T={mil:['متأكد إنك عايز تخرج؟',`لو خرجت المحاولة دي هتضيع عليك${ML&&ML.bank?` ومعاها ${milTxt(ML.bank)}`:''}.`],online:['متأكد إنك عايز تخرج؟','هتخرج من المباراة الأونلاين.'],g:['متأكد إنك عايز تخرج؟','الجولة دي وإجاباتك فيها هيضيعوا عليك.'],q:['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك ومش هيتحفظ.']}[kind]||['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك.'];
   /* الوقت بيقف لحد ما تختار، زي زرار الانسحاب */if(QQ){QQ.pz=1;document.body.classList.add('qpz')}
   ask(T[0],T[1],()=>{const on=kind==='online';abortGame();if(!on)then()},'أيوه اخرج','كمّل')}
 document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e.target.dataset.loc]=e.target.value;save()}});

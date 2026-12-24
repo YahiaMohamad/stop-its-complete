@@ -1941,6 +1941,17 @@ body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:
 .wddr2 i{font-style:normal;font-size:15px;margin-inline-end:2px;flex:none}
 .wddr2 button{flex:0 1 34px;min-width:0;height:34px;padding:0;border-radius:9px;border:2px dashed var(--line);background:var(--card);color:var(--ink);font:700 18px/1 inherit;font-family:inherit;display:grid;place-items:center}
 .wddr2 button.in{border-style:solid}.wddr2 button.cur{border-color:#ffb300;box-shadow:0 0 0 2px #ffb30055}
+.mgem{vertical-align:-.18em;flex:none}
+.milbox .ladder.mlad span u{text-decoration:none;font-weight:800;margin-inline-end:auto}.milbox .ladder.mlad span>b{min-width:1.9em;opacity:.7;text-align:start}.milbox .ladder.mlad span small{opacity:.75;font-size:.8em;white-space:nowrap}
+.mnow{white-space:nowrap}
+.mconv{position:relative;width:min(300px,100%);margin:12px auto;padding:14px 12px;border-radius:22px;background:#141a5c;border:2px solid #c9a227;color:#fff}
+.mconv>div{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.15}
+.mconv b{font:400 clamp(28px,9vw,40px)/1.1 Lalezar,LalezarL,sans-serif;color:#ffd54f;font-variant-numeric:tabular-nums}
+.mconv .mcj b{color:#ddd6fe}.mconv small{color:#d6d9ff;font-size:14px}.mconv .mcc span{font-size:32px}.mconv .mca{font-size:22px;margin:4px 0;color:#ffd54f}
+.mconv.go .mca{animation:mcar .5s ease-in-out 4 alternate}.mconv.fin .mcc{animation:mcpop .4s ease-out}
+.mconv .mcf{position:absolute;left:50%;top:44px;font-style:normal;font-size:20px;opacity:0;pointer-events:none;animation:mcfall .7s ease-in forwards}
+@keyframes mcar{to{transform:translateY(5px)}}@keyframes mcpop{50%{transform:scale(1.14)}}
+@keyframes mcfall{0%{opacity:0;transform:translate(calc(-50% + var(--x)),0)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,62px)}}
 </style>
 </head>
 <body>
@@ -3866,7 +3877,7 @@ const MODES=[
   steps:[['السلسلة','سمك ← كرسي ← يوسف ← فراولة…',()=>`<div class="mock"><div class="trail"><span>سمك</span><i>←</i><span>كرسي</span><i>←</i><span>يوسف</span></div></div>`],['الأرواح','عندك 3، كل غلطة بتاخد روح.',()=>mk.big('❤️❤️❤️')],['اختار طريقة اللعب','لوحدك، أونلاين، أو ضد الكمبيوتر.',mkx.opts],['المستوى','ضد الكمبيوتر اختار المستوى، وفي الآخر بتتقارن السلسلتين.',()=>`<div class="mock"><div class="seg">${Object.values(DIFF).map((d,k)=>`<button class="${k===3?'on':''}" style="pointer-events:none">${d[0]}</button>`).join('')}</div></div>`],['جرّب','اكتب كلمة تبدأ بالحرف اللي عليه الدور.',()=>tryBox('object','ك')]]},
  {id:'lightning',ic:'⚡',n:'سرعة البرق',rules:['دقيقة واحدة وحرف واحد والخانات بتنزل ورا بعض.','أقل من 4 ثواني = ×3، أقل من 8 = ×2، غير كده ×1.','تقدر تعدّي أي خانة من غير خسارة.','ضد الكمبيوتر: بتتقارن نقطك بنقطه في آخر الدقيقة.'],
   steps:[['بسرعة!','كل ما تجاوب أسرع النقط بتتضاعف.',()=>mk.big('⚡ ×3')],['عدّي','مش عارف؟ اضغط اللي بعده.',()=>mk.btn('⏭ اللي بعده','g')],['ضد الكمبيوتر','اختار المستوى وشوف مين يجمع أكتر في دقيقة.',mkx.opts]]},
- {id:'mil',ic:'💰',n:'مين هيكسب المليون؟',rules:['15 سؤال، مرتين في اليوم.','الأسئلة بتصعب بالتدريج، والأخير أصعب حاجة.','وسائل مساعدة: تلميح، حذف، والجمهور.','تقدر تنسحب في أي وقت وتاخد فلوسك، لكن لو غلطت بتخسر فلوس الجولة.','مفيش «من غير وقت» في المليون.'],
+ {id:'mil',ic:'💰',n:'مين هيكسب المليون؟',rules:['15 سؤال، مرتين في اليوم.','الأسئلة بتصعب بالتدريج، والأخير أصعب حاجة.','وسائل مساعدة: تلميح، حذف، والجمهور.','السلم بيوصل لمليون جوهرة، وأول ما تخلص الجواهر بتتحول لعملات (المليون = 3000 عملة).','تقدر تنسحب في أي وقت وتاخد جواهرك، لكن لو غلطت بتخسر جواهر الجولة.','مفيش «من غير وقت» في المليون.'],
   steps:[['السلم','15 درجة والجايزة بتكبر.',()=>`<div class="mock"><div class="ladder"><span class="top"><b>15</b>1500 🪙</span><span><b>14</b>500 🪙</span><span><b>13</b>400 🪙</span></div></div>`],['المساعدة','3 وسائل، كل واحدة مرة.',()=>mkx.chips(['💡 تلميح','✂️ حذف','👥 الجمهور'])],['الانسحاب','خايف تغلط؟ انسحب وخد فلوسك.',()=>mk.btn('💰 انسحب','g')]]},
  {id:'daily',ic:'★',n:'التحدي اليومي وسؤال اليوم',rules:['التحدي اليومي: حرف واحد و6 خانات و60 ثانية، نفس التحدي للكل، مرة في اليوم.','سؤال اليوم: خانة وحرف، إجابة واحدة في اليوم.','💡 معلومة اليوم: سؤال صعب في معلومات عامة، ولو مش عارفه بيقولك الإجابة.','كلهم بيتجددوا الساعة 12 بالليل بالوقت الحقيقي.'],
   steps:[['التحدي اليومي','نفس التحدي لكل اللاعبين.',()=>mk.sign('ب')],['سؤال اليوم','جاوب مرة واحدة واكسب عملات.',()=>mk.field('سؤال اليوم','…')],['ساعة اليوم','بعد ما تلعب بيظهر العد التنازلي.',()=>`<div class="mock center"><b style="font-family:Bungee;font-size:28px">⏳ 05:12:33</b></div>`]]},
@@ -3944,7 +3955,7 @@ const KB=[
  [['خانات','خانه','فئات','اضيف خانه'],'من «الخانات» تختار اللي يعجبك، أو مجموعات جاهزة، أو تضيف خانة من ابتكارك وتحفظ مجموعاتك.',['الخانات','cats']],
  [['تدريب','تمرين','اتعلم'],'التدريب من غير وقت، وجنب كل خانة 💡 بيوريك إجابة نموذجية، ومش بيزوّد XP ولا عملات.',['🎓 التدريب','setup:train']],
  [['دفتر','كلماتي','كلمات اتعلمتها'],'دفتر كلماتي بيحفظ كل إجابة نموذجية شفتها، وتراجعها بكروت تقلبها.',['📒 الدفتر','notebook']],
- [['مليون','المليون','مساعده','الجمهور'],'«مين هيكسب المليون؟»: 15 سؤال صعوبتهم بتزيد، مرتين في اليوم، وتقدر تنسحب وتاخد فلوسك. لو غلطت بتخرج من غير فلوس. و3 وسائل مساعدة: بدّل وتلميح والجمهور.',['💰 المليون','mil']],
+ [['مليون','المليون','مساعده','الجمهور'],'«مين هيكسب المليون؟»: 15 سؤال صعوبتهم بتزيد، مرتين في اليوم، وتقدر تنسحب وتاخد جواهرك (بتتحول لعملات، والمليون جوهرة = 3000 عملة). لو غلطت بتخرج من غيرها. و3 وسائل مساعدة: بدّل وتلميح والجمهور.',['💰 المليون','mil']],
  [['انقذه','انقاذ','مشنقه','خطر'],'«أنقذه!»: جاوب 6 صح قبل ما تغلط 5 مرات، وفيه 22 نوع خطر.',['🆘 أنقذه','rescue']],
  [['سلسله','اخر حرف'],'سلسلة الكلمات: كل كلمة تبدأ بآخر حرف من اللي قبلها، وعندك 3 أرواح.',['🔗 السلسلة','chain']],
  [['برق','سرعه','سريع'],'سرعة البرق: دقيقة وحرف واحد، وكل ما تجاوب أسرع النقط بتتضاعف لحد ×3.',['⚡ البرق','lightning']],
@@ -4348,24 +4359,24 @@ const milPlays=()=>{const t=(P.mil||{})[today()];return !t?0:typeof t.n==='numbe
 function mil(){P.mil=P.mil||{};const n=milPlays(),left=milMax()-n;
   show(`<div class="milbox"><div class="mlogo">💰</div><h2 class="mtitle">مين هيكسب المليون؟</h2>
   <p>15 سؤال صعوبتهم بتزيد سؤال ورا سؤال. كل إجابة صح بتطلّعك درجة في السلم.</p>
-  <div class="mrules"><span>🏳 تقدر تنسحب في أي وقت وتاخد فلوس آخر درجة</span><span>❌ لو غلطت أو الوقت خلص: <b>تخرج من غير فلوس</b></span><span>⏱ من 25 لـ35 ثانية لكل سؤال</span><span>🎯 مرتين في اليوم</span></div>
-  <div class="ladder mlad">${MLAD.map((p,i)=>`<span class="${i===14?'top':''} ${[4,9].includes(i)?'safe':''}"><b>${i+1}</b>${p} 🪙</span>`).reverse().join('')}</div>
+  <div class="mrules"><span>🏳 تقدر تنسحب في أي وقت وتاخد جواهر آخر درجة</span><span>❌ لو غلطت أو الوقت خلص: <b>تخرج من غير جواهر</b></span><span>${gemIc(16)} الجواهر بتتحول لعملات أول ما تخلص</span><span>⏱ من 25 لـ35 ثانية لكل سؤال</span><span>🎯 مرتين في اليوم</span></div>
+  <div class="ladder mlad">${MLAD.map((p,i)=>`<span class="${i===14?'top':''} ${[4,9].includes(i)?'safe':''}"><b>${i+1}</b><u>${milN(MLGEM[i])} ${gemIc(15)}</u><small>${milN(p)} 🪙</small></span>`).reverse().join('')}</div>
   ${left>0?`<p class="mute">فاضلك ${left} محاولة النهارده</p><button class="btn y w" data-act="milgo">ابدأ</button>`:`${cdRing('لحد المحاولات الجديدة',1)}${BOOSTCAP['milx']&&boostToday('milx')>=BOOSTCAP['milx']?`<p class="small mute" style="margin:10px 0 0">🔒 اشتريت المحاولة الزيادة بتاعة النهارده — ارجع بكرة</p>`:`<button class="ubuy" data-act="ubuy" data-arg="milx"><span>💰</span><b>العب محاولة زيادة دلوقتي</b><i class="gem"></i>800</button>`}`}<button class="btn g w" style="margin-top:10px" data-act="home">الرئيسية</button></div>`,'mil');document.body.classList.add('milth');}
 function milStart2(){P.mil=P.mil||{};if(milPlays()>=milMax())return;const t=P.mil[today()];P.mil[today()]={n:milPlays()+1,best:(t&&t.best)||0};ML={i:0,bank:0,day:today(),life:{swap:1,hint:1,aud:1}};bump('milGames');save();milNext2()}
 function milNext2(q){const i=ML.i,lvl=q?q.lvl:milLevel2(i);q=q||milQ2(lvl);ML.q=q;
   const LVN={easy:'سهل',mid:'متوسط',hard:'صعب',hard2:'صعب جدًا',final:'السؤال الأخير 🔥'}[lvl];
-  const top=`<div class="mlad mini2">${MLAD.map((p,j)=>`<span class="${j===i?'cur':j<i?'done':''}">${p>=1000?(p/1000)+'K':p}</span>`).join('')}</div>
-   <div class="row sp" style="margin:6px 0"><b>السؤال ${i+1} من 15</b><span class="lvl ${lvl==='easy'?'ok':lvl==='mid'?'mid':'bad'}">${LVN}</span><b>🪙 ${MLAD[i]}</b></div>`;
+  const top=`<div class="mlad mini2">${MLAD.map((p,j)=>`<span class="${j===i?'cur':j<i?'done':''}">${j===14?"1M":j+1}</span>`).join('')}</div>
+   <div class="row sp" style="margin:6px 0"><b>السؤال ${i+1} من 15</b><span class="lvl ${lvl==='easy'?'ok':lvl==='mid'?'mid':'bad'}">${LVN}</span><b class="mnow">${gemIc(18)} ${milN(MLGEM[i])}</b></div>`;
   const bottom=`<div class="card mlife"><div class="grid3"><button class="btn ${ML.life.swap?'b':'g'} sm" data-act="mlife" data-arg="swap" ${ML.life.swap?'':'disabled'}>🔄 بدّل</button><button class="btn ${ML.life.hint?'b':'g'} sm" data-act="mlife" data-arg="hint" ${ML.life.hint?'':'disabled'}>💡 تلميح</button><button class="btn ${ML.life.aud?'b':'g'} sm" data-act="mlife" data-arg="aud" ${ML.life.aud?'':'disabled'}>👥 الجمهور</button></div><div id="mlh"></div>
-   <button class="btn g w" style="margin-top:10px" data-act="milquit">🏳 انسحب وخد ${ML.bank} عملة</button></div>`;
+   <button class="btn g w" style="margin-top:10px" data-act="milquit">🏳 انسحب${ML.bank?' وخد '+milTxt(ML.bank):''}</button></div>`;
   quickQ({L:q.L,cat:q.c,time:MTIME[lvl],top,bottom,cards:false,done:r=>{
-    if(r.ok){ML.bank=MLAD[i];/* اليوم اللي الجيم بدأ فيه، عشان لو عدّت 12 بالليل وإنت بتلعب الجيم ميعلقش */const md=ML.day||today();P.mil=P.mil||{};const t=P.mil[md]||(P.mil[md]={n:1,best:0});t.best=Math.max(t.best||0,i+1);save();if(i===14)return milEnd2('win');ML.i++;toast(`✅ صح! وصلت ${MLAD[i]} عملة`,1);FX=setTimeout(milNext2,600)}
+    if(r.ok){ML.bank=MLAD[i];/* اليوم اللي الجيم بدأ فيه، عشان لو عدّت 12 بالليل وإنت بتلعب الجيم ميعلقش */const md=ML.day||today();P.mil=P.mil||{};const t=P.mil[md]||(P.mil[md]={n:1,best:0});t.best=Math.max(t.best||0,i+1);save();if(i===14)return milEnd2('win');ML.i++;toast(`✅ صح! وصلت ${milN(MLGEM[i])} جوهرة`,1);FX=setTimeout(milNext2,600)}
     else{if(r.sug)nbAdd(r.sug,q.c,q.L,'mil');milEnd2('lose',r)}}});document.body.classList.add('milth');}
 function milEnd2(how,r){stopTimers();QQ=null;markPlayed();const prize=how==='lose'?0:ML.bank;if(prize)addCoins(prize);if(how==='win'){bump('milWins');P.xp+=500}else P.xp+=ML.i*10;save();const got=checkAch();
   show(`<div class="milbox"><div class="mlogo">${how==='win'?'🏆':how==='quit'?'🏳':'💔'}</div><h2 class="mtitle">${how==='win'?'كسبت المليون!':how==='quit'?'انسحبت بذكاء':'إجابة غلط'}</h2>
-  <div class="big mgold">${prize} 🪙</div><p>${how==='win'?'جاوبت الـ15 سؤال!':how==='quit'?`انسحبت عند السؤال ${ML.i+1} وخدت فلوسك.`:`وقفت عند السؤال ${ML.i+1} وخسرت فلوس الجولة.${r&&r.sug?` كان ممكن تكتب: <b>${esc(r.sug)}</b>`:''}`}</p>
+  ${milConv(prize)}<p>${how==='win'?'جاوبت الـ15 سؤال!':how==='quit'?`انسحبت عند السؤال ${ML.i+1} وخدت جواهرك.`:`وقفت عند السؤال ${ML.i+1} وخسرت جواهر الجولة.${r&&r.sug?` كان ممكن تكتب: <b>${esc(r.sug)}</b>`:''}`}</p>
   ${got.length?`<p>${got.map(a=>`<span class="badge k">${a.ic} ${esc(a.name)}</span>`).join(' ')}</p>`:''}
-  ${milPlays()<2?`<button class="btn y w" data-act="mil">محاولة تانية (فاضل ${milMax()-milPlays()})</button>`:cdRing('لحد المحاولات الجديدة')}<button class="btn g w" style="margin-top:10px" data-act="home">الرئيسية</button></div>`,'milend');document.body.classList.add('milth');ML=null/* الجيم خلص: ميتحسبش تاني لو دوست رجوع */}
+  ${milPlays()<2?`<button class="btn y w" data-act="mil">محاولة تانية (فاضل ${milMax()-milPlays()})</button>`:cdRing('لحد المحاولات الجديدة')}<button class="btn g w" style="margin-top:10px" data-act="home">الرئيسية</button></div>`,'milend');document.body.classList.add('milth');milConvGo();ML=null/* الجيم خلص: ميتحسبش تاني لو دوست رجوع */}
 
 /* ====== زرار الرجوع ====== */
 const INGAME=['play','spin','turn','review','wait','quick','sb','verify','joining','pickl'];
@@ -4378,6 +4389,22 @@ function goBack(){if(PZ.on&&document.querySelector('.cover.pzc')){if(PZ.by==='me
 try{const AP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(AP)AP.addListener('backButton',goBack)}catch(e){}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});
 
+/* ===== 💠 جواهر المليون =====
+   السلم بيتحسب بـ«الجواهر» لحد 1,000,000 جوهرة، وفي آخر الجيم بتتحول لعملات اللعبة بنفس قيمة السلم القديم (MLAD، أقصاها 3000).
+   ML.bank بيفضل بالعملات في كل الحسابات، والجواهر للعرض بس، فمستحيل الرقمين يختلفوا */
+const MLGEM=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+const milN=n=>Number(n||0).toLocaleString('en-US');
+const milGemOf=c=>{const i=MLAD.indexOf(+c);return i<0?0:MLGEM[i]};
+const milTxt=c=>milN(milGemOf(c))+' جوهرة';
+const gemIc=(s=22)=>`<svg class="mgem" viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true"><path d="M11 5H29L38 16L20 36L2 16Z" fill="#7c3aed"/><path d="M11 5L14 16L20 5ZM29 5L26 16L20 5Z" fill="#ddd6fe"/><path d="M20 5L14 16H26Z" fill="#a78bfa"/><path d="M2 16H14L20 36Z" fill="#6d28d9"/><path d="M38 16H26L20 36Z" fill="#4c1d95"/><path d="M14 16H26L20 36Z" fill="#8b5cf6"/><path d="M11 5H29L38 16L20 36L2 16Z" fill="none" stroke="#ffd54f" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+/* كارت التحويل في شاشة النهاية: الجواهر بتنزل لصفر والعملات بتطلع، زي تحويل المفاتيح لعملات */
+const milConv=c=>c?`<div class="mconv" id="mconv" data-c="${+c}"><div class="mcj">${gemIc(38)}<b id="mcj">${milN(milGemOf(c))}</b><small>جوهرة</small></div><div class="mca">⬇</div><div class="mcc"><span>🪙</span><b id="mcc">0</b><small>عملة</small></div></div>`:`<div class="big mgold mcz">0 ${gemIc(40)}</div>`;
+function milConvGo(){const el=$('#mconv');if(!el)return;const c=+el.dataset.c,g=milGemOf(c),J=$('#mcj'),C=$('#mcc');
+  const end=()=>{if(!el.isConnected)return;J.textContent=milN(g);C.textContent=milN(c);el.classList.remove('go');el.classList.add('fin')};
+  if(RM())return end();
+  setTimeout(()=>{if(!el.isConnected)return;el.classList.add('go');for(let i=0;i<9;i++){const f=document.createElement('i');f.className='mcf';f.textContent='🪙';f.style.cssText=`--x:${Math.round((Math.random()-.5)*120)}px;animation-delay:${i*150}ms`;el.appendChild(f)}
+    const t0=performance.now(),T=1700;const step=t=>{if(!el.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/T)),e=1-Math.pow(1-k,2);J.textContent=milN(Math.round(g*(1-e)));C.textContent=milN(Math.round(c*e));if(k<1)requestAnimationFrame(step);else end()};requestAnimationFrame(step);
+    /* لو الموبايل وقّف الأنيميشن (الشاشة اتقفلت مثلًا) الرقم النهائي بيظهر برضه */setTimeout(end,T+900)},900)}
 /* ====== الأقفاص ====== */
 
 /* ====== أنيميشن الفتح ====== */
@@ -5948,7 +5975,7 @@ const A={
   nbcards:()=>nbCards(),nbflip:()=>{const f=$('#fl');if(f&&NBF)f.innerHTML=`<span class="small mute">${esc(catOf(NBF.c).name)} بحرف «${showL(NBF.L)}»</span><b style="font-size:34px;margin-top:8px">${esc(NBF.w)}</b>`},
   nbknow:k=>{if(NBF&&k==='1'){NBF.ok=true;save();checkAch()}nbCards()},
   gift:()=>claimGift(),backgift:()=>claimBack(),sclaim:i=>sClaim(i),
-  milgo:()=>milStart2(),milquit:()=>{if(!ML)return;const q=QQ;if(q)q.pz=1;document.body.classList.add('qpz');const un=()=>{if(q)q.pz=0;document.body.classList.remove('qpz')};ask('تنسحب؟',`هتاخد ${ML.bank} عملة وتخرج. (الوقت واقف لحد ما تختار)`,()=>{un();stopTimers();QQ=null;milEnd2('quit')},'انسحب','كمّل',un)},
+  milgo:()=>milStart2(),milquit:()=>{if(!ML)return;const q=QQ;if(q)q.pz=1;document.body.classList.add('qpz');const un=()=>{if(q)q.pz=0;document.body.classList.remove('qpz')};ask('تنسحب؟',`${ML.bank?`هتاخد ${milTxt(ML.bank)} (${milN(ML.bank)} عملة) وتخرج.`:'لسه مكسبتش جواهر.'} (الوقت واقف لحد ما تختار)`,()=>{un();stopTimers();QQ=null;milEnd2('quit')},'انسحب','كمّل',un)},
   cages,genie,buykey:n=>buyKey(n),opencage:i=>openCage(i),myst:()=>openMyst(),gql:l=>{GQ.L=l;keep(genie)},gqgo:()=>genie(true),gqsave:w=>{nbAdd(w,GQ.c,GQ.L,'genie');toast('📒 اتحفظت في دفترك')},mlife:k=>milLife(k),mpick:w=>{const i=$('#qi');if(i){i.value=w;i.focus({preventScroll:true})}},
   kids:()=>{P.kids=!P.kids;save();applyKids();settings();toast(P.kids?'🧸 نظام الصغيرين اشتغل':'نظام الصغيرين اتقفل')},hardtg:()=>{P.set.hard=!P.set.hard;save();settings()},
   avatars,achs,themes,menu,journey,rescue,chain,lightning,
@@ -5991,7 +6018,7 @@ function liveGame(){try{
 function leaveAsk(kind,then){
   if(kind==='gx')return A.gxquit();if(kind==='du')return A.duquit();
   if(kind==='pal')return ask('تنسحب من الماتش؟','الماتش هيضيع عليك.',()=>{if(PG){PG.done=1;clearTimeout(PG.tm);clearInterval(PG.iv)}PG=null;then()},'اخرج','كمّل');
-  const T={mil:['متأكد إنك عايز تخرج؟',`لو خرجت المحاولة دي هتضيع عليك${ML&&ML.bank?` ومعاها ${ML.bank} عملة`:''}.`],online:['متأكد إنك عايز تخرج؟','هتخرج من المباراة الأونلاين.'],g:['متأكد إنك عايز تخرج؟','الجولة دي وإجاباتك فيها هيضيعوا عليك.'],q:['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك ومش هيتحفظ.']}[kind]||['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك.'];
+  const T={mil:['متأكد إنك عايز تخرج؟',`لو خرجت المحاولة دي هتضيع عليك${ML&&ML.bank?` ومعاها ${milTxt(ML.bank)}`:''}.`],online:['متأكد إنك عايز تخرج؟','هتخرج من المباراة الأونلاين.'],g:['متأكد إنك عايز تخرج؟','الجولة دي وإجاباتك فيها هيضيعوا عليك.'],q:['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك ومش هيتحفظ.']}[kind]||['متأكد إنك عايز تخرج؟','الجيم ده هيضيع عليك.'];
   /* الوقت بيقف لحد ما تختار، زي زرار الانسحاب */if(QQ){QQ.pz=1;document.body.classList.add('qpz')}
   ask(T[0],T[1],()=>{const on=kind==='online';abortGame();if(!on)then()},'أيوه اخرج','كمّل')}
 document.addEventListener('input',e=>{if(e.target.dataset.loc!=null){P.locals[+e.target.dataset.loc]=e.target.value;save()}});
@@ -7418,7 +7445,7 @@ const BOOST={
  shield:['🛡','درع السلسلة','غلطة واحدة في السلسلة من غير ما تخسر روح',300],
  pick:['✋','كارت اختار الحرف','في جولة لوحدك أو ضد الكمبيوتر تختار الحرف بدل العجلة',150],
  gnx:['🧞','بحث زيادة للجني','بحث إضافي النهارده بعد ما الـ10 يخلصوا · لحد 2 في اليوم',100],
- milx:['💰','محاولة زيادة في المليون','محاولة تالتة النهارده (الجايزة لحد 3000) · مرة واحدة في اليوم',800],
+ milx:['💰','محاولة زيادة في المليون','محاولة تالتة النهارده (الجايزة لحد مليون جوهرة = 3000 عملة) · مرة واحدة في اليوم',800],
  jun:['🔓','فك قفل الرحلة','تكمّل الرحلة على طول من غير ما تستنى',250]};
 /* باكات الخانات المقفولة (قواميس خاصة) */
 const CPACK={club:['⚽','أندية كرة القدم',500],capital:['🏛','عاصمة',500],egplace:['🇪🇬','مكان في مصر',500],instrument:['🎻','آلة موسيقية',500],body:['🫀','عضو في الجسم',500],fish:['🐟','أسماك وبحريات وأكلات بحرية',500],bird:['🐦','طيور',500],insect:['🐞','حشرات',500],color:['🎨','ألوان',500],egplayer:['🇪🇬','لاعب مصري',500],grain:['🌾','حبوب وعطارة',500],game:['🎮','لعبة',500],tool:['🔧','أداة أو عِدة',500],sick:['🤒','مرض أو عرض',500]};

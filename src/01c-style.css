@@ -684,4 +684,15 @@ body.kb[data-scr=quick] .rslog{white-space:nowrap;overflow:hidden;text-overflow:
 .wddr2 i{font-style:normal;font-size:15px;margin-inline-end:2px;flex:none}
 .wddr2 button{flex:0 1 34px;min-width:0;height:34px;padding:0;border-radius:9px;border:2px dashed var(--line);background:var(--card);color:var(--ink);font:700 18px/1 inherit;font-family:inherit;display:grid;place-items:center}
 .wddr2 button.in{border-style:solid}.wddr2 button.cur{border-color:#ffb300;box-shadow:0 0 0 2px #ffb30055}
+.mgem{vertical-align:-.18em;flex:none}
+.milbox .ladder.mlad span u{text-decoration:none;font-weight:800;margin-inline-end:auto}.milbox .ladder.mlad span>b{min-width:1.9em;opacity:.7;text-align:start}.milbox .ladder.mlad span small{opacity:.75;font-size:.8em;white-space:nowrap}
+.mnow{white-space:nowrap}
+.mconv{position:relative;width:min(300px,100%);margin:12px auto;padding:14px 12px;border-radius:22px;background:#141a5c;border:2px solid #c9a227;color:#fff}
+.mconv>div{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.15}
+.mconv b{font:400 clamp(28px,9vw,40px)/1.1 Lalezar,LalezarL,sans-serif;color:#ffd54f;font-variant-numeric:tabular-nums}
+.mconv .mcj b{color:#ddd6fe}.mconv small{color:#d6d9ff;font-size:14px}.mconv .mcc span{font-size:32px}.mconv .mca{font-size:22px;margin:4px 0;color:#ffd54f}
+.mconv.go .mca{animation:mcar .5s ease-in-out 4 alternate}.mconv.fin .mcc{animation:mcpop .4s ease-out}
+.mconv .mcf{position:absolute;left:50%;top:44px;font-style:normal;font-size:20px;opacity:0;pointer-events:none;animation:mcfall .7s ease-in forwards}
+@keyframes mcar{to{transform:translateY(5px)}}@keyframes mcpop{50%{transform:scale(1.14)}}
+@keyframes mcfall{0%{opacity:0;transform:translate(calc(-50% + var(--x)),0)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,62px)}}
 </style>

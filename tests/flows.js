@@ -188,5 +188,11 @@ const lt=await ev(`(async()=>{const ow=wiki,oa=aiAsk,U='https://upload.wikimedia
   delete (P.winfo||{})['fruit|'+key('ليتشي')];try{return (await wordInfo('ليتشي','fruit')).img}finally{wiki=ow;aiAsk=oa}})()`);
 log(/Litchi_chinensis_fruits/.test(lt),'الليتشي: صورة التمرة مش الشجرة',lt);
 log(await ev("!wdPool().fish.some(x=>x[0]==='تونا')&&wdPool().fish.some(x=>x[0]==='تونة')&&validate('fish','تونا','ت').s==='ok'"),'تونة هي المكتوبة، و«تونا» لسه بتتقبل إجابة',await ev("JSON.stringify(validate('fish','تونا','ت'))"));
+/* 38 المليون: السلم بالجواهر لحد مليون، والتحويل بنفس العملات القديمة بالظبط */
+log(await ev("MLGEM.length===MLAD.length&&MLGEM[14]===1000000&&MLGEM.every((x,i)=>!i||x>MLGEM[i-1])&&milGemOf(3000)===1000000&&milGemOf(10)===100"),'سلم المليون: 15 درجة وآخرها 1,000,000');
+for(const [how,bank,i,add,g] of [['win',3000,14,3000,'1,000,000'],['quit',100,5,100,'1,000'],['lose',500,9,0,'']]){
+ await ev(`document.querySelectorAll('.cover').forEach(x=>x.remove());P.coins=1000;save();ML={i:${i},bank:${bank},day:today()};milEnd2('${how}')`);const c=await ev("P.coins");await p.waitForTimeout(add?3900:300);
+ const tx=await ev("(document.querySelector('#mconv')||{innerText:''}).innerText.replace(/\\s+/g,' ')");
+ log(c===1000+add&&(!g||(tx.includes(g)&&tx.includes(add.toLocaleString('en-US')))),'المليون ('+how+'): العملات زادت '+add+' بالظبط والتحويل باين',c+' | '+tx)}
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

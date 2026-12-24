@@ -127,7 +127,7 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('stop_its_complete
   log(!(await (hp===A?B:A).evaluate(()=>__ev('!!wdHintOk()'))),'اللي بدأ الجولة مايقدرش ياخد التلميح');
   if(short)log(!(await hp.evaluate(()=>__ev('!!wdHintOk()'))),'الكلمة 3 حروف: التلميح مقفول');
   else{await hp.evaluate(()=>__ev('wdHint()'));
-  log(await until(ho,()=>__ev('!!WD.hinted&&WD.rows.some(x=>x.h)'),6000)&&await hp.evaluate(()=>__ev("WD.rows.find(x=>x.h).r.filter(x=>x==='p').length===1")),'تلميح الكمبيوتر البنفسجي وصل للاتنين وفيه حرف واحد بنفسجي')}
+  log(await until(ho,()=>__ev('!!WD.hinted&&WD.rows.some(x=>x.h)'),6000)&&await hp.evaluate(()=>__ev("(n=>n===1||(n===2&&WD.n>=6))(WD.rows.find(x=>x.h).r.filter(x=>x==='p').length)")),'تلميح الكمبيوتر البنفسجي وصل للاتنين (حرف واحد، أو حرفين في الكلمات الـ6 حروف)')}
   /* 8ب) ريماتش مع نفس الصاحب: من غير ما تختار صاحب تاني */
   await act(A,'fpick','xo');log(!(await A.$('.cover [data-fi="0"]'))&&await until(B,()=>__ev("!!(GX&&GX.online)"),12000),'«نفس اللعبة مع صاحبك» بعد الماتش بيبدأ مع نفس الصاحب على طول (إكس أو)');
   await B.evaluate(()=>__ev("GX&&clearInterval(GX.tm)"));await act(B,'fragain','wd');
