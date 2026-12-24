@@ -2,16 +2,16 @@
  "🧊 تعليق الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true": {
   "kind": "🧊 تعليق",
   "first": 1797590272089,
-  "n": 14,
+  "n": 18,
   "scr": {
-   "play": 14
+   "play": 18
   },
   "ver": {
-   "1.0.": 14
+   "1.0.": 18
   },
   "sample": "الساعة واقفة على 70 في play (g) · QQ=false TIMER=true G.playing=true",
-  "last": 1798078912796,
-  "trail": "02:21:40 دوس home\n02:21:40 شاشة home\n02:21:40 دوس setup:bots\n02:21:40 دوس opp:4\n02:21:40 دوس uniqtg\n02:21:40 دوس start\n02:21:40 شاشة spin\n02:21:44 شاشة play\n02:21:46 شاشة review\n02:21:46 دوس home\n02:21:47 شاشة home\n02:21:47 دوس setup:bots\n02:21:47 دوس start\n02:21:47 شاشة spin\n02:21:51 شاشة play"
+  "last": 1798106727798,
+  "trail": "10:05:15 دوس home\n10:05:15 شاشة home\n10:05:15 دوس setup:bots\n10:05:15 دوس opp:4\n10:05:15 دوس uniqtg\n10:05:15 دوس start\n10:05:15 شاشة spin\n10:05:19 شاشة play\n10:05:21 شاشة review\n10:05:21 دوس home\n10:05:22 شاشة home\n10:05:22 دوس setup:bots\n10:05:22 دوس start\n10:05:22 شاشة spin\n10:05:26 شاشة play"
  },
  "🧊 تعليق الساعة واقفة على 57 في quick (q) · QQ=true TIMER=true G.playing=false": {
   "kind": "🧊 تعليق",
