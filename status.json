@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T01:48:42.499Z",
+ "at": "2026-12-25T08:24:25.850Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -12,59 +12,66 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 1,
-   "fail": 0,
-   "last": "openai/gpt-4.1-mini: 5/5"
+   "ok": 0,
+   "fail": 1,
+   "last": "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo"
+  },
+  "google": {
+   "ok": 4,
+   "fail": 0
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 5,
+   "fail": 4,
    "last": "no results/blocked"
   },
-  "google": {
-   "ok": 5,
-   "fail": 0
-  },
   "wikidata": {
-   "ok": 5,
+   "ok": 4,
    "fail": 0
   },
   "wikisearch": {
-   "ok": 5,
+   "ok": 4,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 5,
+   "ok": 4,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 5,
+   "ok": 4,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 5,
+   "ok": 4,
    "fail": 0
+  },
+  "ai": {
+   "ok": 0,
+   "fail": 4,
+   "last": "This operation was aborted"
   },
   "mojeek": {
    "ok": 0,
-   "fail": 3,
+   "fail": 2,
    "last": "no results/blocked"
   },
   "bing": {
    "ok": 1,
-   "fail": 2,
+   "fail": 1,
    "last": "no results/blocked"
   }
  },
  "got": 0,
  "approved": 0,
- "rejected": 1,
+ "rejected": 0,
  "pending": 4,
  "requeued": 0,
  "aidbg": [
   "models.github.ai openai/gpt-4.1-mini 200 OK ",
   "models.github.ai openai/gpt-4o-mini 200 OK ",
   "fetch failed",
-  "fetch failed"
+  "fetch failed",
+  "text.pollinations.ai openai 402 {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 100 replies a day per network.",
+  "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo"
  ]
 }
