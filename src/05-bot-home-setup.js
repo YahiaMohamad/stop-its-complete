@@ -69,7 +69,7 @@ let TDT='';
 function home(){try{boxAvMig()}catch(e){}
   if(!P.name)return onboard();
   const L=lvl(P.xp),gc=giftCard(),ms=msInit(),msOk=ms.ids.some((id,j)=>!ms.got[j]&&mProg(j)>=MPOOL[id].n)||(ms.got.every(Boolean)&&!ms.bonus);
-  const T=[['gift','🎁','الهدية',gc,P.gift&&P.gift.last!==today()],['myst','🃏','الكارت',mystCard(),!mystLeft()],['msn','🎯','المهام',missionCard(),msOk],['q','❓','السؤال',qotdCard(),!(P.qotd||{})[today()]],['f','💡','المعلومة',factCard(),!(P.fact||{})[today()]]];
+  const T=[['gift','🎁','الهدية',gc,P.gift&&P.gift.last!==today()],['myst','🕵️','الكارت',mystCard(),!mystLeft()],['msn','🎯','المهام',missionCard(),msOk],['q','❓','السؤال',qotdCard(),!(P.qotd||{})[today()]],['f','💡','المعلومة',factCard(),!(P.fact||{})[today()]]];
   const act=T.some(t=>t[0]===TDT)?TDT:(T.find(t=>t[4])||T[0])[0],nReady=T.filter(t=>t[4]).length;
   const F=[['setup','bots','🤖','ضد الكمبيوتر','5 مستويات','#ff6b5b','#e0392b'],['online','','🌐','أونلاين','العب مع صحابك','#2ec4b6','#0f8a7e'],['gx','',gxLogo().replace('class="gxlg"','class="fic"'),'صفّها!','إكس أو و بينجو','#ffb547','#f07b14'],['wordle','',wdLogo().replace('class="wdlg"','class="fic"'),'حزّر فزّر','خمّن الكلمة','#8b7bff','#5b45e0']];
   show(`${boxAvail()>0?`<div class="alertb"><span>🎁</span><div><b>صندوق فوز جاهز!</b><small>كسبت ${P.wins} ماتش</small></div><button class="btn y sm" data-act="boxes">افتحه</button></div>`:''}

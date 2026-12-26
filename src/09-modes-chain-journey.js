@@ -121,7 +121,7 @@ let NBT='mine';const nbTabs=()=>`<div class="seg" style="margin:4px 0 12px"><but
 function notebook(){if(NBT==='bot')return nbBot();const nb=P.nb||[],known=nb.filter(x=>x.ok).length,groups={};nb.forEach(x=>{(groups[x.c]=groups[x.c]||[]).push(x)});
   show(`<div class="row sp" style="margin-bottom:6px"><h2>📒 دفتر كلماتي</h2><span class="badge k">${nb.length} كلمة</span></div>${nbTabs()}
   <p class="small mute" style="margin-top:0">الكلمات هنا مش إجاباتك: دي الإجابات النموذجية اللي اللعبة بتقترحها («💡 كان ممكن») لما تغلط أو تسيب خانة فاضية، أو من لمبة المساعدة. دوس على أي كلمة تعرف جت منين. حافظ منهم ${known}.</p>
-  ${nb.length?`<button class="btn y w" data-act="nbcards">🃏 راجع بالكروت</button>`:'<div class="card center mute">الدفتر لسه فاضي. العب، وأي خانة تغلط فيها هتتعلم كلمتها هنا.</div>'}
+  ${nb.length?`<button class="btn y w" data-act="nbcards">🗂 راجع بالكروت</button>`:'<div class="card center mute">الدفتر لسه فاضي. العب، وأي خانة تغلط فيها هتتعلم كلمتها هنا.</div>'}
   ${Object.entries(groups).map(([c,l])=>`<div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">${esc(catOf(c).name)} <span class="small mute">(${l.length})</span></h3><div class="chips">${l.slice(0,80).map(x=>`<button type="button" class="badge nbw ${x.ok?'k':'off'}" data-act="nbinfo" data-arg="${esc(x.k)}">${x.ok?'✓ ':''}${esc(x.w)} <i>💡</i></button>`).join('')}</div></div>`).join('')}`,'nb');}
 
 /* 🤖 الكلمات اللي المراجع الآلي اعتمدها ودخلت القاموس (عشان تتطمن إنه شغال) */
@@ -149,7 +149,7 @@ function nbInfo(k){const x=(P.nb||[]).find(y=>y.k===k);if(!x)return;document.que
    <div class="grid2" style="margin-top:12px"><button class="btn ${x.ok?'g':'k'}" data-ok="1">${x.ok?'↩︎ لسه بتعلمها':'✓ حفظتها'}</button><button class="btn g" data-x="1">تمام</button></div></div>`;
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]')){d.remove();return}if(e.target.closest('[data-ok]')){x.ok=!x.ok;save();d.remove();keep(notebook)}});document.body.appendChild(d);wiLoad(x.w,x.c,'#nbinf')}
 function nbCards(){const nb=(P.nb||[]).filter(x=>!x.ok),pool=nb.length?nb:(P.nb||[]);if(!pool.length)return notebook();NBF=rnd(pool);
-  show(`<div class="row sp" style="margin-bottom:10px"><h2>🃏 كروت المراجعة</h2><button class="btn g sm" data-act="notebook">الدفتر</button></div>
+  show(`<div class="row sp" style="margin-bottom:10px"><h2>🗂 كروت المراجعة</h2><button class="btn g sm" data-act="notebook">الدفتر</button></div>
   <button class="flash" id="fl" data-act="nbflip"><span class="small mute">اذكر</span><b>${esc(catOf(NBF.c).name)}</b><span>بحرف</span><span class="mini" style="margin:6px auto 0">${showL(NBF.L)}</span><span class="small mute" style="margin-top:10px">اضغط عشان تشوف الإجابة</span></button>
   <div class="grid2" style="margin-top:12px"><button class="btn k" data-act="nbknow" data-arg="1">عرفتها ✓</button><button class="btn g" data-act="nbknow" data-arg="0">لسه ✗</button></div>
   <p class="small mute center">باقي ${nb.length} كلمة لسه مش حافظها</p>`,'nbc');}

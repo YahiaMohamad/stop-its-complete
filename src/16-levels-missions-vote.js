@@ -20,7 +20,7 @@ function road(){const RW=SCR==='road',RY=scrollY,L=lvl(P.xp),g=P.lvGot||[],can=l
   const chip=(ic,t)=>`<span class="rwc">${ic} ${t}</span>`;
   const node=n=>{const r=lvReward(n),st=g.includes(n)?'got':n<=L.n?'can':'lock',mile=r.big||r.av>=0;
     return`<div class="rn ${st} ${r.big?'big':mile?'mile':''}" id="rn${n}"><div class="rdot">${n}</div><div class="rbody"><div class="row sp" style="flex-wrap:nowrap;gap:8px"><b>مستوى ${n}${r.big?' 🏆':''}</b>${st==='can'?`<button class="btn y sm" data-act="lvclaim" data-arg="${n}">استلم</button>`:st==='got'?'<span class="rck">✓ اتاخدت</span>':`<span class="rlk">${LV[n-1][0].toLocaleString('en')} XP</span>`}</div>
-     <div class="rrw">${r.av>=0?`<span class="av s t-legend">${avIn('l:'+r.av)}</span>`:''}${chip('🪙',r.coins+(r.box?(r.big?250:100)+n*4:0))}${r.keys?chip('🔑',r.keys):''}${r.cards?chip('🃏',r.cards):''}${r.box?chip('🎁',r.big?'صندوق ضخم':'صندوق'):''}</div>
+     <div class="rrw">${r.av>=0?`<span class="av s t-legend">${avIn('l:'+r.av)}</span>`:''}${chip('🪙',r.coins+(r.box?(r.big?250:100)+n*4:0))}${r.keys?chip('🔑',r.keys):''}${r.cards?chip('💪',r.cards):''}${r.box?chip('🎁',r.big?'صندوق ضخم':'صندوق'):''}</div>
      ${r.av>=0?`<div class="small mute">أفاتار حصري: ${esc(LVR[r.av][0])}</div>`:''}</div></div>`};
   show(`<div class="rdh"><div class="row" style="flex-wrap:nowrap;gap:12px">${avHTML(P)}<div style="flex:1"><h2 style="color:#fff">مستوى ${L.n}</h2><div class="small">${esc(L.t)}</div></div><div class="rdhn"><b>${100-L.n}</b><small>مستوى فاضل</small></div></div>
    <div class="bar" style="margin-top:10px;background:rgba(255,255,255,.25)"><i style="width:${L.pct}%"></i></div><div class="small" style="opacity:.9;margin-top:4px">${P.xp} XP${L.nx?' من '+L.nx+' للمستوى الجاي':' · وصلت للقمة!'}</div>
@@ -108,7 +108,7 @@ const MPOOL=[
  {k:'lightGames',n:1,t:'العب سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},{k:'lightPts',n:150,t:'اجمع 150 نقطة في سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},
  {k:'milGames',n:1,t:'العب «من سيربح المليون»',ic:'💰',go:'mil',g:'ml'},{k:'jPlays',n:1,t:'العب مرحلة في رحلة الخريطة',ic:'🗺',go:'journey',g:'jr'},{k:'jWins',n:1,t:'اكسب نجمة في رحلة الخريطة',ic:'⭐',go:'journey',g:'jr'},
  {k:'sbGames',n:1,t:'العب معركة السرعة',ic:'🏁',go:'arena',g:'sb'},{k:'okAns',n:15,t:'جاوب 15 إجابة صح في الألعاب السريعة',ic:'✅',go:'chain',g:'ok'},{k:'facts',n:1,t:'جاوب «معلومة اليوم»',ic:'💡',go:'home',g:'fa'},
- {k:'mixGames',n:1,t:'العب العشوائي السريع',ic:'🔀',go:'setup:mix',g:'mx'},{k:'cardsUsed',n:1,t:'استخدم كارت قوة',ic:'🃏',go:'setup:bots',g:'cd'}];
+ {k:'mixGames',n:1,t:'العب العشوائي السريع',ic:'🔀',go:'setup:mix',g:'mx'},{k:'cardsUsed',n:1,t:'استخدم كارت قوة',ic:'💪',go:'setup:bots',g:'cd'}];
 const mVal=k=>k==='games'?(P.games||0):k==='wins'?(P.wins||0):((P.st||{})[k]||0);
 function msPick(dn,avoid){const r=mulberry(dn*7+13),pick=[],gs=[];let g=0;while(pick.length<3&&g++<400){const m=MPOOL[Math.floor(r()*MPOOL.length)];if(gs.includes(m.g)||(g<300&&avoid.includes(m.g)))continue;gs.push(m.g);pick.push(MPOOL.indexOf(m))}return pick}
 const msGroups=dn=>{let prev=[];for(let k=dn-6;k<dn;k++)prev=msPick(k,prev).map(i=>MPOOL[i].g);return prev};
@@ -187,7 +187,7 @@ function worldBoard(){const mine=wkTrack(),left=Math.max(0,wkEndMs()-tnow()),dd=
    ${WB&&WB.me?`<p style="margin:8px 0 0">ترتيبك دلوقتي: <b>${WB.me}</b> من ${WB.n}</p>`:''}${WB&&!WB.me&&mine>0?`<p class="small mute" style="margin:8px 0 0">⏳ نقطك الأسبوع ده لسه بتتسجل على السيرفر، بتظهر خلال دقايق.</p>`:''}${P.cloudErr==='auth'?`<p class="small" style="margin:8px 0 0;color:var(--bad)">⚠ حسابك مش بيتسجل في الترتيب (مفتاح الحساب اتغيّر). هيتصلّح لوحده مع التحديث الجاي للسيرفر.</p>`:''}</div>
   ${list?(list.length?`<div class="card"><ol class="lb">${list.map(lbRow).join('')}</ol></div>`:'<div class="card center mute">لسه محدش لعب الأسبوع ده… ابدأ إنت وخد المركز الأول!</div>')
    :`<div class="card center mute">${CLOUD_URL?'⏳ بنجيب الترتيب…':'الترتيب العالمي مش متاح'}</div>`}
-  <div class="card"><h3>🎁 جوايز آخر الأسبوع</h3><div class="wpz">${WKPRZ.slice(0,4).map((z,i)=>`<div><b>${['🥇 الأول','🥈 التاني','🥉 التالت','🏅 4 لـ10'][i]}</b><span>🪙 ${i===3?'500–800':z[0]} · 🔑 ${z[1]} · 🃏 ${z[2]}</span></div>`).join('')}</div><p class="small mute" style="margin:6px 0 0">💡 دوس على أي لاعب تشوف بياناته وتبعتله طلب صداقة. الجايزة بتوصلك أول ما تفتح اللعبة بعد ما الأسبوع يخلص. الترتيب بالـXP اللي بتكسبه في الأسبوع (من السبت للجمعة).</p></div>`,'board');
+  <div class="card"><h3>🎁 جوايز آخر الأسبوع</h3><div class="wpz">${WKPRZ.slice(0,4).map((z,i)=>`<div><b>${['🥇 الأول','🥈 التاني','🥉 التالت','🏅 4 لـ10'][i]}</b><span>🪙 ${i===3?'500–800':z[0]} · 🔑 ${z[1]} · 💪 ${z[2]}</span></div>`).join('')}</div><p class="small mute" style="margin:6px 0 0">💡 دوس على أي لاعب تشوف بياناته وتبعتله طلب صداقة. الجايزة بتوصلك أول ما تفتح اللعبة بعد ما الأسبوع يخلص. الترتيب بالـXP اللي بتكسبه في الأسبوع (من السبت للجمعة).</p></div>`,'board');
   if(!WB||Date.now()-WBat>120000){const sy=Date.now()-(P.syncAt||0)>60e3?(P.syncAt=0,cloudSync(true)):Promise.resolve();Promise.resolve(sy).catch(()=>{}).then(()=>wbFetch(true)).then(()=>{if(SCR==='board'&&BTAB==='g')keep(worldBoard)})}}
 /* ====== حفظ التقدم في الشيت ====== */
 async function cloudSync(force){if(!CLOUD_URL||!P.name||!P.id)return;const now=Date.now();if(!force&&P.syncAt&&now-P.syncAt<10*60e3)return;P.syncAt=now;const wxp=wkTrack(),L=lvl(P.xp);

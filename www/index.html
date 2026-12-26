@@ -1263,7 +1263,7 @@ main{overflow-x:clip}
 .avrare .card{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:#fff}.avrare .card .mute{color:#c4b5fd}
 .avrare .rt{border:0;background:linear-gradient(160deg,#2e2152,#17102e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);color:#fff}.avrare .rt.on{box-shadow:0 0 0 3px #fde68a}.avrare .rt.dark .av{background:#0b0616}
 .ssh{flex-wrap:wrap}.ssh small{flex-basis:100%}
-/* 🃏 كروت القوة الفاخرة */
+/* 💪 كروت القوة الفاخرة */
 .pwgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:600px){.pwgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pwc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 12px;border:0;border-radius:18px;font:inherit;color:#fff;cursor:pointer;overflow:hidden;isolation:isolate;
@@ -1498,7 +1498,7 @@ body.typing .focusbar{margin-top:4px}body.typing .tbar{margin-top:4px}
 @keyframes pitglow{50%{box-shadow:0 0 0 3px #fff6c2,0 0 38px #ffd54f}}
 .b3x.settle .pits{transform:none!important}
 
-/* 🃏 شريط كروت القوة وقت اللعب: صف واحد بيتسحب، كل كارت مربع نضيف */
+/* 💪 شريط كروت القوة وقت اللعب: صف واحد بيتسحب، كل كارت مربع نضيف */
 #cbar.cards,.cards{flex-wrap:nowrap!important;overflow-x:auto;gap:7px;padding:9px 2px 4px;margin-top:4px;scrollbar-width:none}#cbar.cards::-webkit-scrollbar{display:none}
 #cbar .pcard,.cards .pcard{flex:none;width:60px;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px 5px;border:0;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line),0 2px 0 var(--line);min-height:0}
 #cbar .pcard span,.cards .pcard span{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--tint);font-size:18px;line-height:1}
@@ -2151,9 +2151,9 @@ const ACHS=[];
  ['chainBest','🔗','سلسلة الكلمات',[[5,'سلسلة',30],[15,'سلسلة طويلة',120],[30,'سلسلة لا تنتهي',400]],'اعمل سلسلة طولها {n}'],
  ['lightBest','⚡','سرعة البرق',[[100,'سريع',40],[250,'برق',150],[500,'أسرع من البرق',400]],'اجمع {n} نقطة في سرعة البرق'],
  ['jStars','🗺','رحلة الخريطة',[[10,'رحّال',60],[40,'مستكشف المدن',200],[100,'لفّيت العرب',500],[141,'كل النجوم',1000]],'اجمع {n} نجمة في الرحلة'],
- ['cardsUsed','🃏','كروت القوة',[[1,'أول كارت',15],[25,'لاعب كروت',100],[100,'ساحر الكروت',300]],'استخدم {n} كارت قوة'],
+ ['cardsUsed','💪','كروت القوة',[[1,'أول كارت',15],[25,'لاعب كروت',100],[100,'ساحر الكروت',300]],'استخدم {n} كارت قوة'],
  ['cagesOpened','🔓','الأقفاص',[[1,'محرر الحيوانات',50],[5,'حارس الحديقة',200],[16,'فتحت كل الأقفاص',1000]],'حرّر {n} حيوان من الأقفاص'],
- ['mysts','🃏','الكارت المجهول',[[10,'فضولي',50],[60,'مدمن المفاجآت',250]],'اقلب {n} كارت مجهول'],
+ ['mysts','🕵️','الكارت المجهول',[[10,'فضولي',50],[60,'مدمن المفاجآت',250]],'اقلب {n} كارت مجهول'],
  ['sbWins','⚡','معركة السرعة',[[1,'أسرع إيد',30],[10,'البرق',150],[50,'ملك السرعة',500]],'اكسب {n} معركة سرعة'],
  ['trainGames','🎓','التدريب',[[1,'متدرّب',15],[5,'مجتهد',40],[15,'مثابر',100],[40,'محترف التدريب',250],[100,'أستاذ التدريب',600]],'خلّص {n} تدريب'],
  ['nbWords','📒','دفتر كلماتي',[[10,'تلميذ',20],[50,'قارئ',100],[200,'معجم متنقل',300]],'اتعلم {n} كلمة في دفترك'],
@@ -2544,7 +2544,7 @@ let TDT='';
 function home(){try{boxAvMig()}catch(e){}
   if(!P.name)return onboard();
   const L=lvl(P.xp),gc=giftCard(),ms=msInit(),msOk=ms.ids.some((id,j)=>!ms.got[j]&&mProg(j)>=MPOOL[id].n)||(ms.got.every(Boolean)&&!ms.bonus);
-  const T=[['gift','🎁','الهدية',gc,P.gift&&P.gift.last!==today()],['myst','🃏','الكارت',mystCard(),!mystLeft()],['msn','🎯','المهام',missionCard(),msOk],['q','❓','السؤال',qotdCard(),!(P.qotd||{})[today()]],['f','💡','المعلومة',factCard(),!(P.fact||{})[today()]]];
+  const T=[['gift','🎁','الهدية',gc,P.gift&&P.gift.last!==today()],['myst','🕵️','الكارت',mystCard(),!mystLeft()],['msn','🎯','المهام',missionCard(),msOk],['q','❓','السؤال',qotdCard(),!(P.qotd||{})[today()]],['f','💡','المعلومة',factCard(),!(P.fact||{})[today()]]];
   const act=T.some(t=>t[0]===TDT)?TDT:(T.find(t=>t[4])||T[0])[0],nReady=T.filter(t=>t[4]).length;
   const F=[['setup','bots','🤖','ضد الكمبيوتر','5 مستويات','#ff6b5b','#e0392b'],['online','','🌐','أونلاين','العب مع صحابك','#2ec4b6','#0f8a7e'],['gx','',gxLogo().replace('class="gxlg"','class="fic"'),'صفّها!','إكس أو و بينجو','#ffb547','#f07b14'],['wordle','',wdLogo().replace('class="wdlg"','class="fic"'),'حزّر فزّر','خمّن الكلمة','#8b7bff','#5b45e0']];
   show(`${boxAvail()>0?`<div class="alertb"><span>🎁</span><div><b>صندوق فوز جاهز!</b><small>كسبت ${P.wins} ماتش</small></div><button class="btn y sm" data-act="boxes">افتحه</button></div>`:''}
@@ -3284,9 +3284,9 @@ function avatarsHTML(){
   const pick=(list,cls,fs)=>`<div class="avs avd">${list.map(a=>`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}"><span class="av ${cls||'t-legend'}" style="width:100%;height:100%${fs?';font-size:'+fs:''}">${avIn(a)}</span></button>`).join('')}</div>`;
   return(`<div class="avhero"><div class="avhav">${avHTML(P,'l')}</div><div class="avhtx"><small>${P.photo?'صورتك الشخصية':'الأفاتار الحالي'}</small><b>${esc(P.name||'')}</b><label class="sbtn use" style="cursor:pointer">📷 حط صورتك<input type="file" id="upa" accept="image/*" hidden></label></div></div>
   <div class="slist" style="margin-bottom:16px"><div class="srow dk"><span class="sric">🔒</span><div class="srtx"><b>الأقفاص</b><small>🔑 ${P.keys||0} مفتاح · ${(P.cgot||[]).length}/${CAGE.length} حيوان اتحرر</small></div><button type="button" class="sbtn" data-act="cages">افتح</button></div>
-   <div class="srow dk"><span class="sric">🃏</span><div class="srtx"><b>كروت القوة</b><small>${Object.keys(CARDS).length} كروت بتتشترى من قسم المساعدات</small></div><button type="button" class="sbtn use" data-act="shopt" data-arg="boost">⚡ روح</button></div></div>
+   <div class="srow dk"><span class="sric">💪</span><div class="srtx"><b>كروت القوة</b><small>${Object.keys(CARDS).length} كروت بتتشترى من قسم المساعدات</small></div><button type="button" class="sbtn use" data-act="shopt" data-arg="boost">⚡ روح</button></div></div>
   ${shopSec('👑 أسياد الكارت المجهول',`${(P.cav||[]).length}/${CL.length} · واحد حصري مضمون كل ${CLEVERY} كروت مجهولة، ومبيتباعش`,`<div class="avs avd clset">${CL.map((_,i)=>{const a='c:'+i,own=(P.cav||[]).includes(a);return own?`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}" title="${esc(clName(i))}"><span class="av t-myth" style="width:100%;height:100%">${avIn(a)}</span></button>`:`<span class="cllock" title="لسه">👑</span>`}).join('')}</div>`)}
-  ${(P.mav||[]).length?shopSec('🃏 أفاتارات الكارت المجهول القديمة','',pick(P.mav)):''}
+  ${(P.mav||[]).length?shopSec('🕵️ أفاتارات الكارت المجهول القديمة','',pick(P.mav)):''}
   <div class="ssec avrare">${rareCard()}</div>
   ${shopSec('👑 أفاتارات الأساطير','رسومات أصلية حصرية · كل واحدة أجمد وأغلى من اللي قبلها',`<div class="sgrid">${PREM.filter(x=>x.leg).map(premCard).join('')}</div>`)}
   ${shopSec('🌟 أفاتارات مميزة','بعضها بالمستوى أو الإنجازات، والباقي بالعملات',`<div class="sgrid">${PREM.filter(x=>!x.leg).map(x=>{const own=rareOk(x),lock=x.lv&&L<x.lv,on=own&&P.avatar===x.e&&!P.photo;
@@ -3602,7 +3602,7 @@ let NBT='mine';const nbTabs=()=>`<div class="seg" style="margin:4px 0 12px"><but
 function notebook(){if(NBT==='bot')return nbBot();const nb=P.nb||[],known=nb.filter(x=>x.ok).length,groups={};nb.forEach(x=>{(groups[x.c]=groups[x.c]||[]).push(x)});
   show(`<div class="row sp" style="margin-bottom:6px"><h2>📒 دفتر كلماتي</h2><span class="badge k">${nb.length} كلمة</span></div>${nbTabs()}
   <p class="small mute" style="margin-top:0">الكلمات هنا مش إجاباتك: دي الإجابات النموذجية اللي اللعبة بتقترحها («💡 كان ممكن») لما تغلط أو تسيب خانة فاضية، أو من لمبة المساعدة. دوس على أي كلمة تعرف جت منين. حافظ منهم ${known}.</p>
-  ${nb.length?`<button class="btn y w" data-act="nbcards">🃏 راجع بالكروت</button>`:'<div class="card center mute">الدفتر لسه فاضي. العب، وأي خانة تغلط فيها هتتعلم كلمتها هنا.</div>'}
+  ${nb.length?`<button class="btn y w" data-act="nbcards">🗂 راجع بالكروت</button>`:'<div class="card center mute">الدفتر لسه فاضي. العب، وأي خانة تغلط فيها هتتعلم كلمتها هنا.</div>'}
   ${Object.entries(groups).map(([c,l])=>`<div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">${esc(catOf(c).name)} <span class="small mute">(${l.length})</span></h3><div class="chips">${l.slice(0,80).map(x=>`<button type="button" class="badge nbw ${x.ok?'k':'off'}" data-act="nbinfo" data-arg="${esc(x.k)}">${x.ok?'✓ ':''}${esc(x.w)} <i>💡</i></button>`).join('')}</div></div>`).join('')}`,'nb');}
 
 /* 🤖 الكلمات اللي المراجع الآلي اعتمدها ودخلت القاموس (عشان تتطمن إنه شغال) */
@@ -3630,7 +3630,7 @@ function nbInfo(k){const x=(P.nb||[]).find(y=>y.k===k);if(!x)return;document.que
    <div class="grid2" style="margin-top:12px"><button class="btn ${x.ok?'g':'k'}" data-ok="1">${x.ok?'↩︎ لسه بتعلمها':'✓ حفظتها'}</button><button class="btn g" data-x="1">تمام</button></div></div>`;
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]')){d.remove();return}if(e.target.closest('[data-ok]')){x.ok=!x.ok;save();d.remove();keep(notebook)}});document.body.appendChild(d);wiLoad(x.w,x.c,'#nbinf')}
 function nbCards(){const nb=(P.nb||[]).filter(x=>!x.ok),pool=nb.length?nb:(P.nb||[]);if(!pool.length)return notebook();NBF=rnd(pool);
-  show(`<div class="row sp" style="margin-bottom:10px"><h2>🃏 كروت المراجعة</h2><button class="btn g sm" data-act="notebook">الدفتر</button></div>
+  show(`<div class="row sp" style="margin-bottom:10px"><h2>🗂 كروت المراجعة</h2><button class="btn g sm" data-act="notebook">الدفتر</button></div>
   <button class="flash" id="fl" data-act="nbflip"><span class="small mute">اذكر</span><b>${esc(catOf(NBF.c).name)}</b><span>بحرف</span><span class="mini" style="margin:6px auto 0">${showL(NBF.L)}</span><span class="small mute" style="margin-top:10px">اضغط عشان تشوف الإجابة</span></button>
   <div class="grid2" style="margin-top:12px"><button class="btn k" data-act="nbknow" data-arg="1">عرفتها ✓</button><button class="btn g" data-act="nbknow" data-arg="0">لسه ✗</button></div>
   <p class="small mute center">باقي ${nb.length} كلمة لسه مش حافظها</p>`,'nbc');}
@@ -3907,7 +3907,7 @@ const MODES=[
  {id:'cages',ic:'🔒',n:'الأقفاص والحيوانات النادرة',rules:['16 حيوان نادر ومنقرض وأسطوري محبوسين في أقفاص.','كل حيوان محتاج عدد مفاتيح عشان يخرج، والمفتاح بيتشترى بالعملات أو بييجي من الهدايا والمهام.','كل 15 يوم بتاخد حيوان نادر مجاني (مفاجأة)، ولو غبت بتلاقيهم مستنيينك.'],
   steps:[['القفص','الحيوان جوه القفص لحد ما تحرره.',()=>`<div class="mock center">${cageBox(0,false)}</div>`],['المفاتيح','اشتري مفاتيح بالعملات.',()=>mk.btn('🔑 اشتري 1','y')],['حرره','افتح القفص وخد الحيوان أفاتار.',()=>mk.big('🔓')]]},
  {id:'rewards',ic:'🎁',n:'الهدايا والموسم والإطارات',rules:['الهدية اليومية بتكبر كل يوم لحد يوم 30، ولو فوّت يوم بتكمّل من مكانك. وهدية رجوع لو غبت أسبوع.','الكارت المجهول بيتفتح كل 12 ساعة وممكن يطلع أي حاجة.','كل 5 انتصارات صندوق فوز.','موسم كل 15 يوم بتحديات وأفاتار حصري.','الإطارات بتتفتح بعدد الأيام اللي لعبت فيها.'],
-  steps:[['الهدية اليومية','كل يوم هدية أكبر من اللي قبله.',()=>mk.big('🎁')],['الكارت المجهول','كيس مقفول بيتقص من فوق ويطلعلك الجايزة.',()=>mk.big('🃏✂️')],['صندوق الفوز','كل 5 انتصارات صندوق.',()=>mk.big('🎁🏆')],['الإطارات','كل ما تلعب أيام أكتر الإطار بيتطور.',()=>`<div class="mock row" style="justify-content:center">${[0,2,3,9].map(i=>frWrap(`<span class="av">${avP(P)}</span>`,i)).join('')}</div>`]]},
+  steps:[['الهدية اليومية','كل يوم هدية أكبر من اللي قبله.',()=>mk.big('🎁')],['الكارت المجهول','كيس مقفول بيتقص من فوق ويطلعلك الجايزة.',()=>mk.big('🕵️✂️')],['صندوق الفوز','كل 5 انتصارات صندوق.',()=>mk.big('🎁🏆')],['الإطارات','كل ما تلعب أيام أكتر الإطار بيتطور.',()=>`<div class="mock row" style="justify-content:center">${[0,2,3,9].map(i=>frWrap(`<span class="av">${avP(P)}</span>`,i)).join('')}</div>`]]},
  {id:'shop',ic:'🛍',n:'المتجر والكروت والدفتر والجني',rules:['أفاتارات مجانية كتير، ومميزة بالعملات أو بالمستوى.','كروت القوة: تجميد الوقت، وقت إضافي، تبديل الحرف، كشف إجابة، دبل النقط وغيرهم.','📒 دفتر كلماتي بيحفظ كل إجابة نموذجية شفتها.','🧞 جني الحروف: اختار خانة وحرف ويقولك كل الكلمات اللي يعرفها، 10 بحث في اليوم.'],
   steps:[['كروت القوة','بتظهر تحت العداد وإنت بتلعب.',()=>`<div class="mock">${Object.values(CARDS).slice(0,3).map(c=>`<span class="pcard" style="display:inline-flex;margin:2px"><span>${c[0]}</span><small>${c[1]}</small></span>`).join('')}</div>`],['الدفتر','راجع الكلمات بكروت تقلبها.',()=>mk.big('📒')],['الجني','10 بحث في اليوم، ونفس البحث تاني ببلاش.',()=>mkx.bar(70,'🔍 فاضلك 7 من 10 بحث النهارده')]]},
  {id:'settings',ic:'⚙️',n:'الإعدادات المفيدة',rules:['🔠 حجم الخط: عادي، كبير، كبير جدًا.','🎤 الإجابة بالصوت: دوس على 🎤 وخليك ضاغط وإنت بتتكلم، وسيبه لما تخلص.','🧸 نظام الصغيرين، 🔤 الحروف الصعبة، 🤫 الكلمة السرية.','كل دول مقفولين تلقائيًا وتفتحهم لو محتاجهم.'],
@@ -3995,7 +3995,7 @@ const KB=[
  [['كيبورد','لوحه المفاتيح','مش شايف'],'لو الكيبورد غطّى الخانة، بص على الشريط اللي فوق: بيوريك اسم الخانة واللي بتكتبه، وفيه ▲▼ تنقل بيهم.',null],
  [['امسح','مسح','ابدأ من الاول','ريسيت'],'تقدر تمسح الحساب من آخر صفحة 👤 حسابي. خلي بالك كل التقدم هيتمسح.',['👤 حسابي','profile']],
  [['قفص','اقفاص','مفتاح','مفاتيح'],'من 🔒 الأقفاص اشتري مفاتيح وحرّر حيوانات نادرة ومنقرضة وأسطورية، وكل حيوان محتاج عدد مفاتيح، والمفتاح سعره بيزيد مع مستواك.',['🔒 الأقفاص','cages']],
- [['كارت مجهول','مجهول','12 ساعه','مفاجاه'],'الكارت المجهول بيتفتح كل 12 ساعة وممكن يطلعلك أي حاجة، من بسكوتة لجاكبوت 1500 عملة أو أفاتار حصري.',['🏠 الرئيسية','home']],
+ [['كارت مجهول','مجهول','12 ساعه','مفاجاه'],'الكارت المجهول بيتفتح كل 12 ساعة وممكن يطلعلك أي حاجة، من عملات وكروت لحد «الكنز الملكي» (5000 عملة) أو أفاتار حصري.',['🏠 الرئيسية','home']],
  [['جني','اسال اللعبه','موسوعه','اعرف كلمه'],'🧞 جني الحروف: اختار خانة وحرف والجني يقولك كل الكلمات اللي يعرفها.',['🧞 الجني','genie']],
  [['رجوع','زرار الرجوع','back'],'زرار الرجوع في الموبايل بيرجعك للشاشة اللي قبلها، وجوه الجيم بيسألك لو عايز تنسحب، وفي الرئيسية بيسألك لو عايز تقفل اللعبة.',null],
  [['عشيره','جروب','قبيله','كلان'],'من 🛡 العشيرة اعمل جروب بـ50 عملة وسمّيه وضيف صحابك، أو اطلب تدخل عشيرة بكودها.',['🛡 العشيرة','clan']],
@@ -5843,16 +5843,16 @@ MYSTAV.forEach((_,i)=>{TIER['m:'+i]='legend'});
 const MYST_H=12*36e5,mystLeft=()=>Math.max(0,(P.myst||0)+MYST_H-tnow());
 /* جوايز الكارت المجهول (اتقوّت: مفيش بسكوتة بـ5 عملات تاني). وكل 5 كروت = أفاتار حصري مضمون من «أسياد الكارت» */
 const MPRZ=[[22,'عملات',()=>{const n=150+Math.floor(Math.random()*250);addCoins(n);return['🪙',n+' عملة']}],[13,'XP',()=>{const n=150+Math.floor(Math.random()*200);P.xp+=n;return['⭐',n+' XP']}],
- [16,'كروت',()=>{const ks=Object.keys(CARDS).filter(k=>!SPECIAL.includes(k));P.cards=P.cards||{};const g=[];for(let i=0;i<3;i++){const k=rnd(ks);P.cards[k]=(P.cards[k]||0)+1;g.push(CARDS[k][0])}return['🃏','3 كروت قوة '+g.join(' ')]}],[11,'مفاتيح',()=>{P.keys=(P.keys||0)+2;return['🔑','2 مفتاح أقفاص']}],
+ [16,'كروت',()=>{const ks=Object.keys(CARDS).filter(k=>!SPECIAL.includes(k));P.cards=P.cards||{};const g=[];for(let i=0;i<3;i++){const k=rnd(ks);P.cards[k]=(P.cards[k]||0)+1;g.push(CARDS[k][0])}return['💪','3 كروت قوة '+g.join(' ')]}],[11,'مفاتيح',()=>{P.keys=(P.keys||0)+2;return['🔑','2 مفتاح أقفاص']}],
  [14,'هدية كبيرة',()=>{addCoins(400);P.xp+=200;return['🎀','400 عملة و200 XP']}],
  [8,'كنز',()=>{const n=900+Math.floor(Math.random()*700);addCoins(n);return['💰',n+' عملة!']}],[7,'قدرة خاصة',()=>{P.cards=P.cards||{};const g=[];for(let i=0;i<2;i++){const k=rnd(SPECIAL);P.cards[k]=(P.cards[k]||0)+1;g.push(CARDS[k][0])}return['🔮','قدرتين خاصين '+g.join(' ')]}],
- [5,'مفاتيح',()=>{P.keys=(P.keys||0)+5;return['🗝','5 مفاتيح أقفاص!']}],[2,'الجاكبوت',()=>{addCoins(5000);return['🎰','الجاكبوت! 5000 عملة']}]];
+ [5,'مفاتيح',()=>{P.keys=(P.keys||0)+5;return['🗝','5 مفاتيح أقفاص!']}],[2,'الكنز الملكي',()=>{addCoins(5000);return['🏺','الكنز الملكي! 5000 عملة']}]];
 const CLEVERY=5;
 const clLeft=()=>CL.map((_,i)=>'c:'+i).filter(x=>!(P.cav||[]).includes(x));
 const mystToAv=()=>CLEVERY-((P.mystN||0)%CLEVERY);
 function clGive(){P.cav=P.cav||[];const L=clLeft();if(!L.length){addCoins(3000);return['💎','3000 عملة (عندك كل أسياد الكارت!)']}const a=rnd(L);P.cav.push(a);return['👑',clName(+a.slice(2))+' — أفاتار حصري!',a]}
-const MRARE=new Set(['كنز','قدرة خاصة','الجاكبوت']);
-function mystCard(){const ready=!mystLeft();return`<div class="card myst row" style="flex-wrap:nowrap"><span class="mcard ${ready?'glow':''}">🃏</span><div style="flex:1"><b>الكارت المجهول</b><div class="small mute">${ready?'جاهز! عملات وكنوز وكروت، والجاكبوت 5000':'الجاي بعد '}${ready?'':`<b data-cd12>${hms(mystLeft())}</b>`}</div>${clLeft().length?`<div class="clprog"><span>${[...Array(CLEVERY)].map((_,k)=>`<i class="${k<CLEVERY-mystToAv()?'on':''}"></i>`).join('')}</span><small>👑 ${mystToAv()===1?'الكارت الجاي فيه أفاتار حصري!':'أفاتار حصري بعد '+mystToAv()+' كروت'}</small></div>`:''}</div>${ready?'<button class="btn y sm" data-act="myst">اقلبه</button>':''}</div>`}
+const MRARE=new Set(['كنز','قدرة خاصة','الكنز الملكي']);
+function mystCard(){const ready=!mystLeft();return`<div class="card myst row" style="flex-wrap:nowrap"><span class="mcard ${ready?'glow':''}">🕵️</span><div style="flex:1"><b>الكارت المجهول</b><div class="small mute">${ready?'جاهز! عملات وكنوز وكروت، والكنز الملكي 5000':'الجاي بعد '}${ready?'':`<b data-cd12>${hms(mystLeft())}</b>`}</div>${clLeft().length?`<div class="clprog"><span>${[...Array(CLEVERY)].map((_,k)=>`<i class="${k<CLEVERY-mystToAv()?'on':''}"></i>`).join('')}</span><small>👑 ${mystToAv()===1?'الكارت الجاي فيه أفاتار حصري!':'أفاتار حصري بعد '+mystToAv()+' كروت'}</small></div>`:''}</div>${ready?'<button class="btn y sm" data-act="myst">اقلبه</button>':''}</div>`}
 function openMyst(){if(mystLeft())return;P.myst=tnow();const tot=MPRZ.reduce((a,x)=>a+x[0],0);let r=Math.random()*tot,pick=MPRZ[0];for(const x of MPRZ){if((r-=x[0])<0){pick=x;break}}
   P.mystN=(P.mystN||0)+1;const lord=P.mystN%CLEVERY===0&&clLeft().length>0;const [ic,txt,av]=lord?clGive():pick[2]();bump('mysts');save();checkAch();const rare=lord||MRARE.has(pick[1]);
   cardFX({rare,items:[av?{av,t:txt,n:txt}:{ic,t:txt,n:txt}],title:av&&/^c:/.test(av)?'👑 سيد جديد انضم لمجموعتك!':rare?'🌟 جايزة نادرة!':'جايزتك',txt:esc(txt),note:'الكارت الجاي بعد 12 ساعة'+(clLeft().length?` · 👑 أفاتار حصري بعد ${mystToAv()} ${mystToAv()===1?'كارت':'كروت'}`:''),
@@ -6330,7 +6330,7 @@ function road(){const RW=SCR==='road',RY=scrollY,L=lvl(P.xp),g=P.lvGot||[],can=l
   const chip=(ic,t)=>`<span class="rwc">${ic} ${t}</span>`;
   const node=n=>{const r=lvReward(n),st=g.includes(n)?'got':n<=L.n?'can':'lock',mile=r.big||r.av>=0;
     return`<div class="rn ${st} ${r.big?'big':mile?'mile':''}" id="rn${n}"><div class="rdot">${n}</div><div class="rbody"><div class="row sp" style="flex-wrap:nowrap;gap:8px"><b>مستوى ${n}${r.big?' 🏆':''}</b>${st==='can'?`<button class="btn y sm" data-act="lvclaim" data-arg="${n}">استلم</button>`:st==='got'?'<span class="rck">✓ اتاخدت</span>':`<span class="rlk">${LV[n-1][0].toLocaleString('en')} XP</span>`}</div>
-     <div class="rrw">${r.av>=0?`<span class="av s t-legend">${avIn('l:'+r.av)}</span>`:''}${chip('🪙',r.coins+(r.box?(r.big?250:100)+n*4:0))}${r.keys?chip('🔑',r.keys):''}${r.cards?chip('🃏',r.cards):''}${r.box?chip('🎁',r.big?'صندوق ضخم':'صندوق'):''}</div>
+     <div class="rrw">${r.av>=0?`<span class="av s t-legend">${avIn('l:'+r.av)}</span>`:''}${chip('🪙',r.coins+(r.box?(r.big?250:100)+n*4:0))}${r.keys?chip('🔑',r.keys):''}${r.cards?chip('💪',r.cards):''}${r.box?chip('🎁',r.big?'صندوق ضخم':'صندوق'):''}</div>
      ${r.av>=0?`<div class="small mute">أفاتار حصري: ${esc(LVR[r.av][0])}</div>`:''}</div></div>`};
   show(`<div class="rdh"><div class="row" style="flex-wrap:nowrap;gap:12px">${avHTML(P)}<div style="flex:1"><h2 style="color:#fff">مستوى ${L.n}</h2><div class="small">${esc(L.t)}</div></div><div class="rdhn"><b>${100-L.n}</b><small>مستوى فاضل</small></div></div>
    <div class="bar" style="margin-top:10px;background:rgba(255,255,255,.25)"><i style="width:${L.pct}%"></i></div><div class="small" style="opacity:.9;margin-top:4px">${P.xp} XP${L.nx?' من '+L.nx+' للمستوى الجاي':' · وصلت للقمة!'}</div>
@@ -6418,7 +6418,7 @@ const MPOOL=[
  {k:'lightGames',n:1,t:'العب سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},{k:'lightPts',n:150,t:'اجمع 150 نقطة في سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},
  {k:'milGames',n:1,t:'العب «من سيربح المليون»',ic:'💰',go:'mil',g:'ml'},{k:'jPlays',n:1,t:'العب مرحلة في رحلة الخريطة',ic:'🗺',go:'journey',g:'jr'},{k:'jWins',n:1,t:'اكسب نجمة في رحلة الخريطة',ic:'⭐',go:'journey',g:'jr'},
  {k:'sbGames',n:1,t:'العب معركة السرعة',ic:'🏁',go:'arena',g:'sb'},{k:'okAns',n:15,t:'جاوب 15 إجابة صح في الألعاب السريعة',ic:'✅',go:'chain',g:'ok'},{k:'facts',n:1,t:'جاوب «معلومة اليوم»',ic:'💡',go:'home',g:'fa'},
- {k:'mixGames',n:1,t:'العب العشوائي السريع',ic:'🔀',go:'setup:mix',g:'mx'},{k:'cardsUsed',n:1,t:'استخدم كارت قوة',ic:'🃏',go:'setup:bots',g:'cd'}];
+ {k:'mixGames',n:1,t:'العب العشوائي السريع',ic:'🔀',go:'setup:mix',g:'mx'},{k:'cardsUsed',n:1,t:'استخدم كارت قوة',ic:'💪',go:'setup:bots',g:'cd'}];
 const mVal=k=>k==='games'?(P.games||0):k==='wins'?(P.wins||0):((P.st||{})[k]||0);
 function msPick(dn,avoid){const r=mulberry(dn*7+13),pick=[],gs=[];let g=0;while(pick.length<3&&g++<400){const m=MPOOL[Math.floor(r()*MPOOL.length)];if(gs.includes(m.g)||(g<300&&avoid.includes(m.g)))continue;gs.push(m.g);pick.push(MPOOL.indexOf(m))}return pick}
 const msGroups=dn=>{let prev=[];for(let k=dn-6;k<dn;k++)prev=msPick(k,prev).map(i=>MPOOL[i].g);return prev};
@@ -6497,7 +6497,7 @@ function worldBoard(){const mine=wkTrack(),left=Math.max(0,wkEndMs()-tnow()),dd=
    ${WB&&WB.me?`<p style="margin:8px 0 0">ترتيبك دلوقتي: <b>${WB.me}</b> من ${WB.n}</p>`:''}${WB&&!WB.me&&mine>0?`<p class="small mute" style="margin:8px 0 0">⏳ نقطك الأسبوع ده لسه بتتسجل على السيرفر، بتظهر خلال دقايق.</p>`:''}${P.cloudErr==='auth'?`<p class="small" style="margin:8px 0 0;color:var(--bad)">⚠ حسابك مش بيتسجل في الترتيب (مفتاح الحساب اتغيّر). هيتصلّح لوحده مع التحديث الجاي للسيرفر.</p>`:''}</div>
   ${list?(list.length?`<div class="card"><ol class="lb">${list.map(lbRow).join('')}</ol></div>`:'<div class="card center mute">لسه محدش لعب الأسبوع ده… ابدأ إنت وخد المركز الأول!</div>')
    :`<div class="card center mute">${CLOUD_URL?'⏳ بنجيب الترتيب…':'الترتيب العالمي مش متاح'}</div>`}
-  <div class="card"><h3>🎁 جوايز آخر الأسبوع</h3><div class="wpz">${WKPRZ.slice(0,4).map((z,i)=>`<div><b>${['🥇 الأول','🥈 التاني','🥉 التالت','🏅 4 لـ10'][i]}</b><span>🪙 ${i===3?'500–800':z[0]} · 🔑 ${z[1]} · 🃏 ${z[2]}</span></div>`).join('')}</div><p class="small mute" style="margin:6px 0 0">💡 دوس على أي لاعب تشوف بياناته وتبعتله طلب صداقة. الجايزة بتوصلك أول ما تفتح اللعبة بعد ما الأسبوع يخلص. الترتيب بالـXP اللي بتكسبه في الأسبوع (من السبت للجمعة).</p></div>`,'board');
+  <div class="card"><h3>🎁 جوايز آخر الأسبوع</h3><div class="wpz">${WKPRZ.slice(0,4).map((z,i)=>`<div><b>${['🥇 الأول','🥈 التاني','🥉 التالت','🏅 4 لـ10'][i]}</b><span>🪙 ${i===3?'500–800':z[0]} · 🔑 ${z[1]} · 💪 ${z[2]}</span></div>`).join('')}</div><p class="small mute" style="margin:6px 0 0">💡 دوس على أي لاعب تشوف بياناته وتبعتله طلب صداقة. الجايزة بتوصلك أول ما تفتح اللعبة بعد ما الأسبوع يخلص. الترتيب بالـXP اللي بتكسبه في الأسبوع (من السبت للجمعة).</p></div>`,'board');
   if(!WB||Date.now()-WBat>120000){const sy=Date.now()-(P.syncAt||0)>60e3?(P.syncAt=0,cloudSync(true)):Promise.resolve();Promise.resolve(sy).catch(()=>{}).then(()=>wbFetch(true)).then(()=>{if(SCR==='board'&&BTAB==='g')keep(worldBoard)})}}
 /* ====== حفظ التقدم في الشيت ====== */
 async function cloudSync(force){if(!CLOUD_URL||!P.name||!P.id)return;const now=Date.now();if(!force&&P.syncAt&&now-P.syncAt<10*60e3)return;P.syncAt=now;const wxp=wkTrack(),L=lvl(P.xp);
@@ -7061,7 +7061,7 @@ const TX={
   ['الاعتراض','لو اترفضت إجابة في التصحيح اضغط «✋ اعتراض».',TXC(['✋ اعتراض'])]]},
  train:{more:[
   ['💡 الإجابة النموذجية','جنب كل خانة زرار 💡 بيوريك إجابة، ولو عايز غيرها اضغط تاني.',TXC(['💡','قرد','💡','قطة'])],
-  ['دفترك','كل إجابة شفتها بتتحفظ في 📒 دفتر كلماتي عشان تراجعها بالكروت.',TXC(['📒 دفتر كلماتي','🃏 راجع'])]]},
+  ['دفترك','كل إجابة شفتها بتتحفظ في 📒 دفتر كلماتي عشان تراجعها بالكروت.',TXC(['📒 دفتر كلماتي','🗂 راجع'])]]},
  journey:{more:[
   ['النجوم','40% من النقط = ⭐، و60% = ⭐⭐، و80% = ⭐⭐⭐، ولازم نجمة عشان تفتح اللي بعدها.',TXB(80,'⭐⭐⭐')],
   ['الزعيم','آخر مدينة في كل منطقة فيها زعيم أسطوري لازم تكسبه في جولتين، وإجاباته مستخبية.',TXC(['👑 زعيم الصعيد'])],
@@ -7107,7 +7107,7 @@ const TX={
  daily:{more:[
   ['💡 معلومة اليوم','سؤال صعب في المعلومات العامة، ولو مش عارفه بيقولك الإجابة.',TXC(['💡 معلومة اليوم'])]]},
  missions:{more:[['المهمة','كل مهمة فيها زرار «العب» يوديك للعبة بتاعتها على طول.',TXB(66,'🎯 2 من 3')]]},
- levels:{more:[['الهدايا','عملات كل مستوى، ومفاتيح كل 3، وكروت كل 5، وصندوق وأفاتار حصري كل 10.',TXC(['🪙','🔑','🎴','🎁'])]]},
+ levels:{more:[['الهدايا','عملات كل مستوى، ومفاتيح كل 3، وكروت كل 5، وصندوق وأفاتار حصري كل 10.',TXC(['🪙','🔑','💪','🎁'])]]},
  cages:{more:[['فتح القفص','اختار الحيوان وادفع المفاتيح، والمفتاح بيدخل القفل ويلف والحيوان بيخرج.',TXC(['🔑 ×3','🔓'])]]},
  shop:{more:[['🧞 الجني','اختار خانة وحرف ويقولك الكلمات اللي يعرفها، أو اسأل المساعد «حيوان بحرف ق».',TXC(['🧞 حيوان بحرف ق'])]]},
  settings:{more:[['🔠 حجم الخط','3 أحجام: عادي وكبير وكبير جدًا.',TXC(['A','A+','A++'])],['🧸 نظام الصغيرين','خانات أسهل، خط أكبر، ووقت أطول بنص المدة.',TXS('🧸 نظام الصغيرين')]]},
@@ -7331,7 +7331,7 @@ const VOICEM={id:'voice',ic:'🎤',n:'الكتابة بالصوت',rules:['في 
    'لو الأسبوع خلص والوحش لسه عايش بيمشي، ويجي وحش جديد بصحة كاملة.',
    'الـXP المضاعف (من المتجر أو مكافأة الرجوع) بيضاعف ضرباتك كمان.',
    'تلاقيه في الصفحة الرئيسية فوق «النهارده».'],
-  steps:[['الوحش','كل أسبوع شكل جديد واسم جديد.',demo],['اضربه','كل XP بتكسبه في أي لعبة بينقص من صحته. جرّب:',hit],['العشيرة','في العشيرة الوحش أكبر، وكلكم بتضربوه سوا.',TC(['🛡 أحمد 1,240','🛡 سارة 980','🛡 إنت 1,560'])],['الجايزة','لو وقع قبل الأحد: عملات ومفاتيح وكروت قوة.',TC(['🪙 700+','🔑 2','🃏 2 كارت'])]]},
+  steps:[['الوحش','كل أسبوع شكل جديد واسم جديد.',demo],['اضربه','كل XP بتكسبه في أي لعبة بينقص من صحته. جرّب:',hit],['العشيرة','في العشيرة الوحش أكبر، وكلكم بتضربوه سوا.',TC(['🛡 أحمد 1,240','🛡 سارة 980','🛡 إنت 1,560'])],['الجايزة','لو وقع قبل الأحد: عملات ومفاتيح وكروت قوة.',TC(['🪙 700+','🔑 2','💪 2 كارت'])]]},
   {id:'comeback',ic:'👋',n:'مكافأة الرجوع',rules:[
    'لو غبت عن اللعبة 3 أيام أو أكتر، أول ما ترجع بتلاقي هدية رجوع.',
    'من 3 لـ6 أيام: 200 عملة و XP مضاعف لأول 3 ماتشات.',
@@ -7744,7 +7744,7 @@ function openShopBox(id){shopInit();const B=SHOPBOX[id];if(!B)return;if(P.coins<
     else if(r<.3){const c=500+Math.floor(Math.random()*600);addCoins(c);P.keys=(P.keys||0)+2;const ck=rnd(Object.keys(CARDS));P.cards=P.cards||{};P.cards[ck]=(P.cards[ck]||0)+2;add('🪙','+'+c,c+' عملة');add('🔑','+2','مفتاحين');add(CARDS[ck][0],'كارتين',CARDS[ck][1]+' ×2')}
     else{const c=80+Math.floor(Math.random()*260);addCoins(c);add('🪙','+'+c,c+' عملة');if(Math.random()<.5){P.keys=(P.keys||0)+1;add('🔑','+1','مفتاح')}else{const ck=rnd(Object.keys(CARDS));P.cards=P.cards||{};P.cards[ck]=(P.cards[ck]||0)+1;add(CARDS[ck][0],'كارت',CARDS[ck][1])}}}
   else{const big=id==='cosmic';/* نص المرات العملات أكتر من تمنه، والنص التاني أقل بحاجة بسيطة */const up=Math.random()<.5,pr=B.p,c=Math.round((up?pr*(1.02+Math.random()*.4):pr*(.7+Math.random()*.27))/10)*10;addCoins(c);const kk=big?6+Math.floor(Math.random()*5):3+Math.floor(Math.random()*4);P.keys=(P.keys||0)+kk;
-    P.cards=P.cards||{};Object.keys(CARDS).slice(0,big?5:3).forEach(ck=>{P.cards[ck]=(P.cards[ck]||0)+1});add('🪙','+'+c,c+' عملة');add('🔑','+'+kk,kk+' مفاتيح');add('🃏',big?'5 كروت':'3 كروت');
+    P.cards=P.cards||{};Object.keys(CARDS).slice(0,big?5:3).forEach(ck=>{P.cards[ck]=(P.cards[ck]||0)+1});add('🪙','+'+c,c+' عملة');add('🔑','+'+kk,kk+' مفاتيح');add('💪',big?'5 كروت':'3 كروت');
     const sp=skinPool(big?14000:3500,big?'e':'r');if(sp.length){const [k,s]=rnd(sp);giveSkin(k,s);add(TIERS[SKINS[k][s].t]&&'🌟',SKINS[k][s].n,SKN[k]+' '+SKINS[k][s].n+' ('+TIERS[SKINS[k][s].t][0]+')')}else{addCoins(big?3000:1000);add('💰','+'+(big?3000:1000),'تعويض: عملات')}
     if(big){P.xp+=300;add('⭐','+300 XP')}}
   save();drawMe();boxFX({title:B.n,kind:SBK[id],emb:id==='basic'?null:id==='legend'?'♛':'☄',big:id!=='basic',items:it,btns:[['تمام 👌','y',()=>shop(SHOPT)]]})}
@@ -7875,8 +7875,8 @@ function shop(t){shopInit();SHOPT=SHOPTABS.some(x=>x[0]===t)?t:SHOPT||'hot';cons
   const catsH=`<div class="slist">${Object.entries(CPACK).map(([id,p])=>{const own=P.own.cat.includes(id),ws=(D[id]||'').split('،');return`<div class="srow cat ${own?'own':''}"><span class="sric">${p[0]}</span><div class="srtx"><b>${p[1]}</b><small>${ws.length} كلمة · مثلًا: ${esc(shuffle(ws.slice(0,40)).slice(0,3).join('، '))}</small>${own?((P.catOff||[]).includes(id)?'<em style="color:var(--bad)">🔒 مقفولة بإيدك — مش هتظهر في أي لعبة</em>':'<em>✓ مفتوحة وموجودة في اختيار الخانات</em>'):''}</div>${own?`<button type="button" class="sbtn ${(P.catOff||[]).includes(id)?'':'g'}" data-act="catoff" data-arg="${id}">${(P.catOff||[]).includes(id)?'🔓 افتحها':'🔒 اقفلها'}</button>`:`<button type="button" class="sbtn" data-act="buycat" data-arg="${id}"><i class="gem"></i>${p[2]}</button>`}</div>`}).join('')}</div>`;
   const exAll=[];for(const k in SKINS)for(const id in SKINS[k])if(SKINS[k][id].ex)exAll.push([k,id]);
   const hot=shopSec('💎 حصري في المتجر','مش بتطلع من الصناديق، بتتشري من هنا بس',`<div class="sgrid">${exAll.map(([k,id])=>skinCard(k,id)).join('')}</div>`)+shopSec('🎁 الصناديق','جوايز وسكنات نادرة',boxes)+shopSec('⚡ مساعدات سريعة','',`<div class="slist">${['dxp','shield','pick'].map(k=>{const b=BOOST[k];return`<div class="srow"><span class="sric">${b[0]}</span><div class="srtx"><b>${b[1]}</b><small>${b[2]}</small></div><button type="button" class="sbtn" data-act="sboost" data-arg="${k}"><i class="gem"></i>${b[3]}</button></div>`}).join('')}</div>`)+shopSec('🌌 الأغلى في المتجر','',`<div class="sgrid">${[['wheel','nebula'],['fx','nova'],['box','nebula'],['clan','sun']].map(([k,id])=>skinCard(k,id)).join('')}</div>`);
-  const body=T==='hot'?hot:T==='boxes'?shopSec('🎁 الصناديق','كل ما الصندوق أغلى الجوايز أضخم',boxes):T==='boost'?shopSec('⚡ المساعدات','',boost)+shopSec('🃏 كروت القوة','بتستخدمها وإنت بتلعب · دوس على الكارت عشان تشتريه',pcards):T==='wheel'?shopSec('🎡 سكنات عجلة الحروف','شكل العجلة اللي بتلف وتختار الحرف',grid('wheel')):T==='fx'?shopSec('🌟 تأثيرات الإجابة الصح','بتظهر لما تجاوب صح في الألعاب السريعة وصفّها وحزّر فزّر',grid('fx')):
-   T==='box'?shopSec('📦 شكل صندوق الهدايا','',grid('box'))+shopSec('🎴 شكل كيس الكارت','',grid('pack')):T==='xo'?shopSec('❌⭕ علامات صفّها','بدل X وO',grid('xo')):T==='kb'?shopSec('⌨️ ألوان كيبورد حزّر فزّر','',grid('kb')):T==='clan'?shopSec('🛡 شعارات العشيرة',P.clan?'الشعار بيظهر جنب اسم عشيرتك':'اعمل عشيرة عشان تستخدم الشعار',grid('clan')):T==='cats'?shopSec('🗂 خانات جديدة','كل خانة بقاموس خاص بيها وبتشتغل في كل الألعاب',catsH):'<div class="avtab">'+avatarsHTML()+'</div>';
+  const body=T==='hot'?hot:T==='boxes'?shopSec('🎁 الصناديق','كل ما الصندوق أغلى الجوايز أضخم',boxes):T==='boost'?shopSec('⚡ المساعدات','',boost)+shopSec('💪 كروت القوة','بتستخدمها وإنت بتلعب · دوس على الكارت عشان تشتريه',pcards):T==='wheel'?shopSec('🎡 سكنات عجلة الحروف','شكل العجلة اللي بتلف وتختار الحرف',grid('wheel')):T==='fx'?shopSec('🌟 تأثيرات الإجابة الصح','بتظهر لما تجاوب صح في الألعاب السريعة وصفّها وحزّر فزّر',grid('fx')):
+   T==='box'?shopSec('📦 شكل صندوق الهدايا','',grid('box'))+shopSec('🕵️ شكل كيس الكارت','',grid('pack')):T==='xo'?shopSec('❌⭕ علامات صفّها','بدل X وO',grid('xo')):T==='kb'?shopSec('⌨️ ألوان كيبورد حزّر فزّر','',grid('kb')):T==='clan'?shopSec('🛡 شعارات العشيرة',P.clan?'الشعار بيظهر جنب اسم عشيرتك':'اعمل عشيرة عشان تستخدم الشعار',grid('clan')):T==='cats'?shopSec('🗂 خانات جديدة','كل خانة بقاموس خاص بيها وبتشتغل في كل الألعاب',catsH):'<div class="avtab">'+avatarsHTML()+'</div>';
   show(`<div class="shopw"><div class="shead"><div><h2>🛍 المتجر</h2><small>${dxpOn()?'<span class="dxpb">⚡×2 XP شغّال</span>':'اصرف عملاتك على حاجات جامدة'}</small></div><div class="swal"><i class="gem"></i><b>${P.coins.toLocaleString('en')}</b></div></div>
    <div class="stabs">${SHOPTABS.map(([k,ic,n])=>`<button type="button" class="${T===k?'on':''}" data-act="shopt" data-arg="${k}"><span>${ic}</span>${n}</button>`).join('')}</div><div class="sbody">${body}</div></div>`,'avatars');
   try{const o=document.querySelector('.stabs .on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}

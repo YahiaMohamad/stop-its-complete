@@ -6,7 +6,7 @@
 .avrare .card{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:#fff}.avrare .card .mute{color:#c4b5fd}
 .avrare .rt{border:0;background:linear-gradient(160deg,#2e2152,#17102e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);color:#fff}.avrare .rt.on{box-shadow:0 0 0 3px #fde68a}.avrare .rt.dark .av{background:#0b0616}
 .ssh{flex-wrap:wrap}.ssh small{flex-basis:100%}
-/* 🃏 كروت القوة الفاخرة */
+/* 💪 كروت القوة الفاخرة */
 .pwgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:600px){.pwgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pwc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 12px;border:0;border-radius:18px;font:inherit;color:#fff;cursor:pointer;overflow:hidden;isolation:isolate;
@@ -241,7 +241,7 @@ body.typing .focusbar{margin-top:4px}body.typing .tbar{margin-top:4px}
 @keyframes pitglow{50%{box-shadow:0 0 0 3px #fff6c2,0 0 38px #ffd54f}}
 .b3x.settle .pits{transform:none!important}
 
-/* 🃏 شريط كروت القوة وقت اللعب: صف واحد بيتسحب، كل كارت مربع نضيف */
+/* 💪 شريط كروت القوة وقت اللعب: صف واحد بيتسحب، كل كارت مربع نضيف */
 #cbar.cards,.cards{flex-wrap:nowrap!important;overflow-x:auto;gap:7px;padding:9px 2px 4px;margin-top:4px;scrollbar-width:none}#cbar.cards::-webkit-scrollbar{display:none}
 #cbar .pcard,.cards .pcard{flex:none;width:60px;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px 5px;border:0;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line),0 2px 0 var(--line);min-height:0}
 #cbar .pcard span,.cards .pcard span{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--tint);font-size:18px;line-height:1}

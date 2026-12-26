@@ -54,7 +54,7 @@ await ev("P.keys=(P.keys||0)+2;save()");log(await ev("P.keys")===0,'مفاتيح
 await ev("P.qotd={};const q=qotdToday();P.qotd[today()]={a:'كلمةغريبة',ok:false,c:q.c,L:q.L,obj:0};save();home()");await p.waitForTimeout(300);await ev("TDT='q';home()");await p.waitForTimeout(300);
 log(await p.evaluate(()=>!!document.querySelector('[data-act=qobj]')),'سؤال اليوم: فيه زرار اعتراض لما الإجابة تتحسب غلط');const cq=await ev('P.coins');await act('qobj');log(await ev("P.qotd[today()].ok===true")&&await ev('P.coins')>cq,'الاعتراض بيحسبها وبيبعتها للمراجعة');
 /* 14 كيس الفتح من غير شرشرة */
-await ev("cardFX({title:'t',txt:'x',items:[{ic:'🃏',t:'كارت'}]})");await p.waitForTimeout(600);log(await p.evaluate(()=>{const f=document.querySelector('.p3front'),t=document.querySelector('.p3top');return!!f&&getComputedStyle(f).clipPath==='none'&&getComputedStyle(t).clipPath==='none'&&!!document.querySelector('.p3crimp.b')}),'أنيميشن الكيس: لحامات مستقيمة مش مشرشرة');await ev("fxClear();document.querySelectorAll('.cover').forEach(x=>x.remove())");
+await ev("cardFX({title:'t',txt:'x',items:[{ic:'💪',t:'كارت'}]})");await p.waitForTimeout(600);log(await p.evaluate(()=>{const f=document.querySelector('.p3front'),t=document.querySelector('.p3top');return!!f&&getComputedStyle(f).clipPath==='none'&&getComputedStyle(t).clipPath==='none'&&!!document.querySelector('.p3crimp.b')}),'أنيميشن الكيس: لحامات مستقيمة مش مشرشرة');await ev("fxClear();document.querySelectorAll('.cover').forEach(x=>x.remove())");
 /* 15 الإشعارات مبتجريش: كل واحد بياخد وقته والتاني بيستنى */
 await p.evaluate(()=>__ev("TQ.length=0;tOn=false;toast('رسالة أولى طويلة شوية عشان نتأكد إنها بتفضل وقت كفاية للقراية');toast('رسالة تانية')"));await p.waitForTimeout(2500);
 log(await p.evaluate(()=>/رسالة أولى/.test(document.getElementById('toast').textContent)&&document.getElementById('toast').classList.contains('on')),'الإشعار الأول لسه ظاهر بعد 2.5 ثانية رغم إن فيه واحد بعده');
@@ -195,6 +195,6 @@ for(const [how,bank,i,add,g] of [['win',3000,14,3000,'1,000,000'],['quit',100,5,
  const tx=await ev("(document.querySelector('#mconv')||{innerText:''}).innerText.replace(/\\s+/g,' ')");
  log(c===1000+add&&(!g||(tx.includes(g)&&tx.includes(add.toLocaleString('en-US')))),'المليون ('+how+'): العملات زادت '+add+' بالظبط والتحويل باين',c+' | '+tx)}
 /* مفيش نرد في أي حتة في اللعبة (طلب صاحبها) */
-log(!/[🎲⚀-⚅]/u.test(require('fs').readFileSync(require('path').join(__dirname,'../www/index.html'),'utf8')),'مفيش علامة نرد في اللعبة');
+log(!/[🎲🎰🃏🎴⚀-⚅]|جاكبوت/u.test(require('fs').readFileSync(require('path').join(__dirname,'../www/index.html'),'utf8')),'مفيش نرد ولا ماكينة قمار ولا كوتشينة في اللعبة');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();
