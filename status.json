@@ -1,10 +1,10 @@
 {
- "at": "2026-12-26T18:51:09.872Z",
+ "at": "2026-12-26T22:34:28.667Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "2 كلمة"
+   "last": "4 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -12,47 +12,48 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 1,
-   "fail": 0,
-   "last": "openai/gpt-4.1-mini: 0/1"
-  },
-  "google": {
-   "ok": 1,
-   "fail": 0
+   "ok": 0,
+   "fail": 2,
+   "last": "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo"
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 1,
+   "fail": 2,
    "last": "no results/blocked"
   },
+  "google": {
+   "ok": 2,
+   "fail": 0
+  },
   "wikidata": {
-   "ok": 1,
+   "ok": 2,
    "fail": 0
   },
   "wikisearch": {
-   "ok": 1,
+   "ok": 2,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 1,
+   "ok": 2,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 1,
+   "ok": 2,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 1,
+   "ok": 2,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 1,
-   "last": "no results/blocked"
+   "fail": 2,
+   "last": "This operation was aborted"
   },
   "bing": {
-   "ok": 1,
-   "fail": 0
+   "ok": 0,
+   "fail": 2,
+   "last": "no results/blocked"
   },
   "ai": {
    "ok": 0,
@@ -60,16 +61,21 @@
    "last": "This operation was aborted"
   }
  },
- "got": 2,
- "approved": 0,
+ "got": 4,
+ "approved": 1,
  "rejected": 0,
  "pending": 1,
- "photos": 6,
+ "photos": 7,
  "requeued": 0,
+ "recheck": "1 اتراجعت، 0 اتشالت، فاضل 0",
  "aidbg": [
   "models.github.ai openai/gpt-4.1-mini 200 OK ",
   "models.github.ai openai/gpt-4o-mini 200 OK ",
   "fetch failed",
-  "fetch failed"
+  "fetch failed",
+  "text.pollinations.ai openai 402 {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 100 replies a day per network.",
+  "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo",
+  "models.github.ai openai/gpt-4.1-mini 200 OK ",
+  "models.github.ai openai/gpt-4o-mini 200 OK "
  ]
 }
