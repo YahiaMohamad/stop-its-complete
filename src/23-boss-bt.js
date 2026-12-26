@@ -115,7 +115,7 @@ async function btPick(addr){const p=BTP();if(!p||!addr)return;try{p.stopScan().c
 Object.assign(A,{btgo:()=>btScreen(),btk:k=>{if(!MODEN[k])return;P.set.omode=k;save();keep(()=>btScreen())},btnum:n=>{P.set.btn=Math.max(2,Math.min(5,+n||2));save();keep(()=>btScreen())},
   bthost:()=>btHost(),btjoin:()=>btJoin(),btpick:a=>btPick(a),btback:()=>{const p=BTP();if(p)p.stopScan().catch(()=>{});BT.scanning=false;btScreen()}});
 
-/* ====== 🎲 منافس عشوائي أونلاين ======
+/* ====== 🔀 منافس عشوائي أونلاين ======
    1) بيدوّر على لاعب حقيقي فاتح وبيدوّر في نفس اللحظة على نفس اللعبة (غرفة انتظار مشتركة على سيرفر PeerJS).
    2) لو ملقاش حد في وقت قصير بيجيب منافس من اللعبة بنفس شكل اللاعب الحقيقي بالظبط (اسم/أفاتار/مستوى/طريقة لعب مختلفة كل مرة)
       وبيتكلم مع اللعبة بنفس رسايل الأونلاين، فكل الشاشات والنتايج هي هي بتاعة الأونلاين. */

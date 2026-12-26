@@ -32,7 +32,7 @@ function wdNet(d){if(!d||typeof d!=='object'||!String(d.t||'').startsWith('wd'))
 function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
   show(`<h2>👥 صحابك على نفس الموبايل</h2><p class="small mute">كل الألعاب اللي ينفع تلعبوها سوا على موبايل واحد</p>
   <div class="ggrid">${G2('setup','local','🚌','أتوبيس كومبليت','من 2 لـ8 لاعبين، والحرف مخفي','#3b82f6')}${G2('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
-  ${G2('locmix','','🎲','الجيم العشوائي','كل خانة بحرف مختلف','#f97316')}${G2('locgx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}
+  ${G2('locmix','','🔀','الجيم العشوائي','كل خانة بحرف مختلف','#f97316')}${G2('locgx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}
   ${G2('wdduel','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','مبارزة على نفس اللوحة','#6366f1')}${G2('btgo','',BTSVG,'بلوتوث','كل واحد من موبايله','#2563eb')}</div>`,'lochub')}
 
 (function(){try{const M=id=>MODES.find(m=>m.id===id),ad=(id,a)=>{const m=M(id);if(m)a.forEach(r=>{if(!m.rules.includes(r))m.rules.push(r)})};
@@ -53,7 +53,7 @@ function pinfo(arg){let b;const me=arg==='me';
   const stat=(ic,v,t)=>`<div class="pcst"><span>${ic}</span><b>${v}</b><small>${t}</small></div>`;
   const body=x=>{const L=lvl(isMe?P.xp:(x&&x.xp)||0);const seen=isMe?'متصل دلوقتي':x&&x.seen?pAgo(x.seen):'';
     return`<div class="pcbody">${x||isMe?`<div class="pcgrid">${stat('⭐',isMe?lvl(P.xp).n:(x.lv||b.lv||1),'المستوى')}${stat('⚡',(isMe?P.xp:x.xp||0).toLocaleString('en'),'XP')}${stat('🏆',isMe?P.wins:x.wins||0,'فوز')}${stat('🎮',isMe?P.games:x.games||0,'ماتش')}${stat('🔗',isMe?(P.st||{}).chainBest||0:x.chainBest||0,'أطول سلسلة')}${stat('🌍',rank?'#'+rank:'—','ترتيب الأسبوع')}</div>
-      ${!isMe&&x&&x.plays?`<div class="pplays">${[['🔗','السلسلة',x.plays.chain],['⚡','السرعة',x.plays.speed],['🌐','أونلاين',x.plays.online],['🗺','الرحلة',x.plays.journey],['💰','المليون',x.plays.mil],['🎲','العشوائي',x.plays.mix]].filter(z=>z[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,4).map(z=>`<span>${z[0]} ${z[1]} <b>${z[2]}</b></span>`).join('')||'<span class="mute">لسه بيبدأ 🌱</span>'}</div>`:''}
+      ${!isMe&&x&&x.plays?`<div class="pplays">${[['🔗','السلسلة',x.plays.chain],['⚡','السرعة',x.plays.speed],['🌐','أونلاين',x.plays.online],['🗺','الرحلة',x.plays.journey],['💰','المليون',x.plays.mil],['🔀','العشوائي',x.plays.mix]].filter(z=>z[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,4).map(z=>`<span>${z[0]} ${z[1]} <b>${z[2]}</b></span>`).join('')||'<span class="mute">لسه بيبدأ 🌱</span>'}</div>`:''}
       ${seen?`<p class="small mute center" style="margin:8px 0 0">🕒 ${esc(seen)}</p>`:''}`:`<div class="pload"><i></i><i></i><i></i></div>`}</div>`};
   const btn=isMe?`<button class="btn g w" disabled>👤 ده إنت</button>`:fr?`<button class="btn g w" disabled>🤝 صاحبك أصلًا</button>`:pend?`<button class="btn g w" disabled>📨 الطلب اتبعت</button>`:`<button class="btn y w" data-pf="add">➕ ابعت طلب صداقة</button>`;
   d.innerHTML=`<div class="card pcard2"><button class="pcx" data-pf="x" aria-label="قفل">✕</button><div class="pchead"><span class="pcav">${avOk(b.avatar)||isMe?(isMe?avHTML(P,'l'):`<span class="av l">${avP(b)}</span>`):'<span class="av l">🙂</span>'}</span>

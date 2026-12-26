@@ -63,7 +63,7 @@ function chEnd(){if(CH.par)return chParEnd();markPlayed();bump('chainGames');bum
 /* ====== سرعة البرق ====== */
 let LT=null;
 function lightning(){const mx=P.set.ltmix===true;
-  const seg=`<div class="seg ltseg"><button class="${mx?'':'on'}" data-act="ltmode" data-arg="one">🔤 حرف واحد</button><button class="${mx?'on':''}" data-act="ltmode" data-arg="mix">🔀 حرف جديد كل سؤال</button></div>`;
+  const seg=`<div class="seg ltseg"><button class="${mx?'':'on'}" data-act="ltmode" data-arg="one">🔤 حرف واحد</button><button class="${mx?'on':''}" data-act="ltmode" data-arg="mix">🌀 حرف جديد كل سؤال</button></div>`;
   show(`<div class="card center"><h2>⚡ سرعة البرق</h2>${seg}${mx?`<p>كل سؤال بحرف مختلف وخانة مختلفة. بتبدأ بـ<b>30 ثانية</b>، وكل إجابة صح بتزوّدك <b>+6 ثواني</b>.</p>
   <p class="small mute">الغلط بيخصم 4 ثواني · عندك 3 مرات «عدّي» · أعلى نتيجة ليك: <b>${(P.st||{}).lcBest||0}</b></p><button class="btn y w" data-act="lcgo">▶ ابدأ</button>`:`<p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
   <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>

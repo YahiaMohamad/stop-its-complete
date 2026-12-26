@@ -1,5 +1,5 @@
 function reveal(){const L=G.plet?G.plet[G.r][G.turn]:G.letters[G.r];
-  show(`<div class="center" style="padding-top:24px"><p class="mute">الجولة ${G.r+1} من ${G.rounds}</p>${G.mix?`<div class="sign pop" style="font-size:90px">🎲</div><h2>كل خانة بحرف مختلف!</h2>`:`<div class="sign pop">${showL(L)}</div><h2>الحرف «${showL(L)}»</h2>`}</div>`,'spin');FX=setTimeout(play,G.mix?1300:1000)}
+  show(`<div class="center" style="padding-top:24px"><p class="mute">الجولة ${G.r+1} من ${G.rounds}</p>${G.mix?`<div class="sign pop" style="font-size:90px">🔀</div><h2>كل خانة بحرف مختلف!</h2>`:`<div class="sign pop">${showL(L)}</div><h2>الحرف «${showL(L)}»</h2>`}</div>`,'spin');FX=setTimeout(play,G.mix?1300:1000)}
 function spin(){
   if(G.noWheel||G.mix)return reveal();
   const L=G.plet?G.plet[G.r][G.turn]:G.letters[G.r],pool=LETTERS.filter(l=>P.set.hard||!HARD.includes(l)||l===L);
@@ -47,7 +47,7 @@ function play(){
     /* بيدوس ستوب بس بعد ما يكون كتب كل الإجابات فعلًا (سرعته p.sp ثانية للإجابة) */
     const done=p.sp?p.cnt*p.sp+1.5+Math.random()*3:0;p.fin=p.cnt===G.cats.length&&Math.random()<p.acc*.5?Math.max(done,G.time*(.55+Math.random()*.35)):null;if(p.fin&&p.fin>=G.time-1)p.fin=null}});
   const opp=['bots','journey','mix'].includes(G.mode)?G.players.filter(p=>p.bot):[];
-  show(`<div class="playhead" id="ph"><div class="ph"><div class="mini">${G.mix?'🎲':showL(L)}</div><div style="flex:1"><b>${LOCM()?esc(G.players[pi].name)+' · ':''}الجولة ${G.r+1}/${G.rounds}</b><div class="small mute">${G.mix?'كل خانة بحرف مختلف، شوف الحرف جنب كل خانة':`كلمة تبدأ بحرف «${showL(L)}» في كل خانة`}</div></div><div class="clock" id="clk">${G.time}</div></div><div class="tbar"><i id="tb" style="width:100%"></i></div>
+  show(`<div class="playhead" id="ph"><div class="ph"><div class="mini">${G.mix?'🔀':showL(L)}</div><div style="flex:1"><b>${LOCM()?esc(G.players[pi].name)+' · ':''}الجولة ${G.r+1}/${G.rounds}</b><div class="small mute">${G.mix?'كل خانة بحرف مختلف، شوف الحرف جنب كل خانة':`كلمة تبدأ بحرف «${showL(L)}» في كل خانة`}</div></div><div class="clock" id="clk">${G.time}</div></div><div class="tbar"><i id="tb" style="width:100%"></i></div>
    <div class="focusbar" id="fb"><button type="button" class="fbn" id="fbp" aria-label="الخانة اللي قبلها">▲</button><div style="flex:1;min-width:0"><span class="small" id="fbc"></span><div class="fbv" id="fbv"></div></div><button type="button" class="fbn" id="fbn" aria-label="الخانة اللي بعدها">▼</button></div>
    ${['solo','bots','journey','mix'].includes(G.mode)?cardsBar():''}
    ${opp.length?`<div class="opps">${opp.map((p,i)=>`<span class="opp"><span class="av s">${avP(p)}</span>${esc(p.name)}<span class="bar"><i id="ob${i}" style="width:0"></i></span><b id="on${i}">0/${G.cats.length}</b></span>`).join('')}</div>`:''}
@@ -149,7 +149,7 @@ const isClient=()=>G&&G.mode==='online'&&!NET.host;
 function review(){
   const r=G.r,L=G.letters[r];if(!isClient())score(r);try{rareCheck(r)}catch(e){}
   const pl=G.players,last=r===G.rounds-1,toggle=LOCM()||(G.mode==='online'&&NET.host);
-  show(`<div class="row sp" style="margin-bottom:10px;flex-wrap:nowrap"><h2>تصحيح الجولة ${r+1}</h2><div class="mini">${G.mix?'🎲':G.plet?'🔤':showL(L)}</div></div>
+  show(`<div class="row sp" style="margin-bottom:10px;flex-wrap:nowrap"><h2>تصحيح الجولة ${r+1}</h2><div class="mini">${G.mix?'🔀':G.plet?'🔤':showL(L)}</div></div>
   <p class="small mute" style="margin-top:0">صح وفريدة = 10، صح ومكررة = 5، غلط أو فاضية = 0. 🧩 السؤال الصعب: صح = 15، غلط أو فاضية = 5.${toggle?' اضغط «قبول» أو «رفض» لو اتفقتوا تغيّروا حكم اللعبة.':''}</p>
   ${G.uniq?'<p class="small" style="margin:0 0 8px"><b>🧠 دماغ تانية:</b> أي إجابة مكررة = صفر</p>':''}${secretBanner(r)}
   <div class="card scroll" style="padding:8px"><table><thead><tr><th>الخانة</th>${pl.map((p,i)=>`<th><span class="row" style="gap:6px;flex-wrap:nowrap">${p.me&&G.mode!=='online'?avHTML(P,'s'):`<span class="av s">${avP(p)}</span>`}${esc(p.name)}${G.plet?` <span class="lb2">${showL(G.plet[r][i])}</span>`:''}</span></th>`).join('')}</tr></thead>
@@ -240,7 +240,7 @@ function final(){const {pl,me,multi}=finRec();
 }
 function reviewAll(){
   show(`<div class="row sp" style="margin-bottom:10px"><h2>مراجعة المباراة</h2><button class="btn sm" data-act="final">رجوع</button></div>
-  ${G.res.map((r,ri)=>`<div class="card scroll" style="padding:8px"><h3 style="margin:4px">الجولة ${ri+1} · ${G.mix?'🎲 حروف مختلفة':'حرف '+showL(G.letters[ri])}</h3><table><thead><tr><th>الخانة</th>${G.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${(G.rc&&G.rc[ri]||G.cats).map(c=>`<tr><td>${esc(catOf(c).name)}${G.mix?` <span class="lb2">${showL(Lof(ri,c))}</span>`:''}</td>${G.players.map((p,i)=>{const v=(r[i]||{})[c]||{s:'empty',pts:0};return`<td><div class="ans"><b>${esc(G.ans[ri][i][c])||'—'}</b><span class="st ${v.s==='ok'?'ok':v.s==='empty'?'em':'no'}">${v.pts}</span>${(v.s!=='ok'||v.mercy)&&!p.bot?sugTag(ri,c,i):''}</div></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}`,'reviewall');
+  ${G.res.map((r,ri)=>`<div class="card scroll" style="padding:8px"><h3 style="margin:4px">الجولة ${ri+1} · ${G.mix?'🔀 حروف مختلفة':'حرف '+showL(G.letters[ri])}</h3><table><thead><tr><th>الخانة</th>${G.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${(G.rc&&G.rc[ri]||G.cats).map(c=>`<tr><td>${esc(catOf(c).name)}${G.mix?` <span class="lb2">${showL(Lof(ri,c))}</span>`:''}</td>${G.players.map((p,i)=>{const v=(r[i]||{})[c]||{s:'empty',pts:0};return`<td><div class="ans"><b>${esc(G.ans[ri][i][c])||'—'}</b><span class="st ${v.s==='ok'?'ok':v.s==='empty'?'em':'no'}">${v.pts}</span>${(v.s!=='ok'||v.mercy)&&!p.bot?sugTag(ri,c,i):''}</div></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}`,'reviewall');
 }
 
 /* ====== سؤال اليوم ====== */

@@ -1549,7 +1549,7 @@ html.fs2 .lgrid,html.fs3 .lgrid{grid-template-columns:repeat(6,minmax(0,1fr))}ht
 .gic{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 65%,#fff),color-mix(in srgb,var(--c) 85%,var(--red)))}
 .lbbar i{background:linear-gradient(90deg,var(--yel),color-mix(in srgb,var(--yel) 50%,var(--red)),var(--red))}
 .dic,.qnav button span{background:var(--tint)}
-/* 🎲 البحث عن منافس */
+/* 🔀 البحث عن منافس */
 .cover.rmx{background:radial-gradient(120% 90% at 50% 0%,#2a1460 0%,#120a2e 55%,#07051a 100%);z-index:80;animation:rmin .3s ease}
 .cover.rmx.out{animation:rmout .26s ease forwards}
 @keyframes rmin{from{opacity:0}}@keyframes rmout{to{opacity:0;transform:scale(1.04)}}
@@ -2167,7 +2167,7 @@ const ACHS=[];
  ['palGames','🤝','صحبة الرفقاء',[[5,'صاحب الكل',30],[25,'شلة الفضاء',150]],'العب مع رفقاء اللعب {n} ماتش'],
  ['btGames','📶','بلوتوث',[[1,'من غير نت',25],[10,'شبكة الحتة',100],[30,'قعدة القهوة',250]],'العب {n} ماتش بلوتوث'],
  ['btWins','📡','فوز بلوتوث',[[5,'ملك البلوتوث',120],[20,'مفيش إشارة تكفيك',350]],'اكسب {n} ماتش بلوتوث'],
- ['rmGames','🎲','خصم عشوائي',[[1,'وش جديد',20],[25,'بتلعب مع أي حد',150],[100,'معروف في البلد',450]],'العب {n} ماتش ضد خصم عشوائي'],
+ ['rmGames','🔀','خصم عشوائي',[[1,'وش جديد',20],[25,'بتلعب مع أي حد',150],[100,'معروف في البلد',450]],'العب {n} ماتش ضد خصم عشوائي'],
  ['rmWins','🥇','فوز على الغُرب',[[10,'محدش غريب عليك',150],[50,'الكل بيخاف منك',500]],'اكسب {n} ماتش ضد خصوم عشوائيين'],
  ['refs','💌','الدعوات',[[1,'جبت صاحبك',100],[5,'سفير اللعبة',400]],'ادعي {n} صاحب يدخل اللعبة من رابطك'],
  ['comebacks','🔙','الرجوع',[[1,'رجعت تاني',30],[3,'مابتبعدش كتير',90]],'ارجع للعبة بعد غياب {n} مرة'],
@@ -2179,7 +2179,7 @@ const ACHS=[];
  ['facts','💡','المعلومة',[[10,'فهمان',60],[50,'موسوعة ماشية',250]],'جاوب {n} معلومة يومية صح'],
  ['lvClaims','🛣','الطريق',[[10,'طالع السلم',80],[40,'فوق السحاب',300]],'افتح {n} هدية من طريق المستويات'],
  ['lightGames','⚡','لعب البرق',[[5,'بيحب السرعة',30],[25,'مدمن البرق',120],[100,'العاصفة',400]],'العب سرعة البرق {n} مرة (أي نوع)'],
- ['lcBest','🔀','البرق بحرف جديد',[[10,'إيد خفيفة',40],[20,'مفيش حرف يوقفك',150],[35,'سيد الحروف كلها',450]],'جاوب {n} إجابة صح في جيم واحد من «حرف جديد كل سؤال»'],
+ ['lcBest','🌀','البرق بحرف جديد',[[10,'إيد خفيفة',40],[20,'مفيش حرف يوقفك',150],[35,'سيد الحروف كلها',450]],'جاوب {n} إجابة صح في جيم واحد من «حرف جديد كل سؤال»'],
  ['chainGames','⛓','لعب السلسلة',[[5,'بيربط',30],[25,'سلسلة حديد',120],[100,'ملك الربط',400]],'العب سلسلة الكلمات {n} مرة'],
  ['xoWins','❌','إكس أو كومبليت',[[1,'أول صف',25],[10,'مكسّر الصفوف',120],[50,'ملك الإكس أو',400]],'اكسب {n} ماتش إكس أو كومبليت'],
  ['bingoWins','🎯','بينجو كومبليت',[[1,'بينجو!',25],[10,'صياد البينجو',120],[50,'أسطورة البينجو',400]],'اكسب {n} ماتش بينجو كومبليت'],
@@ -2566,8 +2566,8 @@ function home(){try{boxAvMig()}catch(e){}
 }
 
 /* ====== 🧭 خريطة اللعبة: كل حاجة متقسمة على حسب إنت عايز تعمل إيه ====== */
-const GLOOK={'setup|bots':['🤖','ضد الكمبيوتر','5 مستويات','#ff6b5b','#e0392b'],'setup|solo':['⏱','مع نفسك','حطّم رقمك','#a78bfa','#6d28d9'],'setup|train':['🎓','التدريب','من غير وقت','#38bdf8','#0369a1'],'setup|mix':['🎲','مود عشوائي','كل خانة بحرف','#fb923c','#c2410c'],'setup|teams':['⚔','فرق 2 ضد 2','4 لاعبين','#f472b6','#be185d'],
- 'lochub|':['👥','نفس الموبايل','مع صحابك','#60a5fa','#1d4ed8'],'online|':['🌐','أونلاين','العب مع صحابك','#2ec4b6','#0f8a7e'],'rmpick|':['🎲','منافس عشوائي','في كل الألعاب','#8b5cf6','#4c1d95'],'btgo|':['📶','بلوتوث','من غير نت','#22c55e','#166534'],'pals|':['🛸','رفقاء اللعب','مزاد وشد حبل','#6366f1','#312e81'],
+const GLOOK={'setup|bots':['🤖','ضد الكمبيوتر','5 مستويات','#ff6b5b','#e0392b'],'setup|solo':['⏱','مع نفسك','حطّم رقمك','#a78bfa','#6d28d9'],'setup|train':['🎓','التدريب','من غير وقت','#38bdf8','#0369a1'],'setup|mix':['🔀','مود عشوائي','كل خانة بحرف','#fb923c','#c2410c'],'setup|teams':['⚔','فرق 2 ضد 2','4 لاعبين','#f472b6','#be185d'],
+ 'lochub|':['👥','نفس الموبايل','مع صحابك','#60a5fa','#1d4ed8'],'online|':['🌐','أونلاين','العب مع صحابك','#2ec4b6','#0f8a7e'],'rmpick|':['🔀','منافس عشوائي','في كل الألعاب','#8b5cf6','#4c1d95'],'btgo|':['📶','بلوتوث','من غير نت','#22c55e','#166534'],'pals|':['🛸','رفقاء اللعب','مزاد وشد حبل','#6366f1','#312e81'],
  'gx|':['🔥','صفّها!','إكس أو و بينجو','#ffb547','#f07b14'],'wordle|':['🧩','حزّر فزّر','خمّن الكلمة','#8b7bff','#5b45e0'],'chain|':['🔗','السلسلة','آخر حرف','#34d399','#047857'],'lightning|':['⚡','سرعة البرق','ثواني وبس','#facc15','#a16207'],'arena|':['🏁','معركة السرعة','أول واحد يجاوب','#fb7185','#be123c'],'uniqhub|':['🧠','دماغ تانية','المكرر = صفر','#a78bfa','#6d28d9'],'rescue|':['🆘','أنقذه!','6 صح وتنقذه','#f87171','#b91c1c'],
  'journey|':['🗺','رحلة الخريطة','مدن ونجوم','#22d3ee','#0e7490'],'mil|':['💰','المليون','15 سؤال','#fbbf24','#a16207'],'daily|':['★','التحدي اليومي','مرة كل يوم','#a78bfa','#6d28d9'],'genie|':['🧞','الجني','كلمات بأي حرف','#c084fc','#7e22ce']};
 /* ====== تاريخ التنقل: زرار الرجوع بيرجعك للصفحة اللي كنت فيها فعلًا (مش للرئيسية على طول) ======
@@ -2603,14 +2603,14 @@ function gameMap(){const sp=(()=>{try{seasonInit();return sPts()+' من 100 نق
 function playHub(){const dd=P.daily[today()];
   const G=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
   show(`<div class="phead"><h2>🎮 العب</h2><small>اختار اللعبة اللي على مزاجك</small></div>
-  <div class="banx"><button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🎲</span><span><b>منافس عشوائي</b><small>في كل الألعاب</small></span><span class="rmlive"><i></i>أونلاين</span></button>
+  <div class="banx"><button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🔀</span><span><b>منافس عشوائي</b><small>في كل الألعاب</small></span><span class="rmlive"><i></i>أونلاين</span></button>
   <button type="button" class="rmban btb" data-act="btgo"><span class="rmbi">${BTSVG}</span><span><b>بلوتوث</b><small>صحابك جنبك من غير نت</small></span><span class="btoff">من غير نت</span></button></div>
   <button type="button" class="rmban palb" data-act="pals"><span class="rmbi">🛸</span><span><b>رفقاء اللعب <span class="beta">تجريبي</span></b><small>بشر وفضائيين وألعاب جديدة ضدهم</small></span><span class="rmlive" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)">${PALS2.map(p=>p.ic).slice(0,Math.min(PALS2.length,(palSt().u||0)+1)).join('')}</span></button>
   <div class="shh"><h3>🚌 أتوبيس كومبليت</h3><small class="shs">اللعبة الأصلية: حرف وخانات وStop!</small></div><div class="ggrid">
    ${G('setup','solo','⏱','مع نفسك','حطّم رقمك ('+P.soloBest+')','#8b5cf6')}${G('setup','bots','🤖','ضد الكمبيوتر','5 مستويات','#ef4444')}
    ${G('lochub','','👥','على نفس الموبايل','5 ألعاب مع صحابك','#3b82f6')}${G('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
    ${G('online','','🌐','أونلاين','غرفة بكود','#14b8a6')}${G('friends','',FRSVG,'أصدقائي',((P.freq||[]).length?'🔔 '+P.freq.length+' طلب · ':'')+P.fr.length+' أصدقاء','#84cc16')}
-   ${G('setup','train','🎓','التدريب','من غير وقت','#0ea5e9')}${G('setup','mix','🎲','مود عشوائي','كل خانة بحرف','#f97316')}</div>
+   ${G('setup','train','🎓','التدريب','من غير وقت','#0ea5e9')}${G('setup','mix','🔀','مود عشوائي','كل خانة بحرف','#f97316')}</div>
   <div class="shh"><h3>🔥 ألعاب سريعة</h3><small class="shs">دقيقة أو اتنين</small></div><div class="ggrid">
    ${G('gx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}${G('wordle','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','خمّن الكلمة','#6366f1')}
    ${G('chain','','🔗','السلسلة','أطول '+((P.st||{}).chainBest||0),'#10b981')}${G('lightning','','⚡','سرعة البرق','أعلى '+((P.st||{}).lightBest||0),'#eab308')}
@@ -2635,7 +2635,7 @@ let MODE='solo',CATBACK='home';
 function setup(mode){
   MODE=mode;const s=P.set;
   if(mode==='local'&&!P.locals.length)P.locals=[P.name,'لاعب 2'];
-  const title={train:'🎓 التدريب',teams:'👥 فرق 2 ضد 2',mix:'🎲 الجيم العشوائي',solo:'مع نفسك ضد الوقت',bots:'ضد الكمبيوتر',local:'أصحاب على نفس الموبايل',online:'إعدادات الغرفة',chal:'تحدي بكود'}[mode];
+  const title={train:'🎓 التدريب',teams:'👥 فرق 2 ضد 2',mix:'🔀 الجيم العشوائي',solo:'مع نفسك ضد الوقت',bots:'ضد الكمبيوتر',local:'أصحاب على نفس الموبايل',online:'إعدادات الغرفة',chal:'تحدي بكود'}[mode];
   const nC=mode==='mix'||s.catMode!=='manual'?s.rcount:s.cats.length;
   const startLbl={train:'ابدأ التدريب',teams:'ابدأ ماتش الفرق',mix:'يلا عشوائي!',solo:'ابدأ',bots:'ابدأ ضد الكمبيوتر',local:'ابدأ المباراة',online:NET.host&&NET.inLobby?'حفظ والرجوع للغرفة':'إنشاء الغرفة',chal:'العب وابعت التحدي'}[mode];
   show(`<h2 style="margin-bottom:12px">${title}</h2>
@@ -2644,7 +2644,7 @@ function setup(mode){
    ${P.locals.map((f,i)=>`<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="av s">${i===0?avP(P):AVS[(i+3)%AVS.length]}</span><input type="text" value="${esc(f)}" data-loc="${i}" maxlength="16" placeholder="اسم اللاعب ${i+1}" style="flex:1">${i>0?`<button class="btn g sm" data-act="delloc" data-arg="${i}" aria-label="حذف">✕</button>`:''}</div>`).join('')}
    ${P.locals.length<8?`<button class="btn g sm" data-act="addloc">+ إضافة لاعب</button>`:''}
    ${mode==='local'?`<h3 style="margin:14px 0 8px">🤖 كمبيوتر يلعب معاكم</h3><div class="chips"><button class="chip ${DIFF[s.locBot]?'':'on'}" data-act="locbot" data-arg="">من غيره</button>${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${s.locBot===k?'on':''}" data-act="locbot" data-arg="${k}">${v[0]}</button>`).join('')}</div>`:''}</div>`:''}
-  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['rmix','🎲 مود عشوائي'],['mix','🔀 منوّعات سريعة'],['one','🏃 ماراثون الخانة'],['oneb','📋 لوحة الماراثون'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر'],['auction','🔨 المزاد'],['tug','🪢 شد الحبل']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس).',rmix:'كل جولة خانات عشوائية، وكل خانة ليها حرف مختلف عن التانية.',wd:'مبارزة حزّر فزّر: كل واحد بدوره يخمّن كلمة، واللي يجيبها الأول ياخد الجولة (لاعبين بس).',auction:'كل واحد يزايد بعدد كلمات يقدر يقولها في الخانة، واللي يكسب المزايدة لازم يكتبهم (لاعبين بس).',tug:'كل إجابة صح بتشد الحبل ناحيتك، واللي يوصل الحبل لناحيته يكسب (لاعبين بس).',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.',one:'خانة مفاجأة واحدة طول الماتش، وكل سؤال بحرف جديد. أسرع واحد ياخد النقطة.',oneb:'زي الكلاسيك: نفس الخانة مرصوصة '+ONEB+' مرات بحروف مختلفة، وأول واحد يقول اتوبيس كومبليت يوقّف الباقيين.'}[s.omode||'classic']}</p></div>`:''}
+  ${mode==='online'?`<div class="card"><h3 style="margin-bottom:8px">نوع اللعب</h3><div class="chips">${[['classic','🎮 كلاسيك'],['uniq','🧠 دماغ تانية'],['speed','⚡ معركة السرعة'],['chain','🔗 سلسلة'],['rescue','🆘 أنقذه'],['rmix','🔀 مود عشوائي'],['mix','🌀 منوّعات سريعة'],['one','🏃 ماراثون الخانة'],['oneb','📋 لوحة الماراثون'],['xo','❌⭕ إكس أو'],['bingo','🎯 بينجو'],['wd','🧩 حزّر فزّر'],['auction','🔨 المزاد'],['tug','🪢 شد الحبل']].map(([k,n])=>`<button class="chip ${(s.omode||'classic')===k?'on':''}" data-act="omode" data-arg="${k}">${n}</button>`).join('')}</div><p class="small mute" style="margin:8px 0 0">${{xo:'لوحة 3×3، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 3 ورا بعض يكسب (لاعبين بس).',rmix:'كل جولة خانات عشوائية، وكل خانة ليها حرف مختلف عن التانية.',wd:'مبارزة حزّر فزّر: كل واحد بدوره يخمّن كلمة، واللي يجيبها الأول ياخد الجولة (لاعبين بس).',auction:'كل واحد يزايد بعدد كلمات يقدر يقولها في الخانة، واللي يكسب المزايدة لازم يكتبهم (لاعبين بس).',tug:'كل إجابة صح بتشد الحبل ناحيتك، واللي يوصل الحبل لناحيته يكسب (لاعبين بس).',bingo:'لوحة 4×4، كل واحد بدوره يختار مربع ويجاوب، وأول واحد يعمل 4 ورا بعض يكسب (لاعبين بس).',classic:'الجيم العادي: الفريدة 10 والمكررة 5.',uniq:'لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا صفر.',speed:SBN+' أسئلة، وأول واحد يجاوب صح ياخد النقطة.',chain:'كل واحد بيلعب سلسلته (3 فرص) من نفس الحرف، ومين سلسلته أطول يكسب. مفيش سرعة.',rescue:'أول واحد يوصل 6 إجابات صح ينقذ نفسه، وكل إجابة منك بتقرب الخطر من صاحبك.',mix:'خانة وحرف عشوائيين كل سؤال، وأسرع واحد ياخد النقطة.',one:'خانة مفاجأة واحدة طول الماتش، وكل سؤال بحرف جديد. أسرع واحد ياخد النقطة.',oneb:'زي الكلاسيك: نفس الخانة مرصوصة '+ONEB+' مرات بحروف مختلفة، وأول واحد يقول اتوبيس كومبليت يوقّف الباقيين.'}[s.omode||'classic']}</p></div>`:''}
   ${['bots','local','teams','mix'].includes(mode)?`<div class="card"><h3 style="margin-bottom:8px">قواعد إضافية</h3><div class="chips"><button class="chip ${s.uniq?'on':''}" data-act="uniqtg">🧠 دماغ تانية: المكرر = صفر</button><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${['solo','journey'].includes(mode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
   ${mode==='online'&&!DUELK.includes(s.omode||'classic')&&!['wd','xo','bingo'].includes(s.omode)?`<div class="card"><div class="chips"><button class="chip ${s.secret===true?'on':''}" data-act="secrettg">🤫 الكلمة السرية (+50)</button></div></div>`:''}
@@ -2678,10 +2678,10 @@ function setup(mode){
 function trainOpts(){const s=P.set,tk=s.tk||'norm',dc=dictCats(),tc=dc.includes(s.tc)?s.tc:dc[0],tl=s.tLs||[],pool=LETTERS.filter(l=>s.hard||!HARD.includes(l));
   const chip=(k,t)=>`<button class="chip ${tk===k?'on':''}" data-act="tkind" data-arg="${k}">${t}</button>`;
   return`<div class="card"><p style="margin:0 0 10px">من غير وقت. لو مش عارف خانة اضغط 💡 تشوف إجابة نموذجية وتتحفظ في دفترك. التدريب مش بيزوّد XP ولا عملات.</p>
-   <h3 style="margin:0 0 8px">نوع التدريب</h3><div class="chips">${chip('norm','🎮 كلاسيك (حرف واحد)')}${chip('oneb','📋 خانة واحدة بحروف كتير')}${chip('mix','🎲 كل خانة بحرف')}</div>
+   <h3 style="margin:0 0 8px">نوع التدريب</h3><div class="chips">${chip('norm','🎮 كلاسيك (حرف واحد)')}${chip('oneb','📋 خانة واحدة بحروف كتير')}${chip('mix','🔀 كل خانة بحرف')}</div>
    ${tk==='oneb'?`<h3 style="margin:14px 0 8px">الخانة</h3><select id="tcsel" style="width:100%" data-chg="tcat1">${dc.map(c=>`<option value="${esc(c)}" ${c===tc?'selected':''}>${esc(catOf(c).name)}</option>`).join('')}</select>
      <h3 style="margin:14px 0 4px">الحروف <span class="small mute">(اختار براحتك، ولو مختارتش هنختار ${ONEB} حروف)</span></h3><div class="chips">${pool.map(l=>`<button class="chip ${tl.includes(l)?'on':''}" data-act="tlet" data-arg="${l}" ${wordsFor(tc,l).length?'':'disabled style="opacity:.35"'}>${showL(l)}</button>`).join('')}</div>`
-    :tk==='norm'?`<h3 style="margin:14px 0 8px">الحرف</h3><div class="chips"><button class="chip ${!s.tL?'on':''}" data-act="tl1" data-arg="">🎲 عشوائي</button>${pool.map(l=>`<button class="chip ${s.tL===l?'on':''}" data-act="tl1" data-arg="${l}">${showL(l)}</button>`).join('')}</div>`
+    :tk==='norm'?`<h3 style="margin:14px 0 8px">الحرف</h3><div class="chips"><button class="chip ${!s.tL?'on':''}" data-act="tl1" data-arg="">🔀 عشوائي</button>${pool.map(l=>`<button class="chip ${s.tL===l?'on':''}" data-act="tl1" data-arg="${l}">${showL(l)}</button>`).join('')}</div>`
     :`<p class="small mute" style="margin:10px 0 0">كل خانة من الخانات اللي تحت هتيجي بحرف مختلف.</p>`}</div>`}
 function trainStart(){const s=P.set,tk=s.tk||'norm';
   if(tk==='oneb'){const dc=dictCats(),tc=dc.includes(s.tc)?s.tc:dc[0],ls=(s.tLs||[]).filter(l=>wordsFor(tc,l).length);const cs=oneBoard(tc,ls.length||ONEB);const mx=ls.length?Object.fromEntries(cs.map((c,i)=>[c,ls[i]])):null;
@@ -2750,7 +2750,7 @@ function wheelHTML(pool){const n=pool.length,seg=360/n,SK=eqd('wheel'),C=SK.seg;
    <svg viewBox="-106 -106 212 212" class="wgloss" aria-hidden="true"><defs><radialGradient id="wgG" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs><circle r="100" fill="url(#wgG)"/><path class="wwin" d="M0 0L${(Math.cos((-90-180/n)*Math.PI/180)*100).toFixed(2)} ${(Math.sin((-90-180/n)*Math.PI/180)*100).toFixed(2)}A100 100 0 0 1 ${(Math.cos((-90+180/n)*Math.PI/180)*100).toFixed(2)} ${(Math.sin((-90+180/n)*Math.PI/180)*100).toFixed(2)}Z"/></svg>
    <div class="hub" id="wc">?</div></div><div class="wpin" id="wpin"><i></i></div></div>`}
 function reveal(){const L=G.plet?G.plet[G.r][G.turn]:G.letters[G.r];
-  show(`<div class="center" style="padding-top:24px"><p class="mute">الجولة ${G.r+1} من ${G.rounds}</p>${G.mix?`<div class="sign pop" style="font-size:90px">🎲</div><h2>كل خانة بحرف مختلف!</h2>`:`<div class="sign pop">${showL(L)}</div><h2>الحرف «${showL(L)}»</h2>`}</div>`,'spin');FX=setTimeout(play,G.mix?1300:1000)}
+  show(`<div class="center" style="padding-top:24px"><p class="mute">الجولة ${G.r+1} من ${G.rounds}</p>${G.mix?`<div class="sign pop" style="font-size:90px">🔀</div><h2>كل خانة بحرف مختلف!</h2>`:`<div class="sign pop">${showL(L)}</div><h2>الحرف «${showL(L)}»</h2>`}</div>`,'spin');FX=setTimeout(play,G.mix?1300:1000)}
 function spin(){
   if(G.noWheel||G.mix)return reveal();
   const L=G.plet?G.plet[G.r][G.turn]:G.letters[G.r],pool=LETTERS.filter(l=>P.set.hard||!HARD.includes(l)||l===L);
@@ -2798,7 +2798,7 @@ function play(){
     /* بيدوس ستوب بس بعد ما يكون كتب كل الإجابات فعلًا (سرعته p.sp ثانية للإجابة) */
     const done=p.sp?p.cnt*p.sp+1.5+Math.random()*3:0;p.fin=p.cnt===G.cats.length&&Math.random()<p.acc*.5?Math.max(done,G.time*(.55+Math.random()*.35)):null;if(p.fin&&p.fin>=G.time-1)p.fin=null}});
   const opp=['bots','journey','mix'].includes(G.mode)?G.players.filter(p=>p.bot):[];
-  show(`<div class="playhead" id="ph"><div class="ph"><div class="mini">${G.mix?'🎲':showL(L)}</div><div style="flex:1"><b>${LOCM()?esc(G.players[pi].name)+' · ':''}الجولة ${G.r+1}/${G.rounds}</b><div class="small mute">${G.mix?'كل خانة بحرف مختلف، شوف الحرف جنب كل خانة':`كلمة تبدأ بحرف «${showL(L)}» في كل خانة`}</div></div><div class="clock" id="clk">${G.time}</div></div><div class="tbar"><i id="tb" style="width:100%"></i></div>
+  show(`<div class="playhead" id="ph"><div class="ph"><div class="mini">${G.mix?'🔀':showL(L)}</div><div style="flex:1"><b>${LOCM()?esc(G.players[pi].name)+' · ':''}الجولة ${G.r+1}/${G.rounds}</b><div class="small mute">${G.mix?'كل خانة بحرف مختلف، شوف الحرف جنب كل خانة':`كلمة تبدأ بحرف «${showL(L)}» في كل خانة`}</div></div><div class="clock" id="clk">${G.time}</div></div><div class="tbar"><i id="tb" style="width:100%"></i></div>
    <div class="focusbar" id="fb"><button type="button" class="fbn" id="fbp" aria-label="الخانة اللي قبلها">▲</button><div style="flex:1;min-width:0"><span class="small" id="fbc"></span><div class="fbv" id="fbv"></div></div><button type="button" class="fbn" id="fbn" aria-label="الخانة اللي بعدها">▼</button></div>
    ${['solo','bots','journey','mix'].includes(G.mode)?cardsBar():''}
    ${opp.length?`<div class="opps">${opp.map((p,i)=>`<span class="opp"><span class="av s">${avP(p)}</span>${esc(p.name)}<span class="bar"><i id="ob${i}" style="width:0"></i></span><b id="on${i}">0/${G.cats.length}</b></span>`).join('')}</div>`:''}
@@ -2900,7 +2900,7 @@ const isClient=()=>G&&G.mode==='online'&&!NET.host;
 function review(){
   const r=G.r,L=G.letters[r];if(!isClient())score(r);try{rareCheck(r)}catch(e){}
   const pl=G.players,last=r===G.rounds-1,toggle=LOCM()||(G.mode==='online'&&NET.host);
-  show(`<div class="row sp" style="margin-bottom:10px;flex-wrap:nowrap"><h2>تصحيح الجولة ${r+1}</h2><div class="mini">${G.mix?'🎲':G.plet?'🔤':showL(L)}</div></div>
+  show(`<div class="row sp" style="margin-bottom:10px;flex-wrap:nowrap"><h2>تصحيح الجولة ${r+1}</h2><div class="mini">${G.mix?'🔀':G.plet?'🔤':showL(L)}</div></div>
   <p class="small mute" style="margin-top:0">صح وفريدة = 10، صح ومكررة = 5، غلط أو فاضية = 0. 🧩 السؤال الصعب: صح = 15، غلط أو فاضية = 5.${toggle?' اضغط «قبول» أو «رفض» لو اتفقتوا تغيّروا حكم اللعبة.':''}</p>
   ${G.uniq?'<p class="small" style="margin:0 0 8px"><b>🧠 دماغ تانية:</b> أي إجابة مكررة = صفر</p>':''}${secretBanner(r)}
   <div class="card scroll" style="padding:8px"><table><thead><tr><th>الخانة</th>${pl.map((p,i)=>`<th><span class="row" style="gap:6px;flex-wrap:nowrap">${p.me&&G.mode!=='online'?avHTML(P,'s'):`<span class="av s">${avP(p)}</span>`}${esc(p.name)}${G.plet?` <span class="lb2">${showL(G.plet[r][i])}</span>`:''}</span></th>`).join('')}</tr></thead>
@@ -2991,7 +2991,7 @@ function final(){const {pl,me,multi}=finRec();
 }
 function reviewAll(){
   show(`<div class="row sp" style="margin-bottom:10px"><h2>مراجعة المباراة</h2><button class="btn sm" data-act="final">رجوع</button></div>
-  ${G.res.map((r,ri)=>`<div class="card scroll" style="padding:8px"><h3 style="margin:4px">الجولة ${ri+1} · ${G.mix?'🎲 حروف مختلفة':'حرف '+showL(G.letters[ri])}</h3><table><thead><tr><th>الخانة</th>${G.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${(G.rc&&G.rc[ri]||G.cats).map(c=>`<tr><td>${esc(catOf(c).name)}${G.mix?` <span class="lb2">${showL(Lof(ri,c))}</span>`:''}</td>${G.players.map((p,i)=>{const v=(r[i]||{})[c]||{s:'empty',pts:0};return`<td><div class="ans"><b>${esc(G.ans[ri][i][c])||'—'}</b><span class="st ${v.s==='ok'?'ok':v.s==='empty'?'em':'no'}">${v.pts}</span>${(v.s!=='ok'||v.mercy)&&!p.bot?sugTag(ri,c,i):''}</div></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}`,'reviewall');
+  ${G.res.map((r,ri)=>`<div class="card scroll" style="padding:8px"><h3 style="margin:4px">الجولة ${ri+1} · ${G.mix?'🔀 حروف مختلفة':'حرف '+showL(G.letters[ri])}</h3><table><thead><tr><th>الخانة</th>${G.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${(G.rc&&G.rc[ri]||G.cats).map(c=>`<tr><td>${esc(catOf(c).name)}${G.mix?` <span class="lb2">${showL(Lof(ri,c))}</span>`:''}</td>${G.players.map((p,i)=>{const v=(r[i]||{})[c]||{s:'empty',pts:0};return`<td><div class="ans"><b>${esc(G.ans[ri][i][c])||'—'}</b><span class="st ${v.s==='ok'?'ok':v.s==='empty'?'em':'no'}">${v.pts}</span>${(v.s!=='ok'||v.mercy)&&!p.bot?sugTag(ri,c,i):''}</div></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}`,'reviewall');
 }
 
 /* ====== سؤال اليوم ====== */
@@ -3107,9 +3107,9 @@ var RSOPT=0;/* RSOPT: الاختيارات بس (من غير عنوان اللع
 function roomOptsHTML(){RSOPT=1;try{return roomSetHTML()}finally{RSOPT=0}}
 function roomSetHTML(){const s=P.set,m=MODEN[s.omode]?s.omode:'classic',ch=(a,v,t,on)=>`<button class="chip ${on?'on':''}" data-act="rset" data-arg="${a}:${v}">${t}</button>`,info=roomInfo().info.filter(t=>!/في كل الجولات|والباقي عشوائي/.test(t));
   let x='';
-  if(CATSM.includes(m)&&s.catMode==='manual'&&s.rounds>1)x+=`<b style="display:block;margin-top:8px">خاناتك:</b><div class="chips" style="margin-top:6px">${ch('catsR','same','📌 نفس خاناتي كل الجولات',s.catsR!=='first')}${ch('catsR','first','🎲 خاناتي في الأولى والباقي عشوائي',s.catsR==='first')}</div>`;
+  if(CATSM.includes(m)&&s.catMode==='manual'&&s.rounds>1)x+=`<b style="display:block;margin-top:8px">خاناتك:</b><div class="chips" style="margin-top:6px">${ch('catsR','same','📌 نفس خاناتي كل الجولات',s.catsR!=='first')}${ch('catsR','first','🔀 خاناتي في الأولى والباقي عشوائي',s.catsR==='first')}</div>`;
   if(GXK[m])x+=`<b style="display:block;margin-top:8px">صعوبة الأسئلة:</b><div class="chips" style="margin-top:6px">${Object.entries(DIFF).map(([k,v])=>ch('diff',k,v[0],s.diff===k)).join('')}</div><b style="display:block;margin-top:8px">وقت الإجابة:</b><div class="chips" style="margin-top:6px">${GXT.map(t=>ch('gxt',t,t?t+' ث':'من غير وقت',(GXT.includes(s.gxt)?s.gxt:20)===t)).join('')}</div>`;
-  if(DUG[m])x+=`<b style="display:block;margin-top:8px">عدد الجولات:</b><div class="chips" style="margin-top:6px">${[['r','🎲 عشوائي'],['1','1'],['2','2'],['3','3'],['5','5']].map(([k,t])=>ch('duR',k,t,String(s.duR||'r')===k)).join('')}</div><b style="display:block;margin-top:8px">صعوبة الأسئلة:</b><div class="chips" style="margin-top:6px">${Object.entries(DIFF).map(([k,v])=>ch('diff',k,v[0],s.diff===k)).join('')}</div>`;
+  if(DUG[m])x+=`<b style="display:block;margin-top:8px">عدد الجولات:</b><div class="chips" style="margin-top:6px">${[['r','🔀 عشوائي'],['1','1'],['2','2'],['3','3'],['5','5']].map(([k,t])=>ch('duR',k,t,String(s.duR||'r')===k)).join('')}</div><b style="display:block;margin-top:8px">صعوبة الأسئلة:</b><div class="chips" style="margin-top:6px">${Object.entries(DIFF).map(([k,v])=>ch('diff',k,v[0],s.diff===k)).join('')}</div>`;
   if(RSOPT)return (x?`<div class="card small">${x.replace(/^<b style="display:block;margin-top:8px">/,'<b style="display:block">')}</div>`:'')+chSetHTML();
   const ed=CATSM.includes(m)||m==='rmix'||m==='oneb'?' <button class="lnk" data-act="setup" data-arg="online">تعديل الخانات والوقت</button>':'';
   return`<div class="card small"><div class="row sp"><b>${MODEN[m]}</b><button class="lnk" data-act="setup" data-arg="online">تغيير اللعبة</button></div>${CHM.includes(m)||GXK[m]||DUG[m]?'':`<p class="mute" style="margin:6px 0 0">${info.map(esc).join(' · ')}${ed}</p>`}${x}</div>${chSetHTML()}`}
@@ -3153,7 +3153,7 @@ function clientMsg(d){if(!d||typeof d!=='object')return;if(pzNetMsg(d))return;if
 function online(){
   show(`<h2 style="margin-bottom:6px">أونلاين</h2><p class="small mute" style="margin-top:0">العب مع صحابك مباشرة من موبايلاتكم في أي مكان.</p>
   <div class="card small" id="netst"></div>
-  <div class="banx"><button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🎲</span><span><b>منافس عشوائي</b><small>لاعب يواجهك دلوقتي</small></span><span class="rmlive"><i></i>أونلاين</span></button>
+  <div class="banx"><button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🔀</span><span><b>منافس عشوائي</b><small>لاعب يواجهك دلوقتي</small></span><span class="rmlive"><i></i>أونلاين</span></button>
   <button type="button" class="rmban btb" data-act="btgo"><span class="rmbi">${BTSVG}</span><span><b>بلوتوث</b><small>صحابك جنبك من غير نت</small></span><span class="btoff">من غير نت</span></button></div>
   <div class="card"><h3 style="margin-bottom:8px">اعمل غرفة</h3><p class="small mute" style="margin-top:0">إنت المضيف: بتختار الخانات والوقت، وأصحابك يدخلوا بكود غرفتك.</p><button class="btn w y" data-act="setup" data-arg="online">إنشاء غرفة</button></div>
   <div class="card"><h3 style="margin-bottom:8px">ادخل غرفة صاحبك</h3><div class="row" style="flex-wrap:nowrap"><input type="text" id="jc" placeholder="كود الغرفة" maxlength="12" dir="ltr" style="flex:1;text-transform:uppercase"><button class="btn b" data-act="join">ادخل</button></div></div>`,'online');
@@ -3168,8 +3168,8 @@ async function createRoom(){
 var CHC='';const CHM=['wd','one','oneb'];
 const chCats=m=>m==='wd'?Object.keys(wdPool()):dictCats();
 function chSetHTML(){const m=P.set.omode;if(!CHM.includes(m))return'';const l=chcList(m),ok=l.length>0,nm=l.map(c=>catOf(c).name);
-  return`<div class="card small"><b>${m==='wd'?'الخانات':'الخانة'}:</b><div class="chips" style="margin-top:6px"><button class="chip ${ok?'':'on'}" data-act="chcset" data-arg="">🎲 عشوائي كامل</button><button class="chip ${ok?'on':''}" data-act="chcpick">📌 ${ok?(l.length>2?l.length+' خانات':esc(nm.join(' و '))):m==='wd'?'اختار خانات (لحد 8)':'اختار خانة'}</button></div>
-   ${m==='wd'?`<b style="display:block;margin-top:8px">الجولات:</b><div class="chips" style="margin-top:6px">${ok?'':`<button class="chip ${P.set.wdrR!==false?'on':''}" data-act="wdrset" data-arg="r">🎲 عشوائي</button>`}${[1,3,5].map(n=>`<button class="chip ${(ok||P.set.wdrR===false)&&(+P.set.wdr||3)===n?'on':''}" data-act="wdrset" data-arg="${n}">${n}</button>`).join('')}</div>`:''}
+  return`<div class="card small"><b>${m==='wd'?'الخانات':'الخانة'}:</b><div class="chips" style="margin-top:6px"><button class="chip ${ok?'':'on'}" data-act="chcset" data-arg="">🔀 عشوائي كامل</button><button class="chip ${ok?'on':''}" data-act="chcpick">📌 ${ok?(l.length>2?l.length+' خانات':esc(nm.join(' و '))):m==='wd'?'اختار خانات (لحد 8)':'اختار خانة'}</button></div>
+   ${m==='wd'?`<b style="display:block;margin-top:8px">الجولات:</b><div class="chips" style="margin-top:6px">${ok?'':`<button class="chip ${P.set.wdrR!==false?'on':''}" data-act="wdrset" data-arg="r">🔀 عشوائي</button>`}${[1,3,5].map(n=>`<button class="chip ${(ok||P.set.wdrR===false)&&(+P.set.wdr||3)===n?'on':''}" data-act="wdrset" data-arg="${n}">${n}</button>`).join('')}</div>`:''}
    <p class="mute" style="margin:6px 0 0">${ok?(l.length>1?'كل جولة هتيجي في خانة عشوائية من دول: '+esc(nm.join('، ')):'كل الجولات هتبقى في خانة «'+esc(nm[0])+'» والحرف/الكلمة عشوائي'):'الخانة'+(m==='wd'?' وعدد الجولات بيتختاروا':' بتتختار')+' عشوائي'}</p></div>`}
 function lobby(){if(NET.bt)return btLobby();
   const msg=`تعالى العب معايا Stop! It's Complete 🛑✅\nافتح اللعبة ← أونلاين ← ادخل غرفة، والكود: ${shortId()}`;
@@ -3544,7 +3544,7 @@ function chEnd(){if(CH.par)return chParEnd();markPlayed();bump('chainGames');bum
 /* ====== سرعة البرق ====== */
 let LT=null;
 function lightning(){const mx=P.set.ltmix===true;
-  const seg=`<div class="seg ltseg"><button class="${mx?'':'on'}" data-act="ltmode" data-arg="one">🔤 حرف واحد</button><button class="${mx?'on':''}" data-act="ltmode" data-arg="mix">🔀 حرف جديد كل سؤال</button></div>`;
+  const seg=`<div class="seg ltseg"><button class="${mx?'':'on'}" data-act="ltmode" data-arg="one">🔤 حرف واحد</button><button class="${mx?'on':''}" data-act="ltmode" data-arg="mix">🌀 حرف جديد كل سؤال</button></div>`;
   show(`<div class="card center"><h2>⚡ سرعة البرق</h2>${seg}${mx?`<p>كل سؤال بحرف مختلف وخانة مختلفة. بتبدأ بـ<b>30 ثانية</b>، وكل إجابة صح بتزوّدك <b>+6 ثواني</b>.</p>
   <p class="small mute">الغلط بيخصم 4 ثواني · عندك 3 مرات «عدّي» · أعلى نتيجة ليك: <b>${(P.st||{}).lcBest||0}</b></p><button class="btn y w" data-act="lcgo">▶ ابدأ</button>`:`<p>دقيقة واحدة وحرف واحد، والخانات بتنزل ورا بعض.</p>
   <p>جاوب في أقل من 4 ثواني = <b>×3</b>، أقل من 8 = <b>×2</b>، غير كده ×1. تقدر تعدّي أي خانة.</p>
@@ -3878,12 +3878,12 @@ const MODES=[
   steps:[['الأسماء','كل لاعب يكتب اسمه.',()=>mkx.chips(['أحمد','سارة','محمود','+ لاعب'])],['الدور','الموبايل بيتلف على كل واحد، واضغط «جاهز» لما يبقى دورك.',()=>mk.btn('أنا جاهز','y')],['اكتب','نفس الحرف لكل اللاعبين، وكل واحد مش شايف إجابات التاني.',()=>mk.field('بلد','سوريا')],['التصحيح','بعد الكل ما يخلص تشوفوا الإجابات جنب بعض.',mk.badges],['التصويت','إجابة مش في القاموس؟ اضغطوا «🗳 صوّتوا» وكل لاعب يختار ✅ أو ❌.',()=>`<div class="mock center"><span class="chip">✅</span> <span class="chip">❌</span></div>`]]},
  {id:'teams',ic:'⚔',n:'فرق 2 ضد 2',rules:['4 لاعبين على موبايل واحد في فريقين.','كل فريق بيقسم الخانات بين لاعبينه، أو كل لاعب بحرف مختلف حسب الإعداد.','مجموع نقط الفريق هو اللي بيحدد الفايز.','التصويت على الإجابات متاح زي اللعب المحلي.'],
   steps:[['الفرق','فريق أحمر وفريق أزرق، كل فريق لاعبين.',()=>mk.big('🔴 ⚔ 🔵')],['تقسيم الخانات','كل لاعب في الفريق بياخد نص الخانات.',()=>mkx.chips(['لاعب 1: 4 خانات','لاعب 2: 4 خانات'])],['حروف مختلفة','في نظام «حروف» كل لاعب بحرف مختلف.',()=>mk.sign('ك')],['المجموع','نقط اللاعبين بتتجمع للفريق.',()=>mk.big('🔴 140 – 120 🔵')]]},
- {id:'online',ic:'🌐',n:'أونلاين',rules:['اعمل غرفة وابعت كودها لصحابك، أو ادخل غرفة صاحبك بكوده. محتاج نت.','«🎲 مود عشوائي»: زي الكلاسيك بس كل خانة بحرف مختلف. و«🔀 منوّعات سريعة»: أسئلة سريعة من أنواع مختلفة ورا بعض.','«🔨 مزاد الكلمات» و«🪢 شد الحبل» بقوا ينفعوا ضد صاحبك أونلاين أو بلوتوث أو على نفس الموبايل أو ضد منافس عشوائي (من رفقاء اللعب ← العبهم ضد صحابك، أو من اختيار نوع اللعب).','لحد 8 لاعبين في الغرفة.','المضيف بيختار الخانات والوقت والجولات وأنواع اللعب (كلاسيك، دماغ تانية، سرعة، سلسلة، أنقذه، عشوائي).','في السلسلة الأونلاين الأطول يكسب مش الأسرع، وفي أنقذه أول واحد يجاوب 6 صح.','🗳 أي لاعب يقدر يطلب تصويت على إجابة مش في القاموس، وكل واحد بيصوّت من موبايله.'],
+ {id:'online',ic:'🌐',n:'أونلاين',rules:['اعمل غرفة وابعت كودها لصحابك، أو ادخل غرفة صاحبك بكوده. محتاج نت.','«🔀 مود عشوائي»: زي الكلاسيك بس كل خانة بحرف مختلف. و«🌀 منوّعات سريعة»: أسئلة سريعة من أنواع مختلفة ورا بعض.','«🔨 مزاد الكلمات» و«🪢 شد الحبل» بقوا ينفعوا ضد صاحبك أونلاين أو بلوتوث أو على نفس الموبايل أو ضد منافس عشوائي (من رفقاء اللعب ← العبهم ضد صحابك، أو من اختيار نوع اللعب).','لحد 8 لاعبين في الغرفة.','المضيف بيختار الخانات والوقت والجولات وأنواع اللعب (كلاسيك، دماغ تانية، سرعة، سلسلة، أنقذه، عشوائي).','في السلسلة الأونلاين الأطول يكسب مش الأسرع، وفي أنقذه أول واحد يجاوب 6 صح.','🗳 أي لاعب يقدر يطلب تصويت على إجابة مش في القاموس، وكل واحد بيصوّت من موبايله.'],
   steps:[['الغرفة','اعمل غرفة وهيظهرلك كودها.',()=>`<div class="mock center"><div class="code">K7Q2</div></div>`],['ادعي صحابك','ابعت الكود، أو ادعي صاحبك من قايمة الأصدقاء مباشرة.',()=>mk.btn('📨 ادعي صاحب','b')],['نوع اللعب','المضيف بيختار: كلاسيك، دماغ تانية، سرعة، سلسلة، أنقذه، أو عشوائي.',()=>mkx.chips(['🛑 كلاسيك','🧠 دماغ تانية','⚡ سرعة','🔗 سلسلة','🆘 أنقذه'])],['التصحيح','المضيف يقدر يقبل أو يرفض، وأي حد يطلب تصويت.',mk.badges],['التصويت','كل لاعب بيجيله سؤال على موبايله: الإجابة دي صح؟',()=>`<div class="mock center"><b>«سمك قرش»</b><div style="margin-top:6px"><span class="chip">✅ صح</span> <span class="chip">❌ غلط</span></div></div>`]]},
  {id:'friends',ic:'🤝',n:'الأصدقاء والتحديات',rules:['ضيف صاحبك بكوده (SC-…) وهو يوافق.','بتشوف صاحبك متصل ولا لا، وآخر ظهور ليه، والأفاتار والإطار بتوعه.','«⚔ تحدي»: اختار أي لعبة وتلعبه ضده أونلاين، ولو مش فاتح اللعبة بيوصله إشعار.','تبويب «لعبت معاهم» تبعت منه طلب لأي حد لعبت معاه.','بتتسجل نتايجك ضد كل صاحب (فوز/خسارة).'],
   steps:[['كودك','كودك في «حسابي»، ابعته لصاحبك.',()=>`<div class="mock center"><div class="code">SC-K7Q2AB</div></div>`],['اطلب صداقة','اكتب كود صاحبك واضغط إضافة.',()=>mk.field('كود صاحبك','SC-…')],['الحالة','🟢 متصل، 🟡 في جيم، ⚪ مش متصل.',()=>mkx.chips(['🟢 متصل','🟡 في جيم','⚪ من ساعة'])],['التحدي','اضغط «⚔ تحدي» واختار اللعبة.',()=>mk.btn('⚔ تحدي','y')]]},
- {id:'mix',ic:'🎲',n:'الجيم العشوائي',rules:['كل خانة بحرف مختلف، والخانات بتتغير كل جولة.','تقدر تلعبه لوحدك أو ضد الكمبيوتر أو أونلاين.','⏱ «من غير وقت» متاح.'],
-  steps:[['حروف مختلفة','كل خانة جنبها حرفها.',()=>mkx.chips(['حيوان: ف','بلد: ت','أكلة: م'])],['جرّب','اكتب بلد بحرف ت.',()=>tryBox('country','ت')],['ضد الكمبيوتر','اختار تلعبه ضد الكمبيوتر بعدد ومستوى.',()=>mk.big('🎲🤖')]]},
+ {id:'mix',ic:'🔀',n:'الجيم العشوائي',rules:['كل خانة بحرف مختلف، والخانات بتتغير كل جولة.','تقدر تلعبه لوحدك أو ضد الكمبيوتر أو أونلاين.','⏱ «من غير وقت» متاح.'],
+  steps:[['حروف مختلفة','كل خانة جنبها حرفها.',()=>mkx.chips(['حيوان: ف','بلد: ت','أكلة: م'])],['جرّب','اكتب بلد بحرف ت.',()=>tryBox('country','ت')],['ضد الكمبيوتر','اختار تلعبه ضد الكمبيوتر بعدد ومستوى.',()=>mk.big('🔀🤖')]]},
  {id:'train',ic:'🎓',n:'التدريب',rules:['جيم عادي من غير وقت.','جنب كل خانة زرار 💡 بيوريك إجابة نموذجية، وتقدر تكتبها أو تطلب غيرها.','مش بيزوّد XP ولا عملات.','كل إجابة نموذجية شفتها بتتحفظ في دفتر كلماتك.'],
   steps:[['من غير وقت','خد راحتك، العداد مكتوب ∞.',()=>mk.big('∞')],['💡 الإجابة النموذجية','اضغط اللمبة جنب أي خانة.',()=>`<div class="mock"><span class="sug">💡 إجابة نموذجية: <b>سنجاب</b></span></div>`],['استخدمها','اضغط «استخدمها» تتكتب في الخانة.',()=>mk.btn('استخدمها','g')],['الدفتر','كل الكلمات بتتحفظ في 📒 دفترك تراجعها بعدين.',()=>mk.big('📒')]]},
  {id:'journey',ic:'🗺',n:'رحلة الخريطة',rules:['47 مدينة في 6 مناطق عربية، والصعوبة بتزيد.','كل مرحلة بحرف وخانات ثابتة، وكل خانة ليها إجابات في القاموس.','⭐ 40% من النقط · ⭐⭐ 60% · ⭐⭐⭐ 80%. لازم نجمة عشان تفتح اللي بعدها.','آخر مدينة في كل منطقة فيها زعيم (الكمبيوتر الأسطوري) لازم تكسبه في جولتين، وإجاباته مستخبية.','مفيش إجابات نموذجية في الرحلة: الغلط بيتكتب ✗، والفاضي بيتكتب «لا يوجد إجابة».','لو خسرت مرحلة (صفر نجوم) أو خرجت من نصها، الرحلة بتقفل 20 دقيقة.'],
@@ -3953,7 +3953,7 @@ const TUTGO={gx:()=>gx(),wd:()=>wordle(),basics:()=>setup('solo'),solo:()=>setup
 /* ====== المساعدة الذكية ====== */
 const KB=[
  [['مزاد','المزاد','مزاد الكلمات','شد الحبل','الحبل','مزاد اونلاين','شد حبل'],'🔨 المزاد و🪢 شد الحبل تقدر تلعبهم ضد الرفقاء، أو ضد صاحبك: من «رفقاء اللعب» ← «العبهم ضد صحابك» اختار 📱 نفس الموبايل أو 🌐 أونلاين (وفيه بلوتوث ومنافس عشوائي). في المزاد بتزايدوا بعدد الكلمات، واللي يرسى عليه يكتبهم. في شد الحبل كل إجابة صح بتشد ناحيتك.',['🛸 رفقاء اللعب','pals']],
- [['مود عشوائي','كل خانه بحرف','حرف مختلف','عشوائي سريع','منوعات سريعه'],'🎲 «مود عشوائي»: كلاسيك بس كل خانة ليها حرف مختلف، وموجود أونلاين وبلوتوث ومع منافس عشوائي. أما «🔀 منوّعات سريعة» فهي أسئلة سريعة من ألعاب مختلفة ورا بعض.',['🌐 أونلاين','online']],
+ [['مود عشوائي','كل خانه بحرف','حرف مختلف','عشوائي سريع','منوعات سريعه'],'🔀 «مود عشوائي»: كلاسيك بس كل خانة ليها حرف مختلف، وموجود أونلاين وبلوتوث ومع منافس عشوائي. أما «🌀 منوّعات سريعة» فهي أسئلة سريعة من ألعاب مختلفة ورا بعض.',['🌐 أونلاين','online']],
  [['مظلم','دارك','ليلي','اسود','غامق','غامقه','الوان','الألوان','لون','ثيم','نمط','شكل'],'تقدر تغيّر ألوان اللعبة من 🎨 الألوان: فيه 9 أنماط منهم مظلم وليلي أزرق وأسود كامل.',['🎨 افتح الألوان','themes']],
  [['صغيرين','اطفال','طفل','عيال','صغار'],'نظام الصغيرين في ⚙️ الإعدادات: خانات أسهل وخط أكبر ووقت أطول ومن غير حروف صعبة.',['⚙️ الإعدادات','settings']],
  [['اسم','اسمي','تغيير الاسم','يوزر'],'غيّر اسمك من 👤 حسابي. بعد التغيير مش هتقدر تغيّره تاني قبل 14 يوم، وأسمائك القديمة بتتسجل.',['👤 حسابي','profile']],
@@ -3977,7 +3977,7 @@ const KB=[
  [['سلسله','اخر حرف'],'سلسلة الكلمات: كل كلمة تبدأ بآخر حرف من اللي قبلها، وعندك 3 أرواح.',['🔗 السلسلة','chain']],
  [['برق','سرعه','سريع'],'سرعة البرق: دقيقة وحرف واحد، وكل ما تجاوب أسرع النقط بتتضاعف لحد ×3.',['⚡ البرق','lightning']],
  [['رحله','خريطه','مدن','نجوم','زعيم'],'رحلة الخريطة: 47 مدينة، اكسب نجمة على الأقل عشان تفتح اللي بعدها، وآخر كل منطقة زعيم.',['🗺 الرحلة','journey']],
- [['عشوائي','حروف مختلفه','ميكس'],'الجيم العشوائي: كل خانة بحرف مختلف والخانات بتتغير كل جولة.',['🎲 العشوائي','setup:mix']],
+ [['عشوائي','حروف مختلفه','ميكس'],'الجيم العشوائي: كل خانة بحرف مختلف والخانات بتتغير كل جولة.',['🔀 العشوائي','setup:mix']],
  [['هديه','هدايا','يوميه','استلم'],'الهدية اليومية بتكبر لحد يوم 30، ولو فوّت يوم بتكمّل من مكانك، وفيه هدية رجوع لو غبت أسبوع.',['🏠 الرئيسية','home']],
  [['موسم','شهر','شهري'],'الموسم كل 15 يوم: تحديات بسيطة وجوايزها بتستلمها بإيدك (أو «استلم الكل» للعملات والكروت)، وآخرها أفاتار أسطوري للموسم ده بس ومبيرجعش تاني.',['🏆 الموسم','season']],
  [['موسم فات','مواسم فاتت','فاتني','افاتار قديم','اشتري افاتار موسم'],'أفاتارات المواسم اللي خلصت بتنزل المتجر في «🏆 أفاتارات مواسم فاتت» وتقدر تشتريها بـ50,000 عملة.',['🛍 المتجر','avatars']],
@@ -4263,19 +4263,19 @@ function sbQ(kind,prev){if(kind==='chain'&&prev){const L=lastLetter(prev);if(L){
   for(let t=0;t<40;t++){const c=freshPick(dictCats(),wC),ls=LETTERS.filter(l=>!HARD.includes(l)&&wordsFor(c,l).length>=6&&(t>30||!qRecent(c,l)));if(ls.length)return{c,L:freshPick(ls,l=>wL(l)*wQ(c,l))}}return{c:'animal',L:'س'}}
 function uniqHub(){show(`<h2 style="margin-bottom:6px">🧠 دماغ تانية</h2><p class="small mute" style="margin-top:0">ضد الكمبيوتر، أو صحابك على نفس الموبايل، أو أونلاين.</p>
   <div class="card"><p class="small" style="margin:4px 0 10px">جيم عادي بس بقاعدة قاسية: لو اتنين كتبوا نفس الإجابة الاتنين ياخدوا <b>صفر</b>. لازم تفكر في حاجة محدش هيفكر فيها.</p>
-   <div class="grid2"><button class="btn y" data-act="uniqgo" data-arg="bots">ضد الكمبيوتر</button><button class="btn b" data-act="uniqgo" data-arg="local">مع صحابك على نفس الموبايل</button></div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="uniq"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('uniq')}</div></div>
+   <div class="grid2"><button class="btn y" data-act="uniqgo" data-arg="bots">ضد الكمبيوتر</button><button class="btn b" data-act="uniqgo" data-arg="local">مع صحابك على نفس الموبايل</button></div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="uniq"><span style="font-size:22px">🔀</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('uniq')}</div></div>
 `,'uniqhub')}
 function arena(){show(`<h2 style="margin-bottom:6px">🏁 معركة السرعة</h2><p class="small mute" style="margin-top:0">ضد الكمبيوتر، أو ضد لاعب عشوائي، أو تحدّى صاحبك.</p>
   <div class="card"><h3>⚡ معركة السرعة</h3><p class="small" style="margin:4px 0 10px">${SBN} أسئلة، كل سؤال خانة وحرف، وأول واحد يكتب إجابة صح ياخد النقطة. لو غلطت تقدر تحاول تاني.</p>
    <div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${P.set.diff===k?'on':''}" data-act="sbdiff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
-   <p class="small mute" style="margin:10px 0 6px">عدد اللاعبين:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}|speed">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="speed"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('speed')}</div></div>`,'arena')}
+   <p class="small mute" style="margin:10px 0 6px">عدد اللاعبين:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}|speed">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="speed"><span style="font-size:22px">🔀</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('speed')}</div></div>`,'arena')}
 function marathon(){show(`<h2 style="margin-bottom:6px">🏃 ماراثون الخانة</h2><p class="small mute" style="margin-top:0">لعبة جديدة: خانة واحدة بس… وحروف كتير ورا بعض.</p>
   <h3 style="margin:10px 0 4px">⚡ سؤال ورا سؤال (الأسرع ياخد النقطة)</h3><div class="card"><p class="small" style="margin:4px 0 10px">كل ماتش بنختار خانة مفاجأة (أسماك؟ ماركات؟ بلاد؟) وبعدين ${SBN} أسئلة، كل سؤال بحرف جديد في نفس الخانة. أول واحد يكتب إجابة صح ياخد النقطة.</p>
    <div class="chips">${Object.entries(DIFF).map(([k,v])=>`<button class="chip ${P.set.diff===k?'on':''}" data-act="onediff" data-arg="${k}">${v[0]}</button>`).join('')}</div>
-   <p class="small mute" style="margin:10px 0 6px">ضد الكمبيوتر:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}|one">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="one"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('one','تحدّى صاحبك في الماراثون (أونلاين / بلوتوث)')}</div></div>
+   <p class="small mute" style="margin:10px 0 6px">ضد الكمبيوتر:</p><div class="grid2">${[1,2,3,4].map(n=>`<button class="btn ${n===1?'y':'b'} sm" data-act="sbgo" data-arg="${n}|one">${n+1} لاعبين</button>`).join('')}</div><button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="one"><span style="font-size:22px">🔀</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('one','تحدّى صاحبك في الماراثون (أونلاين / بلوتوث)')}</div></div>
   <h3 style="margin:16px 0 4px">📋 لوحة الماراثون</h3><div class="card"><p class="small" style="margin:4px 0 10px">زي الجيم العادي: ${ONEB} خانات من نفس النوع مرصوصين تحت بعض، كل واحدة بحرف مختلف. أول واحد يخلّصهم ويدوس «اتوبيس كومبليت» يوقّف الباقيين.</p>
    <div class="grid2"><button class="btn y sm" data-act="onebgo" data-arg="0">لوحدي</button>${[1,2,3].map(n=>`<button class="btn b sm" data-act="onebgo" data-arg="${n}">ضد ${n} كمبيوتر</button>`).join('')}</div><button class="btn g w sm" style="margin-top:8px" data-act="onebgo" data-arg="-1">👥 صحابي على نفس الموبايل</button>
-   <button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="oneb"><span style="font-size:22px">🎲</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('oneb','تحدّى صاحبك في لوحة الماراثون')}</div></div>`,'marathon')}
+   <button class="frrm" style="margin:10px 0 0" data-act="rmgo" data-arg="oneb"><span style="font-size:22px">🔀</span><b>أونلاين ضد لاعب عشوائي</b><span class="rmlive"><i></i>أونلاين</span></button><div style="margin-top:10px">${frBtn('oneb','تحدّى صاحبك في لوحة الماراثون')}</div></div>`,'marathon')}
 function sbStart(online,ka){const kd=online?(DUELK.includes(P.set.omode)?P.set.omode:'speed'):(DUELK.includes(ka)?ka:'speed');SB={nt:!online&&kd==='rescue'&&!!P.set.rsnt,n:-1,total:kd==='rescue'?14:SBN,kind:kd,sc:(online&&NET.pendSc)||rnd(SCN).id,online,host:online?NET.host:true,scores:[],log:[],players:online?G0players():[{name:P.name,avatar:P.avatar,me:true}].concat(makeBots(+P.set.sbOpp||1,P.set.diff)),meI:0};
   SB.scores=SB.players.map(()=>0);if(kd==='one'&&(!online||NET.host))SB.oc=oneCat();if(!online||NET.host){if(online&&kd!=='one'){/* ثانيتين «استعد» قبل أول سؤال عشان وقته ميضيعش */show(`<div class="card center" style="margin-top:20px"><h2>${KIND_T[kd]||''}</h2><p class="sign pop" style="font-size:54px;margin:10px auto">⏳</p><p>استعد… أول سؤال جاي</p></div>`,'sb');SB.tm=setTimeout(sbNext,2400)}else sbNext()}}
 const G0players=()=>[{name:P.name,avatar:P.avatar,photo:P.photo||'',id:P.id,me:true}].concat(NET.lobby.map(p=>({name:p.name,avatar:p.avatar,photo:p.photo||'',ph:p.ph||'',id:p.id,cid:p.cid})));
@@ -4284,8 +4284,8 @@ function sbNext(){clearTimeout(SB.tm);if(SB.kind==='one'&&SB.n===-1&&!SB.spl){SB
   if(SB.online)netAll({t:'sbq',n:SB.n,c:q.c,L:q.L});sbShow();SB.tm=SB.nt?0:setTimeout(()=>sbResolve(-1,''),20000);
   if(!SB.online)SB.players.forEach((p,i)=>{if(!p.bot)return;const know=Math.random()<p.acc;if(!know)return;const t=(1-p.acc)*14000+2500+Math.random()*5000;const ws=knownWords(q.c,q.L,p.acc);if(!ws.length)return;
     setTimeout(()=>{if(SB&&SB.n===q.n0&&SB.win==null)sbResolve(i,rnd(ws.slice(0,30)))},t)});SB.q.n0=SB.n}
-const KIND_T={speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات',rescue:'🆘 سباق الإنقاذ',mix:'🔀 منوّعات سريعة',one:'🏃 ماراثون الخانة'};
-function sbHead(){const k=SB.kind||'speed';return k==='chain'?`🔗 سؤال ${SB.n+1} من ${SB.total} · الحرف هو آخر حرف من آخر كلمة اتقالت`:k==='rescue'?`🆘 أول واحد يوصل ${NEED} إجابات صح بينقذ نفسه · سؤال ${SB.n+1}`:k==='mix'?`🎲 سؤال ${SB.n+1} من ${SB.total} · خانة وحرف عشوائيين · أسرع واحد يكسب`:k==='one'?`${oneName(SB.q&&SB.q.c||SB.oc)} · سؤال ${SB.n+1} من ${SB.total} · نفس الخانة وحرف جديد كل سؤال`:`سؤال ${SB.n+1} من ${SB.total} · أول واحد يجاوب صح ياخد النقطة`}
+const KIND_T={speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات',rescue:'🆘 سباق الإنقاذ',mix:'🌀 منوّعات سريعة',one:'🏃 ماراثون الخانة'};
+function sbHead(){const k=SB.kind||'speed';return k==='chain'?`🔗 سؤال ${SB.n+1} من ${SB.total} · الحرف هو آخر حرف من آخر كلمة اتقالت`:k==='rescue'?`🆘 أول واحد يوصل ${NEED} إجابات صح بينقذ نفسه · سؤال ${SB.n+1}`:k==='mix'?`🔀 سؤال ${SB.n+1} من ${SB.total} · خانة وحرف عشوائيين · أسرع واحد يكسب`:k==='one'?`${oneName(SB.q&&SB.q.c||SB.oc)} · سؤال ${SB.n+1} من ${SB.total} · نفس الخانة وحرف جديد كل سؤال`:`سؤال ${SB.n+1} من ${SB.total} · أول واحد يجاوب صح ياخد النقطة`}
 function sbScene(){if(SB.kind!=='rescue')return'';const sc=SCN.find(x=>x.id===SB.sc)||SCN[0],opp=Math.max(0,...SB.scores.filter((x,i)=>i!==SB.meI)),mine=SB.scores[SB.meI]||0;
   return`<div class="card" style="padding:8px"><div class="scene"><svg viewBox="0 0 300 180" class="scn">${sc.f(Math.min(5,opp),'play')}</svg></div><div class="row sp" style="margin-top:6px"><span>إنقاذك: ${'🟢'.repeat(Math.min(mine,NEED))}${'⚪'.repeat(Math.max(0,NEED-mine))}</span><span class="small mute">الخطر بيقرب كل ما صاحبك يجاوب</span></div></div>`}
 function sbShow(){if(!SB||!SB.q)return;const q=SB.q,canPlay=SB.win==null;
@@ -6117,7 +6117,7 @@ function rights(){const C=`<svg class="dcor" viewBox="0 0 80 80" aria-hidden="tr
 
 /* ====== الأصدقاء: متصل / أفاتار / تحدي ====== */
 const FPRES={};
-const MODEN={wd:'🧩 مبارزة حزّر فزّر',xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🔀 منوّعات سريعة',one:'🏃 ماراثون الخانة',oneb:'📋 لوحة الماراثون',rmix:'🎲 مود عشوائي (كل خانة بحرف)',auction:'🔨 مزاد الكلمات',tug:'🪢 شد الحبل'};
+const MODEN={wd:'🧩 مبارزة حزّر فزّر',xo:'❌⭕ إكس أو كومبليت',bingo:'🎯 بينجو كومبليت',classic:'🎮 كلاسيك',uniq:'🧠 دماغ تانية',speed:'⚡ معركة السرعة',chain:'🔗 سلسلة الكلمات (الأطول يكسب)',rescue:'🆘 أنقذه (سباق)',mix:'🌀 منوّعات سريعة',one:'🏃 ماراثون الخانة',oneb:'📋 لوحة الماراثون',rmix:'🔀 مود عشوائي (كل خانة بحرف)',auction:'🔨 مزاد الكلمات',tug:'🪢 شد الحبل'};
 const avOk=a=>typeof a==='string'&&(AVS.includes(a)||!!TIER[a]||/^[rbkmlxc]:\d{1,2}$/.test(a));
 function ago(t){if(!t)return'';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return`من ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return`من ${h} ساعة`;const d=Math.round(h/24);return d===1?'امبارح':`من ${d} يوم`}
 function presTxt(f){const s=FPRES[f.id];if(!s)return f.seen?`<span class="pst off"><i></i>آخر ظهور ${ago(f.seen)}</span>`:`<span class="pst unk"><i></i>بيتأكد…</span>`;
@@ -6265,7 +6265,7 @@ Object.assign(A,{fragain:k=>frAgain(k),frother:()=>fModes(2),rmagain:()=>rmAgain
 function friendPick(kind){if(!MODEN[kind])return;
   const d=document.createElement('div');d.className='cover';
   d.innerHTML=`<div class="card"><h3>🌐 العب أونلاين</h3><p class="small mute" style="margin:4px 0 10px">${MODEN[kind]}</p>
-  <button type="button" class="frrm" data-fi="rm"><span style="font-size:26px">🎲</span><b>منافس عشوائي<br><small style="font-weight:500;opacity:.85">لاعب أونلاين يواجهك دلوقتي</small></b><span class="rmlive"><i></i>أونلاين</span></button>
+  <button type="button" class="frrm" data-fi="rm"><span style="font-size:26px">🔀</span><b>منافس عشوائي<br><small style="font-weight:500;opacity:.85">لاعب أونلاين يواجهك دلوقتي</small></b><span class="rmlive"><i></i>أونلاين</span></button>
   ${M3.includes(kind)?`<button type="button" class="frrm" data-fi="rm3"><span style="font-size:26px">👥</span><b>مباراة ثلاثية<br><small style="font-weight:500;opacity:.85">إنت ضد لاعبين اتنين عشوائي</small></b><span class="rmlive"><i></i>أونلاين</span></button>`:''}
   <button type="button" class="frbt" data-fi="bt">${BTSVG}<b>بلوتوث<br><small style="font-weight:500;opacity:.85">صاحبك جنبك ومفيش نت</small></b><span class="btoff">من غير نت</span></button>
   <h3 style="margin:4px 0 8px;font-size:15px">👥 أو اختار صاحبك</h3>${P.fr.length?'':`<p class="small mute" style="margin:0 0 10px">لسه مفيش أصحاب. ضيفهم من «أصدقائي».</p><button class="btn b w" data-fi="fr" style="margin-bottom:8px">👥 أصدقائي</button>`}
@@ -6418,7 +6418,7 @@ const MPOOL=[
  {k:'lightGames',n:1,t:'العب سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},{k:'lightPts',n:150,t:'اجمع 150 نقطة في سرعة البرق',ic:'⚡',go:'lightning',g:'lt'},
  {k:'milGames',n:1,t:'العب «من سيربح المليون»',ic:'💰',go:'mil',g:'ml'},{k:'jPlays',n:1,t:'العب مرحلة في رحلة الخريطة',ic:'🗺',go:'journey',g:'jr'},{k:'jWins',n:1,t:'اكسب نجمة في رحلة الخريطة',ic:'⭐',go:'journey',g:'jr'},
  {k:'sbGames',n:1,t:'العب معركة السرعة',ic:'🏁',go:'arena',g:'sb'},{k:'okAns',n:15,t:'جاوب 15 إجابة صح في الألعاب السريعة',ic:'✅',go:'chain',g:'ok'},{k:'facts',n:1,t:'جاوب «معلومة اليوم»',ic:'💡',go:'home',g:'fa'},
- {k:'mixGames',n:1,t:'العب العشوائي السريع',ic:'🎲',go:'setup:mix',g:'mx'},{k:'cardsUsed',n:1,t:'استخدم كارت قوة',ic:'🃏',go:'setup:bots',g:'cd'}];
+ {k:'mixGames',n:1,t:'العب العشوائي السريع',ic:'🔀',go:'setup:mix',g:'mx'},{k:'cardsUsed',n:1,t:'استخدم كارت قوة',ic:'🃏',go:'setup:bots',g:'cd'}];
 const mVal=k=>k==='games'?(P.games||0):k==='wins'?(P.wins||0):((P.st||{})[k]||0);
 function msPick(dn,avoid){const r=mulberry(dn*7+13),pick=[],gs=[];let g=0;while(pick.length<3&&g++<400){const m=MPOOL[Math.floor(r()*MPOOL.length)];if(gs.includes(m.g)||(g<300&&avoid.includes(m.g)))continue;gs.push(m.g);pick.push(MPOOL.indexOf(m))}return pick}
 const msGroups=dn=>{let prev=[];for(let k=dn-6;k<dn;k++)prev=msPick(k,prev).map(i=>MPOOL[i].g);return prev};
@@ -7041,7 +7041,7 @@ const TX={
    ['دماغ تانية','نفس الكلاسيك، بس الإجابة اللي اتنين كتبوها بتاخد صفر.',TXS('🧠 دماغ تانية')]]},
   {n:'⚡ سرعة وعشوائي',steps:[
    ['السرعة','10 أسئلة، كل سؤال خانة وحرف، وأول واحد يجاوب صح ياخد النقطة.',TXC(['حيوان بحرف ف','⚡ الأسرع'])],
-   ['العشوائي السريع','كل سؤال خانة وحرف عشوائيين خالص.',TXC(['🎲 مدينة بحرف ر'])],
+   ['العشوائي السريع','كل سؤال خانة وحرف عشوائيين خالص.',TXC(['🔀 مدينة بحرف ر'])],
    ['لو غلطت','تقدر تحاول تاني لحد ما حد يجاوب صح أو الوقت يخلص.',TXC(['✕ جرّب تاني'])]]},
   {n:'🔗 السلسلة',steps:[
    ['البداية','الكل بيبدأ بنفس الحرف، وكل واحد بيعمل سلسلته لوحده.',TXC(['سمك ← كرسي ← يوسف'])],
@@ -7290,10 +7290,10 @@ const VOICEM={id:'voice',ic:'🎤',n:'الكتابة بالصوت',rules:['في 
    ['اعمل غرفة','واحد بس يدوس «اعمل غرفة» ويوافق إن موبايله يظهر 5 دقايق.',tryHost],
    ['ادخل','الباقي يدوسوا «ادخل غرفة» ويختاروا الموبايل اللي عليه 🎮.',TU(`<div class="btlist" style="margin:0"><span class="btdev host" style="pointer-events:none"><span class="btdi">🎮</span><span class="btdt"><b>Galaxy A14</b><small>فاتح غرفة · دوس عشان تدخل</small></span></span><span class="btdev" style="pointer-events:none"><span class="btdi">📱</span><span class="btdt"><b>Redmi Note</b><small>قريب منك</small></span></span></div>`)],
    ['ابدأ','لما الكل يدخل، المضيف يدوس «ابدأ» وكل واحد يلعب من موبايله.',()=>mk.btn('ابدأ','y')]]},
-  {id:'rmatch',ic:'🎲',n:'منافس عشوائي أونلاين',rules:[
+  {id:'rmatch',ic:'🔀',n:'منافس عشوائي أونلاين',rules:[
    'بيجيبلك منافس أونلاين يلعب معاك دلوقتي، من غير كود ولا صاحب.',
    'موجود في كل الألعاب اللي ليها أونلاين: كلاسيك، دماغ تانية، معركة السرعة، السلسلة، أنقذه، العشوائي السريع، إكس أو، بينجو، وحزّر فزّر.',
-   'دوس «🎲 منافس عشوائي» من «العب» أو «أونلاين»، أو اختار «أونلاين» في أي لعبة وبعدين «منافس عشوائي».',
+   'دوس «🔀 منافس عشوائي» من «العب» أو «أونلاين»، أو اختار «أونلاين» في أي لعبة وبعدين «منافس عشوائي».',
    'وإنت مستني بيظهر أنيميشن البحث، ولما يلاقي منافس بيظهر اسمه وأفاتاره ومستواه والماتش يبدأ على طول.',
    'تقدر تلغي البحث في أي وقت من «إلغاء».',
    'محتاج نت، والنتايج والعملات والـXP زي الأونلاين.',
@@ -7309,7 +7309,7 @@ const VOICEM={id:'voice',ic:'🎤',n:'الكتابة بالصوت',rules:['في 
   [['بلوتوث','بلوتوس','بلوتوت','blutooth','bluetooth','من غير نت','من غير انترنت','مفيش نت','النت قاطع','النور قاطع','النور بيقطع','اوفلاين','offline','جنبي','قريب مني','موبايل لكل واحد'],'📶 «بلوتوث» بيخليكم تلعبوا وإنتو جنب بعض من غير نت، وكل واحد من موبايله، من 2 لـ5 لاعبين. واحد يدوس «اعمل غرفة» والباقي «ادخل غرفة» ويختاروا موبايله (عليه 🎮). شغال في كل الألعاب اللي ليها أونلاين، وتلاقيه في «العب» و«أونلاين» ولما تختار «أونلاين» في أي لعبة.',['📶 افتح البلوتوث','btgo']],
   [['مش لاقي موبايل','مش ظاهر','مش باين','مش لاقيه','البلوتوث مش شغال','مش بيوصل','مش راضي يدخل'],'لو موبايل صاحبك مش ظاهر في البلوتوث: 1) خليه يدوس «اعمل غرفة» ويوافق إن موبايله يظهر. 2) قرّبوا الموبايلات. 3) اتأكدوا إن البلوتوث وإذن «الأجهزة القريبة» (أو الموقع في الموبايلات القديمة) شغالين. 4) دوس «دوّر تاني». ولو ظهر طلب ربط وافقوا عليه.',['📶 البلوتوث','btgo']],
   [['كام لاعب بلوتوث','عدد البلوتوث','5 لاعبين','خمس لاعبين'],'📶 البلوتوث من 2 لـ5 لاعبين (المضيف و4 صحاب). إكس أو وبينجو وحزّر فزّر لاعبين بس.',['📶 البلوتوث','btgo']],
-  [['منافس عشوائي','لاعب عشوائي','حد عشوائي','العب مع اي حد','ماتش عشوائي','حد غريب','مفيش اصحاب','مين يلعب معايا'],'🎲 «منافس عشوائي» بيجيبلك منافس أونلاين يواجهك دلوقتي في أي لعبة ليها أونلاين، من غير كود ولا صاحب. تلاقيه في «العب» و«أونلاين»، ولما تختار «أونلاين» في أي لعبة.',['🎲 منافس عشوائي','rmpick']],
+  [['منافس عشوائي','لاعب عشوائي','حد عشوائي','العب مع اي حد','ماتش عشوائي','حد غريب','مفيش اصحاب','مين يلعب معايا'],'🔀 «منافس عشوائي» بيجيبلك منافس أونلاين يواجهك دلوقتي في أي لعبة ليها أونلاين، من غير كود ولا صاحب. تلاقيه في «العب» و«أونلاين»، ولما تختار «أونلاين» في أي لعبة.',['🔀 منافس عشوائي','rmpick']],
   [['الاعدادات','اعدادات','كل اعداد','شرح الاعدادات','الضبط'],'⚙️ الإعدادات فيها: التحديث، نظام الصغيرين، الحروف الصعبة، الكلمة السرية، الإجابة بالصوت، ألوان اللعبة، حجم الخط، النسخة الاحتياطية، وحسابك. كل إعداد ليه شرح في 📜 القواعد وشرح تفاعلي تجرّب فيه المفاتيح بنفسك.',['🎬 شرح الإعدادات','tut:settings']],
   [['تحديث','نسخه','اخر نسخه','ابديت','update'],'🔄 لما يبقى فيه تحديث جديد اللعبة بتقولك. من أول كارت في ⚙️ الإعدادات دوس «⚡ حدّث اللعبة» وبعدين اقفل اللعبة وافتحها، من غير تنزيل ولا تثبيت، ومحدش بيتحدّث غصب عنه. ولو تحديث محتاج نسخة تطبيق جديدة، أول كارت في ⚙️ الإعدادات بيظهرلك زرار التنزيل. كل التحديثات بتحافظ على تقدمك.',['⚙️ الإعدادات','settings']],
   [['بطاريه','البطاريه','بيسخن','سخونيه','تقيله','بطيئه','بتهنج','بيهنج','بتعلق','تهنيج','توفير'],'🔋 «توفير البطارية» مقفول تلقائيًا. لو حاسس اللعبة تقيلة أو بتسحب بطارية، شغّله من ⚙️ الإعدادات: بيشيل الحركات والتأثيرات التقيلة. وعلى «تلقائي» بيشتغل لوحده على الموبايلات الضعيفة ولما البطارية تقل عن 20%.',['⚙️ الإعدادات','settings']]);
@@ -8002,7 +8002,7 @@ function wdNet(d){if(!d||typeof d!=='object'||!String(d.t||'').startsWith('wd'))
 function locHub(){const G2=(a,g,ic,t,s,c)=>`<button type="button" class="gcard" data-act="${a}"${g?` data-arg="${g}"`:''} style="--c:${c}"><span class="gic">${ic}</span><span class="gtx"><b>${t}</b><small>${s}</small></span></button>`;
   show(`<h2>👥 صحابك على نفس الموبايل</h2><p class="small mute">كل الألعاب اللي ينفع تلعبوها سوا على موبايل واحد</p>
   <div class="ggrid">${G2('setup','local','🚌','أتوبيس كومبليت','من 2 لـ8 لاعبين، والحرف مخفي','#3b82f6')}${G2('setup','teams','⚔','فرق 2 ضد 2','4 لاعبين','#db2777')}
-  ${G2('locmix','','🎲','الجيم العشوائي','كل خانة بحرف مختلف','#f97316')}${G2('locgx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}
+  ${G2('locmix','','🔀','الجيم العشوائي','كل خانة بحرف مختلف','#f97316')}${G2('locgx','',gxLogo().replace('class="gxlg"','class="tic"'),'صفّها!','إكس أو و بينجو','#f59e0b')}
   ${G2('wdduel','',wdLogo().replace('class="wdlg"','class="tic"'),'حزّر فزّر','مبارزة على نفس اللوحة','#6366f1')}${G2('btgo','',BTSVG,'بلوتوث','كل واحد من موبايله','#2563eb')}</div>`,'lochub')}
 
 (function(){try{const M=id=>MODES.find(m=>m.id===id),ad=(id,a)=>{const m=M(id);if(m)a.forEach(r=>{if(!m.rules.includes(r))m.rules.push(r)})};
@@ -8023,7 +8023,7 @@ function pinfo(arg){let b;const me=arg==='me';
   const stat=(ic,v,t)=>`<div class="pcst"><span>${ic}</span><b>${v}</b><small>${t}</small></div>`;
   const body=x=>{const L=lvl(isMe?P.xp:(x&&x.xp)||0);const seen=isMe?'متصل دلوقتي':x&&x.seen?pAgo(x.seen):'';
     return`<div class="pcbody">${x||isMe?`<div class="pcgrid">${stat('⭐',isMe?lvl(P.xp).n:(x.lv||b.lv||1),'المستوى')}${stat('⚡',(isMe?P.xp:x.xp||0).toLocaleString('en'),'XP')}${stat('🏆',isMe?P.wins:x.wins||0,'فوز')}${stat('🎮',isMe?P.games:x.games||0,'ماتش')}${stat('🔗',isMe?(P.st||{}).chainBest||0:x.chainBest||0,'أطول سلسلة')}${stat('🌍',rank?'#'+rank:'—','ترتيب الأسبوع')}</div>
-      ${!isMe&&x&&x.plays?`<div class="pplays">${[['🔗','السلسلة',x.plays.chain],['⚡','السرعة',x.plays.speed],['🌐','أونلاين',x.plays.online],['🗺','الرحلة',x.plays.journey],['💰','المليون',x.plays.mil],['🎲','العشوائي',x.plays.mix]].filter(z=>z[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,4).map(z=>`<span>${z[0]} ${z[1]} <b>${z[2]}</b></span>`).join('')||'<span class="mute">لسه بيبدأ 🌱</span>'}</div>`:''}
+      ${!isMe&&x&&x.plays?`<div class="pplays">${[['🔗','السلسلة',x.plays.chain],['⚡','السرعة',x.plays.speed],['🌐','أونلاين',x.plays.online],['🗺','الرحلة',x.plays.journey],['💰','المليون',x.plays.mil],['🔀','العشوائي',x.plays.mix]].filter(z=>z[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,4).map(z=>`<span>${z[0]} ${z[1]} <b>${z[2]}</b></span>`).join('')||'<span class="mute">لسه بيبدأ 🌱</span>'}</div>`:''}
       ${seen?`<p class="small mute center" style="margin:8px 0 0">🕒 ${esc(seen)}</p>`:''}`:`<div class="pload"><i></i><i></i><i></i></div>`}</div>`};
   const btn=isMe?`<button class="btn g w" disabled>👤 ده إنت</button>`:fr?`<button class="btn g w" disabled>🤝 صاحبك أصلًا</button>`:pend?`<button class="btn g w" disabled>📨 الطلب اتبعت</button>`:`<button class="btn y w" data-pf="add">➕ ابعت طلب صداقة</button>`;
   d.innerHTML=`<div class="card pcard2"><button class="pcx" data-pf="x" aria-label="قفل">✕</button><div class="pchead"><span class="pcav">${avOk(b.avatar)||isMe?(isMe?avHTML(P,'l'):`<span class="av l">${avP(b)}</span>`):'<span class="av l">🙂</span>'}</span>
@@ -8297,7 +8297,7 @@ Object.assign(A,{
     document.body.appendChild(d);d.addEventListener('click',e=>{const c=e.target.closest('[data-dr]');if(c){P.set.duR=c.dataset.dr;save();d.querySelectorAll('[data-dr]').forEach(x=>x.classList.toggle('on',x===c));return}const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='go'){P.set.gxp2=str(($('#dup2')||{}).value||'',16).trim();save()}d.remove();if(b.dataset.x==='go')duStart(g,'local')})},
   duon:g=>{if(!DUG[g])return;if(g!=='auction')return friendPick(g);const d=document.createElement('div');d.className='cover askc';d.innerHTML=`<div class="card"><h3>🔨 مزاد الكلمات أونلاين</h3>${duRChips()}<p class="small mute">ضد منافس عشوائي عدد الجولات بيتختار عشوائي (من 1 لـ3).</p><div class="grid2"><button class="btn y" data-x="go">كمّل</button><button class="btn g" data-x="x">إلغاء</button></div></div>`;
     document.body.appendChild(d);d.addEventListener('click',e=>{const c=e.target.closest('[data-dr]');if(c){P.set.duR=c.dataset.dr;save();d.querySelectorAll('[data-dr]').forEach(x=>x.classList.toggle('on',x===c));return}const b=e.target.closest('[data-x]');if(!b)return;d.remove();if(b.dataset.x==='go')friendPick(g)})}});
-function duRChips(){const v=String(P.set.duR||'r');return`<div class="mlab">عدد الجولات</div><div class="chips">${[['r','🎲 عشوائي'],['1','1'],['2','2'],['3','3'],['5','5']].map(([k,t])=>`<button type="button" class="chip ${v===k?'on':''}" data-dr="${k}">${t}</button>`).join('')}</div>`}
+function duRChips(){const v=String(P.set.duR||'r');return`<div class="mlab">عدد الجولات</div><div class="chips">${[['r','🔀 عشوائي'],['1','1'],['2','2'],['3','3'],['5','5']].map(([k,t])=>`<button type="button" class="chip ${v===k?'on':''}" data-dr="${k}">${t}</button>`).join('')}</div>`}
 
 /* ====== ⚡ التحديث الحي (من غير APK) ======
    كل نسخة بتتحط على GitHub (فرع live): version.json + live.html (اللعبة كلها في ملف واحد).
@@ -8699,7 +8699,7 @@ async function btPick(addr){const p=BTP();if(!p||!addr)return;try{p.stopScan().c
 Object.assign(A,{btgo:()=>btScreen(),btk:k=>{if(!MODEN[k])return;P.set.omode=k;save();keep(()=>btScreen())},btnum:n=>{P.set.btn=Math.max(2,Math.min(5,+n||2));save();keep(()=>btScreen())},
   bthost:()=>btHost(),btjoin:()=>btJoin(),btpick:a=>btPick(a),btback:()=>{const p=BTP();if(p)p.stopScan().catch(()=>{});BT.scanning=false;btScreen()}});
 
-/* ====== 🎲 منافس عشوائي أونلاين ======
+/* ====== 🔀 منافس عشوائي أونلاين ======
    1) بيدوّر على لاعب حقيقي فاتح وبيدوّر في نفس اللحظة على نفس اللعبة (غرفة انتظار مشتركة على سيرفر PeerJS).
    2) لو ملقاش حد في وقت قصير بيجيب منافس من اللعبة بنفس شكل اللاعب الحقيقي بالظبط (اسم/أفاتار/مستوى/طريقة لعب مختلفة كل مرة)
       وبيتكلم مع اللعبة بنفس رسايل الأونلاين، فكل الشاشات والنتايج هي هي بتاعة الأونلاين. */
@@ -8849,7 +8849,7 @@ const RMSIL=`<svg viewBox="0 0 60 60" class="rmsil"><circle cx="30" cy="22" r="1
 function rmFace(h){return`<div class="rmf" style="--h:${h}">${RMSIL}<i></i><i></i></div>`}
 function rmOpen(kind,n){n=n===3?3:2;if(!MODEN[kind]&&!(kind==='any'&&n===3))return;if(n===3&&kind!=='any'&&!M3.includes(kind))n=2;if(!P.name)return;if(G&&G.playing)return toast('خلّص الجولة الأول');btOff();document.querySelectorAll('.cover.askc,.cover.rmx').forEach(c=>c.remove());rmStop();
   const L=lvl(P.xp).n,hs=[200,265,330,20,150,290,45,180];const d=document.createElement('div');d.className='cover rmx';
-  d.innerHTML=`<div class="rmbx"><div class="rmhd"><span class="rmlive"><i></i>أونلاين</span><b>${MODEN[kind]||'🎲 اللعبة تختار'}</b>${M3.includes(kind)?`<div class="rmnn"><button type="button" class="${n===2?'on':''}" data-nn="2">👤 ضد واحد</button><button type="button" class="${n===3?'on':''}" data-nn="3">👥 ضد اتنين</button></div>`:n===3?'<span class="rm3t">👥 مباراة ثلاثية</span>':''}</div>
+  d.innerHTML=`<div class="rmbx"><div class="rmhd"><span class="rmlive"><i></i>أونلاين</span><b>${MODEN[kind]||'🔀 اللعبة تختار'}</b>${M3.includes(kind)?`<div class="rmnn"><button type="button" class="${n===2?'on':''}" data-nn="2">👤 ضد واحد</button><button type="button" class="${n===3?'on':''}" data-nn="3">👥 ضد اتنين</button></div>`:n===3?'<span class="rm3t">👥 مباراة ثلاثية</span>':''}</div>
    <div class="rmar ${n===3?'t3':''}"><div class="rmsd"><span class="rmav">${avHTML(P,'l')}</span><b>${esc(P.name)}</b><em>⭐ مستوى ${L}</em></div>${n===3?'':'<span class="rmvs">VS</span>'}
     ${Array.from({length:n-1},(_,k)=>`<div class="rmsd op" data-s="${k}"><div class="rmslot"><div class="rmreel">${hs.concat(hs).map(rmFace).join('')}</div><span class="rmscan"></span></div><b class="rmon"><span class="rmsk"></span></b><em class="rmol"><span class="rmsk s"></span></em></div>`).join('')}</div>
    <div class="rmrad"><i></i><i></i><i></i><span id="rmtm">0:00</span></div><p class="rmmsg" id="rmmsg">بندوّر على لاعب فاتح دلوقتي…</p>
@@ -8902,9 +8902,9 @@ function rmWatch(R){let n=0;const iv=setInterval(()=>{n++;try{rm3Peek(R)}catch(e
 function rmClose(){const R=RMQ;if(R){R.live=false;clearInterval(R.ck);clearTimeout(R.ft);if(R.hold)try{R.hold.destroy()}catch(e){}RMQ=null;const el=R.el;if(el){el.classList.add('out');setTimeout(()=>el.remove(),260)}}}
 function rmReset(){NET.rm=null;NET.host=false;NET.inLobby=false;NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}
 function rmPick(){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());let n=2;const d=document.createElement('div');d.className='cover askc';
-  const draw=()=>{d.innerHTML=`<div class="card rmpc"><h3>🎲 منافس عشوائي أونلاين</h3><div class="grid2" style="margin:8px 0 6px"><button type="button" class="chip ${n===2?'on':''}" data-rn="2">👤 ضد واحد</button><button type="button" class="chip ${n===3?'on':''}" data-rn="3">👥 ثلاثية (ضد اتنين)</button></div>
+  const draw=()=>{d.innerHTML=`<div class="card rmpc"><h3>🔀 منافس عشوائي أونلاين</h3><div class="grid2" style="margin:8px 0 6px"><button type="button" class="chip ${n===2?'on':''}" data-rn="2">👤 ضد واحد</button><button type="button" class="chip ${n===3?'on':''}" data-rn="3">👥 ثلاثية (ضد اتنين)</button></div>
   <p class="small mute" style="margin:4px 0 10px">${n===3?'سيب اللعبة تختار، أو اختار إنت. الألعاب اللي بالدور بين اتنين مش هنا.':'اختار اللعبة، وإحنا نجيبلك لاعب يواجهك دلوقتي'}</p>
-  <div class="rmpk">${n===3?'<button type="button" class="btn y any" data-rk="any">🎲 اللعبة تختار</button>':''}${Object.entries(MODEN).filter(([k])=>n===2||M3.includes(k)).sort((a,b)=>(b[0]==='classic')-(a[0]==='classic')).map(([k,v])=>`<button type="button" class="btn g" data-rk="${k}">${v}</button>`).join('')}</div><button class="btn g w" data-rk="x" style="margin-top:10px">إلغاء</button></div>`};draw();
+  <div class="rmpk">${n===3?'<button type="button" class="btn y any" data-rk="any">🔀 اللعبة تختار</button>':''}${Object.entries(MODEN).filter(([k])=>n===2||M3.includes(k)).sort((a,b)=>(b[0]==='classic')-(a[0]==='classic')).map(([k,v])=>`<button type="button" class="btn g" data-rk="${k}">${v}</button>`).join('')}</div><button class="btn g w" data-rk="x" style="margin-top:10px">إلغاء</button></div>`};draw();
   document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const q=e.target.closest('[data-rn]');if(q){n=+q.dataset.rn;return draw()}const b=e.target.closest('[data-rk]');if(!b)return;d.remove();if(b.dataset.rk!=='x')rmOpen(b.dataset.rk,n)})}
 Object.assign(A,{pwset:k=>{if(!['auto','on','off'].includes(k))return;P.set.pw=k;save();lowfxApply();keep(settings)},rmgo:k=>rmOpen(k),rmpick:()=>rmPick()});
 

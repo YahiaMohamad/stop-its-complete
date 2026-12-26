@@ -194,5 +194,7 @@ for(const [how,bank,i,add,g] of [['win',3000,14,3000,'1,000,000'],['quit',100,5,
  await ev(`document.querySelectorAll('.cover').forEach(x=>x.remove());P.coins=1000;save();ML={i:${i},bank:${bank},day:today()};milEnd2('${how}')`);const c=await ev("P.coins");await p.waitForTimeout(add?3900:300);
  const tx=await ev("(document.querySelector('#mconv')||{innerText:''}).innerText.replace(/\\s+/g,' ')");
  log(c===1000+add&&(!g||(tx.includes(g)&&tx.includes(add.toLocaleString('en-US')))),'المليون ('+how+'): العملات زادت '+add+' بالظبط والتحويل باين',c+' | '+tx)}
+/* مفيش نرد في أي حتة في اللعبة (طلب صاحبها) */
+log(!/[🎲⚀-⚅]/u.test(require('fs').readFileSync(require('path').join(__dirname,'../www/index.html'),'utf8')),'مفيش علامة نرد في اللعبة');
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

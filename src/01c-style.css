@@ -292,7 +292,7 @@ html.fs2 .lgrid,html.fs3 .lgrid{grid-template-columns:repeat(6,minmax(0,1fr))}ht
 .gic{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 65%,#fff),color-mix(in srgb,var(--c) 85%,var(--red)))}
 .lbbar i{background:linear-gradient(90deg,var(--yel),color-mix(in srgb,var(--yel) 50%,var(--red)),var(--red))}
 .dic,.qnav button span{background:var(--tint)}
-/* 🎲 البحث عن منافس */
+/* 🔀 البحث عن منافس */
 .cover.rmx{background:radial-gradient(120% 90% at 50% 0%,#2a1460 0%,#120a2e 55%,#07051a 100%);z-index:80;animation:rmin .3s ease}
 .cover.rmx.out{animation:rmout .26s ease forwards}
 @keyframes rmin{from{opacity:0}}@keyframes rmout{to{opacity:0;transform:scale(1.04)}}
