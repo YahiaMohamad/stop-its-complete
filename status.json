@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T01:54:29.542Z",
+ "at": "2026-12-27T08:00:16.806Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -12,16 +12,24 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 2,
+   "ok": 1,
    "fail": 0,
-   "last": "openai/gpt-4.1-mini: 1/1"
+   "last": "openai/gpt-4.1-mini: 0/1"
+  },
+  "google": {
+   "ok": 1,
+   "fail": 0
+  },
+  "wikidata": {
+   "ok": 1,
+   "fail": 0
   },
   "duckduckgo": {
    "ok": 0,
    "fail": 1,
    "last": "no results/blocked"
   },
-  "google": {
+  "ar.wikipedia.org": {
    "ok": 1,
    "fail": 0
   },
@@ -29,26 +37,18 @@
    "ok": 1,
    "fail": 0
   },
-  "wikidata": {
-   "ok": 2,
-   "fail": 0
-  },
-  "ar.wikipedia.org": {
-   "ok": 2,
-   "fail": 0
-  },
   "arz.wikipedia.org": {
-   "ok": 2,
+   "ok": 1,
    "fail": 0
   },
   "wiktionary": {
-   "ok": 2,
+   "ok": 1,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
    "fail": 1,
-   "last": "no results/blocked"
+   "last": "This operation was aborted"
   },
   "bing": {
    "ok": 0,
@@ -66,7 +66,6 @@
  "rejected": 0,
  "pending": 1,
  "requeued": 0,
- "recheck": "1 اتراجعت، 0 اتشالت، فاضل 0",
  "aidbg": [
   "models.github.ai openai/gpt-4.1-mini 200 OK ",
   "models.github.ai openai/gpt-4o-mini 200 OK ",
