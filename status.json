@@ -1,10 +1,10 @@
 {
- "at": "2026-12-27T15:13:05.317Z",
+ "at": "2026-12-27T19:47:33.855Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "3 كلمة"
+   "last": "0 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -14,52 +14,51 @@
   "github-models": {
    "ok": 1,
    "fail": 0,
-   "last": "openai/gpt-4.1-mini: 2/2"
+   "last": "openai/gpt-4.1-mini: 1/1"
   },
   "duckduckgo": {
    "ok": 0,
-   "fail": 2,
+   "fail": 1,
    "last": "no results/blocked"
   },
   "google": {
-   "ok": 2,
-   "fail": 0
-  },
-  "wikisearch": {
-   "ok": 2,
+   "ok": 1,
    "fail": 0
   },
   "wikidata": {
-   "ok": 2,
+   "ok": 1,
    "fail": 0
   },
   "ar.wikipedia.org": {
-   "ok": 2,
+   "ok": 1,
+   "fail": 0
+  },
+  "wikisearch": {
+   "ok": 1,
    "fail": 0
   },
   "arz.wikipedia.org": {
-   "ok": 2,
+   "ok": 1,
+   "fail": 0
+  },
+  "wiktionary": {
+   "ok": 1,
    "fail": 0
   },
   "mojeek": {
    "ok": 0,
-   "fail": 2,
+   "fail": 1,
    "last": "no results/blocked"
-  },
-  "wiktionary": {
-   "ok": 2,
-   "fail": 0
   },
   "bing": {
    "ok": 1,
-   "fail": 1,
-   "last": "no results/blocked"
+   "fail": 0
   }
  },
- "got": 3,
+ "got": 0,
  "approved": 0,
  "rejected": 1,
- "pending": 1,
+ "pending": 0,
  "requeued": 0,
  "aidbg": [
   "models.github.ai openai/gpt-4.1-mini 200 OK ",
