@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T23:24:53.560Z",
+ "at": "2026-12-28T03:01:48.277Z",
  "sources": {
   "firebase": {
    "ok": 1,
@@ -10,6 +10,50 @@
    "ok": 1,
    "fail": 0,
    "last": "0 كلمة جديدة من الشيت"
+  },
+  "github-models": {
+   "ok": 1,
+   "fail": 0,
+   "last": "openai/gpt-4.1-mini: 6/6"
+  },
+  "google": {
+   "ok": 5,
+   "fail": 0
+  },
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 5,
+   "last": "no results/blocked"
+  },
+  "wikidata": {
+   "ok": 5,
+   "fail": 0
+  },
+  "wikisearch": {
+   "ok": 5,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 5,
+   "fail": 0
+  },
+  "arz.wikipedia.org": {
+   "ok": 5,
+   "fail": 0
+  },
+  "mojeek": {
+   "ok": 0,
+   "fail": 3,
+   "last": "no results/blocked"
+  },
+  "wiktionary": {
+   "ok": 5,
+   "fail": 0
+  },
+  "bing": {
+   "ok": 1,
+   "fail": 2,
+   "last": "no results/blocked"
   }
  },
  "got": 0,
@@ -17,5 +61,18 @@
  "rejected": 0,
  "pending": 0,
  "requeued": 0,
- "aidbg": []
+ "selftest": [
+  "يقطين (فاكهة): yes — موجودة في القاموس الكبير (ويكي بيانات)",
+  "عبور لاند (ماركة أكل ومشروبات): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:✓ لاعيبة:0",
+  "زرافة قزمية (حيوان): wait — ذكاء:✓ مصادر:0 نت:0 جوجل:— لاعيبة:0",
+  "كرسي (فاكهة): wait — ذكاء:✗ مصادر:0 نت:3 جوجل:✓ لاعيبة:0",
+  "شبت (خضار): yes — ذكاء:✓ مصادر:3 نت:1 جوجل:✓ لاعيبة:0",
+  "عطا (ماركة تجارية): wait — ذكاء:✗ مصادر:0 نت:2 جوجل:— لاعيبة:0"
+ ],
+ "aidbg": [
+  "models.github.ai openai/gpt-4.1-mini 200 OK ",
+  "models.github.ai openai/gpt-4o-mini 200 OK ",
+  "fetch failed",
+  "fetch failed"
+ ]
 }
