@@ -227,15 +227,16 @@
  "🧊 تعليق الساعة واقفة على 30 في quick (mil) · QQ=true TIMER=true G.playing=false": {
   "kind": "🧊 تعليق",
   "first": 1798145097992,
-  "n": 1,
+  "n": 2,
   "scr": {
-   "quick": 1
+   "quick": 2
   },
   "ver": {
-   "1.0.278.": 1
+   "1.0.278.": 1,
+   "1.0.280.": 1
   },
   "sample": "الساعة واقفة على 30 في quick (mil) · QQ=true TIMER=true G.playing=false",
-  "last": 1798145097992,
-  "trail": "22:41:24 شاشة home\n22:41:31 دوس playhub\n22:41:32 شاشة playhub\n22:41:36 دوس mil\n22:41:36 شاشة mil\n22:41:43 دوس milgo\n22:41:43 شاشة quick\n22:42:26 دوس mlife:aud\n22:42:56 دوس mlife:swap\n22:43:17 دوس mlife:hint\n22:44:17 شاشة milend\n22:44:27 دوس mil\n22:44:28 شاشة mil\n22:44:31 دوس milgo\n22:44:31 شاشة quick"
+  "last": 1798469158528,
+  "trail": "16:41:40 دوس playhub\n16:41:41 شاشة playhub\n16:41:45 دوس mil\n16:41:45 شاشة mil\n16:41:47 دوس milgo\n16:41:48 شاشة quick\n16:42:38 دوس mlife:aud\n16:43:01 دوس mlife:hint\n16:43:06 دوس mlife:swap\n16:43:45 دوس milquit\n16:43:46 شاشة milend\n16:43:50 دوس mil\n16:43:50 شاشة mil\n16:43:52 دوس milgo\n16:43:52 شاشة quick"
  }
 }
