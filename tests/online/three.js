@@ -50,7 +50,7 @@ const out=async ps=>{for(const p of ps){await ev(p,'leave()');await yes(p)}await
   log(await A.evaluate(()=>document.querySelectorAll('.th3 [data-act=third]').length===5),'٥ مستويات للكمبيوتر');
   await act(A,'third','legend');await act(A,'third','hard');
   log(await ev(A,"NET.lobby.filter(p=>p.bt).length===1&&NET.lobby.find(p=>p.bt).bt==='hard'&&NET.conns.length===2"),'تغيير المستوى بيبدّل الكمبيوتر مش بيزوّد واحد');
-  log(await until(B,()=>/🤖/.test(document.querySelector('main').innerText),4000),'بسمة شايفة الكمبيوتر في الغرفة');
+  log(await until(B,()=>__ev('NET.lobby.length===3'),4000)&&await B.evaluate(()=>!/🤖/.test(document.querySelector('main').innerText)),'بسمة شايفة الكمبيوتر في الغرفة');
   await shot(A,'lobby3');log(await fits(A),'الغرفة مفيش حاجة طالعة برّه الشاشة');
   await ev(A,"P.set.omode='xo';save();lobby()");
   log(await A.evaluate(()=>/لاتنين بس/.test(document.querySelector('.th3').innerText)&&document.querySelector('[data-act=hoststart]').disabled),'إكس أو لاتنين بس: تنبيه واضح ومينفعش تبدأ');await shot(A,'duo');
@@ -99,8 +99,8 @@ const out=async ps=>{for(const p of ps){await ev(p,'leave()');await yes(p)}await
    const nm=await A.evaluate(()=>[...document.querySelectorAll('.rmx .rmon')].map(e=>e.textContent));log(nm.length===2&&nm[0]!==nm[1],'اسمين مختلفين',nm.join(' · '));
    log(await until(A,()=>__ev("!!((G&&G.mode==='online'&&G.players.length===3)||(SB&&SB.online&&SB.players.length===3)||(CH&&CH.par&&NET.chpl.length===3))"),12000),'بدأت بتلاتة',await ev(A,'NET.rm.kind'));
    const x=await A.evaluate(()=>document.body.innerText);log(!/🤖|كمبيوتر|بوت/.test(x),'مفيش أثر إنهم كمبيوتر');await out([A]);await ev(A,'SB=null;CH=null')}
-  /* التحويل من «ضد واحد» لـ«ضد اتنين» وقت البحث */
-  await ev(A,"rmOpen('uniq')");await A.waitForTimeout(300);await A.click('[data-nn="3"]');log(await A.evaluate(()=>document.querySelectorAll('.rmx .rmsd.op').length===2&&document.querySelectorAll('.rmx').length===1),'زرار «ضد اتنين» وقت البحث');await A.click('[data-rmx]');await A.waitForTimeout(400);
+  /* عدد المنافسين بيتحدد قبل البحث بس */
+  await ev(A,"A.rmgo('uniq')");await A.waitForTimeout(300);await A.click('[data-rq="3"]');log(await A.evaluate(()=>document.querySelectorAll('.rmx .rmsd.op').length===2&&document.querySelectorAll('.rmx').length===1),'«ضد اتنين» بيتختار قبل البحث');await A.click('[data-rmx]');await A.waitForTimeout(400);
   /* 7) تلات ناس حقيقيين بيدوّروا */
   await ev(A,"rmOpen('mix',3)");await A.waitForTimeout(900);await ev(B,"rmOpen('mix',3)");await B.waitForTimeout(500);await ev(C,"rmOpen('mix',3)");
   const on3=()=>__ev('!!(SB&&SB.online&&SB.players&&SB.players.length===3)');log(await until(A,on3,25000)&&await until(B,on3,8000)&&await until(C,on3,8000),'التلاتة الحقيقيين في نفس الماتش');

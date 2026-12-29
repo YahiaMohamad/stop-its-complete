@@ -11,7 +11,7 @@ function botAnswers(cats,L,acc,err=0){const out={};for(const cid of cats){const 
   out[cid]=w}return out}
 /* سرعة الكتابة: كام ثانية للإجابة الواحدة (حتى الأسطوري بياخد وقت زي البني آدم) */
 const BOTSP={beg:12,easy:10,mid:8.5,hard:7,legend:6};
-function makeBots(n,diff){const acc=DIFF[diff][1],names=shuffle(BOTN.filter(n=>n!==P.name));const err=DIFF[diff][2];return Array.from({length:n},(_,i)=>({name:names[i],avatar:rnd(BOTAV),bot:true,err,acc:Math.min(.95,acc+Math.random()*.08-.04),sp:(BOTSP[diff]||8)*(.9+Math.random()*.25)}))}
+function makeBots(n,diff){const acc=DIFF[diff][1],names=shuffle(BOTN.filter(n=>n!==P.name)),avs=shuffle(BOTAV.filter(a=>a!==P.avatar));const err=DIFF[diff][2];return Array.from({length:n},(_,i)=>({name:names[i],avatar:avs[i%avs.length],bot:true,err,acc:Math.min(.95,acc+Math.random()*.08-.04),sp:(BOTSP[diff]||8)*(.9+Math.random()*.25)}))}
 
 /* ====== الإعدادات المحسوبة ====== */
 function resolveCats(){const s=P.set;if(s.catMode==='manual')return s.cats.slice();

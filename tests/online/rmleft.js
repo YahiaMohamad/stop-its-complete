@@ -8,7 +8,7 @@ const ev=s=>p.evaluate(s=>__ev(s),s),shot=n=>process.env.SHOT?p.screenshot({path
 await ev("P.welcomed=1;P.recm=['setup|mix','rmpick|','mil|','daily|'];P.myst=0;P.set.fx=false;TDT='myst';save();document.querySelectorAll('.cover').forEach(c=>c.remove());home()");await p.waitForTimeout(500);await shot('home');
 await p.evaluate(()=>document.querySelector('.today').scrollIntoView({block:'center'}));await p.waitForTimeout(300);await shot('today');
 /* ماتش ضد كمبيوتر بعدد n، والنتيجة على طول */
-const bots=(n,sc)=>ev(`(()=>{P.set.opp=${n};P.set.rounds=1;P.set.catMode='random';P.set.rcount=4;newGame('bots');stopTimers();G.playing=false;G.letters=['م'];G.r=0;G.ans=[G.players.map(()=>({}))];const S=${JSON.stringify(sc)};G.res=[G.players.map((q,i)=>Object.fromEntries(G.cats.map((c,k)=>[c,{p:k?0:S[i],s:k?'empty':'ok',a:''}])))];return JSON.stringify(G.res[0][0])})()`);
+const bots=(n,sc)=>ev(`(()=>{P.set.opp=${n};P.set.rounds=1;P.set.catMode='random';P.set.rcount=4;newGame('bots');stopTimers();G.playing=false;G.letters=['م'];G.r=0;G.ans=[G.players.map(()=>({}))];const S=${JSON.stringify(sc)};G.res=[G.players.map((q,i)=>Object.fromEntries(G.cats.map((c,k)=>[c,{pts:k?0:S[i],s:k?'empty':'ok',a:''}])))];return JSON.stringify(G.res[0][0])})()`);
 const room=()=>ev("NET.host=true;NET.inLobby=false;NET.rm={kind:'rmix',host:true,started:true,ready:true};NET.conns=[{peer:'z',open:true,send(){},close(){}}];NET.lobby=[{name:'دكتور مينا',avatar:'🦊',cid:'z'}]");
 await room();await bots(1,[130,50]);await ev('final()');await p.waitForTimeout(400);log(!/مينا/.test(await txt()),'ماتش ضد الكمبيوتر مبيقولش «مع دكتور مينا»');
 await room();await ev("SCR='final';home()");log(await ev('!NET.rm&&!NET.lobby.length&&!NET.conns.length'),'الخروج من النتيجة بيقفل ماتش المنافس العشوائي');
