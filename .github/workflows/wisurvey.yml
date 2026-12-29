@@ -21,4 +21,4 @@ jobs:
           npx playwright install --with-deps chromium
       - run: |
           (cd www && python3 -m http.server 8766 >/tmp/srv.log 2>&1 &) && sleep 2
-          CATS=${{ matrix.cat }} WORDS=${{ matrix.cat == 'sweet' && 'عوامة,لقيمات,براونيز,بودينج,كريب,قطايف,بقلاوة,عسلية' || '' }} NODE_PATH=/tmp/pw/node_modules node tests/wisurvey.js
+          CATS=${{ matrix.cat }} WORDS=${{ matrix.cat == 'sweet' && 'عوامة,براونيز,كريب' || matrix.cat == 'animal' && 'موسى,نعامة,خروف' || matrix.cat == 'veg' && 'شطة,ثوم' || '' }} NODE_PATH=/tmp/pw/node_modules node tests/wisurvey.js

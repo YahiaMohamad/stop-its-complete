@@ -29,7 +29,7 @@ function wdRowRedraw(){const r=$('#wdr'+WD.rows.length);if(!r)return;try{const b
 function wiGet(w,c){P.winfo=P.winfo||{};const x=P.winfo[c+'|'+key(w)];return x&&x.v===16?x:null}
 function wiCard(w,c){if(wiPerson(c))return wiPersonCard(w,c);const x=wiGet(w,c);if(!x)return'<div class="wic wait"></div>';return`<div class="wic">${x.img?(setTimeout(wiImgScan,0),`<img class="wiimg" hidden data-src="${esc(x.img)}" alt="${esc(w)}">`):''}<div class="wih">💡 تعرف إيه عن «${esc(w)}»؟</div><div class="wib">${x?esc(wiPlain(x.t)):'<span class="wild"><i></i><i></i><i></i></span>'}</div>${x&&x.s?`<small class="wis">📚 ${esc(x.s)}</small>`:''}</div>`}
 /* كلمات صفحتها في ويكيبيديا باسم تاني، أو اسمها صفحة توضيح */
-const WITT={'مانجو':['أنبج'],'مانجا':['أنبج'],'منجا':['أنبج'],'جوافة':['جوافة (نوع)']};
+const WITT={'مانجو':['أنبج'],'مانجا':['أنبج'],'منجا':['أنبج'],'جوافة':['جوافة (نوع)'],'شطة':['فلفل حار'],'موسى':['سمك موسى']};
 async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''}}const k=c+'|'+key(w);P.winfo=P.winfo||{};if(P.winfo[k]&&P.winfo[k].v===16)return P.winfo[k];
   const cat=catOf(c),cn=cat.name||'',d=cat.d,hints=HINTS[d]||[],bare=String(w).replace(/^ال(?=..)/,'');
   const keepIt=r=>{r.v=16;P.winfo[k]=r;wiTrim();save();return r};
@@ -37,7 +37,7 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
   const tidy=t=>{let x=clean(String(t||'').replace(/[\u2C80-\u2CFF\u03E2-\u03EF\u0370-\u03FF\u13A0-\u13FF\u{13000}-\u{1342F}]+/gu,'')).replace(/\s+([،,.])/g,'$1').replace(/\(\s*\)/g,'').trim();
     const lat=(x.match(/[A-Za-z]/g)||[]).length;if(lat>x.length*.15)return null;
     /* جمل عن جيش أو شرطة أو سياسة أو حرب مالهاش علاقة بلعبة كلمات (زي «يمام» وحدة في شرطة إسرائيل): بنشيلها */
-    const SENS=/(اسرائيل|إسرائيل|الصهيون|الاحتلال|جيش|عسكري|شرطة|شرطه|مخابرات|حزب|انتخاب|ارهاب|إرهاب|حرب|ميليشيا|قوات خاصة|وحدة خاصة)/;
+    const SENS=/(اسرائيل|إسرائيل|الصهيون|الاحتلال|جيش|عسكري|شرطة|شرطه|مخابرات|حزب|انتخاب|ارهاب|إرهاب|حرب|كحول|خمر|خمور|نبيذ|ميليشيا|قوات خاصة|وحدة خاصة)/;
     const ss=x.split(/(?<=[.!؟])\s+/).filter(z=>z.length>8&&!SENS.test(z));let o2='';for(const z of ss){if((o2+' '+z).trim().length>260)break;o2=(o2+' '+z).trim()}
     if(!o2&&ss[0]){const c=ss[0].slice(0,250);o2=c.slice(0,c.lastIndexOf(' '))+'…'}return o2&&o2.length>15?o2:null};
   const clean=t=>String(t||'').replace(/\s*\([^)]{0,80}\)/g,'').replace(/[«»"]{2,}/g,'').replace(/\s+/g,' ').trim();
@@ -68,18 +68,18 @@ async function wordInfo(w,c){{const n=wiPerson(c);if(n)return{t:n[1],s:'',img:''
     /* الشيء ممكن تكون صفحته باسم تاني: «عوامة» صفحتها «لقمة القاضي»، وصفحة «عوامة» نفسها عن مركب. بندوّر على صفحة من نوع الخانة بتذكر الكلمة في أول سطر */
     if((!best||!best.img)&&!nameCat&&!sportCat&&!isPlaceCat)try{const g=await wiSyn(w,bare,cn,hit);if(g){const t=tidy(g.extract);if(best)best.img=g.thumbnail.source;else if(t)best={t,img:g.thumbnail.source,tt:g.title,la:'',host:'ar.wikipedia.org',s:'ويكيبيديا'}}}catch(e){}
     /* كلمات معروف اسمها بالإنجليزي: الصورة من صفحتها هناك على طول */
-    if(WIPIC[bare]&&!nameCat)try{const u=await wiEnPic(WIPIC[bare]);if(u){if(best)best.img=u;else best={t:`«${w}» من خانة «${cn}».`,img:u,tt:'',s:''}}}catch(e){}
+    const pcT=wiPicOf(bare,d);if(pcT)try{const u=await wiEnPic(pcT);if(u){if(best)best.img=u;else best={t:`«${w}» من خانة «${cn}».`,img:u,tt:'',s:''}}}catch(e){}
     /* مفيش صورة (مثلًا صفحة فيها كذا معنى): ندوّر على صفحة الشيء نفسه بالبحث وناخد صورتها لو كلامها من نوع الخانة */
     if(best&&!best.img&&!nameCat){try{const j=await wiki('action=query&generator=search&gsrlimit=4&gsrsearch='+encodeURIComponent(w+' '+String(cn).replace(/^(اسم|نوع|شيء|ماركة) /,''))+'&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=360&exintro=1&explaintext=1&exchars=300&exlimit=4',5000);
       const pg=Object.values((j.query||{}).pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).find(x=>x.thumbnail&&/* الاسم كامل: أول 3 حروف كانت بتجيب صورة راجل اسمه «نايك» مع ماركة «نايكي» */norm(String(x.title||'')).split(/[^\u0600-\u06FF]+/).slice(0,1).some(t=>t===norm(bare)||t==='ال'+norm(bare))&&hit(String(x.extract||'')+' '+x.title));if(pg)best.img=pg.thumbnail.source}catch(e){}
       /* لسه مفيش: صورة نفس الصفحة من ويكيبيديا الإنجليزي (صفحات عربي كتير ملهاش صورة بس الإنجليزي ليها) */
       if(!best.img&&best.tt)try{const j=await wiki('action=query&prop=langlinks&lllang=en&titles='+encodeURIComponent(best.tt),5000,best.host);const ll=Object.values((j.query||{}).pages||{})[0];const en=ll&&ll.langlinks&&ll.langlinks[0]&&ll.langlinks[0]['*'];
         if(en){const j2=await wiki('action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=360&titles='+encodeURIComponent(en),5000,'en.wikipedia.org');const pg=Object.values((j2.query||{}).pages||{})[0];if(pg&&pg.thumbnail)best.img=pg.thumbnail.source}}catch(e){}}
-    if(best&&best.tt&&WIEAT[d])best.img=await Promise.race([wiBetterImg(d,best.img,best.tt,best.host,WIEN[bare],best.la),new Promise(z=>setTimeout(()=>z(best.img),9000))]);
-    return best})();
+    if(best&&best.tt&&WIEAT[d]&&!pcT)best.img=await Promise.race([wiBetterImg(d,best.img,best.tt,best.host,WIEN[bare],best.la),new Promise(z=>setTimeout(()=>z(best.img),9000))]);
+    if(best)best.img=wiSafe(best.img);return best})();
   const wr=await wkP,ar=await Promise.race([aiP,new Promise(r=>setTimeout(()=>r(null),wr&&!nameCat?2500:9000))]);
   /* صورة الشيء من ويكيبيديا (يمامة، بشملة…) لو لقينا صفحته. ويكيبيديا بقت بترجّع الصور من thumb.wikimedia.org مش upload بس، وده كان مخلّي كل الصور تترفض. مش للأسامي (صورة أي حد اسمه كده تبقى غلط) */
-  if(ar||wr){const r=Object.assign({},ar||wr);{const SN=/(اسرائيل|إسرائيل|الصهيون|الاحتلال|جيش|عسكري|شرطة|شرطه|مخابرات|حزب|انتخاب|ارهاب|إرهاب|حرب|ميليشيا|قوات خاصة|وحدة خاصة)/;const t=String(r.t).split(/(?<=[.!؟])\s+/).filter(z=>!SN.test(z)).join(' ').trim();if(t.length<12){if(ar&&wr&&r!==wr)return keepIt(Object.assign({},wr,{img:''}));return null}r.t=t}r.img=!nameCat&&wr&&wr.img&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(wr.img)?wr.img:'';
+  if(ar||wr){const r=Object.assign({},ar||wr);{const SN=/(اسرائيل|إسرائيل|الصهيون|الاحتلال|جيش|عسكري|شرطة|شرطه|مخابرات|حزب|انتخاب|ارهاب|إرهاب|حرب|كحول|خمر|خمور|نبيذ|ميليشيا|قوات خاصة|وحدة خاصة)/;const t=String(r.t).split(/(?<=[.!؟])\s+/).filter(z=>!SN.test(z)).join(' ').trim();if(t.length<12){if(ar&&wr&&r!==wr)return keepIt(Object.assign({},wr,{img:''}));return null}r.t=t}r.img=!nameCat&&wr&&wr.img&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(wr.img)?wr.img:'';
     /* للمتابعة: لو ملقيناش صورة لكلمة مش اسم، نبلّغ المراقب (3 مرات بس في الجلسة) */
     if(!r.img&&!nameCat&&(window.__wiNo=(window.__wiNo||0)+1)<=3)try{bugSend('🐞 صورة المعلومة','ملقيناش صورة لـ«'+w+'» ('+d+') · '+(wr?(wr.img?'صورة مش من ويكيميديا':'ويكيبيديا مرجعتش صورة'):'مفيش صفحة ويكيبيديا'))}catch(e){}
     return keepIt(r)}
