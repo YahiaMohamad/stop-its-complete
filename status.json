@@ -1,10 +1,10 @@
 {
- "at": "2026-12-29T12:07:08.415Z",
+ "at": "2026-12-29T19:54:11.565Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "6 كلمة"
+   "last": "0 كلمة"
   },
   "appsscript": {
    "ok": 1,
@@ -12,11 +12,15 @@
    "last": "0 كلمة جديدة من الشيت"
   },
   "github-models": {
-   "ok": 0,
-   "fail": 1,
-   "last": "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo"
+   "ok": 1,
+   "fail": 0,
+   "last": "openai/gpt-4.1-mini: 1/1"
   },
   "google": {
+   "ok": 1,
+   "fail": 0
+  },
+  "wikidata": {
    "ok": 1,
    "fail": 0
   },
@@ -24,10 +28,6 @@
    "ok": 0,
    "fail": 1,
    "last": "no results/blocked"
-  },
-  "wikidata": {
-   "ok": 1,
-   "fail": 0
   },
   "ar.wikipedia.org": {
    "ok": 1,
@@ -48,30 +48,24 @@
   "mojeek": {
    "ok": 0,
    "fail": 1,
-   "last": "fetch failed"
+   "last": "no results/blocked"
   },
   "bing": {
-   "ok": 1,
-   "fail": 0
-  },
-  "ai": {
    "ok": 0,
    "fail": 1,
-   "last": "This operation was aborted"
+   "last": "no results/blocked"
   }
  },
- "got": 6,
+ "got": 0,
  "approved": 0,
- "rejected": 0,
- "pending": 1,
- "photos": 37,
+ "rejected": 1,
+ "pending": 0,
+ "photos": 1,
  "requeued": 0,
  "aidbg": [
   "models.github.ai openai/gpt-4.1-mini 200 OK ",
   "models.github.ai openai/gpt-4o-mini 200 OK ",
   "fetch failed",
-  "fetch failed",
-  "text.pollinations.ai openai 402 {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 100 replies a day per network.",
-  "text.pollinations.ai mistral 404 {\"status\":404,\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Model \\\"mistral\\\" isn't on the Classic API. Free mo"
+  "fetch failed"
  ]
 }
