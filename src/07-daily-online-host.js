@@ -128,7 +128,7 @@ function clientMsg(d){if(!d||typeof d!=='object')return;if(pzNetMsg(d))return;if
 function online(){
   show(`<h2 style="margin-bottom:6px">أونلاين</h2><p class="small mute" style="margin-top:0">العب مع صحابك مباشرة من موبايلاتكم في أي مكان.</p>
   <div class="card small" id="netst"></div>
-  <div class="banx"><button type="button" class="rmban" data-act="rmpick"><span class="rmbi">🔀</span><span><b>منافس عشوائي</b><small>لاعب يواجهك دلوقتي</small></span><span class="rmlive"><i></i>أونلاين</span></button>
+  <div class="banx"><button type="button" class="rmban" data-act="rmpick"><span class="rmbi">${RIVSVG}</span><span><b>منافس عشوائي</b><small>لاعب يواجهك دلوقتي</small></span><span class="rmlive"><i></i>أونلاين</span></button>
   <button type="button" class="rmban btb" data-act="btgo"><span class="rmbi">${BTSVG}</span><span><b>بلوتوث</b><small>صحابك جنبك من غير نت</small></span><span class="btoff">من غير نت</span></button></div>
   <div class="card"><h3 style="margin-bottom:8px">اعمل غرفة</h3><p class="small mute" style="margin-top:0">إنت المضيف: بتختار الخانات والوقت، وأصحابك يدخلوا بكود غرفتك.</p><button class="btn w y" data-act="setup" data-arg="online">إنشاء غرفة</button></div>
   <div class="card"><h3 style="margin-bottom:8px">ادخل غرفة صاحبك</h3><div class="row" style="flex-wrap:nowrap"><input type="text" id="jc" placeholder="كود الغرفة" maxlength="12" dir="ltr" style="flex:1;text-transform:uppercase"><button class="btn b" data-act="join">ادخل</button></div></div>`,'online');
@@ -261,7 +261,7 @@ function avatarsHTML(){
   <div class="slist" style="margin-bottom:16px"><div class="srow dk"><span class="sric">🔒</span><div class="srtx"><b>الأقفاص</b><small>🔑 ${P.keys||0} مفتاح · ${(P.cgot||[]).length}/${CAGE.length} حيوان اتحرر</small></div><button type="button" class="sbtn" data-act="cages">افتح</button></div>
    <div class="srow dk"><span class="sric">💪</span><div class="srtx"><b>كروت القوة</b><small>${Object.keys(CARDS).length} كروت بتتشترى من قسم المساعدات</small></div><button type="button" class="sbtn use" data-act="shopt" data-arg="boost">⚡ روح</button></div></div>
   ${shopSec('👑 أسياد الكارت المجهول',`${(P.cav||[]).length}/${CL.length} · واحد حصري مضمون كل ${CLEVERY} كروت مجهولة، ومبيتباعش`,`<div class="avs avd clset">${CL.map((_,i)=>{const a='c:'+i,own=(P.cav||[]).includes(a);return own?`<button data-act="pickav" data-arg="${a}" class="${!P.photo&&a===P.avatar?'on':''}" title="${esc(clName(i))}"><span class="av t-myth" style="width:100%;height:100%">${avIn(a)}</span></button>`:`<span class="cllock" title="لسه">👑</span>`}).join('')}</div>`)}
-  ${(P.mav||[]).length?shopSec('🕵️ أفاتارات الكارت المجهول القديمة','',pick(P.mav)):''}
+  ${(P.mav||[]).length?shopSec(MYSTSVG+' أفاتارات الكارت المجهول القديمة','',pick(P.mav)):''}
   <div class="ssec avrare">${rareCard()}</div>
   ${shopSec('👑 أفاتارات الأساطير','رسومات أصلية حصرية · كل واحدة أجمد وأغلى من اللي قبلها',`<div class="sgrid">${PREM.filter(x=>x.leg).map(premCard).join('')}</div>`)}
   ${shopSec('🌟 أفاتارات مميزة','بعضها بالمستوى أو الإنجازات، والباقي بالعملات',`<div class="sgrid">${PREM.filter(x=>!x.leg).map(x=>{const own=rareOk(x),lock=x.lv&&L<x.lv,on=own&&P.avatar===x.e&&!P.photo;

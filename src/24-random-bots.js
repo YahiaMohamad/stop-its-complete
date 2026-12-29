@@ -18,13 +18,11 @@ function rmAvatar(lv){let a,k=0;do{a=rmAvatar0(lv)}while(/🤖|👾/.test(a)&&++
    مستوى 3 ميلبسش أسطورة بـ20 ألف. الميزانية تقريبًا 250×المستوى + 60×المستوى² وكل لاعب بيصرف جزء منها بس */
 const rmWorth=lv=>Math.round(250*lv+60*lv*lv);
 function rmAvVal(a){const pr=PREM.find(x=>x.e===a);if(pr)return pr.price||(pr.lv?pr.lv*120:300);const t=String(a).slice(0,2);return{'r:':350,'k:':600,'m:':2500,'b:':4500,'c:':3000,'l:':0}[t]||0}
-/* صاحب اللعبة: أفاتارات الأقفاص والكارت المجهول والصناديق والمستويات حصرية. البوت ميلبسهاش غير لو إنت نفسك فاتحها،
-   وإلا يبان كإن حد تاني وصل لحاجة لسه محدش فتحها (اتشافت مرة «شبح» من الكارت المجهول على بوت). */
-const avMine=a=>{a=String(a);if(/^k:/.test(a))return(P.cgot||[]).includes(+a.slice(2));return['bav','mav','lav','cav','sav','gav'].some(k=>(P[k]||[]).includes(a))};
-function rmAvatar0(lv){const shop=Math.random()<Math.min(.85,.45+lv*.02);if(!shop){const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
-  const cap=rmWorth(lv)*(.35+Math.random()*.65);
-  const pool=PREM.filter(x=>!x.lv||x.lv<=lv).map(x=>x.e).concat(/* الحيوانات النادرة (كل 15 يوم) وأفاتارات الموسم حصرية: البوت مياخدهاش */CAGE.map((x,i)=>'k:'+i),lv>10?MYSTAV.map((x,i)=>'m:'+i):[],lv>14?BOXR.map((x,i)=>'b:'+i):[],LVR.map((x,i)=>i).filter(i=>i+2<=lv).slice(0,lv).map(i=>'l:'+i)).filter(a=>avOk(a)&&rmAvVal(a)<=cap&&(!/^[a-z]:/.test(a)||avMine(a)));
-  if(pool.length)return rnd(pool);const fr=AVS.filter(a=>!TIER[a]);return rnd(fr.length?fr:AVS)}
+/* صاحب اللعبة: البوت ميلبسش أي أفاتار حصري خالص (أقفاص، كارت مجهول، صناديق، مستويات، موسم، إنجازات)، حتى لو إنت فاتحه:
+   ظهر «أسد الكريستال» بتاع الصناديق على بوت وكان شكله غريب. المجانيين واللي بيتباعوا في المتجر للكل بس */
+const rmAvOk=a=>{const x=PREM.find(z=>z.e===a);return avOk(a)&&!/^[a-z]:/.test(String(a))&&(x?!x.ach&&!!x.price:!TIER[a])};
+function rmAvatar0(lv){const fr=AVS.filter(rmAvOk),shop=Math.random()<Math.min(.85,.45+lv*.02);if(!shop)return rnd(fr);
+  const cap=rmWorth(lv)*(.35+Math.random()*.65),pool=PREM.filter(x=>(!x.lv||x.lv<=lv)&&x.price<=cap).map(x=>x.e).filter(rmAvOk);return rnd(pool.length?pool:fr)}
 function rmLevel(){const me=lvl(P.xp).n;if(Math.random()<.35)return Math.max(1,me+Math.floor(Math.random()*7)-3);const r=Math.random();
   return r<.36?2+Math.floor(Math.random()*5):r<.7?6+Math.floor(Math.random()*10):r<.92?16+Math.floor(Math.random()*20):36+Math.floor(Math.random()*34)}
 const RMPER={fast:{spd:.86,stopP:.7,err:.06},calm:{spd:1.3,stopP:.2,err:-.02},pro:{spd:.92,stopP:.55,err:-.04},casual:{spd:1.12,stopP:.4,err:.04},nervous:{spd:.92,stopP:.7,err:.1},slow:{spd:1.55,stopP:.12,err:0}};
@@ -142,12 +140,12 @@ const RMSIL=`<svg viewBox="0 0 60 60" class="rmsil"><circle cx="30" cy="22" r="1
 function rmFace(h){return`<div class="rmf" style="--h:${h}">${RMSIL}<i></i><i></i></div>`}
 function rmOpen(kind,n){n=n===3?3:2;if(!MODEN[kind]&&!(kind==='any'&&n===3))return;if(n===3&&kind!=='any'&&!M3.includes(kind))n=2;if(!P.name)return;if(G&&G.playing)return toast('خلّص الجولة الأول');btOff();document.querySelectorAll('.cover.askc,.cover.rmx').forEach(c=>c.remove());rmStop();
   const L=lvl(P.xp).n,hs=[200,265,330,20,150,290,45,180];const d=document.createElement('div');d.className='cover rmx';
-  d.innerHTML=`<div class="rmbx"><div class="rmhd"><span class="rmlive"><i></i>أونلاين</span><b>${MODEN[kind]||'🔀 اللعبة تختار'}</b>${M3.includes(kind)?`<div class="rmnn"><button type="button" class="${n===2?'on':''}" data-nn="2">👤 ضد واحد</button><button type="button" class="${n===3?'on':''}" data-nn="3">👥 ضد اتنين</button></div>`:n===3?'<span class="rm3t">👥 مباراة ثلاثية</span>':''}</div>
+  d.innerHTML=`<div class="rmbx"><div class="rmhd"><span class="rmlive"><i></i>أونلاين</span><b>${MODEN[kind]||'🔀 اللعبة تختار'}</b>${n===3?'<span class="rm3t">👥 مباراة ثلاثية</span>':''}</div>
    <div class="rmar ${n===3?'t3':''}"><div class="rmsd"><span class="rmav">${avHTML(P,'l')}</span><b>${esc(P.name)}</b><em>⭐ مستوى ${L}</em></div>${n===3?'':'<span class="rmvs">VS</span>'}
     ${Array.from({length:n-1},(_,k)=>`<div class="rmsd op" data-s="${k}"><div class="rmslot"><div class="rmreel">${hs.concat(hs).map(rmFace).join('')}</div><span class="rmscan"></span></div><b class="rmon"><span class="rmsk"></span></b><em class="rmol"><span class="rmsk s"></span></em></div>`).join('')}</div>
    <div class="rmrad"><i></i><i></i><i></i><span id="rmtm">0:00</span></div><p class="rmmsg" id="rmmsg">بندوّر على لاعب فاتح دلوقتي…</p>
    <button class="btn g w" data-rmx="1">إلغاء</button></div>`;
-  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-rmx]')){rmStop();d.remove();return}const q=e.target.closest('[data-nn]');if(q&&+q.dataset.nn!==n&&!(RMQ&&RMQ.found)){rmStop();d.remove();rmOpen(kind,+q.dataset.nn)}});
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-rmx]')){rmStop();d.remove()}});
   const R=RMQ={kind,n,tag:(n===3?'3':'')+kind,t0:Date.now(),el:d,live:true,fallAt:Date.now()+3800+Math.random()*7200};
   const msgs=['بندوّر على لاعب فاتح دلوقتي…','بندوّر على حد في مستواك…','بنوسّع البحث شوية…','لسه بندوّر… ثواني'];
   R.ck=setInterval(()=>{if(RMQ!==R||!R.live)return clearInterval(R.ck);const s=Math.floor((Date.now()-R.t0)/1000),t=$('#rmtm'),m=$('#rmmsg');if(t)t.textContent='0:'+String(s).padStart(2,'0');if(m&&!R.found)m.textContent=msgs[Math.min(msgs.length-1,Math.floor(s/3))]},500);
@@ -194,12 +192,18 @@ function rmMaybeBegin(){const r=NET.rm;if(!r||!r.host||r.started||!r.ready||NET.
 function rmWatch(R){let n=0;const iv=setInterval(()=>{n++;try{rm3Peek(R)}catch(e){}if(!['joining','clobby'].includes(SCR)||n>(R.n===3?110:40)){clearInterval(iv);rmClose()}},250)}
 function rmClose(){const R=RMQ;if(R){R.live=false;clearInterval(R.ck);clearTimeout(R.ft);if(R.hold)try{R.hold.destroy()}catch(e){}RMQ=null;const el=R.el;if(el){el.classList.add('out');setTimeout(()=>el.remove(),260)}}}
 function rmReset(){NET.rm=null;NET.host=false;NET.inLobby=false;NET.conns.forEach(c=>{try{c.close()}catch(e){}});NET.conns=[];NET.lobby=[]}
+/* ضد واحد ولا اتنين: بيتحدد هنا قبل البحث بس. شاشة البحث نفسها مفيهاش اختيار */
+function rmAsk(k){if(!M3.includes(k))return rmOpen(k);document.querySelectorAll('.cover.askc').forEach(c=>c.remove());const d=document.createElement('div');d.className='cover askc';
+  d.innerHTML=`<div class="card rmpc"><h3>${RIVSVG} منافس عشوائي أونلاين</h3><p class="small mute" style="margin:4px 0 12px">${MODEN[k]}</p><div class="grid2"><button type="button" class="btn y" data-rq="2">👤 ضد واحد</button><button type="button" class="btn b" data-rq="3">👥 ضد اتنين</button></div><button class="btn g w" data-rq="x" style="margin-top:10px">إلغاء</button></div>`;
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-rq]');if(!b)return;d.remove();if(b.dataset.rq!=='x')rmOpen(k,+b.dataset.rq)})}
+/* المنافس العشوائي بيخلص بخروجك من شاشة النتيجة. قبل كده كان بيفضل «موجود»، فكل لعبة بعدها (حتى ضد الكمبيوتر) تقول «نفس اللعبة تاني مع فلان» وتتحسب ماتش عشوائي */
+function rmDrop(){if(!NET.rm||!NET.rm.started||!NET.host)return;try{netAll({t:'deny',why:'المنافس خرج'})}catch(e){}const cs=NET.conns;setTimeout(()=>cs.forEach(c=>{try{c.close()}catch(e){}}),300);NET.rm=null;NET.conns=[];NET.lobby=[];NET.host=false;NET.inLobby=false}
 function rmPick(){document.querySelectorAll('.cover.askc').forEach(c=>c.remove());let n=2;const d=document.createElement('div');d.className='cover askc';
-  const draw=()=>{d.innerHTML=`<div class="card rmpc"><h3>🔀 منافس عشوائي أونلاين</h3><div class="grid2" style="margin:8px 0 6px"><button type="button" class="chip ${n===2?'on':''}" data-rn="2">👤 ضد واحد</button><button type="button" class="chip ${n===3?'on':''}" data-rn="3">👥 ثلاثية (ضد اتنين)</button></div>
+  const draw=()=>{d.innerHTML=`<div class="card rmpc"><h3>${RIVSVG} منافس عشوائي أونلاين</h3><div class="grid2" style="margin:8px 0 6px"><button type="button" class="chip ${n===2?'on':''}" data-rn="2">👤 ضد واحد</button><button type="button" class="chip ${n===3?'on':''}" data-rn="3">👥 ثلاثية (ضد اتنين)</button></div>
   <p class="small mute" style="margin:4px 0 10px">${n===3?'سيب اللعبة تختار، أو اختار إنت. الألعاب اللي بالدور بين اتنين مش هنا.':'اختار اللعبة، وإحنا نجيبلك لاعب يواجهك دلوقتي'}</p>
   <div class="rmpk">${n===3?'<button type="button" class="btn y any" data-rk="any">🔀 اللعبة تختار</button>':''}${Object.entries(MODEN).filter(([k])=>n===2||M3.includes(k)).sort((a,b)=>(b[0]==='classic')-(a[0]==='classic')).map(([k,v])=>`<button type="button" class="btn g" data-rk="${k}">${v}</button>`).join('')}</div><button class="btn g w" data-rk="x" style="margin-top:10px">إلغاء</button></div>`};draw();
   document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const q=e.target.closest('[data-rn]');if(q){n=+q.dataset.rn;return draw()}const b=e.target.closest('[data-rk]');if(!b)return;d.remove();if(b.dataset.rk!=='x')rmOpen(b.dataset.rk,n)})}
-Object.assign(A,{pwset:k=>{if(!['auto','on','off'].includes(k))return;P.set.pw=k;save();lowfxApply();keep(settings)},rmgo:k=>rmOpen(k),rmpick:()=>rmPick()});
+Object.assign(A,{pwset:k=>{if(!['auto','on','off'].includes(k))return;P.set.pw=k;save();lowfxApply();keep(settings)},rmgo:k=>rmAsk(k),rmpick:()=>rmPick()});
 
 /* ====== 🪧 هيدر موحّد لكل الصفحات ====== */
 const PGNO=new Set(['home','playhub','avatars','rules','help','play','quick','sb','chwait','wordle','gxplay','mil','milend','tut','rights','profile','friends','road','spin']);

@@ -103,7 +103,7 @@ function duEnd(w){if(!DU)return;const D2=DU;duStop();const mine=D2.local?null:w=
    :guest&&!NET.rm?`<button class="btn y" data-act="toroom">🏠 الغرفة</button><button class="btn g" data-act="leave">خروج</button>`
    :`<button class="btn y" data-act="dufin" data-arg="online">🌐 ماتش جديد</button><button class="btn g" data-act="dufin" data-arg="home">الرئيسية</button>`;
   show(`<div class="card center"><div style="font-size:52px">${draw?'🤝':D2.local||mine?'🏆':'😅'}</div><h3>${t}</h3><p class="mute small" style="margin:0">${DUG[D2.g].ic} ${DUG[D2.g].n} · ${sc}</p>${coins?`<p>🪙 +${coins} · ⭐ +${xp} XP</p>`:''}
-   <div class="grid2">${btns}</div>${D2.local?'':`<p class="small mute" style="margin:8px 0 0">📜 الماتش اتسجّل في سجل ماتشاتك</p><div style="margin-top:10px;text-align:start">${postCard(D2.g==='tug'?'tug':D2.g==='auction'?'auction':'classic')}</div>`}</div>`,'dufin');
+   <div class="grid2">${btns}</div>${D2.local?'':`<p class="small mute" style="margin:8px 0 0">📜 الماتش اتسجّل في سجل ماتشاتك</p><div style="margin-top:10px;text-align:start">${postCard(D2.g==='tug'?'tug':D2.g==='auction'?'auction':'classic',!!D2.online)}</div>`}</div>`,'dufin');
   if(!draw&&(D2.local||mine))try{burst(document.querySelector('main .card'),60,{r:200})}catch(e){}}
 /* --- الشبكة --- */
 function duNet(d){if(!d||!String(d.t||'').startsWith('du'))return false;

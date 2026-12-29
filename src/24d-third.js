@@ -20,7 +20,7 @@ function thirdOff(){const b=thBot();if(!b)return;const c=NET.conns.find(x=>x.pee
 const roomDraw=()=>{if(SCR==='lobby')keep(()=>lobby());netAll(lobbyMsg())};
 function thirdAdd(d){if(!DIFF[d]||!NET.host||!NET.inLobby||NET.rm)return;const old=thBot();
   if(!old&&NET.lobby.length+1>=(NET.bt?btMax():8))return toast('الغرفة كاملة');
-  const used=[P.name].concat(NET.lobby.map(p=>p.name)).join(' '),nm=old?old.name:(shuffle(BOTN).find(n=>!used.includes(n))||BOTN[0])+' 🤖',av=old?old.avatar:rnd(BOTAV);thirdOff();
+  const used=[P.name].concat(NET.lobby.map(p=>p.name)).join(' '),nm=old?old.name:(shuffle(BOTN).find(n=>!used.includes(n))||BOTN[0]),av=old?old.avatar:rnd(BOTAV);thirdOff();
   const o={room:1,id:'',cats:[],name:nm,avatar:av,lv:1,acc:DIFF[d][1],err:DIFF[d][2],spd:THSPD[d],stopP:{beg:.1,easy:.2,mid:.35,hard:.5,legend:.6}[d],dk:d,leaveP:0},vc=rmVConn(o);
   hostBind(vc);NET.lobby.push({ph:'',photo:'',cats:[],id:'',name:nm,avatar:av,cid:vc.peer,bt:d});roomDraw()}
 /* خروج لاعب في نص ماتش فيه تلاتة: الباقيين لازم يشوفوا إنه خرج */

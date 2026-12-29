@@ -1,0 +1,20 @@
+name: Word pictures survey
+on:
+  workflow_dispatch:
+  push:
+    branches: [probe]
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1 >/dev/null
+          npx playwright install --with-deps chromium
+      - run: |
+          (cd www && python3 -m http.server 8766 >/tmp/srv.log 2>&1 &) && sleep 2
+          NODE_PATH=/tmp/pw/node_modules node tests/wisurvey.js
