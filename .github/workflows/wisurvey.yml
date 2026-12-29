@@ -2,7 +2,7 @@ name: Word pictures survey
 on:
   workflow_dispatch:
   push:
-    branches: [probe]
+    branches: [pics-survey]
 jobs:
   survey:
     runs-on: ubuntu-latest
