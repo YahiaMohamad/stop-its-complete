@@ -1,21 +1,70 @@
 {
- "at": "2026-12-30T07:52:20.235Z",
+ "at": "2026-12-30T15:41:50.309Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "0 كلمة"
+   "last": "3 كلمة"
   },
   "appsscript": {
    "ok": 1,
    "fail": 0,
    "last": "0 كلمة جديدة من الشيت"
+  },
+  "github-models": {
+   "ok": 1,
+   "fail": 0,
+   "last": "openai/gpt-4.1-mini: 1/1"
+  },
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 1,
+   "last": "no results/blocked"
+  },
+  "google": {
+   "ok": 1,
+   "fail": 0
+  },
+  "wikidata": {
+   "ok": 1,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 1,
+   "fail": 0
+  },
+  "wikisearch": {
+   "ok": 1,
+   "fail": 0
+  },
+  "arz.wikipedia.org": {
+   "ok": 1,
+   "fail": 0
+  },
+  "wiktionary": {
+   "ok": 1,
+   "fail": 0
+  },
+  "mojeek": {
+   "ok": 0,
+   "fail": 1,
+   "last": "no results/blocked"
+  },
+  "bing": {
+   "ok": 1,
+   "fail": 0
   }
  },
- "got": 0,
+ "got": 3,
  "approved": 0,
- "rejected": 0,
+ "rejected": 1,
  "pending": 0,
+ "photos": 3,
  "requeued": 0,
- "aidbg": []
+ "aidbg": [
+  "models.github.ai openai/gpt-4.1-mini 200 OK ",
+  "models.github.ai openai/gpt-4o-mini 200 OK ",
+  "fetch failed",
+  "fetch failed"
+ ]
 }
