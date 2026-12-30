@@ -196,5 +196,11 @@ for(const [how,bank,i,add,g] of [['win',3000,14,3000,'1,000,000'],['quit',100,5,
  log(c===1000+add&&(!g||(tx.includes(g)&&tx.includes(add.toLocaleString('en-US')))),'المليون ('+how+'): العملات زادت '+add+' بالظبط والتحويل باين',c+' | '+tx)}
 /* مفيش نرد في أي حتة في اللعبة (طلب صاحبها) */
 log(!/[🎲🎰🃏🎴⚀-⚅]|جاكبوت/u.test(require('fs').readFileSync(require('path').join(__dirname,'../www/index.html'),'utf8')),'مفيش نرد ولا ماكينة قمار ولا كوتشينة في اللعبة');
+/* الأسئلة اليومية مبتتكررش */
+{const r=JSON.parse(await ev(`JSON.stringify((()=>{const D=n=>new Date(Date.UTC(2026,11,31)+n*864e5).toISOString().slice(0,10),N=FACT_ORD.length,f=[...Array(N)].map((_,i)=>factAt(D(i))[1]),q=[...Array(430)].map((_,i)=>qotdAt(D(i)));
+ let gap=999;q.forEach((x,i)=>{for(let j=i+1;j<q.length;j++)if(q[j].c===x.c){gap=Math.min(gap,j-i);break}});
+ return{N,u:new Set(f).size,bad:FACT_ORD.filter(x=>!x[0]||!x[1]||!x[2].length||!x[3]||!factMatch(x,x[2][0])).map(x=>x[1]),gap,pairs:new Set(q.slice(0,QOTO.length*4).map(x=>x.c+x.L)).size,same:QOTO.length*4,adj:q.filter((x,i)=>i&&x.L===q[i-1].L).length,empty:q.filter(x=>!x.L||!CATS.some(c=>c.id===x.c)).length}})())`));
+log(r.N>=280&&r.u===r.N&&!r.bad.length,'معلومة اليوم: مفيش سؤال بيتكرر طول الدورة',JSON.stringify(r));
+log(r.gap>=35&&r.pairs===r.same&&!r.empty,'سؤال اليوم: الخانة مبترجعش قبل ما كل الخانات تلف، وبحرف جديد')}
 log(!errs.length,'مفيش أخطاء جافاسكريبت',errs.slice(0,2).join(' | '));
 console.log(`نجح ${ok} · فشل ${bad}`);await b.close();process.exit(bad?1:0)})();

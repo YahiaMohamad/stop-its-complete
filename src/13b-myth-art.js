@@ -696,6 +696,11 @@ const BXN={
 MYB.forEach(([n,f],i)=>{const k=BOXR.length;BOXR.push([n,'#000','#fff','point','big','nose','plain']);BART[k]=()=>f('mb'+k);TIER['b:'+k]='legend'});
 /* الرسومات الجديدة لصناديق الفوز بتاخد مكان القديمة بنفس الرقم (اللي معاه الأفاتار بيفضل معاه) */
 for(const k in BXN)BART[k]=()=>BXN[k]('bx'+k);
+/* وحوش الصناديق اللي كانت راس بس وطايرة: رقبة وكتاف بلون الكائن ورا الراس. [فاتح، غامق، نص عرض الرقبة] */
+const MABUST={0:['#8f6bff','#3a1a96',15],1:['#ff8a2a','#8a2606',13],3:['#c4d2de','#4a5a6c',17],4:['#ffcf8a','#a8642a',14],11:['#9fdcff','#2a6aa8',13],13:['#7fb05a','#2a4a1c',17],14:['#c89a5a','#5a3a14',14],15:['#ffb52a','#8a4a06',13],18:['#f4f8ff','#8a9ac4',12],20:['#4a7aff','#142a7a',12],22:['#e0a050','#7a4614',15],24:['#ffc04a','#8a3a12',13]};
+Object.keys(MABUST).forEach(k=>{const f0=BART[k];if(!f0)return;const [c1,c2,w]=MABUST[k],id='mbu'+k,a=50-w,b=50+w;
+  const bust=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="M${a} 50C${a} 70 ${a-1} 78 ${a-12} 82C14 85 6 91 4 101L96 101C94 91 86 85 ${b+12} 82C${b+1} 78 ${b} 70 ${b} 50Z" fill="url(#${id})" stroke="${c2}" stroke-width="1.2"/><path d="M${a-10} 84Q50 97 ${b+10} 84" stroke="${c2}" stroke-width="1.2" fill="none" opacity=".7"/>`;
+  BART[k]=()=>{const t=f0(),m=t.match(/<rect[^>]*\/>/);return m?t.slice(0,m.index+m[0].length)+bust+t.slice(m.index+m[0].length):t}});
 /* المومياء اتشالت (فكرتها شبه وحش الأسبوع «منخت») ومكانها الجارجويل، وبعدها 12 أفاتار لمواسم 2027 */
 MYS.splice(11,1,...MYS2);
 const SART=MYS.map(([n,f],i)=>()=>f('ms'+i));MYS.forEach((_,i)=>TIER['s:'+i]='season');

@@ -8,7 +8,7 @@ const CLGEM={ruby:'#ff2a4a',sapph:'#2a7bff',emer:'#1fe08a',amber:'#ffb020',amet:
 function clDefs(p,o){const ar=CLAR[o.ar]||CLAR.gold;return saDefs(p,{bg:o.bg,sk:o.sk,cl:o.cl||o.sk,eye:o.eye,glow:o.glow||o.eye[0]})+`<defs>
 <linearGradient id="${p}R" x1="0" y1="0" x2="0" y2="1">${saStp(ar)}</linearGradient>
 <radialGradient id="${p}J" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${CLGEM[o.gem]||CLGEM.ruby}"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
-<linearGradient id="${p}Z" x1="0" y1="0" x2="1" y2="1">${saStp(['#fff8d6','#ffd24a','#c4860c','#fff0a8','#a86a08'])}</linearGradient></defs>`}
+<linearGradient id="${p}NS" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#000" stop-opacity=".62"/><stop offset=".8" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="${p}Z" x1="0" y1="0" x2="1" y2="1">${saStp(['#fff8d6','#ffd24a','#c4860c','#fff0a8','#a86a08'])}</linearGradient></defs>`}
 /* الخلفية: تدرّج + أشعة بتلف + تأثير (نجوم / جمر / تلج / برق / فقاعات) */
 function clBg(p,o){let s=`<rect width="100" height="100" fill="url(#${p}B)"/>`;
   s+=`<g opacity=".16">${[...Array(16)].map((_,i)=>{const a=i*Math.PI/8,b=a+.11;return`<path d="M50 46L${clF(50+Math.cos(a)*80)} ${clF(46+Math.sin(a)*80)}L${clF(50+Math.cos(b)*80)} ${clF(46+Math.sin(b)*80)}Z" fill="${o.ray||'#fff'}"/>`}).join('')}</g>`;
@@ -21,11 +21,24 @@ function clBg(p,o){let s=`<rect width="100" height="100" fill="url(#${p}B)"/>`;
   if(o.fx==='bubbles')s+=[...Array(10)].map((_,i)=>`<circle cx="${clF(6+R(i,1)*88)}" cy="${clF(8+R(i,2)*70)}" r="${clF(1+R(i,3)*2)}" fill="none" stroke="#cff6ff" stroke-width=".5" opacity=".7"/>`).join('');
   return s}
 /* الكتاف: درع بحواف دهب وجوهرة في النص */
-function clArmor(p,o){const y=o.sy||80;const body=`M0 100C2 ${y+6} 16 ${y-2} 34 ${y-3}L66 ${y-3}C84 ${y-2} 98 ${y+6} 100 100Z`;
+function clArmor(p,o){const y=o.sy||77;const body=`M0 100C2 ${y+6} 16 ${y-2} 34 ${y-3}L66 ${y-3}C84 ${y-2} 98 ${y+6} 100 100Z`;
   return`<path d="${body}" fill="url(#${p}R)" ${saO('#000',.7)}/>`+saSh(p,body)+
   saMir(`<path d="M2 100C2 ${y+4} 12 ${y-4} 26 ${y-4}C31 ${y-4} 34 ${y} 34 ${y+5}L30 100Z" fill="url(#${p}R)" ${saO('#000',.6)}/><path d="M6 98C7 ${y+5} 14 ${y} 25 ${y-1}" stroke="url(#${p}Z)" stroke-width="1.6" fill="none"/>${[0,1,2].map(k=>`<circle cx="${clF(12+k*7)}" cy="${clF(y+3-k*1.6+k*k*.4)}" r="1" fill="url(#${p}Z)"/>`).join('')}`)+
   `<path d="M34 ${y-3}L50 ${y+12}L66 ${y-3}" stroke="url(#${p}Z)" stroke-width="2" fill="none"/>
    <path d="M50 ${y+3}L56 ${y+9}L50 ${y+16}L44 ${y+9}Z" fill="url(#${p}J)" stroke="url(#${p}Z)" stroke-width="1.2"/><circle cx="48.4" cy="${y+7}" r="1" fill="#fff" opacity=".9"/>`}
+/* الرقبة: من تحت الراس لحد الكتاف بلون الكائن نفسه (أو معدن للآلات والفرسان)، وضل تحت الدقن، وطوق درع بيقفل عليها.
+   من غيرها الراس كانت باينة طايرة فوق الدرع. n = [نص عرض الرقبة، لونها، فرو؟] */
+const CLNECK={lion:[17,'M',1],tiger:[16,'K',1],wolf:[14,'K',1],bear:[19,'K',1],eagle:[13,'K',1],dragon:[14,'K',0],ram:[13,'K',1],stag:[10.5,'K',1],rhino:[18,'K',0],ape:[19,'K',1],owl:[17,'K',1],panther:[16,'K',1],fox:[13,'K',1],shark:[18,'K',0],cobra:[14,'C',0],golem:[16,'K',0],mech:[12,'R',2],knight:[13,'R',2],samurai:[13,'K',0],viking:[15,'K',0],skull:[7,'K',3],astro:[15,'R',2]};
+function clNeck(p,sp){const [w,f,t]=CLNECK[sp]||[15,'K',0],a=50-w,b=50+w,d=`M${a} 44C${a} 60 ${clF(a-1)} 66 ${clF(a-13)} 80L${clF(b+13)} 80C${clF(b+1)} 66 ${b} 60 ${b} 44Z`;
+  let s='';
+  if(t===3)s=[60,66,72,78].map(y=>`<path d="M${a} ${y}Q50 ${y-3} ${b} ${y}L${b+1.5} ${y+4}Q50 ${y+1.5} ${a-1.5} ${y+4}Z" fill="url(#${p}K)" ${saO('#000',.6)}/>`).join('')+saMir(`<path d="M47 80C40 74 30 74 22 80" stroke="url(#${p}K)" stroke-width="3.4" fill="none" stroke-linecap="round"/>`);
+  else{s=`<path d="${d}" fill="url(#${p}${f})" ${saO('#000',.8)}/>`;
+    if(t===1)s+=saMir([[a+2,66],[a+1,72],[a+8,70],[a+6,76]].map(([x,y])=>`<path d="M${clF(x)} ${y-4}L${clF(x+1.4)} ${y+1.5}L${clF(x+3.4)} ${y-3}" stroke="#000" stroke-width=".7" fill="none" opacity=".4"/>`).join(''));
+    if(t===2)s+=[62,67,72].map(y=>`<path d="M${clF(a-(y-60)*.4)} ${y}Q50 ${y+3} ${clF(b+(y-60)*.4)} ${y}" stroke="#000" stroke-width="1" fill="none" opacity=".5"/>`).join('');
+    if(t===0)s+=saMir(`<path d="M${clF(a+5)} 58C${clF(a+7)} 68 ${clF(a+5)} 74 ${clF(a+1)} 79" stroke="#000" stroke-width=".9" fill="none" opacity=".35"/>`)}
+  s+=t===3?'':`<path d="${d}" fill="url(#${p}NS)"/>`;
+  const cw=Math.max(w,12)+7,x=50-cw,z=50+cw;
+  return{neck:s,collar:`<path d="M${x-5} 84C${x-3} 78 ${x-1} 75 ${x+1} 72Q50 87 ${z-1} 72C${z+1} 75 ${z+3} 78 ${z+5} 84Q50 97 ${x-5} 84Z" fill="url(#${p}R)" ${saO('#000',.7)}/><path d="M${x+1} 72Q50 87 ${z-1} 72" stroke="url(#${p}Z)" stroke-width="1.7" fill="none" stroke-linecap="round"/>`}}
 /* التيجان والخوذ */
 function clCrown(p,o,y){y=y==null?18:y;const k=o.acc;
   if(k==='crown')return`<path d="M33 ${y+8}L31 ${y-6}L38.5 ${y+1}L44 ${y-9}L50 ${y}L56 ${y-9}L61.5 ${y+1}L69 ${y-6}L67 ${y+8}Z" fill="url(#${p}Z)" ${saO('#6a3e04',.8)}/><rect x="32.4" y="${y+5}" width="35.2" height="4.6" rx="1.4" fill="url(#${p}A)" ${saO('#6a3e04',.6)}/>
@@ -216,8 +229,8 @@ const CL=[
 ];
 const CLHEADY={lion:20,tiger:22,wolf:21,bear:21,eagle:19,dragon:23,ram:24,stag:0,rhino:24,ape:20,owl:22,panther:22,fox:27,shark:0,cobra:12,golem:22,mech:18,knight:0,samurai:0,viking:0,skull:18,astro:0};
 function clSVG(i,uid){const c=CL[i]||CL[0],[n,sp,bg,sk,cl,eye,ar,gem,acc,fx]=c,p='cl'+i+(uid||''),o={bg,sk,cl,eye,ar,gem,acc,fx,glow:eye[0],ray:eye[0]};
-  const head=(CLH[sp]||CLH.lion)(p,o),cy=CLHEADY[sp];
-  return clDefs(p,o)+clY2(p)+clBg(p,o)+clArmor(p,o)+head+(cy&&acc&&acc!=='none'?clCrown(p,o,cy-8):'')+
+  const head=(CLH[sp]||CLH.lion)(p,o),cy=CLHEADY[sp],nk=clNeck(p,sp),A0=clArmor(p,o),cut=A0.lastIndexOf('<path d="M50 '),arm=[A0.slice(0,cut),A0.slice(cut)];
+  return clDefs(p,o)+clY2(p)+clBg(p,o)+nk.neck+arm[0]+nk.collar+arm[1]+head+(cy&&acc&&acc!=='none'?clCrown(p,o,cy-8):'')+
    `<circle cx="50" cy="50" r="48.2" fill="none" stroke="url(#${p}Z)" stroke-width="2.2"/><circle cx="50" cy="50" r="45.6" fill="none" stroke="#fff" stroke-width=".4" opacity=".45"/>`+saEnd(p)}
 CL.forEach((_,i)=>{TIER['c:'+i]='myth'});
 const clName=i=>(CL[i]||[''])[0];

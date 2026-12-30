@@ -111,6 +111,7 @@ const BOSSART=[
   const tent=(P,i)=>{let s=`<path d="${baTaper(P,16,3,20)}" fill="url(#${p}v)" stroke="${C.d}" stroke-width="1.4"/>`;for(let k=3;k<14;k+=2){const [x,y]=baPt(P,k/16);s+=`<circle cx="${baF(x)}" cy="${baF(y+2)}" r="${baF(2.6-k*.13)}" fill="#f2c6e8" stroke="${C.d}" stroke-width=".6"/>`}return s};
   return`<ellipse cx="100" cy="90" rx="94" ry="86" fill="url(#${p}a)" opacity=".3"/>${dead?'':baDots([[24,40,2.4],[176,52,3],[160,24,1.6],[36,80,1.4],[150,96,1.8]],'none','bsgl').replace(/fill="none"/g,`fill="none" stroke="${C.e}" stroke-width="1"`)}
   ${T.map(tent).join('')}
+  <path d="M58 98C62 116 70 126 80 130Q100 120 120 130C130 126 138 116 142 98Z" fill="url(#${p}v)" stroke="${C.d}" stroke-width="2"/>
   <path d="M100 6C140 6 160 34 158 66C156 94 136 116 100 118C64 116 44 94 42 66C40 34 60 6 100 6Z" fill="url(#${p}b)" stroke="${C.d}" stroke-width="2.4"/>
   ${baDots([[70,30,4],[124,24,3],[136,48,4.5],[60,56,3],[100,18,2.5],[146,70,2.6],[84,44,2]],C.d).replace(/fill="/g,'opacity=".35" fill="')}
   <ellipse cx="80" cy="26" rx="20" ry="8" fill="#fff" opacity=".18"/>
@@ -141,6 +142,9 @@ const BOSSART=[
   return`<circle cx="100" cy="66" r="62" fill="#e9c8a8" opacity=".9"/><circle cx="100" cy="66" r="62" fill="#c0392b" opacity=".35"/>
   <g fill="#b98a6a" opacity=".45"><circle cx="76" cy="48" r="9"/><circle cx="128" cy="86" r="12"/><circle cx="118" cy="36" r="5"/></g>
   <path d="${fur(100,170,78,44,Math.PI,2*Math.PI,13,9)}L178 200L22 200Z" fill="url(#${p}k)" stroke="${C.d}" stroke-width="2"/>
+  <path d="${fur(100,112,48,46,0,2*Math.PI,20,6)}Z" fill="url(#${p}k)" stroke="${C.d}" stroke-width="2"/>
+  <path d="M54 120C52 138 42 146 30 152L170 152C158 146 148 138 146 120Z" fill="url(#${p}k)"/>
+  ${baMir(`<path d="M64 150C40 146 22 118 27 92L45 100C46 116 56 126 72 132Z" fill="url(#${p}k)" stroke="${C.d}" stroke-width="2"/>`)}
   ${baMir(`<path d="M44 150C30 128 26 104 30 88C38 104 46 118 58 128Z" fill="url(#${p}b)" stroke="${C.d}" stroke-width="2"/><path d="M30 88l-6-14 9 8zM36 94l-4-15 8 11zM24 96l-10-10 12 4z" fill="url(#${p}t)"/>`)}
   ${baMir(`<path d="M62 64L48 14L84 46Z" fill="url(#${p}b)" stroke="${C.d}" stroke-width="2.2"/><path d="M62 56L54 26L76 46Z" fill="#7a3040" opacity=".7"/>`)}
   <path d="${fur(100,84,46,44,Math.PI*.95,Math.PI*2.05,12,7)}" fill="url(#${p}b)" stroke="${C.d}" stroke-width="2"/>
@@ -158,9 +162,9 @@ const BOSSART=[
   const band=(y,x0,x1,tw)=>`<path d="M${x0} ${y}Q100 ${y+tw} ${x1} ${y}" stroke="${C.d}" stroke-width="1" fill="none" opacity=".4"/>`;
   return`<ellipse cx="100" cy="100" rx="94" ry="90" fill="url(#${p}a)" opacity=".28"/>
   ${dead?'':baDots([[26,60,1.6],[174,40,1.4],[16,130,1.8],[184,120,1.3],[40,24,1.1],[160,160,1.6]],C.g,'bsgl')}
-  ${baMir(`<path d="M50 120C30 124 10 132 2 144L8 156C22 146 38 142 56 140Z" fill="url(#${p}v)" stroke="${C.d}" stroke-width="1.6"/>${band(130,20,40,4)}${band(140,10,30,4)}<path d="M4 150c-4 4-4 10 0 12M8 156c-2 6 0 10 4 12" stroke="${C.d}" stroke-width="2" fill="none"/><path d="M20 140C14 160 22 176 12 196" stroke="${C.l}" stroke-width="5" fill="none" opacity=".75"/>`)}
-  <path d="M46 196C46 160 64 138 100 138C136 138 154 160 154 196Z" fill="url(#${p}v)" stroke="${C.d}" stroke-width="2"/>
-  ${[150,160,170,180,190].map(y=>band(y,52,148,6)).join('')}
+  ${baMir(`<path d="M62 142C38 140 20 148 10 164L2 176C2 184 10 190 18 186L28 176C36 170 46 170 58 176Z" fill="url(#${p}v)" stroke="${C.d}" stroke-width="1.8"/><path d="M40 143Q34 156 40 171M28 149Q26 162 32 173M17 157Q16 168 24 179" stroke="${C.d}" stroke-width="1.1" fill="none" opacity=".45"/><path d="M4 180c-4 4-3 10 0 12M10 186c-2 4-1 8 2 11M17 186c0 4 1 7 4 9" stroke="${C.d}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 172C24 180 32 188 26 198" stroke="${C.l}" stroke-width="5" fill="none" opacity=".75"/>`)}
+  <path d="M42 196C38 172 40 150 64 142C78 138 82 132 82 118L118 118C118 132 122 138 136 142C160 150 162 172 158 196Z" fill="url(#${p}v)" stroke="${C.d}" stroke-width="2"/>
+  ${[150,160,170,180,190].map(y=>band(y,48,152,6)).join('')}<path d="M82 126Q100 142 118 126L122 138Q100 152 78 138Z" fill="${C.d}" opacity=".5"/>
   <path d="M58 150Q100 186 142 150L136 142Q100 170 64 142Z" fill="#d7a52a" stroke="#5a3e08" stroke-width="1.2"/><path d="M66 150Q100 176 134 150" stroke="${C.g}" stroke-width="3" fill="none" opacity=".85"/><path d="M62 146Q100 180 138 146" stroke="#1d4fa0" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
   <path d="M100 14C68 14 52 34 50 60L30 140L62 136L70 76L130 76L138 136L170 140L150 60C148 34 132 14 100 14Z" fill="#e1b23a" stroke="#5a3e08" stroke-width="2"/>
   <g stroke="#1d4fa0" stroke-width="4.4" fill="none" opacity=".9">${[28,42,56,70].map(y=>`<path d="M${66-y*.32} ${y+10}L${134+y*.32} ${y+10}"/>`).join('')}<path d="M44 96L34 132M52 96L44 134M156 96L166 132M148 96L156 134"/></g>
@@ -180,6 +184,7 @@ const BOSSART=[
   ${dead?'':`<g class="bsgl" stroke="${C.l}" stroke-width="1.2" stroke-linecap="round">${[[24,40],[176,30],[14,110],[186,100],[40,170],[160,180]].map(([x,y])=>`<path d="M${x-4} ${y}h8M${x} ${y-4}v8M${x-3} ${y-3}l6 6M${x+3} ${y-3}l-6 6"/>`).join('')}</g>`}
   ${baMir(`<path d="M50 96L18 104L8 150L24 172L50 166L60 130Z" fill="url(#${p}b)" stroke="${C.d}" stroke-width="2"/><path d="M18 104L36 132L8 150M36 132L50 166M36 132L60 130" stroke="${C.l}" stroke-width="1" opacity=".5" fill="none"/>
    <path d="M4 160L30 156L44 176L36 196L10 196L0 178Z" fill="url(#${p}v)" stroke="${C.d}" stroke-width="2"/><path d="M30 156L22 176L44 176M22 176L10 196" stroke="${C.d}" stroke-width="1" opacity=".5" fill="none"/>`)}
+  ${baMir(`<path d="M22 160L50 152L54 172L38 182L18 176Z" fill="url(#${p}v)" stroke="${C.d}" stroke-width="1.6"/>`)}
   <path d="M46 92L100 80L154 92L162 150L140 196L60 196L38 150Z" fill="url(#${p}b)" stroke="${C.d}" stroke-width="2.4"/>
   <path d="M46 92L76 126L100 80L124 126L154 92M76 126L60 196M124 126L140 196M76 126L100 150L124 126M100 150L100 196M38 150L76 126M162 150L124 126" stroke="${C.l}" stroke-width="1.1" opacity=".45" fill="none"/>
   <g stroke="${dead?'#456':C.g}" stroke-width="2.6" fill="none" stroke-linecap="round" ${dead?'':`class="bsgl" filter="url(#${p}f)"`}><path d="M100 104L94 120L104 132L98 146M70 140L80 156L74 172M132 138L122 160L130 176"/></g>

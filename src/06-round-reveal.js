@@ -249,7 +249,7 @@ function reviewAll(){
    وترتيب الحروف ثابت. القايمة دي متتغيرش، وأي خانة جديدة تتضاف في الآخر بس. */
 const QOTDC=["boy","girl","animal","plant","object","food","country","city","gov","job","sweet","drink","fruit","veg","cheese","spice","breakfast","popular","juice","bakery","player","invention","brand","carbrand","techbrand","fashbrand","foodbrand","lang","sport","club","capital","egplace","instrument","body","fish","bird","insect","color","egplayer","grain","game","tool","sick"];
 const QOTDL='ابتجحخدرزسشصطعغفقكلمنهوي';
-function qotdToday(){
+function qotdToday(){if(dayNo(today())>=0)return qotdAt(today());
   const r=mulberry(+today().replace(/-/g,'')*7+3),cid=QOTDC[Math.floor(r()*QOTDC.length)],c=CATS.find(x=>x.id===cid)||CATS.find(x=>x.d&&D[x.d]),L0=Math.floor(r()*QOTDL.length);
   /* أول حرف من نقطة البداية فيه 3 كلمات على الأقل في القاموس (نفس النتيجة عند الكل لأن الترتيب ثابت) */
   for(let k=0;k<QOTDL.length;k++){const l=QOTDL[(L0+k)%QOTDL.length];if(!c.d||!D[c.d]||D[c.d].split('،').filter(w=>starts(w,l)).length>=3)return{c:c.id,L:l}}
