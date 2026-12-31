@@ -1,22 +1,71 @@
 {
- "at": "2026-12-30T21:40:39.180Z",
+ "at": "2026-12-31T01:56:42.912Z",
  "sources": {
   "firebase": {
    "ok": 1,
    "fail": 0,
-   "last": "0 كلمة"
+   "last": "2 كلمة"
   },
   "appsscript": {
    "ok": 1,
    "fail": 0,
    "last": "0 كلمة جديدة من الشيت"
+  },
+  "github-models": {
+   "ok": 2,
+   "fail": 0,
+   "last": "openai/gpt-4.1-mini: 1/1"
+  },
+  "google": {
+   "ok": 2,
+   "fail": 0
+  },
+  "duckduckgo": {
+   "ok": 0,
+   "fail": 2,
+   "last": "no results/blocked"
+  },
+  "wikidata": {
+   "ok": 2,
+   "fail": 0
+  },
+  "ar.wikipedia.org": {
+   "ok": 2,
+   "fail": 0
+  },
+  "arz.wikipedia.org": {
+   "ok": 2,
+   "fail": 0
+  },
+  "wikisearch": {
+   "ok": 2,
+   "fail": 0
+  },
+  "wiktionary": {
+   "ok": 2,
+   "fail": 0
+  },
+  "mojeek": {
+   "ok": 0,
+   "fail": 1,
+   "last": "no results/blocked"
+  },
+  "bing": {
+   "ok": 0,
+   "fail": 1,
+   "last": "no results/blocked"
   }
  },
- "got": 0,
- "approved": 0,
- "rejected": 0,
+ "got": 2,
+ "approved": 1,
+ "rejected": 1,
  "pending": 0,
- "photos": 3,
  "requeued": 0,
- "aidbg": []
+ "recheck": "1 اتراجعت، 0 اتشالت، فاضل 0",
+ "aidbg": [
+  "models.github.ai openai/gpt-4.1-mini 200 OK ",
+  "models.github.ai openai/gpt-4o-mini 200 OK ",
+  "fetch failed",
+  "fetch failed"
+ ]
 }
