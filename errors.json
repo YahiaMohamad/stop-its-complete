@@ -30,16 +30,17 @@
  "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 19ث · PZ=0 · QQ=false TIMER=false GX=false": {
   "kind": "🧊 تعليق أونلاين",
   "first": 1797697120869,
-  "n": 1,
+  "n": 2,
   "scr": {
-   "wordle": 1
+   "wordle": 2
   },
   "ver": {
-   "1.0.249.": 1
+   "1.0.249.": 1,
+   "1.0.282.": 1
   },
   "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 19ث · PZ=0 · QQ=false TIMER=false GX=false",
-  "last": 1797697120869,
-  "trail": "18:17:43 شاشة home\n18:18:02 دوس playhub\n18:18:02 شاشة playhub\n18:18:04 دوس rmpick\n18:18:14 شاشة wordle\n18:18:31 دوس wdkey:del\n18:18:38 دوس wdkey:ok"
+  "last": 1798747620609,
+  "trail": "22:06:08 دوس wdkey:del\n22:06:08 دوس wdkey:del\n22:06:13 دوس wdkey:ok\n22:06:35 دوس wdpos:3\n22:06:37 دوس wdhint\n22:06:39 دوس wdpos:2\n22:06:57 دوس wdnext"
  },
  "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 21ث · PZ=0 · QQ=false TIMER=false GX=false": {
   "kind": "🧊 تعليق أونلاين",
@@ -129,30 +130,32 @@
  "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false": {
   "kind": "🧊 تعليق أونلاين",
   "first": 1798057836331,
-  "n": 1,
+  "n": 2,
   "scr": {
-   "wordle": 1
+   "wordle": 2
   },
   "ver": {
-   "1.0.266.": 1
+   "1.0.266.": 1,
+   "1.0.282.": 1
   },
   "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false",
-  "last": 1798057836331,
-  "trail": "22:28:32 دوس wdkey:ok\n22:29:17 دوس wdkey:ok\n22:29:55 دوس wdpos:0\n22:29:57 دوس wdpos:3\n22:29:59 دوس wdpos:2\n22:30:32 دوس wdnext"
+  "last": 1798749759500,
+  "trail": "22:40:56 شاشة home\n22:40:58 دوس friends\n22:40:58 شاشة friends\n22:41:01 دوس fchal:1\n22:41:03 شاشة lobby\n22:41:05 دوس wdrset:3\n22:41:08 دوس wdrset:1\n22:41:15 دوس hoststart\n22:41:15 شاشة wordle\n22:41:23 دوس wdkey:ok"
  },
  "🧊 تعليق عند الخصم خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false": {
   "kind": "🧊 تعليق عند الخصم",
   "first": 1798057837155,
-  "n": 1,
+  "n": 2,
   "scr": {
-   "wordle": 1
+   "wordle": 2
   },
   "ver": {
-   "1.0.266.": 1
+   "1.0.266.": 1,
+   "1.0.282.": 1
   },
-  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false\nحالتي: ضيف · شاشة wordle · ساعة - · آخر رسالة من 0ث · PZ=0 · QQ=false TIMER=false GX=false",
-  "last": 1798057837155,
-  "trail": "22:27:51 دوس wdkey:ok\n22:28:40 دوس wdkey:ok\n22:29:20 دوس wdhint"
+  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 18ث · PZ=0 · QQ=false TIMER=false GX=false\nحالتي: ضيف · شاشة wordle · ساعة - · آخر رسالة من 0ث · PZ=me · QQ=false TIMER=false GX=false",
+  "last": 1798749826270,
+  "trail": "22:41:35 دوس wdkey:del\n22:41:35 دوس wdkey:del\n22:41:35 دوس wdkey:del\n22:41:40 دوس wdkey:del\n22:41:52 دوس wdkey:del\n22:41:53 دوس wdkey:del\n22:41:56 دوس wdkey:ok"
  },
  "🧊 تعليق أونلاين مضيف · شاشة gxplay · ساعة - · آخر رسالة من 50ث · PZ=0 · QQ=false TIMER=false GX=true": {
   "kind": "🧊 تعليق أونلاين",
@@ -238,5 +241,103 @@
   "sample": "الساعة واقفة على 30 في quick (mil) · QQ=true TIMER=true G.playing=false",
   "last": 1798469158528,
   "trail": "16:41:40 دوس playhub\n16:41:41 شاشة playhub\n16:41:45 دوس mil\n16:41:45 شاشة mil\n16:41:47 دوس milgo\n16:41:48 شاشة quick\n16:42:38 دوس mlife:aud\n16:43:01 دوس mlife:hint\n16:43:06 دوس mlife:swap\n16:43:45 دوس milquit\n16:43:46 شاشة milend\n16:43:50 دوس mil\n16:43:50 شاشة mil\n16:43:52 دوس milgo\n16:43:52 شاشة quick"
+ },
+ "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 36ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق أونلاين",
+  "first": 1798747337054,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.282.": 1
+  },
+  "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 36ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1798747337054,
+  "trail": "22:01:12 دوس wdkey:del\n22:01:12 دوس wdkey:del\n22:01:12 دوس wdkey:del\n22:01:12 دوس wdkey:del\n22:01:12 دوس wdkey:del\n22:01:16 دوس wdkey:ok\n22:02:13 دوس wdnext"
+ },
+ "🧊 تعليق عند الخصم خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 36ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق عند الخصم",
+  "first": 1798747337692,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.282.": 1
+  },
+  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 36ث · PZ=0 · QQ=false TIMER=false GX=false\nحالتي: ضيف · شاشة wordle · ساعة - · آخر رسالة من 0ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1798747337692,
+  "trail": "22:01:15 دوس wdkey:del\n22:01:15 دوس wdkey:del\n22:01:15 دوس wdkey:del\n22:01:15 دوس wdkey:del\n22:01:16 دوس wdkey:del\n22:01:16 دوس wdkey:del\n22:01:32 دوس wdkey:del"
+ },
+ "🧊 تعليق عند الخصم خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 19ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق عند الخصم",
+  "first": 1798747621589,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.282.": 1
+  },
+  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 19ث · PZ=0 · QQ=false TIMER=false GX=false\nحالتي: ضيف · شاشة wordle · ساعة - · آخر رسالة من 0ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1798747621589,
+  "trail": "22:04:28 دوس wdkey:ok\n22:05:15 دوس wdpos:1\n22:05:25 دوس wdkey:ok\n22:06:20 دوس wdpos:2\n22:06:22 دوس wdpos:1\n22:06:24 دوس wdpos:3\n22:06:29 دوس wdkey:ok"
+ },
+ "🐞 صورة المعلومة ملقيناش صورة لـ«أسد» (fish) · مفيش صفحة ويكيبيديا": {
+  "kind": "🐞 صورة المعلومة",
+  "first": 1798747899294,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.282.": 1
+  },
+  "sample": "ملقيناش صورة لـ«أسد» (fish) · مفيش صفحة ويكيبيديا",
+  "last": 1798747899294,
+  "trail": "22:10:03 دوس wdkey:ok\n22:10:38 دوس wdkey:ok\n22:10:56 دوس wdpos:2\n22:11:11 دوس wdpos:1\n22:11:17 دوس wdpos:0\n22:11:21 دوس wdkey:ok"
+ },
+ "🧊 تعليق عند الخصم خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق عند الخصم",
+  "first": 1798747924577,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.282.": 1
+  },
+  "sample": "خصمي (المضيف) بلّغ: مضيف · شاشة wordle · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=false\nحالتي: ضيف · شاشة wordle · ساعة - · آخر رسالة من 0ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1798747924577,
+  "trail": "22:09:19 دوس wdkey:ok\n22:09:56 دوس wdkey:del\n22:10:26 دوس wdkey:ok\n22:10:55 دوس wdkey:ok\n22:10:59 دوس wddpos:2"
+ },
+ "🧊 تعليق أونلاين مضيف · شاشة wordle · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=false": {
+  "kind": "🧊 تعليق أونلاين",
+  "first": 1798747925188,
+  "n": 1,
+  "scr": {
+   "wordle": 1
+  },
+  "ver": {
+   "1.0.282.": 1
+  },
+  "sample": "مضيف · شاشة wordle · ساعة - · آخر رسالة من 34ث · PZ=0 · QQ=false TIMER=false GX=false",
+  "last": 1798747925188,
+  "trail": "22:10:03 دوس wdkey:ok\n22:10:38 دوس wdkey:ok\n22:10:56 دوس wdpos:2\n22:11:11 دوس wdpos:1\n22:11:17 دوس wdpos:0\n22:11:21 دوس wdkey:ok\n22:12:01 دوس fragain:wd"
+ },
+ "🐞 صورة المعلومة ملقيناش صورة لـ«شوبير» (egplayer) · ويكيبيديا مرجعتش صورة": {
+  "kind": "🐞 صورة المعلومة",
+  "first": 1798749940101,
+  "n": 2,
+  "scr": {
+   "wordle": 2
+  },
+  "ver": {
+   "1.0.282.": 2
+  },
+  "sample": "ملقيناش صورة لـ«شوبير» (egplayer) · ويكيبيديا مرجعتش صورة",
+  "last": 1798749943680,
+  "trail": "22:44:53 دوس wddpos:1\n22:44:54 دوس wdkey:del\n22:44:54 دوس wdkey:del\n22:44:55 دوس wddpos:3\n22:45:00 دوس wddpos:1\n22:45:10 دوس wddpos:2\n22:45:18 دوس wddpos:2\n22:45:19 دوس wdkey:del"
  }
 }
